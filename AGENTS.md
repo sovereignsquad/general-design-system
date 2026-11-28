@@ -138,6 +138,12 @@ rather than claiming success. Rewriting already-pushed git history to strip old 
 destructive and hard to reverse — it requires explicit per-instance confirmation (Rule 6); don't
 do it silently.
 
+Enforced in two places. The `commit-msg` hook in `.githooks/` (installed by `npm install`)
+rejects a commit whose author or committer is an AI tool, or whose message carries an AI
+`Co-Authored-By` trailer, session link or "Generated with" note. `verify:commit-authors`, in
+`verify:release`, fails on any such commit reachable from HEAD, including one made with
+`--no-verify`. Before committing, `git config user.name` and `user.email` must be the maintainer's.
+
 ## 10. Fixes on the GDS page are always system-level — no detours
 
 `apps/playground` (the GDS website) is a live demonstration of the system itself, required to

@@ -292,6 +292,14 @@ literal-values allowlist, and a closing "open items, don't guess" list — is
   touching; feel free to add a short one to a file you are touching for
   another reason, if it genuinely helps orient a reader.
 
+## Commit Identity
+
+Every commit is authored and committed by a person. `npm install` sets `core.hooksPath` to
+`.githooks`, whose `commit-msg` hook rejects an AI tool as author or committer and AI
+attribution in the message (an AI `Co-Authored-By` trailer, a session link, a "Generated with"
+note). A human `Co-authored-by` trailer is fine. `npm run verify:commit-authors` (part of
+`verify:release`, so preflight and CI) checks the same rules across history.
+
 ## Recommended Commit Scopes
 
 - `foundation` (Changes to tokens, accessibility, Mantine baseline)

@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Commits carry a person's identity (#1003)
+
+- Two commits on `main` (#996 and the 6.10.0 release) had an AI tool as author and committer. History was rewritten so both carry the maintainer; trees, messages and dates are unchanged.
+- A `commit-msg` hook, installed by `npm install` through `core.hooksPath`, rejects a commit whose author or committer is an AI tool, or whose message carries an AI `Co-Authored-By` trailer, a session link or a "Generated with" note.
+- New release gate `verify:commit-authors` fails on any such commit reachable from HEAD, so a commit made with `--no-verify` cannot pass preflight or CI. Run against the pre-rewrite history, it fails on both commits.
+
 ### GDS works in Next.js Server Components (#1002, #683)
 
 - Importing from `@sovereignsquad/gds/server` or `@sovereignsquad/gds-core/server` in a Next.js App Router Server Component failed `next build`. Reproduced with 6.11.0 in a fresh Next 16 app. There were three causes:
