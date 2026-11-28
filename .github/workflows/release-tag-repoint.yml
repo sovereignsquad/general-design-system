@@ -1,0 +1,58 @@
+name: GDS Release Tag Repoint
+
+# Moves an existing release tag to the rewritten copy of its commit on main, after a history
+# rewrite. Runs on GitHub's runners with the default GITHUB_TOKEN, so no local git push is needed.
+#
+# Refuses unless the target commit is on main and has the same tree and subject as the commit
+# the tag points at now; the tag keeps its annotation message. A tag pushed with GITHUB_TOKEN
+# does not trigger other workflows, so moving a tag publishes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag, e.g. gds-v6.11.0"
+        required: true
+        type: string
+      target:
+        description: "Full SHA of the rewritten commit on main"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gds-release-tag-repoint
+  cancel-in-progress: false
+
+jobs:
+  repoint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Verify and move the tag
+        env:
+          TAG: ${{ inputs.tag }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          git fetch --force --tags origin
+          [[ "$TAG" =~ ^gds-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$TAG' is not a release tag name."; exit 1; }
+          [[ "$TARGET" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::target must be a full 40-character SHA."; exit 1; }
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || { echo "::error::tag $TAG does not exist."; exit 1; }
+          OLD=$(git rev-list -n1 "$TAG")
+          git merge-base --is-ancestor "$TARGET" origin/main || { echo "::error::$TARGET is not on main."; exit 1; }
+          [ "$(git rev-parse "$OLD^{tree}")" = "$(git rev-parse "$TARGET^{tree}")" ] || { echo "::error::$TARGET has different contents from $OLD."; exit 1; }
+          [ "$(git log -1 --format=%s "$OLD")" = "$(git log -1 --format=%s "$TARGET")" ] || { echo "::error::$TARGET has a different subject from $OLD."; exit 1; }
+          if [ "$OLD" = "$TARGET" ]; then echo "$TAG already points at $TARGET."; exit 0; fi
+          MESSAGE=$(git for-each-ref "refs/tags/$TAG" --format='%(contents)')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f -a "$TAG" -m "${MESSAGE:-$TAG}" "$TARGET"
+          git push --force origin "refs/tags/$TAG"
+          echo "Moved $TAG: $OLD -> $TARGET (same tree and subject)." | tee -a "$GITHUB_STEP_SUMMARY"

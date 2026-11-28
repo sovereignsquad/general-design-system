@@ -1,8 +1,8 @@
 name: GDS Issue Board
 
 # Keeps the label-based issue board consistent (see PROJECT_BOARD.md). The
-# "board" is GitHub Issues grouped by their `status:` label — there is no
-# external Projects v2 board.
+# board is GitHub Issues grouped by their `status:` label; Project 11 mirrors it
+# through project-board-sync.yml.
 #
 # This job:
 #   1. provisions the canonical board labels (`npm run board:labels`) so their
@@ -10,11 +10,7 @@ name: GDS Issue Board
 #   2. audits the board (`npm run audit:board:strict`) so every open issue sits
 #      in exactly one status column.
 #
-# AUTH: both steps use the ambient GITHUB_TOKEN with `issues: write`. No secret
-# PAT is required — this is the whole point of moving off Projects v2, whose
-# org-level writes the default token could not perform (it needed a
-# `GDS_PROJECT_TOKEN` PAT that had to be provisioned separately and warned-and-
-# skipped when absent).
+# AUTH: both steps use the ambient GITHUB_TOKEN with `issues: write`.
 #
 # TRIGGER: `workflow_run` after "GDS Release Bundles" completes, plus manual
 # dispatch and any push to main that changes the board tooling. `workflow_run`

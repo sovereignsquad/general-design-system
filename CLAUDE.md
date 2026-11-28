@@ -94,25 +94,26 @@ lands on `origin/main`. If a downstream workflow later fails, diagnose and repor
 own follow-up with a definitive root-cause verdict, not as an open-ended retry loop narrated
 turn-by-turn.
 
-## 7. The label board is authoritative; the Projects v2 board is used when reachable
+## 7. Issues are the board; Project 11 mirrors them from GitHub Actions
 
 The GDS project board is GitHub Issues organized by labels (see
 [`PROJECT_BOARD.md`](PROJECT_BOARD.md)): the `status:`/`priority:`/`area:` taxonomy in
-`scripts/board-labels.config.mjs`, plus a tracking issue and, where useful, a milestone. It
-needs nothing but issue access, so it works in every environment. An issue's real status is its
-label.
+`scripts/board-labels.config.mjs`, plus a tracking issue and, where useful, a milestone. An
+issue's real status is its label; its `Execution Sequence (HVB)` and `Dependency Signal` are
+`HVB:` and `Depends on:` lines in its body.
 
 The org-level board
 [`{GDS} - From IDEA to LIVE`](https://github.com/orgs/sovereignsquad/projects/11) (project 11)
-carries a `Status` column, `Execution Sequence (HVB)`, and a free-text `Dependency Signal`.
-Writing it requires a token with the `project` scope, which some sessions have and some don't.
-Check first: if the scope is present, populate project 11 alongside the labels; if not, deliver
-the label board alone and say so plainly. Never report that project 11 was updated without
-having verified it, and never imply a Projects v2 capability the session can't reach.
+is written only by `.github/workflows/project-board-sync.yml`, which runs on GitHub's runners as
+the org-owned Project Board Management App. Sessions never write project 11 directly: they
+change issues, and the sync moves the cards. To refresh the whole board, dispatch the workflow.
+Report project 11 as updated only after reading that run's job summary; a red run is fixed at
+the source like any other failure.
 
 When asked to "add issues to the project board," deliver: the issues filed, the board labels
-applied, a tracking issue grouping them, a milestone assigned, and — where reachable — project
-11 items with `Status`, `Execution Sequence (HVB)`, and `Dependency Signal` set.
+applied (`status:` maps to the board column), `HVB:` and `Depends on:` lines where known, a
+tracking issue grouping them, a milestone assigned, and the sync run's summary confirming the
+cards.
 
 ## 8. No guessing on structural, architectural, or business-logic questions
 

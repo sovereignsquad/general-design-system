@@ -1,11 +1,11 @@
 # Board Sync Checklist
 
 Status: Active
-Last updated: 2026-08-06
+Last updated: 2026-11-28
 
 The GDS project board is **GitHub Issues filtered by `status:` labels** — see
-[`PROJECT_BOARD.md`](../PROJECT_BOARD.md) for the taxonomy and tooling. There is
-no external Projects v2 board. Use this checklist before release, after major
+[`PROJECT_BOARD.md`](../PROJECT_BOARD.md) for the taxonomy and tooling. Project 11
+mirrors the labels through `project-board-sync.yml`. Use this checklist before release, after major
 implementation waves, and before closing canonical issues.
 
 ## 1. Implementation vs Issue State
@@ -78,9 +78,12 @@ read-only mirror by enabling two of Projects v2's own **built-in** workflow
 rules (`Auto-add to project` and `Item closed`) directly in the board's UI —
 no PAT, no custom Action, no repo tooling change, so none of the retirement
 reasoning above is reversed. This gives a coarse open/`Todo (NEXT)` vs.
-`Done` view only; see [`PROJECT_BOARD.md`](../PROJECT_BOARD.md#coarse-read-only-mirror-on-the-retired-projects-v2-board-project-11)
-for the full mapping table and why finer-grained sync was deliberately not
-pursued.
+`Done` view only; see [`PROJECT_BOARD.md` → History](../PROJECT_BOARD.md#history).
+
+**2026-11-28:** #1004 reconnected the board through an org-owned GitHub App and
+`project-board-sync.yml`; see [`PROJECT_BOARD.md` → Project 11 sync](../PROJECT_BOARD.md#project-11-sync).
+The built-in `Item added to project` and `Item closed` rules are switched off in
+favour of the sync.
 
 The 3.4.x delivery records below are preserved for historical traceability only;
 their `gh project ...` / `npm run board:*` commands no longer exist.

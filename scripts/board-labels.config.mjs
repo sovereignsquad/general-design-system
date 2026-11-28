@@ -1,14 +1,13 @@
 // Single source of truth for the GDS issue-board label taxonomy.
 //
-// The "board" is GitHub Issues filtered by these labels — there is no external
-// Projects v2 board. Both the provisioner (`scripts/ensure-board-labels.mjs`,
-// `npm run board:labels`) and the auditor (`scripts/audit-issue-board.mjs`,
-// `npm run audit:board`) import this file, so the taxonomy, colors, and
-// descriptions can never drift between "what we create" and "what we enforce".
+// Labels are the board's source of truth: every environment can set them. Project 11 (the org
+// Projects v2 board) mirrors them through `.github/workflows/project-board-sync.yml`; `column`
+// names the board's `Status` option each status label maps to. Both the provisioner
+// (`scripts/ensure-board-labels.mjs`, `npm run board:labels`) and the auditor
+// (`scripts/audit-issue-board.mjs`, `npm run audit:board`) import this file.
 //
-// To evolve the board, edit these arrays and re-run `npm run board:labels`
-// (needs the default `GITHUB_TOKEN` — no special PAT). Keep `PROJECT_BOARD.md`
-// in sync with any change (documented, human-readable view of the same set).
+// To evolve the board, edit these arrays and re-run `npm run board:labels`. A new status needs
+// a matching option in Project 11's `Status` field. Keep `PROJECT_BOARD.md` in sync.
 
 /**
  * Workflow columns. Exactly one of these must be on every OPEN issue; a CLOSED
@@ -16,11 +15,13 @@
  * label. Order here is the intended left-to-right board column order.
  */
 export const STATUS_LABELS = [
-  { name: 'status: backlog', color: 'c5def5', description: 'Captured and scoped, not yet scheduled' },
-  { name: 'status: ready', color: '1d76db', description: 'Scoped and ready to be picked up' },
-  { name: 'status: in progress', color: 'fbca04', description: 'Actively being worked on' },
-  { name: 'status: in review', color: 'a371f7', description: 'Implementation complete; PR open / under review' },
-  { name: 'status: blocked', color: 'b60205', description: 'Waiting on a dependency or decision' },
+  { name: 'status: idea', color: 'ededed', description: 'Idea bank: captured, not committed to', column: 'IDEABANK (SOMEDAY)' },
+  { name: 'status: roadmap', color: 'd4c5f9', description: 'On the roadmap, not yet scoped', column: 'Roadmap (LATER)' },
+  { name: 'status: backlog', color: 'c5def5', description: 'Captured and scoped, not yet scheduled', column: 'Backlog (SOONER)' },
+  { name: 'status: ready', color: '1d76db', description: 'Scoped and ready to be picked up', column: 'Todo (NEXT)' },
+  { name: 'status: in progress', color: 'fbca04', description: 'Actively being worked on', column: 'In Progress (NOW)' },
+  { name: 'status: in review', color: 'a371f7', description: 'Implementation complete; PR open / under review', column: 'Review (ALMOST)' },
+  { name: 'status: blocked', color: 'b60205', description: 'Waiting on a dependency or decision', column: 'Blocked' },
 ];
 
 /** Relative urgency. Optional, at most one per issue. */

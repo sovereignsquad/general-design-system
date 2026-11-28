@@ -179,7 +179,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 - **Reference Consumers**: `apps/reference-vite` and `apps/reference-next` — verified fixture apps that exercise the canonical package-consumption path.
 - **Docs Site Source**: `apps/playground` — the GitHub Pages source app that publishes the install guide, governance guidance, theme explorer, live proofs, and the pattern catalog.
 - **Reference-Site Primitives**: `ReferenceSection`, `ReferenceLinkGrid`, `ReferenceLocaleNotice`, `ReferenceThemeExplorer`, `DocsShell`, and `DocsHeaderActionSelect` — canonical GDS-owned primitives for reference/docs surfaces without site-local pseudo-components, including bounded localized header actions.
-- **Project Board**: [PROJECT_BOARD.md](PROJECT_BOARD.md) — the label-based issue board (GitHub Issues grouped by `status:` labels; no external Projects v2 board), its taxonomy, saved-search views, and tooling.
+- **Project Board**: [PROJECT_BOARD.md](PROJECT_BOARD.md) — the issue board (GitHub Issues grouped by `status:` labels, mirrored into Project 11 by GitHub Actions), its taxonomy, saved-search views, and tooling.
 - **Board Sync Checklist**: [docs/BOARD_SYNC_CHECKLIST.md](docs/BOARD_SYNC_CHECKLIST.md) — required consistency pass between implementation, docs, and issue-board state before release and after major delivery waves.
 - **Client Upgrade Prompt**: [CLIENT_UPGRADE_PROMPT.md](CLIENT_UPGRADE_PROMPT.md) — copy/paste checklist and communication template for consumer teams.
 - **Projects**: `PROJECTS/` — Product-specific migration plans and adoption strategies.

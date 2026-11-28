@@ -1,0 +1,63 @@
+name: GDS Project Board Sync
+
+# Mirrors this repository's issues into the org Projects v2 board (Project 11) with
+# scripts/sync-project-board.mjs. Issues are the source of truth (status labels, close reason,
+# `HVB:` and `Depends on:` lines); see PROJECT_BOARD.md.
+#
+# AUTH: the default GITHUB_TOKEN cannot reach organization projects, so each run mints a
+# short-lived installation token for the org-owned "Project Board Management" GitHub App
+# (Organization projects: read and write). Its private key is the GDS_BOARD_APP_PRIVATE_KEY
+# repository secret; the client ID below is public. A missing key or a failed write fails the run.
+#
+# TRIGGERS: every issue change syncs that issue; a nightly run reconciles every issue; a manual
+# run reconciles every issue, optionally as a dry run that writes nothing.
+
+on:
+  issues:
+    types: [opened, edited, labeled, unlabeled, closed, reopened, transferred]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report what would change without writing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gds-project-board-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Mint board App token
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv23lif73CHVmvf4RNbf
+          private-key: ${{ secrets.GDS_BOARD_APP_PRIVATE_KEY }}
+          owner: sovereignsquad
+
+      - name: Sync Project 11
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$ISSUE_NUMBER" ]; then args+=(--issue "$ISSUE_NUMBER"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node scripts/sync-project-board.mjs "${args[@]}"

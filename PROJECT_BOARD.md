@@ -1,27 +1,23 @@
 # Project Board
 
 Status: Active
-Last updated: 2026-08-11
+Last updated: 2026-11-28
 
-GDS tracks work on **two boards, in a deliberate order of authority**.
+GDS tracks work in GitHub Issues, and shows it on the org Projects v2 board
+[`{GDS} - From IDEA to LIVE`](https://github.com/orgs/sovereignsquad/projects/11)
+(Project 11).
 
-1. **The label board — always available, always authoritative.** GitHub Issues
-   filtered by `status:` / `priority:` / `area:` labels. Every board operation
-   (create a card, move a column, set priority) is just adding or changing a
-   label, which the default `GITHUB_TOKEN` and the standard issue tools can do.
-   It needs no PAT, no GraphQL project API, and no special scope, so it works in
-   every environment — including sandboxed agent sessions and CI runners that
-   have issue access and nothing more. **An issue's real status is its label.**
-
-2. **Org Projects v2 board — used when the environment provides it.** The
-   org-level board [`{GDS} - From IDEA to LIVE`](https://github.com/orgs/sovereignsquad/projects/11)
-   (project 11) carries three things labels cannot express: a `Status` column,
-   an `Execution Sequence (HVB)` number, and a free-text `Dependency Signal`.
-   Writing it requires a token with the `project` scope, which **is not present
-   in every environment** — so it is a richer view layered on top of the label
-   board, never a replacement for it. When the scope is available, keep it in
-   sync; when it is not, the label board alone is a complete and correct board,
-   and no session should claim to have updated project 11 without having done so.
+1. **Issues are the source of truth.** An issue's column is its `status:` label;
+   its `Execution Sequence (HVB)` and `Dependency Signal` are `HVB:` and
+   `Depends on:` lines in its body. Every environment that can edit issues can
+   move work on the board, including agent sessions with no Projects access and
+   no local machine.
+2. **Project 11 mirrors the issues.** The
+   [`project-board-sync.yml`](.github/workflows/project-board-sync.yml) workflow
+   runs on GitHub's runners on every issue change, nightly, and on demand. It
+   authenticates as the org-owned **Project Board Management** GitHub App, so no
+   personal token is involved. A change made only on the board is overwritten by
+   the next sync; change the issue instead.
 
 The label taxonomy is defined once in
 [`scripts/board-labels.config.mjs`](scripts/board-labels.config.mjs) and enforced
@@ -31,17 +27,25 @@ source of truth; keep the two in sync.
 ## Columns — `status:` labels
 
 Every **open** issue carries exactly one status label; that label is its column.
-A **closed** issue is "Done" by virtue of being closed, so there is no
-`status: done` label.
+A **closed** issue needs no status label: closed as completed is `Done`, closed as
+not planned or duplicate is `Declined (NEVER)`.
 
-| Column | Label | Meaning |
+| Label | Project 11 `Status` | Meaning |
 | --- | --- | --- |
-| Backlog | `status: backlog` | Captured and scoped, not yet scheduled |
-| Ready | `status: ready` | Scoped and ready to be picked up |
-| In progress | `status: in progress` | Actively being worked on |
-| In review | `status: in review` | Implementation complete; PR open / under review |
-| Blocked | `status: blocked` | Waiting on a dependency or decision |
-| Done | *(issue closed)* | Delivered; closing the issue is the "move to Done" |
+| `status: idea` | `IDEABANK (SOMEDAY)` | Captured, not committed to |
+| `status: roadmap` | `Roadmap (LATER)` | On the roadmap, not yet scoped |
+| `status: backlog` | `Backlog (SOONER)` | Captured and scoped, not yet scheduled |
+| `status: ready` | `Todo (NEXT)` | Scoped and ready to be picked up |
+| `status: in progress` | `In Progress (NOW)` | Actively being worked on |
+| `status: in review` | `Review (ALMOST)` | Implementation complete; PR open / under review |
+| `status: blocked` | `Blocked` | Waiting on a dependency or decision |
+| *(closed, completed)* | `Done` | Delivered |
+| *(closed, not planned or duplicate)* | `Declined (NEVER)` | Will not be done |
+
+The mapping lives in `column` on each entry of
+[`scripts/board-labels.config.mjs`](scripts/board-labels.config.mjs). Every
+`Status` option it names must exist on the board, spelled exactly; the sync fails
+when one is missing.
 
 Moving a card between columns = swapping its `status:` label. Finishing a card =
 closing the issue (which also strips its status label at release time via
@@ -69,6 +73,8 @@ The existing repository type labels remain in use: `bug`, `enhancement`,
 
 The board "columns" are just issue searches. Open these, or bookmark them:
 
+- **Ideas** — `is:issue is:open label:"status: idea"`
+- **Roadmap** — `is:issue is:open label:"status: roadmap"`
 - **In progress** — `is:issue is:open label:"status: in progress"`
 - **Ready** — `is:issue is:open label:"status: ready"`
 - **Backlog** — `is:issue is:open label:"status: backlog"`
@@ -95,10 +101,16 @@ every tracked issue, banded so a number carries meaning on sight:
 `Dependency Signal` is free text and must name the actual blocker (`Blocked by
 #566`, `Superseded by #569 + #572`, `No blockers`) — never a bare "blocked".
 
-A `status: blocked` label has no matching Projects v2 column; those issues sit in
-**Backlog (SOONER)** (near-term, unblocks with the current milestone) or
-**Roadmap (LATER)** (externally blocked), with `Dependency Signal` carrying the
-reason. The label remains the authoritative statement that the issue is blocked.
+Both are set from the issue body, one line each, anywhere in the body (a list
+marker and bold are allowed):
+
+```md
+HVB: 12
+Depends on: #566 (map pins)
+```
+
+An issue without one of these lines leaves that board field as it is; the sync
+never clears a field.
 
 ## Tooling
 
@@ -108,6 +120,7 @@ reason. The label remains the authoritative statement that the issue is blocked.
 | `npm run audit:board` | Reports each open issue's column; **warns and skips** if `gh` is unavailable | default `GITHUB_TOKEN` (`issues: read`) |
 | `npm run audit:board:strict` | Same audit, **fails hard** on any open issue missing/duplicating a status label — used for release sign-off | default `GITHUB_TOKEN` |
 | `npm run board:sync-release` | Closes each `GDS_RELEASE_DELIVERED_ISSUES` issue ("Done") and strips its status label | default `GITHUB_TOKEN` (`issues: write`) |
+| `node scripts/sync-project-board.mjs [--dry-run] [--issue N]` | Mirrors issues into Project 11; `--dry-run` reports without writing | board App installation token (Organization projects: read and write) |
 
 CI keeps the board consistent via
 [`.github/workflows/board-sync.yml`](.github/workflows/board-sync.yml), which
@@ -126,53 +139,49 @@ naming the owner. Promote a request to a GitHub issue only when it can become a
 reusable GDS contract with accessibility, tests, documentation, and migration
 value.
 
+## Project 11 sync
+
+[`project-board-sync.yml`](.github/workflows/project-board-sync.yml) runs
+`scripts/sync-project-board.mjs`:
+
+- **On every issue change** (opened, edited, labeled, unlabeled, closed,
+  reopened, transferred) it syncs that issue.
+- **Nightly** and **on manual dispatch** it reconciles every issue. A manual run
+  can be a dry run (`dry_run: true`), which reports without writing.
+- It **adds** open issues missing from the board and updates closed issues only
+  when they are already on it. It never removes items, never clears a field an
+  issue does not declare, and ignores items from other repositories.
+- Each run writes a summary to the job: counts, cards that changed column, open
+  issues without exactly one status label, and failed writes. A failed write, a
+  missing `Status` option or a missing key fails the run.
+
+**Authentication.** The default `GITHUB_TOKEN` cannot reach organization
+projects. The workflow mints a short-lived installation token for the org-owned
+**Project Board Management** GitHub App (Organization projects: read and write;
+Issues: read) with `actions/create-github-app-token`. The App's private key is
+the `GDS_BOARD_APP_PRIVATE_KEY` repository secret; its client ID is public and
+lives in the workflow. The token is not tied to a person and does not expire.
+
+**Project 11's built-in workflows.** `Item added to project` (sets `Todo (NEXT)`)
+and `Item closed` (sets `Done`) must stay **off**: they race the sync and would
+overwrite a column it set, and `Item closed` cannot tell Done from Declined.
+`Auto-add to project` may stay on; the sync sets the column of anything it adds.
+
+## Release tags after a history rewrite
+
+[`release-tag-repoint.yml`](.github/workflows/release-tag-repoint.yml) moves an
+existing release tag to the rewritten copy of its commit, from GitHub's runners,
+so no local `git push` is needed. Dispatch it with the tag and the full SHA on
+`main`; it refuses unless that commit has the same tree and subject as the one
+the tag points at now, and keeps the tag's annotation. A tag pushed with
+`GITHUB_TOKEN` triggers no other workflow, so moving a tag publishes nothing.
+
 ## History
 
-This board replaced an org-level Projects v2 board (project #11) whose writes
-required a `GDS_PROJECT_TOKEN` PAT that the default CI token could not stand in
-for, no MCP/tooling path could reach, and which therefore drifted. The retired
-approach and its 3.4.x board handovers are preserved for reference in
+An earlier Projects v2 sync (#431) depended on a personal token
+(`GDS_PROJECT_TOKEN`) that was never provisioned, ran only at release time, and
+skipped silently when the token was missing, so the board drifted; #438 replaced
+it with the label board alone, and Project 11 kept only its built-in
+open/`Done` mirror. #1004 reconnected Project 11 through the org-owned App, with
+labels still the source of truth. The 3.4.x board handovers are preserved in
 [`docs/BOARD_SYNC_CHECKLIST.md`](docs/BOARD_SYNC_CHECKLIST.md).
-
-## Coarse read-only mirror on the retired Projects v2 board (project #11)
-
-Project #11 (`{GDS} - From IDEA to LIVE`, `https://github.com/orgs/sovereignsquad/projects/11`)
-still exists and has **not** been reconnected via a PAT or a custom GitHub
-Action — that would reintroduce the exact write-access mechanism it was
-retired over. What it does have, confirmed directly in the board's own
-**Workflows** panel, is two of Projects v2's **built-in** rules already
-enabled, which need no PAT and no repo tooling at all:
-
-| Built-in rule | Effect | Status |
-| --- | --- | --- |
-| `Auto-add to project` + `Item added to project` | New repo issues/PRs are added to the board with Status `Todo (NEXT)` | **Live** |
-| `Item closed` | Closing an issue sets Status to `Done` | **Live** |
-
-There is **no built-in "label changed → set field" trigger** in Projects v2
-Workflows (confirmed against the board's full trigger list: `Auto-add
-sub-issues to project`, `Auto-close issue`, `Item added to project`, `Item
-closed`, `Pull request linked to issue`, `Pull request merged`, `Auto-add to
-project`, `Auto-archive items`, `Code changes requested`, `Code review
-approved`, `Item reopened` — none of them fire on a label event). So **while
-an issue is open, its board position never reflects its actual `status:`
-label** — every open issue sits at `Todo (NEXT)` regardless of whether it's
-`backlog`, `ready`, `in progress`, `in review`, or `blocked`, and only jumps
-to `Done` on close. The board is therefore only a coarse, two-state (open vs.
-done) secondary mirror — **the Issues tab filtered by `status:` labels
-remains the sole authoritative live source**, exactly as described above.
-
-The full `status:` label → board `Status` field mapping was decided for
-reference (in case anyone chooses to drag cards manually, or revisits the
-custom-Action option later), even though only the last row is actually live:
-
-| Repo label | Board `Status` | Live? |
-| --- | --- | --- |
-| `status: backlog` | `Backlog (SOONER)` | manual only |
-| `status: ready` | `Todo (NEXT)` | manual only (coincides with the auto "new item" default) |
-| `status: in progress` | `In Progress (NOW)` | manual only |
-| `status: in review` | `Review (ALMOST)` | manual only |
-| `status: blocked` | `Roadmap (LATER)` | manual only — **owner's explicit choice**; this dual-purposes the board's "someday roadmap" column as "blocked," so a `Roadmap (LATER)` card there is not necessarily an actual roadmap idea |
-| *(issue closed)* | `Done` | **live** |
-
-`IDEABANK (SOMEDAY)` and `Declined (NEVER)` are intentionally left with no
-label mapping.
