@@ -9,6 +9,7 @@ All notable policy changes to the General Design System are recorded here.
 - `project-board-sync.yml` mirrors every issue into the org Projects v2 board (Project 11) on each issue change, nightly and on demand, as the org-owned Project Board Management GitHub App. Issues stay the source of truth: the `status:` label sets the column, the close reason sets Done or Declined, and `HVB:` / `Depends on:` lines in the body set `Execution Sequence (HVB)` and `Dependency Signal`. It adds open issues, never removes items or clears fields, and fails the run on a missing column or a failed write. `--dry-run` reports without writing.
 - New status labels `status: idea` and `status: roadmap` map to the board's `IDEABANK (SOMEDAY)` and `Roadmap (LATER)` columns, so every column has one label; `status: blocked` maps to a new `Blocked` column.
 - `release-tag-repoint.yml` moves a release tag to the rewritten copy of its commit from GitHub's runners, refusing unless the tree and subject match.
+- `branch-delete.yml` deletes a branch from GitHub's runners. It refuses protected branches, a mistyped confirmation, and any branch with a commit whose contents are not on `main`.
 
 ### Commits carry a person's identity (#1003)
 

@@ -1,0 +1,61 @@
+name: GDS Branch Delete
+
+# Deletes a branch from GitHub's runners with the default GITHUB_TOKEN, so no local git push is
+# needed. Refuses a protected branch, a mistyped confirmation, and any branch with a commit whose
+# tree does not also exist on main: deleting such a branch can never lose content.
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to delete"
+        required: true
+        type: string
+      confirm:
+        description: "Type the branch name again"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gds-branch-delete
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Verify and delete the branch
+        env:
+          BRANCH: ${{ inputs.branch }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          [ "$BRANCH" = "$CONFIRM" ] || { echo "::error::confirm does not match branch."; exit 1; }
+          case "$BRANCH" in
+            main|dev|preview|gh-pages|"") echo "::error::$BRANCH is protected."; exit 1 ;;
+          esac
+          git check-ref-format --branch "$BRANCH" >/dev/null || { echo "::error::'$BRANCH' is not a valid branch name."; exit 1; }
+          git fetch --force origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null || { echo "::error::branch $BRANCH does not exist."; exit 1; }
+          git log --format=%T origin/main | sort -u > "$RUNNER_TEMP/main-trees"
+          missing=""
+          for commit in $(git rev-list "origin/main..origin/$BRANCH"); do
+            tree=$(git rev-parse "$commit^{tree}")
+            grep -qx "$tree" "$RUNNER_TEMP/main-trees" || missing="$missing $commit"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::$BRANCH has commits whose contents are not on main; nothing deleted."
+            for commit in $missing; do git log -1 --format='  %h %s' "$commit"; done
+            exit 1
+          fi
+          count=$(git rev-list --count "origin/main..origin/$BRANCH")
+          tip=$(git rev-parse "origin/$BRANCH")
+          git push origin --delete "$BRANCH"
+          echo "Deleted $BRANCH (tip $tip; $count commit(s) not on main, each with identical contents on main)." | tee -a "$GITHUB_STEP_SUMMARY"

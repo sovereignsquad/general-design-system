@@ -167,7 +167,9 @@ and `Item closed` (sets `Done`) must stay **off**: they race the sync and would
 overwrite a column it set, and `Item closed` cannot tell Done from Declined.
 `Auto-add to project` may stay on; the sync sets the column of anything it adds.
 
-## Release tags after a history rewrite
+## Git refs without a local machine
+
+### Release tags after a history rewrite
 
 [`release-tag-repoint.yml`](.github/workflows/release-tag-repoint.yml) moves an
 existing release tag to the rewritten copy of its commit, from GitHub's runners,
@@ -175,6 +177,14 @@ so no local `git push` is needed. Dispatch it with the tag and the full SHA on
 `main`; it refuses unless that commit has the same tree and subject as the one
 the tag points at now, and keeps the tag's annotation. A tag pushed with
 `GITHUB_TOKEN` triggers no other workflow, so moving a tag publishes nothing.
+
+### Deleting a branch
+
+[`branch-delete.yml`](.github/workflows/branch-delete.yml) deletes a branch from
+GitHub's runners. Dispatch it with the branch name twice (`branch` and
+`confirm`). It refuses `main`, `dev`, `preview` and `gh-pages`, and refuses any
+branch with a commit whose tree does not also exist on `main`, listing those
+commits, so a deletion never loses content.
 
 ## History
 
