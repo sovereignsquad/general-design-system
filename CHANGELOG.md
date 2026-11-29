@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### AI attribution is off at the source and removed on arrival (#1007)
+
+- `.claude/settings.json` sets `attribution.commit` and `attribution.pr` to empty and `attribution.sessionUrl` to false, so Claude Code sessions on this repository add no `Co-Authored-By` trailer, "Generated with" line or session link. The explicit keys work on every Claude Code version; `"attribution": false` needs v2.1.281 or later.
+- `strip-ai-footers.yml` now runs on every created or edited issue, pull request, comment, review comment and review, and cleans that one text; a job starts only when the event text contains attribution-like wording. A nightly sweep covers issue and PR bodies, comments and review comments. The GitHub comment tool used by cloud sessions appends a footer that no setting turns off; it is now removed within seconds.
+
 ### AI footers removed from issue and PR text (#1006)
 
 - `strip-ai-footers.yml` removes a trailing AI attribution footer (the `---` rule, a "Generated with/by" line, an AI `Co-Authored-By` line, a session link) from every issue and pull request comment, from GitHub's runners. It is a dry run unless told otherwise, reads each edited comment back, and fails on any mismatch. Prose that mentions a tool, and attribution text that is not at the end, stay.

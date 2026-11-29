@@ -139,14 +139,17 @@ rather than claiming success. Rewriting already-pushed git history to strip old 
 destructive and hard to reverse — it requires explicit per-instance confirmation (Rule 6); don't
 do it silently.
 
-Enforced in two places. The `commit-msg` hook in `.githooks/` (installed by `npm install`)
+`.claude/settings.json` turns off Claude Code's own attribution for every session on this
+repository (`attribution.commit` and `attribution.pr` empty, `attribution.sessionUrl` false).
+What still arrives is enforced in two places. The `commit-msg` hook in `.githooks/` (installed by `npm install`)
 rejects a commit whose author or committer is an AI tool, or whose message carries an AI
 `Co-Authored-By` trailer, session link or "Generated with" note. `verify:commit-authors`, in
 `verify:release`, fails on any such commit reachable from HEAD, including one made with
 `--no-verify`. Before committing, `git config user.name` and `user.email` must be the maintainer's.
-Issue and PR text gets the same treatment: `.github/workflows/strip-ai-footers.yml` removes AI
-attribution footers from every comment (dry run by default); edit bodies through the issue and
-PR update tools, which keep the text as sent.
+Issue and PR text is cleaned as it arrives: `.github/workflows/strip-ai-footers.yml` removes a
+trailing AI attribution footer from every created or edited issue, pull request, comment, review
+comment and review, and sweeps everything nightly. The GitHub comment tool in cloud sessions
+appends its own footer to every comment it writes; that footer is removed within seconds.
 
 ## 10. Fixes on the GDS page are always system-level — no detours
 

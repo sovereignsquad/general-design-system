@@ -300,6 +300,11 @@ attribution in the message (an AI `Co-Authored-By` trailer, a session link, a "G
 note). A human `Co-authored-by` trailer is fine. `npm run verify:commit-authors` (part of
 `verify:release`, so preflight and CI) checks the same rules across history.
 
+`.claude/settings.json` turns off Claude Code's commit and PR attribution for every
+session on this repository. On GitHub, `strip-ai-footers.yml` removes a trailing AI
+attribution footer from each issue, pull request, comment and review as it is created
+or edited, and sweeps everything nightly.
+
 ## Recommended Commit Scopes
 
 - `foundation` (Changes to tokens, accessibility, Mantine baseline)
