@@ -145,7 +145,9 @@ value.
 `scripts/sync-project-board.mjs`:
 
 - **On every issue change** (opened, edited, labeled, unlabeled, closed,
-  reopened, transferred) it syncs that issue.
+  reopened, transferred) it syncs that issue. Each issue has its own run queue,
+  so changes to different issues sync in parallel and none is dropped; repeated
+  changes to one issue while it syncs collapse to the latest.
 - **Nightly** and **on manual dispatch** it reconciles every issue. A manual run
   can be a dry run (`dry_run: true`), which reports without writing.
 - It **adds** open issues missing from the board and updates closed issues only

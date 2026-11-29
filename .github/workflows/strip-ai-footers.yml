@@ -1,0 +1,41 @@
+name: GDS Strip AI Footers
+
+# Removes AI attribution footers from every issue and pull request comment in this repository
+# with scripts/strip-ai-footers.mjs, using the default GITHUB_TOKEN. Run it as a dry run first;
+# a failed edit, or a comment that does not read back without its footer, fails the run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report what would change without writing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: gds-strip-ai-footers
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Strip footers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/strip-ai-footers.mjs --dry-run; else node scripts/strip-ai-footers.mjs; fi

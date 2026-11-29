@@ -27,8 +27,10 @@ on:
 permissions:
   contents: read
 
+# One queue per issue: different issues sync in parallel, and while a run is in progress only the
+# latest queued change of the same issue waits. Full reconciles share the `all` queue.
 concurrency:
-  group: gds-project-board-sync
+  group: gds-project-board-sync-${{ github.event.issue.number || 'all' }}
   cancel-in-progress: false
 
 jobs:

@@ -144,6 +144,9 @@ rejects a commit whose author or committer is an AI tool, or whose message carri
 `Co-Authored-By` trailer, session link or "Generated with" note. `verify:commit-authors`, in
 `verify:release`, fails on any such commit reachable from HEAD, including one made with
 `--no-verify`. Before committing, `git config user.name` and `user.email` must be the maintainer's.
+Issue and PR text gets the same treatment: `.github/workflows/strip-ai-footers.yml` removes AI
+attribution footers from every comment (dry run by default); edit bodies through the issue and
+PR update tools, which keep the text as sent.
 
 ## 10. Fixes on the GDS page are always system-level — no detours
 

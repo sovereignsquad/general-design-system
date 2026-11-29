@@ -4,11 +4,17 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### AI footers removed from issue and PR text (#1006)
+
+- `strip-ai-footers.yml` removes a trailing AI attribution footer (the `---` rule, a "Generated with/by" line, an AI `Co-Authored-By` line, a session link) from every issue and pull request comment, from GitHub's runners. It is a dry run unless told otherwise, reads each edited comment back, and fails on any mismatch. Prose that mentions a tool, and attribution text that is not at the end, stay.
+- PR bodies #326, #332, #340, #341 and #350–#357, and issue bodies #747–#753, no longer carry the footer.
+
 ### Project 11 and release tags are maintained from GitHub Actions (#1004)
 
 - `project-board-sync.yml` mirrors every issue into the org Projects v2 board (Project 11) on each issue change, nightly and on demand, as the org-owned Project Board Management GitHub App. Issues stay the source of truth: the `status:` label sets the column, the close reason sets Done or Declined, and `HVB:` / `Depends on:` lines in the body set `Execution Sequence (HVB)` and `Dependency Signal`. It adds open issues, never removes items or clears fields, and fails the run on a missing column or a failed write. `--dry-run` reports without writing.
 - New status labels `status: idea` and `status: roadmap` map to the board's `IDEABANK (SOMEDAY)` and `Roadmap (LATER)` columns, so every column has one label; `status: blocked` maps to a new `Blocked` column.
 - `release-tag-repoint.yml` moves a release tag to the rewritten copy of its commit from GitHub's runners, refusing unless the tree and subject match.
+- Each issue has its own board-sync run queue. With one shared queue, rapid edits to several issues cancelled all but the latest queued run, so those issues waited for the nightly reconcile.
 - `branch-delete.yml` deletes a branch from GitHub's runners. It refuses protected branches, a mistyped confirmation, and any branch with a commit whose contents are not on `main`.
 
 ### Commits carry a person's identity (#1003)
