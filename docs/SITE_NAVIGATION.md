@@ -30,7 +30,7 @@ function RouteScroll() {
 | Navigation | Result |
 | --- | --- |
 | A new page (`PUSH`, `REPLACE`) without a hash | Starts at the top. |
-| A location with `#id` | Scrolls the element with that id to the top of the viewport once it renders (up to `waitMs`, default 3000 ms), then moves focus to it (`tabindex="-1"` is added when the element is not focusable). The hash is URI-decoded. |
+| A location with `#id` | Scrolls the element with that id to the top of the viewport once it renders (up to `waitMs`, default 3000 ms), then moves focus to it (`tabindex="-1"` is added when the element is not focusable). The hash is URI-decoded. For `settleMs` (default 1000 ms) it re-aligns the target whenever the page resizes, so late fonts or content above it do not push it away; a wheel, touch, key or pointer press by the reader ends that early. |
 | Back / Forward (`POP`) | Returns to the position the entry was left at, once the page is tall enough to reach it (or at `waitMs`). |
 
 While mounted it sets `history.scrollRestoration` to `manual` and restores the previous value
@@ -38,7 +38,7 @@ on unmount. Positions are kept per history entry in `sessionStorage` under `gds-
 without storage, Back starts at the top.
 
 Props: `pathname`, `hash`, `locationKey`, `navigationType` (`'POP' | 'PUSH' | 'REPLACE'`),
-`waitMs?`.
+`waitMs?`, `settleMs?`.
 
 ## GdsSiteSearch and GdsSearchButton
 

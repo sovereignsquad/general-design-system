@@ -17,6 +17,8 @@ export interface GdsRouteScrollProps {
   navigationType: GdsNavigationType;
   /** How long to wait for a hash target or a restored position to render, in ms. Default 3000. */
   waitMs?: number;
+  /** After scrolling to a hash target, how long to keep it aligned while the layout above it settles, in ms. Default 1000. */
+  settleMs?: number;
 }
 
 const STORAGE_KEY = 'gds-route-scroll';
@@ -57,7 +59,7 @@ function hashTarget(hash: string): HTMLElement | null {
  * it has rendered and moves focus to it, and Back/Forward return to the position the entry was
  * left at. Render it once inside the router with the current location.
  */
-export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, waitMs = 3000 }: GdsRouteScrollProps) {
+export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, waitMs = 3000, settleMs = 1000 }: GdsRouteScrollProps) {
   const currentKey = useRef(locationKey);
 
   useEffect(() => {
@@ -85,6 +87,23 @@ export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, wa
     const deadline = Date.now() + waitMs;
     let timer = 0;
     let cancelled = false;
+    let stopSettling = () => {};
+
+    // Late layout above the target (fonts, lazy content) moves it after the jump; re-align on
+    // each resize until the settle period ends or the reader scrolls by hand.
+    const keepAligned = (target: HTMLElement) => {
+      if (settleMs <= 0 || typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() => target.scrollIntoView({ block: 'start', behavior: 'auto' }));
+      const stop = () => {
+        observer.disconnect();
+        window.clearTimeout(settleTimer);
+        for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.removeEventListener(type, stop);
+      };
+      const settleTimer = window.setTimeout(stop, settleMs);
+      for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.addEventListener(type, stop, { passive: true });
+      observer.observe(document.body);
+      stopSettling = stop;
+    };
 
     const attempt = () => {
       if (cancelled) return;
@@ -100,6 +119,7 @@ export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, wa
           target.scrollIntoView({ block: 'start', behavior: 'auto' });
           if (!target.hasAttribute('tabindex') && target.tabIndex < 0) target.setAttribute('tabindex', '-1');
           target.focus({ preventScroll: true });
+          keepAligned(target);
           return;
         }
         if (Date.now() >= deadline) return;
@@ -114,8 +134,9 @@ export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, wa
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      stopSettling();
     };
-  }, [pathname, hash, locationKey, navigationType, waitMs]);
+  }, [pathname, hash, locationKey, navigationType, waitMs, settleMs]);
 
   return null;
 }

@@ -6,7 +6,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Finding things on the reference site (#1009, #1010, #1011, #1012, #1013, #1014)
 
-- New in `@sovereignsquad/gds-core`: `GdsRouteScroll`. A new route starts at the top, a `#id` location scrolls to its element once it renders and moves focus to it, and Back/Forward return to the position the page was left at. See [docs/SITE_NAVIGATION.md](docs/SITE_NAVIGATION.md).
+- New in `@sovereignsquad/gds-core`: `GdsRouteScroll`. A new route starts at the top, a `#id` location scrolls to its element once it renders, keeps it aligned while late layout settles (`settleMs`), and moves focus to it, and Back/Forward return to the position the page was left at. See [docs/SITE_NAVIGATION.md](docs/SITE_NAVIGATION.md).
 - New in `@sovereignsquad/gds-core`: `GdsSiteSearch`, `GdsSearchButton` and `rankGdsSearchItems`. Ctrl+K / Cmd+K site search with grouped, keyboard-navigable results, ranked by title, then synonyms, then description, with camelCase names read as words. `groupOrder` pins the order of result groups, and the keyboard follows the order shown. `shortcut={false}` leaves Ctrl+K to another search on the page. Messages use the new `gds.search.*` keys. A Site Search entry in the catalog (Public Shells & Docs) demonstrates it.
 - `GdsTour`: when a tour ends, the page returns to the scroll position it had when the tour started.
 - Reference site:

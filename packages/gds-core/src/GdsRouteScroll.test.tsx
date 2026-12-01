@@ -37,6 +37,32 @@ describe('GdsRouteScroll', () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
+  it('keeps a hash target aligned while the layout settles, until the reader scrolls', async () => {
+    let onResize: () => void = () => {};
+    const disconnect = vi.fn();
+    const original = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        onResize = callback;
+      }
+      observe() {}
+      disconnect = disconnect;
+    } as unknown as typeof ResizeObserver;
+    try {
+      const target = document.createElement('section');
+      target.id = 'entry-late';
+      document.body.appendChild(target);
+      render(<GdsRouteScroll pathname="/p" hash="#entry-late" locationKey="a" navigationType="PUSH" settleMs={5000} />);
+      await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
+      onResize();
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      window.dispatchEvent(new Event('wheel'));
+      expect(disconnect).toHaveBeenCalled();
+    } finally {
+      globalThis.ResizeObserver = original;
+    }
+  });
+
   it('decodes an encoded hash', async () => {
     const target = document.createElement('div');
     target.id = 'entry a';
