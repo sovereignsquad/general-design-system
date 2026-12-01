@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 6.12.0 - 2026-12-01 — GDS works in Next.js Server Components; AI attribution off at the source and removed on arrival (#683, #1002, #1003, #1004, #1006, #1007, #1016, #1020, #1022, #1023)
 
 ### The Calendar action's click motion works with every supported Tabler version (#1023)
 
