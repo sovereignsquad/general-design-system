@@ -28,7 +28,6 @@ import {
   // New domain icons
   IconHome,
   IconInbox,
-  IconCalendar,
   IconPhoto,
   IconHistory,
   IconUser,
@@ -143,8 +142,23 @@ import {
   IconCalendarTime,
   IconChecklist,
   IconFileInfo,
+  createReactComponent,
 } from '@tabler/icons-react';
 import { createElement } from 'react';
+
+/**
+ * Calendar glyph with its date mark. Owned here because @tabler/icons-react 3.55.0 draws the
+ * calendar without the two date-mark paths (`M11 15h1`, `M12 15v3`), and the `date` click
+ * motion in styles.css animates exactly those (`path:nth-of-type(5)` and `(6)`).
+ */
+export const GdsCalendarIcon = createReactComponent('outline', 'calendar', 'Calendar', [
+  ['path', { d: 'M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12', key: 'svg-0' }],
+  ['path', { d: 'M16 3v4', key: 'svg-1' }],
+  ['path', { d: 'M8 3v4', key: 'svg-2' }],
+  ['path', { d: 'M4 11h16', key: 'svg-3' }],
+  ['path', { d: 'M11 15h1', key: 'svg-4' }],
+  ['path', { d: 'M12 15v3', key: 'svg-5' }],
+]);
 
 
 /**
@@ -161,7 +175,7 @@ export const GdsIcons = {
   Analytics: IconChartBar,
   Home: IconHome,
   Inbox: IconInbox,
-  Calendar: IconCalendar,
+  Calendar: GdsCalendarIcon,
   Gallery: IconPhoto,
   History: IconHistory,
   Profile: IconUser,

@@ -938,6 +938,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsCalendarIcon",
+    "status": "exempt",
+    "reason": "Icon glyph (GdsIcons.Calendar) — GDS-owned calendar geometry for the `date` click motion, rendered through GdsIcon; not a catalog pattern."
+  },
+  {
     "name": "GdsChart",
     "status": "registered",
     "home": {

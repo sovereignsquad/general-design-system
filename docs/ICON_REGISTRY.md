@@ -119,6 +119,14 @@ When no key means what a surface needs:
 - Request the key: open a GDS issue that names the concept, the surfaces that need it, and a candidate Tabler icon. Registry keys are drawn from `@tabler/icons-react`.
 - If a product must ship a vendor icon before the key exists, record it as a `package-coverage-gap` approved exception. A direct `@tabler/icons-react` import trips `strict.import.tabler-icons` in strict mode; the exception's required fields are listed in [`BADGE_SYSTEM.md`, "Composing icons `GdsIcons` doesn't have"](BADGE_SYSTEM.md#composing-icons-gdsicons-doesnt-have).
 
+## Glyphs GDS owns
+
+`GdsIcons.Calendar` is `GdsCalendarIcon`, built with Tabler's `createReactComponent` from
+the `IconCalendar` path data of `@tabler/icons-react` 3.5.0–3.46.0, including the two
+date-mark paths (`M11 15h1`, `M12 15v3`). 3.55.0 draws the calendar without them, and the
+`date` click motion animates exactly those paths, so the geometry is pinned in GDS
+whichever 3.x the consumer resolves.
+
 ## Badge Shapes (siblings, not registry entries)
 
 The badge shape vocabulary (issue #487, epic #484) lives beside the registry in

@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The Calendar action's click motion works with every supported Tabler version (#1023)
+
+- `@tabler/icons-react` 3.55.0 draws the calendar without its date mark, so the Calendar action's `date` click motion did nothing for a consumer whose install resolved it (gds-core accepts `^3.5.0`). `GdsIcons.Calendar` is now `GdsCalendarIcon`, a GDS-owned glyph with the six paths of Tabler 3.5.0–3.46.0, exported from `@sovereignsquad/gds-core`. Found by `verify:button-motion-runtime` on the Mantine 9 leg's fresh install.
+
 ### The Mantine 9 CI leg tests the date inputs on Mantine 9 (#1022)
 
 - The `Override to Mantine 9` step left `@mantine/dates` at 7 under `@mantine/core` 9, a mix no consumer can install, and npm printed 126 peer-override warnings. Every workspace now asks for `@mantine/*@^9` in that leg and the tree is resolved fresh: one hoisted Mantine 9.8.3, no npm warnings, build and all 1631 unit tests passing. [docs/MANTINE9_MIGRATION.md](docs/MANTINE9_MIGRATION.md) lists `@mantine/dates@^9` in the consumer upgrade.
