@@ -1565,6 +1565,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsSearchButton",
+    "status": "registered",
+    "home": {
+      "id": "site-search",
+      "family": "public",
+      "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSegmentedControl",
     "status": "registered",
     "home": {
@@ -1616,6 +1626,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "drawers",
       "family": "feedback",
       "section": "Overlays & Feedback"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsSiteSearch",
+    "status": "registered",
+    "home": {
+      "id": "site-search",
+      "family": "public",
+      "section": "Public Shells & Docs"
     },
     "alsoAppearsIn": []
   },

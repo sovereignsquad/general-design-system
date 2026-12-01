@@ -1,6 +1,9 @@
 import { GdsMap } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsIconSystemReference, GdsPictogramSystemReference, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
+import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
+import { getPrimaryRoutes, getRouteLabel } from './site-routes';
 import {
   AISearchCard,
   BottomTabBar,
@@ -246,6 +249,24 @@ import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 
 const catalogEntryCount = patternRegistry.length;
+
+// The demo searches this site's own primary pages; the header search covers everything.
+function SiteSearchDemo() {
+  const navigate = useNavigate();
+  const [opened, setOpened] = useState(false);
+  const items = useMemo<GdsSearchItem[]>(() => getPrimaryRoutes().map((route) => ({
+    id: route.id,
+    title: getRouteLabel(route),
+    href: route.path,
+    group: 'Pages',
+  })), []);
+  return (
+    <>
+      <GdsSearchButton onOpen={() => setOpened(true)} shortcut={false} />
+      <GdsSiteSearch opened={opened} onClose={() => setOpened(false)} items={items} onNavigate={(item) => navigate(item.href)} />
+    </>
+  );
+}
 
 function ListingFrameworkDemo() {
   const { state, dispatch } = useListingState();
@@ -3151,6 +3172,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           <BodyText>The docs shell is now fully controlled by GDS.</BodyText>
         </DocsPageShell>
       );
+    case 'site-search':
+      return <SiteSearchDemo />;
     case 'docs-shell':
       return (
         <BoundedPreviewSurface minHeight="30rem">
@@ -3955,11 +3978,11 @@ function PatternUsage({ entry }: { entry: PatternRegistryEntry }) {
 function PatternEntryCard({ entry }: { entry: PatternRegistryEntry }) {
   if (entry.id === 'partner-discovery-system') {
     return (
-      <>
+      <GdsBox id={`entry-${entry.id}`}>
         <CoverageText entry={entry} />
         {renderEntryDemo(entry)}
         <PatternUsage entry={entry} />
-      </>
+      </GdsBox>
     );
   }
 

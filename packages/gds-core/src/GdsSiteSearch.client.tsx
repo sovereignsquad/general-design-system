@@ -24,7 +24,9 @@ export interface GdsSearchItem {
 
 /** Props for {@link GdsSiteSearch}. */
 export interface GdsSiteSearchProps {
+  /** Whether the dialog is open. */
   opened: boolean;
+  /** Called when the reader closes the dialog (Escape, the close button, or choosing a result). */
   onClose: () => void;
   /** The searchable items; `undefined` while they load. */
   items: GdsSearchItem[] | undefined;
@@ -32,6 +34,8 @@ export interface GdsSiteSearchProps {
   onNavigate: (item: GdsSearchItem) => void;
   /** Maximum results shown. Default 20. */
   limit?: number;
+  /** Groups listed first, in this order; other groups follow in order of their best result. */
+  groupOrder?: string[];
 }
 
 function words(text: string): string[] {
@@ -111,26 +115,39 @@ export function rankGdsSearchItems(items: GdsSearchItem[], query: string, limit 
  * results with the arrow keys, open one with Enter or a click. Results are grouped and ranked by
  * {@link rankGdsSearchItems}. Pair it with {@link GdsSearchButton}.
  */
-export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20 }: GdsSiteSearchProps) {
+export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, groupOrder }: GdsSiteSearchProps) {
   const { t } = useGdsTranslation();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const listId = useId();
 
-  const results = useMemo(() => (items ? rankGdsSearchItems(items, query, limit) : []), [items, query, limit]);
-  const groups = useMemo(() => {
-    const ordered: Array<{ name: string; entries: Array<{ item: GdsSearchItem; index: number }> }> = [];
-    results.forEach((item, index) => {
+  const ranked = useMemo(() => (items ? rankGdsSearchItems(items, query, limit) : []), [items, query, limit]);
+  // Results are shown grouped; `results` is the displayed order, which the keyboard follows.
+  const { groups, results } = useMemo(() => {
+    const byName: Array<{ name: string; items: GdsSearchItem[] }> = [];
+    for (const item of ranked) {
       const name = item.group ?? '';
-      let group = ordered.find((g) => g.name === name);
+      let group = byName.find((g) => g.name === name);
       if (!group) {
-        group = { name, entries: [] };
-        ordered.push(group);
+        group = { name, items: [] };
+        byName.push(group);
       }
-      group.entries.push({ item, index });
-    });
-    return ordered;
-  }, [results]);
+      group.items.push(item);
+    }
+    const rank = (name: string) => {
+      const position = groupOrder?.indexOf(name) ?? -1;
+      return position === -1 ? Number.MAX_SAFE_INTEGER : position;
+    };
+    const sorted = byName
+      .map((group, firstSeen) => ({ ...group, firstSeen }))
+      .sort((a, b) => rank(a.name) - rank(b.name) || a.firstSeen - b.firstSeen);
+    let index = 0;
+    const displayed = sorted.map((group) => ({
+      name: group.name,
+      entries: group.items.map((item) => ({ item, index: index++ })),
+    }));
+    return { groups: displayed, results: displayed.flatMap((group) => group.entries.map((entry) => entry.item)) };
+  }, [ranked, groupOrder]);
 
   useEffect(() => setActive(0), [query]);
   useEffect(() => {
@@ -233,14 +250,17 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20 }
 
 /** Props for {@link GdsSearchButton}. */
 export interface GdsSearchButtonProps {
-  /** Opens the search; also called on Ctrl+K / Cmd+K. */
+  /** Opens the search; also called on Ctrl+K / Cmd+K unless `shortcut` is false. */
   onOpen: () => void;
+  /** Bind Ctrl+K / Cmd+K on the window. Default true; set false when another search on the page owns it. */
+  shortcut?: boolean;
 }
 
 /** Header button that opens site search, with a Ctrl+K / Cmd+K shortcut. At least 44px square. */
-export function GdsSearchButton({ onOpen }: GdsSearchButtonProps) {
+export function GdsSearchButton({ onOpen, shortcut = true }: GdsSearchButtonProps) {
   const { t } = useGdsTranslation();
   useEffect(() => {
+    if (!shortcut) return undefined;
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -249,14 +269,14 @@ export function GdsSearchButton({ onOpen }: GdsSearchButtonProps) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onOpen]);
+  }, [onOpen, shortcut]);
 
   return (
     <ActionIcon
       variant="subtle"
       size={44}
       onClick={onOpen}
-      aria-label={t('gds.search.open', 'Search the site (Ctrl+K)')}
+      aria-label={shortcut ? t('gds.search.open', 'Search the site (Ctrl+K)') : t('gds.search.openPlain', 'Search the site')}
       data-gds-search-button=""
     >
       <GdsIcons.Search size="1.25rem" aria-hidden />

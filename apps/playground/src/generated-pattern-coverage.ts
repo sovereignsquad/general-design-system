@@ -123,6 +123,7 @@ export const provenPatternIds: readonly string[] = [
   "shell-contracts",
   "sidebar-navigation",
   "simple-data-tables",
+  "site-search",
   "small-screen-priority",
   "social-auth-buttons",
   "stable-shell",

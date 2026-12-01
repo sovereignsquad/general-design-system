@@ -48,6 +48,21 @@ describe('GdsSiteSearch', () => {
     expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'p-tables' }));
   });
 
+  it('lists groups in groupOrder and moves through them in the order shown', async () => {
+    const onNavigate = vi.fn();
+    renderWithGds(
+      <GdsSiteSearch opened onClose={() => {}} items={items} onNavigate={onNavigate} groupOrder={['Patterns', 'Components']} />,
+    );
+    await userEvent.type(await screen.findByRole('combobox'), 'table');
+    expect(screen.getAllByRole('option').map((option) => option.getAttribute('data-gds-search-href'))).toEqual([
+      '/patterns/data#entry-tables',
+      '/patterns/data#entry-admin-data-table',
+    ]);
+    expect(screen.getAllByRole('option')[0]).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{Enter}');
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'p-tables' }));
+  });
+
   it('tells the reader when nothing matches and while the index loads', async () => {
     const { rerender } = renderWithGds(<GdsSiteSearch opened onClose={() => {}} items={undefined} onNavigate={() => {}} />);
     expect(await screen.findByText('Loading the search index…')).toBeInTheDocument();
@@ -64,5 +79,14 @@ describe('GdsSearchButton', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Search the site (Ctrl+K)' }));
     await userEvent.keyboard('{Control>}k{/Control}');
     expect(onOpen).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves Ctrl+K alone when shortcut is false', async () => {
+    const onOpen = vi.fn();
+    renderWithGds(<GdsSearchButton onOpen={onOpen} shortcut={false} />);
+    await userEvent.keyboard('{Control>}k{/Control}');
+    expect(onOpen).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Search the site' }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
   });
 });

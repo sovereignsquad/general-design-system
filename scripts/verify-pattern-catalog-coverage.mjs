@@ -31,6 +31,7 @@ const ssotTitleToId = {
   'Reference Theme Explorer': 'reference-theme-explorer',
   'Reference Site Shell': 'reference-site-shell',
   'Docs Shell': 'docs-shell',
+  'Site Search': 'site-search',
   'Public Shells': 'public-shells',
   'Public Nav': 'public-nav',
   'Auth Shells': 'auth-shells',

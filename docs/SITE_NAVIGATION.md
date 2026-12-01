@@ -42,7 +42,9 @@ Props: `pathname`, `hash`, `locationKey`, `navigationType` (`'POP' | 'PUSH' | 'R
 
 ## GdsSiteSearch and GdsSearchButton
 
-`GdsSearchButton` is a 44px header button that calls `onOpen`, also on Ctrl+K / Cmd+K.
+`GdsSearchButton` is a 44px header button that calls `onOpen`, also on Ctrl+K / Cmd+K. Pass
+`shortcut={false}` when another search on the page owns the shortcut; its label then drops the
+"(Ctrl+K)" hint.
 `GdsSiteSearch` is the dialog: a combobox input over a grouped listbox. Arrow keys move
 through the results, Enter or a click opens one, and Escape closes the dialog.
 
@@ -66,7 +68,10 @@ function Search({ navigate }: { navigate: (href: string) => void }) {
 }
 ```
 
-`items` is `undefined` while the index loads; the dialog says so. Each `GdsSearchItem` has
+`items` is `undefined` while the index loads; the dialog says so. Results are shown in groups;
+`groupOrder` (for example `['Pages', 'Patterns', 'Components']`) lists those groups first, in
+that order, and the rest follow in the order of their best result. Arrow keys and Enter follow
+the order shown. Each `GdsSearchItem` has
 `id`, `title`, `href`, and optional `group`, `description` and `keywords` (synonyms and old
 names).
 

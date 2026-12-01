@@ -777,6 +777,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:site-search",
+    "title": "Site Search",
+    "href": "/patterns/public#entry-site-search",
+    "group": "Patterns",
+    "description": "Header search for a docs or product site: a button (and Ctrl+K) opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results.",
+    "keywords": [
+      "Public Shells & Docs"
+    ]
+  },
+  {
     "id": "pattern:reference-section",
     "title": "Reference Section",
     "href": "/patterns/public#entry-reference-section",
@@ -2513,6 +2523,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsCalendarIcon",
+    "title": "GdsCalendarIcon",
+    "href": "/components",
+    "group": "Components",
+    "description": "Listed on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsChart",
     "title": "GdsChart",
     "href": "/patterns/data#entry-reporting-contracts",
@@ -3224,6 +3242,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsSearchButton",
+    "title": "GdsSearchButton",
+    "href": "/patterns/public#entry-site-search",
+    "group": "Components",
+    "description": "Site Search · Public Shells & Docs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsSegmentedControl",
     "title": "GdsSegmentedControl",
     "href": "/patterns/operations#entry-forms",
@@ -3279,6 +3305,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/feedback#entry-drawers",
     "group": "Components",
     "description": "Drawers · Overlays & Feedback",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSiteSearch",
+    "title": "GdsSiteSearch",
+    "href": "/patterns/public#entry-site-search",
+    "group": "Components",
+    "description": "Site Search · Public Shells & Docs",
     "keywords": []
   },
   {

@@ -61,7 +61,8 @@ const LINKS_EXPRESSION = `(() => [...document.querySelectorAll('a[href]')]
     href: a.getAttribute('href'),
     resolved: a.href,
     inNav: Boolean(a.closest('nav')),
-    inPreview: Boolean(a.closest('[data-gds-bounded-preview-surface]')),
+    inDemo: Boolean(a.closest('[data-gds-bounded-preview-surface], [id^="entry-"]')),
+    targetHere: Boolean(a.hash && document.getElementById(decodeURIComponent(a.hash.slice(1)))),
   }))
   .filter((l) => { try { return new URL(l.resolved).origin === location.origin; } catch { return false; } }))()`;
 
@@ -79,11 +80,26 @@ async function open(client, path) {
   return ready;
 }
 
-// Waits for the app to settle on a location after an in-page navigation.
-async function settle(client) {
-  await wait(150);
+// Waits for an in-page navigation away from `fromHref` to commit (routes load lazily), then
+// for the page to render.
+async function settle(client, fromHref) {
+  if (fromHref) {
+    // A plain link loads a new document, which ends the evaluation; that counts as moved.
+    const moved = await evaluate(client, `new Promise((resolve) => {
+      const deadline = Date.now() + 8000;
+      const poll = () => {
+        if (location.href !== ${JSON.stringify(fromHref)}) resolve(true);
+        else if (Date.now() > deadline) resolve(false);
+        else setTimeout(poll, 25);
+      };
+      poll();
+    })`).catch((error) => (/navigated|closed|context/i.test(error.message) ? true : Promise.reject(error)));
+    if (!moved) throw new Error(`location stayed on ${fromHref}`);
+  }
+  await wait(300);
   return waitForReady(client);
 }
+const here = (client) => evaluate(client, 'location.href');
 
 try {
   const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
@@ -136,9 +152,10 @@ try {
       }
       if (!destinations.has(path)) destinations.set(path, { from: route, fragments: new Map() });
       const fragment = decodeURIComponent(url.hash.slice(1));
-      // A same-page #fragment inside a bounded demo preview is a destination in the demo's
-      // fictional app, not site navigation (#1021).
-      if (fragment && link.inPreview && path === route) {
+      // A same-page #fragment inside a pattern entry or demo preview whose target is missing is
+      // a destination in the demo's fictional app, not site navigation (#1021). Fragments that
+      // exist, and every fragment pointing at another page, are still checked.
+      if (fragment && link.inDemo && path === route && !link.targetHere) {
         stats.previewFragments += 1;
         continue;
       }
@@ -183,20 +200,23 @@ try {
   await journey('a new page starts at the top', async () => {
     await evaluate(client, 'window.scrollTo(0, 1500)');
     await wait(300);
+    const from = await here(client);
     if (!(await clickLink(`nav a[href="${basePath}/install"]`))) return 'no navigation link to /install';
-    await settle(client);
+    await settle(client, from);
     const y = await evaluate(client, 'Math.round(window.scrollY)');
     return y === 0 ? null : `/install opened at ${y}px`;
   });
   await journey('Back returns to the position the page was left at', async () => {
+    const from = await here(client);
     await evaluate(client, 'history.back()');
-    await settle(client);
+    await settle(client, from);
     await wait(500);
     const state = await evaluate(client, '({ path: location.pathname, y: Math.round(window.scrollY) })');
     if (sitePath(state.path) !== '/components') return `Back landed on ${state.path}`;
     return Math.abs(state.y - 1500) <= 2 ? null : `Back restored ${state.y}px, expected 1500px`;
   });
   await journey('a #fragment link scrolls to its target and focuses it', async () => {
+    const from = await here(client);
     const href = await evaluate(client, `(() => {
       const a = [...document.querySelectorAll('a[href*="#entry-"]')].find((l) => new URL(l.href).pathname !== location.pathname);
       if (!a) return null;
@@ -204,7 +224,7 @@ try {
       return a.getAttribute('href');
     })()`);
     if (!href) return 'no cross-page #entry- link on /components';
-    await settle(client);
+    await settle(client, from);
     await wait(600);
     const id = decodeURIComponent(new URL(href, baseUrl).hash.slice(1));
     const state = await evaluate(client, `(() => {
@@ -255,12 +275,17 @@ try {
     }
     const index = top.indexOf(expected);
     for (let i = 0; i < index; i += 1) {
-      await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
+      await client.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
       await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
     }
+    const from = await here(client);
     await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-    await settle(client);
+    try {
+      await settle(client, from);
+    } catch {
+      // Landing on the page already open leaves the location unchanged; the check below reports it.
+    }
     await wait(600);
     const landed = await evaluate(client, `({ path: location.pathname + location.hash, dialog: Boolean(document.querySelector('[role="dialog"] input[role="combobox"]')) })`);
     const want = `${basePath}${expected}`;

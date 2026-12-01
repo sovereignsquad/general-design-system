@@ -536,6 +536,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'DocsShell',
   },
   {
+    id: 'site-search',
+    title: 'Site Search',
+    docSection: 'Core Component Contracts',
+    family: 'public',
+    section: 'Public Shells & Docs',
+    summary: 'Header search for a docs or product site: a button (and Ctrl+K) opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsSiteSearch, GdsSearchButton',
+  },
+  {
     id: 'reference-section',
     title: 'Reference Section',
     docSection: 'Core Component Contracts',
