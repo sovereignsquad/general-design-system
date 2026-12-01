@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Dependency advisories resolved (#1020)
+
+- `react-router` raised to `^8.5.3` (GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5); `cross-spawn` updated to `7.1.2` within eslint's range (GHSA-ghv9-86vm-4v8m). `npm audit --omit=dev` reports none.
+
 ### Review dates that passed on 2026-12-01 re-examined (#1016)
 
 - `verify:release` failed on every branch from 2026-12-01, when 33 allowlist and exemption entries reached their `reviewBy` date. Each one was checked against the current code and issue state.

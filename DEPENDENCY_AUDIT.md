@@ -48,6 +48,11 @@ Owner: GDS platform. Review cadence: re-run `npm run audit:dependencies` and
 re-triage this table at least once per minor release, or sooner if a
 deprecation notice appears (`staleness.deprecatedPackages` non-empty).
 
+## Resolved 2026-12-01 (#1020)
+
+- `react-router` GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5 (production, the playground's router): root and playground ranges raised to `^8.5.3`, which adds the `@remix-run/route-pattern` dependency.
+- `cross-spawn` GHSA-ghv9-86vm-4v8m (production, through `@sovereignsquad/gds-eslint-config` → `eslint@10`): updated within eslint's `^7.0.6` range to `7.1.2`.
+
 ## Resolved 2026-11-13 (#963)
 
 - `minimatch` GHSA-g3hv-75wg-m249 (production, through `@sovereignsquad/gds-eslint-config` → `eslint@10` → `@eslint/config-array`): root override `minimatch` `11.0.8`. The latest `eslint` (10.14.0) and `@eslint/config-array` (0.23.5) still declare `^10`; lint and the `gds-eslint-config` tests pass on 11.0.8.
