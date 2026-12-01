@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Review dates that passed on 2026-12-01 re-examined (#1016)
+
+- `verify:release` failed on every branch from 2026-12-01, when 33 allowlist and exemption entries reached their `reviewBy` date. Each one was checked against the current code and issue state.
+- `verify:boundary`, `verify:a11y-package` and `verify:token-contrast-scoring` now have mutants: a vendor class added to `styles.css`, a gds-a11y peer dependency made required, and a preset's meta text dropped below 4.5:1. Each is detected. Their exemptions and the unused `NEEDS_REBUILD_AWARE_MUTANT` list are removed.
+- The eleven runtime and packed-install gates stay exempt, because a mutant needs a playground build and a browser run, not only a package rebuild. #1017 adds them.
+- Token reachability entries that cited closed issues now name the open consumer: #702, #703, #707, #712, and #1019 for `GdsSheet`'s top radius. The two unused motion-scale steps stay as published API.
+- Five off-scale spacing and radius literals stay allowlisted until the design decision in #1018.
+
 ### AI attribution is off at the source and removed on arrival (#1007)
 
 - `.claude/settings.json` sets `attribution.commit` and `attribution.pr` to empty and `attribution.sessionUrl` to false, so Claude Code sessions on this repository add no `Co-Authored-By` trailer, "Generated with" line or session link. The explicit keys work on every Claude Code version; `"attribution": false` needs v2.1.281 or later.

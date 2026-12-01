@@ -62,12 +62,12 @@ export const SHAPE_ALLOWLIST = {
       + 'Migrating it changes the rendered geometry of the Theme Lab by 2px, so it is a design '
       + 'review rather than a mechanical substitution — issue 555 §5 requires zero visual '
       + 'regression, and quietly reshaping the page that demonstrates theming is the worst '
-      + 'place to take one.',
-    reviewBy: '2026-12-01',
+      + 'place to take one. Decision tracked by issue 1018.',
+    reviewBy: '2027-03-01',
   },
   "packages/gds-core/src/ReferenceThemeExplorer.tsx::borderRadius: 12,": {
     category: 'debt',
-    reason: 'Theme Lab colour-swatch chrome at 12px, between md (8px) and lg (16px). Same reasoning as the 18px entry above: a visible change, so a decision rather than a sweep.',
-    reviewBy: '2026-12-01',
+    reason: 'Theme Lab colour-swatch chrome at 12px, between md (8px) and lg (16px). Same reasoning as the 18px entry above: a visible change, so a decision rather than a sweep. Issue 1018.',
+    reviewBy: '2027-03-01',
   },
 };

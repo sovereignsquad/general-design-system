@@ -38,24 +38,20 @@ export const EXEMPTIONS = {
   'audit:board': { reason: 'Soft-warns by design when the GitHub API is unreachable, so it cannot be relied on to fail deterministically in a sandbox.', reviewBy: '2027-02-01' },
   'verify:mantine': { reason: 'Compatibility smoke across Mantine 7/8/9 x React 18/19; mutating it would test Mantine, not GDS.', reviewBy: '2027-08-01' },
   // Runtime gates need a built playground and a browser.
-  'verify:forced-colors-runtime': { reason: 'Browser-driven; needs the rebuild-aware harness pattern from issue 579. Tracked, not waived.', reviewBy: '2026-12-01' },
-  'verify:theme-trust-runtime': { reason: 'Browser-driven; see above.', reviewBy: '2026-12-01' },
-  'verify:input-zoom-guard-runtime': { reason: 'Browser-driven; see above.', reviewBy: '2026-12-01' },
-  'verify:kanban-drag-accessibility-runtime': { reason: 'Browser-driven; see above.', reviewBy: '2026-12-01' },
+  'verify:forced-colors-runtime': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:theme-trust-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:input-zoom-guard-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:kanban-drag-accessibility-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
   // Browser-driven. Negative control was observed live (344 uncomputable pairs, then 26 below 4.5:1) rather than planted.
-  'verify:card-surface-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. Needs the rebuild-aware harness from issue 579, like verify:badge-contrast. Its negative control was observed live: the first run failed on Card painting the body colour over a declared surface (#865) until theme.ts read --gds-vibe-card.', reviewBy: '2026-12-01' },
-  'verify:button-variants-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. Needs the rebuild-aware harness from issue 579, like verify:card-surface-runtime. Its negative control was observed live: 91 failures before the fix (filled, outline and subtle labels below 4.5:1, filled and light sharing a background).', reviewBy: '2026-12-01' },
-  'verify:word-wrap-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. Needs the rebuild-aware harness from issue 579. Its negative control was observed live: 40 mid-word breaks on the deployed site before the overflow-wrap fix (#982).', reviewBy: '2026-12-01' },
-  'verify:rendering-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. Needs the rebuild-aware harness from issue 579. Its negative control was observed live before the #986 fixes: 29 keyboard-unreachable scroll regions at 390px, a dialog title at body weight and size, and mixed h3 styles in one pattern entry.', reviewBy: '2026-12-01' },
-  'verify:button-motion-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. Needs the rebuild-aware harness from issue 579. Its negative control was observed live: run against the deployed site without the onAction demo it fails, against a build with the button keyframes stripped it fails on every declared motion, and against a build with only the click-motion keyframes stripped it fails with 76 findings (#1000).', reviewBy: '2026-12-01' },
-  'verify:next-server-components': { reason: 'Packs the packages and installs a Next.js app from the npm registry; a source mutation is invisible without a rebuild and a fresh install. Its negative control was observed: run against the published 6.11.0 packages it fails at next build with "Attempted to call mergeThemeOverrides() from the server" (#1002).', reviewBy: '2026-12-01' },
+  'verify:card-surface-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: the first run failed on Card painting the body colour over a declared surface (#865) until theme.ts read --gds-vibe-card. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:button-variants-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: 91 failures before the fix (filled, outline and subtle labels below 4.5:1, filled and light sharing a background). Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:word-wrap-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: 40 mid-word breaks on the deployed site before the overflow-wrap fix (#982). Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:rendering-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live before the #986 fixes: 29 keyboard-unreachable scroll regions at 390px, a dialog title at body weight and size, and mixed h3 styles in one pattern entry. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:button-motion-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: run against the deployed site without the onAction demo it fails, against a build with the button keyframes stripped it fails on every declared motion, and against a build with only the click-motion keyframes stripped it fails with 76 findings (#1000). Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:next-server-components': { reason: 'Packs the packages and installs a Next.js app from the npm registry; a source mutation is invisible without a rebuild and a fresh install. Its negative control was observed: run against the published 6.11.0 packages it fails at next build with "Attempted to call mergeThemeOverrides() from the server" (#1002). Tracked by #1017.', reviewBy: '2027-03-01' },
   'verify:commit-authors': { reason: 'Reads git history, which a file mutation cannot change; the identity matcher is unit-tested in scripts/lib/commit-identity.test.mjs. Its negative control was observed: run against the pre-rewrite main (7020286, 1a20fc2) it fails on both commits\' author and committer (#1003).', reviewBy: '2027-05-01' },
-  'verify:badge-contrast': { reason: 'Browser-driven; needs the rebuild-aware harness pattern from issue 579. Its negative control was observed live on real defects (344 uncomputable, then 26 low pairs) rather than planted. Tracked, not waived.', reviewBy: '2026-12-01' },
-  'verify:references': { reason: 'Aggregate of 25 sub-gates; mutants belong on the individual scripts rather than the aggregate. Tracked.', reviewBy: '2026-12-01' },
-  // Read from dist/; a source mutation is invisible without a rebuild.
-  'verify:boundary': { reason: 'Reads dist/; needs a rebuild-aware mutant with a verified anchor. Same solved pattern as verify:theme-tokens.', reviewBy: '2026-12-01' },
-  'verify:a11y-package': { reason: 'Reads dist/; needs a rebuild-aware mutant.', reviewBy: '2026-12-01' },
-  'verify:token-contrast-scoring': { reason: 'Reads dist/; needs a rebuild-aware mutant.', reviewBy: '2026-12-01' },
+  'verify:badge-contrast': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Its negative control was observed live on real defects (344 uncomputable, then 26 low pairs) rather than planted. Tracked by #1017.', reviewBy: '2027-03-01' },
+  'verify:references': { reason: 'Aggregate of 25 sub-gates; mutants belong on the individual scripts, which the aggregate only runs in sequence.', reviewBy: '2027-08-01' },
 };
 
 /**
@@ -195,6 +191,50 @@ export const GATE_MUTANTS = [
         find: "    '--gds-support': supportLight,",
         replace: "    '--gds-support-RENAMED': supportLight,",
         // verify-theme-token-contract imports from packages/gds-theme/dist; needs a rebuild to see a source mutation.
+        requiresBuild: ['@sovereignsquad/gds-theme'],
+      },
+    ],
+  },
+  {
+    npmScript: 'verify:boundary',
+    script: null,
+    mutants: [
+      {
+        id: 'boundary-detects-new-vendor-selector',
+        claim: 'Detects a vendor class selector added to the public stylesheet',
+        // verify-css-boundary reads packages/gds-theme/styles.css directly, so no rebuild is needed.
+        file: 'packages/gds-theme/styles.css',
+        find: ':root {',
+        replace: '.mantine-GdsMutant-root { color: inherit; }\n:root {',
+        once: true,
+      },
+    ],
+  },
+  {
+    npmScript: 'verify:a11y-package',
+    script: null,
+    mutants: [
+      {
+        id: 'a11y-package-detects-required-peer',
+        claim: 'Detects a gds-a11y peer dependency that is no longer optional',
+        file: 'packages/gds-a11y/package.json',
+        find: '"optional": true',
+        replace: '"optional": false',
+        once: true,
+      },
+    ],
+  },
+  {
+    npmScript: 'verify:token-contrast-scoring',
+    script: null,
+    mutants: [
+      {
+        id: 'token-contrast-detects-low-meta-text',
+        claim: 'Detects a preset whose meta text falls below 4.5:1 on its card and page',
+        // The npm script rebuilds gds-theme before scoring; requiresBuild restores dist/ afterwards.
+        file: 'packages/gds-theme/src/presets/skyline.ts',
+        find: "mutedLight: '#5f6d82',",
+        replace: "mutedLight: '#c5ccd6',",
         requiresBuild: ['@sovereignsquad/gds-theme'],
       },
     ],
@@ -893,7 +933,3 @@ export const KNOWN_SURVIVORS = {
   // Empty. New entries need a reason and a review date.
 };
 
-/**
- * Release-chain gates that read from `dist/` and would need a rebuild-aware mutant.
- */
-export const NEEDS_REBUILD_AWARE_MUTANT = ['verify:boundary', 'verify:a11y-package', 'verify:token-contrast-scoring'];

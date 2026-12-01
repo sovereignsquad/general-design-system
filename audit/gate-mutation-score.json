@@ -1,9 +1,9 @@
 {
   "releaseChainGates": 61,
-  "gatesWithMutants": 42,
-  "gatesExempted": 22,
-  "mutantsRun": 63,
-  "killed": 63,
+  "gatesWithMutants": 45,
+  "gatesExempted": 19,
+  "mutantsRun": 66,
+  "killed": 66,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -75,6 +75,27 @@
       "gate": "verify:tokens-dtcg",
       "mutantId": "tokens-dtcg-detects-renamed-semantic-token",
       "claim": "Detects a semantic token disappearing from the published graph",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:boundary",
+      "mutantId": "boundary-detects-new-vendor-selector",
+      "claim": "Detects a vendor class selector added to the public stylesheet",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:a11y-package",
+      "mutantId": "a11y-package-detects-required-peer",
+      "claim": "Detects a gds-a11y peer dependency that is no longer optional",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:token-contrast-scoring",
+      "mutantId": "token-contrast-detects-low-meta-text",
+      "claim": "Detects a preset whose meta text falls below 4.5:1 on its card and page",
       "status": "KILLED",
       "detail": "gate exited 1"
     },

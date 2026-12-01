@@ -324,12 +324,13 @@ export const EXTENSION_POINTS = {
     reason:
       'Published motion scale step. styles.css declares the full duration ramp so the scale is '
       + 'complete and addressable; the `instant` step is not used by any current transition. '
-      + 'Issue #584 governs motion wiring and will either consume it or retire it.',
-    reviewBy: '2026-12-01',
+      + '#584 moved every shipped transition onto the scale without needing it. It stays as part '
+      + 'of the published token API: removing it is a breaking change for consumers that read it.',
+    reviewBy: '2027-08-01',
   },
   '--gds-motion-ease-exit': {
-    reason: 'Published easing-scale step, unused by current transitions. Same disposition as --gds-motion-duration-instant, tracked by #584.',
-    reviewBy: '2026-12-01',
+    reason: 'Published easing-scale step, unused by current transitions. Same disposition as --gds-motion-duration-instant.',
+    reviewBy: '2027-08-01',
   },
 
   // ── Badge roles ──
@@ -362,35 +363,35 @@ export const EXTENSION_POINTS = {
       'Layout axis (issue 698). Sidebar nav-row height token, declared so a brand lane can set it '
       + '(and record the 44px-floor exception it needs) ahead of its real consumer. Issue 698 '
       + 'explicitly scopes SidebarNav adoption out of itself; issue 702 (SidebarNav light-surface '
-      + 'variant) wires it up.',
-    reviewBy: '2026-12-01',
+      + 'variant, open) wires it up.',
+    reviewBy: '2027-03-01',
   },
   '--gds-layout-content-max-width': {
     reason:
       'Layout axis (issue 698). Main-content max-width token; wiring it into DiscoveryShell now '
       + 'would silently constrain every existing consumer\'s content area, an unrequested behavior '
-      + 'change outside issue 698\'s scope. Issue 707 (browse canvas) is the real consumer.',
-    reviewBy: '2026-12-01',
+      + 'change outside issue 698\'s scope. Issue 707 (browse canvas, open) is the real consumer.',
+    reviewBy: '2027-03-01',
   },
   '--gds-layout-list-rail-width': {
     reason:
       'Layout axis (issue 698). List-rail width for the list+map browse split; the split view does '
-      + 'not exist yet. Issue 707 (browse canvas) wires it up.',
-    reviewBy: '2026-12-01',
+      + 'not exist yet. Issue 707 (browse canvas, open) wires it up.',
+    reviewBy: '2027-03-01',
   },
   '--gds-layout-content-bottom-padding': {
     reason:
       'Layout axis (issue 698). Bottom-clearance padding for content stacked above the fixed bottom '
       + 'tab bar; no scrollable content region owns this concern yet. Consumed by whichever page '
-      + 'shell adopts it first (candidate: issue 707\'s browse canvas).',
-    reviewBy: '2026-12-01',
+      + 'shell adopts it first (candidate: issue 707\'s browse canvas, open).',
+    reviewBy: '2027-03-01',
   },
   '--gds-layout-sheet-top-radius': {
     reason:
-      'Layout axis (issue 698). Bottom-sheet top-corner radius; gds-core has no bottom-sheet/drawer '
-      + 'component to consume it yet (verified: zero references to --gds-radius-sheet, the role this '
-      + 'token derives from, anywhere in packages/gds-core/src). Untracked pending a sheet component.',
-    reviewBy: '2026-12-01',
+      'Layout axis (issue 698). Bottom-sheet top-corner radius. GdsSheet (OverlayManager.client.tsx) '
+      + 'is its consumer but renders a bottom Mantine Drawer with square top corners; issue 1019 '
+      + 'wires the token into it.',
+    reviewBy: '2027-03-01',
   },
 
   // ── Reserved ai.* sub-brand accent lane (issue 697) ──
@@ -399,16 +400,16 @@ export const EXTENSION_POINTS = {
       'Reserved sub-brand accent lane (issue 697). Scout AI identity gradient for the your-field '
       + 'preset only; issue 697 explicitly ships the token, its dark sibling, and the reserved-usage '
       + 'gate/contract with no consuming component (no AISearchCard, chat surfaces, AI promo panel, '
-      + 'or BottomTabBar emphasized disc yet) to avoid unreviewed, unrequested UI work. The follow-on '
-      + 'Scout AI component issues in the same delivery are the real consumers.',
-    reviewBy: '2026-12-01',
+      + 'or BottomTabBar emphasized disc yet) to avoid unreviewed, unrequested UI work. Issues 703 '
+      + '(GdsScoutPromoPanel) and 712 (BottomTabBar emphasized tab), both open, are the consumers.',
+    reviewBy: '2027-03-01',
   },
   '--gds-ai-panel': {
     reason:
       'Reserved sub-brand accent lane (issue 697). Scout AI promo-panel navy gradient for the '
       + 'your-field preset only; no AI promo panel component exists yet (issue 697\'s own Non-Goals). '
-      + 'A follow-on Scout AI component issue is the real consumer.',
-    reviewBy: '2026-12-01',
+      + 'Issue 703 (GdsScoutPromoPanel, open) is the consumer.',
+    reviewBy: '2027-03-01',
   },
   '--gds-ai-accent': {
     reason:
@@ -416,8 +417,8 @@ export const EXTENSION_POINTS = {
       + 'only, also the intended focus-ring/featured-ring role (GdsFocusRingSpec.colorRole); wiring '
       + 'either ring is explicitly out of scope for issue 697 (separate issues in this delivery). '
       + 'Measured, not silently unowned: the ai-accent-text-contrast accessibility-floor rule reports '
-      + 'its contrast every run.',
-    reviewBy: '2026-12-01',
+      + 'its contrast every run. Issues 703 and 712 (open) are the consumers.',
+    reviewBy: '2027-03-01',
   },
 
   // ── Elevation roles: sidebar/pin (issue 695) ──
@@ -426,16 +427,17 @@ export const EXTENSION_POINTS = {
       'Elevation axis (issue 695). Role token for a shell sidebar, declared so a brand lane can pin '
       + 'a step or a role-level directional shadow ahead of its real consumer. Issue 695 explicitly '
       + 'scopes shell/sidebar component adoption out of itself; a later delivery step wires this into '
-      + 'the sidebar shell component.',
-    reviewBy: '2026-12-01',
+      + 'the sidebar shell component (issue 702, open).',
+    reviewBy: '2027-03-01',
   },
   '--gds-elevation-pin': {
     reason:
       'Elevation axis (issue 695). Role token for a map pin, declared so a brand lane can pin a step '
       + 'or a role-level shadow ahead of its real consumer. GdsMap.client.tsx currently shadows pins '
       + 'with the step reference var(--gds-elevation-1, ...) directly, not the role; issue 695 '
-      + 'explicitly scopes that rewiring out of itself as follow-on work later in the delivery.',
-    reviewBy: '2026-12-01',
+      + 'explicitly scopes that rewiring out of itself. Still true on 2026-12-01: the pin shadow '
+      + 'reads --gds-elevation-1.',
+    reviewBy: '2027-03-01',
   },
 };
 
