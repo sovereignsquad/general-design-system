@@ -1,0 +1,91 @@
+# Site Navigation: Route Scroll and Site Search
+
+Two `@sovereignsquad/gds-core` client components cover what a browser does not do for a
+single-page app: put the reader in the right place after a route change, and let them find a
+page by name. The GDS reference site uses both; `npm run verify:site-navigation-runtime`
+checks them there in a browser.
+
+## GdsRouteScroll
+
+Renders nothing. Mount it once inside your router with the current location:
+
+```tsx
+import { useLocation, useNavigationType } from 'react-router';
+import { GdsRouteScroll } from '@sovereignsquad/gds-core';
+
+function RouteScroll() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  return (
+    <GdsRouteScroll
+      pathname={location.pathname}
+      hash={location.hash}
+      locationKey={location.key}
+      navigationType={navigationType}
+    />
+  );
+}
+```
+
+| Navigation | Result |
+| --- | --- |
+| A new page (`PUSH`, `REPLACE`) without a hash | Starts at the top. |
+| A location with `#id` | Scrolls the element with that id to the top of the viewport once it renders (up to `waitMs`, default 3000 ms), then moves focus to it (`tabindex="-1"` is added when the element is not focusable). The hash is URI-decoded. |
+| Back / Forward (`POP`) | Returns to the position the entry was left at, once the page is tall enough to reach it (or at `waitMs`). |
+
+While mounted it sets `history.scrollRestoration` to `manual` and restores the previous value
+on unmount. Positions are kept per history entry in `sessionStorage` under `gds-route-scroll`;
+without storage, Back starts at the top.
+
+Props: `pathname`, `hash`, `locationKey`, `navigationType` (`'POP' | 'PUSH' | 'REPLACE'`),
+`waitMs?`.
+
+## GdsSiteSearch and GdsSearchButton
+
+`GdsSearchButton` is a 44px header button that calls `onOpen`, also on Ctrl+K / Cmd+K.
+`GdsSiteSearch` is the dialog: a combobox input over a grouped listbox. Arrow keys move
+through the results, Enter or a click opens one, and Escape closes the dialog.
+
+```tsx
+import { useState } from 'react';
+import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
+
+function Search({ navigate }: { navigate: (href: string) => void }) {
+  const [opened, setOpened] = useState(false);
+  const [items, setItems] = useState<GdsSearchItem[]>();
+  const open = () => {
+    setOpened(true);
+    if (!items) void import('./search-index').then((m) => setItems(m.searchIndex));
+  };
+  return (
+    <>
+      <GdsSearchButton onOpen={open} />
+      <GdsSiteSearch opened={opened} onClose={() => setOpened(false)} items={items} onNavigate={(item) => navigate(item.href)} />
+    </>
+  );
+}
+```
+
+`items` is `undefined` while the index loads; the dialog says so. Each `GdsSearchItem` has
+`id`, `title`, `href`, and optional `group`, `description` and `keywords` (synonyms and old
+names).
+
+`rankGdsSearchItems(items, query, limit = 20)` is the ranking the dialog uses, exported for
+tests and server-side use:
+
+- every word of the query must match a word, or the start of a word, in the title, a keyword
+  or the description;
+- camelCase names count as separate words (`GdsDateInput` matches "date input");
+- case and accents are ignored;
+- a title match outranks a keyword match, which outranks a description match;
+- a title equal to, or starting with, the whole query ranks first.
+
+Messages use the `gds.search.*` keys, shipped in every GDS locale pack.
+
+## On the reference site
+
+`scripts/generate-site-search-index.mjs` builds the site's index from the route registry, the
+pattern registry and the component index. It covers every page, every pattern entry and every
+component, which links to its home entry. Synonyms live in
+`apps/playground/src/site-search-keywords.json`; a synonym naming an unknown route, component
+or pattern fails the generator. The index is loaded only when search first opens.

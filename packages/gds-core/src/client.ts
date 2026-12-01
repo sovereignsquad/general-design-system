@@ -119,6 +119,8 @@ export * from './OverlayManager.client';
 export * from './FeedbackRuntime.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
+export * from './GdsRouteScroll.client';
+export * from './GdsSiteSearch.client';
 export * from './StatsSection';
 export * from './PeriodSelector';
 export * from './EvidencePanel';

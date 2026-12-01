@@ -108,6 +108,28 @@ describe('GdsTour', () => {
     expect(onSkip).toHaveBeenCalledTimes(1);
   });
 
+  it('returns the page to where the reader was when the tour ends', async () => {
+    const scrollTo = vi.fn();
+    const original = window.scrollTo;
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 640 });
+    try {
+      renderWithGds(
+        <GdsTourProvider>
+          <Harness />
+        </GdsTourProvider>,
+      );
+      await userEvent.click(screen.getByText('Alpha'));
+      await screen.findByText('First stop');
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 4727 });
+      await userEvent.click(screen.getByText('Skip'));
+      await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 640, behavior: 'auto' }));
+    } finally {
+      window.scrollTo = original;
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    }
+  });
+
   it('closes on Escape', async () => {
     renderWithGds(
       <GdsTourProvider>

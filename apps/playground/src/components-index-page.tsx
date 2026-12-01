@@ -59,7 +59,7 @@ export function ComponentsIndexPage() {
             id: `${home.family}-${home.section}`,
             title: home.section,
             description: `${home.count} component${home.count === 1 ? '' : 's'} live here.`,
-            href: `/patterns/${home.family}`,
+            href: `/general-design-system/patterns/${home.family}`,
             meta: home.family,
           }))}
         />

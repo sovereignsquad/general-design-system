@@ -234,7 +234,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "section": "Overlays & Feedback"
     },
     "alsoAppearsIn": [
-      "loaders-skeletons"
+      "notifications"
     ]
   },
   {
@@ -326,7 +326,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "ChoiceChip",
     "status": "registered",
     "home": {
-      "id": "buttons",
+      "id": "choice-chips",
       "family": "components",
       "section": "Controls & Inputs"
     },
@@ -622,7 +622,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "FilterChipGroup",
     "status": "registered",
     "home": {
-      "id": "buttons",
+      "id": "choice-chips",
       "family": "components",
       "section": "Controls & Inputs"
     },
@@ -669,7 +669,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "FormErrorSummary",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1041,7 +1041,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsDateInput",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1051,7 +1051,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsDateRangeInput",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1061,7 +1061,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsDateTimeInput",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1388,7 +1388,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsNotificationBell",
     "status": "registered",
     "home": {
-      "id": "loaders-skeletons",
+      "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
     },
@@ -1398,7 +1398,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsNotificationCenter",
     "status": "registered",
     "home": {
-      "id": "loaders-skeletons",
+      "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
     },
@@ -1408,7 +1408,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsNotificationProvider",
     "status": "registered",
     "home": {
-      "id": "loaders-skeletons",
+      "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
     },
@@ -1483,7 +1483,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsRatingScale",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1535,6 +1535,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Layout utility (responsive show/hide) — not a standalone catalog pattern."
   },
   {
+    "name": "GdsRouteScroll",
+    "status": "exempt",
+    "reason": "Renders nothing: applies scroll position on route changes (top on a new page, the #id target, the saved position on Back) for the docs shell; its behaviour is checked by verify:site-navigation-runtime."
+  },
+  {
     "name": "GdsSafeBox",
     "status": "exempt",
     "reason": "Layout primitive (safe-area box) — composed into registered patterns."
@@ -1553,7 +1558,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsSchemaForm",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1563,7 +1568,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsSegmentedControl",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1618,7 +1623,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsSlider",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1698,7 +1703,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsToastViewport",
     "status": "registered",
     "home": {
-      "id": "loaders-skeletons",
+      "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
     },
@@ -1738,7 +1743,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsValidationSummary",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1773,7 +1778,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsWizardStepper",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },
@@ -1818,7 +1823,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "section": "Overlays & Feedback"
     },
     "alsoAppearsIn": [
-      "loaders-skeletons"
+      "notifications"
     ]
   },
   {
@@ -1997,7 +2002,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "NotificationCenter",
     "status": "registered",
     "home": {
-      "id": "loaders-skeletons",
+      "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
     },
@@ -2042,7 +2047,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "PageHeader",
     "status": "registered",
     "home": {
-      "id": "stable-shell",
+      "id": "page-headers",
       "family": "components",
       "section": "Shell & Navigation"
     },
@@ -2197,7 +2202,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "PillBar",
     "status": "registered",
     "home": {
-      "id": "buttons",
+      "id": "choice-chips",
       "family": "components",
       "section": "Controls & Inputs"
     },
@@ -2247,9 +2252,9 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "ProductCard",
     "status": "registered",
     "home": {
-      "id": "icon-buttons",
-      "family": "components",
-      "section": "Controls & Inputs"
+      "id": "product-cards",
+      "family": "public",
+      "section": "Discovery & Listing"
     },
     "alsoAppearsIn": []
   },
@@ -2602,7 +2607,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "SoftChipGroup",
     "status": "registered",
     "home": {
-      "id": "buttons",
+      "id": "choice-chips",
       "family": "components",
       "section": "Controls & Inputs"
     },
@@ -2712,7 +2717,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "ValidatedFieldMessage",
     "status": "registered",
     "home": {
-      "id": "dashboards",
+      "id": "forms",
       "family": "operations",
       "section": "Workflow Guidance"
     },

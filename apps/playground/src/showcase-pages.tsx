@@ -155,7 +155,6 @@ export function LiveProofsPage() {
     >
       <SiteTourLauncher
         tourId="gds-live-proofs"
-        autoStart
         steps={[
           { id: 'live-proofs-families', target: 'live-proofs-families', title: 'Open a live proof family', body: 'Proofs are grouped by purpose — discovery cards, shells, actions/auth, food, playback, analytics. Open the lane you are about to build.', placement: 'bottom' },
           { id: 'live-proofs-howto', target: 'live-proofs-howto', title: 'These are shipped contracts', body: 'Every proof renders the real published primitives — not marketing art or local sandboxes — so each one doubles as a migration target.', placement: 'top' },

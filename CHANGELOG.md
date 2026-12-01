@@ -24,6 +24,25 @@ All notable policy changes to the General Design System are recorded here.
 - Token reachability entries that cited closed issues now name the open consumer: #702, #703, #707, #712, and #1019 for `GdsSheet`'s top radius. The two unused motion-scale steps stay as published API.
 - Five off-scale spacing and radius literals stay allowlisted until the design decision in #1018.
 
+### Finding things on the reference site (#1009, #1010, #1011, #1012, #1013, #1014)
+
+- New in `@sovereignsquad/gds-core`: `GdsRouteScroll`. A new route starts at the top, a `#id` location scrolls to its element once it renders and moves focus to it, and Back/Forward return to the position the page was left at. See [docs/SITE_NAVIGATION.md](docs/SITE_NAVIGATION.md).
+- New in `@sovereignsquad/gds-core`: `GdsSiteSearch`, `GdsSearchButton` and `rankGdsSearchItems`. Ctrl+K / Cmd+K site search with grouped, keyboard-navigable results, ranked by title, then synonyms, then description, with camelCase names read as words. Messages use the new `gds.search.*` keys.
+- `GdsTour`: when a tour ends, the page returns to the scroll position it had when the tour started.
+- Reference site:
+  - A search button in the header finds every page, pattern entry and component by name or by common words ("date picker", "changelog", "modal"). The index is generated from the route, pattern and component registries.
+  - No tour opens on its own any more; every page keeps its "Take the guided tour" button.
+  - The 58 links in the Components A–Z list that pointed outside the site now open the component's home entry. 22 components that the index had placed under the wrong pattern family are listed under their own.
+  - Old URLs keep their `#section` when they redirect.
+  - Releases, Maturity, Use cases and Use with AI are linked from every page under "More".
+- `npm run verify:site-navigation-runtime` (in `verify:release`) checks, in a browser:
+  - every internal link on every route stays under the site base path, lands on a declared route, and has its `#fragment` target;
+  - every route is in the navigation;
+  - a first visit opens no dialog;
+  - the scroll journeys behave as described above;
+  - seven search queries find their destinations.
+- `scripts/generate-component-index.mjs` reads each pattern registry entry on its own, so an entry without `sourceComponent` no longer takes the next entry's components.
+
 ### AI attribution is off at the source and removed on arrival (#1007)
 
 - `.claude/settings.json` sets `attribution.commit` and `attribution.pr` to empty and `attribution.sessionUrl` to false, so Claude Code sessions on this repository add no `Co-Authored-By` trailer, "Generated with" line or session link. The explicit keys work on every Claude Code version; `"attribution": false` needs v2.1.281 or later.

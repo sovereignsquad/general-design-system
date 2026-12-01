@@ -339,7 +339,7 @@ Full rules: https://sovereignsquad.github.io/general-design-system/ai`;
       eyebrow="AI agent integration"
       lead="GDS is designed to be used by AI coding agents and any LLM-powered coding tool. Every component ships TypeScript contracts, a machine-readable entry point (llms.txt), and drop-in repo rules so agents build with the real system automatically."
     >
-      <SiteTourLauncher tourId="gds-ai-page" steps={tourSteps} autoStart />
+      <SiteTourLauncher tourId="gds-ai-page" steps={tourSteps} />
       <GdsBox ref={entryRef} data-gds-tour-target="ai-entry">
       <ReferenceSection
         title="Machine-readable entry point (llms.txt)"
@@ -461,7 +461,6 @@ export function RequestFeaturePage() {
     >
       <SiteTourLauncher
         tourId="gds-request-feature"
-        autoStart
         steps={[
           { id: 'request-form', target: 'request-form', title: 'Submit one focused request', body: 'Fill the intake fields for a single capability. Submitting opens a prefilled email — the shared lane maintainers triage from.', placement: 'bottom' },
           { id: 'request-triage', target: 'request-triage', title: 'How requests are triaged', body: 'Only reusable, accessible, non-product-specific needs become GDS issues. This is the contract for what gets promoted, routed, or rejected.', placement: 'top' },
@@ -687,7 +686,7 @@ export function OverviewPage({
         </>
       )}
     >
-      <SiteTourLauncher tourId="gds-home" steps={homeSteps} autoStart />
+      <SiteTourLauncher tourId="gds-home" steps={homeSteps} />
 
       <GdsBox ref={themesRef} data-gds-tour-target="home-themes">
       <ReferenceSection
@@ -769,7 +768,6 @@ export function CoveragePage() {
     >
       <SiteTourLauncher
         tourId="gds-coverage"
-        autoStart
         steps={[
           { id: 'coverage-summary', target: 'coverage-summary', title: 'See what is shipped', body: 'This status band summarizes how many patterns are live proofs, static references, or still pending — generated from the shared pattern registry.', placement: 'bottom' },
           { id: 'coverage-evidence', target: 'coverage-evidence', title: 'Accessibility evidence', body: 'Every stable pattern publishes keyboard, focus, WCAG, screen-reader, and AT/browser evidence — visible here, not buried in release notes.', placement: 'top' },
@@ -855,7 +853,6 @@ export function ApiReferencePage() {
     <DocsPageShell title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
       <SiteTourLauncher
         tourId="gds-api"
-        autoStart
         steps={[
           { id: 'api-summary', target: 'api-summary', title: 'The public API at a glance', body: 'Every documented export is counted here by lane — live-proof evidence, support contracts, canonical stability, and dependency-governed boundaries.', placement: 'bottom' },
           { id: 'api-table', target: 'api-table', title: 'Search the full export table', body: 'Each row is one public entry with its package, kind, runtime lane, docs status, stability, dependency boundary, and exact import path.', placement: 'top' },
@@ -943,7 +940,6 @@ export function MaturityPage() {
     <DocsPageShell title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
       <SiteTourLauncher
         tourId="gds-maturity"
-        autoStart
         steps={[
           { id: 'maturity-summary', target: 'maturity-summary', title: 'Delivery maturity at a glance', body: 'The recommended capability groups are counted by lane — production-ready contracts, adoption tooling, and operational release contracts.', placement: 'bottom' },
           { id: 'maturity-benefits', target: 'maturity-benefits', title: 'Issue-backed capabilities', body: 'Each capability is traceable to a GitHub issue with its benefit, owning packages, and primary contracts — no unbacked roadmap claims.', placement: 'top' },
@@ -1011,7 +1007,6 @@ export function UseCasesPage() {
     <DocsPageShell title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
       <SiteTourLauncher
         tourId="gds-use-cases"
-        autoStart
         steps={[
           { id: 'use-cases-guide', target: 'use-cases-guide', title: 'Pick the lane by product shape', body: 'Each card states the decision rule and the primary GDS contracts for that product shape, so you adopt the right lane before writing local UI.', placement: 'bottom' },
           { id: 'use-cases-contract', target: 'use-cases-contract', title: 'Confirm the operational contract', body: 'The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.', placement: 'top' },
@@ -1189,7 +1184,6 @@ export function RulebookPage() {
     >
       <SiteTourLauncher
         tourId="gds-governance"
-        autoStart
         steps={[
           { id: 'gov-require', target: 'gov-require', title: 'The non-negotiable rules', body: 'These are the standing rules every change on GDS must satisfy — the zero-tolerance quality gate, issue-driven work, and mandatory docs.', placement: 'bottom' },
           { id: 'gov-evidence', target: 'gov-evidence', title: 'Accessibility is enforced', body: 'Stable patterns must publish structured accessibility evidence; missing or stale records fail release verification.', placement: 'top' },

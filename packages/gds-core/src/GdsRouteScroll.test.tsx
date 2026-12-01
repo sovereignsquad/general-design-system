@@ -1,0 +1,62 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, waitFor } from '@testing-library/react';
+import { GdsRouteScroll } from './GdsRouteScroll.client';
+
+describe('GdsRouteScroll', () => {
+  let scrollTo: ReturnType<typeof vi.fn>;
+  let scrollIntoView: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    scrollTo = vi.fn();
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+    scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView as unknown as typeof Element.prototype.scrollIntoView;
+    window.sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('starts a newly opened page at the top', () => {
+    const { rerender } = render(<GdsRouteScroll pathname="/install" hash="" locationKey="a" navigationType="PUSH" />);
+    scrollTo.mockClear();
+    rerender(<GdsRouteScroll pathname="/foundations" hash="" locationKey="b" navigationType="PUSH" />);
+    expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 0, behavior: 'auto' });
+  });
+
+  it('scrolls to a hash target once it renders and moves focus to it', async () => {
+    render(<GdsRouteScroll pathname="/patterns/data" hash="#entry-admin-data-table" locationKey="a" navigationType="PUSH" waitMs={2000} />);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    const target = document.createElement('section');
+    target.id = 'entry-admin-data-table';
+    document.body.appendChild(target);
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'auto' }));
+    expect(target.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(target);
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('decodes an encoded hash', async () => {
+    const target = document.createElement('div');
+    target.id = 'entry a';
+    document.body.appendChild(target);
+    render(<GdsRouteScroll pathname="/x" hash="#entry%20a" locationKey="a" navigationType="PUSH" />);
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
+  });
+
+  it('returns to the saved position on Back', () => {
+    window.sessionStorage.setItem('gds-route-scroll', JSON.stringify({ first: 1800 }));
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 5000 });
+    render(<GdsRouteScroll pathname="/components" hash="" locationKey="first" navigationType="POP" />);
+    expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 1800, behavior: 'auto' });
+  });
+
+  it('takes over scroll restoration from the browser while mounted', () => {
+    window.history.scrollRestoration = 'auto';
+    const { unmount } = render(<GdsRouteScroll pathname="/" hash="" locationKey="a" navigationType="PUSH" />);
+    expect(window.history.scrollRestoration).toBe('manual');
+    unmount();
+    expect(window.history.scrollRestoration).toBe('auto');
+  });
+});

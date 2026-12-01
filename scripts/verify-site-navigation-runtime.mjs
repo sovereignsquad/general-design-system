@@ -1,0 +1,260 @@
+// Readers can reach and find everything on the reference site, checked in a browser against the
+// built playground:
+//
+// - links: every internal link rendered on every route stays under the site base path, lands on
+//   a declared route, and its #fragment names an element on the landing page;
+// - reach: every declared route (except legacy redirects) is linked from the shell navigation;
+// - first visit: no dialog opens on its own and the page starts at the top;
+// - scroll: a new page starts at the top, Back returns to the position it was left at, and a
+//   #fragment link scrolls to its target and moves focus to it;
+// - search: Ctrl+K opens site search, and each query in SEARCH_EXPECTATIONS returns the expected
+//   destination among its first three results; Enter on a result lands on it.
+
+import {
+  createCdpClient,
+  launchBrowser as launchChromeBrowser,
+  startPreviewServer,
+  wait,
+  waitForReady,
+  evaluate,
+} from './lib/browser-runtime.mjs';
+import { patternRoutes } from './lib/pattern-routes.mjs';
+
+const baseUrl = (process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system').replace(/\/$/, '');
+const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
+const basePath = new URL(baseUrl).pathname.replace(/\/$/, '');
+
+// Query -> an href the first three results must include.
+const SEARCH_EXPECTATIONS = [
+  ['table', '/patterns/data#entry-simple-data-tables'],
+  ['date picker', '/patterns/operations#entry-forms'],
+  ['dialog', '/patterns/feedback#entry-modals'],
+  ['changelog', '/releases'],
+  ['tokens', '/foundations'],
+  ['button', '/components#entry-buttons'],
+  ['map', '/patterns/public#entry-gds-map'],
+];
+
+const routes = patternRoutes();
+if (routes.length === 0) {
+  console.error('No routes declared — refusing to pass vacuously.');
+  process.exit(1);
+}
+const declared = new Set(routes);
+
+const problems = [];
+const stats = { pages: 0, links: 0, targets: 0, journeys: 0, queries: 0 };
+
+const server = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'site-navigation' });
+const browserSession = await launchChromeBrowser({
+  tmpPrefix: 'gds-site-navigation-',
+  portBase: 9400,
+  portRange: 100,
+  windowSize: '1280,900',
+  verificationLabel: 'site-navigation',
+  unrefBrowser: true,
+});
+
+const LINKS_EXPRESSION = `(() => [...document.querySelectorAll('a[href]')]
+  .map((a) => ({ href: a.getAttribute('href'), resolved: a.href, inNav: Boolean(a.closest('nav')) }))
+  .filter((l) => { try { return new URL(l.resolved).origin === location.origin; } catch { return false; } }))()`;
+
+const sitePath = (pathname) => (pathname.startsWith(`${basePath}/`) || pathname === basePath
+  ? pathname.slice(basePath.length) || '/'
+  : null);
+
+async function open(client, path) {
+  await client.send('Page.navigate', { url: `${baseUrl}${path}` });
+  const ready = await waitForReady(client);
+  await wait(300);
+  return ready;
+}
+
+// Waits for the app to settle on a location after an in-page navigation.
+async function settle(client) {
+  await wait(150);
+  return waitForReady(client);
+}
+
+try {
+  const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+  // ── First visit: no dialog, top of page ────────────────────────────────────
+  if (!(await open(client, '/'))) problems.push('/: page did not render readable content.');
+  await wait(1500);
+  const first = await evaluate(client, `({
+    dialogs: [...document.querySelectorAll('[role="dialog"]')].filter((d) => d.getBoundingClientRect().height > 0).length,
+    scrollY: Math.round(window.scrollY),
+  })`);
+  if (first.dialogs > 0) problems.push(`/ first visit: ${first.dialogs} dialog(s) opened without the reader asking.`);
+  if (first.scrollY !== 0) problems.push(`/ first visit: page starts scrolled to ${first.scrollY}px, not the top.`);
+
+  // ── Reach: every declared route is in the shell navigation ─────────────────
+  const navLinks = await evaluate(client, LINKS_EXPRESSION);
+  const navPaths = new Set(navLinks.filter((l) => l.inNav).map((l) => sitePath(new URL(l.resolved).pathname)));
+  for (const route of routes) {
+    if (!navPaths.has(route) && !navPaths.has(`${route}/`)) problems.push(`${route}: not linked from the site navigation.`);
+  }
+
+  // ── Links: collect from every route ────────────────────────────────────────
+  const destinations = new Map(); // site path -> { from: Set, fragments: Map<id, from> }
+  for (const route of routes) {
+    if (!(await open(client, route))) {
+      problems.push(`${route}: page did not render readable content.`);
+      continue;
+    }
+    stats.pages += 1;
+    for (const link of await evaluate(client, LINKS_EXPRESSION)) {
+      stats.links += 1;
+      const url = new URL(link.resolved);
+      const path = sitePath(url.pathname);
+      if (path === null) {
+        problems.push(`${route}: link "${link.href}" leaves the site base path ${basePath}/.`);
+        continue;
+      }
+      if (!destinations.has(path)) destinations.set(path, { from: route, fragments: new Map() });
+      const fragment = decodeURIComponent(url.hash.slice(1));
+      if (fragment && !destinations.get(path).fragments.has(fragment)) destinations.get(path).fragments.set(fragment, route);
+    }
+  }
+
+  for (const [path, { from, fragments }] of destinations) {
+    if (!(await open(client, path))) {
+      problems.push(`${path} (linked from ${from}): page did not render readable content.`);
+      continue;
+    }
+    const landed = sitePath(await evaluate(client, 'location.pathname'));
+    if (!declared.has(landed)) {
+      problems.push(`${path} (linked from ${from}): lands on ${landed}, which is not a declared route.`);
+      continue;
+    }
+    if (fragments.size === 0) continue;
+    const missing = await evaluate(client, `(${JSON.stringify([...fragments.keys()])}).filter((id) => !document.getElementById(id))`);
+    stats.targets += fragments.size;
+    for (const id of missing) problems.push(`${path}#${id} (linked from ${fragments.get(id)}): no element with that id.`);
+  }
+
+  // ── Scroll journeys ─────────────────────────────────────────────────────────
+  const journey = async (label, fn) => {
+    stats.journeys += 1;
+    try {
+      const failure = await fn();
+      if (failure) problems.push(`scroll: ${label}: ${failure}`);
+    } catch (error) {
+      problems.push(`scroll: ${label}: ${error.message}`);
+    }
+  };
+  const clickLink = (selector) => evaluate(client, `(() => {
+    const link = document.querySelector(${JSON.stringify(selector)});
+    if (!link) return false;
+    link.click();
+    return true;
+  })()`);
+
+  await open(client, '/components');
+  await journey('a new page starts at the top', async () => {
+    await evaluate(client, 'window.scrollTo(0, 1500)');
+    await wait(300);
+    if (!(await clickLink(`nav a[href="${basePath}/install"]`))) return 'no navigation link to /install';
+    await settle(client);
+    const y = await evaluate(client, 'Math.round(window.scrollY)');
+    return y === 0 ? null : `/install opened at ${y}px`;
+  });
+  await journey('Back returns to the position the page was left at', async () => {
+    await evaluate(client, 'history.back()');
+    await settle(client);
+    await wait(500);
+    const state = await evaluate(client, '({ path: location.pathname, y: Math.round(window.scrollY) })');
+    if (sitePath(state.path) !== '/components') return `Back landed on ${state.path}`;
+    return Math.abs(state.y - 1500) <= 2 ? null : `Back restored ${state.y}px, expected 1500px`;
+  });
+  await journey('a #fragment link scrolls to its target and focuses it', async () => {
+    const href = await evaluate(client, `(() => {
+      const a = [...document.querySelectorAll('a[href*="#entry-"]')].find((l) => new URL(l.href).pathname !== location.pathname);
+      if (!a) return null;
+      a.click();
+      return a.getAttribute('href');
+    })()`);
+    if (!href) return 'no cross-page #entry- link on /components';
+    await settle(client);
+    await wait(600);
+    const id = decodeURIComponent(new URL(href, location.origin).hash.slice(1));
+    const state = await evaluate(client, `(() => {
+      const target = document.getElementById(${JSON.stringify(id)});
+      return { found: Boolean(target), top: target ? Math.round(target.getBoundingClientRect().top) : null, focused: document.activeElement === target };
+    })()`);
+    if (!state.found) return `${href}: target missing`;
+    if (state.top < -2 || state.top > 200) return `${href}: target sits ${state.top}px from the top of the viewport`;
+    return state.focused ? null : `${href}: focus did not move to the target`;
+  });
+
+  // ── Search ─────────────────────────────────────────────────────────────────
+  await open(client, '/');
+  for (const [query, expected] of SEARCH_EXPECTATIONS) {
+    stats.queries += 1;
+    await evaluate(client, `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    await wait(200);
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'k', code: 'KeyK', modifiers: 2, windowsVirtualKeyCode: 75 });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'k', code: 'KeyK', modifiers: 2, windowsVirtualKeyCode: 75 });
+    const opened = await evaluate(client, `new Promise((resolve) => {
+      const deadline = Date.now() + 4000;
+      const poll = () => {
+        const input = document.querySelector('[data-gds-site-search] input[role="combobox"], [role="dialog"] input[role="combobox"]');
+        if (input && document.querySelector('[role="dialog"]') && !/Loading/.test(document.querySelector('[role="dialog"]').innerText)) resolve(true);
+        else if (Date.now() > deadline) resolve(false);
+        else setTimeout(poll, 50);
+      };
+      poll();
+    })`);
+    if (!opened) {
+      problems.push(`search "${query}": Ctrl+K did not open a loaded search dialog.`);
+      continue;
+    }
+    await evaluate(client, `(() => {
+      const input = document.querySelector('[role="dialog"] input[role="combobox"]');
+      input.focus();
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(input, '');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`);
+    await client.send('Input.insertText', { text: query });
+    await wait(200);
+    const top = await evaluate(client, `[...document.querySelectorAll('[role="dialog"] [role="option"]')].slice(0, 3).map((o) => o.getAttribute('data-gds-search-href'))`);
+    if (!top.includes(expected)) {
+      problems.push(`search "${query}": first results ${JSON.stringify(top)} do not include ${expected}.`);
+      continue;
+    }
+    const index = top.indexOf(expected);
+    for (let i = 0; i < index; i += 1) {
+      await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
+      await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
+    }
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await settle(client);
+    await wait(600);
+    const landed = await evaluate(client, `({ path: location.pathname + location.hash, dialog: Boolean(document.querySelector('[role="dialog"] input[role="combobox"]')) })`);
+    const want = `${basePath}${expected}`;
+    if (decodeURI(landed.path) !== want) problems.push(`search "${query}": Enter landed on ${landed.path}, expected ${want}.`);
+    if (landed.dialog) problems.push(`search "${query}": the dialog stayed open after choosing a result.`);
+  }
+
+  await client.close();
+} finally {
+  await browserSession.close();
+  await server?.kill('SIGTERM');
+}
+
+if (problems.length > 0) {
+  console.error(`Site navigation failed (${problems.length}):`);
+  for (const p of problems) console.error(`- ${p}`);
+  process.exit(1);
+}
+console.log(
+  `Site navigation passed: ${routes.length} routes reachable from the navigation; ${stats.links} links on ${stats.pages} pages `
+  + `resolve to declared routes, with ${stats.targets} #fragment targets present; first visit opens no dialog; `
+  + `${stats.journeys} scroll journeys and ${stats.queries} search queries behave as declared.`,
+);
+process.exit(0);

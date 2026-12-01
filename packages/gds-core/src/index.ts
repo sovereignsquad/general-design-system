@@ -186,6 +186,8 @@ export * from './AccessibilityEvidence';
 export * from './OverlayManager.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
+export * from './GdsRouteScroll.client';
+export * from './GdsSiteSearch.client';
 export * from './GdsI18nRuntime';
 export { resolveGdsLocale, formatGdsNumber, formatGdsCurrency, formatGdsDate, formatGdsRelativeTime, formatGdsPlural, compareGdsLocaleString, sortGdsLocaleStrings, createGdsMissingKeyTracker, resolveGdsMessage, createGdsTextExpansionFixture } from './GdsI18nRuntime.shared';
 export type { GdsI18nRuntimeEventType, GdsI18nRuntimeEvent, GdsFormatOptions, GdsPluralMessage, GdsTextExpansionFixture, GdsMissingKeyTracker, GdsLocaleTextProps } from './GdsI18nRuntime.shared';

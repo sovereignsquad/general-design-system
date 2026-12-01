@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { collectPublicComponents } from './lib/component-census.mjs';
+import { parseRegistryEntries, sourceComponentNames } from './lib/pattern-registry-entries.mjs';
 
 const root = process.cwd();
 const registryPath = resolve(root, 'apps/playground/src/pattern-registry.ts');
@@ -20,14 +21,10 @@ const census = [...collectPublicComponents()].sort((a, b) => a.localeCompare(b))
 
 // component -> the registry entries that claim it as sourceComponent evidence.
 const registrySource = readFileSync(registryPath, 'utf8');
-const entries = [...registrySource.matchAll(
-  /id: '([^']+)',[\s\S]{0,700}?family: '([^']+)',[\s\S]{0,400}?section: '([^']+)',[\s\S]{0,700}?sourceComponent: '([^']+)'/g,
-)];
 const homes = new Map();
-for (const [, id, family, section, source] of entries) {
-  for (const token of source.split(/[\/,\s]+/)) {
-    const name = token.trim();
-    if (!name) continue;
+for (const entry of parseRegistryEntries(registrySource)) {
+  for (const name of sourceComponentNames(entry)) {
+    const { id, family, section } = entry;
     (homes.get(name) ?? homes.set(name, []).get(name)).push({ id, family, section });
   }
 }

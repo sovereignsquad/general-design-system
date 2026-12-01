@@ -1,14 +1,18 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { loadSitePhraseIndex } from './site-phrase-translation';
-import { BrowserRouter as Router, Link, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter as Router, Link, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import {
   GdsProvider,
   useGdsTranslation,
   useGdsThemePresetState,
 } from '@sovereignsquad/gds-theme';
+import type { GdsSearchItem } from '@sovereignsquad/gds-core';
 import { useGdsDomPhraseTranslation,
   DocsHeaderActionSelect,
   DocsShell,
+  GdsRouteScroll,
+  GdsSearchButton,
+  GdsSiteSearch,
   GdsTourProvider,
   ReferenceLocaleNotice,
   SidebarNavItem,
@@ -198,6 +202,7 @@ function PlaygroundContent() {
     setScheme: setSiteThemeScheme,
   } = useGdsThemePresetState({ storageKey: 'gds-reference-theme-selection' });
   const location = useLocation();
+  const navigationType = useNavigationType();
   const routeLocaleIds = getFullCopyLocalesForRoute(location.pathname);
   const routeLocaleOptions = getSiteLocaleOptions(routeLocaleIds);
   const effectiveLocale = hasFullRouteLocalization(location.pathname, locale) ? locale : 'en';
@@ -209,6 +214,10 @@ function PlaygroundContent() {
 
   const primaryRoutes = getPrimaryRoutes();
   const demoRoutes = getSecondaryRoutes('live-proofs');
+  // Every resources page is reachable from every page, release notes first; the live-proof demos
+  // join them while a live proof is open.
+  const resourceRoutes = [...getSecondaryRoutes('resources')].sort((a, b) => Number(b.id === 'releases') - Number(a.id === 'releases'));
+  const secondaryRoutes = location.pathname.startsWith('/live-proofs') ? [...resourceRoutes, ...demoRoutes] : resourceRoutes;
 
   const primaryNavigation = primaryRoutes.map((route) => (
     <SidebarNavItem
@@ -221,18 +230,16 @@ function PlaygroundContent() {
     />
   ));
 
-  const secondaryNavigation = location.pathname.startsWith('/live-proofs')
-    ? demoRoutes.map((route) => (
-        <SidebarNavItem
-          key={route.id}
-          action={route.action}
-          label={getSiteRouteLabel(route.id, getRouteLabel(route), effectiveLocale)}
-          component={Link}
-          to={route.path}
-          active={isRouteActive(location.pathname, route)}
-        />
-      ))
-    : undefined;
+  const secondaryNavigation = secondaryRoutes.map((route) => (
+    <SidebarNavItem
+      key={route.id}
+      action={route.action}
+      label={getSiteRouteLabel(route.id, getRouteLabel(route), effectiveLocale)}
+      component={Link}
+      to={route.path}
+      active={isRouteActive(location.pathname, route)}
+    />
+  ));
 
   const headerContext = getSiteHeaderContext(location.pathname, effectiveLocale);
 
@@ -244,8 +251,19 @@ function PlaygroundContent() {
     routeKey: location.pathname,
   });
 
+  const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchIndex, setSearchIndex] = useState<GdsSearchItem[] | undefined>(undefined);
+  const openSearch = useCallback(() => {
+    setSearchOpen(true);
+    if (!searchIndex) {
+      void import('./generated-site-search-index').then((module) => setSearchIndex(module.siteSearchIndex));
+    }
+  }, [searchIndex]);
+
   const headerActions = (
     <>
+      <GdsSearchButton onOpen={openSearch} />
       <DocsHeaderActionSelect
         label={appShell.localeSelectLabel}
         value={effectiveLocale}
@@ -275,6 +293,18 @@ function PlaygroundContent() {
       forceColorScheme={siteThemeSelection.colorScheme === 'auto' ? undefined : siteThemeSelection.colorScheme}
     >
       <GdsTourProvider>
+      <GdsRouteScroll
+        pathname={location.pathname}
+        hash={location.hash}
+        locationKey={location.key}
+        navigationType={navigationType}
+      />
+      <GdsSiteSearch
+        opened={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        items={searchIndex}
+        onNavigate={(item) => navigate(item.href)}
+      />
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}
         primaryNavigation={primaryNavigation}
@@ -344,7 +374,7 @@ function PlaygroundContent() {
             <Route
               key={redirect.legacyPath}
               path={redirect.legacyPath}
-              element={<Navigate to={redirect.to} replace />}
+              element={<LegacyRedirect to={redirect.to} />}
             />
           ))}
         </Routes>
@@ -352,6 +382,12 @@ function PlaygroundContent() {
       </GdsTourProvider>
     </GdsProvider>
   );
+}
+
+// Keeps the query and #fragment, so an old deep link still lands on its section.
+function LegacyRedirect({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
 export default function App() {

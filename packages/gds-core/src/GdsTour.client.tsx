@@ -218,6 +218,8 @@ export function GdsTourProvider({ children }: GdsTourProviderProps) {
 
   const optionsRef = useRef<GdsTourStartOptions>({});
   const invokerRef = useRef<HTMLElement | null>(null);
+  // Scroll position when the tour started; restored when it ends.
+  const originScrollRef = useRef<{ x: number; y: number } | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const targetElRef = useRef<HTMLElement | null>(null);
 
@@ -246,11 +248,14 @@ export function GdsTourProvider({ children }: GdsTourProviderProps) {
       if (nextStatus === 'finished') opts.onFinish?.();
       if (nextStatus === 'skipped') opts.onSkip?.();
       opts.onStop?.(reason);
-      // Return focus to whatever opened the tour.
+      // Return focus to whatever opened the tour, and the page to where the reader was.
       const invoker = invokerRef.current;
-      if (invoker && typeof invoker.focus === 'function') {
-        window.setTimeout(() => invoker.focus(), 0);
-      }
+      const origin = originScrollRef.current;
+      originScrollRef.current = null;
+      window.setTimeout(() => {
+        if (invoker && typeof invoker.focus === 'function') invoker.focus({ preventScroll: true });
+        if (origin && typeof window.scrollTo === 'function') window.scrollTo({ left: origin.x, top: origin.y, behavior: 'auto' });
+      }, 0);
     },
     [clearActiveTargetAttr, tourId],
   );
@@ -264,6 +269,7 @@ export function GdsTourProvider({ children }: GdsTourProviderProps) {
       if (!tourSteps.length) return;
       optionsRef.current = options;
       invokerRef.current = (typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null);
+      originScrollRef.current = typeof window !== 'undefined' ? { x: window.scrollX, y: window.scrollY } : null;
       setTourId(id);
       setSteps(tourSteps);
       setIndex(Math.max(0, Math.min(options.startAt ?? 0, tourSteps.length - 1)));
