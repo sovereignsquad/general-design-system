@@ -1,9 +1,9 @@
 {
-  "releaseChainGates": 62,
-  "gatesWithMutants": 45,
+  "releaseChainGates": 63,
+  "gatesWithMutants": 46,
   "gatesExempted": 20,
-  "mutantsRun": 66,
-  "killed": 66,
+  "mutantsRun": 69,
+  "killed": 69,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -75,6 +75,27 @@
       "gate": "verify:tokens-dtcg",
       "mutantId": "tokens-dtcg-detects-renamed-semantic-token",
       "claim": "Detects a semantic token disappearing from the published graph",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-stale-release-in-copy",
+      "claim": "Detects site copy that names a GDS release other than the current one",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-unexported-import-in-example",
+      "claim": "Detects a code example importing a name its GDS entry does not export",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-drifted-licence",
+      "claim": "Detects a site-facts module that no longer matches the published manifest",
       "status": "KILLED",
       "detail": "gate exited 1"
     },

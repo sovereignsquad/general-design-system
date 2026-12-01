@@ -81,7 +81,7 @@ Projects must actively enforce the Mantine-only policy to prevent design-system 
 The public feature-request lane is:
 
 - `https://sovereignsquad.github.io/general-design-system/request-feature`
-- `mailto:moldovancsaba+general.design.system@gmail.com`
+- `mailto:gds@moldovancsaba.com` (secondary; GitHub issue forms in `.github/ISSUE_TEMPLATE/` come first)
 
 Maintainers should classify each request as one of:
 

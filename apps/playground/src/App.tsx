@@ -30,6 +30,7 @@ import {
   isRouteActive,
 } from './site-routes';
 import { getFullCopyLocalesForRoute, hasFullRouteLocalization } from './locale-coverage';
+import { SiteFooter } from './site-footer';
 import {
   getAppShellCopy,
   getSiteHeaderContext,
@@ -314,6 +315,7 @@ function PlaygroundContent() {
         actions={headerActions}
         mobileNavigationMode="drawer"
         contentWidth="full"
+        pageFooter={<SiteFooter />}
       >
         {locale !== effectiveLocale ? (
           <ReferenceLocaleNotice

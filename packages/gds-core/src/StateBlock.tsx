@@ -84,6 +84,7 @@ export function StateBlock({
 
   return (
     <Stack
+      data-gds-state-block={variant}
       align={headingAlign}
       justify={presentation === 'inline' ? 'center' : undefined}
       gap="md"

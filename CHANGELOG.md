@@ -4,6 +4,28 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Evaluators and developers get their answers (#1025–#1031, #1041)
+
+- **Licence and package metadata.** All seven published packages declared no licence, and npm showed them as unlicensed. Each now declares `"license": "MIT"` and ships a copy of the root `LICENSE`, plus the same `homepage`, `bugs` (issues URL and gds@moldovancsaba.com) and `repository` as the umbrella. `verify:package-readmes` checks all of this.
+- **Supported versions on Install.** A table generated from the published umbrella's peer ranges and the exact versions the consumer gates install: Mantine 7, 8 and 9 with React 18 and 19, and a Next.js 16 App Router consumer with Server Components. It also shows the CI Node version. The tested versions live in `scripts/lib/tested-versions.mjs`, which the gates and the site read. The peer install command is generated from the same ranges.
+- **A consumer-only Install page.**
+  - It leads with the install command, and the GitHub Packages mirror goes last.
+  - The setup section says once that `styles.css` already includes Mantine's stylesheets, and shows a complete `app/layout.tsx`, `app/providers.tsx` and Server Component `app/page.tsx`, plus `dates.css` for date components.
+  - New sections cover Server Components (with the function-prop rule and a client-component example) and when `gds-adoption.json` is needed and where it goes.
+  - Release bundles, repository verification and the adopter message moved to Governance.
+- **One answer for import paths.** The API reference now reads each export's runtime label from the built packages: universal when the `/server` entry exports it, types when only the declaration files do. Before, the label was guessed from the name. A new "Import from" column names the `@sovereignsquad/gds` entry that re-exports each export, and the umbrella card counts its 783 re-exported runtime exports instead of 0. 23 documented names that no public entry exports are listed as internal (#1041).
+- **A footer on every page.** `DocsShell` gains `pageFooter`: a site footer rendered after the page content, in the document flow. The existing `footer` prop is a fixed 68px bottom bar for mobile tab bars. The reference site's footer links Install, GitHub, npm, Releases, Issues, "Report a bug" and the support address, and shows the licence and version read from the published manifest.
+- `StateBlock` marks its root with `data-gds-state-block="<variant>"`, and the `DocsShell` content area with `data-gds-docs-shell-content`. The browser gates' readiness check now waits for the route's own content: a loading `StateBlock` in the content area (the route's Suspense fallback) or the page footer alone no longer counts as a rendered page.
+- **Support without a personal inbox.** Request a feature leads with GitHub issue forms: feature, bug and documentation question (`.github/ISSUE_TEMPLATE/`). The email fallback goes to gds@moldovancsaba.com.
+- **No stale versions in copy.**
+  - 46 hard-coded "6.4.0" strings in the localized Install, Governance and Themes copy now read the live version.
+  - The "npm line" metric showed 3.0.0.
+  - The release-notes demo showed an invented release and now renders the latest real one.
+- **`npm run verify:site-facts`** (in `verify:release`) fails on any of these:
+  - generated site facts or export surface out of date;
+  - site copy naming another GDS release;
+  - an import in a site code example or a pattern Usage snippet that the built packages do not export.
+
 ### Dependency advisory resolved (#1024)
 
 - `ws` updated to `8.23.1` within jsdom's range (GHSA-37g9-w4hg-h9qr, dev-only). `npm audit` reports none.

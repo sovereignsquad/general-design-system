@@ -47,7 +47,6 @@ export const SITE_PHRASE_CORRECTIONS = {
     Negative: '负面',
     Oldest: '最早',
     Online: '在线',
-    Package: '软件包',
     Packages: '软件包',
     Paid: '付费',
     Pattern: '模式',

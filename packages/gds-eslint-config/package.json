@@ -2,6 +2,12 @@
   "name": "@sovereignsquad/gds-eslint-config",
   "version": "6.12.0",
   "description": "ESLint flat-config rules for apps built on GDS.",
+  "license": "MIT",
+  "homepage": "https://sovereignsquad.github.io/general-design-system/",
+  "bugs": {
+    "url": "https://github.com/sovereignsquad/general-design-system/issues",
+    "email": "gds@moldovancsaba.com"
+  },
   "type": "module",
   "main": "./index.js",
   "exports": {

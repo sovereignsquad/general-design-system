@@ -43,6 +43,7 @@ import {
   GdsLayoutTemplatePreview,
   useGdsBrowseSelection,
 } from '@sovereignsquad/gds-core';
+import { targetGdsVersion } from './site-copy';
 import type { AsyncSurfaceState } from '@sovereignsquad/gds-core';
 import { DataTable, PageHeader, ResponsiveDataView } from '@sovereignsquad/gds-admin';
 import { patternRegistry } from './pattern-registry';
@@ -53,7 +54,7 @@ const catalogEntryCount = patternRegistry.length;
 function DemoFooter() {
   return (
     <BodyText>
-      Need something missing? <GdsInlineLink href="mailto:moldovancsaba+general.design.system@gmail.com">Request a feature</GdsInlineLink>.
+      Need something missing? <GdsInlineLink href="/general-design-system/request-feature">Request a feature</GdsInlineLink>.
     </BodyText>
   );
 }
@@ -778,7 +779,7 @@ export function AnalyticsPage() {
         <ConsumerDashboardGrid columns={3}>
           <MetricCard label="Catalog coverage" value={`${catalogEntryCount} entries`} description="Pattern inventory shown on the public site." />
           <ProgressCard label="Reference-site conversion" value="Strict consumer" progress={100} progressLabel="Current state" />
-          <MetricCard label="npm line" value="3.0.0" description="Public package and docs release line." />
+          <MetricCard label="npm line" value={targetGdsVersion} description="Public package and docs release line." />
         </ConsumerDashboardGrid>
       </ReferenceSection>
 

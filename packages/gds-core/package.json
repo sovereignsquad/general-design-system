@@ -2,6 +2,12 @@
   "name": "@sovereignsquad/gds-core",
   "version": "6.12.0",
   "description": "GDS layouts, cards, shells, forms, tables, overlays, charts, page templates, access gates and i18n.",
+  "license": "MIT",
+  "homepage": "https://sovereignsquad.github.io/general-design-system/",
+  "bugs": {
+    "url": "https://github.com/sovereignsquad/general-design-system/issues",
+    "email": "gds@moldovancsaba.com"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

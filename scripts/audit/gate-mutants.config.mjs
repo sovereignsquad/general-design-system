@@ -197,6 +197,33 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:site-facts',
+    script: null,
+    mutants: [
+      {
+        id: 'site-facts-detects-stale-release-in-copy',
+        claim: 'Detects site copy that names a GDS release other than the current one',
+        file: 'apps/playground/src/showcase-pages.tsx',
+        find: '<MetricCard label="npm line" value={targetGdsVersion}',
+        replace: '<MetricCard label="npm line" value="6.4.0"',
+      },
+      {
+        id: 'site-facts-detects-unexported-import-in-example',
+        claim: 'Detects a code example importing a name its GDS entry does not export',
+        file: 'apps/playground/src/info-pages.tsx',
+        find: "import { PageHeader, SimpleDataTable } from '@sovereignsquad/gds/server';",
+        replace: "import { PageHeader, SimpleDataTable, NotAnExport } from '@sovereignsquad/gds/server';",
+      },
+      {
+        id: 'site-facts-detects-drifted-licence',
+        claim: 'Detects a site-facts module that no longer matches the published manifest',
+        file: 'packages/gds/package.json',
+        find: '"email": "gds@moldovancsaba.com"',
+        replace: '"email": "someone-else@example.com"',
+      },
+    ],
+  },
+  {
     npmScript: 'verify:boundary',
     script: null,
     mutants: [

@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { MANTINE_CONSUMER_MATRICES } from './lib/tested-versions.mjs';
 
 const root = process.cwd();
 const version = execFileSync('cat', ['VERSION'], { cwd: root, encoding: 'utf8' }).trim();
@@ -13,29 +14,7 @@ mkdirSync(packsDir, { recursive: true });
 mkdirSync(appDir, { recursive: true });
 
 const workspaces = ['@sovereignsquad/gds-theme', '@sovereignsquad/gds-core', '@sovereignsquad/gds-admin', '@sovereignsquad/gds'];
-const matrices = [
-  {
-    label: 'Mantine 7 / React 18',
-    mantineVersion: '7.17.8',
-    reactVersion: '18.3.1',
-    reactTypesVersion: '18.3.31',
-    reactDomTypesVersion: '18.3.7',
-  },
-  {
-    label: 'Mantine 8 / React 19',
-    mantineVersion: '8.3.6',
-    reactVersion: '19.2.0',
-    reactTypesVersion: '19.2.2',
-    reactDomTypesVersion: '19.2.2',
-  },
-  {
-    label: 'Mantine 9 / React 19',
-    mantineVersion: '9.2.1',
-    reactVersion: '19.2.0',
-    reactTypesVersion: '19.2.2',
-    reactDomTypesVersion: '19.2.2',
-  },
-];
+const matrices = MANTINE_CONSUMER_MATRICES;
 
 for (const workspace of workspaces) {
   execFileSync('npm', ['pack', '--pack-destination', packsDir, '--workspace', workspace], {

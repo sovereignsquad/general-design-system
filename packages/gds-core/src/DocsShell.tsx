@@ -20,7 +20,10 @@ export interface DocsShellProps {
   mobileNavigation?: ReactNode;
   /** Whether mobile navigation collapses inline under the header or opens in a drawer. Defaults to `'drawer'`. */
   mobileNavigationMode?: 'inline-collapse' | 'drawer';
+  /** A fixed bar along the bottom of the viewport (68px tall), such as a mobile tab bar. */
   footer?: ReactNode;
+  /** Site footer shown after the page content on every page, in the document flow (links, licence, version). */
+  pageFooter?: ReactNode;
   children: ReactNode;
   /** Content container width; `'full'` spans the viewport. Defaults to `'full'`. */
   contentWidth?: number | 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -127,6 +130,7 @@ export function DocsShell({
   mobileNavigation,
   mobileNavigationMode = 'drawer',
   footer,
+  pageFooter,
   children,
   contentWidth = 'full',
 }: DocsShellProps) {
@@ -232,8 +236,13 @@ export function DocsShell({
       headerHeight={72}
     >
       {/* The shell's main area already pads; on phones a second inset only costs width. */}
-      <Container size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'md' }} py="lg" w="100%">
+      <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'md' }} py="lg" w="100%">
         {children}
+        {pageFooter ? (
+          <Box data-gds-docs-shell-page-footer mt="xl">
+            {pageFooter}
+          </Box>
+        ) : null}
       </Container>
     </DiscoveryShell>
   );

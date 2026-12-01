@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getPrimaryRoutes, getRouteLabel } from './site-routes';
+import { releaseGroups } from './generated-release-notes';
 import {
   AISearchCard,
   BottomTabBar,
@@ -80,6 +81,7 @@ import {
   DocsCodeBlock,
   DocsCodeDisclosure,
   GdsReleaseNotes,
+  type GdsRelease,
   DocsShell,
   DocsPageShell,
   EditorialCard,
@@ -249,6 +251,28 @@ import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 
 const catalogEntryCount = patternRegistry.length;
+
+// The demo renders the latest real release from CHANGELOG.md, loaded like the Releases page.
+function ReleaseNotesDemo() {
+  const [releases, setReleases] = useState<GdsRelease[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    releaseGroups[0]?.load()
+      .then((loaded) => { if (active) setReleases(loaded.slice(0, 1)); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, []);
+  if (failed) return <StateBlock variant="error" title="Release notes could not be loaded" />;
+  if (!releases) return <StateBlock variant="loading" title="Loading the latest release" />;
+  return (
+    <GdsReleaseNotes
+      headingLevel={3}
+      issueHref={(issue) => `https://github.com/sovereignsquad/general-design-system/issues/${issue}`}
+      releases={releases}
+    />
+  );
+}
 
 // The demo searches this site's own primary pages; the header search covers everything.
 function SiteSearchDemo() {
@@ -3503,29 +3527,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </GdsStack>
       );
     case 'release-notes':
-      return (
-        <GdsReleaseNotes
-          headingLevel={3}
-          issueHref={(issue) => `https://github.com/sovereignsquad/general-design-system/issues/${issue}`}
-          releases={[
-            {
-              version: '2.1.0',
-              date: '2026-03-02',
-              title: 'Saved views',
-              sections: [
-                {
-                  heading: [{ kind: 'text', text: 'Saved views on data tables (#42)' }],
-                  blocks: [
-                    { kind: 'paragraph', content: [{ kind: 'text', text: 'Pass ' }, { kind: 'code', text: 'savedViews' }, { kind: 'text', text: ' to keep filters and column order between visits.' }] },
-                    { kind: 'list', ordered: false, items: [{ content: [{ kind: 'text', text: 'Views are stored by the product, not the component.' }] }, { content: [{ kind: 'strong', children: [{ kind: 'text', text: 'No breaking changes.' }] }] }] },
-                    { kind: 'code', language: 'tsx', code: '<DataTable savedViews={views} onSaveView={saveView} />' },
-                  ],
-                },
-              ],
-            },
-          ]}
-        />
-      );
+      return <ReleaseNotesDemo />;
     case 'cta-button-groups':
       return (
         <CtaButtonGroup

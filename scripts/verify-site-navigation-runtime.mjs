@@ -174,7 +174,18 @@ try {
       continue;
     }
     if (fragments.size === 0) continue;
-    const missing = await evaluate(client, `(${JSON.stringify([...fragments.keys()])}).filter((id) => !document.getElementById(id))`);
+    // Targets inside lazily rendered sections can appear after the route content; wait as
+    // GdsRouteScroll does (3 s) before reporting one missing.
+    const missing = await evaluate(client, `new Promise((resolve) => {
+      const ids = ${JSON.stringify([...fragments.keys()])};
+      const deadline = Date.now() + 3000;
+      const poll = () => {
+        const left = ids.filter((id) => !document.getElementById(id));
+        if (left.length === 0 || Date.now() > deadline) resolve(left);
+        else setTimeout(poll, 100);
+      };
+      poll();
+    })`);
     stats.targets += fragments.size;
     for (const id of missing) problems.push(`${path}#${id} (linked from ${fragments.get(id)}): no element with that id.`);
   }
@@ -210,8 +221,15 @@ try {
     const from = await here(client);
     await evaluate(client, 'history.back()');
     await settle(client, from);
-    await wait(500);
-    const state = await evaluate(client, '({ path: location.pathname, y: Math.round(window.scrollY) })');
+    const state = await evaluate(client, `new Promise((resolve) => {
+      const deadline = Date.now() + 3000;
+      const poll = () => {
+        const y = Math.round(window.scrollY);
+        if (Math.abs(y - 1500) <= 2 || Date.now() > deadline) resolve({ path: location.pathname, y });
+        else setTimeout(poll, 50);
+      };
+      poll();
+    })`);
     if (sitePath(state.path) !== '/components') return `Back landed on ${state.path}`;
     return Math.abs(state.y - 1500) <= 2 ? null : `Back restored ${state.y}px, expected 1500px`;
   });

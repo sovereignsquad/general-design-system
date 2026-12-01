@@ -130,7 +130,7 @@ Add a simple public lane for missing functions without turning the repository in
 Required functions:
 
 - request-a-feature page or section on GitHub Pages
-- `mailto:moldovancsaba+general.design.system@gmail.com` link with prefilled subject/body
+- `mailto:gds@moldovancsaba.com` link with prefilled subject/body
 - triage policy: request -> review -> issue -> milestone -> implementation -> docs/demo -> release
 - repository hygiene rule: only GDS issues belong in this repo and project board
 - labels for `feature-request`, `needs-triage`, `3.0.0`, `client-impact`

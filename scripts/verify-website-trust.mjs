@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
@@ -46,7 +46,11 @@ if (!infoPagesSource.includes('<ReferenceThemeExplorer')) {
 }
 
 const requestFeatureProof = [
-  'moldovancsaba+general.design.system@gmail.com',
+  // The email fallback reads the support address from the published manifest (bugs.email).
+  'siteFacts.supportEmail',
+  'template=feature.yml',
+  'template=bug.yml',
+  'template=docs-question.yml',
   'missing-component',
   'missing-pattern',
   'docs-question',
@@ -56,6 +60,12 @@ const requestFeatureProof = [
   'Mail-client fallback',
   'Open prefilled feature request email',
 ];
+
+for (const form of ['feature.yml', 'bug.yml', 'docs-question.yml']) {
+  if (!existsSync(resolve(root, '.github/ISSUE_TEMPLATE', form))) {
+    failures.push(`Request-feature links to the ${form} issue form, which .github/ISSUE_TEMPLATE/ does not contain.`);
+  }
+}
 
 for (const proof of requestFeatureProof) {
   if (!infoPagesSource.includes(proof)) {

@@ -30,7 +30,7 @@ describe('playground overview page', () => {
     expect(screen.getByText('Triage and repository hygiene')).toBeTruthy();
     expect(screen.getByText('Mail-client fallback')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Open prefilled feature request email/i }).getAttribute('href')).toContain(
-      'mailto:moldovancsaba+general.design.system@gmail.com',
+      'mailto:gds@moldovancsaba.com',
     );
     expect(screen.getByRole('button', { name: 'Submit' })).toBeTruthy();
   });
@@ -63,7 +63,10 @@ describe('playground overview page', () => {
     expect(screen.getByText('Published package contracts')).toBeTruthy();
     expect(screen.getByText('Accessibility evidence contract')).toBeTruthy();
     expect(screen.getAllByText('@sovereignsquad/gds-core').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Import path').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Import from').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Defined in').length).toBeGreaterThan(0);
+    expect(screen.getByText(/Re-exports \d+ runtime exports of gds-theme, gds-core and gds-admin/)).toBeTruthy();
+    expect(screen.queryByText('PADEL_AFRICA_GOLD')).toBeNull();
     unmount();
 
     const maturity = renderWithGds(<MaturityPage />);

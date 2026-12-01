@@ -1,4 +1,5 @@
-// Every published package carries a README that npmjs.com renders, the umbrella README's
+// Every published package carries a README that npmjs.com renders and the root licence (a
+// "license" field and a LICENSE copy), the umbrella README's
 // bootstrap code equals llms.txt's, each README names every subpath and bin the package
 // exposes, no README sends installs to the authenticated mirror, and the umbrella tarball
 // ships llms.txt.
@@ -25,6 +26,10 @@ if (bootstrapBlocks.length < 2) {
   failures.push(`llms.txt: expected at least 2 bootstrap code blocks, found ${bootstrapBlocks.length}.`);
 }
 
+// The licence is the root LICENSE; its first line names it ("MIT License" -> "MIT").
+const rootLicense = readFileSync(resolve(root, 'LICENSE'), 'utf8');
+const licenseId = rootLicense.split('\n')[0].replace(/\s+License\s*$/i, '').trim();
+
 const packageDirs = readdirSync(packagesDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && existsSync(resolve(packagesDir, entry.name, 'package.json')))
   .map((entry) => entry.name)
@@ -45,6 +50,21 @@ for (const dir of packageDirs) {
     failures.push(`${label} must start with "# ${manifest.name}".`);
   }
   if (!manifest.description) failures.push(`packages/${dir}/package.json has no "description".`);
+  if (manifest.license !== licenseId) {
+    failures.push(`packages/${dir}/package.json "license" is ${JSON.stringify(manifest.license ?? null)}; the root LICENSE is ${licenseId}.`);
+  }
+  const umbrellaManifest = JSON.parse(readFileSync(resolve(packagesDir, 'gds/package.json'), 'utf8'));
+  for (const field of ['homepage', 'bugs', 'repository']) {
+    const expected = field === 'repository' ? { ...umbrellaManifest.repository, directory: `packages/${dir}` } : umbrellaManifest[field];
+    if (!manifest[field] || JSON.stringify(manifest[field]) !== JSON.stringify(expected)) {
+      failures.push(`packages/${dir}/package.json "${field}" must match @sovereignsquad/gds (${JSON.stringify(expected)}).`);
+    }
+  }
+  if (!umbrellaManifest.bugs?.url || !umbrellaManifest.bugs?.email) failures.push('packages/gds/package.json "bugs" needs a url and an email.');
+  const licensePath = resolve(packagesDir, dir, 'LICENSE');
+  if (!existsSync(licensePath) || readFileSync(licensePath, 'utf8') !== rootLicense) {
+    failures.push(`packages/${dir}/LICENSE must be a copy of the root LICENSE so the tarball carries it.`);
+  }
 
   for (const key of Object.keys(manifest.exports ?? {})) {
     if (key === '.' || key === './package.json') continue;
@@ -81,7 +101,7 @@ try {
     }),
   );
   const files = new Set(packed[0].files.map((file) => file.path));
-  for (const required of ['README.md', 'llms.txt']) {
+  for (const required of ['README.md', 'LICENSE', 'llms.txt']) {
     if (!files.has(required)) failures.push(`npm pack of @sovereignsquad/gds does not include ${required}.`);
   }
   const packedLlms = resolve(packagesDir, 'gds/llms.txt');
@@ -96,4 +116,4 @@ if (failures.length > 0) {
   console.error(`Package README verification failed:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Package README verification passed for ${packageDirs.length} packages; @sovereignsquad/gds ships llms.txt.`);
+console.log(`Package README verification passed for ${packageDirs.length} packages (licence ${licenseId}); @sovereignsquad/gds ships llms.txt.`);

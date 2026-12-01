@@ -12,10 +12,10 @@ The machine-readable authority for the supported lines lives in [compatibility.m
 
 | Surface | Supported now | Notes |
 |---|---|---|
-| Mantine | `^7.9.0` | Current in-repo build and test target |
+| Mantine | `^7.9.0 \|\| ^8.3.0 \|\| ^9.0.0` (peer range) | The workspace builds and tests on Mantine 7.17.8; the `validate (mantine-9)` CI leg runs the full release chain with every `@mantine/*` package at the newest 9.x |
 | Mantine consumer smoke | `8.3.x`, `9.2.x` | Package peers and packed consumer smoke are validated against Mantine 8.3.6 and 9.2.1 with React 19 |
 | React | `^18.2.0`, `^19.0.0` | React 19 compatibility is declared at the peer layer and validated through Mantine 8 and 9 packed-consumer smoke harnesses |
-| Next.js | App Router and Pages Router consumers | Use server-safe/client-safe subpath imports where applicable |
+| Next.js | App Router consumers | `apps/reference-next` builds on Next `^15.5.29`; `verify:next-server-components` builds a Next 16.4.6 App Router consumer with Server Components from the packed packages on every release. Use the `/server` entries in Server Components and the `/client` entries in client components. No Pages Router recipe or install proof exists (see INSTALLATION_GUIDE.md) |
 | Vite | Supported | Playground and static/Multi-Page App consumers remain valid |
 | TypeScript | `5.9.x` (packages build), `6.0.x` (reference apps) | Published packages are typechecked and their `.d.ts` emitted under TS 5.9.x (peer floor `5.4.5`); the private reference apps run TS 6.0.x — an intentional cross-major lane. A package-build TS major bump gets its own dedicated verification pass, not a routine bump. |
 

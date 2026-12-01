@@ -17,25 +17,13 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } fr
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { NEXT_RSC_CONSUMER } from './lib/tested-versions.mjs';
+
 const root = resolve(import.meta.dirname, '..');
 const fixture = resolve(root, 'scripts/fixtures/next-rsc-consumer');
 const PACKAGES = ['gds-theme', 'gds-core', 'gds-admin', 'gds'];
 // Exact versions, so a run is reproducible; Next 16 is the line consumers reported.
-const THIRD_PARTY = {
-  next: '16.4.6',
-  react: '19.2.0',
-  'react-dom': '19.2.0',
-  '@mantine/core': '8.3.18',
-  '@mantine/hooks': '8.3.18',
-  '@mantine/dates': '8.3.18',
-  '@mantine/modals': '8.3.18',
-  '@mantine/notifications': '8.3.18',
-  '@tabler/icons-react': '3.36.1',
-  dayjs: '1.11.13',
-  typescript: '5.9.3',
-  '@types/react': '19.2.2',
-  '@types/node': '24.10.1',
-};
+const THIRD_PARTY = NEXT_RSC_CONSUMER;
 const PORT = Number(process.env.GDS_NEXT_RSC_PORT ?? 3197);
 
 const work = mkdtempSync(join(tmpdir(), 'gds-next-rsc-'));

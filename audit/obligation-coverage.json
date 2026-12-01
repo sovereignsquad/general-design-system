@@ -1,11 +1,11 @@
 {
-  "evaluated": 1317,
-  "gapCount": 344,
+  "evaluated": 1318,
+  "gapCount": 343,
   "excludedCount": 82,
   "byKind": {
     "prop": {
-      "evaluated": 1194,
-      "gaps": 306
+      "evaluated": 1195,
+      "gaps": 305
     },
     "variant": {
       "evaluated": 113,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 344,
+  "budget": 343,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -1043,20 +1043,6 @@
     },
     {
       "atom": "DocsShellProps.actions",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 10
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "DocsShellProps.footer",
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",

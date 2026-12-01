@@ -5,16 +5,22 @@ import {
   type ExportCoverageStatus,
   type ExportDependencyBoundary,
 } from './pattern-export-coverage';
+import { exportSurface, typeOnlyExports } from './generated-export-surface';
+
+const UMBRELLA = '@sovereignsquad/gds';
 
 export type ApiAudience = 'developer' | 'product-owner' | 'operator';
 export type ApiExportKind = 'component' | 'provider' | 'hook' | 'helper' | 'registry' | 'theme' | 'type';
-export type ApiRuntimeLane = 'client' | 'server' | 'universal' | 'tooling';
+export type ApiRuntimeLane = 'client' | 'server' | 'universal' | 'tooling' | 'types' | 'internal';
 
 export interface ApiReferenceEntry {
   packageName: ExportCoveragePackage | '@sovereignsquad/gds';
   exportName: string;
   exportKind: ApiExportKind;
   runtimeLane: ApiRuntimeLane;
+  /** Where the export is defined. */
+  sourcePath: string;
+  /** The umbrella entry to import it from, or the source package when the umbrella does not re-export it. */
   importPath: string;
   status: ExportCoverageStatus;
   stability: ExportCoverageStability;
@@ -33,8 +39,9 @@ export const apiReferenceEntries: ApiReferenceEntry[] = patternExportCoverage.ma
   packageName: entry.packageName,
   exportName: entry.exportName,
   exportKind: inferExportKind(entry.packageName, entry.exportName),
-  runtimeLane: inferRuntimeLane(entry.packageName, entry.exportName),
-  importPath: `${entry.packageName}${inferRuntimeLane(entry.packageName, entry.exportName) === 'server' ? '/server' : ''}`,
+  runtimeLane: runtimeLaneOf(entry.packageName, entry.exportName),
+  sourcePath: entry.packageName,
+  importPath: umbrellaImportPath(entry.packageName, entry.exportName),
   status: entry.status,
   stability: entry.stability ?? inferStability(entry.status, entry.exportName),
   dependencyBoundary: entry.dependencyBoundary ?? inferDependencyBoundary(entry.packageName, entry.exportName),
@@ -55,16 +62,20 @@ export const apiReferencePackages = [
   '@sovereignsquad/gds',
 ] as const;
 
+/** Documented names no public entry exports (issue 1041); kept out of the public table. */
+export const internalApiReferenceEntries = apiReferenceEntries.filter((entry) => entry.runtimeLane === 'internal');
+
 export function getApiReferenceEntries(packageName?: string) {
+  const publicEntries = apiReferenceEntries.filter((entry) => entry.runtimeLane !== 'internal');
   const entries = packageName
-    ? apiReferenceEntries.filter((entry) => entry.packageName === packageName)
-    : apiReferenceEntries;
+    ? publicEntries.filter((entry) => entry.packageName === packageName)
+    : publicEntries;
 
   return [...entries].sort((a, b) => `${a.packageName}:${a.exportName}`.localeCompare(`${b.packageName}:${b.exportName}`));
 }
 
 export function getApiReferenceSummary() {
-  return apiReferenceEntries.reduce<Record<string, number>>((acc, entry) => {
+  return getApiReferenceEntries().reduce<Record<string, number>>((acc, entry) => {
     acc[entry.packageName] = (acc[entry.packageName] ?? 0) + 1;
     acc[entry.status] = (acc[entry.status] ?? 0) + 1;
     acc[entry.stability] = (acc[entry.stability] ?? 0) + 1;
@@ -107,12 +118,37 @@ function inferExportKind(packageName: ExportCoveragePackage, exportName: string)
   return 'type';
 }
 
-function inferRuntimeLane(packageName: ExportCoveragePackage, exportName: string): ApiRuntimeLane {
-  if (packageName === '@sovereignsquad/gds-theme') return exportName.startsWith('use') || exportName === 'GdsProvider' ? 'client' : 'universal';
-  if (packageName === '@sovereignsquad/gds-admin') return 'client';
-  if (exportName.startsWith('use') || exportName.includes('Provider') || exportName.includes('Palette') || exportName.includes('Toast')) return 'client';
-  if (exportName.endsWith('client')) return 'client';
-  return 'universal';
+// An export in the package's /server entry works in Server and Client Components (universal);
+// any other runtime export needs a client component.
+// A name only the declaration files export is `types`; a name no public entry exports is
+// `internal` (issue 1041).
+function runtimeLaneOf(packageName: ExportCoveragePackage, exportName: string): ApiRuntimeLane {
+  const surface = exportSurface[packageName];
+  if (!surface) return 'tooling';
+  if (surface.server.includes(exportName)) return 'universal';
+  if (Object.values(surface).some((names) => names.includes(exportName))) return 'client';
+  if (typeOnlyExports[packageName]?.includes(exportName)) return 'types';
+  return 'internal';
+}
+
+function umbrellaImportPath(packageName: ExportCoveragePackage, exportName: string): string {
+  const umbrella = exportSurface[UMBRELLA];
+  const lane = runtimeLaneOf(packageName, exportName);
+  if (lane === 'universal' && umbrella.server.includes(exportName)) return `${UMBRELLA}/server`;
+  if (umbrella.client.includes(exportName)) return `${UMBRELLA}/client`;
+  if (umbrella.root.includes(exportName)) return UMBRELLA;
+  const source = exportSurface[packageName];
+  if (source?.server.includes(exportName)) return `${packageName}/server`;
+  if (source?.client.includes(exportName)) return `${packageName}/client`;
+  const subpath = Object.entries(source ?? {}).find(([entry, names]) => !['root', 'client', 'server'].includes(entry) && names.includes(exportName));
+  if (subpath) return `${packageName}/${subpath[0]}`;
+  if (source?.root.includes(exportName) || lane === 'types') return packageName;
+  return '';
+}
+
+/** Runtime exports of the umbrella package, re-exported from gds-theme, gds-core and gds-admin. */
+export function getUmbrellaExportCount() {
+  return exportSurface[UMBRELLA].root.length;
 }
 
 function inferAudience(packageName: ExportCoveragePackage, exportName: string): ApiAudience[] {

@@ -214,7 +214,9 @@ export async function evaluate(client, expression) {
 }
 
 // Poll until the page has actually rendered a governed surface with readable
-// text, instead of relying on a fixed delay. The Theme Lab (/themes) route is
+// text, instead of relying on a fixed delay. In a DocsShell, only the route content counts: the
+// page footer renders on every page before a lazily loaded route arrives, and a loading
+// StateBlock directly in the content area is the route's Suspense fallback. The Theme Lab (/themes) route is
 // heavy and can take longer than a flat wait to paint under CI load, which
 // previously caused flaky "No visible governed surface found" failures.
 export async function waitForReady(client, { timeout = 12000, interval = 200 } = {}) {
@@ -227,9 +229,14 @@ export async function waitForReady(client, { timeout = 12000, interval = 200 } =
         const r = el.getBoundingClientRect();
         return s.visibility !== 'hidden' && s.display !== 'none' && r.width > 0 && r.height > 0;
       };
-      const surface = [...document.querySelectorAll('.mantine-Card-root,.mantine-Paper-root,[data-gds-owned-contrast],[data-gds-local-contrast]')].some(visible);
-      const hasText = (document.body?.innerText || '').trim().length >= 120;
-      return surface && hasText;
+      const content = document.querySelector('[data-gds-docs-shell-content]');
+      if (content && content.querySelector(':scope > [data-gds-state-block="loading"]')) return false;
+      const scope = content ?? document;
+      const outsideFooter = (el) => !el.closest('[data-gds-docs-shell-page-footer]');
+      const surface = [...scope.querySelectorAll('.mantine-Card-root,.mantine-Paper-root,[data-gds-owned-contrast],[data-gds-local-contrast]')].some((el) => outsideFooter(el) && visible(el));
+      const footer = content?.querySelector('[data-gds-docs-shell-page-footer]');
+      const text = ((content ?? document.body)?.innerText || '').length - (footer?.innerText.length ?? 0);
+      return surface && text >= 120;
     })()`);
     if (ready) {
       // Webfonts change text metrics; measuring before they load reports layout that the

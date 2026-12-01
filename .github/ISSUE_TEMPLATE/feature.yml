@@ -1,0 +1,41 @@
+name: Feature request
+description: A reusable component, pattern or token GDS does not have yet.
+labels: ["feature-request", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GDS takes requests that help more than one product. Work that only one product needs stays in that product's repository.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is missing
+      options:
+        - Component
+        - Pattern
+        - Token or theme capability
+        - Tooling or compliance
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: The capability
+      description: What it should do, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Where you would use it
+      description: The screens or products that need it, and what you do today instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Blocking a release
+        - Needed this quarter
+        - Nice to have

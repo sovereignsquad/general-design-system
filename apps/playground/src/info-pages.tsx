@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import {
+  BodyText,
   GdsInline,
   GdsStack,
   MetadataText,
@@ -11,7 +12,6 @@ import {
   GdsInlineLink,
   getGdsMaturitySummary,
   getGdsRecommendedMaturityCapabilities,
-  PublicBrandFooter,
   ReferenceLinkGrid,
   ReferenceSection,
   SimpleDataTable,
@@ -25,7 +25,7 @@ import {
 import { ReferenceThemeExplorer, type ThemeExplorerSelection } from '@sovereignsquad/gds-core/reference-theme-explorer';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { SiteTourLauncher } from './SiteTourLauncher';
-import { apiReferenceEntries, apiReferencePackages, getApiReferenceEntries, getApiReferenceSummary } from './api-reference-registry';
+import { apiReferencePackages, getApiReferenceEntries, getApiReferenceSummary, getUmbrellaExportCount, internalApiReferenceEntries } from './api-reference-registry';
 import { accessibilityEvidenceEntries, accessibilityEvidenceSummary } from './accessibility-evidence-registry';
 import { GDS_PUBLIC_COMPONENT_COUNT } from './generated-component-census';
 
@@ -39,6 +39,7 @@ function withComponentCount(phrase: string): string {
   return phrase.replace(/%count%/, String(GDS_PUBLIC_COMPONENT_COUNT));
 }
 import { patternRegistry } from './pattern-registry';
+import { siteFacts } from './generated-site-facts';
 import { ThemeBuilder } from './ThemeBuilder';
 import {
   getSiteCopy,
@@ -51,7 +52,6 @@ import {
   installCopy,
   maturityCopy,
   overviewCopy,
-  siteFooterCopy,
   tokensCopy,
   useCasesCopy,
 } from './page-copy';
@@ -68,7 +68,11 @@ npm install -D @sovereignsquad/gds-eslint-config@${targetGdsVersion} @sovereigns
 const granularInstallCode = `npm install @sovereignsquad/gds-theme@${targetGdsVersion} @sovereignsquad/gds-core@${targetGdsVersion} @sovereignsquad/gds-admin@${targetGdsVersion}
 npm install -D @sovereignsquad/gds-eslint-config@${targetGdsVersion} @sovereignsquad/gds-compliance@${targetGdsVersion} @sovereignsquad/gds-a11y@${targetGdsVersion}`;
 
-const peerCode = `npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications @tabler/icons-react`;
+// Peer ranges come from the published umbrella manifest; npm resolves each to its newest match.
+const peerCode = `npm install ${siteFacts.peers
+  .filter((peer) => !peer.optional)
+  .map((peer) => `"${peer.name}@${peer.range}"`)
+  .join(' \\\n  ')}`;
 const mantineCorePackage = '@mantine/' + 'core';
 
 const nextLayoutCode = `// app/layout.tsx
@@ -97,6 +101,43 @@ import { GdsProvider } from '@sovereignsquad/gds/client';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return <GdsProvider>{children}</GdsProvider>;
+}`;
+
+const nextPageCode = `// app/page.tsx: a Server Component (no 'use client')
+import { PageHeader, SimpleDataTable } from '@sovereignsquad/gds/server';
+
+const orders = [
+  { id: 'A-1001', customer: 'Northwind', total: '€420.00' },
+  { id: 'A-1002', customer: 'Contoso', total: '€1,250.00' },
+];
+
+export default function Page() {
+  return (
+    <>
+      <PageHeader title="Orders" />
+      <SimpleDataTable
+        columns={[
+          { key: 'id', header: 'Order' },
+          { key: 'customer', header: 'Customer' },
+          { key: 'total', header: 'Total' },
+        ]}
+        rows={orders}
+      />
+    </>
+  );
+}`;
+
+const datesCssCode = `// Only if you render GdsDateInput, GdsDateTimeInput, GdsDateRangeInput
+// or a GdsSchemaForm date field: once, next to styles.css.
+import '@sovereignsquad/gds-theme/dates.css';`;
+
+const clientIslandCode = `// app/orders/order-actions.tsx: a function prop needs a client component
+'use client';
+
+import { SemanticButton } from '@sovereignsquad/gds/client';
+
+export function OrderActions({ orderId }: { orderId: string }) {
+  return <SemanticButton action="preview" onClick={() => console.log('preview', orderId)} />;
 }`;
 
 const viteBootstrapCode = `// src/main.tsx
@@ -198,16 +239,18 @@ npm run verify:accessibility-evidence
 npm run verify:a11y-package
 gds-compliance check --manifest ./gds-adoption.json`;
 
-const failureRecoveryCode = `# Peer conflict
-npm ls @mantine/core @mantine/hooks @mantine/modals @mantine/notifications react react-dom
-npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications @tabler/icons-react
+const failureRecoveryCode = `# Peer conflict: see which versions resolved, then install the peers again
+npm ls @mantine/core @mantine/hooks @mantine/dates @mantine/modals @mantine/notifications react react-dom
 
-# Registry propagation after publish
+# Compliance failure: read the findings as text
+npx gds-compliance check --manifest ./gds-adoption.json --format text`;
+
+const consumerCiCode = `# In your CI, after install and build
+npx gds-compliance check --manifest ./gds-adoption.json`;
+
+const maintainerPropagationCode = `# After a publish, wait for the registry and install the packed consumer
 GDS_REGISTRY_RETRIES=8 GDS_REGISTRY_DELAY_MS=7000 npm run verify:published:availability
-npm run verify:published:consumer
-
-# Consumer verification failure
-gds-compliance check --manifest ./gds-adoption.json --format text`;
+npm run verify:published:consumer`;
 
 const fallbackConsumerInstallCode = `# NOT a documented install path — release-visibility artifact only.
 # GDS installs from npmjs.com with the commands above.
@@ -261,28 +304,6 @@ If any contract is missing locally, use:
 - gds-compliance findings
 - local exception with approved exception contract (temporary only).`;
 
-const featureRequestRecipient = 'moldovancsaba+general.design.system@gmail.com';
-
-function SiteFooter() {
-  const { locale } = useGdsTranslation();
-  const i18n = getSiteCopy(siteFooterCopy, locale);
-  return (
-    <PublicBrandFooter
-      brandTitle="General Design System"
-      description={i18n.description}
-      actions={(
-        <GdsInlineLink href="/general-design-system/install">{i18n.install}</GdsInlineLink>
-      )}
-      secondary={(
-        <ReferenceLinkGrid
-          columns={2}
-          items={[...i18n.links]}
-        />
-      )}
-      legal={i18n.legal}
-    />
-  );
-}
 
 export function AiPage() {
   const installCode = `# Installs anonymously from npmjs.com: no .npmrc entry and no token.
@@ -449,7 +470,7 @@ export function RequestFeaturePage() {
   }, [name, email, organization, requestType, useCase, benefit, urgency]);
 
   const mailtoUrl = useMemo(
-    () => `mailto:${featureRequestRecipient}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
+    () => `mailto:${siteFacts.supportEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
     [mailSubject, mailBody],
   );
 
@@ -457,17 +478,27 @@ export function RequestFeaturePage() {
     <DocsPageShell
       title="Request a Feature"
       eyebrow="Official intake path"
-      lead="Every feature request from teams should start with this simple mailto lane. Maintainers triage it into a GDS issue only when the need is reusable, accessible, and not product-specific."
+      lead="Open a GitHub issue with one of the forms below: a feature request, a bug report or a documentation question. Maintainers triage each one into the GDS backlog only when the need is reusable, accessible and not product-specific."
     >
       <SiteTourLauncher
         tourId="gds-request-feature"
         steps={[
-          { id: 'request-form', target: 'request-form', title: 'Submit one focused request', body: 'Fill the intake fields for a single capability. Submitting opens a prefilled email — the shared lane maintainers triage from.', placement: 'bottom' },
+          { id: 'request-form', target: 'request-form', title: 'Submit one focused request', body: 'Pick the issue form that fits: feature, bug or documentation question. Email is there for requests that cannot be public.', placement: 'bottom' },
           { id: 'request-triage', target: 'request-triage', title: 'How requests are triaged', body: 'Only reusable, accessible, non-product-specific needs become GDS issues. This is the contract for what gets promoted, routed, or rejected.', placement: 'top' },
         ]}
       />
       <GdsBox data-gds-tour-target="request-form">
-      <ReferenceSection title="Official feature request form" description="Use the shared mail path while we build the full API-backed tracker.">
+      <ReferenceSection title="Open an issue" description="Each form asks for what maintainers need to act on it. You need a GitHub account.">
+        <ReferenceLinkGrid
+          columns={3}
+          items={[
+            { id: 'feature', title: 'Feature request', description: 'A reusable component, pattern or token GDS does not have yet.', href: `${siteFacts.issuesUrl}/new?template=feature.yml` },
+            { id: 'bug', title: 'Bug report', description: 'Something in a package or on this site does not work as documented.', href: `${siteFacts.issuesUrl}/new?template=bug.yml` },
+            { id: 'docs', title: 'Documentation question', description: 'Something in the docs is unclear, missing or wrong.', href: `${siteFacts.issuesUrl}/new?template=docs-question.yml` },
+          ]}
+        />
+      </ReferenceSection>
+      <ReferenceSection title="Or send it by email" description={`For a request that cannot be public. Submitting opens a prefilled email to ${siteFacts.supportEmail}.`}>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -620,14 +651,14 @@ export function RequestFeaturePage() {
       <ReferenceSection title="Mail-client fallback" description="If your mail client does not open, copy the address and send the same fields manually.">
         <StateBlock
           variant="info"
-          title={featureRequestRecipient}
+          title={siteFacts.supportEmail}
           description="Include request type, reusable use case, accessibility needs, affected product, urgency, and whether an existing GDS primitive nearly covers it."
           compact
         />
       </ReferenceSection>
 
-      <ReferenceSection title="Need to send directly" description={`Send urgent requests to ${featureRequestRecipient}.`}>
-        <GdsInlineLink href={mailtoUrl} ariaLabel={`Open prefilled feature request email to ${featureRequestRecipient}`}>Open prefilled email</GdsInlineLink>
+      <ReferenceSection title="Need to send directly" description={`Send urgent requests to ${siteFacts.supportEmail}.`}>
+        <GdsInlineLink href={mailtoUrl} ariaLabel={`Open prefilled feature request email to ${siteFacts.supportEmail}`}>Open prefilled email</GdsInlineLink>
       </ReferenceSection>
     </DocsPageShell>
   );
@@ -731,7 +762,6 @@ export function OverviewPage({
       </ReferenceSection>
       </GdsBox>
 
-      <SiteFooter />
     </DocsPageShell>
   );
 }
@@ -821,7 +851,6 @@ export function CoveragePage() {
         />
       </ReferenceSection>
       </GdsBox>
-      <SiteFooter />
     </DocsPageShell>
   );
 }
@@ -848,6 +877,7 @@ export function ApiReferencePage() {
     boundary: entry.dependencyBoundary,
     importPath: entry.importPath,
   }));
+  const publicCount = rows.length;
 
   return (
     <DocsPageShell title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
@@ -864,7 +894,7 @@ export function ApiReferencePage() {
           columns={4}
           variant="compact"
           items={[
-            { id: 'exports', title: 'Exports', description: `${apiReferenceEntries.length} public API entries are documented.` },
+            { id: 'exports', title: 'Exports', description: `${publicCount} public API entries are documented.` },
             { id: 'live', title: 'Live proof', description: `${summary['live-proof'] ?? 0} entries have live route evidence.` },
             { id: 'support', title: 'Support API', description: `${summary['support-api'] ?? 0} entries are documented support contracts.` },
             { id: 'canonical', title: 'Canonical', description: `${summary.canonical ?? 0} entries are stable GDS contracts.` },
@@ -878,7 +908,9 @@ export function ApiReferencePage() {
           items={apiReferencePackages.map((packageName) => ({
             id: packageName,
             title: packageName,
-            description: `${summary[packageName] ?? 0} documented exports. Install this lane only when the package matches the product surface.`,
+            description: packageName === '@sovereignsquad/gds'
+              ? `Re-exports ${getUmbrellaExportCount()} runtime exports of gds-theme, gds-core and gds-admin; each row below names the umbrella entry to import from.`
+              : `${summary[packageName] ?? 0} documented exports. Install this lane only when the package matches the product surface.`,
             href: '/general-design-system/api',
             badge: packageName.includes('admin') ? 'operator' : packageName.includes('theme') ? 'theme' : 'runtime',
           }))}
@@ -909,23 +941,26 @@ export function ApiReferencePage() {
       </ReferenceSection>
       <GdsBox data-gds-tour-target="api-table">
       <ReferenceSection title={i18n.tableTitle} description={i18n.tableDescription}>
+        <BodyText>
+          Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.
+          {internalApiReferenceEntries.length > 0 ? ` ${internalApiReferenceEntries.length} documented names are not exported from any public entry and are left out.` : ''}
+        </BodyText>
         <SimpleDataTable
           columns={[
             { key: 'exportName', header: 'Export' },
-            { key: 'packageName', header: 'Package' },
+            { key: 'packageName', header: 'Defined in' },
             { key: 'kind', header: 'Kind' },
             { key: 'runtime', header: 'Runtime' },
             { key: 'status', header: 'Docs' },
             { key: 'stability', header: 'Stability' },
             { key: 'boundary', header: 'Boundary' },
-            { key: 'importPath', header: 'Import path' },
+            { key: 'importPath', header: 'Import from' },
           ]}
           rows={rows}
           getRowKey={(row) => row.id}
         />
       </ReferenceSection>
       </GdsBox>
-      <SiteFooter />
     </DocsPageShell>
   );
 }
@@ -994,7 +1029,6 @@ export function MaturityPage() {
           />
         ))}
       </ReferenceSection>
-      <SiteFooter />
     </DocsPageShell>
   );
 }
@@ -1057,7 +1091,6 @@ export function UseCasesPage() {
           />
         ))}
       </ReferenceSection>
-      <SiteFooter />
     </DocsPageShell>
   );
 }
@@ -1073,8 +1106,6 @@ export function InstallPage() {
       eyebrow={copy.eyebrow}
       lead={copy.lead}
     >
-      {/* Manual launcher only: /install is visited by verify-accessibility-runtime,
-          so an auto-start overlay would surface during that gate. */}
       <SiteTourLauncher
         tourId="gds-install"
         steps={[
@@ -1083,47 +1114,36 @@ export function InstallPage() {
         ]}
       />
       <GdsBox data-gds-tour-target="install-registry">
-      <ReferenceSection title={copy.installSectionTitle} description={copy.installSectionDescription}>
-        <DocsCodeBlock code={npmrcCode} language="ini" title={copy.npmrcCodeTitle} />
+      <ReferenceSection title={copy.installSectionTitle} description="GDS publishes to npmjs.com: installs need no .npmrc entry and no token. With npm's peer auto-install on (the default since npm 7) the first command is enough; otherwise install the peers too.">
         <DocsCodeBlock code={installCode} language="bash" title={copy.installCodeTitle} />
-        <DocsCodeBlock code={granularInstallCode} language="bash" title={copy.granularCodeTitle} />
         <DocsCodeBlock code={peerCode} language="bash" title={copy.peerCodeTitle} />
+        <DocsCodeBlock code={granularInstallCode} language="bash" title={copy.granularCodeTitle} />
       </ReferenceSection>
       </GdsBox>
 
-      <ReferenceSection title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
-        <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
-        <FeatureBand
-          columns={3}
-          variant="compact"
-          items={[
-            {
-              id: 'low-risk',
-              title: 'Low-risk for shipped lanes',
-              description: 'If you already consume GDS package exports instead of direct Mantine or Tabler imports, this should be a low-risk update.',
-            },
-            {
-              id: 'dependency-shift',
-              title: 'Dependency governance changed',
-              description: 'The main change is import-boundary enforcement and public API classification. This is not a visual redesign of the canonical themes.',
-            },
-            {
-              id: 'compliance-shift',
-              title: 'Compliance is stronger',
-              description: 'Repos that adopt the new manifest fields can now detect unreviewed direct dependency imports automatically.',
-            },
-          ]}
-        />
-      </ReferenceSection>
+      <SupportedVersionsSection />
 
       <GdsBox data-gds-tour-target="install-provider">
-      <ReferenceSection title={copy.providerSectionTitle} description={copy.providerSectionDescription}>
+      <ReferenceSection title={copy.providerSectionTitle} description="Every React root needs two steps. Import @sovereignsquad/gds-theme/styles.css once, before your own styles: it already includes Mantine's core and notifications stylesheets, so do not import those yourself. Then mount one GdsProvider at the root.">
         <DocsCodeBlock code={nextLayoutCode} language="tsx" title={copy.nextLayoutTitle} />
         <DocsCodeBlock code={providerCode} language="tsx" title={copy.providerCodeTitle} />
+        <DocsCodeBlock code={nextPageCode} language="tsx" title="Next.js page" />
+        <DocsCodeBlock code={datesCssCode} language="tsx" title="Date components" />
         <DocsCodeBlock code={viteBootstrapCode} language="tsx" title={copy.viteBootstrapTitle} />
         <DocsCodeBlock code={scopedPreviewProviderCode} language="tsx" title={copy.scopedPreviewProviderTitle} />
       </ReferenceSection>
       </GdsBox>
+
+      <ReferenceSection title="Server Components" description="A Server Component imports GDS from the /server entries and renders it, as the page above does. Components with state, effects or context are client components inside the packages and keep their 'use client' directive, so Next.js renders them across the boundary. The one rule: a Server Component passes only serializable props to a client component, so a function prop such as onClick or a column render comes from your own 'use client' file.">
+        <DocsCodeBlock code={clientIslandCode} language="tsx" title="A client component for a function prop" />
+        <BodyText>
+          The API reference marks each export universal (works in Server and Client Components, from the /server entries) or client (import it from a client component or the /client entries).
+        </BodyText>
+      </ReferenceSection>
+
+      <ReferenceSection title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
+        <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
+      </ReferenceSection>
 
       <ReferenceSection title={copy.adoptSectionTitle} description={copy.adoptSectionDescription}>
         <ReferenceLinkGrid
@@ -1150,24 +1170,60 @@ export function InstallPage() {
         />
       </ReferenceSection>
 
-      <ReferenceSection title={copy.enforceSectionTitle} description={copy.enforceSectionDescription}>
+      <ReferenceSection title="Optional: check adoption in CI" description="gds-adoption.json is optional. Add it at your repository root only if you run gds-compliance (a dev dependency from the first install command) to check that your app uses the shipped contracts. The app runs the same without it.">
         <DocsCodeBlock code={complianceCode} language="json" title={copy.strictManifestTitle} />
         <DocsCodeBlock code={themeGovernanceCode} language="json" title={copy.themeManifestTitle} />
-        <DocsCodeBlock code={verificationCode} language="bash" title={copy.verificationTitle} />
+        <DocsCodeBlock code={consumerCiCode} language="bash" title="Run it in CI" />
       </ReferenceSection>
 
-      <ReferenceSection title={copy.recoverySectionTitle} description={copy.recoverySectionDescription}>
+      <ReferenceSection title="When something fails" description="Handle peer conflicts and compliance failures explicitly. Do not hide retries or continue with a partial install.">
         <DocsCodeBlock code={failureRecoveryCode} language="bash" title={copy.recoveryCodeTitle} />
-        <DocsCodeBlock code={fallbackConsumerInstallCode} language="bash" title={copy.fallbackConsumerCodeTitle} />
-        <DocsCodeBlock code={fallbackInstallCode} language="bash" title={copy.fallbackCodeTitle} />
       </ReferenceSection>
 
-      <ReferenceSection title={copy.clientSectionTitle} description={copy.clientSectionDescription}>
-        <DocsCodeBlock code={clientUpdateTemplate} language="markdown" title={copy.clientCodeTitle} />
+      <ReferenceSection title="Optional: GitHub Packages mirror" description="Not needed for installs. GitHub Packages mirrors the same packages behind authentication.">
+        <DocsCodeBlock code={npmrcCode} language="ini" title={copy.npmrcCodeTitle} />
       </ReferenceSection>
-
-      <SiteFooter />
     </DocsPageShell>
+  );
+}
+
+// Supported versions, generated from the published umbrella manifest and the consumer gates'
+// tested versions (scripts/generate-site-facts.mjs).
+function SupportedVersionsSection() {
+  const peerRows = siteFacts.peers.map((peer) => ({ id: peer.name, name: peer.name, range: peer.range }));
+  const testedRows = siteFacts.testedConsumers.map((line) => ({
+    id: line.label,
+    line: line.label,
+    react: line.react,
+    mantine: line.mantine,
+    next: line.next ?? '—',
+    gate: line.gate,
+  }));
+  return (
+    <ReferenceSection
+      title="Supported versions"
+      description={`Peer ranges of @sovereignsquad/gds ${siteFacts.version}, and the exact versions the release gates install and build against on every release. CI runs the full release chain on Node ${siteFacts.ciNode} with Mantine ${siteFacts.ciMantineMajors.join(' and ')}; the packages declare no Node engine.`}
+    >
+      <SimpleDataTable
+        columns={[
+          { key: 'name', header: 'Peer dependency' },
+          { key: 'range', header: 'Supported range' },
+        ]}
+        rows={peerRows}
+        getRowKey={(row) => row.id}
+      />
+      <SimpleDataTable
+        columns={[
+          { key: 'line', header: 'Tested consumer' },
+          { key: 'react', header: 'React' },
+          { key: 'mantine', header: 'Mantine' },
+          { key: 'next', header: 'Next.js' },
+          { key: 'gate', header: 'Release gate' },
+        ]}
+        rows={testedRows}
+        getRowKey={(row) => row.id}
+      />
+    </ReferenceSection>
   );
 }
 
@@ -1323,7 +1379,13 @@ export function RulebookPage() {
       </ReferenceSection>
       </GdsBox>
 
-      <SiteFooter />
+      <ReferenceSection title="For maintainers: releases" description="Repository scripts and release artifacts. Consumers do not need any of this; the Install page covers installing and checking GDS in an app.">
+        <DocsCodeBlock code={verificationCode} language="bash" title="Repository verification" />
+        <DocsCodeBlock code={maintainerPropagationCode} language="bash" title="After a publish" />
+        <DocsCodeBlock code={fallbackInstallCode} language="bash" title="Publish a release bundle" />
+        <DocsCodeBlock code={fallbackConsumerInstallCode} language="bash" title="Install from a release bundle (not a documented install path)" />
+        <DocsCodeBlock code={clientUpdateTemplate} language="markdown" title="Message to adopters about an upgrade" />
+      </ReferenceSection>
     </DocsPageShell>
   );
 }
@@ -1417,7 +1479,6 @@ export function TokensPage({
           columns={2}
         />
       </ReferenceSection>
-      <SiteFooter />
     </DocsPageShell>
   );
 }

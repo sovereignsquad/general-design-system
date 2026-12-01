@@ -2,6 +2,12 @@
   "name": "@sovereignsquad/gds",
   "version": "6.12.0",
   "description": "General Design System (GDS): governed React design system on Mantine. Umbrella package re-exporting gds-core, gds-theme and gds-admin.",
+  "license": "MIT",
+  "homepage": "https://sovereignsquad.github.io/general-design-system/",
+  "bugs": {
+    "url": "https://github.com/sovereignsquad/general-design-system/issues",
+    "email": "gds@moldovancsaba.com"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

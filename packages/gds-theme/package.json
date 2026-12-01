@@ -2,6 +2,12 @@
   "name": "@sovereignsquad/gds-theme",
   "version": "6.12.0",
   "description": "GDS design tokens, theme presets, font lanes, motion system and stylesheet.",
+  "license": "MIT",
+  "homepage": "https://sovereignsquad.github.io/general-design-system/",
+  "bugs": {
+    "url": "https://github.com/sovereignsquad/general-design-system/issues",
+    "email": "gds@moldovancsaba.com"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
