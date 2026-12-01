@@ -52,6 +52,7 @@ deprecation notice appears (`staleness.deprecatedPackages` non-empty).
 
 - `react-router` GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5 (production, the playground's router): root and playground ranges raised to `^8.5.3`, which adds the `@remix-run/route-pattern` dependency.
 - `cross-spawn` GHSA-ghv9-86vm-4v8m (production, through `@sovereignsquad/gds-eslint-config` → `eslint@10`): updated within eslint's `^7.0.6` range to `7.1.2`.
+- `ws` GHSA-37g9-w4hg-h9qr (dev, through `jsdom` 27.4.0, the unit-test environment): updated within jsdom's range to `8.23.1` (#1024).
 
 ## Resolved 2026-11-13 (#963)
 

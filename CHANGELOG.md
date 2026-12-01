@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Dependency advisory resolved (#1024)
+
+- `ws` updated to `8.23.1` within jsdom's range (GHSA-37g9-w4hg-h9qr, dev-only). `npm audit` reports none.
+
 ### Finding things on the reference site (#1009, #1010, #1011, #1012, #1013, #1014)
 
 - New in `@sovereignsquad/gds-core`: `GdsRouteScroll`. A new route starts at the top, a `#id` location scrolls to its element once it renders, keeps it aligned while late layout settles (`settleMs`), and moves focus to it, and Back/Forward return to the position the page was left at. See [docs/SITE_NAVIGATION.md](docs/SITE_NAVIGATION.md).
