@@ -36,6 +36,8 @@ The Mantine 9 changelog (mantine.dev) introduced several API changes. Below is e
 ```bash
 # From Mantine 8
 npm install @mantine/core@^9 @mantine/hooks@^9 @mantine/modals@^9 @mantine/notifications@^9
+# If you use the GDS date inputs, @mantine/dates moves with core
+npm install @mantine/dates@^9
 
 # GDS peer dep range allows ^8 || ^9 — no GDS version bump required
 ```
@@ -61,12 +63,8 @@ A direct `@mantine/core` import is off-governance without an approved exception;
 
 ### GitHub Actions matrix job (CI) — shipped
 
-Mantine 9 is **already in the CI matrix**. This section previously described it as
-pending work and named a workflow file that does not exist
-(`.github/workflows/gds-quality.yml`); the real file is
-[`.github/workflows/quality.yml`](../.github/workflows/quality.yml).
-
-The matrix runs today as:
+Mantine 9 is in the CI matrix of
+[`.github/workflows/quality.yml`](../.github/workflows/quality.yml):
 
 ```yaml
 # .github/workflows/quality.yml
@@ -77,13 +75,19 @@ strategy:
 steps:
   - name: Override to Mantine 9
     if: matrix.mantine-version == 9
-    run: npm install --no-save @mantine/core@^9 @mantine/hooks@^9 ... react@^19 react-dom@^19
+    run: |
+      # every workspace manifest asks for @mantine/*@^9, dates included
+      sed -i -E 's#("@mantine/[a-z]+": )"\^7\.9\.0"#\1"^9.0.0"#' packages/*/package.json apps/*/package.json
+      rm -rf node_modules packages/*/node_modules apps/*/node_modules package-lock.json
+      npm install --omit=optional --no-audit --no-fund
   - name: Verify release alignment and quality gates
     run: npm run verify:release
 ```
 
-Both legs run the full `verify:release` chain, not just `verify:mantine`, so Mantine 9
-compatibility is verified against every gate rather than a compatibility smoke alone.
+Both legs run the full `verify:release` chain, not just `verify:mantine`. The Mantine 9 leg
+resolves the tree fresh with every `@mantine/*` package at 9, so one hoisted copy serves all
+workspaces and npm reports no peer overrides. `npm run preflight -- --mantine-9` replays the
+same steps locally.
 Confirmed green on `main`: run
 [31492464125](https://github.com/sovereignsquad/general-design-system/actions/runs/31492464125),
 jobs `validate (mantine-7)` and `validate (mantine-9)`.

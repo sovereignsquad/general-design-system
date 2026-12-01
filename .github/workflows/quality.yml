@@ -37,11 +37,13 @@ jobs:
 
       - name: Override to Mantine 9
         if: matrix.mantine-version == 9
+        # Every workspace asks for Mantine 9 (dates included) and the tree is resolved fresh, so
+        # one hoisted Mantine 9 serves all workspaces with no peer overrides.
         run: |
-          npm install --no-save @mantine/core@^9 @mantine/hooks@^9 @mantine/modals@^9 @mantine/notifications@^9 react@^19 react-dom@^19
-          find . -maxdepth 7 -name 'react' -path '*/node_modules/react' -type d -not -path './node_modules/react' | xargs -r rm -rf
-          find . -maxdepth 7 -name 'react-dom' -path '*/node_modules/react-dom' -type d -not -path './node_modules/react-dom' | xargs -r rm -rf
-          find . -maxdepth 7 -name '@mantine' -path '*/node_modules/@mantine' -type d -not -path './node_modules/@mantine' | xargs -r rm -rf
+          sed -i -E 's#("@mantine/[a-z]+": )"\^7\.9\.0"#\1"^9.0.0"#' packages/*/package.json apps/*/package.json
+          rm -rf node_modules packages/*/node_modules apps/*/node_modules package-lock.json
+          npm install --omit=optional --no-audit --no-fund
+          npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
 
       - name: Verify release alignment and quality gates
         run: npm run verify:release

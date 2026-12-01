@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The Mantine 9 CI leg tests the date inputs on Mantine 9 (#1022)
+
+- The `Override to Mantine 9` step left `@mantine/dates` at 7 under `@mantine/core` 9, a mix no consumer can install, and npm printed 126 peer-override warnings. Every workspace now asks for `@mantine/*@^9` in that leg and the tree is resolved fresh: one hoisted Mantine 9.8.3, no npm warnings, build and all 1631 unit tests passing. [docs/MANTINE9_MIGRATION.md](docs/MANTINE9_MIGRATION.md) lists `@mantine/dates@^9` in the consumer upgrade.
+
 ### Dependency advisories resolved (#1020)
 
 - `react-router` raised to `^8.5.3` (GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5); `cross-spawn` updated to `7.1.2` within eslint's range (GHSA-ghv9-86vm-4v8m). `npm audit --omit=dev` reports none.
