@@ -207,7 +207,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20 }
                     p="xs"
                     style={{
                       cursor: 'pointer',
-                      borderRadius: 'var(--gds-radius-control, var(--mantine-radius-sm))',
+                      borderRadius: 'var(--gds-radius-sm)',
                       background: selected ? 'var(--gds-nav-active-bg)' : undefined,
                       color: selected ? 'var(--gds-nav-active-fg)' : undefined,
                     }}
