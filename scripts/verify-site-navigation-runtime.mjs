@@ -3,7 +3,8 @@
 //
 // - links: every internal link rendered on every route stays under the site base path, lands on
 //   a declared route, and its #fragment names an element on the landing page;
-// - reach: every declared route (except legacy redirects) is linked from the shell navigation;
+// - reach: every declared route is linked from the shell navigation, or is a sub-page linked
+//   from the page of the navigation entry it sits under;
 // - first visit: no dialog opens on its own and the page starts at the top;
 // - scroll: a new page starts at the top, Back returns to the position it was left at, and a
 //   #fragment link scrolls to its target and moves focus to it;
@@ -43,7 +44,7 @@ if (routes.length === 0) {
 const declared = new Set(routes);
 
 const problems = [];
-const stats = { pages: 0, links: 0, targets: 0, journeys: 0, queries: 0 };
+const stats = { pages: 0, links: 0, targets: 0, journeys: 0, queries: 0, previewFragments: 0 };
 
 const server = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'site-navigation' });
 const browserSession = await launchChromeBrowser({
@@ -56,12 +57,20 @@ const browserSession = await launchChromeBrowser({
 });
 
 const LINKS_EXPRESSION = `(() => [...document.querySelectorAll('a[href]')]
-  .map((a) => ({ href: a.getAttribute('href'), resolved: a.href, inNav: Boolean(a.closest('nav')) }))
+  .map((a) => ({
+    href: a.getAttribute('href'),
+    resolved: a.href,
+    inNav: Boolean(a.closest('nav')),
+    inPreview: Boolean(a.closest('[data-gds-bounded-preview-surface]')),
+  }))
   .filter((l) => { try { return new URL(l.resolved).origin === location.origin; } catch { return false; } }))()`;
 
-const sitePath = (pathname) => (pathname.startsWith(`${basePath}/`) || pathname === basePath
-  ? pathname.slice(basePath.length) || '/'
-  : null);
+// Static hosting serves each route as a directory, so `/install/` and `/install` are one page.
+const sitePath = (pathname) => {
+  if (!(pathname.startsWith(`${basePath}/`) || pathname === basePath)) return null;
+  const path = pathname.slice(basePath.length) || '/';
+  return path.length > 1 ? path.replace(/\/+$/, '') : path;
+};
 
 async function open(client, path) {
   await client.send('Page.navigate', { url: `${baseUrl}${path}` });
@@ -90,11 +99,23 @@ try {
   if (first.dialogs > 0) problems.push(`/ first visit: ${first.dialogs} dialog(s) opened without the reader asking.`);
   if (first.scrollY !== 0) problems.push(`/ first visit: page starts scrolled to ${first.scrollY}px, not the top.`);
 
-  // ── Reach: every declared route is in the shell navigation ─────────────────
-  const navLinks = await evaluate(client, LINKS_EXPRESSION);
-  const navPaths = new Set(navLinks.filter((l) => l.inNav).map((l) => sitePath(new URL(l.resolved).pathname)));
+  // ── Reach: every declared route is in the shell navigation, or is a sub-page linked from
+  // the page of a navigation entry it sits under (/patterns -> /patterns/data).
+  const linkedPaths = (links, navOnly) => new Set(links
+    .filter((l) => !navOnly || l.inNav)
+    .map((l) => sitePath(new URL(l.resolved).pathname))
+    .filter(Boolean));
+  const navPaths = linkedPaths(await evaluate(client, LINKS_EXPRESSION), true);
+  const reachable = new Set(navPaths);
+  for (const parent of navPaths) {
+    if (parent === '/' || !routes.some((route) => route.startsWith(`${parent}/`))) continue;
+    if (!(await open(client, parent))) continue;
+    for (const path of linkedPaths(await evaluate(client, LINKS_EXPRESSION), false)) {
+      if (path.startsWith(`${parent}/`)) reachable.add(path);
+    }
+  }
   for (const route of routes) {
-    if (!navPaths.has(route) && !navPaths.has(`${route}/`)) problems.push(`${route}: not linked from the site navigation.`);
+    if (!reachable.has(route)) problems.push(`${route}: not linked from the site navigation or from the page of the section it belongs to.`);
   }
 
   // ── Links: collect from every route ────────────────────────────────────────
@@ -115,6 +136,12 @@ try {
       }
       if (!destinations.has(path)) destinations.set(path, { from: route, fragments: new Map() });
       const fragment = decodeURIComponent(url.hash.slice(1));
+      // A same-page #fragment inside a bounded demo preview is a destination in the demo's
+      // fictional app, not site navigation (#1021).
+      if (fragment && link.inPreview && path === route) {
+        stats.previewFragments += 1;
+        continue;
+      }
       if (fragment && !destinations.get(path).fragments.has(fragment)) destinations.get(path).fragments.set(fragment, route);
     }
   }
@@ -179,7 +206,7 @@ try {
     if (!href) return 'no cross-page #entry- link on /components';
     await settle(client);
     await wait(600);
-    const id = decodeURIComponent(new URL(href, location.origin).hash.slice(1));
+    const id = decodeURIComponent(new URL(href, baseUrl).hash.slice(1));
     const state = await evaluate(client, `(() => {
       const target = document.getElementById(${JSON.stringify(id)});
       return { found: Boolean(target), top: target ? Math.round(target.getBoundingClientRect().top) : null, focused: document.activeElement === target };
@@ -254,7 +281,8 @@ if (problems.length > 0) {
 }
 console.log(
   `Site navigation passed: ${routes.length} routes reachable from the navigation; ${stats.links} links on ${stats.pages} pages `
-  + `resolve to declared routes, with ${stats.targets} #fragment targets present; first visit opens no dialog; `
+  + `resolve to declared routes, with ${stats.targets} #fragment targets present (${stats.previewFragments} same-page `
+  + `fragments inside demo previews not checked, #1021); first visit opens no dialog; `
   + `${stats.journeys} scroll journeys and ${stats.queries} search queries behave as declared.`,
 );
 process.exit(0);

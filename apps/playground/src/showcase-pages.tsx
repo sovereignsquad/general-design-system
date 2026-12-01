@@ -673,10 +673,10 @@ export function VocabularyPage() {
             <ProviderIdentityButtonGroup
               layout="grid"
               providers={[
-                { provider: 'google', href: '/auth/google' },
-                { provider: 'apple', href: '/auth/apple' },
-                { provider: 'github', href: '/auth/github' },
-                { provider: 'microsoft', href: '/auth/microsoft' },
+                { provider: 'google' },
+                { provider: 'apple' },
+                { provider: 'github' },
+                { provider: 'microsoft' },
               ]}
             />
           )}

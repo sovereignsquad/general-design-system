@@ -2565,9 +2565,9 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <PublicNav
           activeId="patterns"
           items={[
-            { id: 'overview', label: 'Overview', href: '#overview' },
-            { id: 'patterns', label: 'Patterns', href: '#patterns' },
-            { id: 'install', label: 'Install', href: '#install' },
+            { id: 'overview', label: 'Overview', href: '/general-design-system/' },
+            { id: 'patterns', label: 'Patterns', href: '/general-design-system/patterns' },
+            { id: 'install', label: 'Install', href: '/general-design-system/install' },
           ]}
         />
       );
@@ -3093,7 +3093,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </BoundedPreviewSurface>
       );
     case 'public-nav':
-      return <PublicNav activeId="patterns" items={[{ id: 'overview', label: 'Overview', href: '#overview' }, { id: 'install', label: 'Install', href: '#install' }]} />;
+      return <PublicNav activeId="patterns" items={[{ id: 'overview', label: 'Overview', href: '/general-design-system/' }, { id: 'install', label: 'Install', href: '/general-design-system/install' }]} />;
     case 'auth-shells':
       return (
         <BoundedPreviewSurface minHeight="28rem">
@@ -3118,10 +3118,10 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <ProviderIdentityButtonGroup
           layout="grid"
           providers={[
-            { provider: 'google', href: '/auth/google', policyNote: 'Provider color authority remains governed.' },
-            { provider: 'apple', href: '/auth/apple' },
-            { provider: 'github', href: '/auth/github', tenantDisabledReason: 'Disabled by tenant policy.' },
-            { provider: 'email', href: '/auth/email', description: 'Fallback identity lane.' },
+            { provider: 'google', policyNote: 'Provider color authority remains governed.' },
+            { provider: 'apple' },
+            { provider: 'github', tenantDisabledReason: 'Disabled by tenant policy.' },
+            { provider: 'email', description: 'Fallback identity lane.' },
           ]}
         />
       );
