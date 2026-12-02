@@ -1,53 +1,289 @@
 {
   "routes": {
-    "overview": ["introduction", "home", "what is gds"],
-    "install": ["installation", "setup", "getting started", "npm", "quick start"],
-    "foundations": ["tokens", "design tokens", "colours", "colors", "spacing", "typography", "motion", "icons"],
-    "components": ["component list", "a to z", "catalogue", "catalog"],
-    "patterns": ["examples", "recipes", "usage"],
-    "systems": ["generated imagery", "logo", "badges", "maps"],
-    "api": ["exports", "reference", "props"],
-    "themes": ["theming", "brand", "presets", "dark mode", "theme builder"],
-    "governance": ["rules", "compliance", "policy"],
-    "releases": ["changelog", "what's new", "versions", "history"],
-    "maturity": ["roadmap", "status"],
-    "use-cases": ["adopters", "examples"],
-    "coverage": ["coverage matrix", "accessibility evidence"],
-    "live-proofs": ["demos", "examples"],
-    "request-feature": ["feedback", "contact", "support", "feature request", "report"],
-    "style-profiles": ["design rules", "style"],
-    "ai": ["ai assistants", "llm", "agents"]
+    "overview": [
+      "introduction",
+      "home",
+      "what is gds"
+    ],
+    "install": [
+      "installation",
+      "setup",
+      "getting started",
+      "npm",
+      "quick start"
+    ],
+    "foundations": [
+      "tokens",
+      "design tokens",
+      "colours",
+      "colors",
+      "spacing",
+      "typography",
+      "motion",
+      "icons"
+    ],
+    "components": [
+      "component list",
+      "a to z",
+      "catalogue",
+      "catalog"
+    ],
+    "patterns": [
+      "examples",
+      "recipes",
+      "usage"
+    ],
+    "systems": [
+      "generated imagery",
+      "logo",
+      "badges",
+      "maps"
+    ],
+    "api": [
+      "exports",
+      "reference",
+      "props"
+    ],
+    "themes": [
+      "theming",
+      "brand",
+      "presets",
+      "dark mode",
+      "theme builder"
+    ],
+    "governance": [
+      "rules",
+      "compliance",
+      "policy"
+    ],
+    "releases": [
+      "changelog",
+      "what's new",
+      "versions",
+      "history"
+    ],
+    "maturity": [
+      "roadmap",
+      "status"
+    ],
+    "use-cases": [
+      "adopters",
+      "examples"
+    ],
+    "coverage": [
+      "coverage matrix",
+      "accessibility evidence"
+    ],
+    "live-proofs": [
+      "demos",
+      "examples"
+    ],
+    "request-feature": [
+      "feedback",
+      "contact",
+      "support",
+      "feature request",
+      "report"
+    ],
+    "style-profiles": [
+      "design rules",
+      "style"
+    ],
+    "ai": [
+      "ai assistants",
+      "llm",
+      "agents"
+    ]
   },
   "components": {
-    "GdsDateInput": ["date picker", "datepicker", "calendar"],
-    "GdsDateTimeInput": ["date time picker", "datetime"],
-    "GdsDateRangeInput": ["date range picker"],
-    "ConfirmDialog": ["dialog", "modal", "confirmation"],
-    "GdsDialog": ["dialog", "modal"],
-    "GdsModal": ["dialog", "modal"],
-    "GdsDrawer": ["side panel", "drawer"],
-    "GdsSheet": ["bottom sheet"],
-    "DataTable": ["table", "grid", "data grid"],
-    "SimpleDataTable": ["table", "grid"],
-    "AdvancedDataTable": ["table", "grid", "data grid"],
-    "GdsDataTable": ["table", "grid", "data grid"],
-    "SemanticButton": ["button"],
-    "CtaButtonGroup": ["button", "call to action"],
-    "GdsIcon": ["icon", "icons"],
-    "InlineAlert": ["alert", "notice", "message"],
-    "GdsToastViewport": ["toast", "snackbar", "notification"],
-    "SearchableSelect": ["select", "dropdown", "combobox"],
-    "GdsGuidedTour": ["tour", "onboarding"],
-    "KanbanBoard": ["kanban", "board"],
-    "GdsChart": ["chart", "graph"]
+    "GdsDateInput": [
+      "date picker",
+      "datepicker",
+      "calendar"
+    ],
+    "GdsDateTimeInput": [
+      "date time picker",
+      "datetime"
+    ],
+    "GdsDateRangeInput": [
+      "date range picker"
+    ],
+    "ConfirmDialog": [
+      "dialog",
+      "modal",
+      "confirmation"
+    ],
+    "GdsDialog": [
+      "dialog",
+      "modal"
+    ],
+    "GdsModal": [
+      "dialog",
+      "modal"
+    ],
+    "GdsDrawer": [
+      "side panel",
+      "drawer"
+    ],
+    "GdsSheet": [
+      "bottom sheet"
+    ],
+    "DataTable": [
+      "table",
+      "grid",
+      "data grid"
+    ],
+    "SimpleDataTable": [
+      "table",
+      "grid"
+    ],
+    "AdvancedDataTable": [
+      "table",
+      "grid",
+      "data grid"
+    ],
+    "GdsDataTable": [
+      "table",
+      "grid",
+      "data grid"
+    ],
+    "SemanticButton": [
+      "button"
+    ],
+    "CtaButtonGroup": [
+      "button",
+      "call to action"
+    ],
+    "GdsIcon": [
+      "icon",
+      "icons"
+    ],
+    "InlineAlert": [
+      "alert",
+      "notice",
+      "message"
+    ],
+    "GdsToastViewport": [
+      "toast",
+      "snackbar",
+      "notification"
+    ],
+    "SearchableSelect": [
+      "select",
+      "dropdown",
+      "combobox"
+    ],
+    "GdsGuidedTour": [
+      "tour",
+      "onboarding"
+    ],
+    "KanbanBoard": [
+      "kanban",
+      "board"
+    ],
+    "GdsChart": [
+      "chart",
+      "graph"
+    ]
   },
   "patterns": {
-    "gds-map": ["map", "pins", "location"],
-    "map-panel": ["map", "pins"],
-    "modals": ["dialog", "modal"],
-    "simple-data-tables": ["table", "grid"],
-    "admin-data-table": ["table", "grid"],
-    "buttons": ["button", "variants"],
-    "icon-system": ["icon", "icons"]
+    "gds-map": [
+      "map",
+      "pins",
+      "location"
+    ],
+    "map-panel": [
+      "map",
+      "pins"
+    ],
+    "modals": [
+      "dialog",
+      "modal"
+    ],
+    "simple-data-tables": [
+      "table",
+      "grid"
+    ],
+    "admin-data-table": [
+      "table",
+      "grid"
+    ],
+    "buttons": [
+      "button",
+      "variants"
+    ],
+    "icon-system": [
+      "icon",
+      "icons"
+    ]
+  },
+  "sections": {
+    "install": {
+      "install-packages": {
+        "title": "Install the packages",
+        "keywords": [
+          "npm install",
+          "peer dependencies",
+          "umbrella package"
+        ]
+      },
+      "supported-versions": {
+        "title": "Supported versions",
+        "keywords": [
+          "licence",
+          "license",
+          "MIT",
+          "compatibility",
+          "react version",
+          "mantine version",
+          "next.js version",
+          "node version"
+        ]
+      },
+      "add-provider": {
+        "title": "Add the provider",
+        "keywords": [
+          "GdsProvider",
+          "provider",
+          "styles.css",
+          "ColorSchemeScript",
+          "layout",
+          "Next.js",
+          "nextjs",
+          "app router",
+          "vite"
+        ]
+      },
+      "server-components": {
+        "title": "Server Components",
+        "keywords": [
+          "Next.js",
+          "nextjs",
+          "RSC",
+          "server",
+          "use client",
+          "app router"
+        ]
+      },
+      "upgrade": {
+        "title": "Upgrade",
+        "keywords": [
+          "update",
+          "migration",
+          "new version"
+        ]
+      },
+      "when-something-fails": {
+        "title": "When something fails",
+        "keywords": [
+          "troubleshooting",
+          "errors",
+          "known issues",
+          "hydration",
+          "peer conflict",
+          "help"
+        ]
+      }
+    }
   }
 }

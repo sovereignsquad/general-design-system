@@ -81,11 +81,15 @@ names).
 tests and server-side use:
 
 - every word of the query must match a word, or the start of a word, in the title, a keyword
-  or the description;
+  or the description. A query word may also span several title words from a word start
+  ("datatable" matches `DataTable`), but never starts mid-word ("table" does not match
+  "Stable Shell");
 - camelCase names count as separate words (`GdsDateInput` matches "date input");
 - case and accents are ignored;
 - a title match outranks a keyword match, which outranks a description match;
-- a title equal to, or starting with, the whole query ranks first.
+- a title equal to, or starting with, the whole query ranks first;
+- a keyword equal to the whole query adds as much as a title match, so a reviewed synonym
+  ("GdsProvider" on the section that explains it) beats partial name matches.
 
 Messages use the `gds.search.*` keys, shipped in every GDS locale pack.
 
@@ -93,9 +97,14 @@ Messages use the `gds.search.*` keys, shipped in every GDS locale pack.
 
 `scripts/generate-site-search-index.mjs` builds the site's index from the route registry, the
 pattern registry and the component index. It covers every page, every pattern entry and every
-component, which links to its home entry. Synonyms live in
-`apps/playground/src/site-search-keywords.json`; a synonym naming an unknown route, component
-or pattern fails the generator. The index is loaded only when search first opens.
+component. A component links to its home entry, or, without one, to its row in the Components
+A–Z table (`#component-<Name>`, set with `SimpleDataTable` `getRowId`). Synonyms, and page
+sections worth finding on their own (for example the Install page's Server Components and "When
+something fails" sections), live in `apps/playground/src/site-search-keywords.json`; a synonym
+or section naming an unknown route, component or pattern fails the generator, and
+`verify:site-navigation-runtime` fails when a result's `#fragment` is missing from its page. The
+site passes no `groupOrder`, so the group holding the best match comes first. The index is
+loaded only when search first opens.
 
 ## Document titles
 

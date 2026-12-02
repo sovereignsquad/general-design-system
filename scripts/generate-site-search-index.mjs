@@ -1,6 +1,7 @@
 // Builds the reference site's search index from the same sources the site renders: the route
-// registry, the pattern registry and the component index, plus reviewed synonyms
-// (apps/playground/src/site-search-keywords.json). Every href is a router path; anchors use the
+// registry, the pattern registry and the component index, plus reviewed synonyms and page
+// sections (apps/playground/src/site-search-keywords.json). A section names its route and the id
+// its ReferenceSection renders; verify:site-navigation-runtime fails when that id is missing. Every href is a router path; anchors use the
 // `#entry-<id>` ids the pattern pages render. A synonym naming an unknown route, component or
 // pattern fails the run.
 //
@@ -34,6 +35,7 @@ const known = (kind, names, have) => {
 known('route', keywords.routes, new Set(routes.map((r) => r.id)));
 known('component', keywords.components, new Set(componentIndex.map((r) => r.name)));
 known('pattern', keywords.patterns, new Set(entries.map((e) => e.id)));
+known('section route', keywords.sections ?? {}, new Set(routes.map((r) => r.id)));
 
 // A family page that moved keeps its old path as a legacy redirect; link to where it lives now.
 const familyPath = (family) => {
@@ -52,6 +54,17 @@ const items = [
     group: 'Pages',
     keywords: keywords.routes[route.id] ?? [],
   })),
+  ...Object.entries(keywords.sections ?? {}).flatMap(([routeId, sections]) => {
+    const route = routes.find((r) => r.id === routeId);
+    return Object.entries(sections).map(([id, section]) => ({
+      id: `section:${routeId}:${id}`,
+      title: section.title,
+      href: `${route.path}#${id}`,
+      group: 'Pages',
+      description: `${route.label} page`,
+      keywords: section.keywords ?? [],
+    }));
+  }),
   ...entries.map((entry) => ({
     id: `pattern:${entry.id}`,
     title: entry.title,
@@ -63,9 +76,9 @@ const items = [
   ...componentIndex.map((row) => ({
     id: `component:${row.name}`,
     title: row.name,
-    href: row.home ? entryHref(row.home.family, row.home.id) : '/components',
+    href: row.home ? entryHref(row.home.family, row.home.id) : `/components#component-${row.name}`,
     group: 'Components',
-    description: row.home ? `${entryTitles.get(row.home.id) ?? row.home.id} · ${row.home.section}` : 'Listed on the Components page.',
+    description: row.home ? `${entryTitles.get(row.home.id) ?? row.home.id} · ${row.home.section}` : 'Its row on the Components page.',
     keywords: keywords.components[row.name] ?? [],
   })),
 ];

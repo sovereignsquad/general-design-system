@@ -298,7 +298,6 @@ function PlaygroundContent() {
         opened={searchOpen}
         onClose={() => setSearchOpen(false)}
         items={searchIndex}
-        groupOrder={['Pages', 'Patterns', 'Components']}
         onNavigate={(item) => navigate(item.href)}
       />
       <DocsShell

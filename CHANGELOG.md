@@ -4,6 +4,20 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Search finds Install sections, providers and the licence (#1045)
+
+- `rankGdsSearchItems`:
+  - A query word no longer matches from the middle of a title: "table" stops matching "Stable Shell".
+  - A keyword equal to the whole query now adds as much as a title match.
+- The reference site's search indexes the Install page's sections, each with an anchor: Install the packages, Supported versions, Add the provider, Server Components, Upgrade, When something fails. "Next.js", "server components", "troubleshooting", "GdsProvider" and "license"/"licence" now land on them.
+- Supported versions states the licence, read from the published manifests.
+- Components without a catalog home link to their row in the A–Z table instead of the top of the page. New `SimpleDataTable` `getRowId` gives a row an `id`.
+- Search results are grouped by their best match instead of always listing Pages first.
+- `gds-compliance` no longer reads a URL fragment such as `#add-provider` or `#cafe-menu` as the hex colour `#add` or `#cafe`. A hex value must not be followed by a letter, digit, `_` or `-`. `#add;` and `#abcdef)` are still reported.
+- `verify:site-navigation-runtime` checks:
+  - every search result's `#fragment` exists on its page;
+  - the reviewers' queries land on their targets.
+
 ### Plain language on every page (#1039)
 
 - Text rendered by package components no longer carries internal terms or tracker numbers:

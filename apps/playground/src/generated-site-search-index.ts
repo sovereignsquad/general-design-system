@@ -243,6 +243,95 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "section:install:install-packages",
+    "title": "Install the packages",
+    "href": "/install#install-packages",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "npm install",
+      "peer dependencies",
+      "umbrella package"
+    ]
+  },
+  {
+    "id": "section:install:supported-versions",
+    "title": "Supported versions",
+    "href": "/install#supported-versions",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "licence",
+      "license",
+      "MIT",
+      "compatibility",
+      "react version",
+      "mantine version",
+      "next.js version",
+      "node version"
+    ]
+  },
+  {
+    "id": "section:install:add-provider",
+    "title": "Add the provider",
+    "href": "/install#add-provider",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "GdsProvider",
+      "provider",
+      "styles.css",
+      "ColorSchemeScript",
+      "layout",
+      "Next.js",
+      "nextjs",
+      "app router",
+      "vite"
+    ]
+  },
+  {
+    "id": "section:install:server-components",
+    "title": "Server Components",
+    "href": "/install#server-components",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "Next.js",
+      "nextjs",
+      "RSC",
+      "server",
+      "use client",
+      "app router"
+    ]
+  },
+  {
+    "id": "section:install:upgrade",
+    "title": "Upgrade",
+    "href": "/install#upgrade",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "update",
+      "migration",
+      "new version"
+    ]
+  },
+  {
+    "id": "section:install:when-something-fails",
+    "title": "When something fails",
+    "href": "/install#when-something-fails",
+    "group": "Pages",
+    "description": "Install page",
+    "keywords": [
+      "troubleshooting",
+      "errors",
+      "known issues",
+      "hydration",
+      "peer conflict",
+      "help"
+    ]
+  },
+  {
     "id": "pattern:stable-shell",
     "title": "Stable Shell",
     "href": "/components#entry-stable-shell",
@@ -1690,153 +1779,153 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:AdminAnalyticsTable",
     "title": "AdminAnalyticsTable",
-    "href": "/components",
+    "href": "/components#component-AdminAnalyticsTable",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminCheckbox",
     "title": "AdminCheckbox",
-    "href": "/components",
+    "href": "/components#component-AdminCheckbox",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminCrudForm",
     "title": "AdminCrudForm",
-    "href": "/components",
+    "href": "/components#component-AdminCrudForm",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminDataTable",
     "title": "AdminDataTable",
-    "href": "/components",
+    "href": "/components#component-AdminDataTable",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminDetailDrawer",
     "title": "AdminDetailDrawer",
-    "href": "/components",
+    "href": "/components#component-AdminDetailDrawer",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminFileUpload",
     "title": "AdminFileUpload",
-    "href": "/components",
+    "href": "/components#component-AdminFileUpload",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminFormActions",
     "title": "AdminFormActions",
-    "href": "/components",
+    "href": "/components#component-AdminFormActions",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminFormSection",
     "title": "AdminFormSection",
-    "href": "/components",
+    "href": "/components#component-AdminFormSection",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminFormStatus",
     "title": "AdminFormStatus",
-    "href": "/components",
+    "href": "/components#component-AdminFormStatus",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminModal",
     "title": "AdminModal",
-    "href": "/components",
+    "href": "/components#component-AdminModal",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminResourceCard",
     "title": "AdminResourceCard",
-    "href": "/components",
+    "href": "/components#component-AdminResourceCard",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminResourceEmptyState",
     "title": "AdminResourceEmptyState",
-    "href": "/components",
+    "href": "/components#component-AdminResourceEmptyState",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminResourceGrid",
     "title": "AdminResourceGrid",
-    "href": "/components",
+    "href": "/components#component-AdminResourceGrid",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminResourceManager",
     "title": "AdminResourceManager",
-    "href": "/components",
+    "href": "/components#component-AdminResourceManager",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminResourceToolbar",
     "title": "AdminResourceToolbar",
-    "href": "/components",
+    "href": "/components#component-AdminResourceToolbar",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminReviewLayout",
     "title": "AdminReviewLayout",
-    "href": "/components",
+    "href": "/components#component-AdminReviewLayout",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminSelect",
     "title": "AdminSelect",
-    "href": "/components",
+    "href": "/components#component-AdminSelect",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminTextarea",
     "title": "AdminTextarea",
-    "href": "/components",
+    "href": "/components#component-AdminTextarea",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:AdminTextInput",
     "title": "AdminTextInput",
-    "href": "/components",
+    "href": "/components#component-AdminTextInput",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -1862,9 +1951,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:AmenityChipGrid",
     "title": "AmenityChipGrid",
-    "href": "/components",
+    "href": "/components#component-AmenityChipGrid",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -1910,9 +1999,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:BodyText",
     "title": "BodyText",
-    "href": "/components",
+    "href": "/components#component-BodyText",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -1926,9 +2015,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:BoundedPreviewSurface",
     "title": "BoundedPreviewSurface",
-    "href": "/components",
+    "href": "/components#component-BoundedPreviewSurface",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -1950,9 +2039,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:CardTitle",
     "title": "CardTitle",
-    "href": "/components",
+    "href": "/components#component-CardTitle",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -1998,17 +2087,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:ClippedFlexChild",
     "title": "ClippedFlexChild",
-    "href": "/components",
+    "href": "/components#component-ClippedFlexChild",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:CommandPalette",
     "title": "CommandPalette",
-    "href": "/components",
+    "href": "/components#component-CommandPalette",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2090,17 +2179,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:CreatorThemeBoundary",
     "title": "CreatorThemeBoundary",
-    "href": "/components",
+    "href": "/components#component-CreatorThemeBoundary",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:CreatorThemeDiagnostics",
     "title": "CreatorThemeDiagnostics",
-    "href": "/components",
+    "href": "/components#component-CreatorThemeDiagnostics",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2177,9 +2266,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:DocsHeaderActionSelect",
     "title": "DocsHeaderActionSelect",
-    "href": "/components",
+    "href": "/components#component-DocsHeaderActionSelect",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2249,9 +2338,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:FileUploadField",
     "title": "FileUploadField",
-    "href": "/components",
+    "href": "/components#component-FileUploadField",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2281,9 +2370,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:FloatingActionPlacement",
     "title": "FloatingActionPlacement",
-    "href": "/components",
+    "href": "/components#component-FloatingActionPlacement",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2377,9 +2466,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAssetManager",
     "title": "GdsAssetManager",
-    "href": "/components",
+    "href": "/components#component-GdsAssetManager",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2393,9 +2482,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAssetPreviewCard",
     "title": "GdsAssetPreviewCard",
-    "href": "/components",
+    "href": "/components#component-GdsAssetPreviewCard",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2441,9 +2530,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsBadgeShapes",
     "title": "GdsBadgeShapes",
-    "href": "/components",
+    "href": "/components#component-GdsBadgeShapes",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2481,9 +2570,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsBarChart",
     "title": "GdsBarChart",
-    "href": "/components",
+    "href": "/components#component-GdsBarChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2497,17 +2586,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsBleed",
     "title": "GdsBleed",
-    "href": "/components",
+    "href": "/components#component-GdsBleed",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsBox",
     "title": "GdsBox",
-    "href": "/components",
+    "href": "/components#component-GdsBox",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2537,17 +2626,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsCalendarHeatmapChart",
     "title": "GdsCalendarHeatmapChart",
-    "href": "/components",
+    "href": "/components#component-GdsCalendarHeatmapChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsCalendarIcon",
     "title": "GdsCalendarIcon",
-    "href": "/components",
+    "href": "/components#component-GdsCalendarIcon",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2564,33 +2653,33 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsChartAxis",
     "title": "GdsChartAxis",
-    "href": "/components",
+    "href": "/components#component-GdsChartAxis",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsChartLegend",
     "title": "GdsChartLegend",
-    "href": "/components",
+    "href": "/components#component-GdsChartLegend",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsChartTooltip",
     "title": "GdsChartTooltip",
-    "href": "/components",
+    "href": "/components#component-GdsChartTooltip",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsCluster",
     "title": "GdsCluster",
-    "href": "/components",
+    "href": "/components#component-GdsCluster",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2604,17 +2693,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsColumnGrid",
     "title": "GdsColumnGrid",
-    "href": "/components",
+    "href": "/components#component-GdsColumnGrid",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsColumnGridItem",
     "title": "GdsColumnGridItem",
-    "href": "/components",
+    "href": "/components#component-GdsColumnGridItem",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2628,25 +2717,25 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsConfirmProvider",
     "title": "GdsConfirmProvider",
-    "href": "/components",
+    "href": "/components#component-GdsConfirmProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsContainer",
     "title": "GdsContainer",
-    "href": "/components",
+    "href": "/components#component-GdsContainer",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsContentPatternCatalog",
     "title": "GdsContentPatternCatalog",
-    "href": "/components",
+    "href": "/components#component-GdsContentPatternCatalog",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2668,9 +2757,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsDataTable",
     "title": "GdsDataTable",
-    "href": "/components",
+    "href": "/components#component-GdsDataTable",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "table",
       "grid",
@@ -2713,9 +2802,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsDensityProvider",
     "title": "GdsDensityProvider",
-    "href": "/components",
+    "href": "/components#component-GdsDensityProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2729,9 +2818,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsDesignHandoffCatalog",
     "title": "GdsDesignHandoffCatalog",
-    "href": "/components",
+    "href": "/components#component-GdsDesignHandoffCatalog",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2756,41 +2845,41 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsDirectionBoundary",
     "title": "GdsDirectionBoundary",
-    "href": "/components",
+    "href": "/components#component-GdsDirectionBoundary",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsDivergingBarChart",
     "title": "GdsDivergingBarChart",
-    "href": "/components",
+    "href": "/components#component-GdsDivergingBarChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsDocumentTitle",
     "title": "GdsDocumentTitle",
-    "href": "/components",
+    "href": "/components#component-GdsDocumentTitle",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsDocumentTitleProvider",
     "title": "GdsDocumentTitleProvider",
-    "href": "/components",
+    "href": "/components#component-GdsDocumentTitleProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsDrawer",
     "title": "GdsDrawer",
-    "href": "/components",
+    "href": "/components#component-GdsDrawer",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "side panel",
       "drawer"
@@ -2815,33 +2904,33 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsFormattedCurrency",
     "title": "GdsFormattedCurrency",
-    "href": "/components",
+    "href": "/components#component-GdsFormattedCurrency",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsFormattedDate",
     "title": "GdsFormattedDate",
-    "href": "/components",
+    "href": "/components#component-GdsFormattedDate",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsFormattedNumber",
     "title": "GdsFormattedNumber",
-    "href": "/components",
+    "href": "/components#component-GdsFormattedNumber",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsFormProvider",
     "title": "GdsFormProvider",
-    "href": "/components",
+    "href": "/components#component-GdsFormProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2887,17 +2976,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsGrid",
     "title": "GdsGrid",
-    "href": "/components",
+    "href": "/components#component-GdsGrid",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsGuidedTour",
     "title": "GdsGuidedTour",
-    "href": "/components",
+    "href": "/components#component-GdsGuidedTour",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "tour",
       "onboarding"
@@ -2906,17 +2995,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsHistogramChart",
     "title": "GdsHistogramChart",
-    "href": "/components",
+    "href": "/components#component-GdsHistogramChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsIcon",
     "title": "GdsIcon",
-    "href": "/components",
+    "href": "/components#component-GdsIcon",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "icon",
       "icons"
@@ -2933,9 +3022,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsIcons",
     "title": "GdsIcons",
-    "href": "/components",
+    "href": "/components#component-GdsIcons",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -2949,41 +3038,41 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsInline",
     "title": "GdsInline",
-    "href": "/components",
+    "href": "/components#component-GdsInline",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsInlineLink",
     "title": "GdsInlineLink",
-    "href": "/components",
+    "href": "/components#component-GdsInlineLink",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsLayoutTemplatePreview",
     "title": "GdsLayoutTemplatePreview",
-    "href": "/components",
+    "href": "/components#component-GdsLayoutTemplatePreview",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsLineChart",
     "title": "GdsLineChart",
-    "href": "/components",
+    "href": "/components#component-GdsLineChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsLocaleText",
     "title": "GdsLocaleText",
-    "href": "/components",
+    "href": "/components#component-GdsLocaleText",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3045,9 +3134,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsMediaFrame",
     "title": "GdsMediaFrame",
-    "href": "/components",
+    "href": "/components#component-GdsMediaFrame",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3069,9 +3158,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsModal",
     "title": "GdsModal",
-    "href": "/components",
+    "href": "/components#component-GdsModal",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "dialog",
       "modal"
@@ -3112,25 +3201,25 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsOverflowFrame",
     "title": "GdsOverflowFrame",
-    "href": "/components",
+    "href": "/components#component-GdsOverflowFrame",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsPageTemplateCatalog",
     "title": "GdsPageTemplateCatalog",
-    "href": "/components",
+    "href": "/components#component-GdsPageTemplateCatalog",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsPictogram",
     "title": "GdsPictogram",
-    "href": "/components",
+    "href": "/components#component-GdsPictogram",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3152,9 +3241,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsPlural",
     "title": "GdsPlural",
-    "href": "/components",
+    "href": "/components#component-GdsPlural",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3192,9 +3281,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsRelativeTime",
     "title": "GdsRelativeTime",
-    "href": "/components",
+    "href": "/components#component-GdsRelativeTime",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3216,9 +3305,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsResourceManager",
     "title": "GdsResourceManager",
-    "href": "/components",
+    "href": "/components#component-GdsResourceManager",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3232,33 +3321,33 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsResponsiveChartFrame",
     "title": "GdsResponsiveChartFrame",
-    "href": "/components",
+    "href": "/components#component-GdsResponsiveChartFrame",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsResponsiveVisibility",
     "title": "GdsResponsiveVisibility",
-    "href": "/components",
+    "href": "/components#component-GdsResponsiveVisibility",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsRouteScroll",
     "title": "GdsRouteScroll",
-    "href": "/components",
+    "href": "/components#component-GdsRouteScroll",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsSafeBox",
     "title": "GdsSafeBox",
-    "href": "/components",
+    "href": "/components#component-GdsSafeBox",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3320,9 +3409,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSheet",
     "title": "GdsSheet",
-    "href": "/components",
+    "href": "/components#component-GdsSheet",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": [
       "bottom sheet"
     ]
@@ -3330,9 +3419,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSidebar",
     "title": "GdsSidebar",
-    "href": "/components",
+    "href": "/components#component-GdsSidebar",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3362,9 +3451,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSlopeChart",
     "title": "GdsSlopeChart",
-    "href": "/components",
+    "href": "/components#component-GdsSlopeChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3378,33 +3467,33 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSplit",
     "title": "GdsSplit",
-    "href": "/components",
+    "href": "/components#component-GdsSplit",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsStack",
     "title": "GdsStack",
-    "href": "/components",
+    "href": "/components#component-GdsStack",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsStackedBarChart",
     "title": "GdsStackedBarChart",
-    "href": "/components",
+    "href": "/components#component-GdsStackedBarChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsSymmetryChart",
     "title": "GdsSymmetryChart",
-    "href": "/components",
+    "href": "/components#component-GdsSymmetryChart",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3434,9 +3523,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsToastProvider",
     "title": "GdsToastProvider",
-    "href": "/components",
+    "href": "/components#component-GdsToastProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3454,17 +3543,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsTourButton",
     "title": "GdsTourButton",
-    "href": "/components",
+    "href": "/components#component-GdsTourButton",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:GdsTourProvider",
     "title": "GdsTourProvider",
-    "href": "/components",
+    "href": "/components#component-GdsTourProvider",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3518,9 +3607,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsVocabulary",
     "title": "GdsVocabulary",
-    "href": "/components",
+    "href": "/components#component-GdsVocabulary",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3570,17 +3659,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:InlineEmphasis",
     "title": "InlineEmphasis",
-    "href": "/components",
+    "href": "/components#component-InlineEmphasis",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:InlineText",
     "title": "InlineText",
-    "href": "/components",
+    "href": "/components#component-InlineText",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3597,17 +3686,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:KanbanCard",
     "title": "KanbanCard",
-    "href": "/components",
+    "href": "/components#component-KanbanCard",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:KanbanColumn",
     "title": "KanbanColumn",
-    "href": "/components",
+    "href": "/components#component-KanbanColumn",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3621,9 +3710,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:LabelText",
     "title": "LabelText",
-    "href": "/components",
+    "href": "/components#component-LabelText",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3637,9 +3726,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:LayeredSurfaceSlot",
     "title": "LayeredSurfaceSlot",
-    "href": "/components",
+    "href": "/components#component-LayeredSurfaceSlot",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3661,9 +3750,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:ListItemSection",
     "title": "ListItemSection",
-    "href": "/components",
+    "href": "/components#component-ListItemSection",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3701,9 +3790,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:MediaPreviewCard",
     "title": "MediaPreviewCard",
-    "href": "/components",
+    "href": "/components#component-MediaPreviewCard",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3717,9 +3806,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:MetadataText",
     "title": "MetadataText",
-    "href": "/components",
+    "href": "/components#component-MetadataText",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3741,9 +3830,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:MonospaceInputFrame",
     "title": "MonospaceInputFrame",
-    "href": "/components",
+    "href": "/components#component-MonospaceInputFrame",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3757,9 +3846,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:NotificationCenterView",
     "title": "NotificationCenterView",
-    "href": "/components",
+    "href": "/components#component-NotificationCenterView",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3773,17 +3862,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:NumericCell",
     "title": "NumericCell",
-    "href": "/components",
+    "href": "/components#component-NumericCell",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:OverflowContainer",
     "title": "OverflowContainer",
-    "href": "/components",
+    "href": "/components#component-OverflowContainer",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3805,33 +3894,33 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PageTitle",
     "title": "PageTitle",
-    "href": "/components",
+    "href": "/components#component-PageTitle",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PartnerAboutPageSections",
     "title": "PartnerAboutPageSections",
-    "href": "/components",
+    "href": "/components#component-PartnerAboutPageSections",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PartnerAmenityBadgeGrid",
     "title": "PartnerAmenityBadgeGrid",
-    "href": "/components",
+    "href": "/components#component-PartnerAmenityBadgeGrid",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PartnerContactBlock",
     "title": "PartnerContactBlock",
-    "href": "/components",
+    "href": "/components#component-PartnerContactBlock",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3845,17 +3934,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PartnerDiscoveryFooter",
     "title": "PartnerDiscoveryFooter",
-    "href": "/components",
+    "href": "/components#component-PartnerDiscoveryFooter",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PartnerDiscoveryHeader",
     "title": "PartnerDiscoveryHeader",
-    "href": "/components",
+    "href": "/components#component-PartnerDiscoveryHeader",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3885,9 +3974,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PartnerMapControls",
     "title": "PartnerMapControls",
-    "href": "/components",
+    "href": "/components#component-PartnerMapControls",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3901,9 +3990,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PartnerMapPin",
     "title": "PartnerMapPin",
-    "href": "/components",
+    "href": "/components#component-PartnerMapPin",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3917,17 +4006,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PartnerNewsletterForm",
     "title": "PartnerNewsletterForm",
-    "href": "/components",
+    "href": "/components#component-PartnerNewsletterForm",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PartnerParentTipPanel",
     "title": "PartnerParentTipPanel",
-    "href": "/components",
+    "href": "/components#component-PartnerParentTipPanel",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3941,9 +4030,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PartnerPlaceResultCard",
     "title": "PartnerPlaceResultCard",
-    "href": "/components",
+    "href": "/components#component-PartnerPlaceResultCard",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -3981,17 +4070,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PlaybackControls",
     "title": "PlaybackControls",
-    "href": "/components",
+    "href": "/components#component-PlaybackControls",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PlaybackOverlayControls",
     "title": "PlaybackOverlayControls",
-    "href": "/components",
+    "href": "/components#component-PlaybackOverlayControls",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4037,9 +4126,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:ProviderIdentityButton",
     "title": "ProviderIdentityButton",
-    "href": "/components",
+    "href": "/components#component-ProviderIdentityButton",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4053,9 +4142,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PublicAcceptStep",
     "title": "PublicAcceptStep",
-    "href": "/components",
+    "href": "/components#component-PublicAcceptStep",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4069,25 +4158,25 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PublicCaptureFlow",
     "title": "PublicCaptureFlow",
-    "href": "/components",
+    "href": "/components#component-PublicCaptureFlow",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PublicConsentStep",
     "title": "PublicConsentStep",
-    "href": "/components",
+    "href": "/components#component-PublicConsentStep",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PublicCtaStep",
     "title": "PublicCtaStep",
-    "href": "/components",
+    "href": "/components#component-PublicCtaStep",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4109,9 +4198,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PublicIdentityStep",
     "title": "PublicIdentityStep",
-    "href": "/components",
+    "href": "/components#component-PublicIdentityStep",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4133,17 +4222,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:PublicRestartStep",
     "title": "PublicRestartStep",
-    "href": "/components",
+    "href": "/components#component-PublicRestartStep",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:PublicShareOverlay",
     "title": "PublicShareOverlay",
-    "href": "/components",
+    "href": "/components#component-PublicShareOverlay",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4257,9 +4346,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:SectionTitle",
     "title": "SectionTitle",
-    "href": "/components",
+    "href": "/components#component-SectionTitle",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4275,17 +4364,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:SemanticChartFrame",
     "title": "SemanticChartFrame",
-    "href": "/components",
+    "href": "/components#component-SemanticChartFrame",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
     "id": "component:SemanticInset",
     "title": "SemanticInset",
-    "href": "/components",
+    "href": "/components#component-SemanticInset",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4446,9 +4535,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:VisuallyHidden",
     "title": "VisuallyHidden",
-    "href": "/components",
+    "href": "/components#component-VisuallyHidden",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {

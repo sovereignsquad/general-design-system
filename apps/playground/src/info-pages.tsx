@@ -1112,7 +1112,7 @@ export function InstallPage() {
         ]}
       />
       <GdsBox data-gds-tour-target="install-registry">
-      <ReferenceSection title={copy.installSectionTitle} description="GDS publishes to npmjs.com: installs need no .npmrc entry and no token. With npm's peer auto-install on (the default since npm 7) the first command is enough; otherwise install the peers too.">
+      <ReferenceSection id="install-packages" title={copy.installSectionTitle} description="GDS publishes to npmjs.com: installs need no .npmrc entry and no token. With npm's peer auto-install on (the default since npm 7) the first command is enough; otherwise install the peers too.">
         <DocsCodeBlock code={installCode} language="bash" title={copy.installCodeTitle} />
         <DocsCodeBlock code={peerCode} language="bash" title={copy.peerCodeTitle} />
         <DocsCodeBlock code={granularInstallCode} language="bash" title={copy.granularCodeTitle} />
@@ -1122,7 +1122,7 @@ export function InstallPage() {
       <SupportedVersionsSection />
 
       <GdsBox data-gds-tour-target="install-provider">
-      <ReferenceSection title={copy.providerSectionTitle} description="Every React root needs two steps. Import @sovereignsquad/gds-theme/styles.css once, before your own styles: it already includes Mantine's core and notifications stylesheets, so do not import those yourself. Then mount one GdsProvider at the root.">
+      <ReferenceSection id="add-provider" title={copy.providerSectionTitle} description="Every React root needs two steps. Import @sovereignsquad/gds-theme/styles.css once, before your own styles: it already includes Mantine's core and notifications stylesheets, so do not import those yourself. Then mount one GdsProvider at the root.">
         <DocsCodeBlock code={nextLayoutCode} language="tsx" title={copy.nextLayoutTitle} />
         <DocsCodeBlock code={providerCode} language="tsx" title={copy.providerCodeTitle} />
         <DocsCodeBlock code={nextPageCode} language="tsx" title="Next.js page" />
@@ -1132,14 +1132,14 @@ export function InstallPage() {
       </ReferenceSection>
       </GdsBox>
 
-      <ReferenceSection title="Server Components" description="A Server Component imports GDS from the /server entries and renders it, as the page above does. Components with state, effects or context are client components inside the packages and keep their 'use client' directive, so Next.js renders them across the boundary. The one rule: a Server Component passes only serializable props to a client component, so a function prop such as onClick or a column render comes from your own 'use client' file.">
+      <ReferenceSection id="server-components" title="Server Components" description="A Server Component imports GDS from the /server entries and renders it, as the page above does. Components with state, effects or context are client components inside the packages and keep their 'use client' directive, so Next.js renders them across the boundary. The one rule: a Server Component passes only serializable props to a client component, so a function prop such as onClick or a column render comes from your own 'use client' file.">
         <DocsCodeBlock code={clientIslandCode} language="tsx" title="A client component for a function prop" />
         <BodyText>
           The API reference marks each export universal (works in Server and Client Components, from the /server entries) or client (import it from a client component or the /client entries).
         </BodyText>
       </ReferenceSection>
 
-      <ReferenceSection title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
+      <ReferenceSection id="upgrade" title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
         <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
       </ReferenceSection>
 
@@ -1168,17 +1168,17 @@ export function InstallPage() {
         />
       </ReferenceSection>
 
-      <ReferenceSection title="Optional: check adoption in CI" description="gds-adoption.json is optional. Add it at your repository root only if you run gds-compliance (a dev dependency from the first install command) to check that your app uses the shipped contracts. The app runs the same without it.">
+      <ReferenceSection id="adoption-ci" title="Optional: check adoption in CI" description="gds-adoption.json is optional. Add it at your repository root only if you run gds-compliance (a dev dependency from the first install command) to check that your app uses the shipped contracts. The app runs the same without it.">
         <DocsCodeBlock code={complianceCode} language="json" title={copy.strictManifestTitle} />
         <DocsCodeBlock code={themeGovernanceCode} language="json" title={copy.themeManifestTitle} />
         <DocsCodeBlock code={consumerCiCode} language="bash" title="Run it in CI" />
       </ReferenceSection>
 
-      <ReferenceSection title="When something fails" description="Handle peer conflicts and compliance failures explicitly. Do not hide retries or continue with a partial install.">
+      <ReferenceSection id="when-something-fails" title="When something fails" description="Handle peer conflicts and compliance failures explicitly. Do not hide retries or continue with a partial install.">
         <DocsCodeBlock code={failureRecoveryCode} language="bash" title={copy.recoveryCodeTitle} />
       </ReferenceSection>
 
-      <ReferenceSection title="Optional: GitHub Packages mirror" description="Not needed for installs. GitHub Packages mirrors the same packages behind authentication.">
+      <ReferenceSection id="github-packages-mirror" title="Optional: GitHub Packages mirror" description="Not needed for installs. GitHub Packages mirrors the same packages behind authentication.">
         <DocsCodeBlock code={npmrcCode} language="ini" title={copy.npmrcCodeTitle} />
       </ReferenceSection>
     </DocsPageShell>
@@ -1199,8 +1199,9 @@ function SupportedVersionsSection() {
   }));
   return (
     <ReferenceSection
+      id="supported-versions"
       title="Supported versions"
-      description={`Peer ranges of @sovereignsquad/gds ${siteFacts.version}, and the exact versions the release gates install and build against on every release. CI runs the full release chain on Node ${siteFacts.ciNode} with Mantine ${siteFacts.ciMantineMajors.join(' and ')}; the packages declare no Node engine.`}
+      description={`Licence: ${siteFacts.license}. Peer ranges of @sovereignsquad/gds ${siteFacts.version}, and the exact versions the release gates install and build against on every release. CI runs the full release chain on Node ${siteFacts.ciNode} with Mantine ${siteFacts.ciMantineMajors.join(' and ')}; the packages declare no Node engine.`}
     >
       <SimpleDataTable
         columns={[

@@ -22,6 +22,8 @@ export interface SimpleDataTableProps<T extends Record<string, unknown>> {
   emptyDescription?: string;
   /** Derives a stable React key per row; defaults to the row index. */
   getRowKey?: (row: T, index: number) => React.Key;
+  /** Gives a row an `id`, so a link can point at it (`#id`). Return undefined to leave a row without one. */
+  getRowId?: (row: T, index: number) => string | undefined;
   /** Heading level of the loading, error and empty state titles; defaults to 4. Set it to fit the surrounding outline. */
   stateTitleOrder?: 2 | 3 | 4 | 5 | 6;
 }
@@ -40,6 +42,7 @@ export function SimpleDataTable<T extends Record<string, unknown>>({
   emptyTitle: emptyTitleProp,
   emptyDescription: emptyDescriptionProp,
   getRowKey,
+  getRowId,
   stateTitleOrder,
 }: SimpleDataTableProps<T>) {
   const { t } = useGdsTranslation();
@@ -70,7 +73,7 @@ export function SimpleDataTable<T extends Record<string, unknown>>({
         </Table.Thead>
         <Table.Tbody>
           {rows.map((row, index) => (
-            <Table.Tr key={getRowKey ? getRowKey(row, index) : index}>
+            <Table.Tr key={getRowKey ? getRowKey(row, index) : index} id={getRowId?.(row, index)}>
               {columns.map((column) => (
                 <Table.Td key={String(column.key)}>
                   {column.render ? column.render(row) : String(row[column.key as keyof T] ?? '')}

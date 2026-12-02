@@ -4,7 +4,8 @@ import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const IGNORED_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
-const RAW_COLOR_PATTERN = /#(?:[0-9a-fA-F]{3,8})\b|rgb[a]?\s*\(/;
+// A hex colour ends at a non-identifier character: `#add-provider` is a URL fragment, not `#add`.
+const RAW_COLOR_PATTERN = /#(?:[0-9a-fA-F]{3,8})(?![\w-])|rgb[a]?\s*\(/;
 const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
 // Matches `var(--token, <fallback>)` where <fallback> has no nested parens -- the common case
 // (a plain hex/rgb/keyword fallback). A hex/rgb literal used only as a var() fallback is not a

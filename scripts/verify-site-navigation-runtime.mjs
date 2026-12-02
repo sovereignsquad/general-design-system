@@ -19,6 +19,7 @@ import {
   waitForReady,
   evaluate,
 } from './lib/browser-runtime.mjs';
+import { readFileSync } from 'node:fs';
 import { patternRoutes } from './lib/pattern-routes.mjs';
 
 const baseUrl = (process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system').replace(/\/$/, '');
@@ -34,7 +35,20 @@ const SEARCH_EXPECTATIONS = [
   ['tokens', '/foundations'],
   ['button', '/components#entry-buttons'],
   ['map', '/patterns/public#entry-gds-map'],
+  ['Next.js', '/install#server-components'],
+  ['server components', '/install#server-components'],
+  ['troubleshooting', '/install#when-something-fails'],
+  ['GdsProvider', '/install#add-provider'],
+  ['license', '/install#supported-versions'],
+  ['licence', '/install#supported-versions'],
+  ['GdsModal', '/components#component-GdsModal'],
 ];
+
+// Every search result that names a #fragment must reach it, like any link on the site.
+const searchIndexHrefs = JSON.parse(
+  readFileSync(new URL('../apps/playground/src/generated-site-search-index.ts', import.meta.url), 'utf8')
+    .split('siteSearchIndex: GdsSearchItem[] = ')[1].replace(/;\s*$/, ''),
+).map((item) => item.href).filter((href) => href.includes('#'));
 
 const routes = patternRoutes();
 if (routes.length === 0) {
@@ -196,6 +210,12 @@ try {
       const fragment = decodeURIComponent(url.hash.slice(1));
       if (fragment && !destinations.get(path).fragments.has(fragment)) destinations.get(path).fragments.set(fragment, route);
     }
+  }
+
+  for (const href of searchIndexHrefs) {
+    const [path, fragment] = href.split('#');
+    if (!destinations.has(path)) destinations.set(path, { from: 'the search index', fragments: new Map() });
+    if (!destinations.get(path).fragments.has(fragment)) destinations.get(path).fragments.set(fragment, 'the search index');
   }
 
   for (const [path, { from, fragments }] of destinations) {

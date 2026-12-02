@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "9f078f12b728ac0ce5b9c67eac5459b25130d514",
+  "commit": "4db9cb06ae87b39b2963d9f4720f41fd616cab9b",
   "counts": {
     "token-published": 524,
     "token-declared": 272,
@@ -40370,7 +40370,7 @@
       "name": "GdsSearchButtonProps.onOpen",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 252
+        "line": 269
       },
       "type": "() => void"
     },
@@ -40380,7 +40380,7 @@
       "name": "GdsSearchButtonProps.shortcut",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 252
+        "line": 269
       },
       "type": "boolean"
     },
@@ -48793,7 +48793,7 @@
       "name": "/",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 322
+        "line": 321
       }
     },
     {
@@ -48802,7 +48802,7 @@
       "name": "/patterns",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 333
+        "line": 332
       }
     },
     {
@@ -48811,7 +48811,7 @@
       "name": "/foundations",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 335
+        "line": 334
       }
     },
     {
@@ -48820,7 +48820,7 @@
       "name": "/patterns/public",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 336
+        "line": 335
       }
     },
     {
@@ -48829,7 +48829,7 @@
       "name": "/patterns/operations",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 337
+        "line": 336
       }
     },
     {
@@ -48838,7 +48838,7 @@
       "name": "/patterns/data",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 338
+        "line": 337
       }
     },
     {
@@ -48847,7 +48847,7 @@
       "name": "/patterns/access",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 339
+        "line": 338
       }
     },
     {
@@ -48856,7 +48856,7 @@
       "name": "/patterns/feedback",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 340
+        "line": 339
       }
     },
     {
@@ -48865,7 +48865,7 @@
       "name": "/components",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 341
+        "line": 340
       }
     },
     {
@@ -48874,7 +48874,7 @@
       "name": "/systems",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 342
+        "line": 341
       }
     },
     {
@@ -48883,7 +48883,7 @@
       "name": "/coverage",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 343
+        "line": 342
       }
     },
     {
@@ -48892,7 +48892,7 @@
       "name": "/api",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 344
+        "line": 343
       }
     },
     {
@@ -48901,7 +48901,7 @@
       "name": "/maturity",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 345
+        "line": 344
       }
     },
     {
@@ -48910,7 +48910,7 @@
       "name": "/use-cases",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 346
+        "line": 345
       }
     },
     {
@@ -48919,7 +48919,7 @@
       "name": "/install",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 347
+        "line": 346
       }
     },
     {
@@ -48928,7 +48928,7 @@
       "name": "/governance",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 348
+        "line": 347
       }
     },
     {
@@ -48937,7 +48937,7 @@
       "name": "/themes",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 349
+        "line": 348
       }
     },
     {
@@ -48946,7 +48946,7 @@
       "name": "/live-proofs",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 360
+        "line": 359
       }
     },
     {
@@ -48955,7 +48955,7 @@
       "name": "/live-proofs/surfaces",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 361
+        "line": 360
       }
     },
     {
@@ -48964,7 +48964,7 @@
       "name": "/live-proofs/layouts",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 362
+        "line": 361
       }
     },
     {
@@ -48973,7 +48973,7 @@
       "name": "/live-proofs/semantics",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 363
+        "line": 362
       }
     },
     {
@@ -48982,7 +48982,7 @@
       "name": "/live-proofs/food",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 364
+        "line": 363
       }
     },
     {
@@ -48991,7 +48991,7 @@
       "name": "/live-proofs/playback",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 365
+        "line": 364
       }
     },
     {
@@ -49000,7 +49000,7 @@
       "name": "/live-proofs/analytics",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 366
+        "line": 365
       }
     },
     {
@@ -49009,7 +49009,7 @@
       "name": "/request-feature",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 367
+        "line": 366
       }
     },
     {
@@ -49018,7 +49018,7 @@
       "name": "/ai",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 368
+        "line": 367
       }
     },
     {
@@ -49027,7 +49027,7 @@
       "name": "/releases",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 369
+        "line": 368
       }
     },
     {
@@ -49036,7 +49036,7 @@
       "name": "/style-profiles",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 370
+        "line": 369
       }
     },
     {

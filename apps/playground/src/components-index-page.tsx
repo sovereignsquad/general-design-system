@@ -106,6 +106,7 @@ export function ComponentsIndexPage() {
           ]}
           rows={rows as (GdsComponentIndexRow & Record<string, unknown>)[]}
           getRowKey={(row) => row.name}
+          getRowId={(row) => `component-${row.name}`}
         />
       </ReferenceSection>
     </DocsPageShell>

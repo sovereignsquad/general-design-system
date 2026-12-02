@@ -24,6 +24,24 @@ describe('rankGdsSearchItems', () => {
     expect(rankGdsSearchItems(items, 'table').map((item) => item.id)).toEqual(['c-table', 'p-tables']);
   });
 
+  it('matches a run of title words only from a word start', () => {
+    const shells: GdsSearchItem[] = [
+      { id: 'p-stable', title: 'Stable Shell', href: '/patterns#entry-stable-shell', group: 'Patterns' },
+      { id: 'c-table', title: 'DataTable', href: '/x', group: 'Components' },
+    ];
+    expect(rankGdsSearchItems(shells, 'table').map((item) => item.id)).toEqual(['c-table']);
+    expect(rankGdsSearchItems(shells, 'datatable')[0].id).toBe('c-table');
+  });
+
+  it('ranks an item whose keyword is the whole query above partial title matches', () => {
+    const providers: GdsSearchItem[] = [
+      { id: 'c-form', title: 'GdsFormProvider', href: '/a', group: 'Components' },
+      { id: 'c-toast', title: 'GdsToastProvider', href: '/b', group: 'Components' },
+      { id: 's-provider', title: 'Add the provider', href: '/install#add-provider', group: 'Pages', keywords: ['GdsProvider'] },
+    ];
+    expect(rankGdsSearchItems(providers, 'GdsProvider')[0].id).toBe('s-provider');
+  });
+
   it('reads camelCase component names as words', () => {
     expect(rankGdsSearchItems(items, 'date input')[0].id).toBe('c-dateinput');
   });
@@ -31,7 +49,7 @@ describe('rankGdsSearchItems', () => {
   it('requires every word, ignores case and accents, and honours the limit', () => {
     expect(rankGdsSearchItems(items, 'data zebra')).toEqual([]);
     expect(rankGdsSearchItems(items, 'CAFE')[0].id).toBe('p-cafe');
-    expect(rankGdsSearchItems(items, 'a', 2)).toHaveLength(2);
+    expect(rankGdsSearchItems(items, 'd', 2)).toHaveLength(2);
     expect(rankGdsSearchItems(items, '   ')).toEqual([]);
   });
 });

@@ -1054,6 +1054,26 @@ describe('@sovereignsquad/gds-compliance basic (non-strict) raw-color scan', () 
     expect(findings[0].file).toContain('chartTheme.ts');
   });
 
+  it('does not flag a URL fragment that starts with hex letters', () => {
+    const fixture = createFixture({
+      'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
+      'src/app/links.ts': `export const links = ['/install#add-provider', '#cafe-menu', '#deadline_2'];`,
+    });
+
+    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
+    expect(report.findings.filter((finding) => finding.rule === 'forbidden-color')).toHaveLength(0);
+  });
+
+  it('still flags a hex colour followed by punctuation', () => {
+    const fixture = createFixture({
+      'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
+      'src/app/colors.ts': `export const c = { border: '1px solid #add', fill: '#abcdef;' };`,
+    });
+
+    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
+    expect(report.findings.filter((finding) => finding.rule === 'forbidden-color')).toHaveLength(1);
+  });
+
   it('does not flag a hex/rgb literal used only as a var() fallback', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),

@@ -53,16 +53,28 @@ interface PreparedItem {
   item: GdsSearchItem;
   title: string;
   titleWords: string[];
+  /** Each title word's start offset in the title with its spaces removed. */
+  titleWordStarts: number[];
   keywordWords: string[];
+  /** Each keyword as its normalised words, to recognise a keyword typed in full. */
+  keywordPhrases: string[];
   descriptionWords: string[];
 }
 
 function prepare(item: GdsSearchItem): PreparedItem {
+  const titleWords = words(item.title);
+  const titleWordStarts: number[] = [];
+  titleWords.reduce((offset, word) => {
+    titleWordStarts.push(offset);
+    return offset + word.length;
+  }, 0);
   return {
     item,
-    title: words(item.title).join(' '),
-    titleWords: words(item.title),
+    title: titleWords.join(' '),
+    titleWords,
+    titleWordStarts,
     keywordWords: (item.keywords ?? []).flatMap(words),
+    keywordPhrases: (item.keywords ?? []).map((keyword) => words(keyword).join(' ')),
     descriptionWords: words(item.description ?? ''),
   };
 }
@@ -70,7 +82,9 @@ function prepare(item: GdsSearchItem): PreparedItem {
 function wordScore(prepared: PreparedItem, word: string): number {
   if (prepared.titleWords.includes(word)) return 40;
   if (prepared.titleWords.some((w) => w.startsWith(word))) return 30;
-  if (prepared.title.replace(/ /g, '').includes(word)) return 15;
+  // A query word spanning several title words ("datatable" for DataTable), from a word start.
+  const joined = prepared.title.replace(/ /g, '');
+  if (prepared.titleWordStarts.some((start) => joined.startsWith(word, start))) return 15;
   if (prepared.keywordWords.some((w) => w.startsWith(word))) return 20;
   if (prepared.descriptionWords.some((w) => w.startsWith(word))) return 8;
   return 0;
@@ -79,7 +93,8 @@ function wordScore(prepared: PreparedItem, word: string): number {
 /**
  * Ranks items for a query. Every word of the query must match the title, a keyword or the
  * description (a word or the start of one; camelCase names count as separate words); titles outrank keywords, keywords outrank
- * descriptions, and a title equal to or starting with the whole query ranks first.
+ * descriptions, and a title equal to or starting with the whole query ranks first. A keyword equal to
+ * the whole query adds as much as a title match, so a reviewed synonym beats a partial name match.
  * Accents and case are ignored. Returns at most `limit` items.
  */
 export function rankGdsSearchItems(items: GdsSearchItem[], query: string, limit = 20): GdsSearchItem[] {
@@ -102,6 +117,8 @@ export function rankGdsSearchItems(items: GdsSearchItem[], query: string, limit 
     if (!matchedAll) continue;
     if (prepared.title === whole) score += 100;
     else if (prepared.title.startsWith(whole)) score += 50;
+    // A keyword typed in full ranks like a title match: the item was named for that query.
+    if (prepared.keywordPhrases.includes(whole)) score += 60;
     scored.push({ item, score });
   }
   return scored
