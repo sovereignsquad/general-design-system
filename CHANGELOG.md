@@ -13,7 +13,7 @@ All notable policy changes to the General Design System are recorded here.
   - `DocsHeaderActionSelect` (the header locale select) is the md control height instead of the sm input's 36px.
   - The touch-target sweep treats an issue reference inside a heading or bold text as an inline link (WCAG 2.5.8), as it already did inside a paragraph. The budget drops from 268 to 252 over 28 routes.
   - `GdsMap` docks a selected pin's preview card under the map on phones, instead of overlaying it inside a 272px scroll box that hid 166px of the card. `npm run verify:map-preview-runtime` checks the card at 390px.
-- **Document titles (#1034).** `DocsShell` `documentTitleSuffix` makes each `DocsPageShell` set `document.title` to "Page · suffix". The reference site uses "General Design System". The new exports are `GdsDocumentTitle` and `GdsDocumentTitleProvider`.
+- **Document titles (#1034).** `DocsShell` `documentTitleSuffix` makes each `DocsPageShell` set `document.title` to "Page · suffix". A page titled the same as the suffix, such as a home page, gets the suffix alone, not "General Design System · General Design System". The reference site uses "General Design System". The new exports are `GdsDocumentTitle` and `GdsDocumentTitleProvider`.
 - **Language (#1033).**
   - `GdsProvider` sets `<html lang>` and `dir` from `locale` (`applyDocumentLanguage`, defaulting to `applyDocumentColorScheme`).
   - New `useGdsLocalePreference` keeps the reader's locale across reloads and navigation: `?locale=` first, then the stored choice. The reference site uses it.

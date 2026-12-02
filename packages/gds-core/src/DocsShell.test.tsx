@@ -41,6 +41,15 @@ describe('DocsShell documentTitleSuffix', () => {
     expect(document.title).toBe('Before');
   });
 
+  it('uses the suffix alone for a page titled the same as the suffix', () => {
+    renderWithGds(
+      <DocsShell brand="GDS" documentTitleSuffix="General Design System">
+        <DocsPageShell title="General Design System">body</DocsPageShell>
+      </DocsShell>,
+    );
+    expect(document.title).toBe('General Design System');
+  });
+
   it('leaves the document title alone without a suffix', () => {
     document.title = 'Untouched';
     renderWithGds(

@@ -22,12 +22,12 @@ export function GdsDocumentTitleProvider({ suffix, children }: GdsDocumentTitleP
 
 /** Props for {@link GdsDocumentTitle}. */
 export interface GdsDocumentTitleProps {
-  /** The page title; an empty string leaves only the suffix. */
+  /** The page title; an empty string, or one equal to the suffix (a home page), leaves only the suffix. */
   title: string;
 }
 
 /**
- * Sets `document.title` to "title · suffix" while mounted, inside a {@link GdsDocumentTitleProvider},
+ * Sets `document.title` to "title · suffix" (the suffix alone when the title is empty or equals it) while mounted, inside a {@link GdsDocumentTitleProvider},
  * and restores the previous title when it unmounts. Renders nothing.
  */
 export function GdsDocumentTitle({ title }: GdsDocumentTitleProps) {
@@ -35,7 +35,7 @@ export function GdsDocumentTitle({ title }: GdsDocumentTitleProps) {
   useEffect(() => {
     if (suffix === null) return undefined;
     const previous = document.title;
-    document.title = title ? `${title} · ${suffix}` : suffix;
+    document.title = title && title.trim() !== suffix.trim() ? `${title} · ${suffix}` : suffix;
     return () => {
       document.title = previous;
     };
