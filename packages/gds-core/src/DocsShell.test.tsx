@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { DocsShell } from './DocsShell';
+import { DocsPageShell } from './DocsPageShell';
 
 describe('DocsShell pageFooter', () => {
   it('renders the site footer after the page content, inside the main area', () => {
@@ -24,5 +25,29 @@ describe('DocsShell pageFooter', () => {
       </DocsShell>,
     );
     expect(container.ownerDocument.querySelector('[data-gds-docs-shell-page-footer]')).toBeNull();
+  });
+});
+
+describe('DocsShell documentTitleSuffix', () => {
+  it('titles the document after the page inside a shell that sets a suffix, and restores it on unmount', () => {
+    document.title = 'Before';
+    const { unmount } = renderWithGds(
+      <DocsShell brand="GDS" documentTitleSuffix="General Design System">
+        <DocsPageShell title="Install">body</DocsPageShell>
+      </DocsShell>,
+    );
+    expect(document.title).toBe('Install · General Design System');
+    unmount();
+    expect(document.title).toBe('Before');
+  });
+
+  it('leaves the document title alone without a suffix', () => {
+    document.title = 'Untouched';
+    renderWithGds(
+      <DocsShell brand="GDS">
+        <DocsPageShell title="Install">body</DocsPageShell>
+      </DocsShell>,
+    );
+    expect(document.title).toBe('Untouched');
   });
 });

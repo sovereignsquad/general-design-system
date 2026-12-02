@@ -22,8 +22,8 @@
     },
     {
       "key": "touchTargetFloorViolations",
-      "measured": 268,
-      "value": 268,
+      "measured": 252,
+      "value": 252,
       "direction": "max",
       "unit": "count",
       "finding": "issue 628 / issue 629 / issue 659",
@@ -92,7 +92,7 @@
     },
     {
       "key": "englishLeakageWorstLocale",
-      "measured": 0.13,
+      "measured": 0.12,
       "value": 0.13,
       "direction": "max",
       "unit": "%",
@@ -142,8 +142,8 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 343,
-      "value": 343,
+      "measured": 342,
+      "value": 342,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",

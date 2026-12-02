@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Anchor, Container, Group, Stack, Text, Title } from '@mantine/core';
 import { GdsBreadcrumbs, type GdsBreadcrumbItem } from './GdsBreadcrumbs';
+import { GdsDocumentTitle } from './GdsDocumentTitle.client';
 
 /** Breadcrumb item for the docs shell; alias of {@link GdsBreadcrumbItem}. */
 export type BreadcrumbItem = GdsBreadcrumbItem;
@@ -9,6 +10,7 @@ export type BreadcrumbItem = GdsBreadcrumbItem;
 export interface DocsPageShellProps {
   /** Breadcrumb trail rendered above the title. */
   breadcrumbs?: BreadcrumbItem[];
+  /** Page heading; inside a `DocsShell` with `documentTitleSuffix` it also sets the document title. */
   title: string;
   /** Lead paragraph shown under the title. */
   lead?: ReactNode;
@@ -49,6 +51,7 @@ export function DocsPageShell({
 }: DocsPageShellProps) {
   return (
     <Container fluid py="xl" px={{ base: 'md', md: 'lg', lg: 'xl' }} w="100%" maw="100%">
+      <GdsDocumentTitle title={title} />
       <Group align="flex-start" gap="xl" wrap="nowrap">
         <Stack component="article" gap="lg" flex={1} miw={0}>
           <GdsBreadcrumbs items={breadcrumbs} />

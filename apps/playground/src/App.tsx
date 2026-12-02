@@ -3,6 +3,7 @@ import { loadSitePhraseIndex } from './site-phrase-translation';
 import { BrowserRouter as Router, Link, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import {
   GdsProvider,
+  useGdsLocalePreference,
   useGdsTranslation,
   useGdsThemePresetState,
 } from '@sovereignsquad/gds-theme';
@@ -191,11 +192,9 @@ function RouteFallback() {
 }
 
 function PlaygroundContent() {
-  const [locale, setLocale] = useState<string>(() => {
-    const requestedLocale = new URLSearchParams(window.location.search).get('locale');
-    // Must check registry membership, not truthiness: getSiteLocale always falls back
-    // internally, so a truthy but invalid locale would never be caught here.
-    return requestedLocale && requestedLocale in siteLocaleRegistry ? requestedLocale : 'en';
+  const { locale, setLocale } = useGdsLocalePreference({
+    supported: Object.keys(siteLocaleRegistry),
+    storageKey: 'gds-reference-locale',
   });
   const {
     selection: siteThemeSelection,
@@ -272,12 +271,7 @@ function PlaygroundContent() {
           value: id,
           label: localeValue.label,
         }))}
-        onChange={(value) => {
-          setLocale(value);
-          const nextUrl = new URL(window.location.href);
-          nextUrl.searchParams.set('locale', value);
-          window.history.replaceState(null, '', nextUrl);
-        }}
+        onChange={setLocale}
       />
       <ThemeToggle
         onColorSchemeChange={setSiteThemeScheme}
@@ -316,6 +310,7 @@ function PlaygroundContent() {
         mobileNavigationMode="drawer"
         contentWidth="full"
         pageFooter={<SiteFooter />}
+        documentTitleSuffix="General Design System"
       >
         {locale !== effectiveLocale ? (
           <ReferenceLocaleNotice

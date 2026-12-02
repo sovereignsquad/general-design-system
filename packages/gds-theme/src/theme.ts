@@ -155,6 +155,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     // Dialog titles are headings: they render as <h2>, so they carry heading weight rather than
     // the body weight Mantine gives them.
     Modal: {
+      // GDS-owned hook for the opaque overlay surface rule in styles.css.
+      classNames: { content: 'gds-overlay-content' },
       defaultProps: {
         radius: 'var(--gds-radius-modal)',
       },
@@ -163,6 +165,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
     },
     Drawer: {
+      // GDS-owned hook for the opaque overlay surface rule in styles.css.
+      classNames: { content: 'gds-overlay-content' },
       defaultProps: {
         radius: 'var(--gds-radius-drawer)',
       },
@@ -200,6 +204,18 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     // resolves to 41px. `--gds-control-height-md` is the governed control height, and
     // `resolveGdsDensityTokens` already clamps it to GDS_MIN_TARGET_PX under every density
     // mode, so consuming it here keeps the floor true rather than restating the number.
+    // The menu toggle is a tap target: at least the md control height (44px), lines centred.
+    Burger: {
+      styles: {
+        root: {
+          minWidth: 'var(--gds-control-height-md)',
+          minHeight: 'var(--gds-control-height-md)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+      },
+    },
     NavLink: {
       classNames: { root: 'gds-navlink', description: 'gds-navlink-description' },
       styles: {

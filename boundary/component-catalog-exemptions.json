@@ -136,6 +136,8 @@
     "KanbanCard": "Kanban sub-part (KanbanBoard.client) \u2014 card cell composed inside the registered KanbanBoard pattern.",
     "KanbanColumn": "Kanban sub-part (KanbanBoard.client) \u2014 column composed inside the registered KanbanBoard pattern.",
     "GdsInlineLink": "Inline text-link atom (governed Anchor) \u2014 composed into registered patterns and reference pages, not itself a catalog pattern; the typography-atom precedent.",
-    "GdsRouteScroll": "Renders nothing: applies scroll position on route changes (top on a new page, the #id target, the saved position on Back) for the docs shell; its behaviour is checked by verify:site-navigation-runtime."
+    "GdsRouteScroll": "Renders nothing: applies scroll position on route changes (top on a new page, the #id target, the saved position on Back) for the docs shell; its behaviour is checked by verify:site-navigation-runtime.",
+    "GdsDocumentTitle": "Renders nothing: sets document.title for DocsPageShell inside a DocsShell with documentTitleSuffix; covered by DocsShell.test.tsx.",
+    "GdsDocumentTitleProvider": "Context provider for GdsDocumentTitle's site-name suffix; rendered by DocsShell, not a catalog pattern."
   }
 }

@@ -1,0 +1,44 @@
+'use client';
+
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
+
+const DocumentTitleSuffixContext = createContext<string | null>(null);
+
+/** Props for {@link GdsDocumentTitleProvider}. */
+export interface GdsDocumentTitleProviderProps {
+  /** Appended to every page title, e.g. the site name: "Install · General Design System". */
+  suffix: string;
+  children: ReactNode;
+}
+
+/**
+ * Turns on document titles for the pages inside it: each {@link GdsDocumentTitle} (rendered by
+ * `DocsPageShell`) sets `document.title` to "Page · suffix". `DocsShell` provides it when given
+ * `documentTitleSuffix`. Without a provider, page titles leave `document.title` alone.
+ */
+export function GdsDocumentTitleProvider({ suffix, children }: GdsDocumentTitleProviderProps) {
+  return <DocumentTitleSuffixContext.Provider value={suffix}>{children}</DocumentTitleSuffixContext.Provider>;
+}
+
+/** Props for {@link GdsDocumentTitle}. */
+export interface GdsDocumentTitleProps {
+  /** The page title; an empty string leaves only the suffix. */
+  title: string;
+}
+
+/**
+ * Sets `document.title` to "title · suffix" while mounted, inside a {@link GdsDocumentTitleProvider},
+ * and restores the previous title when it unmounts. Renders nothing.
+ */
+export function GdsDocumentTitle({ title }: GdsDocumentTitleProps) {
+  const suffix = useContext(DocumentTitleSuffixContext);
+  useEffect(() => {
+    if (suffix === null) return undefined;
+    const previous = document.title;
+    document.title = title ? `${title} · ${suffix}` : suffix;
+    return () => {
+      document.title = previous;
+    };
+  }, [title, suffix]);
+  return null;
+}

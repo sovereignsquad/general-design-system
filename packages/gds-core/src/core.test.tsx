@@ -130,7 +130,7 @@ import {
   getGdsDesignTokenMappings,
   validateGdsDesignHandoffMappings,
 } from './GdsDesignHandoff';
-import { getGdsVibeThemes } from '@sovereignsquad/gds-theme';
+import { getGdsVibeThemeCssVariables, getGdsVibeThemes, resolveGdsVibeTheme } from '@sovereignsquad/gds-theme';
 
 function mockMatchMedia(matches: boolean) {
   const original = window.matchMedia;
@@ -4966,6 +4966,13 @@ describe('GdsColorSystemReference (issue 661)', () => {
     expect(screen.getByText('bg.canvas')).toBeInTheDocument();
     expect(screen.getAllByText(/^#/).length).toBeGreaterThan(0);
     expect(screen.getByText('Accent names', { exact: false })).toBeInTheDocument();
+  });
+
+  it('explains the preset primary and brand.primary with both values read from the default preset (#1038)', () => {
+    const { container } = renderWithGds(<GdsColorSystemReference />);
+    const explainer = container.querySelector('[data-gds-color-primary-explainer]');
+    expect(explainer?.textContent).toContain(resolveGdsVibeTheme('default').primary);
+    expect(explainer?.textContent).toContain(getGdsVibeThemeCssVariables('default', 'light')['--gds-brand-primary']);
   });
 });
 

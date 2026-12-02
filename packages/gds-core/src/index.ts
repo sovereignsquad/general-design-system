@@ -74,6 +74,7 @@ export * from './GdsCompareButton';
 // ── Feedback, empty & async states ──
 export * from './EmptyState';
 export * from './StateBlock';
+export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './PlaceholderPanel';
 export * from './ConfirmDialog';
@@ -187,6 +188,7 @@ export * from './OverlayManager.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';
+export * from './GdsDocumentTitle.client';
 export * from './GdsSiteSearch.client';
 export * from './GdsI18nRuntime';
 export { resolveGdsLocale, formatGdsNumber, formatGdsCurrency, formatGdsDate, formatGdsRelativeTime, formatGdsPlural, compareGdsLocaleString, sortGdsLocaleStrings, createGdsMissingKeyTracker, resolveGdsMessage, createGdsTextExpansionFixture } from './GdsI18nRuntime.shared';

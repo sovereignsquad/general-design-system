@@ -48,6 +48,7 @@ export * from './DetailProfileShell';
 export * from './DetailFactsTable';
 export { GDS_DETAIL_FACT_IDS, GDS_DETAIL_FACTS_LABEL_COLUMN_PX } from './DetailFactsTable.shared';
 export * from './StateBlock';
+export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './DataToolbar';
 export * from './ListingPrimitives';

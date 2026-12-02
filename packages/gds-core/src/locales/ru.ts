@@ -458,4 +458,12 @@ export const ru = {
   'gds.search.results': "Результаты поиска",
   'gds.search.open': "Поиск по сайту (Ctrl+K)",
   'gds.search.openPlain': "Поиск по сайту",
+  'gds.usageGuidance.whenToUse': "Когда использовать",
+  'gds.usageGuidance.variants': "Варианты",
+  'gds.usageGuidance.states': "Штаты",
+  'gds.usageGuidance.do': "Делать",
+  'gds.usageGuidance.dont': "Не",
+  'gds.simpleDataTable.errorTitle': "Невозможно загрузить данные",
+  'gds.simpleDataTable.loadingTitle': "Загрузка данных",
+  'gds.simpleDataTable.loadingDescription': "Подождите, пока будет подготовлен общий набор данных.",
 };

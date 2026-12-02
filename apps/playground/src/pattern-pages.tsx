@@ -3,7 +3,9 @@ import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSyste
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
-import { getPrimaryRoutes, getRouteLabel } from './site-routes';
+import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
+import { patternGuidance } from './pattern-guidance';
+import { GDS_PUBLIC_COMPONENT_COUNT } from './generated-component-census';
 import { releaseGroups } from './generated-release-notes';
 import {
   AISearchCard,
@@ -81,6 +83,14 @@ import {
   DocsCodeBlock,
   DocsCodeDisclosure,
   GdsReleaseNotes,
+  GdsUsageGuidance,
+  GdsAdminDashboardTemplate,
+  GdsSettingsTemplate,
+  GdsResourceManagerTemplate,
+  GdsCrudEditorTemplate,
+  GdsPublicEventTemplate,
+  GdsErrorPageTemplate,
+  GdsEmptyStateTemplate,
   type GdsRelease,
   DocsShell,
   DocsPageShell,
@@ -271,6 +281,61 @@ function ReleaseNotesDemo() {
       issueHref={(issue) => `https://github.com/sovereignsquad/general-design-system/issues/${issue}`}
       releases={releases}
     />
+  );
+}
+
+// Each template with small sample content; the templates own their layout and states.
+function PageTemplatesDemo() {
+  const orders = [
+    { id: 'A-1001', customer: 'Northwind', status: 'Paid' },
+    { id: 'A-1002', customer: 'Contoso', status: 'Pending' },
+  ];
+  return (
+    <GdsStack gap="lg">
+      <BoundedPreviewSurface minHeight="22rem">
+        <GdsAdminDashboardTemplate
+          title="Admin dashboard"
+          description="Metrics and sections behind one shared loading, empty and error gate."
+          metrics={[{ label: 'Open orders', value: '24' }, { label: 'Paid today', value: '€1,840' }]}
+          sections={[{ id: 'recent', title: 'Recent activity', content: <BodyText>Two orders were paid in the last hour.</BodyText> }]}
+        />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="18rem">
+        <GdsSettingsTemplate
+          title="Settings"
+          groups={[{ id: 'profile', title: 'Profile', fields: <TextInput label="Display name" defaultValue="Ada" /> }]}
+        />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="18rem">
+        <GdsResourceManagerTemplate
+          title="Orders"
+          columns={[{ key: 'id', header: 'Order' }, { key: 'customer', header: 'Customer' }, { key: 'status', header: 'Status' }]}
+          rows={orders}
+          getRowKey={(row) => row.id}
+        />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="18rem">
+        <GdsCrudEditorTemplate
+          title="Edit order A-1001"
+          form={<TextInput label="Customer" defaultValue="Northwind" />}
+          destructiveZone={<SemanticButton action="delete" destructive />}
+        />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="18rem">
+        <GdsPublicEventTemplate
+          title="Design systems meetup"
+          when="Thursday, 18:00"
+          location="Budapest"
+          details={<BodyText>Talks on tokens, theming and accessibility.</BodyText>}
+        />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="14rem">
+        <GdsErrorPageTemplate code="404" title="Page not found" />
+      </BoundedPreviewSurface>
+      <BoundedPreviewSurface minHeight="14rem">
+        <GdsEmptyStateTemplate title="No orders yet" description="Orders appear here after the first purchase." />
+      </BoundedPreviewSurface>
+    </GdsStack>
   );
 }
 
@@ -2363,7 +2428,7 @@ function DesignRuleProfilePanelDemo() {
   return (
     <SectionPanel
       title="Design rule profile"
-      description="A preset's declared color-proportion classification (GH-644), measured rendered reality (GH-649/GH-650), type-scale ratio (GH-645), and color-harmony classification (GH-646) -- every number read live from the real resolvers and a generated copy of the measurement artifact, never a hand-typed literal."
+      description="A preset's declared colour proportions, the proportions measured on the rendered page, its type-scale ratio and its colour-harmony classification. Every number is read live from the theme resolvers and a generated copy of the measurement, never typed in."
     >
       <VibeThemePicker value={preset} onChange={setPreset} label="Preset" />
       <GdsDesignRuleProfilePanel preset={preset} />
@@ -3198,6 +3263,10 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'site-search':
       return <SiteSearchDemo />;
+    case 'page-templates':
+      return <PageTemplatesDemo />;
+    case 'usage-guidance':
+      return <GdsUsageGuidance {...patternGuidance.buttons} headingOrder={3} />;
     case 'docs-shell':
       return (
         <BoundedPreviewSurface minHeight="30rem">
@@ -3993,13 +4062,24 @@ function PatternEntryCard({ entry }: { entry: PatternRegistryEntry }) {
     <SectionPanel id={`entry-${entry.id}`} title={entry.title} description={entry.summary}>
       <CoverageText entry={entry} />
       {renderEntryDemo(entry)}
+      {patternGuidance[entry.id] ? <GdsUsageGuidance {...patternGuidance[entry.id]} headingOrder={3} /> : null}
       <PatternUsage entry={entry} />
     </SectionPanel>
   );
 }
 
+// Families with their own top-level page (/foundations, /components, /systems): their old
+// /patterns/<family> path redirects there.
+const topLevelFamilies = new Set(
+  getLegacyRedirects()
+    .map((redirect) => redirect.legacyPath.match(/^\/patterns\/([a-z-]+)$/)?.[1])
+    .filter((family): family is string => Boolean(family)),
+);
+
 export function PatternsIndexPage() {
-  const counts = Object.entries(familyMeta).map(([family, meta]) => ({
+  const compositionFamilies = Object.entries(familyMeta).filter(([family]) => !topLevelFamilies.has(family));
+  const compositionCount = compositionFamilies.reduce((sum, [family]) => sum + getFamilyEntries(family as PatternFamily).length, 0);
+  const counts = compositionFamilies.map(([family, meta]) => ({
     id: family,
     title: meta.title,
     description: meta.description,
@@ -4010,14 +4090,24 @@ export function PatternsIndexPage() {
   return (
     <DocsPageShell
       title="Pattern Catalog"
-      eyebrow="SSOT-aligned live catalog"
-      lead="This catalog maps the documented pattern inventory to live runtime proof. The markdown SSOT remains normative, and this site is the visual reference."
+      eyebrow="How components combine"
+      lead="Patterns show how GDS components combine for common tasks: forms, tables, dashboards, sign-in, messaging. Each entry renders the shipped components live, with the code to use them."
     >
+      <ReferenceSection title="Three ways into GDS" description="The site has three catalogues, each answering a different question.">
+        <ReferenceLinkGrid
+          columns={3}
+          items={[
+            { id: 'components', title: 'Components', description: `Every exported building block, A to Z: ${GDS_PUBLIC_COMPONENT_COUNT} components.`, href: '/general-design-system/components' },
+            { id: 'patterns', title: 'Patterns', description: `Compositions of those components for a task: ${compositionCount} entries in ${compositionFamilies.length} families, below.`, href: '/general-design-system/patterns' },
+            { id: 'systems', title: 'Systems', description: `Generated imagery, maps and badges: ${getFamilyEntries('systems').length} entries.`, href: '/general-design-system/systems' },
+          ]}
+        />
+      </ReferenceSection>
       <SiteTourLauncher
         tourId="gds-patterns"
         steps={[
           { id: 'patterns-families', target: 'patterns-families', title: 'Browse pattern families', body: 'Each family is a public route grouping documented patterns. Open one to inspect its live, governed runtime contract.', placement: 'bottom' },
-          { id: 'patterns-coverage', target: 'patterns-coverage', title: 'Every pattern is traceable', body: 'The catalog stays a strict consumer of shipped primitives — each entry maps back to the canonical markdown SSOT, never a local fork.', placement: 'top' },
+          { id: 'patterns-coverage', target: 'patterns-coverage', title: 'Every pattern is traceable', body: 'The catalog stays a strict consumer of shipped primitives — each entry matches the documented component inventory, never a local fork.', placement: 'top' },
         ]}
       />
       <GdsBox data-gds-tour-target="patterns-families">
@@ -4031,7 +4121,7 @@ export function PatternsIndexPage() {
           columns={3}
           items={[
             { id: 'live', title: 'Live proofs', description: 'Documented patterns should be represented by shipped package surfaces or bounded examples.' },
-            { id: 'traceable', title: 'Traceable to SSOT', description: 'Each entry keeps its section, family, route, and summary aligned with the canonical markdown inventory.' },
+            { id: 'traceable', title: 'Matches the docs', description: 'Each entry keeps its section, family, route, and summary aligned with the canonical markdown inventory.' },
             { id: 'governed', title: 'No local authority', description: 'When the site needs a reusable surface, it belongs in GDS rather than in the app layer.' },
           ]}
         />
@@ -4116,7 +4206,8 @@ export function PatternFamilyPage({ family }: { family: PatternFamily }) {
       title={meta.title}
       eyebrow="Pattern family"
       lead={meta.description}
-      breadcrumbs={[
+      // Top-level families sit beside Patterns in the menu, so they take no Patterns breadcrumb.
+      breadcrumbs={topLevelFamilies.has(family) ? [] : [
         { label: 'Patterns', href: '/general-design-system/patterns' },
         { label: meta.title },
       ]}

@@ -41,6 +41,11 @@ export const REGISTERED_NUMERIC_CLAIMS = {
 };
 
 export const REGISTERED_CLAIMS = {
+  "A preset's declared colour proportions, the proportions measured on the rendered page, its type-scale ratio and its colour-harmony classification. Every number is read live from the theme resolvers and a generated copy of the measurement, never typed in.": {
+    evidence: 'derived',
+    ref: 'GdsDesignRuleProfilePanel (packages/gds-core/src/GdsDesignRuleProfilePanel.tsx) calls resolveGdsColorProportionProfile, resolveGdsTypeScaleProfile and resolveGdsColorHarmonyProfile at render and reads the measured proportions from generated-design-rule-coverage.ts, which verify:design-rule-coverage-module keeps current.',
+    note: 'The panel holds no number of its own; each value comes from a resolver call or the generated module.',
+  },
   'Every BrandSemanticRole grouped by its 60-30-10 proportion classification, the governed accent axis (names, shades, enforcement per mode), and the live contrast matrix for the default preset — embedding GdsAccentContrastMatrix so this page can never disagree with verify:accent-contrast.': {
     evidence: 'derived',
     ref: 'GdsColorSystemReference embeds GdsAccentContrastMatrix, which calls evaluateGdsAccentContrast() -- the same function verify:accent-contrast runs. Two callers of one function cannot compute two different answers.',
@@ -119,7 +124,7 @@ export const REGISTERED_CLAIMS = {
     reviewBy: '2027-02-01',
     note: 'A rule about what a consumer puts in a toast. GDS ships no toast that renders a badge; it cannot prevent an app passing one.',
   },
-  'The catalog stays a strict consumer of shipped primitives — each entry maps back to the canonical markdown SSOT, never a local fork.': {
+  'The catalog stays a strict consumer of shipped primitives — each entry matches the documented component inventory, never a local fork.': {
     evidence: 'gate',
     ref: 'verify:pattern-catalog-coverage + verify:playground-gds-only',
     note: 'The GDS-only gate fails on a playground-local reimplementation, which is exactly the "local fork" this forbids.',

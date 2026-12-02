@@ -458,4 +458,12 @@ export const de = {
   'gds.search.results': "Suchergebnisse",
   'gds.search.open': "Durchsuchen Sie die Website (Strg+K)",
   'gds.search.openPlain': "Durchsuchen Sie die Website",
+  'gds.usageGuidance.whenToUse': "Wann zu verwenden",
+  'gds.usageGuidance.variants': "Varianten",
+  'gds.usageGuidance.states': "Staaten",
+  'gds.usageGuidance.do': "Tun",
+  'gds.usageGuidance.dont': "Nicht",
+  'gds.simpleDataTable.errorTitle': "Daten können nicht geladen werden",
+  'gds.simpleDataTable.loadingTitle': "Daten werden geladen",
+  'gds.simpleDataTable.loadingDescription': "Bitte warten Sie, während der freigegebene Datensatz vorbereitet wird.",
 };

@@ -794,7 +794,7 @@ export function CoveragePage() {
     <DocsPageShell
       title="Coverage Matrix"
       eyebrow="Pattern parity status"
-      lead="This page is the runtime parity matrix between COMPONENTS_AND_PATTERNS.md and the official proof routes. Every status here is derived from what the catalog actually renders, not recorded by hand."
+      lead="Which documented components and patterns this site renders live, and which are still pending. Every status here is derived from what the catalog actually renders, not recorded by hand."
     >
       <SiteTourLauncher
         tourId="gds-coverage"
@@ -885,7 +885,7 @@ export function ApiReferencePage() {
         tourId="gds-api"
         steps={[
           { id: 'api-summary', target: 'api-summary', title: 'The public API at a glance', body: 'Every documented export is counted here by lane — live-proof evidence, support contracts, canonical stability, and dependency-governed boundaries.', placement: 'bottom' },
-          { id: 'api-table', target: 'api-table', title: 'Search the full export table', body: 'Each row is one public entry with its package, kind, runtime lane, docs status, stability, dependency boundary, and exact import path.', placement: 'top' },
+          { id: 'api-table', target: 'api-table', title: 'Search the full export table', body: 'Each row is one public entry with the package that defines it, its kind, where it runs (universal or client), docs status, stability, dependency boundary, and exact import path.', placement: 'top' },
         ]}
       />
       <GdsBox data-gds-tour-target="api-summary">
@@ -1478,6 +1478,31 @@ export function TokensPage({
           items={localizedLists.links}
           columns={2}
         />
+      </ReferenceSection>
+      <ReferenceSection title="Which brand factory?" description="Both factories return a theme that descends from gdsTheme; pick by what your brand needs to change.">
+        <FeatureBand
+          columns={3}
+          items={[
+            {
+              id: 'public-brand',
+              title: 'createPublicBrandTheme',
+              description: 'You change only Mantine-level choices: the primary colour (a Mantine colour name), fonts, flat or editorial surfaces. GDS role colours (page, text, accent, states) stay the default ones, and no contrast check runs.',
+            },
+            {
+              id: 'custom-brand',
+              title: 'createBrandTheme({ brandColors, fonts })',
+              description: 'Your brand owns its colours as hex values. The five inputs set the --gds-* role map in both schemes, and the factory throws when a checked text pair falls below WCAG AA. It composes createPublicBrandTheme for the Mantine theme.',
+            },
+            {
+              id: 'named-brand',
+              title: "createBrandTheme('harbor' | 'ochre')",
+              description: 'You use one of the built-in brand lanes, optionally with your own ramp or fonts.',
+            },
+          ]}
+        />
+        <GdsInlineLink href="https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md#choosing-a-brand-factory">
+          Inputs, roles and contrast scope of each factory
+        </GdsInlineLink>
       </ReferenceSection>
     </DocsPageShell>
   );

@@ -458,4 +458,12 @@ export const ko = {
   'gds.search.results': "검색결과",
   'gds.search.open': "사이트 검색(Ctrl+K)",
   'gds.search.openPlain': "사이트 검색",
+  'gds.usageGuidance.whenToUse': "언제 사용하나요?",
+  'gds.usageGuidance.variants': "변형",
+  'gds.usageGuidance.states': "상태",
+  'gds.usageGuidance.do': "하다",
+  'gds.usageGuidance.dont': "하지 않다",
+  'gds.simpleDataTable.errorTitle': "데이터를 로드할 수 없습니다.",
+  'gds.simpleDataTable.loadingTitle': "데이터 로드 중",
+  'gds.simpleDataTable.loadingDescription': "공유 데이터세트가 준비되는 동안 잠시 기다려 주세요.",
 };

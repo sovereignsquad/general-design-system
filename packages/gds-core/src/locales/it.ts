@@ -458,4 +458,12 @@ export const it = {
   'gds.search.results': "Risultati della ricerca",
   'gds.search.open': "Cerca nel sito (Ctrl+K)",
   'gds.search.openPlain': "Cerca nel sito",
+  'gds.usageGuidance.whenToUse': "Quando usarlo",
+  'gds.usageGuidance.variants': "Varianti",
+  'gds.usageGuidance.states': "Stati",
+  'gds.usageGuidance.do': "Fare",
+  'gds.usageGuidance.dont': "Non",
+  'gds.simpleDataTable.errorTitle': "Impossibile caricare i dati",
+  'gds.simpleDataTable.loadingTitle': "Caricamento dati",
+  'gds.simpleDataTable.loadingDescription': "Attendi la preparazione del set di dati condiviso.",
 };

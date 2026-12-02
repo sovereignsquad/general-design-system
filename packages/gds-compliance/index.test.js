@@ -1193,6 +1193,34 @@ describe('@sovereignsquad/gds-compliance design-rule scan (issue #652)', () => {
     expect(report.findings.filter((f) => f.rule === 'design-rule.missing-profile')).toEqual([]);
   });
 
+  it('does not flag createBrandTheme(...) quoted in a string or template literal', () => {
+    const fixture = createFixture({
+      'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
+      'src/docs.tsx': [
+        "export const cards = [{ title: 'createBrandTheme({ brandColors, fonts })' }];",
+        'export const prose = "Call createBrandTheme(name) for a preset.";',
+        'export const code = `const theme = createBrandTheme(\'harbor\');`;',
+      ].join('\n'),
+    });
+
+    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
+    expect(report.findings.filter((f) => f.rule === 'design-rule.missing-profile')).toEqual([]);
+  });
+
+  it('still flags the call on its own line when a string earlier in the file quotes the name', () => {
+    const fixture = createFixture({
+      'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
+      'src/theme.ts': [
+        "const label = 'createBrandTheme(...)';",
+        "export const theme = createBrandTheme('class-usa', { fonts });",
+      ].join('\n'),
+    });
+
+    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
+    const finding = report.findings.find((f) => f.rule === 'design-rule.missing-profile');
+    expect(finding?.file).toBe('src/theme.ts:2');
+  });
+
   it('produces no design-rule findings for a repo with no createBrandTheme calls at all', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),

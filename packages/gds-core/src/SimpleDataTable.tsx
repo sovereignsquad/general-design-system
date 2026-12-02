@@ -47,11 +47,11 @@ export function SimpleDataTable<T extends Record<string, unknown>>({
   const emptyDescription = emptyDescriptionProp ?? t('gds.simpleDataTable.emptyDescription', "There is no live data to show yet.");
 
   if (error) {
-    return <StateBlock variant="error" title="Unable to load data" description={error} compact titleOrder={stateTitleOrder} />;
+    return <StateBlock variant="error" title={t('gds.simpleDataTable.errorTitle', "Unable to load data")} description={error} compact titleOrder={stateTitleOrder} />;
   }
 
   if (loading) {
-    return <StateBlock variant="loading" title="Loading data" description="Please wait while the shared dataset is prepared." compact titleOrder={stateTitleOrder} />;
+    return <StateBlock variant="loading" title={t('gds.simpleDataTable.loadingTitle', "Loading data")} description={t('gds.simpleDataTable.loadingDescription', "Please wait while the shared dataset is prepared.")} compact titleOrder={stateTitleOrder} />;
   }
 
   if (!rows.length) {

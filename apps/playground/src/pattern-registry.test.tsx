@@ -66,8 +66,11 @@ describe('playground pattern registry', () => {
     renderWithGds(<PatternsIndexPage />);
 
     expect(screen.getByText('Pattern Catalog')).toBeTruthy();
-    expect(screen.getByText('Foundations')).toBeTruthy();
     expect(screen.getByText('Access & Recovery')).toBeTruthy();
+    // Top-level sections are introduced, not listed as pattern families.
+    expect(screen.getByText('Three ways into GDS')).toBeTruthy();
+    expect(screen.queryByText('Foundations')).toBeNull();
+    expect(screen.getByText(/Every exported building block, A to Z: \d+ components\./)).toBeTruthy();
   });
 
   it('renders a public family page with the documented entries', () => {

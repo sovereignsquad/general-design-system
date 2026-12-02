@@ -386,13 +386,6 @@ export const EXTENSION_POINTS = {
       + 'shell adopts it first (candidate: issue 707\'s browse canvas, open).',
     reviewBy: '2027-03-01',
   },
-  '--gds-layout-sheet-top-radius': {
-    reason:
-      'Layout axis (issue 698). Bottom-sheet top-corner radius. GdsSheet (OverlayManager.client.tsx) '
-      + 'is its consumer but renders a bottom Mantine Drawer with square top corners; issue 1019 '
-      + 'wires the token into it.',
-    reviewBy: '2027-03-01',
-  },
 
   // ── Reserved ai.* sub-brand accent lane (issue 697) ──
   '--gds-ai-gradient': {

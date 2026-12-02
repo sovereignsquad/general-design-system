@@ -458,4 +458,12 @@ export const he = {
   'gds.search.results': "תוצאות חיפוש",
   'gds.search.open': "חפש באתר (Ctrl+K)",
   'gds.search.openPlain': "חפש באתר",
+  'gds.usageGuidance.whenToUse': "מתי להשתמש",
+  'gds.usageGuidance.variants': "גרסאות",
+  'gds.usageGuidance.states': "מדינות",
+  'gds.usageGuidance.do': "לַעֲשׂוֹת",
+  'gds.usageGuidance.dont': "אל תעשה",
+  'gds.simpleDataTable.errorTitle': "לא ניתן לטעון נתונים",
+  'gds.simpleDataTable.loadingTitle': "טוען נתונים",
+  'gds.simpleDataTable.loadingDescription': "המתן בזמן שמערך הנתונים המשותף מוכן.",
 };

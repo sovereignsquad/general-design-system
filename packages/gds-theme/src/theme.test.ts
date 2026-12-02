@@ -45,6 +45,16 @@ describe('gdsTheme NavLink touch-target floor (#629)', () => {
   });
 });
 
+describe('gdsTheme Burger touch-target floor (#1037)', () => {
+  it('sizes the menu toggle from the governed control-height token on every shipped lane', () => {
+    for (const lane of [gdsTheme, gdsDarkPublicTheme, gdsFlatSurfaceTheme, gdsEditorialPublicTheme]) {
+      const root = (lane.components.Burger.styles as { root: Record<string, string> }).root;
+      expect(root.minWidth).toBe('var(--gds-control-height-md)');
+      expect(root.minHeight).toBe('var(--gds-control-height-md)');
+    }
+  });
+});
+
 describe('Badge type tokens (#952)', () => {
   it('reads opt-in weight and case tokens with Mantine\'s own Badge values as fallbacks', () => {
     const root = (gdsTheme.components.Badge.styles as { root: Record<string, string> }).root;

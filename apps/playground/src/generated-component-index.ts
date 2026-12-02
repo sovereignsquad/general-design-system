@@ -737,8 +737,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsAdminDashboardTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold, exempt per issue (templates/catalog)."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsAnalyticsTemplate",
@@ -1029,8 +1034,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsCrudEditorTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsDataTable",
@@ -1118,19 +1128,39 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsDocumentTitle",
+    "status": "exempt",
+    "reason": "Renders nothing: sets document.title for DocsPageShell inside a DocsShell with documentTitleSuffix; covered by DocsShell.test.tsx."
+  },
+  {
+    "name": "GdsDocumentTitleProvider",
+    "status": "exempt",
+    "reason": "Context provider for GdsDocumentTitle's site-name suffix; rendered by DocsShell, not a catalog pattern."
+  },
+  {
     "name": "GdsDrawer",
     "status": "exempt",
     "reason": "Overlay alias (OverlayManager) — same overlay pattern registered via FilterDrawer / GdsSidePanel on the drawers row."
   },
   {
     "name": "GdsEmptyStateTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsErrorPageTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsFormattedCurrency",
@@ -1456,8 +1486,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsPublicEventTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsRadarChart",
@@ -1521,8 +1556,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsResourceManagerTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsResponsiveChartFrame",
@@ -1586,8 +1626,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsSettingsTemplate",
-    "status": "exempt",
-    "reason": "Page template (GdsPageTemplates) — full-page scaffold."
+    "status": "registered",
+    "home": {
+      "id": "page-templates",
+      "family": "operations",
+      "section": "Page Templates"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsShapeElevationSystemReference",
@@ -1756,6 +1801,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "typography",
       "family": "foundations",
       "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsUsageGuidance",
+    "status": "registered",
+    "home": {
+      "id": "usage-guidance",
+      "family": "public",
+      "section": "Public Shells & Docs"
     },
     "alsoAppearsIn": []
   },

@@ -58,7 +58,7 @@ export function ConfirmDialog({
       </Text>
       <Group justify="flex-end">
         <SemanticButton action={cancelAction} label={cancelLabel} variant="default" onClick={onClose} disabled={loading} />
-        <SemanticButton action={confirmAction} label={confirmLabel} color={isDanger ? 'red' : undefined} onClick={onConfirm} loading={loading} />
+        <SemanticButton action={confirmAction} label={confirmLabel} destructive={isDanger} onClick={onConfirm} loading={loading} />
       </Group>
     </Modal>
   );

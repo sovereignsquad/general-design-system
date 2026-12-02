@@ -300,7 +300,7 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
           {navItems.map((item) => (
             <Stack key={item.id} gap="xs">
               {item.section ? (
-                <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0, marginTop: 12 }}>
+                <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0, marginTop: 'var(--gds-space-sm)' }}>
                   {item.section}
                 </Text>
               ) : null}
@@ -311,7 +311,7 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
                 py="sm"
                 style={{
                   minHeight: 54,
-                  borderRadius: 18,
+                  borderRadius: 'var(--gds-radius-lg)',
                   color: item.active ? athleteGold.accent : athleteGold.textDark,
                   background: item.active
                     ? `linear-gradient(90deg, color-mix(in srgb, ${athleteGold.accent} 18%, transparent), color-mix(in srgb, ${athleteGold.primary} 6%, transparent))`
@@ -742,7 +742,7 @@ export function ReferenceThemeExplorer({
                     aria-hidden="true"
                     style={{
                       height: 38,
-                      borderRadius: 12,
+                      borderRadius: 'var(--gds-radius-lg)',
                       background: value,
                       border: `1px solid ${selectedVibe.borderLight}`,
                     }}

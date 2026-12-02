@@ -3,11 +3,11 @@
   "darkSiblingsExcluded": 37,
   "cellsEvaluated": 1395,
   "obligationsSatisfied": {
-    "listed": 138,
-    "demoed": 160,
-    "explained": 123,
+    "listed": 141,
+    "demoed": 161,
+    "explained": 126,
     "variationsShown": 44,
-    "useCase": 29
+    "useCase": 33
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -1896,24 +1896,6 @@
       }
     },
     {
-      "token": "--gds-radius-lg",
-      "role": "radius-lg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-radius-pill",
       "role": "radius-pill",
       "declaredIn": [
@@ -2006,42 +1988,6 @@
     {
       "token": "--gds-space-2xs",
       "role": "space-2xs",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-xs",
-      "role": "space-xs",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-sm",
-      "role": "space-sm",
       "declaredIn": [
         "styles.css"
       ],
@@ -2792,24 +2738,6 @@
     {
       "token": "--gds-layout-content-bottom-padding",
       "role": "layout-content-bottom-padding",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-layout-sheet-top-radius",
-      "role": "layout-sheet-top-radius",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -4649,6 +4577,67 @@
       "useCase": false,
       "gaps": [
         "useCase"
+      ]
+    },
+    {
+      "token": "--gds-radius-lg",
+      "role": "radius-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
+      ]
+    },
+    {
+      "token": "--gds-space-xs",
+      "role": "space-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
+      ]
+    },
+    {
+      "token": "--gds-space-sm",
+      "role": "space-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
+      ]
+    },
+    {
+      "token": "--gds-layout-sheet-top-radius",
+      "role": "layout-sheet-top-radius",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
       ]
     },
     {

@@ -458,4 +458,12 @@ export const hu = {
   'gds.search.results': "Keresési eredmények",
   'gds.search.open': "Keresés a webhelyen (Ctrl+K)",
   'gds.search.openPlain': "Keresés az oldalon",
+  'gds.usageGuidance.whenToUse': "Mikor kell használni",
+  'gds.usageGuidance.variants': "Változatok",
+  'gds.usageGuidance.states': "államok",
+  'gds.usageGuidance.do': "Tedd",
+  'gds.usageGuidance.dont': "Ne tedd",
+  'gds.simpleDataTable.errorTitle': "Nem sikerült betölteni az adatokat",
+  'gds.simpleDataTable.loadingTitle': "Adatok betöltése",
+  'gds.simpleDataTable.loadingDescription': "Kérjük, várjon, amíg a megosztott adatkészlet elkészül.",
 };

@@ -777,6 +777,26 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:page-templates",
+    "title": "Page Templates",
+    "href": "/patterns/operations#entry-page-templates",
+    "group": "Patterns",
+    "description": "Whole-page layouts with their states built in: admin dashboard, settings, resource manager, CRUD editor, public event, error page and empty state.",
+    "keywords": [
+      "Page Templates"
+    ]
+  },
+  {
+    "id": "pattern:usage-guidance",
+    "title": "Usage Guidance",
+    "href": "/patterns/public#entry-usage-guidance",
+    "group": "Patterns",
+    "description": "Design guidance for a component or pattern: when to use it, its variants and states, and do's and don'ts.",
+    "keywords": [
+      "Public Shells & Docs"
+    ]
+  },
+  {
     "id": "pattern:site-search",
     "title": "Site Search",
     "href": "/patterns/public#entry-site-search",
@@ -2333,9 +2353,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAdminDashboardTemplate",
     "title": "GdsAdminDashboardTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -2640,9 +2660,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsCrudEditorTemplate",
     "title": "GdsCrudEditorTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -2750,6 +2770,22 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsDocumentTitle",
+    "title": "GdsDocumentTitle",
+    "href": "/components",
+    "group": "Components",
+    "description": "Listed on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsDocumentTitleProvider",
+    "title": "GdsDocumentTitleProvider",
+    "href": "/components",
+    "group": "Components",
+    "description": "Listed on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsDrawer",
     "title": "GdsDrawer",
     "href": "/components",
@@ -2763,17 +2799,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsEmptyStateTemplate",
     "title": "GdsEmptyStateTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
     "id": "component:GdsErrorPageTemplate",
     "title": "GdsErrorPageTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -3124,9 +3160,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsPublicEventTemplate",
     "title": "GdsPublicEventTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -3188,9 +3224,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsResourceManagerTemplate",
     "title": "GdsResourceManagerTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -3260,9 +3296,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSettingsTemplate",
     "title": "GdsSettingsTemplate",
-    "href": "/components",
+    "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
-    "description": "Listed on the Components page.",
+    "description": "Page Templates · Page Templates",
     "keywords": []
   },
   {
@@ -3445,6 +3481,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/foundations#entry-typography",
     "group": "Components",
     "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsUsageGuidance",
+    "title": "GdsUsageGuidance",
+    "href": "/patterns/public#entry-usage-guidance",
+    "group": "Components",
+    "description": "Usage Guidance · Public Shells & Docs",
     "keywords": []
   },
   {

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Divider, Grid, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Box, Divider, Grid, Group, Paper, Stack, Text, Title } from '@mantine/core';
 
 /** Layout preset controlling the relative column widths of the brand footer. */
 export type PublicBrandFooterLayoutVariant = 'default' | 'immersive-media' | 'balanced-quote';
@@ -13,6 +13,13 @@ export interface PublicBrandFooterClassNames {
   legal?: string;
 }
 
+/** A link in the {@link PublicBrandFooter} link row. */
+export interface PublicBrandFooterLink {
+  id: string;
+  label: ReactNode;
+  href: string;
+}
+
 /** Props for {@link PublicBrandFooter}. */
 export interface PublicBrandFooterProps {
   /** Media/visual column content. */
@@ -20,6 +27,8 @@ export interface PublicBrandFooterProps {
   brandTitle?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
+  /** A row of links under the description (GitHub, npm, issues, support), each a 44px tap target. */
+  links?: PublicBrandFooterLink[];
   /** Secondary column content (links, quote, etc.). */
   secondary?: ReactNode;
   /** Legal/fine-print row shown below a divider. */
@@ -40,6 +49,7 @@ export function PublicBrandFooter({
   brandTitle,
   description,
   actions,
+  links = [],
   secondary,
   legal,
   compact = false,
@@ -71,6 +81,20 @@ export function PublicBrandFooter({
               {brandTitle ? <Title order={4}>{brandTitle}</Title> : null}
               {description ? <Text c="dimmed">{description}</Text> : null}
               {actions ? <Box>{actions}</Box> : null}
+              {links.length > 0 ? (
+                <Group component="ul" gap="md" wrap="wrap" m={0} p={0} style={{ listStyle: 'none' }} data-gds-footer-links="">
+                  {links.map((link) => (
+                    <li key={link.id}>
+                      <Anchor
+                        href={link.href}
+                        style={{ display: 'inline-flex', alignItems: 'center', minHeight: 'var(--gds-control-height-md)' }}
+                      >
+                        {link.label}
+                      </Anchor>
+                    </li>
+                  ))}
+                </Group>
+              ) : null}
             </Stack>
           </Grid.Col>
           {secondary ? (

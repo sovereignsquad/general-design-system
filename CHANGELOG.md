@@ -4,6 +4,37 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Clarity, consistency and phone use (#1032–#1039, #1018, #1019)
+
+- **Opaque overlays (#1036).** Dialog and drawer content is a Paper, so in every translucent preset it painted a gradient of a translucent surface with no background colour under it. Dark-scheme select and date dropdowns did the same. Page text showed through in 60 of 108 preset, scheme and overlay combinations on the live site. Modal and Drawer content now carry a `gds-overlay-content` hook. Under the preset gradient, dialogs, drawers and dark dropdowns get the declared card colour, or the opaque `--gds-overlay-surface`. `npm run verify:overlay-opacity-runtime` (in `verify:release`) opens a dialog and a select dropdown in every preset and both schemes and fails on a non-opaque background.
+- **Phone (#1037).**
+  - The theme gives Mantine's `Burger` (the menu toggle, 28px before) a 44px minimum from `--gds-control-height-md`, centred, on every lane.
+  - `PublicBrandFooter` gains `links`: a row of links that are each the md control height (44px). The site footer uses it; its seven links were 25px tall on every page (#1028).
+  - `DocsHeaderActionSelect` (the header locale select) is the md control height instead of the sm input's 36px.
+  - The touch-target sweep treats an issue reference inside a heading or bold text as an inline link (WCAG 2.5.8), as it already did inside a paragraph. The budget drops from 268 to 252 over 28 routes.
+  - `GdsMap` docks a selected pin's preview card under the map on phones, instead of overlaying it inside a 272px scroll box that hid 166px of the card. `npm run verify:map-preview-runtime` checks the card at 390px.
+- **Document titles (#1034).** `DocsShell` `documentTitleSuffix` makes each `DocsPageShell` set `document.title` to "Page · suffix". The reference site uses "General Design System". The new exports are `GdsDocumentTitle` and `GdsDocumentTitleProvider`.
+- **Language (#1033).**
+  - `GdsProvider` sets `<html lang>` and `dir` from `locale` (`applyDocumentLanguage`, defaulting to `applyDocumentColorScheme`).
+  - New `useGdsLocalePreference` keeps the reader's locale across reloads and navigation: `?locale=` first, then the stored choice. The reference site uses it.
+  - The Components and Systems pages join the site phrase corpus, so their copy is translated.
+  - `SimpleDataTable`'s loading and error titles are now translated (`gds.simpleDataTable.*`).
+- **Design guidance (#1035).**
+  - New `GdsUsageGuidance` renders when to use a component (and when not to), its variants, states, and do's and don'ts.
+  - The Forms (date inputs), Simple Data Tables, Modals and Buttons entries carry guidance written against the components' real props.
+  - New Page Templates and Usage Guidance entries render the seven page templates that had no catalog home.
+  - `npm run verify:site-facts` now fails on guidance keyed to an unknown entry and holds the count of entries without guidance to `audit/pattern-guidance.json`, which only goes down.
+- **Destructive buttons (#1035).** New `SemanticButton` `destructive` paints an irreversible action in the danger colour in every preset; `ConfirmDialog` uses it. The `brandVariant` docs pointed to a "danger vocabulary intent" that did not exist.
+- **One brand story (#1038).** The Foundations colour reference explains, with both values read from the default preset, why its `brand.primary` (the readable grey for control and status fills, #968) differs from the preset primary the Theme Lab shows. Before, the page listed both as "primary" without saying why. Themes has a short "Which brand factory?" decision.
+- **One information architecture (#1032).**
+  - The Patterns hub lists only composition families, with a three-way "Components, Patterns, Systems" introduction whose counts come from the census and the registry.
+  - Foundations, Components and Systems no longer carry a "Patterns" breadcrumb.
+  - The Partner Discovery entry renders inside the same anchor wrapper as every other entry.
+- **Plain language (#1039).** Site copy no longer uses "SSOT", "runtime lane" or tracker numbers ("GH-644"); "CSS VibeThemes" reads "Theme presets". 144 unused Install copy strings are removed across locales. `verify:site-facts` fails on internal shorthand or tracker numbers in site copy.
+- **On the scale (#1018).** Five spacing and radius literals use tokens. The PublicShell and VibeThemePicker gaps go from 0.5rem to `--gds-space-xs`. The Theme Lab 12px margin becomes `--gds-space-sm`, which was always 12px, despite its allowlist entry. Theme Lab radii 18 and 12 become `--gds-radius-lg`. Their allowlist entries are removed.
+- **Compliance check.** `design-rule.missing-profile` no longer reports a `createBrandTheme(` that only appears inside a string or template literal, such as documentation copy naming the API. A call in code is still reported.
+- **Sheet corners (#1019).** A bottom `GdsSheet` rounds its top corners from `--gds-layout-sheet-top-radius`; `styles.content` overrides it.
+
 ### Evaluators and developers get their answers (#1025–#1031, #1041)
 
 - **Licence and package metadata.** All seven published packages declared no licence, and npm showed them as unlicensed. Each now declares `"license": "MIT"` and ships a copy of the root `LICENSE`, plus the same `homepage`, `bugs` (issues URL and gds@moldovancsaba.com) and `repository` as the umbrella. `verify:package-readmes` checks all of this.

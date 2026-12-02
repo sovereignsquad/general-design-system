@@ -127,6 +127,23 @@ This is purely additive. `getGdsMessages`, `gdsLocales`, and the individual `en`
 exports are unaffected by this subpath existing or not being imported — no existing consumer's
 behavior changes by this shipping.
 
+## Document language and the reader's locale
+
+`GdsProvider` sets `lang` and `dir` on `<html>` from its `locale`, and restores them when it
+unmounts. `applyDocumentLanguage` turns this on or off; it defaults to `applyDocumentColorScheme`,
+so a scoped preview provider (`applyDocumentColorScheme={false}`) leaves the document alone.
+
+`useGdsLocalePreference({ supported, fallback, storageKey, queryParam })` keeps the reader's
+locale across reloads and navigation. `?locale=` wins, so a shared link opens in its language;
+then the stored choice; then `fallback` (`'en'`). `setLocale` ignores unsupported ids, stores the
+choice and writes it to the URL without adding a history entry. On the server it returns
+`fallback`.
+
+```tsx
+const { locale, setLocale } = useGdsLocalePreference({ supported: ['en', 'de', 'hu'] });
+return <GdsProvider locale={locale}>{/* … */}</GdsProvider>;
+```
+
 ## Sorting
 
 Use locale-aware sorting for labels, menus, filters, and exported rows:

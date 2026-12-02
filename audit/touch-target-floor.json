@@ -1,25 +1,15 @@
 {
   "minTargetPx": 44,
-  "routesSwept": 26,
+  "routesSwept": 28,
   "routesSkipped": [],
-  "totalUnexemptViolations": 268,
+  "totalUnexemptViolations": 252,
   "findings": [
     {
       "route": "/",
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Preset",
-      "w": 342,
+      "w": 335,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -29,7 +19,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Preview color scheme",
-      "w": 342,
+      "w": 335,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -39,7 +29,17 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Webfont lane",
-      "w": 342,
+      "w": 335,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/",
+      "tag": "select",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
+      "label": "Style profile",
+      "w": 335,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -49,7 +49,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Brand primary color",
-      "w": 342,
+      "w": 335,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -89,7 +89,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Comparison preset",
-      "w": 342,
+      "w": 335,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -99,78 +99,8 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Reference input",
-      "w": 331,
+      "w": 324,
       "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/foundations",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/foundations",
-      "tag": "a",
-      "cls": "mantine-focus-auto m_849cf0da m_f678d540 mantine-Breadcrumbs",
-      "label": "Patterns",
-      "w": 63,
-      "h": 16,
       "parent": "div",
       "display": "block"
     },
@@ -179,17 +109,37 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
-      "route": "/patterns/public",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
+      "route": "/foundations",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
+      "label": "",
+      "w": 213,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/foundations",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
+      "label": "",
+      "w": 213,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/foundations",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
+      "label": "",
+      "w": 213,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -209,9 +159,49 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "div",
+      "cls": "leaflet-marker-icon gds-map-pin leaflet-zoom-animated leafle",
+      "label": "",
+      "w": 30,
+      "h": 30,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "div",
+      "cls": "leaflet-marker-icon gds-map-pin leaflet-zoom-animated leafle",
+      "label": "",
+      "w": 30,
+      "h": 30,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "button",
+      "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
+      "label": "Design studio",
+      "w": 731,
+      "h": 32,
+      "parent": "li",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "button",
+      "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
+      "label": "Head office",
+      "w": 731,
+      "h": 32,
+      "parent": "li",
       "display": "block"
     },
     {
@@ -287,21 +277,61 @@
     {
       "route": "/patterns/public",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Search discoverables",
-      "w": 213,
-      "h": 43,
+      "w": 260,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Create",
-      "w": 66,
-      "h": 31,
+      "w": 63,
+      "h": 26,
       "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "div",
+      "cls": "leaflet-marker-icon gds-map-pin leaflet-zoom-animated leafle",
+      "label": "",
+      "w": 30,
+      "h": 30,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "div",
+      "cls": "leaflet-marker-icon gds-map-pin leaflet-zoom-animated leafle",
+      "label": "",
+      "w": 30,
+      "h": 30,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "button",
+      "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
+      "label": "Design studio",
+      "w": 731,
+      "h": 32,
+      "parent": "li",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "button",
+      "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
+      "label": "Head office",
+      "w": 731,
+      "h": 32,
+      "parent": "li",
       "display": "block"
     },
     {
@@ -318,8 +348,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Swimming · 1",
-      "w": 118,
+      "label": "Coffee · 1",
+      "w": 95,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -328,8 +358,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Dance · 1",
-      "w": 90,
+      "label": "Reading · 1",
+      "w": 104,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -338,8 +368,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Music · 1",
-      "w": 88,
+      "label": "Art · 1",
+      "w": 72,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -348,8 +378,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Cooking · 1",
-      "w": 107,
+      "label": "Co-working · 1",
+      "w": 135,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -398,8 +428,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Certified center",
-      "w": 746,
+      "label": "Bankside café",
+      "w": 731,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -408,8 +438,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Community pool",
-      "w": 746,
+      "label": "Barbican library",
+      "w": 731,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -418,8 +448,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Dance studio",
-      "w": 746,
+      "label": "Borough co-working",
+      "w": 731,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -428,8 +458,8 @@
       "route": "/patterns/public",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Riverside hall",
-      "w": 746,
+      "label": "South Bank gallery",
+      "w": 731,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -457,10 +487,10 @@
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Sign in",
-      "w": 67,
-      "h": 31,
+      "w": 64,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
@@ -497,40 +527,40 @@
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Contact",
-      "w": 75,
-      "h": 31,
+      "w": 72,
+      "h": 26,
       "parent": "div",
       "display": "inline-block"
     },
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Save",
-      "w": 53,
-      "h": 31,
+      "w": 51,
+      "h": 26,
       "parent": "div",
       "display": "inline-block"
     },
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Cancel",
-      "w": 68,
-      "h": 31,
+      "w": 65,
+      "h": 26,
       "parent": "div",
       "display": "inline-block"
     },
     {
       "route": "/patterns/public",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Learn more",
-      "w": 102,
-      "h": 31,
+      "w": 95,
+      "h": 26,
       "parent": "div",
       "display": "inline-block"
     },
@@ -539,7 +569,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Search places",
-      "w": 590,
+      "w": 575,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -549,7 +579,7 @@
       "tag": "a",
       "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
       "label": "Green Cafe",
-      "w": 361,
+      "w": 354,
       "h": 25,
       "parent": "div",
       "display": "block"
@@ -559,7 +589,7 @@
       "tag": "a",
       "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
       "label": "Park Tacos",
-      "w": 361,
+      "w": 354,
       "h": 25,
       "parent": "div",
       "display": "block"
@@ -569,7 +599,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "",
-      "w": 790,
+      "w": 775,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -578,8 +608,8 @@
       "route": "/patterns/public",
       "tag": "a",
       "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
-      "label": "Best family-friendly cafes",
-      "w": 790,
+      "label": "Best cafés to work from",
+      "w": 775,
       "h": 25,
       "parent": "div",
       "display": "block"
@@ -588,8 +618,8 @@
       "route": "/patterns/public",
       "tag": "textarea",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-Textarea-input",
-      "label": "Ask about a club…",
-      "w": 702,
+      "label": "Ask about a space…",
+      "w": 687,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -609,7 +639,7 @@
       "tag": "textarea",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-Textarea-input",
       "label": "Input is disabled while the assistant streams",
-      "w": 702,
+      "w": 687,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -628,8 +658,8 @@
       "route": "/patterns/public",
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
-      "label": "Ask about clubs, lanes or timetables",
-      "w": 660,
+      "label": "Ask about spaces, desks or opening hours",
+      "w": 645,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -646,40 +676,50 @@
     },
     {
       "route": "/patterns/public",
-      "tag": "button",
-      "cls": "",
-      "label": "Inbox",
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Saved",
       "w": 47,
-      "h": 41,
-      "parent": "span",
-      "display": "inline-block"
+      "h": 25,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Book",
+      "w": 38,
+      "h": 25,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "button",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Inbox",
+      "w": 49,
+      "h": 26,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/public",
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Profile",
+      "w": 49,
+      "h": 25,
+      "parent": "div",
+      "display": "block"
     },
     {
       "route": "/patterns/public",
       "tag": "button",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-InputBase-input",
-      "label": "Find a swim club",
-      "w": 746,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/public",
-      "tag": "svg",
-      "cls": "[object SVGAnimatedString]",
-      "label": "Clear selection",
-      "w": 14,
-      "h": 14,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/operations",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
+      "label": "Find a co-working spaceRiverside Commons",
+      "w": 731,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -699,7 +739,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -709,18 +749,18 @@
       "tag": "input",
       "cls": "",
       "label": "Title",
-      "w": 746,
+      "w": 731,
       "h": 43,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
-      "tag": "select",
-      "cls": "",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Status",
-      "w": 746,
-      "h": 40,
+      "w": 731,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -729,7 +769,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-DateInput-input",
       "label": "",
-      "w": 746,
+      "w": 731,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -739,7 +779,7 @@
       "tag": "button",
       "cls": "m_6fa5e2aa m_8fb7ebe7 mantine-Input-input mantine-DateTimePi",
       "label": "24/07/2026 09:00",
-      "w": 746,
+      "w": 731,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -749,7 +789,7 @@
       "tag": "button",
       "cls": "m_6fa5e2aa m_8fb7ebe7 mantine-Input-input mantine-DatePicker",
       "label": "July 24, 2026 – August 7, 2026",
-      "w": 746,
+      "w": 731,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -759,7 +799,7 @@
       "tag": "input",
       "cls": "",
       "label": "Project name",
-      "w": 786,
+      "w": 771,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -799,7 +839,7 @@
       "tag": "input",
       "cls": "",
       "label": "Full name",
-      "w": 760,
+      "w": 745,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -809,7 +849,7 @@
       "tag": "select",
       "cls": "",
       "label": "Role",
-      "w": 760,
+      "w": 745,
       "h": 40,
       "parent": "div",
       "display": "block"
@@ -819,7 +859,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Visibility",
-      "w": 411,
+      "w": 402,
       "h": 30,
       "parent": "div",
       "display": "block"
@@ -829,7 +869,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Slug",
-      "w": 411,
+      "w": 402,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -856,71 +896,171 @@
     },
     {
       "route": "/patterns/operations",
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Official provider website",
+      "w": 184,
+      "h": 25,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "mantine-focus-auto m_26063560 mantine-Checkbox-input",
+      "label": "",
+      "w": 20,
+      "h": 20,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
+      "label": "",
+      "w": 665,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
+      "label": "",
+      "w": 665,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/operations",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Upload image",
-      "w": 746,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Image URL",
-      "w": 746,
-      "h": 43,
+      "w": 731,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Replace",
-      "w": 77,
-      "h": 31,
+      "w": 72,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Retry",
-      "w": 56,
-      "h": 31,
+      "w": 54,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Content title",
-      "w": 478,
-      "h": 43,
+      "w": 468,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Name",
-      "w": 453,
-      "h": 43,
+      "w": 444,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/operations",
-      "tag": "select",
-      "cls": "",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Visibility",
-      "w": 788,
-      "h": 40,
+      "w": 773,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -931,16 +1071,6 @@
       "label": "Patterns",
       "w": 63,
       "h": 25,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/data",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -959,7 +1089,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -969,7 +1099,7 @@
       "tag": "input",
       "cls": "",
       "label": "Search dataset",
-      "w": 213,
+      "w": 260,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -977,10 +1107,10 @@
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Toggle published",
-      "w": 146,
-      "h": 31,
+      "w": 134,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
@@ -997,32 +1127,32 @@
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Reset",
-      "w": 58,
-      "h": 31,
+      "w": 56,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Create",
-      "w": 66,
-      "h": 31,
+      "w": 63,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Select row-1",
-      "w": 110,
-      "h": 31,
+      "w": 773,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/data",
@@ -1078,8 +1208,18 @@
       "route": "/patterns/data",
       "tag": "select",
       "cls": "",
+      "label": "Period",
+      "w": 667,
+      "h": 40,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/data",
+      "tag": "select",
+      "cls": "",
       "label": "Reporting period",
-      "w": 746,
+      "w": 731,
       "h": 40,
       "parent": "div",
       "display": "block"
@@ -1087,60 +1227,60 @@
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Refresh evidence",
-      "w": 704,
-      "h": 31,
+      "w": 689,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Search selection",
-      "w": 213,
-      "h": 43,
+      "w": 260,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter selection",
-      "w": 213,
-      "h": 43,
+      "w": 260,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Sort",
-      "w": 47,
-      "h": 31,
+      "w": 46,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Reset",
-      "w": 58,
-      "h": 31,
+      "w": 56,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/data",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Create",
-      "w": 66,
-      "h": 31,
+      "w": 63,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
@@ -1153,16 +1293,6 @@
       "h": 20,
       "parent": "div",
       "display": "grid"
-    },
-    {
-      "route": "/patterns/access",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
     },
     {
       "route": "/patterns/access",
@@ -1179,7 +1309,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1227,72 +1357,72 @@
     {
       "route": "/patterns/access",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Continue as guest",
-      "w": 153,
-      "h": 31,
+      "w": 140,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/access",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Contact support",
-      "w": 139,
-      "h": 31,
+      "w": 128,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/access",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Retry upload",
-      "w": 112,
-      "h": 31,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/access",
-      "tag": "button",
-      "cls": "",
-      "label": "Remove asset",
-      "w": 122,
-      "h": 31,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/access",
-      "tag": "button",
-      "cls": "",
-      "label": "Choose another file",
-      "w": 164,
-      "h": 31,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/patterns/access",
-      "tag": "button",
-      "cls": "",
-      "label": "Remove file",
       "w": 104,
-      "h": 31,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/patterns/access",
       "tag": "button",
-      "cls": "",
-      "label": "Click to login",
-      "w": 114,
-      "h": 31,
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Remove asset",
+      "w": 113,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
+    },
+    {
+      "route": "/patterns/access",
+      "tag": "button",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Choose another file",
+      "w": 151,
+      "h": 26,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/access",
+      "tag": "button",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Remove file",
+      "w": 97,
+      "h": 26,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/patterns/access",
+      "tag": "button",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Click to login",
+      "w": 773,
+      "h": 26,
+      "parent": "div",
+      "display": "block"
     },
     {
       "route": "/patterns/access",
@@ -1303,16 +1433,6 @@
       "h": 28,
       "parent": "header",
       "display": "flex"
-    },
-    {
-      "route": "/patterns/feedback",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
     },
     {
       "route": "/patterns/feedback",
@@ -1329,7 +1449,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1337,102 +1457,112 @@
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Emit event",
-      "w": 95,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
+    },
+    {
+      "route": "/patterns/feedback",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
+      "label": "",
+      "w": 731,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Register dialog",
-      "w": 128,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Register drawer",
-      "w": 135,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Unregister drawer",
-      "w": 152,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Open dialog",
-      "w": 107,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Open side panel",
-      "w": 139,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Register commands",
-      "w": 166,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Open command palette",
-      "w": 193,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Open dialog",
-      "w": 107,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Open side panel",
-      "w": 139,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/patterns/feedback",
@@ -1446,20 +1576,10 @@
     },
     {
       "route": "/components",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/components",
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1497,10 +1617,10 @@
     {
       "route": "/components",
       "tag": "input",
-      "cls": "",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Canonical field",
-      "w": 788,
-      "h": 43,
+      "w": 773,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -1509,7 +1629,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-DateInput-input",
       "label": "",
-      "w": 746,
+      "w": 731,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1519,7 +1639,7 @@
       "tag": "button",
       "cls": "m_6fa5e2aa m_8fb7ebe7 mantine-Input-input mantine-DateTimePi",
       "label": "24/07/2026 09:00",
-      "w": 746,
+      "w": 731,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -1529,7 +1649,7 @@
       "tag": "button",
       "cls": "m_6fa5e2aa m_8fb7ebe7 mantine-Input-input mantine-DatePicker",
       "label": "July 24, 2026 – August 7, 2026",
-      "w": 746,
+      "w": 731,
       "h": 38,
       "parent": "div",
       "display": "block"
@@ -1699,18 +1819,18 @@
       "tag": "input",
       "cls": "",
       "label": "Title",
-      "w": 746,
+      "w": 731,
       "h": 43,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/components",
-      "tag": "select",
-      "cls": "",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Status",
-      "w": 746,
-      "h": 40,
+      "w": 731,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -1719,18 +1839,18 @@
       "tag": "input",
       "cls": "",
       "label": "Title",
-      "w": 746,
+      "w": 731,
       "h": 43,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/components",
-      "tag": "select",
-      "cls": "",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Status",
-      "w": 746,
-      "h": 40,
+      "w": 731,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -1739,18 +1859,18 @@
       "tag": "input",
       "cls": "",
       "label": "Title",
-      "w": 746,
+      "w": 731,
       "h": 43,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/components",
-      "tag": "select",
-      "cls": "",
+      "tag": "input",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-Select-input",
       "label": "Status",
-      "w": 746,
-      "h": 40,
+      "w": 731,
+      "h": 36,
       "parent": "div",
       "display": "block"
     },
@@ -1759,17 +1879,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/systems",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1779,7 +1889,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Filter",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -1788,8 +1898,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "",
-      "label": "Soccer",
-      "w": 94,
+      "label": "Coffee",
+      "w": 91,
       "h": 34,
       "parent": "div",
       "display": "flex"
@@ -1811,8 +1921,8 @@
       "label": "Remove filter: Music",
       "w": 79,
       "h": 20,
-      "parent": "span",
-      "display": "inline-grid"
+      "parent": "div",
+      "display": "grid"
     },
     {
       "route": "/systems",
@@ -1821,8 +1931,8 @@
       "label": "Remove filter: Ages 6-8",
       "w": 95,
       "h": 20,
-      "parent": "span",
-      "display": "inline-grid"
+      "parent": "div",
+      "display": "grid"
     },
     {
       "route": "/systems",
@@ -1831,8 +1941,8 @@
       "label": "Remove filter: Weekends",
       "w": 106,
       "h": 20,
-      "parent": "span",
-      "display": "inline-grid"
+      "parent": "div",
+      "display": "grid"
     },
     {
       "route": "/systems",
@@ -1841,28 +1951,8 @@
       "label": "Remove filter: Archived",
       "w": 101,
       "h": 20,
-      "parent": "span",
-      "display": "inline-grid"
-    },
-    {
-      "route": "/systems",
-      "tag": "button",
-      "cls": "",
-      "label": "Notifications",
-      "w": 44,
-      "h": 34,
       "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/systems",
-      "tag": "button",
-      "cls": "",
-      "label": "Save this listing",
-      "w": 44,
-      "h": 34,
-      "parent": "div",
-      "display": "block"
+      "display": "grid"
     },
     {
       "route": "/systems",
@@ -1878,8 +1968,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Swimming · 1",
-      "w": 118,
+      "label": "Coffee · 1",
+      "w": 95,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -1888,8 +1978,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Dance · 1",
-      "w": 90,
+      "label": "Reading · 1",
+      "w": 104,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -1898,8 +1988,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Music · 1",
-      "w": 88,
+      "label": "Art · 1",
+      "w": 72,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -1908,8 +1998,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "m_347db0ec mantine-Badge-root",
-      "label": "Cooking · 1",
-      "w": 107,
+      "label": "Co-working · 1",
+      "w": 135,
       "h": 36,
       "parent": "div",
       "display": "grid"
@@ -1958,8 +2048,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Certified center",
-      "w": 704,
+      "label": "Bankside café",
+      "w": 689,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -1968,8 +2058,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Community pool",
-      "w": 704,
+      "label": "Barbican library",
+      "w": 689,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -1978,8 +2068,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Dance studio",
-      "w": 704,
+      "label": "Borough co-working",
+      "w": 689,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -1988,8 +2078,8 @@
       "route": "/systems",
       "tag": "button",
       "cls": "mantine-focus-auto m_87cf2631 mantine-UnstyledButton-root",
-      "label": "Riverside hall",
-      "w": 704,
+      "label": "South Bank gallery",
+      "w": 689,
       "h": 32,
       "parent": "li",
       "display": "block"
@@ -1997,12 +2087,12 @@
     {
       "route": "/systems",
       "tag": "button",
-      "cls": "",
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "View achievement",
-      "w": 154,
-      "h": 31,
+      "w": 731,
+      "h": 26,
       "parent": "div",
-      "display": "inline-block"
+      "display": "block"
     },
     {
       "route": "/systems",
@@ -2028,179 +2118,19 @@
       "route": "/systems",
       "tag": "button",
       "cls": "mantine-focus-auto mantine-active m_8d3f4000 mantine-ActionI",
-      "label": "Save Riverside Swim Club",
+      "label": "Save Riverside Gallery",
       "w": 16,
       "h": 16,
       "parent": "span",
       "display": "flex"
     },
     {
-      "route": "/coverage",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/coverage",
+      "route": "/systems",
       "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/coverage",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/api",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/api",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/api",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/maturity",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/maturity",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/maturity",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/use-cases",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/use-cases",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/use-cases",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/install",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/governance",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/governance",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/governance",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/themes",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
+      "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
+      "label": "Toggle from outside",
+      "w": 153,
+      "h": 26,
       "parent": "div",
       "display": "block"
     },
@@ -2209,7 +2139,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Preset",
-      "w": 363,
+      "w": 356,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2219,7 +2149,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Preview color scheme",
-      "w": 363,
+      "w": 356,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2229,7 +2159,17 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Webfont lane",
-      "w": 363,
+      "w": 356,
+      "h": 36,
+      "parent": "div",
+      "display": "block"
+    },
+    {
+      "route": "/themes",
+      "tag": "select",
+      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
+      "label": "Style profile",
+      "w": 356,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2239,7 +2179,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Brand primary color",
-      "w": 363,
+      "w": 356,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2279,7 +2219,7 @@
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Comparison preset",
-      "w": 363,
+      "w": 356,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2289,7 +2229,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Reference input",
-      "w": 352,
+      "w": 345,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2299,7 +2239,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Primary (navy) — brand.primary / bg.inverse",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2309,7 +2249,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Accent (terracotta) — brand.accent / price",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2319,7 +2259,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Support (sage) — state.success",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2329,7 +2269,7 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Page (cream) — bg.page",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2339,48 +2279,18 @@
       "tag": "input",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-TextInput-input",
       "label": "Secondary text (slate) — text.secondary",
-      "w": 830,
+      "w": 815,
       "h": 36,
       "parent": "div",
       "display": "block"
     },
     {
-      "route": "/live-proofs",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs/surfaces",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
+      "route": "/themes",
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Inputs, roles and contrast scope of each factory",
+      "w": 815,
+      "h": 25,
       "parent": "div",
       "display": "block"
     },
@@ -2428,28 +2338,8 @@
       "route": "/live-proofs/layouts",
       "tag": "select",
       "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs/layouts",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
       "label": "Template preset",
-      "w": 788,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs/semantics",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
+      "w": 773,
       "h": 36,
       "parent": "div",
       "display": "block"
@@ -2469,7 +2359,7 @@
       "tag": "button",
       "cls": "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-",
       "label": "Save",
-      "w": 830,
+      "w": 815,
       "h": 42,
       "parent": "div",
       "display": "block"
@@ -2516,16 +2406,6 @@
     },
     {
       "route": "/live-proofs/food",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs/food",
       "tag": "a",
       "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
       "label": "Reserve pickup",
@@ -2555,41 +2435,11 @@
       "display": "block"
     },
     {
-      "route": "/live-proofs/playback",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/live-proofs/analytics",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/request-feature",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
-      "h": 36,
-      "parent": "div",
-      "display": "block"
-    },
-    {
       "route": "/request-feature",
       "tag": "input",
       "cls": "",
       "label": "Name",
-      "w": 830,
+      "w": 815,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -2599,7 +2449,7 @@
       "tag": "input",
       "cls": "",
       "label": "Email",
-      "w": 830,
+      "w": 815,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -2609,7 +2459,7 @@
       "tag": "input",
       "cls": "",
       "label": "Organization",
-      "w": 830,
+      "w": 815,
       "h": 43,
       "parent": "div",
       "display": "block"
@@ -2619,7 +2469,7 @@
       "tag": "select",
       "cls": "",
       "label": "Request type",
-      "w": 830,
+      "w": 815,
       "h": 40,
       "parent": "div",
       "display": "block"
@@ -2629,60 +2479,50 @@
       "tag": "input",
       "cls": "",
       "label": "Urgency",
-      "w": 830,
+      "w": 815,
       "h": 43,
       "parent": "div",
       "display": "block"
     },
     {
       "route": "/request-feature",
-      "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
+      "tag": "a",
+      "cls": "mantine-focus-auto m_849cf0da m_b6d8b162 mantine-Text-root m",
+      "label": "Open prefilled feature request email to gds@moldov",
+      "w": 815,
+      "h": 25,
       "parent": "div",
       "display": "block"
     },
     {
-      "route": "/request-feature",
+      "route": "/style-profiles",
       "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
-      "parent": "div",
-      "display": "block"
-    },
-    {
-      "route": "/ai",
-      "tag": "select",
-      "cls": "m_8fb7ebe7 mantine-Input-input mantine-NativeSelect-input",
-      "label": "Select site locale",
-      "w": 160,
+      "cls": "m_347db0ec mantine-Badge-root",
+      "label": "Workspace inbox",
+      "w": 157,
       "h": 36,
       "parent": "div",
-      "display": "block"
+      "display": "grid"
     },
     {
-      "route": "/ai",
+      "route": "/style-profiles",
       "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--ghost",
-      "label": "Skip",
-      "w": 51,
-      "h": 29,
+      "cls": "m_347db0ec mantine-Badge-root",
+      "label": "Asset manager",
+      "w": 143,
+      "h": 36,
       "parent": "div",
-      "display": "block"
+      "display": "grid"
     },
     {
-      "route": "/ai",
+      "route": "/style-profiles",
       "tag": "button",
-      "cls": "gds-tour-btn gds-tour-btn--primary",
-      "label": "Next",
-      "w": 53,
-      "h": 29,
+      "cls": "m_347db0ec mantine-Badge-root",
+      "label": "Analytics",
+      "w": 104,
+      "h": 36,
       "parent": "div",
-      "display": "block"
+      "display": "grid"
     }
   ],
   "findingsTruncated": false

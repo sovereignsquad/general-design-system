@@ -32,6 +32,8 @@ const ssotTitleToId = {
   'Reference Site Shell': 'reference-site-shell',
   'Docs Shell': 'docs-shell',
   'Site Search': 'site-search',
+  'Usage Guidance': 'usage-guidance',
+  'Page Templates': 'page-templates',
   'Public Shells': 'public-shells',
   'Public Nav': 'public-nav',
   'Auth Shells': 'auth-shells',

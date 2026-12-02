@@ -94,3 +94,11 @@ pattern registry and the component index. It covers every page, every pattern en
 component, which links to its home entry. Synonyms live in
 `apps/playground/src/site-search-keywords.json`; a synonym naming an unknown route, component
 or pattern fails the generator. The index is loaded only when search first opens.
+
+## Document titles
+
+`DocsShell` `documentTitleSuffix` turns on document titles: each `DocsPageShell` inside it sets
+`document.title` to "Page title · suffix" and restores the previous title when it unmounts, so
+browser tabs and history entries can be told apart. Without the suffix, `DocsPageShell` leaves
+the title alone. `GdsDocumentTitleProvider` and `GdsDocumentTitle` are the parts `DocsShell` and
+`DocsPageShell` use, exported for shells of your own.

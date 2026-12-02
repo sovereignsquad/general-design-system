@@ -3,6 +3,7 @@ import {
   ACCENT_ROLES, DOMINANT_ROLES, SECONDARY_ROLES,
   GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_NAMES,
   getGdsVibeThemeCssVariables,
+  resolveGdsVibeTheme,
   type BrandSemanticRole,
 } from '@sovereignsquad/gds-theme';
 import { GdsAccentContrastMatrix } from './GdsAccentContrastMatrix';
@@ -56,6 +57,7 @@ function RoleGroup({ title, description, roles, vars }: {
  */
 export function GdsColorSystemReference() {
   const light = getGdsVibeThemeCssVariables('default', 'light');
+  const presetPrimary = resolveGdsVibeTheme('default').primary;
 
   return (
     <Stack gap="md" data-gds-color-system-reference="">
@@ -86,6 +88,17 @@ export function GdsColorSystemReference() {
         roles={ACCENT_ROLES}
         vars={light}
       />
+
+      <Stack gap="2xs" data-gds-color-primary-explainer="">
+        <Text fw={700}>Two different "primary" colours</Text>
+        <Text size="sm">
+          The preset primary ({presetPrimary} in the default preset, shown as Primary in the Theme
+          Lab) is the preset&apos;s identity colour: it fills filled buttons and tints links and the
+          background glow. The brand.primary role ({light['--gds-brand-primary'] ?? 'unset'} above)
+          is a different colour on purpose: the preset&apos;s readable grey, for control and status
+          fills, so chrome never reads as body text or as a call to action.
+        </Text>
+      </Stack>
 
       <Stack gap="2xs">
         <Text fw={700}>The accent axis — governed names, shades, and modes</Text>

@@ -48,10 +48,15 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
    * declares no `ai` lane) are issue 700: their full hover/pressed/disabled state axis lives in
    * `packages/gds-theme/styles.css`, keyed on the `data-gds-brand-button` attribute this
    * component emits, because a stylesheet `:hover`/`:active` rule cannot override an inline
-   * style. Never combine either with a destructive action -- style those through the existing
-   * `danger` vocabulary intent instead.
+   * style. Never combine either with a destructive action: use `destructive` instead.
    */
   brandVariant?: 'primary' | 'secondary' | 'accent' | 'disabled' | 'outline-accent' | 'gradient';
+  /**
+   * Marks an irreversible action (delete, remove, revoke): the button paints in the danger colour,
+   * which every preset leaves alone. Ignored when `color` or `brandVariant` is set. Pair it with a
+   * confirmation (`ConfirmDialog`, or an action whose motion asks to confirm).
+   */
+  destructive?: boolean;
   loading?: boolean;
   /** Triggers a transient success/error feedback treatment (icon, color, label) for ~2s. */
   feedbackState?: 'success' | 'error' | null;
@@ -216,6 +221,7 @@ export function SemanticButton({
   prerenderLabelOnly = true,
   vocabularyPacks = [],
   label: labelOverride,
+  destructive = false,
   ...props
 }: SemanticButtonProps) {
   if ((props as { children?: unknown }).children !== undefined) {
@@ -339,7 +345,7 @@ export function SemanticButton({
   // never moves the layout around them.
   const reservesWidth = Boolean(onAction) || feedbackState !== undefined;
 
-  let color = props.color;
+  let color = props.color ?? (destructive && !brandVariant ? 'red' : undefined);
   const brandStyle = brandVariant ? brandButtonStyles[brandVariant] : undefined;
   const disabled = props.disabled || brandVariant === 'disabled';
   const showingFeedback = phase === 'success' || phase === 'error';

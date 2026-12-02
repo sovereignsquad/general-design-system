@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useState } from 'react';
+import { GdsDocumentTitleProvider } from './GdsDocumentTitle.client';
 import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition } from '@mantine/core';
 import type { NativeSelectProps } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
@@ -24,6 +25,8 @@ export interface DocsShellProps {
   footer?: ReactNode;
   /** Site footer shown after the page content on every page, in the document flow (links, licence, version). */
   pageFooter?: ReactNode;
+  /** Site name appended to each `DocsPageShell` title in `document.title` ("Install · Site"). Omit to leave the title alone. */
+  documentTitleSuffix?: string;
   children: ReactNode;
   /** Content container width; `'full'` spans the viewport. Defaults to `'full'`. */
   contentWidth?: number | 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -108,6 +111,8 @@ export function DocsHeaderActionSelect({
         onChange(event.currentTarget.value);
       }}
       size="sm"
+      // A header control is a tap target: the md control height (44px), not the sm input's 36px.
+      styles={{ input: { minHeight: 'var(--gds-control-height-md)' } }}
       miw={0}
       w={{ base: 'clamp(6rem, 31vw, 8.75rem)', sm: '10rem' }}
       data-gds-docs-shell-action-select
@@ -131,6 +136,7 @@ export function DocsShell({
   mobileNavigationMode = 'drawer',
   footer,
   pageFooter,
+  documentTitleSuffix,
   children,
   contentWidth = 'full',
 }: DocsShellProps) {
@@ -237,7 +243,9 @@ export function DocsShell({
     >
       {/* The shell's main area already pads; on phones a second inset only costs width. */}
       <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'md' }} py="lg" w="100%">
-        {children}
+        {documentTitleSuffix ? (
+          <GdsDocumentTitleProvider suffix={documentTitleSuffix}>{children}</GdsDocumentTitleProvider>
+        ) : children}
         {pageFooter ? (
           <Box data-gds-docs-shell-page-footer mt="xl">
             {pageFooter}

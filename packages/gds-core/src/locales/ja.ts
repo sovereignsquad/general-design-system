@@ -458,4 +458,12 @@ export const ja = {
   'gds.search.results': "検索結果",
   'gds.search.open': "サイト内を検索 (Ctrl+K)",
   'gds.search.openPlain': "サイトを検索する",
+  'gds.usageGuidance.whenToUse': "いつ使用するか",
+  'gds.usageGuidance.variants': "バリエーション",
+  'gds.usageGuidance.states': "州",
+  'gds.usageGuidance.do': "する",
+  'gds.usageGuidance.dont': "やめてください",
+  'gds.simpleDataTable.errorTitle': "データをロードできません",
+  'gds.simpleDataTable.loadingTitle': "データのロード中",
+  'gds.simpleDataTable.loadingDescription': "共有データセットが準備されるまでお待ちください。",
 };

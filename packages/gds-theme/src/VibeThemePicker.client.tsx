@@ -29,7 +29,7 @@ export function VibeThemePicker({ value, onChange, label = 'Choose theme' }: Vib
         style={{
           fontSize: '0.875rem',
           fontWeight: 600,
-          marginBottom: '0.5rem',
+          marginBottom: 'var(--gds-space-xs)',
           color: 'var(--mantine-color-text)',
         }}
       >
@@ -38,7 +38,7 @@ export function VibeThemePicker({ value, onChange, label = 'Choose theme' }: Vib
       <div
         role="radiogroup"
         aria-label={label}
-        style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gds-space-xs)' }}
       >
         {vibes.map((vibe) => {
           const vars = getGdsVibeThemeCssVariables(vibe.id, scheme);

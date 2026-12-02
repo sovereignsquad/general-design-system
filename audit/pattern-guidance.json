@@ -1,0 +1,4 @@
+{
+  "$comment": "Maximum number of pattern registry entries without design guidance (scripts/verify-pattern-guidance.mjs). Lower it as guidance is added; never raise it.",
+  "maxEntriesWithoutGuidance": 133
+}

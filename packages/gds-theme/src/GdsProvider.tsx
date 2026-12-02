@@ -69,6 +69,11 @@ export interface GdsProviderProps {
   /** When `true` (default), sets `data-mantine-color-scheme` on the document root. */
   applyDocumentColorScheme?: boolean;
   /**
+   * When `true`, sets `lang` and `dir` on the document root from `locale`, and restores them on
+   * unmount. Defaults to `applyDocumentColorScheme`, so a scoped preview provider leaves them alone.
+   */
+  applyDocumentLanguage?: boolean;
+  /**
    * Overlay engine adapter. Defaults to the Mantine-backed adapter.
    * Provide a custom adapter to swap the overlay engine without changing any
    * consumer code or component API.
@@ -201,6 +206,7 @@ export function GdsProvider({
   colorSchemeRootElement,
   cssVariablesSelector = ':root',
   applyDocumentColorScheme = true,
+  applyDocumentLanguage,
   overlayAdapter = mantineOverlayAdapter,
   defaultBadgeIconStyle = 'tabler',
   themeApplicationMode = 'remount',
@@ -238,6 +244,21 @@ export function GdsProvider({
   }, [themeIdentity, mode, onBeforeThemeApply, onAfterThemeApply]);
   const isRtl = isGdsRtlLocale(locale);
   const dir = isRtl ? 'rtl' : 'ltr';
+  const appliesLanguage = applyDocumentLanguage ?? applyDocumentColorScheme;
+
+  useEffect(() => {
+    if (!appliesLanguage) return undefined;
+    const root = document.documentElement;
+    const previous = { lang: root.getAttribute('lang'), dir: root.getAttribute('dir') };
+    root.setAttribute('lang', locale);
+    root.setAttribute('dir', dir);
+    return () => {
+      for (const [name, value] of Object.entries(previous)) {
+        if (value === null) root.removeAttribute(name);
+        else root.setAttribute(name, value);
+      }
+    };
+  }, [appliesLanguage, locale, dir]);
   const themeCssVariables = useMemo(() => getThemeOwnedCssVariables(theme), [theme]);
   const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => ({
     get: (fallback) => forceColorScheme ?? defaultColorScheme ?? fallback,

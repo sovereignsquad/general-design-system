@@ -87,6 +87,7 @@ export const provenPatternIds: readonly string[] = [
   "notifications",
   "number-stepper",
   "page-headers",
+  "page-templates",
   "partner-discovery-system",
   "pattern-service-reuse",
   "pin-system",
@@ -138,6 +139,7 @@ export const provenPatternIds: readonly string[] = [
   "trust-layer",
   "typography",
   "upload-surfaces",
+  "usage-guidance",
   "vocabulary-extension-lane",
   "workspace-header",
   "workspace-inbox-template"

@@ -636,9 +636,11 @@ function isForbiddenImport(source, allowedImports, forbiddenImports) {
 //
 // A real lexer state machine rather than a regex, because a regex cannot tell `https://` inside
 // a string from the start of a line comment — stripping that would blind the import rules to
-// half their inputs. String and template-literal CONTENTS are preserved verbatim; comment bodies
-// are replaced with spaces so line numbers and match offsets stay meaningful.
-function stripComments(source) {
+// half their inputs. String and template-literal CONTENTS are preserved verbatim unless
+// `blankStrings` is set, in which case they become spaces too (quotes and newlines kept), for
+// rules that look for code such as a call site and must not match prose that quotes it. Comment
+// bodies are replaced with spaces so line numbers and match offsets stay meaningful.
+function stripComments(source, { blankStrings = false } = {}) {
   let out = '';
   let i = 0;
   let state = 'code'; // code | line | block | single | double | template
@@ -664,11 +666,15 @@ function stripComments(source) {
     // Inside a string: escapes never end it, and only its own quote does. Template literals are
     // treated as one span — an expression hole can contain nested comments, but a comment inside
     // a hole is rare enough that keeping it beats mis-lexing nested backticks.
-    if (ch === '\\') { out += ch + (next ?? ''); i += 2; continue; }
+    if (ch === '\\') {
+      out += blankStrings ? ' ' + (next === '\n' ? '\n' : next === undefined ? '' : ' ') : ch + (next ?? '');
+      i += 2; continue;
+    }
     if ((state === 'single' && ch === "'") || (state === 'double' && ch === '"') || (state === 'template' && ch === '`')) {
       state = 'code';
+      out += ch; i += 1; continue;
     }
-    out += ch; i += 1; continue;
+    out += blankStrings && ch !== '\n' ? ' ' : ch; i += 1; continue;
   }
   return out;
 }
@@ -1292,7 +1298,9 @@ function scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }) {
   const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
 
   for (const filePath of sourceFiles) {
-    const content = stripComments(readFileSync(filePath, 'utf8'));
+    const raw = readFileSync(filePath, 'utf8');
+    const content = stripComments(raw);
+    const codeOnly = stripComments(raw, { blankStrings: true });
     const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
     const lines = content.split('\n');
 
@@ -1310,8 +1318,9 @@ function scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }) {
       }
     });
 
-    if (CREATE_BRAND_THEME_CALL_PATTERN.test(content) && !/\bdesignRuleProfile\b/.test(content)) {
-      const lineIndex = lines.findIndex((line) => CREATE_BRAND_THEME_CALL_PATTERN.test(line));
+    // A call in code, not the name quoted in a string (documentation copy that names the API).
+    if (CREATE_BRAND_THEME_CALL_PATTERN.test(codeOnly) && !/\bdesignRuleProfile\b/.test(codeOnly)) {
+      const lineIndex = codeOnly.split('\n').findIndex((line) => CREATE_BRAND_THEME_CALL_PATTERN.test(line));
       findings.push({
         rule: 'design-rule.missing-profile',
         severity: 'warn',

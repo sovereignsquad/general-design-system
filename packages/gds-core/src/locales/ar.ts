@@ -458,4 +458,12 @@ export const ar = {
   'gds.search.results': "نتائج البحث",
   'gds.search.open': "البحث في الموقع (Ctrl+K)",
   'gds.search.openPlain': "ابحث في الموقع",
+  'gds.usageGuidance.whenToUse': "متى تستخدم",
+  'gds.usageGuidance.variants': "المتغيرات",
+  'gds.usageGuidance.states': "الدول",
+  'gds.usageGuidance.do': "يفعل",
+  'gds.usageGuidance.dont': "لا",
+  'gds.simpleDataTable.errorTitle': "غير قادر على تحميل البيانات",
+  'gds.simpleDataTable.loadingTitle': "جارٍ تحميل البيانات",
+  'gds.simpleDataTable.loadingDescription': "يرجى الانتظار حتى يتم إعداد مجموعة البيانات المشتركة.",
 };

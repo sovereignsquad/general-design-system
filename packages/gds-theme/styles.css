@@ -528,6 +528,24 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:n
     linear-gradient(145deg, color-mix(in srgb, var(--gds-vibe-surface) 88%, black), color-mix(in srgb, var(--gds-vibe-surface) 76%, var(--gds-vibe-primary) 14%)));
 }
 
+/* GdsMap docks the selected-pin preview when its container is narrower than 480px (phones):
+   the card sits under the map in the document flow, full width, instead of covering the map
+   and scrolling inside it. */
+[data-gds-map-preview-dock] {
+  margin-top: var(--gds-space-xs);
+  border-radius: var(--gds-radius-panel);
+}
+
+/* Dialog and drawer content are Papers, so the preset surface above paints them with a
+   gradient of a translucent surface over no background colour: page text shows through.
+   An overlay's colour is the declared card when the preset has one, otherwise the opaque
+   overlay surface; the preset gradient still paints on top. The colour-scheme attribute (always
+   set on <html>) lifts it above every preset's own !important paper rule, including the
+   per-preset dark rules later in this file. */
+html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content.gds-paper:where(:not([data-gds-fixed-tone])) {
+  background-color: var(--gds-vibe-card, var(--gds-overlay-surface)) !important;
+}
+
 html[data-gds-theme-preset] .mantine-Button-root:is(:not([data-variant]), [data-variant='filled']):not([style*='--button-bg: var(--mantine-color-red']):not([data-gds-brand-button='outline-accent']):not([data-gds-brand-button='gradient']):where(:not([data-gds-fixed-tone])) {
   /* Filled buttons only: light, subtle, outline, transparent and white keep
      their variant so the button hierarchy survives every preset. Solid fill,
@@ -814,6 +832,13 @@ html[data-gds-theme-preset] .mantine-Popover-dropdown:where(:not([data-gds-fixed
 
 html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .mantine-Popover-dropdown:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-vibe-card, linear-gradient(145deg, color-mix(in srgb, var(--gds-vibe-surface) 88%, black), color-mix(in srgb, var(--gds-vibe-surface) 76%, var(--gds-vibe-primary) 14%)));
+}
+
+/* The gradient above is drawn from a translucent surface with no colour under it, so page
+   text showed through every dark-scheme dropdown (#1036): the declared card, otherwise the
+   opaque overlay surface, sits under the gradient. */
+html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .mantine-Popover-dropdown:where(:not([data-gds-fixed-tone])) {
+  background-color: var(--gds-vibe-card, var(--gds-overlay-surface));
 }
 
 /* flatSurfaces lanes: same gap as .gds-paper/.gds-card above — the dark-mode

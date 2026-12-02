@@ -458,4 +458,12 @@ export const zh = {
   'gds.search.results': "搜索结果",
   'gds.search.open': "搜索站点（Ctrl+K）",
   'gds.search.openPlain': "搜索网站",
+  'gds.usageGuidance.whenToUse': "何时使用",
+  'gds.usageGuidance.variants': "变体",
+  'gds.usageGuidance.states': "州",
+  'gds.usageGuidance.do': "做",
+  'gds.usageGuidance.dont': "不",
+  'gds.simpleDataTable.errorTitle': "无法加载数据",
+  'gds.simpleDataTable.loadingTitle': "加载数据",
+  'gds.simpleDataTable.loadingDescription': "正在准备共享数据集，请稍候。",
 };

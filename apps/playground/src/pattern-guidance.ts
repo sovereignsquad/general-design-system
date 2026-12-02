@@ -1,0 +1,108 @@
+import type { GdsUsageGuidanceProps } from '@sovereignsquad/gds-core';
+
+/**
+ * Design guidance for pattern entries, keyed by registry id and rendered with
+ * GdsUsageGuidance in the entry panel. scripts/verify-pattern-guidance.mjs rejects unknown ids
+ * and holds the number of entries without guidance to a budget that only goes down.
+ */
+export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headingOrder'>> = {
+  forms: {
+    whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
+    whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',
+    variants: [
+      { name: 'GdsDateInput', description: 'One calendar day; value is a Date or an ISO yyyy-mm-dd string, and onChange receives a Date or null.' },
+      { name: 'GdsDateTimeInput', description: 'A day and a time in one field.' },
+      { name: 'GdsDateRangeInput', description: 'A start and an end day.' },
+    ],
+    states: [
+      { name: 'Required', description: 'required marks the field and is announced with its label.' },
+      { name: 'Error', description: 'error shows the message under the field and marks it invalid.' },
+      { name: 'Disabled', description: 'disabled keeps the value visible but not editable.' },
+      { name: 'Bounded', description: 'minDate and maxDate make days outside the range unselectable.' },
+    ],
+    dos: [
+      'Give every field a visible label, or an aria-label when the context names it.',
+      'Set minDate and maxDate when only some days are valid, instead of rejecting them after submit.',
+      "Import '@sovereignsquad/gds-theme/dates.css' once next to styles.css when a date field renders.",
+    ],
+    donts: [
+      'Do not collect dates in a plain text input.',
+      'Do not rely on the placeholder to explain the format; set valueFormat so the value reads the same everywhere.',
+    ],
+  },
+  'simple-data-tables': {
+    whenToUse: 'Show read-only rows and columns, with the loading, empty and error states built in.',
+    whenNotToUse: 'When readers sort, filter, select rows or act on them, use the Admin Data Table entry instead.',
+    variants: [
+      { name: 'SimpleDataTable', description: 'Columns ({ key, header }) over rows; read-only.' },
+    ],
+    states: [
+      { name: 'Loading', description: 'loading replaces the rows with a loading state.' },
+      { name: 'Empty', description: 'No rows shows emptyTitle and emptyDescription (translated defaults when omitted).' },
+      { name: 'Error', description: 'error shows the message instead of the rows.' },
+    ],
+    dos: [
+      'Pass getRowKey so rows keep their identity when the data changes.',
+      'Write emptyTitle for the situation ("No orders yet"), not a generic "No data".',
+    ],
+    donts: [
+      'Do not render an empty table without the empty state.',
+      'Do not put actions in cells of a read-only table; move to the Admin Data Table.',
+    ],
+  },
+  modals: {
+    whenToUse: 'Ask for a decision or a short input that blocks the task until it is answered, such as confirming an irreversible action with ConfirmDialog.',
+    whenNotToUse: 'For information the reader can read and move past, show it on the page; for a longer side task, use GdsDrawer or GdsSheet.',
+    variants: [
+      { name: 'ConfirmDialog', description: 'A question with confirm and cancel; the confirm button is destructive unless isDanger is false.' },
+      { name: 'GdsDialog / GdsModal', description: 'Your own content in a dialog.' },
+      { name: 'GdsDrawer / GdsSheet', description: 'A side panel, or a bottom sheet that goes full screen on phones.' },
+    ],
+    states: [
+      { name: 'Loading', description: 'ConfirmDialog loading shows progress on the confirm button and disables cancel.' },
+    ],
+    dos: [
+      'Name the action on the confirm button with confirmLabel ("Delete project"), not "OK".',
+      'Keep the destructive style for actions that cannot be undone.',
+    ],
+    donts: [
+      'Do not put a long form in ConfirmDialog; use GdsDialog, or a page.',
+      'Do not use a dialog to show a success message; use a notification.',
+    ],
+  },
+  'page-templates': {
+    whenToUse: 'Start a whole page from a template when it matches a common shape (dashboard, settings, list and detail, editor, event, error, empty), so its loading, empty, error and permission states are already handled.',
+    whenNotToUse: 'For a page that matches none of them, compose DocsPageShell or the shells and sections directly.',
+    states: [
+      { name: 'state', description: 'Each template takes a state (ready, loading, empty, error, permission-denied ...) and shows the matching screen; onRetry adds a retry action to the error state.' },
+    ],
+    dos: ['Pass the real state from your data loading, so readers see loading and errors instead of an empty page.'],
+    donts: ['Do not rebuild a template\'s empty or error screen by hand next to it.'],
+  },
+  'usage-guidance': {
+    whenToUse: 'Document how to use a component or pattern in your own docs, next to its example.',
+    dos: ['Name the alternative in whenNotToUse, so the reader knows where to go instead.'],
+    donts: ['Do not restate the prop list; say what each choice is for.'],
+  },
+  buttons: {
+    whenToUse: 'Trigger an action. SemanticButton takes a vocabulary action (save, delete, send ...) and supplies its label, icon, motion and translations.',
+    variants: [
+      { name: 'Filled (default)', description: 'The main action of a surface; one per surface.' },
+      { name: 'brandVariant', description: 'primary, secondary, accent, outline-accent or gradient brand treatments; disabled also disables the button.' },
+      { name: 'Destructive', description: 'destructive paints an irreversible action (delete, remove, revoke) in the danger colour in every preset.' },
+    ],
+    states: [
+      { name: 'Loading', description: 'loading shows progress and blocks clicks.' },
+      { name: 'Feedback', description: 'onAction runs a promise and shows the pending, success or error label; feedbackState sets success or error directly.' },
+      { name: 'Disabled', description: 'disabled, or brandVariant="disabled".' },
+    ],
+    dos: [
+      'Use the vocabulary action that matches the verb, so the label and icon read the same across products.',
+      'Mark irreversible actions destructive and confirm them.',
+    ],
+    donts: [
+      'Do not combine destructive with a brandVariant.',
+      'Do not pass children; the label comes from the action, or from label.',
+    ],
+  },
+};

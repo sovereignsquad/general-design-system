@@ -438,3 +438,25 @@ describe('GdsProvider', () => {
     expect(document.getElementById('gds-font-lane-stylesheet')).toBeNull();
   });
 });
+
+describe('GdsProvider document language (#1033)', () => {
+  it('sets lang and dir on the document root from locale and restores them on unmount', () => {
+    document.documentElement.setAttribute('lang', 'en');
+    document.documentElement.removeAttribute('dir');
+    const { rerender, unmount } = render(<GdsProvider locale="ar">x</GdsProvider>);
+    expect(document.documentElement.getAttribute('lang')).toBe('ar');
+    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
+    rerender(<GdsProvider locale="hu">x</GdsProvider>);
+    expect(document.documentElement.getAttribute('lang')).toBe('hu');
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
+    unmount();
+    expect(document.documentElement.getAttribute('lang')).toBe('en');
+    expect(document.documentElement.hasAttribute('dir')).toBe(false);
+  });
+
+  it('leaves the document alone for a scoped provider', () => {
+    document.documentElement.setAttribute('lang', 'en');
+    render(<GdsProvider locale="de" applyDocumentColorScheme={false}>x</GdsProvider>);
+    expect(document.documentElement.getAttribute('lang')).toBe('en');
+  });
+});

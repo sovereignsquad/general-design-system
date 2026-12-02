@@ -403,9 +403,21 @@ export function GdsDrawer({
   );
 }
 
-/** Bottom-anchored, mobile-fullscreen {@link GdsDrawer} variant. */
+const SHEET_TOP_RADIUS = 'var(--gds-layout-sheet-top-radius)';
+
+/**
+ * Bottom-anchored, mobile-fullscreen {@link GdsDrawer} variant. Anchored to the bottom, its top
+ * corners take `--gds-layout-sheet-top-radius`; a `styles.content` radius you pass wins.
+ */
 export function GdsSheet(props: GdsSheetProps) {
-  return <GdsDrawer {...props} position={props.position ?? 'bottom'} policy={{ mobileFullscreen: true, ...props.policy }} />;
+  const position = props.position ?? 'bottom';
+  const styles: GdsSheetProps['styles'] = position === 'bottom' && typeof props.styles !== 'function'
+    ? {
+      ...props.styles,
+      content: { borderTopLeftRadius: SHEET_TOP_RADIUS, borderTopRightRadius: SHEET_TOP_RADIUS, ...props.styles?.content },
+    }
+    : props.styles;
+  return <GdsDrawer {...props} styles={styles} position={position} policy={{ mobileFullscreen: true, ...props.policy }} />;
 }
 
 /** Semantic alias of {@link GdsModal} for dialog use cases. */

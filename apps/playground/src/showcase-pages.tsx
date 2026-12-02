@@ -164,7 +164,7 @@ export function LiveProofsPage() {
       <GdsBox data-gds-tour-target="live-proofs-families">
       <ReferenceSection
         title="Open a live proof family"
-        description="The proofs are separated by purpose so visitors can inspect the exact runtime lane they care about."
+        description="The proofs are separated by purpose so visitors can open the kind of surface they care about."
       >
         <ReferenceLinkGrid
           items={[

@@ -134,7 +134,7 @@ export function GdsMap({
   // Leaflet owns the popup DOM lifecycle; React portals content into a per-marker host div.
   const popupHostsRef = useRef(new Map<string, HTMLElement>());
   const [openPopupMarkerId, setOpenPopupMarkerId] = useState<string | null>(null);
-  // Below 480px width the preview docks full-width to the map instead of a pin-anchored
+  // Below 480px width the preview docks full-width under the map instead of a pin-anchored
   // balloon, which clips on phone-sized containers.
   const [dockPreview, setDockPreview] = useState(false);
 
@@ -414,19 +414,8 @@ export function GdsMap({
           }}
         />
         {dockPreview && renderMarkerPreview && selectedMarkerId ? (
-          <Box
-            data-gds-map-preview-dock=""
-            style={{
-              position: 'absolute',
-              left: 'var(--gds-space-2xs)',
-              right: 'var(--gds-space-2xs)',
-              bottom: 'var(--gds-space-2xs)',
-              maxHeight: '85%',
-              overflowY: 'auto',
-              zIndex: 700,
-              borderRadius: 'var(--gds-radius-panel)',
-            }}
-          >
+          // Under the map, in the flow ([data-gds-map-preview-dock] in gds-theme/styles.css).
+          <Box data-gds-map-preview-dock="">
             {renderMarkerPreview(selectedMarkerId)}
           </Box>
         ) : null}

@@ -458,4 +458,12 @@ export const en = {
   'gds.search.results': "Search results",
   'gds.search.open': "Search the site (Ctrl+K)",
   'gds.search.openPlain': "Search the site",
+  'gds.usageGuidance.whenToUse': "When to use",
+  'gds.usageGuidance.variants': "Variants",
+  'gds.usageGuidance.states': "States",
+  'gds.usageGuidance.do': "Do",
+  'gds.usageGuidance.dont': "Don't",
+  'gds.simpleDataTable.errorTitle': "Unable to load data",
+  'gds.simpleDataTable.loadingTitle': "Loading data",
+  'gds.simpleDataTable.loadingDescription': "Please wait while the shared dataset is prepared.",
 };

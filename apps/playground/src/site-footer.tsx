@@ -1,6 +1,4 @@
 import {
-  GdsInline,
-  GdsInlineLink,
   PublicBrandFooter,
   ReferenceLinkGrid,
 } from '@sovereignsquad/gds-core';
@@ -9,7 +7,7 @@ import { siteFacts } from './generated-site-facts';
 import { siteFooterCopy } from './site-footer-copy';
 import { getSiteCopy } from './site-copy';
 
-/** The site footer, rendered on every page through DocsShell's footer slot. */
+/** The site footer, rendered on every page through DocsShell's pageFooter slot. */
 export function SiteFooter() {
   const { locale } = useGdsTranslation();
   const i18n = getSiteCopy(siteFooterCopy, locale);
@@ -17,17 +15,15 @@ export function SiteFooter() {
     <PublicBrandFooter
       brandTitle="General Design System"
       description={i18n.description}
-      actions={(
-        <GdsInline gap="md">
-          <GdsInlineLink href="/general-design-system/install">{i18n.install}</GdsInlineLink>
-          <GdsInlineLink href={siteFacts.repositoryUrl}>GitHub</GdsInlineLink>
-          <GdsInlineLink href={siteFacts.npmUrl}>npm</GdsInlineLink>
-          <GdsInlineLink href="/general-design-system/releases">Releases</GdsInlineLink>
-          <GdsInlineLink href={siteFacts.issuesUrl}>Issues</GdsInlineLink>
-          <GdsInlineLink href={`${siteFacts.issuesUrl}/new?template=bug.yml`}>Report a bug</GdsInlineLink>
-          <GdsInlineLink href={`mailto:${siteFacts.supportEmail}`}>{siteFacts.supportEmail}</GdsInlineLink>
-        </GdsInline>
-      )}
+      links={[
+        { id: 'install', label: i18n.install, href: '/general-design-system/install' },
+        { id: 'github', label: 'GitHub', href: siteFacts.repositoryUrl },
+        { id: 'npm', label: 'npm', href: siteFacts.npmUrl },
+        { id: 'releases', label: 'Releases', href: '/general-design-system/releases' },
+        { id: 'issues', label: 'Issues', href: siteFacts.issuesUrl },
+        { id: 'bug', label: 'Report a bug', href: `${siteFacts.issuesUrl}/new?template=bug.yml` },
+        { id: 'email', label: siteFacts.supportEmail, href: `mailto:${siteFacts.supportEmail}` },
+      ]}
       secondary={(
         <ReferenceLinkGrid
           columns={2}

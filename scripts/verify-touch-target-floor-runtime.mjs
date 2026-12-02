@@ -45,7 +45,9 @@ const MEASURE = (minTarget) => `(() => {
     // WCAG 2.5.8's inline-text-link exception: a link inside a run of body text, sized by its
     // own text metrics rather than as a discrete control, is exempt from the target-size rule.
     const inlineInText = el.tagName === 'A' && el.parentElement
-      && ['P', 'SPAN', 'LI', 'TD', 'DIV'].includes(el.parentElement.tagName)
+      // Headings and phrasing elements are runs of text too: an issue reference in a release
+      // heading ("Saved views (#42)") or in bold text sits in its line like one in a paragraph.
+      && ['P', 'SPAN', 'LI', 'TD', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'STRONG', 'EM', 'B', 'I', 'SMALL', 'DD', 'DT', 'FIGCAPTION', 'BLOCKQUOTE'].includes(el.parentElement.tagName)
       && getComputedStyle(el).display.startsWith('inline');
     if (inlineInText) continue;
 

@@ -44,6 +44,8 @@ export type { GdsThemeCompatibilityReport, GdsThemeCompatibilityResult, GdsTheme
 export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId } from './font-lanes';
 export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource } from './font-lanes';
 export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme } from './theme-runtime';
+export { useGdsLocalePreference } from './locale-preference';
+export type { UseGdsLocalePreferenceOptions, UseGdsLocalePreferenceResult } from './locale-preference';
 export type { GdsAmbientTheme } from './theme-runtime';
 export type { GdsStoredThemePresetState, GdsThemePresetSelection, GdsThemeScheme, UseGdsThemePresetStateOptions, UseGdsThemePresetStateResult } from './theme-runtime';
 export { GdsProvider } from './GdsProvider';
