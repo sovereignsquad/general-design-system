@@ -840,7 +840,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   {
     "name": "GdsBadgeShapes",
     "status": "exempt",
-    "reason": "Badge shape dictionary (issue 487) — closed name→component lookup mirroring GdsIcons; the six shape components it maps to are registered on the badges pattern."
+    "reason": "Badge shape dictionary — closed name→component lookup mirroring GdsIcons; the six shape components it maps to are registered on the badges pattern."
   },
   {
     "name": "GdsBadgeShapeShield",
@@ -1457,7 +1457,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   {
     "name": "GdsPictogram",
     "status": "exempt",
-    "reason": "Pictogram surface (issue 708) — icon rendering primitive mirroring GdsIcon, not a catalog pattern; the shipped family is demonstrated live via GdsPictogramSystemReference, which is registered."
+    "reason": "Pictogram surface — icon rendering primitive mirroring GdsIcon, not a catalog pattern; the shipped family is demonstrated live via GdsPictogramSystemReference, which is registered."
   },
   {
     "name": "GdsPictogramSystemReference",
@@ -1777,7 +1777,7 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   {
     "name": "GdsTourButton",
     "status": "exempt",
-    "reason": "Thin guided-tour launcher affordance — a governed .gds-tour-launch button that calls useGdsTour().start(); demonstrated live on every site destination via SiteTourLauncher, covered as support-api (issue 475)."
+    "reason": "Thin guided-tour launcher affordance — a governed .gds-tour-launch button that calls useGdsTour().start(); demonstrated live on every site destination via SiteTourLauncher, covered as support-api."
   },
   {
     "name": "GdsTourProvider",

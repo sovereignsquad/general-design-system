@@ -1,7 +1,7 @@
 
 
 /**
- * Activity pictogram family (issue 708), patterned after the `GdsIcons` closed dictionary
+ * Activity pictogram family, patterned after the `GdsIcons` closed dictionary
  * in `icons.ts` but a deliberately separate mechanism: Tabler chrome icons and activity
  * pictograms are different families with different contracts (24×24 grid, contextual
  * treatments, scale-tuned stroke, and a token-only interaction-state contract).

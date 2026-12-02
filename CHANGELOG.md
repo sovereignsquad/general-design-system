@@ -2,6 +2,32 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Plain language on every page (#1039)
+
+- Text rendered by package components no longer carries internal terms or tracker numbers:
+  - the Theme Lab: "Runtime lane" reads "Theme export", and "CSS VibeTheme" reads "Theme preset", in all twelve locales;
+  - the design-rule panel: no "GH-644" or "GH-649";
+  - the accessibility-floor rationales on Foundations: no "(#970)" and similar;
+  - the pictogram and icon references;
+  - the API summaries;
+  - the A–Z reasons on Components;
+  - Maturity, which no longer prints issue numbers.
+- JSDoc in the published packages no longer cites issue numbers, so IDE hovers and the generated docs are clean too.
+- Two known limitations pointed at closed issues that did not match them (#267, #268). Those references are removed.
+- Gates:
+  - `verify:site-navigation-runtime` now reads the rendered text of every route (release notes excepted) and fails on "SSOT", "runtime lane", "VibeTheme", "GH-" numbers, "issue NNN" or "#NNN".
+  - `verify:site-facts` extends the same check to text hidden until expanded: site copy, the registries the site renders, every package source string and the catalog exemption reasons.
+  - A mutant for each gate plants a term back and is caught.
+- `artifacts:refresh` now regenerates `docs/ACCESSIBILITY_FLOOR.md` (`docs:a11y-floor`), the one generated document it skipped. `verify:a11y-floor` failed when a rule's rationale changed without it.
+
+### Jumps clear the header; the mobile navigation closes on Escape (#1044)
+
+- `DiscoveryShell` sets `scroll-padding-top` to its `headerHeight` plus `--gds-space-xs` while mounted, so `#fragment` jumps and search results stop below the fixed header instead of hiding the heading under it. Before, a jump left its target at the top of the viewport, under the 72px header: measured on Icon System, Map Surface and the A–Z links.
+- Escape closes the `DiscoveryShell` mobile drawer and the `DocsShell` `inline-collapse` panel, and returns focus to the toggle. Each toggle carries `aria-expanded` and `aria-controls`.
+- `verify:site-navigation-runtime` requires a jumped-to target to sit below the header. A runtime mutant that removes the offset is caught.
+
 ## 6.13.0 - 2026-12-02 — The reference site answers first-time visitors: findable pages, install and support facts, plain copy, phone use and design guidance (#1009, #1010, #1011, #1012, #1013, #1014, #1017, #1018, #1019, #1021, #1024, #1025, #1026, #1027, #1028, #1029, #1030, #1031, #1032, #1033, #1034, #1035, #1036, #1037, #1038, #1039, #1040, #1041, #1042, #1043)
 
 ### Clarity, consistency and phone use (#1032–#1039, #1018, #1019)

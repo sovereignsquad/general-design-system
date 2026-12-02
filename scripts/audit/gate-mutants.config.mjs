@@ -232,6 +232,14 @@ export const GATE_MUTANTS = [
         replace: "{ id: 'traceable', title: 'Traceable to SSOT (GH-644)',",
       },
       {
+        id: 'site-facts-detects-tracker-number-in-package-copy',
+        claim: 'Detects an issue number in copy a package component renders, outside the site copy files (#1039)',
+        file: 'packages/gds-core/src/GdsPinSystemReference.tsx',
+        find: 'The governing rule: the fill belongs to the activity',
+        replace: 'The governing rule (issue 545): the fill belongs to the activity',
+        once: true,
+      },
+      {
         id: 'site-facts-detects-guidance-for-unknown-entry',
         claim: 'Detects design guidance keyed to an entry the registry does not have',
         file: 'apps/playground/src/pattern-guidance.ts',
@@ -1137,6 +1145,22 @@ export const RUNTIME_GATE_MUTANTS = [
       // Both halves of the fix: an arrival treated as a restore, and one shared key per entry.
       alsoRemove: ['return `${locationKey} ${pathname}`;'],
       replaceWith: ['return pathname ? locationKey : locationKey;'],
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'site-navigation-detects-internal-shorthand-on-a-rendered-page',
+      claim: 'Detects internal shorthand in text a page renders from a package component, such as the Theme Lab (#1039)',
+      file: 'packages/gds-core/src/ReferenceThemeExplorer.copy.ts',
+      find: "    runtimeLane: 'Theme export:',",
+      replace: "    runtimeLane: 'Runtime lane:',",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'site-navigation-detects-target-under-the-sticky-header',
+      claim: 'Detects a #fragment jump that leaves its target under the fixed header (#1044)',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: "rootStyle.setProperty('scroll-padding-top', `calc(${scrollOffset} + var(--gds-space-xs, 0.5rem))`);",
+      replace: "rootStyle.setProperty('scroll-padding-top', '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],

@@ -16,7 +16,7 @@ export interface GdsThemeBoundaryProps {
 }
 
 /**
- * Re-creates its subtree whenever the theme identity changes (issue 561).
+ * Re-creates its subtree whenever the theme identity changes.
  *
  * **Why this is a boundary rather than provider-wide behaviour.** Keying everything under
  * `GdsProvider` was tried and measured: it destroys the state of any theme control living

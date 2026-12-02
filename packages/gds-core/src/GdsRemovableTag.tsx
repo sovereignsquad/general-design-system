@@ -4,7 +4,7 @@ import type { BadgeProps } from '@mantine/core';
 import { GdsIcon } from './icons';
 
 /**
- * GdsRemovableTag (issue 491, part of epic #484): the removable filter
+ * GdsRemovableTag: the removable filter
  * token, consolidating the four formerly-independent inline copies
  * (`ListingPrimitives`' ActiveFilterChips, `DataToolbar`, `BrowseSurface`,
  * `gds-admin`'s ResponsiveDataView) into one shared, tested component.
@@ -12,7 +12,7 @@ import { GdsIcon } from './icons';
  * The whole chip is a real `<button>` (Mantine Badge's polymorphic
  * `component="button"`) with an explicit accessible name — the keyboard
  * contract established when the four copies' `<div onClick>` bug was fixed
- * (#478). Activating it (click, Enter, or Space) fires `onRemove`.
+ *. Activating it (click, Enter, or Space) fires `onRemove`.
  */
 
 /** Semantic tone for a {@link GdsRemovableTag}; a closed union, no free color. */

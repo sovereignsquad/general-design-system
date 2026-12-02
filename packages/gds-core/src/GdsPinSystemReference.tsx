@@ -71,7 +71,7 @@ export function GdsPinSystemReference({
       <Stack gap="2xs">
         <Text fw={700}>States — silhouette and scale, never the hue</Text>
         <Text size="sm">
-          The governing rule (issue 545): the fill belongs to the activity, so state is carried by
+          The governing rule: the fill belongs to the activity, so state is carried by
           silhouette and scale. Hover darkens the <em>stroke</em> one step down the same accent&rsquo;s
           own ladder at weight 2.25; selection scales the whole marker by {GDS_PIN_SELECTED_SCALE}{' '}
           around the tail tip, so the anchored map point does not move; approximate location swaps the

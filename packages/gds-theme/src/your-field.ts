@@ -25,11 +25,9 @@
  *
  * ## The radius decision: literal values, never a redefined Mantine step
  *
- * A live incident on classscout.ai (2026-09-01) traced a broken layout — several page regions
- * rendering as full ellipses — to exactly this mistake made in the `class-usa` lane: issue 551
- * repointed Mantine's `xl` radius *step name* to mean "pill" (`624.9375rem`) instead of Mantine's
- * own ~32px convention. Every consumer call site that passes `radius="xl"` expecting a rounded
- * *rectangle* silently became a blob the moment that lane's theme applied. The correct place for
+ * Redefining Mantine's `xl` radius *step name* to mean "pill" (`624.9375rem`) instead of Mantine's
+ * own ~32px convention turns every consumer call site that passes `radius="xl"` expecting a rounded
+ * *rectangle* into an ellipse as soon as the theme applies. The correct place for
  * "pill" is a literal value passed to the specific components that need it — never a redefinition
  * of what a shared step name means for every consumer. Every `radius` reference in this preset is
  * therefore a literal CSS length (e.g. `'20px'`, `'9999px'`) at the exact component that needs it;

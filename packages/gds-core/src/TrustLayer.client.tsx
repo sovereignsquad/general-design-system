@@ -8,7 +8,7 @@ import { GdsInlineLink } from './GdsInlineLink';
 import { LastCheckedLabel } from './TrustLayer';
 
 /**
- * The stateful half of the trust family (issue 709): `ReportOutdatedLink` (idle -> sent,
+ * The stateful half of the trust family: `ReportOutdatedLink` (idle -> sent,
  * one-way), `ConfirmChecklist` (per-item checked map), and `SourceBlock` (embeds
  * `ReportOutdatedLink`). The stateless half lives in `TrustLayer.tsx`.
  */

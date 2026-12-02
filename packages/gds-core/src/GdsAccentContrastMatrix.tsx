@@ -46,7 +46,7 @@ function ResultCell({ result }: { result: GdsAccentContrastResult }) {
 }
 
 /**
- * Live contrast matrix for the accent axis (issue 596).
+ * Live contrast matrix for the accent axis.
  *
  * Every accent x shade x mode combination for one preset and scheme, with its **measured
  * ratio and required threshold**. A theme author sees which combinations pass before shipping

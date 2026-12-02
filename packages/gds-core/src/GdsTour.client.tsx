@@ -117,7 +117,7 @@ export function useHasSeenTour(tourId: string): boolean {
 }
 
 /**
- * The spotlight's default padding, read from its governed token (issue 591).
+ * The spotlight's default padding, read from its governed token.
  *
  * `--gds-tour-spotlight-padding` was declared beside `--gds-tour-spotlight-radius` and read by
  * nothing, while this component inflated the hole by a hardcoded `8` — the same number the

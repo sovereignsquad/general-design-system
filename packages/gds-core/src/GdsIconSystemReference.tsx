@@ -85,7 +85,7 @@ export function GdsIconSystemReference() {
         <Text fw={700}>Badge glyph mode is a separate axis</Text>
         <Text size="sm">
           Badges can additionally switch every glyph to emoji instead of a Tabler stroke icon
-          (<Code>useGdsBadgeIconStyle</Code>/<Code>GdsIconStyleContext</Code>, issue 525) — a
+          (<Code>useGdsBadgeIconStyle</Code>/<Code>GdsIconStyleContext</Code>) — a
           badge-specific mode, not part of this dictionary. See Badges under Systems for the
           live toggle.
         </Text>

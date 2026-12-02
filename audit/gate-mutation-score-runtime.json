@@ -2,8 +2,8 @@
   "releaseChainGates": 65,
   "gatesWithMutants": 14,
   "gatesExempted": 8,
-  "mutantsRun": 15,
-  "killed": 15,
+  "mutantsRun": 17,
+  "killed": 17,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -89,6 +89,20 @@
       "gate": "verify:site-navigation-runtime",
       "mutantId": "site-navigation-detects-arrival-restoring-another-documents-position",
       "claim": "Detects a page opened from a deep link that restores the previous document's scroll position instead of going to its #fragment (#1043)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-navigation-runtime",
+      "mutantId": "site-navigation-detects-internal-shorthand-on-a-rendered-page",
+      "claim": "Detects internal shorthand in text a page renders from a package component, such as the Theme Lab (#1039)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-navigation-runtime",
+      "mutantId": "site-navigation-detects-target-under-the-sticky-header",
+      "claim": "Detects a #fragment jump that leaves its target under the fixed header (#1044)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },

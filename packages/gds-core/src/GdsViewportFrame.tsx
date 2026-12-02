@@ -2,7 +2,7 @@ import { Paper, Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
 
 /**
- * Bounded viewport frame (issue 609).
+ * Bounded viewport frame.
  *
  * ## Why this exists
  *

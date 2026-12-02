@@ -149,7 +149,7 @@ const brandIntentDemos = [
 ];
 
 /**
- * Live proof for the two brand intents added by issue 700 -- rest, hover/pressed (stylesheet-
+ * Live proof for the two brand intents -- rest, hover/pressed (stylesheet-
  * driven; hover/press the rest button to see them), disabled, loading, and the same transient
  * feedback treatment as every other brand intent, reusing `LiveFeedbackButton`'s fire/timer
  * pattern so both intents prove they hand off to the governed success/danger paint during

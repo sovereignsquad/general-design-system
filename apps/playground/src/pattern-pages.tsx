@@ -1155,7 +1155,7 @@ function GeneratedThumbnailDemo() {
   return (
     <SectionPanel
       title="Generated card thumbnails"
-      description="GdsGeneratedThumbnail (epic 503) composes a deterministic, zero-network SVG+HTML thumbnail from a listing's own category data — no image hosting, no AI image generation. paletteSource=&quot;theme&quot; (default, left two cards) reads the active theme's brand colors, so switching themes above restyles these along with everything else. paletteSource=&quot;category&quot; opts into the fixed curated-accent system instead, for consumers who want category color to stay stable across theme changes. The last card is badges=&quot;none&quot;: motif only, which is what a card renders when a listing has no photo — a badge there would repeat the title the card already prints beneath it."
+      description="GdsGeneratedThumbnail composes a deterministic, zero-network SVG+HTML thumbnail from a listing's own category data — no image hosting, no AI image generation. paletteSource=&quot;theme&quot; (default, left two cards) reads the active theme's brand colors, so switching themes above restyles these along with everything else. paletteSource=&quot;category&quot; opts into the fixed curated-accent system instead, for consumers who want category color to stay stable across theme changes. The last card is badges=&quot;none&quot;: motif only, which is what a card renders when a listing has no photo — a badge there would repeat the title the card already prints beneath it."
     >
       <GdsInline gap="md" align="start">
         <GdsStack gap="xs" align="center">
@@ -2399,7 +2399,7 @@ function MaturityCapabilitiesDemo() {
           <GdsInline key={capability.id} gap="sm" align="center">
             <StatusBadge status={capability.status === 'production-ready' ? 'success' : 'info'}>{capability.status}</StatusBadge>
             <InlineText>{capability.title}</InlineText>
-            <MetadataText>{`#${capability.issueNumber} • ${capability.packageLanes.join(', ')}`}</MetadataText>
+            <MetadataText>{capability.packageLanes.join(', ')}</MetadataText>
           </GdsInline>
         ))}
       </GdsStack>

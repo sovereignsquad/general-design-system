@@ -34,7 +34,7 @@ export interface GdsBrowseSelection {
  * Single-selection state shareable between a `ListingCard` list and a set of `GdsMapPinBadge`
  * pins in a browse surface: one id drives both the selected card's ring treatment (`selected`
  * prop) and the matching pin's `state="selected"` — the "selected card = selected pin" behavior
- * a browse split view needs, without every consumer reinventing the sync (issue 701).
+ * a browse split view needs, without every consumer reinventing the sync.
  *
  * Works uncontrolled (internal state, the default) or controlled (mirrors `selectedId`, calling
  * `onChange` instead of self-managing — controlled mode never mutates internal state). `select`

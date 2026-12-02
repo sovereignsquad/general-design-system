@@ -42,7 +42,7 @@ export function getGdsLocaleIds() {
  * Exported so nothing downstream writes its own list. A font lane that hard-coded
  * `['latin', 'cyrillic']` would keep passing its own check on the day a locale in a new
  * script is added, which is exactly how `ja`/`ko`/`zh` ended up with no lane that could
- * render them (issue 587).
+ * render them.
  */
 export function getGdsLocaleScripts() {
   return [...new Set(Object.values(gdsLocaleMetadata).map((metadata) => metadata.script))] as GdsLocaleScript[];

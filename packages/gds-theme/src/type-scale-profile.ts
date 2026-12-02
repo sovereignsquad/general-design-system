@@ -6,7 +6,7 @@ const NAMED_RATIOS: GdsTypeScaleRatio[] = [1.125, 1.2, 1.25, 1.333, 1.5, 1.618];
 
 /**
  * Names of the six modular-scale ratios `GdsTypeScaleRatio` supports, for display
- * (issue 645). Musical-interval-derived: Minor Second through the Golden Ratio.
+ *. Musical-interval-derived: Minor Second through the Golden Ratio.
  */
 export const NAMED_TYPE_SCALE_RATIO_LABELS: Record<GdsTypeScaleRatio, string> = {
   1.125: 'Major Second',
@@ -23,7 +23,7 @@ function assertTypeScaleRatioIsNamed(ratio: number, presetId: string): asserts r
     throw new Error(
       `Preset "${presetId}"'s typography scale ratio ${ratio} is not one of the six named ` +
       `modular-scale ratios (${NAMED_RATIOS.join(', ')}). Either the axis needs correcting, ` +
-      `or GdsTypeScaleRatio (axes.ts, issue #643) needs a new named value added deliberately.`,
+      `or GdsTypeScaleRatio (axes.ts) needs a new named value added deliberately.`,
     );
   }
 }

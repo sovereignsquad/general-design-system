@@ -4,7 +4,7 @@ import type { GdsIconName } from './icons';
 import { InlineEmphasis, MetadataText } from './Typography';
 
 /**
- * QuickStartCard (issue 710).
+ * QuickStartCard.
  *
  * Clickable scenario card for homepage quick-start grids: an icon square, a bold
  * label, and an optional one-line description, rendered as a real `<button>` so

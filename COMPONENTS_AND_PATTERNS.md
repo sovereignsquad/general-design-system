@@ -99,6 +99,8 @@ Close on select (`data-gds-nav-close`):
 
 - A click inside a shell's mobile navigation panel closes the panel when the click target, or an ancestor of it, matches `'a[href], button, [role="menuitem"], [data-gds-nav-close]'`. The selector is the module constant `navigationActivationSelector`, repeated in `DiscoveryShell.tsx`, `DocsShell.tsx` and `PublicShell.tsx`.
 - It applies to the `DiscoveryShell` sidebar drawer below its collapse breakpoint, when `closeMobileNavigationOnItemSelect` is `true` (the default); to the `DocsShell` `inline-collapse` panel; and to the `PublicShell` `inline-collapse` and `drawer` panels. The `gds-admin` `AppShell` does not forward `closeMobileNavigationOnItemSelect`, so its drawer always closes on select.
+- Escape closes an open mobile navigation panel (the `DiscoveryShell` drawer below its collapse breakpoint, and the `DocsShell` `inline-collapse` panel) and returns focus to its toggle. Each toggle carries `aria-expanded` and an `aria-controls` that points at the panel.
+- `DiscoveryShell` sets `scroll-padding-top` on the document to its `headerHeight` plus `--gds-space-xs` while mounted and restores the previous value on unmount, so `#fragment` jumps and `scrollIntoView` stop below the fixed header.
 - A routed item (`a[href]`) and a state-driven item (`button`) already match. `data-gds-nav-close` is for a custom element that is neither a link with `href`, a `button`, nor a `role="menuitem"` element and should still close the panel. It is never a fix for an `<a>` without `href`: that element stays unreachable by keyboard whether or not the panel closes.
 
 Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):

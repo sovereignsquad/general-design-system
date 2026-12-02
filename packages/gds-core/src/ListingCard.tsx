@@ -33,7 +33,7 @@ export interface ListingCardAffordance {
    * `contained` (default) keeps the usual subtle disc. `outline-on-media` drops the disc entirely
    * and carries a shadow instead, so the glyph stays legible directly over a photograph — the
    * presentation a save control needs when it sits on the media rather than in the footer
-   * (issue 679).
+   *.
    */
   presentation?: 'contained' | 'outline-on-media';
 }
@@ -69,7 +69,7 @@ export interface ListingCardProps {
    * treatment as `featured` — one visual language, two semantic triggers. Sets
    * `aria-current="true"` when `interactiveMode` is `'surface-link'`; in every mode the
    * `data-gds-listing-selected` attribute is present, and the composing browse surface owns any
-   * list-level ARIA semantics (e.g. `listbox`/`option`) beyond that (issue 701).
+   * list-level ARIA semantics (e.g. `listbox`/`option`) beyond that.
    */
   selected?: boolean;
   sponsoredDisclosure?: ReactNode;
@@ -88,7 +88,7 @@ export interface ListingCardProps {
   /**
    * Content overlaid on the media's top-left corner — typically a category pill. A theme cannot
    * express this (it is composition, not a default), and absolute positioning it consumer-side
-   * would be a page-local reimplementation, so the card owns it (issue 679).
+   * would be a page-local reimplementation, so the card owns it.
    */
   mediaOverlay?: ReactNode;
   /**
@@ -101,7 +101,7 @@ export interface ListingCardProps {
    * pill on a dark scrim with a star glyph, sitting first in the same top-left overlay stack as
    * `mediaOverlay` when both are given. `true` renders the localized default label
    * (`gds.listingCard.pickLabel`); an object overrides the label and/or accessible name. Renders
-   * over both a supplied `image` and the generated fallback (issue 701).
+   * over both a supplied `image` and the generated fallback.
    */
   pickBadge?: boolean | ListingCardPickBadge;
   saveAction?: ListingCardAffordance;
@@ -226,7 +226,7 @@ function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }
 /**
  * Governed "Pick" overlay badge: a pill on a dark scrim, star glyph plus label, rendered inside
  * the media tile's top-left corner. The scrim guarantees legibility over arbitrary media —
- * consumer-supplied photo or the generated fallback alike (issue 701).
+ * consumer-supplied photo or the generated fallback alike.
  */
 function ListingPickBadge({
   config,
@@ -275,7 +275,7 @@ function ListingPickBadge({
  *
  * `featured`/`selected` render an identical ring surface treatment (1px accent border, featured
  * ring, elevated shadow) — never a hover-lift, so selection always reads as a persistent ring,
- * not a transient transform (issue 701).
+ * not a transient transform.
  */
 export function ListingCard({
   title,

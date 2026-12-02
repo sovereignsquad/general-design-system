@@ -1,7 +1,7 @@
 'use client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea } from '@mantine/core';
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
@@ -148,6 +148,33 @@ export function DiscoveryShell({
   const opened = sidebarOpened ?? shellState.opened;
   const close = onSidebarOpenedChange ? () => onSidebarOpenedChange(false) : shellState.close;
   const toggle = onSidebarOpenedChange ? () => onSidebarOpenedChange(!opened) : shellState.toggle;
+  const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
+
+  // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
+  useEffect(() => {
+    const rootStyle = document.documentElement.style;
+    const previous = rootStyle.getPropertyValue('scroll-padding-top');
+    rootStyle.setProperty('scroll-padding-top', `calc(${scrollOffset} + var(--gds-space-xs, 0.5rem))`);
+    return () => {
+      if (previous) rootStyle.setProperty('scroll-padding-top', previous);
+      else rootStyle.removeProperty('scroll-padding-top');
+    };
+  }, [scrollOffset]);
+
+  // Escape closes the open mobile navigation and returns focus to its toggle.
+  useEffect(() => {
+    if (!isMobile || !opened) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      close();
+      mobileToggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isMobile, opened, close]);
+
   const openMobileNavbarStyle = isMobile && opened
     ? ({
         '--app-shell-navbar-transform': 'translateX(0)',
@@ -173,11 +200,14 @@ export function DiscoveryShell({
         <Group h="100%" px="md" gap="sm" wrap="nowrap">
           {hideMobileNavigationToggle ? null : (
             <Burger
+              ref={mobileToggleRef}
               opened={opened}
               onClick={toggle}
               hiddenFrom={collapseBreakpoint}
               size="sm"
               aria-label={mobileNavigationLabel}
+              aria-expanded={opened}
+              aria-controls={navbarId}
             />
           )}
           {desktopCollapsible ? (
@@ -187,6 +217,8 @@ export function DiscoveryShell({
               visibleFrom={collapseBreakpoint}
               size="sm"
               aria-label={desktopNavigationLabel}
+              aria-expanded={opened}
+              aria-controls={navbarId}
             />
           ) : null}
           <Box style={{ flex: 1, minWidth: 0 }}>
@@ -196,6 +228,7 @@ export function DiscoveryShell({
       </MantineAppShell.Header>
 
       <MantineAppShell.Navbar
+        id={navbarId}
         p="md"
         data-gds-mobile-navbar-open={isMobile && opened ? 'true' : undefined}
         style={openMobileNavbarStyle}

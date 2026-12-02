@@ -2,7 +2,7 @@ import { createReactComponent } from '@tabler/icons-react';
 import type { IconNode } from '@tabler/icons-react';
 
 /**
- * Badge shape vocabulary (issue 487, part of epic #484).
+ * Badge shape vocabulary.
  *
  * Six badge silhouettes authored with Tabler's public `createReactComponent`
  * from Tabler's own `iconNode` path data — the geometry is imported, never
@@ -12,7 +12,7 @@ import type { IconNode } from '@tabler/icons-react';
  * These are deliberately *siblings* of `<GdsIcon />`, not registry entries:
  * they expose the full Tabler prop surface (`size`, `stroke`, `color`,
  * `className`, `style`, `ref`, rest-spread) that `<GdsIcon />` intentionally
- * withholds, because badge composition (`GdsBadgeStack`, #488) needs to layer
+ * withholds, because badge composition (`GdsBadgeStack`) needs to layer
  * and position them. Rendered shapes default to `stroke="currentColor"`;
  * under forced-colors they inherit the system text color like every other
  * registry icon.
@@ -44,7 +44,7 @@ const rosetteNode: IconNode = [
 // canvas), not the geometric middle — the tail stays clear.
 /**
  * The pin balloon's path data, exported as the single source for every renderer that cannot
- * compose the React component — issue 620's map markers build an engine-injected SVG string
+ * compose the React component — map markers build an engine-injected SVG string
  * from exactly this path, so the marker on the map and `GdsBadgeShapePin` cannot drift apart.
  * 24-unit canvas, head is an arc of radius 8 centred at (12, 11).
  */

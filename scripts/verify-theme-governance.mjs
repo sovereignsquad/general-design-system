@@ -120,8 +120,8 @@ if (!explorerSource.includes('getGdsThemePresets()')) {
 
 const requiredVibeThemeProof = [
   'getGdsVibeThemes',
-  'CSS VibeTheme',
-  'Current VibeTheme contract',
+  'Theme preset',
+  'Current theme preset contract',
   'not bitmap backgrounds',
 ];
 

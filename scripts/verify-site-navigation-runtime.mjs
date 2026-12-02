@@ -64,6 +64,32 @@ const LINKS_EXPRESSION = `(() => [...document.querySelectorAll('a[href]')]
   }))
   .filter((l) => { try { return new URL(l.resolved).origin === location.origin; } catch { return false; } }))()`;
 
+// The text each page renders, whatever source it comes from (site copy, package components,
+// registries), uses no internal shorthand or tracker numbers. Release notes (the /releases page
+// and any GdsReleaseNotes) cite issues by design.
+// Export names such as getGdsVibeThemes or VibeThemeScope are not matched.
+const PLAIN_LANGUAGE_EXEMPT = new Set(['/releases']);
+const PLAIN_LANGUAGE_EXPRESSION = `(() => {
+  const banned = [
+    [/\\bSSOT\\b/, 'SSOT'],
+    [/\\bruntime lanes?\\b/i, 'runtime lane'],
+    [/(?<![A-Za-z])VibeThemes?(?![A-Za-z])/, 'VibeTheme'],
+    [/\\bGH-\\d+\\b/, 'a GH- tracker number'],
+    [/\\b(?:issues?|epic) #?\\d{2,4}\\b/i, 'an issue number'],
+    [/(?:^|[\\s(,])#[1-9]\\d{2,3}(?![\\w])/, 'a #NNN tracker number'],
+  ];
+  const root = document.querySelector('[data-gds-docs-shell-content]') ?? document.body;
+  // Release notes (GdsReleaseNotes, also rendered as a demo) cite issues by design.
+  const releaseLines = new Set([...root.querySelectorAll('[data-gds-release-notes]')].flatMap((el) => el.innerText.split('\\n')));
+  const hits = [];
+  for (const line of root.innerText.split('\\n').filter((l) => !releaseLines.has(l))) {
+    for (const [pattern, label] of banned) {
+      if (pattern.test(line)) { hits.push({ label, line: line.trim().slice(0, 100) }); break; }
+    }
+  }
+  return hits.slice(0, 5);
+})()`;
+
 // Static hosting serves each route as a directory, so `/install/` and `/install` are one page.
 const sitePath = (pathname) => {
   if (!(pathname.startsWith(`${basePath}/`) || pathname === basePath)) return null;
@@ -155,6 +181,9 @@ try {
       continue;
     }
     stats.pages += 1;
+    if (!PLAIN_LANGUAGE_EXEMPT.has(route)) {
+      for (const hit of await evaluate(client, PLAIN_LANGUAGE_EXPRESSION)) problems.push(`${route}: renders ${hit.label}: "${hit.line}"`);
+    }
     for (const link of await evaluate(client, LINKS_EXPRESSION)) {
       stats.links += 1;
       const url = new URL(link.resolved);
@@ -253,10 +282,12 @@ try {
     const id = decodeURIComponent(new URL(href, baseUrl).hash.slice(1));
     const state = await evaluate(client, `(() => {
       const target = document.getElementById(${JSON.stringify(id)});
-      return { found: Boolean(target), top: target ? Math.round(target.getBoundingClientRect().top) : null, focused: document.activeElement === target };
+      const header = document.querySelector('header');
+      return { found: Boolean(target), top: target ? Math.round(target.getBoundingClientRect().top) + 0 : null, headerBottom: header ? Math.round(header.getBoundingClientRect().bottom) : 0, focused: document.activeElement === target };
     })()`);
     if (!state.found) return `${href}: target missing`;
-    if (state.top < -2 || state.top > 200) return `${href}: target sits ${state.top}px from the top of the viewport`;
+    if (state.top < state.headerBottom - 2) return `${href}: target sits ${state.top}px from the top, under the ${state.headerBottom}px header`;
+    if (state.top > state.headerBottom + 200) return `${href}: target sits ${state.top}px from the top of the viewport`;
     return state.focused ? null : `${href}: focus did not move to the target`;
   });
 
@@ -288,7 +319,10 @@ try {
       const poll = () => {
         const target = document.getElementById(${JSON.stringify(id)});
         // + 0 turns -0 into 0, which CDP returns by value (-0 comes back as unserializableValue).
-        const top = target ? Math.round(target.getBoundingClientRect().top) + 0 : null;
+        const header = document.querySelector('header');
+        const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 0;
+        // Relative to the header's bottom edge: 0 means the target starts right below it.
+        const top = target ? Math.round(target.getBoundingClientRect().top) - headerBottom + 0 : null;
         if ((top !== null && top >= -2 && top <= 200) || Date.now() > deadline) resolve(top);
         else setTimeout(poll, 50);
       };
@@ -297,7 +331,7 @@ try {
     }
     if (top === undefined) return `${href}: the new page never answered`;
     if (top === null) return `${href}: target missing`;
-    return top >= -2 && top <= 200 ? null : `${href}: target sits ${top}px from the top of the viewport`;
+    return top >= -2 && top <= 200 ? null : `${href}: target sits ${top}px from the bottom of the header (negative is under it)`;
   });
 
   // ── Search ─────────────────────────────────────────────────────────────────

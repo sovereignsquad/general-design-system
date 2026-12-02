@@ -1,6 +1,6 @@
 
 
-/** Ordered ids of the default nine-fact detail schema (issue 711). */
+/** Ordered ids of the default nine-fact detail schema. */
 export const GDS_DETAIL_FACT_IDS = [
   'audience',
   'category',

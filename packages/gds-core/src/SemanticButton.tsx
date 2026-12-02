@@ -25,8 +25,8 @@ export const GDS_BUTTON_PENDING_MIN_MS = 200;
 export const GDS_BUTTON_CONFIRM_WINDOW_MS = 3000;
 
 /**
- * Minimum label typography for the `gradient` brand intent (issue 700). White label text on
- * the reserved Scout AI gradient fill (issue 697) clears only the WCAG non-text threshold
+ * Minimum label typography for the `gradient` brand intent. White label text on
+ * the reserved Scout AI gradient fill clears only the WCAG non-text threshold
  * (3:1) -- the `ai-accent-text-contrast` accessibility-floor rule measures and reports this
  * every run -- never the 4.5:1 normal-text floor, so the gradient intent's label is held at or
  * above this size and weight as a hard component invariant rather than relying on a preset to
@@ -34,7 +34,7 @@ export const GDS_BUTTON_CONFIRM_WINDOW_MS = 3000;
  */
 export const GDS_BUTTON_GRADIENT_TEXT_FLOOR = { fontSizePx: 14, fontWeight: 600 } as const;
 
-/** Outline stroke width for the `outline-accent` brand intent, in px (issue 700). */
+/** Outline stroke width for the `outline-accent` brand intent, in px. */
 export const GDS_BUTTON_OUTLINE_ACCENT_STROKE_PX = 1.5;
 
 /** Props for `SemanticButton`; extends Mantine `ButtonProps` and the native button attributes. */
@@ -44,8 +44,8 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
   /**
    * Applies a brand color treatment; the `disabled` variant also disables the button.
    * `outline-accent` (transparent fill, accent stroke and label) and `gradient` (the reserved
-   * Scout AI gradient fill, issue 697, over a solid primary-chain fallback where a preset
-   * declares no `ai` lane) are issue 700: their full hover/pressed/disabled state axis lives in
+   * Scout AI gradient fill, over a solid primary-chain fallback where a preset
+   * declares no `ai` lane): their full hover/pressed/disabled state axis lives in
    * `packages/gds-theme/styles.css`, keyed on the `data-gds-brand-button` attribute this
    * component emits, because a stylesheet `:hover`/`:active` rule cannot override an inline
    * style. Never combine either with a destructive action: use `destructive` instead.

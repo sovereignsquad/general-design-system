@@ -13,7 +13,7 @@ import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 import { gdsResolvedAccentTokens, type GdsBadgeAccentShade, type GdsBadgeAccentName } from './GdsBadge.shared';
 
 /**
- * GdsBadge (issue 489, part of epic #484): the unified, always-theme-aware
+ * GdsBadge: the unified, always-theme-aware
  * static status/meaning label. Never interactive — removable tokens are
  * `GdsRemovableTag`'s job, counts are `GdsCountBadge`'s.
  *
@@ -35,7 +35,7 @@ interface BadgeColors {
 }
 
 /**
- * Tone colours, as COMPUTED pairs (issue 595).
+ * Tone colours, as COMPUTED pairs.
  *
  * This table previously paired a fixed white foreground with a variable background, and read
  * `-dark` for three tones while `success` read the light one. Measured: with white text,
@@ -44,7 +44,7 @@ interface BadgeColors {
  *
  * Both halves of each pair now come from the theme, derived against each other per preset and
  * per scheme, so the badge follows the scheme AND the contrast is guaranteed rather than
- * assumed. Same fix as issue 537's `--gds-text-on-support`.
+ * assumed. Same fix as `--gds-text-on-support`.
  */
 const toneColors: Record<GdsBadgeTone, BadgeColors> = {
   success: { bg: 'var(--gds-badge-solid-success)', fg: 'var(--gds-badge-solid-success-fg)' },
@@ -74,7 +74,7 @@ interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'var
   shape?: GdsBadgeShapeName;
   /**
    * Emoji glyph rendered instead of `icon` when the effective badge glyph
-   * mode is `'emoji'` (issue 525) — see `iconStyle` and `GdsProvider`'s
+   * mode is `'emoji'` — see `iconStyle` and `GdsProvider`'s
    * `defaultBadgeIconStyle`. Optional: a badge with no `emoji` simply keeps
    * rendering its Tabler `icon` even in emoji mode — that fallback is the
    * point, not a gap to close. Renders on a fixed neutral disc (never
@@ -88,7 +88,7 @@ interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'var
    */
   emoji?: string;
   /**
-   * Per-instance override for the ambient badge glyph mode (issue 525).
+   * Per-instance override for the ambient badge glyph mode.
    * Defaults to whatever `GdsProvider`'s `defaultBadgeIconStyle` resolves
    * to (itself defaulting to `'tabler'`, today's only behavior). Rarely
    * needed — most consumers set the mode once on `GdsProvider` and let
@@ -98,7 +98,7 @@ interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'var
 }
 
 /**
- * Emoji badge glyph (issue 525): centered on a fixed dark-neutral disc,
+ * Emoji badge glyph: centered on a fixed dark-neutral disc,
  * never directly on the badge's own accent/tone background. The disc uses
  * the same fixed neutral-dark value `toneColors.neutral` already uses for
  * its own foreground below (`var(--mantine-color-dark-7, #1f2937)`) — not a

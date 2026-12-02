@@ -23,7 +23,7 @@ import { getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
  * but has never enforced, where turning the measurement into a gate would retroactively fail
  * presets that predate it. Its findings never fail a build, and a rule may only use it while that
  * remediation is genuinely outstanding — a `report` rule that could be enforced should be
- * enforced. See issue 680 for the first one.
+ * enforced.
  */
 export type GdsFloorSeverity = 'violation' | 'report';
 
@@ -208,7 +208,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'brand-fill-not-text-colour',
     axis: 'color',
     wcag: '1.4.11 Non-text Contrast (AA)',
-    rationale: 'A primary control or info badge filled with the body text colour reads as text, not as a control (#970).',
+    rationale: 'A primary control or info badge filled with the body text colour reads as text, not as a control.',
     evaluate(ctx) {
       const text = ctx.tokens['--gds-text-body'];
       if (!text) return [];
@@ -226,7 +226,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'surface-hierarchy-legible',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA); 1.4.11 Non-text Contrast (AA)',
-    rationale: 'Text on the sidebar and on raised panels is still text, and a strong border exists to be seen (#951).',
+    rationale: 'Text on the sidebar and on raised panels is still text, and a strong border exists to be seen.',
     evaluate(ctx) {
       const out: GdsFloorViolation[] = [];
       for (const surface of ['--gds-bg-sidebar', '--gds-bg-raised']) {
@@ -257,7 +257,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'nav-states-legible',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA); 1.4.11 Non-text Contrast (AA)',
-    rationale: 'The active navigation item is where the user is; its label must be readable and its indicator visible against the sidebar (#955, #944).',
+    rationale: 'The active navigation item is where the user is; its label must be readable and its indicator visible against the sidebar.',
     evaluate(ctx) {
       const out: GdsFloorViolation[] = [];
       const sidebar = ctx.tokens['--gds-bg-sidebar'];
@@ -283,7 +283,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'message-bubbles-legible',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA)',
-    rationale: 'A message bubble is the content of a conversation; its text must be readable for both sides (#957).',
+    rationale: 'A message bubble is the content of a conversation; its text must be readable for both sides.',
     evaluate(ctx) {
       const out: GdsFloorViolation[] = [];
       for (const side of ['self', 'other']) {
@@ -302,7 +302,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'surface-separation',
     axis: 'color',
     wcag: '1.4.11 Non-text Contrast (AA), informative: a surface is not a UI component',
-    rationale: `A sidebar whose fill matches both the page and the card (CIE76 below ${GDS_SURFACE_JND_DELTA_E}, a just-noticeable difference) is told apart only by its border. Reported, not enforced: in light schemes a darker sidebar would take muted text below 4.5:1, so most presets keep a two-level fill and rely on borders and elevation (#951).`,
+    rationale: `A sidebar whose fill matches both the page and the card (CIE76 below ${GDS_SURFACE_JND_DELTA_E}, a just-noticeable difference) is told apart only by its border. Reported, not enforced: in light schemes a darker sidebar would take muted text below 4.5:1, so most presets keep a two-level fill and rely on borders and elevation.`,
     evaluate(ctx) {
       const page = ctx.tokens['--gds-bg-page'];
       const sidebar = ctx.tokens['--gds-bg-sidebar'];
@@ -319,7 +319,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'dark-card-separation',
     axis: 'color',
     wcag: '1.4.11 Non-text Contrast (AA)',
-    rationale: `In a dark scheme a card must stand off the page: its fill at least ${GDS_DARK_CARD_SEPARATION_MIN.fill}:1 from the canvas, or its border at least ${GDS_DARK_CARD_SEPARATION_MIN.border}:1 against it. Below both, cards and page read as one washed-out surface (#986).`,
+    rationale: `In a dark scheme a card must stand off the page: its fill at least ${GDS_DARK_CARD_SEPARATION_MIN.fill}:1 from the canvas, or its border at least ${GDS_DARK_CARD_SEPARATION_MIN.border}:1 against it. Below both, cards and page read as one washed-out surface.`,
     evaluate(ctx) {
       if (ctx.scheme !== 'dark') return [];
       const canvas = ctx.tokens['--gds-bg-canvas'];
@@ -364,7 +364,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'primary-cta-text-contrast',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA)',
-    rationale: 'The filled primary button is used for a page\'s main action: it paints `--gds-action-fill-fg` on `--gds-vibe-primary`, and its label is normal-weight text (issue 680, #977).',
+    rationale: 'The filled primary button is used for a page\'s main action: it paints `--gds-action-fill-fg` on `--gds-vibe-primary`, and its label is normal-weight text.',
     evaluate(ctx) {
       const fill = ctx.tokens['--gds-vibe-primary'];
       const fg = ctx.tokens['--gds-action-fill-fg'];
@@ -379,7 +379,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'action-fill-separation',
     axis: 'color',
     wcag: '1.4.11 Non-text Contrast (AA)',
-    rationale: 'A filled button or accent mark that matches the page or card it sits on cannot be told apart from it (#977).',
+    rationale: 'A filled button or accent mark that matches the page or card it sits on cannot be told apart from it.',
     evaluate(ctx) {
       const out: GdsFloorViolation[] = [];
       for (const role of ['--gds-vibe-primary', '--gds-vibe-accent']) {
@@ -401,7 +401,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'action-gradient-text-contrast',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA)',
-    rationale: 'A gradient button fill carries a normal-weight label across its whole width, so every stop must clear 4.5:1 (#977).',
+    rationale: 'A gradient button fill carries a normal-weight label across its whole width, so every stop must clear 4.5:1.',
     evaluate(ctx) {
       const gradient = ctx.tokens['--gds-vibe-action-gradient'];
       const fg = ctx.tokens['--gds-vibe-action-gradient-fg'];
@@ -424,7 +424,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA)',
     rationale:
-      'The reserved ai.accent role (issue 697) is a non-text, sub-brand identity colour — the Linen handoff\'s Scout orange, #ff6b35 — never a general text or action fill. White on it measures 2.84:1, clearing neither AA text threshold. This rule measures and prints that number every run so it stays derived, never retyped as prose, without treating a non-text lane as a text-contrast failure it never claimed to pass.',
+      'The reserved ai.accent role is a non-text, sub-brand identity colour — the Linen handoff\'s Scout orange, #ff6b35 — never a general text or action fill. White on it measures 2.84:1, clearing neither AA text threshold. This rule measures and prints that number every run so it stays derived, never retyped as prose, without treating a non-text lane as a text-contrast failure it never claimed to pass.',
     evaluate(ctx) {
       const fill = ctx.tokens['--gds-ai-accent'];
       if (!fill) return [];
@@ -438,7 +438,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'outline-accent-text-contrast',
     axis: 'color',
     wcag: '1.4.3 Contrast (Minimum) (AA)',
-    rationale: 'SemanticButton\'s `outline-accent` intent (issue 700) renders `--gds-brand-accent-action` as its label and stroke on the page.',
+    rationale: 'SemanticButton\'s `outline-accent` intent renders `--gds-brand-accent-action` as its label and stroke on the page.',
     evaluate(ctx) {
       const fill = ctx.tokens['--gds-brand-accent-action'];
       const page = ctx.tokens['--gds-bg-page'];
@@ -477,7 +477,7 @@ export function auditGdsAccessibilityFloor(): {
   presetsChecked: number;
   rulesEvaluated: number;
   violations: GdsFloorViolation[];
-  /** Findings from `report`-severity rules: measured, never build-failing (issue 680). */
+  /** Findings from `report`-severity rules: measured, never build-failing. */
   reports: GdsFloorViolation[];
 } {
   const presets = getGdsVibeThemes();

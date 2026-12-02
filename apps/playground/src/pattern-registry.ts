@@ -701,7 +701,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'systems',
     section: 'Generated Imagery',
-    summary: 'Card thumbnails and hero backdrops composed as deterministic, zero-network SVG+HTML from a listing\'s own category data — theme-managed by default (epic 503), so any consumer gets on-brand generated art with no image hosting.',
+    summary: 'Card thumbnails and hero backdrops composed as deterministic, zero-network SVG+HTML from a listing\'s own category data — theme-managed by default, so any consumer gets on-brand generated art with no image hosting.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsGeneratedThumbnail / GdsGeneratedHero / GdsGeneratedAvatar / GdsGeneratedMark',
   },

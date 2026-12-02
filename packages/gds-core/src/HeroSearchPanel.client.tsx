@@ -13,7 +13,7 @@ import { GdsStack, GdsInline } from './LayoutPrimitives';
 import { MetadataText } from './Typography';
 
 /**
- * HeroSearchPanel (issue 710).
+ * HeroSearchPanel.
  *
  * Homepage intent-capture surface: a card-shaped `<form role="search">` with a
  * consumer-defined, flex-wrapping row of labeled text fields, a primary + optional

@@ -1068,7 +1068,7 @@ export interface GdsDesignRuleProfile {
   };
   contrastTarget: GdsContrastTarget;
   /**
-   * Roles a theme reserves for a named, closed set of consuming surfaces (issue 697) — e.g.
+   * Roles a theme reserves for a named, closed set of consuming surfaces — e.g.
    * the Scout AI sub-brand lane's `ai.gradient`/`ai.panel`/`ai.accent`. Validated non-empty:
    * a reservation nothing may consume is a contradiction. Enforced mechanically by a
    * repository gate, not just declared here as a claim.

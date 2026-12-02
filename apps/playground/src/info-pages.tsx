@@ -999,7 +999,6 @@ export function MaturityPage() {
         <SimpleDataTable
           columns={[
             { key: 'order', header: 'Order' },
-            { key: 'issue', header: 'Issue' },
             { key: 'title', header: 'Capability' },
             { key: 'benefit', header: 'Benefit' },
             { key: 'packages', header: 'Packages' },
@@ -1008,7 +1007,6 @@ export function MaturityPage() {
           rows={capabilities.map((capability) => ({
             id: capability.id,
             order: String(capability.priorityOrder),
-            issue: `#${capability.issueNumber}`,
             title: capability.title,
             benefit: capability.benefit,
             packages: capability.packageLanes.join(', '),

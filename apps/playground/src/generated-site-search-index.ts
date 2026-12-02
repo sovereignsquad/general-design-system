@@ -944,7 +944,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Generated Imagery",
     "href": "/systems#entry-generated-imagery",
     "group": "Patterns",
-    "description": "Card thumbnails and hero backdrops composed as deterministic, zero-network SVG+HTML from a listing's own category data — theme-managed by default (epic 503), so any consumer gets on-brand generated art with no image hosting.",
+    "description": "Card thumbnails and hero backdrops composed as deterministic, zero-network SVG+HTML from a listing's own category data — theme-managed by default, so any consumer gets on-brand generated art with no image hosting.",
     "keywords": [
       "Generated Imagery"
     ]

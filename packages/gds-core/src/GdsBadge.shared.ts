@@ -25,7 +25,7 @@ export type GdsBadgeAccentName =
  * not edit a hex without the test confirming the pair still passes.
  */
 /**
- * A within-accent differentiation step for {@link GdsMapPinBadge}'s `shade` prop (issue 502):
+ * A within-accent differentiation step for {@link GdsMapPinBadge}'s `shade` prop:
  * related sub-categories that should read as "the same accent family" but stay individually
  * distinguishable, without spending a second accent slot on each.
  *
@@ -36,7 +36,7 @@ export type GdsBadgeAccentName =
 export type GdsBadgeAccentShade = 'base' | 'deep' | 'deeper' | 'deepest';
 
 /**
- * Resolved default accent values, DERIVED from the accent axis (issue 594).
+ * Resolved default accent values, DERIVED from the accent axis.
  *
  * These were two hand-authored tables — 10 base colours and 40 shades — living here as
  * "fixed sRGB, independent of theme". They are now computed from

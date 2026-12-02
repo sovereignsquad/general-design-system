@@ -5,7 +5,7 @@ import { getGdsVibeThemes } from './vibe-themes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 
 /**
- * Large-surface roles (issue 644): intended to cover most of a rendered page, and
+ * Large-surface roles: intended to cover most of a rendered page, and
  * therefore intended to stay low-saturation/neutral so a 60% share reads calm, not loud.
  */
 export const DOMINANT_ROLES: BrandSemanticRole[] = [
@@ -17,7 +17,7 @@ export const DOMINANT_ROLES: BrandSemanticRole[] = [
 ];
 
 /**
- * Brand-chrome roles (issue 644): moderate-frequency, identity-carrying. Appears often
+ * Brand-chrome roles: moderate-frequency, identity-carrying. Appears often
  * but never as the majority page fill.
  */
 export const SECONDARY_ROLES: BrandSemanticRole[] = [
@@ -25,7 +25,7 @@ export const SECONDARY_ROLES: BrandSemanticRole[] = [
 ];
 
 /**
- * Scarce-signal roles (issue 644): CTAs, status/state indicators, badges, price/star
+ * Scarce-signal roles: CTAs, status/state indicators, badges, price/star
  * marks -- intended to be rare and attention-carrying, never a background fill for a
  * large surface. `focus.ring` is here rather than secondary: a focus outline is a thin
  * stroke, not a fill, so its rendered area is negligible regardless of how often it
@@ -60,13 +60,13 @@ function assertEveryRoleClassified(): void {
   ];
   const unclassified = declared.filter((role) => !ALL_CLASSIFIED_ROLES.has(role));
   if (unclassified.length > 0) {
-    throw new Error(`Unclassified semantic role(s): ${unclassified.join(', ')}. Every BrandSemanticRole must belong to exactly one proportion class (issue #644).`);
+    throw new Error(`Unclassified semantic role(s): ${unclassified.join(', ')}. Every BrandSemanticRole must belong to exactly one proportion class.`);
   }
   const duplicated = [...ALL_CLASSIFIED_ROLES].filter(
     (role) => [DOMINANT_ROLES, SECONDARY_ROLES, ACCENT_ROLES].filter((list) => (list as string[]).includes(role)).length > 1,
   );
   if (duplicated.length > 0) {
-    throw new Error(`Role(s) classified in more than one proportion class: ${duplicated.join(', ')} (issue #644).`);
+    throw new Error(`Role(s) classified in more than one proportion class: ${duplicated.join(', ')}.`);
   }
 }
 assertEveryRoleClassified();
@@ -78,7 +78,7 @@ const SHARED_CLASSIFICATION: GdsColorProportionClassification = {
 };
 
 /**
- * Every shipped preset's color-proportion classification (issue 644). Every preset
+ * Every shipped preset's color-proportion classification. Every preset
  * shares the identical role->class mapping -- role meaning is preset-independent (every
  * `GdsVibeTheme` emits the same role-name set; only the color VALUES differ per preset),
  * so 25 hand-typed classification objects would be 25 opportunities to drift from each
@@ -90,7 +90,7 @@ export const colorProportionClassificationByPreset: Record<GdsThemePresetId, Gds
 ) as Record<GdsThemePresetId, GdsColorProportionClassification>;
 
 /**
- * The color-proportion half of a preset's design rule profile (issue 644): the shared
+ * The color-proportion half of a preset's design rule profile: the shared
  * classification, combined with the `'60-30-10'` rule flag every preset satisfies once
  * classified.
  */
@@ -98,7 +98,7 @@ export function resolveGdsColorProportionProfile(id: GdsThemePresetId): GdsDesig
   const presetId = normalizeGdsThemePresetId(id);
   const classification = colorProportionClassificationByPreset[presetId as keyof typeof colorProportionClassificationByPreset];
   if (!classification) {
-    throw new Error(`No color-proportion classification registered for preset "${presetId}" (issue #644).`);
+    throw new Error(`No color-proportion classification registered for preset "${presetId}".`);
   }
   return { rule: '60-30-10', classification };
 }

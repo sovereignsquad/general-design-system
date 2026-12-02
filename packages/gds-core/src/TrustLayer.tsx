@@ -9,7 +9,7 @@ import { GdsIcon } from './icons';
 import { TRUST_BADGE_DEFINITIONS, type GdsTrustLabel } from './TrustLayer.shared';
 
 /**
- * The trust family (issue 709) states data uncertainty instead of hiding it: prices are
+ * The trust family states data uncertainty instead of hiding it: prices are
  * labelled as estimates, freshness is dated, sources are named, and unknowns are stated
  * rather than omitted. `TrustBadge`, `PriceEstimateLabel`, and `LastCheckedLabel` are the
  * stateless, server-safe half of the family; the stateful half (`ReportOutdatedLink`,

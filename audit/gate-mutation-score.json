@@ -2,8 +2,8 @@
   "releaseChainGates": 65,
   "gatesWithMutants": 47,
   "gatesExempted": 8,
-  "mutantsRun": 73,
-  "killed": 73,
+  "mutantsRun": 74,
+  "killed": 74,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -110,6 +110,13 @@
       "gate": "verify:site-facts",
       "mutantId": "site-facts-detects-internal-shorthand-in-copy",
       "claim": "Detects internal shorthand or a tracker number in site copy",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-tracker-number-in-package-copy",
+      "claim": "Detects an issue number in copy a package component renders, outside the site copy files (#1039)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },

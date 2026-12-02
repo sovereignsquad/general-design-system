@@ -107,7 +107,7 @@ export interface CreateClassUsaBrandThemeOptions {
   /** Discouraged escape hatch merged last; governed roles still win over collisions. */
   overrides?: MantineThemeOverride;
   /**
-   * Design-rule profile (issue 643/#648). Defaults to the computed profile for
+   * Design-rule profile. Defaults to the computed profile for
    * `'harbor'` (color-proportion classification, color harmony, and type-scale ratio
    * all resolved from the theme's actual, ramp-resolved colors) when omitted.
    */
@@ -125,7 +125,7 @@ export interface CreateGoldAthleteBrandThemeOptions {
   /** Discouraged escape hatch merged last; governed roles still win over collisions. */
   overrides?: MantineThemeOverride;
   /**
-   * Design-rule profile (issue 643/#648). Defaults to the computed profile for
+   * Design-rule profile. Defaults to the computed profile for
    * `'ochre'` (color-proportion classification, color harmony, and type-scale ratio
    * all resolved from the theme's actual, ramp-resolved colors) when omitted.
    */
@@ -143,7 +143,7 @@ export interface CreateBrandThemeOptions {
   /** Discouraged escape hatch; governed roles always win over collisions. */
   overrides?: MantineThemeOverride;
   /**
-   * Design-rule profile (issue 643/#648). A custom brand has no preset identity to
+   * Design-rule profile. A custom brand has no preset identity to
    * resolve a computed profile from, so this defaults to `GDS_DEFAULT_DESIGN_RULE_PROFILE`
    * (no proportion rule declared) rather than fabricating one.
    */
@@ -174,7 +174,7 @@ export interface BrandThemeResult {
   cssVariables: Record<string, string>;
   /** Validated token graph (themeId `brand`) for snapshotting and diffing. */
   tokenGraph: GdsTokenGraph;
-  /** The design-rule profile actually applied (explicit `designRuleProfile`, or the computed default; issue 648). */
+  /** The design-rule profile actually applied (explicit `designRuleProfile`, or the computed default). */
   designRuleProfile: GdsDesignRuleProfile;
 }
 
@@ -434,7 +434,7 @@ function assertContrast(tokens: Record<BrandSemanticRole, SemanticPair>): GdsTok
  * Resolves the design-rule profile a `createBrandTheme` call actually applies (issue
  * #648): an explicit `designRuleProfile` (validated via {@link validateGdsDesignRuleProfile},
  * throwing on the first violation found); otherwise the computed profile for a named
- * preset (`'harbor'`/`'ochre'`, issues #644/#645/#646); otherwise
+ * preset (`'harbor'`/`'ochre'`); otherwise
  * `GDS_DEFAULT_DESIGN_RULE_PROFILE` for a custom brand, which has no preset identity to
  * compute a profile from.
  */
@@ -465,7 +465,7 @@ function normalizeColorLiteral(value: string): string {
   return parsed ? toRgbString(parsed) : value;
 }
 
-/** Recursively collects every string value keyed `background`/`backgroundColor`/`bg` anywhere in `node` (issue 648). */
+/** Recursively collects every string value keyed `background`/`backgroundColor`/`bg` anywhere in `node`. */
 function collectBackgroundValues(node: unknown, out: string[]): void {
   if (!node || typeof node !== 'object') return;
   for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
@@ -478,9 +478,9 @@ function collectBackgroundValues(node: unknown, out: string[]): void {
 }
 
 /**
- * Warns (never throws — issue 648, a caller mistake worth surfacing, not a hard
+ * Warns (never throws — a caller mistake worth surfacing, not a hard
  * failure) when `overrides` sets a `background`/`backgroundColor`/`bg` key anywhere to a
- * value matching one of this theme's accent-classed colors (issue 644's `ACCENT_ROLES`,
+ * value matching one of this theme's accent-classed colors (`ACCENT_ROLES`,
  * resolved from THIS theme's actual, ramp-resolved tokens — never the preset's stale
  * defaults). Skipped entirely when the effective profile declares no proportion rule
  * (`colorProportion.rule !== '60-30-10'`) — an explicit opt-out is respected, not overridden.
@@ -498,7 +498,7 @@ function checkOverridesAgainstDesignRuleProfile(
       gdsDevWarnOnce(
         'createBrandTheme:accent-as-background',
         `createBrandTheme's "overrides" sets a background-relevant value to an accent-classed color (${value}). `
-        + 'Accent tokens are classified scarce under the 60-30-10 design rule profile (issue #644) and should not '
+        + 'Accent tokens are classified scarce under the 60-30-10 design rule profile and should not '
         + 'be used as a background fill. This override will still be shown as a warning here even though governed '
         + "roles win over the collision at render time -- the caller's intent was still a design-rule violation.",
       );

@@ -136,7 +136,7 @@ const padelAfricaColors: Record<string, PadelAfricaRamp> = {
  * rendered example in the same guide — the nav's "Browse", the category row's "All" — shows an
  * Emerald-filled active pill, and both the Application Guidelines and the DO list assign Lime to
  * focus, rings, micro-interactions and motion. The rendered UI and the written guidance agree with
- * each other against that one cell, so `activePill` is Emerald and Lime carries focus (issue 678).
+ * each other against that one cell, so `activePill` is Emerald and Lime carries focus.
  */
 export const PADEL_AFRICA_ROLES = {
   primaryCta: PADEL_AFRICA_EMERALD,

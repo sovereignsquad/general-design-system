@@ -130,7 +130,6 @@ const limitationsById: Record<string, GdsAccessibilityEvidence['knownLimitations
       impact: 'The containing GDS surface stays governed, but iframe or vendor-owned internals may not expose the same semantics as native GDS controls.',
       owner: 'GDS public surfaces',
       replacementPath: 'Prefer package-owned MapPanel fallback states and text summaries when the embedded provider does not meet the required accessibility contract.',
-      followUpIssue: 'Issue 267',
     },
   ],
   'searchable-selection': [
@@ -139,7 +138,6 @@ const limitationsById: Record<string, GdsAccessibilityEvidence['knownLimitations
       impact: 'The interaction is governed and documented, but it still depends on a documented Mantine recipe path rather than a promoted dedicated GDS export.',
       owner: 'GDS data surfaces',
       replacementPath: 'Promote the dedicated package-native searchable selection contract before broadening adoption beyond the documented compatibility lane.',
-      followUpIssue: 'Issue 268',
     },
   ],
 };

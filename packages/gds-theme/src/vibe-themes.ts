@@ -34,7 +34,7 @@ export class GdsCardSurfaceError extends Error {
 // preset id in `theme-presets.ts`'s catalog must have a matching entry here and vice versa.
 
 /**
- * Reserved sub-brand accent lane (issue 697). Declared only by a preset whose brand carries a
+ * Reserved sub-brand accent lane. Declared only by a preset whose brand carries a
  * distinct AI/sub-brand identity; absence means the preset emits no `--gds-ai-*` tokens at
  * all — this is not part of the generic atmosphere palette every preset gets. `gradient` and
  * `panel` are CSS gradient strings; `accent` is a static color. Every dark value is a
@@ -118,7 +118,7 @@ export interface GdsVibeThemeFields {
    */
   actionGradient?: Partial<Record<'light' | 'dark', GdsVibeActionGradient>>;
   /**
-   * Reserved sub-brand accent lane (issue 697): see {@link GdsAiAccentLane}. Optional and
+   * Reserved sub-brand accent lane: see {@link GdsAiAccentLane}. Optional and
    * absent for every preset without a distinct AI/sub-brand identity.
    */
   ai?: GdsAiAccentLane;
@@ -143,7 +143,7 @@ export function resolveGdsVibeTheme(id: GdsThemePresetId) {
 }
 
 /**
- * The reserved sub-brand accent lane a preset declares (issue 697), or `undefined` when the
+ * The reserved sub-brand accent lane a preset declares, or `undefined` when the
  * preset has none. Reads the same vibe catalog {@link getGdsVibeThemeCssVariables} emits from,
  * so a gate or test can read the lane's values without parsing CSS.
  */
@@ -153,7 +153,7 @@ export function getGdsAiAccentLane(id: GdsThemePresetId): GdsAiAccentLane | unde
 
 /**
  * Emits the `--gds-ai-*` variable pair for a preset's reserved sub-brand accent lane
- * (issue 697), or nothing when the preset declares none. The caller merges this into the
+ *, or nothing when the preset declares none. The caller merges this into the
  * semantic variable set BEFORE the dark-collapse loop in {@link getGdsVibeThemeCssVariables},
  * so its `-dark` values collapse onto their base names in dark mode exactly like every other
  * `--gds-*` role, rather than needing a second collapse path.

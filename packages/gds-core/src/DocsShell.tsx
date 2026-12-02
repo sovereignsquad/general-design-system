@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { GdsDocumentTitleProvider } from './GdsDocumentTitle.client';
 import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition } from '@mantine/core';
 import type { NativeSelectProps } from '@mantine/core';
@@ -142,6 +142,20 @@ export function DocsShell({
 }: DocsShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { t } = useGdsTranslation();
+  const inlineNavId = `gds-docs-shell-inline-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const inlineToggleRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the inline mobile navigation and returns focus to its toggle.
+  useEffect(() => {
+    if (!mobileNavOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileNavOpen(false);
+      inlineToggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileNavOpen]);
 
   return (
     <DiscoveryShell
@@ -170,16 +184,20 @@ export function DocsShell({
             {mobileNavigationMode === 'inline-collapse' && mobileNavigation ? (
               <>
                 <Burger
+                  ref={inlineToggleRef}
                   opened={mobileNavOpen}
                   onClick={() => setMobileNavOpen((value) => !value)}
                   hiddenFrom="sm"
                   size="sm"
                   aria-label={t('gds.navigation.openMobile', 'Open docs navigation')}
+                  aria-expanded={mobileNavOpen}
+                  aria-controls={inlineNavId}
                 />
                 <Transition mounted={mobileNavOpen} transition="pop" duration={120}>
                   {(styles) => (
                     <Box style={styles}>
                       <Paper
+                        id={inlineNavId}
                         mt="xs"
                         p="sm"
                         radius="sm"

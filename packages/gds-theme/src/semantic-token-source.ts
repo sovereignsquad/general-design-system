@@ -303,7 +303,7 @@ function opaqueOver(color: string | undefined, backdrop: string): string {
 }
 
 /**
- * Surface hierarchy roles (#951), per scheme (`-dark` suffix for dark):
+ * Surface hierarchy roles, per scheme (`-dark` suffix for dark):
  * - `--gds-bg-sidebar`: the app shell composited opaque over the page, the colour the navbar
  *   paints there; the page itself when the lane has no shell colour.
  * - `--gds-bg-raised`: the card in light; in dark, the card lifted until it is
@@ -311,14 +311,14 @@ function opaqueOver(color: string | undefined, backdrop: string): string {
  * - `--gds-border-subtle`: the card border composited opaque over the card.
  * - `--gds-border-strong`: the subtle border pushed to 3:1 on the card (WCAG 1.4.11).
  *
- * Navigation states on the sidebar (#955):
+ * Navigation states on the sidebar:
  * - `--gds-nav-active-bg`: the brand accent at 14% over the sidebar.
  * - `--gds-nav-active-fg`: body text pushed to 4.5:1 on the active background.
  * - `--gds-nav-active-indicator`: the brand accent pushed to 3:1 on both the sidebar and the
  *   active background.
  * - `--gds-nav-hover-bg`: body text at 6% over the sidebar.
  *
- * Message bubbles between people (#957):
+ * Message bubbles between people:
  * - `--gds-message-self-bg` / `-fg`: the brand accent at 16% over the card, with body text
  *   pushed to 4.5:1 on it.
  * - `--gds-message-other-bg` / `-fg`: the raised surface, with body text pushed to 4.5:1.
