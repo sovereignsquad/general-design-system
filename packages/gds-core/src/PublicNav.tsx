@@ -5,7 +5,11 @@ import { Anchor, Group } from '@mantine/core';
 export interface PublicNavItem {
   id: string;
   label: string;
-  href: string;
+  /**
+   * Link target. Omit it to render the item as a button that only reports selection
+   * (`onNavItemSelect`), for in-app tab state or an example with no destination.
+   */
+  href?: string;
   /** Opens the link in a new tab with `rel="noreferrer"`. */
   external?: boolean;
   /** Optional icon, used by surfaces that render icons (e.g. bottom-tab nav). */
@@ -21,10 +25,12 @@ export interface PublicNavProps {
   activeId?: string;
   /** Overrides link rendering per item; receives the item and its active state. */
   renderLink?: (item: PublicNavItem, active: boolean) => ReactNode;
+  /** Called with the item id when an item is activated. */
+  onNavItemSelect?: (id: string) => void;
 }
 
 /** Horizontal primary navigation landmark for public pages; renders governed anchors by default, or a custom link per item via `renderLink`, marking the active item with `aria-current`. */
-export function PublicNav({ items, activeId, renderLink }: PublicNavProps) {
+export function PublicNav({ items, activeId, renderLink, onNavItemSelect }: PublicNavProps) {
   return (
     <Group component="nav" aria-label="Primary" gap="lg" wrap="nowrap">
       {items.map((item) => {
@@ -33,17 +39,25 @@ export function PublicNav({ items, activeId, renderLink }: PublicNavProps) {
           return <span key={item.id}>{renderLink(item, active)}</span>;
         }
 
-        return (
+        const shared = {
+          onClick: () => onNavItemSelect?.(item.id),
+          'aria-current': active ? ('page' as const) : undefined,
+          c: active ? 'var(--mantine-color-text)' : 'dimmed',
+          fw: active ? 700 : 500,
+          underline: 'never' as const,
+        };
+        return item.href ? (
           <Anchor
             key={item.id}
             href={item.href}
-            aria-current={active ? 'page' : undefined}
-            c={active ? 'var(--mantine-color-text)' : 'dimmed'}
-            fw={active ? 700 : 500}
-            underline="never"
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noreferrer' : undefined}
+            {...shared}
           >
+            {item.label}
+          </Anchor>
+        ) : (
+          <Anchor key={item.id} component="button" type="button" {...shared}>
             {item.label}
           </Anchor>
         );

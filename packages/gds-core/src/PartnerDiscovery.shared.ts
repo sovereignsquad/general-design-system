@@ -27,7 +27,8 @@ export interface PartnerPlaceResult {
   neighborhood?: string;
   amenities: string[];
   price?: PartnerPriceLevel;
-  href: string;
+  /** Detail page. Omit it to render the card title as a button that only selects the place, with no details link. */
+  href?: string;
   /** Optional map position; places without coordinates are treated as always in-viewport. */
   coordinates?: { lat: number; lng: number };
 }

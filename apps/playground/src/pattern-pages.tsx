@@ -2330,17 +2330,17 @@ function BottomTabNavigationDemo() {
   const [activeId, setActiveId] = useState('browse');
   const [sheetOpenFor, setSheetOpenFor] = useState<string | null>(null);
   const items = [
-    { id: 'browse', label: 'Browse', href: '#browse', icon: <GdsIcon icon="Search" /> },
-    { id: 'saved', label: 'Saved', href: '#saved', icon: <GdsIcon icon="Favorite" /> },
-    { id: 'book', label: 'Book', href: '#book', icon: <GdsIcon icon="Calendar" /> },
-    { id: 'inbox', label: 'Inbox', href: '#inbox', icon: <GdsIcon icon="Inbox" /> },
-    { id: 'profile', label: 'Profile', href: '#profile', icon: <GdsIcon icon="Profile" /> },
+    { id: 'browse', label: 'Browse', icon: <GdsIcon icon="Search" /> },
+    { id: 'saved', label: 'Saved', icon: <GdsIcon icon="Favorite" /> },
+    { id: 'book', label: 'Book', icon: <GdsIcon icon="Calendar" /> },
+    { id: 'inbox', label: 'Inbox', icon: <GdsIcon icon="Inbox" /> },
+    { id: 'profile', label: 'Profile', icon: <GdsIcon icon="Profile" /> },
   ];
 
   return (
     <SectionPanel
       title="Bottom tab navigation"
-      description="A viewport-fixed, mobile-only surface, shown inside a bounded frame that acts as its viewport. The frame is a shipped primitive, not page scaffolding: it establishes a containing block so the bar pins to the frame instead of the window, and publishes its width class so the bar's breakpoint gate resolves against the frame. Outside a frame the bar behaves exactly as before. The active tab carries aria-current, and each destination is a real link rather than a button styled as one."
+      description="A viewport-fixed, mobile-only surface, shown inside a bounded frame that acts as its viewport. The frame is a shipped primitive, not page scaffolding: it establishes a containing block so the bar pins to the frame instead of the window, and publishes its width class so the bar's breakpoint gate resolves against the frame. Outside a frame the bar behaves exactly as before. The active tab carries aria-current. An item with an href is a real link; this example's items have none, so each renders as a button that only switches the active tab."
     >
       <GdsViewportFrame width="compact" label="Compact width — the class this surface is built for">
         <GdsStack gap="sm">
@@ -2370,9 +2370,9 @@ function BottomTabNavigationDemo() {
                   </GdsStack>
                 </Button>
               ) : (
-                <GdsInlineLink href={item.href}>
+                <Button variant="subtle" size="compact-sm" type="button" aria-current={active ? 'page' : undefined} onClick={() => setActiveId(item.id)}>
                   {active ? `${item.label} (active)` : item.label}
-                </GdsInlineLink>
+                </Button>
               )
             )}
           />
@@ -2718,13 +2718,13 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <PartnerDiscoveryShell
           logo={<InlineEmphasis>Partner Baby</InlineEmphasis>}
           navItems={[
-            { id: 'add', label: 'Add to Map', href: '#submit-place' },
-            { id: 'lists', label: 'Lists', href: '#lists', current: true },
-            { id: 'about', label: 'About', href: '#about' },
+            { id: 'add', label: 'Add to Map' },
+            { id: 'lists', label: 'Lists', current: true },
+            { id: 'about', label: 'About' },
           ]}
           footer={{
             copyright: 'Partner LLC ©2026',
-            legalLinks: [{ id: 'privacy', label: 'Privacy Policy', href: '#privacy' }],
+            legalLinks: [{ id: 'privacy', label: 'Privacy Policy' }],
           }}
         >
           <>
@@ -2747,14 +2747,14 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
             />
             <PartnerMapListShell
               places={[
-                { id: 'green-cafe', title: 'Green Cafe', category: 'Cafe', neighborhood: 'Downtown', amenities: ['wifi', 'step-free'], price: '$$', href: '#green-cafe' },
-                { id: 'park-tacos', title: 'Park Tacos', category: 'Mexican', neighborhood: 'Parkside', amenities: ['outdoor-seating'], price: '$', href: '#park-tacos' },
+                { id: 'green-cafe', title: 'Green Cafe', category: 'Cafe', neighborhood: 'Downtown', amenities: ['wifi', 'step-free'], price: '$$' },
+                { id: 'park-tacos', title: 'Park Tacos', category: 'Mexican', neighborhood: 'Parkside', amenities: ['outdoor-seating'], price: '$' },
               ]}
               filters={{ query: '', amenities: [], prices: [] }}
               activePlaceId="green-cafe"
             />
             <PartnerPlaceDetailTemplate
-              backHref="#back"
+              backHref="#entry-partner-discovery-system"
               labels={{ back: 'Back', photos: 'Photos', website: 'Website', menu: 'Menu', share: 'Share', tip: 'Tip', copied: 'Copied', shareFailed: 'Share failed' }}
               place={{
                 id: 'green-cafe',
@@ -2764,7 +2764,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
                 category: 'Cafe',
                 tip: 'Quiet tables by the window in the mornings.',
                 amenities: [{ id: 'wifi', label: 'Free wifi' }, { id: 'step-free', label: 'Step-free access' }],
-                links: { website: '#website', menu: '#menu', shareUrl: '#share' },
+                links: { shareUrl: 'https://example.com/places/green-cafe' },
               }}
             />
             <PartnerNewsletterForm
@@ -2772,7 +2772,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
               state="idle"
               labels={{ title: 'New places every week', description: 'Get the weekly list.', emailLabel: 'Email', submitLabel: 'Join', dismissLabel: 'Close', successMessage: 'Subscribed', errorMessage: 'Retry signup' }}
             />
-            <PartnerListIndex title="Partner lists" items={[{ id: 'cafes', title: 'Best cafés to work from', href: '#cafes' }]} />
+            <PartnerListIndex title="Partner lists" items={[{ id: 'cafes', title: 'Best cafés to work from' }]} />
           </>
         </PartnerDiscoveryShell>
       );

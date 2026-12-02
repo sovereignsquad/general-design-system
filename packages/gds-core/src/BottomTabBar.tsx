@@ -111,62 +111,71 @@ export function BottomTabBar({
           );
         }
 
-        return (
+        const content = emphasized ? (
+          <Box
+            aria-hidden={false}
+            style={{
+              marginTop: -18,
+              width: 56,
+              height: 56,
+              borderRadius: '50%',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'var(--gds-brand-accent, var(--mantine-color-violet-6))',
+              color: 'var(--gds-brand-accent-fg, var(--gds-text-on-inverse, var(--mantine-color-white)))',
+              boxShadow: '0 6px 16px rgba(11, 34, 62, 0.25)',
+            }}
+          >
+            {item.icon}
+            <Text span fz={10} fw={700} style={{ lineHeight: 1 }}>
+              {item.label}
+            </Text>
+          </Box>
+        ) : (
+          <Stack gap={2} align="center" justify="center">
+            {item.icon}
+            <Text span fz={11} fw={active ? 700 : 500} style={{ lineHeight: 1 }}>
+              {item.label}
+            </Text>
+          </Stack>
+        );
+        const shared = {
+          'aria-current': active ? ('page' as const) : undefined,
+          'aria-disabled': item.disabled || undefined,
+          underline: 'never' as const,
+          onClick: () => {
+            if (!item.disabled) {
+              onNavItemSelect?.(item.id);
+            }
+          },
+          style: {
+            flex: 1,
+            minWidth: 44,
+            minHeight: 44,
+            display: 'flex',
+            alignItems: emphasized ? 'flex-start' : 'center',
+            justifyContent: 'center',
+            opacity: item.disabled ? 0.4 : 1,
+            pointerEvents: item.disabled ? ('none' as const) : undefined,
+            color,
+          },
+        };
+
+        return item.href ? (
           <Anchor
             key={item.id}
             href={item.disabled ? undefined : item.href}
-            aria-current={active ? 'page' : undefined}
-            aria-disabled={item.disabled || undefined}
-            underline="never"
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noreferrer' : undefined}
-            onClick={() => {
-              if (!item.disabled) {
-                onNavItemSelect?.(item.id);
-              }
-            }}
-            style={{
-              flex: 1,
-              minWidth: 44,
-              minHeight: 44,
-              display: 'flex',
-              alignItems: emphasized ? 'flex-start' : 'center',
-              justifyContent: 'center',
-              opacity: item.disabled ? 0.4 : 1,
-              pointerEvents: item.disabled ? 'none' : undefined,
-              color,
-            }}
+            {...shared}
           >
-            {emphasized ? (
-              <Box
-                aria-hidden={false}
-                style={{
-                  marginTop: -18,
-                  width: 56,
-                  height: 56,
-                  borderRadius: '50%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--gds-brand-accent, var(--mantine-color-violet-6))',
-                  color: 'var(--gds-brand-accent-fg, var(--gds-text-on-inverse, var(--mantine-color-white)))',
-                  boxShadow: '0 6px 16px rgba(11, 34, 62, 0.25)',
-                }}
-              >
-                {item.icon}
-                <Text span fz={10} fw={700} style={{ lineHeight: 1 }}>
-                  {item.label}
-                </Text>
-              </Box>
-            ) : (
-              <Stack gap={2} align="center" justify="center">
-                {item.icon}
-                <Text span fz={11} fw={active ? 700 : 500} style={{ lineHeight: 1 }}>
-                  {item.label}
-                </Text>
-              </Stack>
-            )}
+            {content}
+          </Anchor>
+        ) : (
+          <Anchor key={item.id} component="button" type="button" disabled={item.disabled} {...shared}>
+            {content}
           </Anchor>
         );
       })}

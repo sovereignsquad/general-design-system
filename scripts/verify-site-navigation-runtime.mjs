@@ -44,7 +44,7 @@ if (routes.length === 0) {
 const declared = new Set(routes);
 
 const problems = [];
-const stats = { pages: 0, links: 0, targets: 0, journeys: 0, queries: 0, previewFragments: 0 };
+const stats = { pages: 0, links: 0, targets: 0, journeys: 0, queries: 0 };
 
 const server = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'site-navigation' });
 const browserSession = await launchChromeBrowser({
@@ -61,8 +61,6 @@ const LINKS_EXPRESSION = `(() => [...document.querySelectorAll('a[href]')]
     href: a.getAttribute('href'),
     resolved: a.href,
     inNav: Boolean(a.closest('nav')),
-    inDemo: Boolean(a.closest('[data-gds-bounded-preview-surface], [id^="entry-"]')),
-    targetHere: Boolean(a.hash && document.getElementById(decodeURIComponent(a.hash.slice(1)))),
   }))
   .filter((l) => { try { return new URL(l.resolved).origin === location.origin; } catch { return false; } }))()`;
 
@@ -152,13 +150,6 @@ try {
       }
       if (!destinations.has(path)) destinations.set(path, { from: route, fragments: new Map() });
       const fragment = decodeURIComponent(url.hash.slice(1));
-      // A same-page #fragment inside a pattern entry or demo preview whose target is missing is
-      // a destination in the demo's fictional app, not site navigation (#1021). Fragments that
-      // exist, and every fragment pointing at another page, are still checked.
-      if (fragment && link.inDemo && path === route && !link.targetHere) {
-        stats.previewFragments += 1;
-        continue;
-      }
       if (fragment && !destinations.get(path).fragments.has(fragment)) destinations.get(path).fragments.set(fragment, route);
     }
   }
@@ -324,8 +315,7 @@ if (problems.length > 0) {
 }
 console.log(
   `Site navigation passed: ${routes.length} routes reachable from the navigation; ${stats.links} links on ${stats.pages} pages `
-  + `resolve to declared routes, with ${stats.targets} #fragment targets present (${stats.previewFragments} same-page `
-  + `fragments inside demo previews not checked, #1021); first visit opens no dialog; `
+  + `resolve to declared routes, with ${stats.targets} #fragment targets present; first visit opens no dialog; `
   + `${stats.journeys} scroll journeys and ${stats.queries} search queries behave as declared.`,
 );
 process.exit(0);

@@ -35,6 +35,14 @@ All notable policy changes to the General Design System are recorded here.
 - **Compliance check.** `design-rule.missing-profile` no longer reports a `createBrandTheme(` that only appears inside a string or template literal, such as documentation copy naming the API. A call in code is still reported.
 - **Sheet corners (#1019).** A bottom `GdsSheet` rounds its top corners from `--gds-layout-sheet-top-radius`; `styles.content` overrides it.
 
+### Links without a destination (#1021)
+
+- `href` is optional on `PublicNavItem`, `PartnerNavItem`, `PartnerEditorialLink` and `PartnerPlaceResult`.
+  - `BottomTabBar` and `PublicNav` render an item without one as a button that only calls `onNavItemSelect`. `PublicNav` gains `onNavItemSelect`.
+  - `PartnerDiscoveryHeader`, `PartnerDiscoveryFooter` and `PartnerListIndex` render such an item as text.
+  - `PartnerPlaceResultCard` renders the title as a button that selects the place, and drops the details link.
+- The bottom tab bar and partner discovery examples on the reference site no longer link to `#browse`, `#green-cafe` and other ids that do not exist on the page. `verify:site-navigation-runtime` no longer skips same-page fragments inside examples: every `#fragment` link on the site must reach its target.
+
 ### Evaluators and developers get their answers (#1025–#1031, #1041)
 
 - **Licence and package metadata.** All seven published packages declared no licence, and npm showed them as unlicensed. Each now declares `"license": "MIT"` and ships a copy of the root `LICENSE`, plus the same `homepage`, `bugs` (issues URL and gds@moldovancsaba.com) and `repository` as the umbrella. `verify:package-readmes` checks all of this.

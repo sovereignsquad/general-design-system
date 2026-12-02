@@ -28,7 +28,8 @@ import { filterPartnerPlaces, type PartnerMapViewport, type PartnerDiscoveryFilt
 export interface PartnerNavItem {
   id: string;
   label: string;
-  href: string;
+  /** Link target. Omit it to render the item as plain text (a current-page label, or an example with no destination). */
+  href?: string;
   /** Marks the item as the current page (`aria-current="page"`, emphasized styling). */
   current?: boolean;
   /** Opens the link in a new tab with `rel="noreferrer noopener"` when true. */
@@ -124,19 +125,18 @@ export function PartnerDiscoveryHeader({
       <Group component="nav" aria-label="Primary navigation" justify="space-between" align="center" gap="md" wrap="wrap">
         <Box style={{ minWidth: 0 }}>{logo}</Box>
         <Group gap="lg" wrap="wrap" justify="flex-end">
-          {navItems.map((item) => (
-            <Anchor
-              key={item.id}
-              href={item.href}
-              c={item.current ? 'teal.8' : undefined}
-              fw={item.current ? 700 : 500}
-              size="sm"
-              aria-current={item.current ? 'page' : undefined}
-              {...safeExternalProps(item)}
-            >
-              {item.label}
-            </Anchor>
-          ))}
+          {navItems.map((item) => {
+            const style = { c: item.current ? 'teal.8' : undefined, fw: item.current ? 700 : 500, size: 'sm' as const };
+            return item.href ? (
+              <Anchor key={item.id} href={item.href} {...style} aria-current={item.current ? 'page' : undefined} {...safeExternalProps(item)}>
+                {item.label}
+              </Anchor>
+            ) : (
+              <Text key={item.id} component="span" {...style} aria-current={item.current ? 'page' : undefined}>
+                {item.label}
+              </Text>
+            );
+          })}
         </Group>
       </Group>
     </Box>
@@ -152,10 +152,12 @@ export function PartnerDiscoveryFooter({
   return (
     <Group component="footer" gap="md" wrap="wrap" c="dimmed" fz="sm" pt="md">
       <Text size="sm">{copyright}</Text>
-      {[...legalLinks, ...socialLinks].map((item) => (
+      {[...legalLinks, ...socialLinks].map((item) => item.href ? (
         <Anchor key={item.id} href={item.href} size="sm" {...safeExternalProps(item)}>
           {item.label}
         </Anchor>
+      ) : (
+        <Text key={item.id} component="span" size="sm">{item.label}</Text>
       ))}
     </Group>
   );
@@ -395,6 +397,10 @@ export function PartnerPlaceResultCard({
 }: PartnerPlaceResultCardProps) {
   const { t } = useGdsTranslation();
   const detailLabel = detailLabelProp ?? t('gds.partnerDiscovery.detailLabel', "See details");
+  const selectPlace = () => {
+    emitPartnerDiscoveryEvent(onEvent, 'result_select', 'PartnerPlaceResultCard', { placeId: place.id });
+    onSelect?.(place.id);
+  };
 
   return (
     <Card
@@ -409,17 +415,15 @@ export function PartnerPlaceResultCard({
       }}
     >
       <Stack gap={4}>
-        <Anchor
-          href={place.href}
-          fw={700}
-          c="teal.8"
-          onClick={() => {
-            emitPartnerDiscoveryEvent(onEvent, 'result_select', 'PartnerPlaceResultCard', { placeId: place.id });
-            onSelect?.(place.id);
-          }}
-        >
-          {place.title}
-        </Anchor>
+        {place.href ? (
+          <Anchor href={place.href} fw={700} c="teal.8" onClick={selectPlace}>
+            {place.title}
+          </Anchor>
+        ) : (
+          <Anchor component="button" type="button" ta="start" fw={700} c="teal.8" onClick={selectPlace}>
+            {place.title}
+          </Anchor>
+        )}
         <Text size="xs" c="dimmed">{[place.category, place.neighborhood, place.price].filter(Boolean).join(' · ')}</Text>
         <Group gap={4} aria-label="Amenities" wrap="wrap">
           {place.amenities.slice(0, 8).map((amenity) => (
@@ -428,12 +432,14 @@ export function PartnerPlaceResultCard({
             </Badge>
           ))}
         </Group>
-        <Anchor href={place.href} size="sm" c="teal.8">
-          <Group component="span" gap={4} wrap="nowrap">
-            <span>{detailLabel}</span>
-            <GdsIcons.Forward size="0.95rem" aria-hidden />
-          </Group>
-        </Anchor>
+        {place.href ? (
+          <Anchor href={place.href} size="sm" c="teal.8">
+            <Group component="span" gap={4} wrap="nowrap">
+              <span>{detailLabel}</span>
+              <GdsIcons.Forward size="0.95rem" aria-hidden />
+            </Group>
+          </Anchor>
+        ) : null}
       </Stack>
     </Card>
   );
@@ -871,7 +877,8 @@ export function PartnerNewsletterForm({
 export interface PartnerEditorialLink {
   id: string;
   title: string;
-  href: string;
+  /** Link target. Omit it to render the title as plain text (an example with no destination). */
+  href?: string;
   description?: string;
   /** Opens the link in a new tab with `rel="noreferrer noopener"` when true. */
   external?: boolean;
@@ -897,13 +904,15 @@ export function PartnerListIndex({
   return (
     <Stack gap="md">
       <Title order={1}>{title}</Title>
-      {items.length ? items.map((item) => (
+      {items.length ? items.map((item) => item.href ? (
         <Anchor key={item.id} href={item.href} fw={700} {...safeExternalProps(item)}>
           <Group component="span" gap={4} wrap="nowrap">
             <span>{item.title}</span>
             <GdsIcons.Forward size="0.95rem" aria-hidden />
           </Group>
         </Anchor>
+      ) : (
+        <Text key={item.id} fw={700}>{item.title}</Text>
       )) : <StateBlock variant="empty" title="No links yet" description={empty} compact />}
     </Stack>
   );
