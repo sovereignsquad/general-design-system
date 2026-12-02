@@ -42,6 +42,23 @@ function writePosition(key: string, top: number) {
   }
 }
 
+// A router gives every document's first entry the same key ("default" in react-router), so the
+// saved position is keyed by entry and path: two documents never share a slot.
+function positionKey(locationKey: string, pathname: string) {
+  return `${locationKey} ${pathname}`;
+}
+
+// True when this document was opened by following a link or typing an address, not by a reload
+// or Back/Forward. Its first POP is then an arrival, not a return, and has no position to restore.
+function documentOpenedByNavigation(): boolean {
+  try {
+    const [entry] = window.performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    return entry?.type === 'navigate';
+  } catch {
+    return false;
+  }
+}
+
 function hashTarget(hash: string): HTMLElement | null {
   if (!hash || hash === '#') return null;
   let id = hash.slice(1);
@@ -60,7 +77,8 @@ function hashTarget(hash: string): HTMLElement | null {
  * left at. Render it once inside the router with the current location.
  */
 export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, waitMs = 3000, settleMs = 1000 }: GdsRouteScrollProps) {
-  const currentKey = useRef(locationKey);
+  const currentKey = useRef(positionKey(locationKey, pathname));
+  const firstRun = useRef(true);
 
   useEffect(() => {
     const previous = window.history.scrollRestoration;
@@ -82,8 +100,10 @@ export function GdsRouteScroll({ pathname, hash, locationKey, navigationType, wa
   }, []);
 
   useIsoLayoutEffect(() => {
-    currentKey.current = locationKey;
-    const saved = navigationType === 'POP' ? readPositions()[locationKey] : undefined;
+    currentKey.current = positionKey(locationKey, pathname);
+    const arrival = firstRun.current && documentOpenedByNavigation();
+    firstRun.current = false;
+    const saved = navigationType === 'POP' && !arrival ? readPositions()[currentKey.current] : undefined;
     const deadline = Date.now() + waitMs;
     let timer = 0;
     let cancelled = false;

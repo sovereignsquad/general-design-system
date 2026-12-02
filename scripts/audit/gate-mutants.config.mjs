@@ -1128,6 +1128,17 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '      } else {\n        return;',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'site-navigation-detects-arrival-restoring-another-documents-position',
+      claim: 'Detects a page opened from a deep link that restores the previous document\'s scroll position instead of going to its #fragment (#1043)',
+      file: 'packages/gds-core/src/GdsRouteScroll.client.tsx',
+      find: 'const arrival = firstRun.current && documentOpenedByNavigation();',
+      replace: 'const arrival = firstRun.current && documentOpenedByNavigation() && false;',
+      // Both halves of the fix: an arrival treated as a restore, and one shared key per entry.
+      alsoRemove: ['return `${locationKey} ${pathname}`;'],
+      replaceWith: ['return pathname ? locationKey : locationKey;'],
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],
   },
   {

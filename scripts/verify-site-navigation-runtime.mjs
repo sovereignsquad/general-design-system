@@ -260,6 +260,46 @@ try {
     return state.focused ? null : `${href}: focus did not move to the target`;
   });
 
+  // An A–Z link opens its page as a new document, deep in a scrolled list. The new page must go to
+  // its #fragment, not to a scroll position saved by the previous document (#1043).
+  await open(client, '/components');
+  await journey('a #fragment link deep in a scrolled page lands on its target', async () => {
+    const from = await here(client);
+    const href = await evaluate(client, `(() => {
+      const links = [...document.querySelectorAll('table a[href*="#entry-"]')].filter((l) => new URL(l.href).pathname !== location.pathname);
+      const a = links[Math.floor(links.length * 0.6)];
+      if (!a) return null;
+      a.scrollIntoView({ block: 'center' });
+      if (window.scrollY < 2000) return 'shallow';
+      a.click();
+      return a.getAttribute('href');
+    })()`);
+    if (!href) return 'no cross-page #entry- link in the /components A–Z table';
+    if (href === 'shallow') return 'the chosen A–Z link sits less than 2000px down /components, so the journey proves nothing';
+    await settle(client, from);
+    const id = decodeURIComponent(new URL(href, baseUrl).hash.slice(1));
+    // A plain link loads a new document; an evaluation that the load interrupts returns nothing,
+    // so read again once the new document is ready.
+    let top;
+    for (let attempt = 0; attempt < 5 && top === undefined; attempt += 1) {
+      if (attempt > 0) { await wait(500); await waitForReady(client); }
+      top = await evaluate(client, `new Promise((resolve) => {
+      const deadline = Date.now() + 4000;
+      const poll = () => {
+        const target = document.getElementById(${JSON.stringify(id)});
+        // + 0 turns -0 into 0, which CDP returns by value (-0 comes back as unserializableValue).
+        const top = target ? Math.round(target.getBoundingClientRect().top) + 0 : null;
+        if ((top !== null && top >= -2 && top <= 200) || Date.now() > deadline) resolve(top);
+        else setTimeout(poll, 50);
+      };
+      poll();
+    })`).catch(() => undefined);
+    }
+    if (top === undefined) return `${href}: the new page never answered`;
+    if (top === null) return `${href}: target missing`;
+    return top >= -2 && top <= 200 ? null : `${href}: target sits ${top}px from the top of the viewport`;
+  });
+
   // ── Search ─────────────────────────────────────────────────────────────────
   await open(client, '/');
   for (const [query, expected] of SEARCH_EXPECTATIONS) {

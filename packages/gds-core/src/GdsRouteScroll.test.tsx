@@ -72,10 +72,33 @@ describe('GdsRouteScroll', () => {
   });
 
   it('returns to the saved position on Back', () => {
-    window.sessionStorage.setItem('gds-route-scroll', JSON.stringify({ first: 1800 }));
+    window.sessionStorage.setItem('gds-route-scroll', JSON.stringify({ 'first /components': 1800 }));
     Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 5000 });
     render(<GdsRouteScroll pathname="/components" hash="" locationKey="first" navigationType="POP" />);
     expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 1800, behavior: 'auto' });
+  });
+
+  it('goes to the hash on a page opened by a link, not to a position saved by the previous document', async () => {
+    // Both documents' first entries carry the router key "default"; the previous one saved 18626.
+    window.sessionStorage.setItem('gds-route-scroll', JSON.stringify({ 'default /components': 18626, default: 18626 }));
+    const entries = vi.spyOn(window.performance, 'getEntriesByType').mockReturnValue([{ type: 'navigate' } as unknown as PerformanceEntry]);
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 40000 });
+    const target = document.createElement('section');
+    target.id = 'entry-modals';
+    document.body.appendChild(target);
+    render(<GdsRouteScroll pathname="/patterns/feedback" hash="#entry-modals" locationKey="default" navigationType="POP" />);
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'auto' }));
+    expect(scrollTo).not.toHaveBeenCalledWith({ left: 0, top: 18626, behavior: 'auto' });
+    entries.mockRestore();
+  });
+
+  it('restores the saved position when the same page is reloaded', () => {
+    window.sessionStorage.setItem('gds-route-scroll', JSON.stringify({ 'default /components': 2400 }));
+    const entries = vi.spyOn(window.performance, 'getEntriesByType').mockReturnValue([{ type: 'reload' } as unknown as PerformanceEntry]);
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 5000 });
+    render(<GdsRouteScroll pathname="/components" hash="" locationKey="default" navigationType="POP" />);
+    expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 2400, behavior: 'auto' });
+    entries.mockRestore();
   });
 
   it('takes over scroll restoration from the browser while mounted', () => {

@@ -31,10 +31,12 @@ function RouteScroll() {
 | --- | --- |
 | A new page (`PUSH`, `REPLACE`) without a hash | Starts at the top. |
 | A location with `#id` | Scrolls the element with that id to the top of the viewport once it renders (up to `waitMs`, default 3000 ms), then moves focus to it (`tabindex="-1"` is added when the element is not focusable). The hash is URI-decoded. For `settleMs` (default 1000 ms) it re-aligns the target whenever the page resizes, so late fonts or content above it do not push it away; a wheel, touch, key or pointer press by the reader ends that early. |
-| Back / Forward (`POP`) | Returns to the position the entry was left at, once the page is tall enough to reach it (or at `waitMs`). |
+| Back / Forward (`POP`), or a reload | Returns to the position the entry was left at, once the page is tall enough to reach it (or at `waitMs`). |
+| A page opened by following a link or typing its address | Treated as a new page, even though the router reports its first location as `POP`: it goes to the `#id` or starts at the top, and never restores a position saved by another page. |
 
 While mounted it sets `history.scrollRestoration` to `manual` and restores the previous value
-on unmount. Positions are kept per history entry in `sessionStorage` under `gds-route-scroll`;
+on unmount. Positions are kept per history entry and path in `sessionStorage` under `gds-route-scroll`. The
+router gives every document's first entry the same key, so the path keeps two pages apart;
 without storage, Back starts at the top.
 
 Props: `pathname`, `hash`, `locationKey`, `navigationType` (`'POP' | 'PUSH' | 'REPLACE'`),

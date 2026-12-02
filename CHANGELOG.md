@@ -47,6 +47,13 @@ All notable policy changes to the General Design System are recorded here.
 - The internal-exports allowlist (`scripts/config/internal-exports.config.mjs`) existed only because of the source scan and is removed. Sixteen of its 48 names were public.
 - Two new mutants check that the gate fails on an undocumented public export and on an entry for a non-public name.
 
+### Deep links open at their target (#1043)
+
+- `GdsRouteScroll` restored the previous page's scroll position on a page opened by a plain link, instead of going to its `#id`. The router gives each new document's first entry the same key (`default`) and reports it as `POP`. So a link from the Components A–Z list, clicked 18,626px down, opened the Modals page at 18,626px, with the entry 11,049px above the screen.
+  - Positions are now saved per entry and path.
+  - A document opened by a link or a typed address (`PerformanceNavigationTiming.type` `navigate`) is treated as a new page. A reload or Back/Forward still restores its position.
+- `verify:site-navigation-runtime` has a fourth scroll journey: an A–Z link at least 2000px down `/components` must land on its target. A new runtime mutant brings the old behaviour back, and the gate catches it.
+
 ### Mutants for the browser-driven gates (#1017)
 
 - The 13 browser-driven gates and `verify:next-server-components` each have a mutant, and their exemptions are gone; 8 gates stay exempt.
