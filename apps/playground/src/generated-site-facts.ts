@@ -2,7 +2,7 @@
 // consumer gates' tested versions and .github/workflows/quality.yml. Do not edit; regenerate via artifacts:refresh.
 
 export const siteFacts = {
-  "version": "6.12.0",
+  "version": "6.13.0",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",
   "repositoryUrl": "https://github.com/sovereignsquad/general-design-system",

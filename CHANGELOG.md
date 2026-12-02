@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 6.13.0 - 2026-12-02 — The reference site answers first-time visitors: findable pages, install and support facts, plain copy, phone use and design guidance (#1009, #1010, #1011, #1012, #1013, #1014, #1017, #1018, #1019, #1021, #1024, #1025, #1026, #1027, #1028, #1029, #1030, #1031, #1032, #1033, #1034, #1035, #1036, #1037, #1038, #1039, #1040, #1041, #1042, #1043)
 
 ### Clarity, consistency and phone use (#1032–#1039, #1018, #1019)
 
@@ -30,7 +30,7 @@ All notable policy changes to the General Design System are recorded here.
   - The Patterns hub lists only composition families, with a three-way "Components, Patterns, Systems" introduction whose counts come from the census and the registry.
   - Foundations, Components and Systems no longer carry a "Patterns" breadcrumb.
   - The Partner Discovery entry renders inside the same anchor wrapper as every other entry.
-- **Plain language (#1039).** Site copy no longer uses "SSOT", "runtime lane" or tracker numbers ("GH-644"); "CSS VibeThemes" reads "Theme presets". 144 unused Install copy strings are removed across locales. `verify:site-facts` fails on internal shorthand or tracker numbers in site copy.
+- **Plain language (#1039, in part).** The reference site's own copy files no longer use "SSOT", "runtime lane" or tracker numbers ("GH-644"). The "CSS VibeThemes" card title reads "Theme presets". 144 unused Install copy strings are removed across locales. `verify:site-facts` fails on internal shorthand or tracker numbers in those files. Text rendered by package components is not covered yet: the Theme Lab still shows "Runtime lane" and "CSS VibeTheme", and the Foundations references cite issue numbers. #1039 stays open for these.
 - **On the scale (#1018).** Five spacing and radius literals use tokens. The PublicShell and VibeThemePicker gaps go from 0.5rem to `--gds-space-xs`. The Theme Lab 12px margin becomes `--gds-space-sm`, which was always 12px, despite its allowlist entry. Theme Lab radii 18 and 12 become `--gds-radius-lg`. Their allowlist entries are removed.
 - **Compliance check.** `design-rule.missing-profile` no longer reports a `createBrandTheme(` that only appears inside a string or template literal, such as documentation copy naming the API. A call in code is still reported.
 - **Sheet corners (#1019).** A bottom `GdsSheet` rounds its top corners from `--gds-layout-sheet-top-radius`; `styles.content` overrides it.

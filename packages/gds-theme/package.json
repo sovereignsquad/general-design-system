@@ -1,6 +1,6 @@
 {
   "name": "@sovereignsquad/gds-theme",
-  "version": "6.12.0",
+  "version": "6.13.0",
   "description": "GDS design tokens, theme presets, font lanes, motion system and stylesheet.",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",
