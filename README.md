@@ -406,7 +406,7 @@ Required repository behavior:
 - `gds-compliance adoption-report --manifest ./gds-adoption.json --format md` — emits the governed adoption score and remediation summary for a consumer repository
 - `gds-compliance expire-check --manifest ./gds-adoption.json` — fails when dependency-boundary exceptions are past `removeBy` with `enforcementMode: "error"`
 - `gds-compliance check-design-rules --manifest ./gds-adoption.json` — flags accent-classed tokens used as a background fill and `createBrandTheme(...)` calls with no `designRuleProfile`; fails only when `compliance.designRuleProfile.enforced: true`
-- `npm run verify:api-docs-coverage` — validates the registry-backed public API documentation contract for shipped runtime exports
+- `npm run verify:api-docs-coverage` — fails on a runtime name a public package entry exports with no API coverage entry, or an entry for a name no public entry exports
 - `npm run verify:access-gate` — validates the access-gate docs, exports, live proof registry, privacy policy, and non-rendering tests for paywall/protected-content boundaries
 - `npm run verify:i18n-route-coverage` — validates localized route declarations and route-copy implementation markers
 - `npm run audit:render-coverage` — Phase 3 of the deep audit (issue 583): generates a deterministic IPOG covering array over the 8-factor render state space (theme, scheme, route, theme-defined viewports, locale, reduced-motion, forced-colors, interaction state), WGA-selects against what the runtime gates already cover, executes in transition-cost order with the Phase-1 classifier, and writes achieved per-factor-group *t*-way coverage to `audit/coverage-array.json`; any skipped cell fails the phase

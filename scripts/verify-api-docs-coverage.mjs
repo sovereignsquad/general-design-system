@@ -1,46 +1,15 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+// Every runtime name a public entry of gds-theme, gds-core or gds-admin exports has an entry in
+// pattern-export-coverage.ts, and every entry names something a public entry exports, at
+// runtime or as a type.
+
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { readPublicExportSurface } from './lib/public-export-surface.mjs';
 
 const root = process.cwd();
-const apiRegistryPath = resolve(root, 'apps/playground/src/api-reference-registry.ts');
-const patternCoveragePath = resolve(root, 'apps/playground/src/pattern-export-coverage.ts');
-
-const apiRegistrySource = readFileSync(apiRegistryPath, 'utf8');
-const patternCoverageSource = readFileSync(patternCoveragePath, 'utf8');
-
-const packageSourceDirs = {
-  '@sovereignsquad/gds-theme': resolve(root, 'packages/gds-theme/src'),
-  '@sovereignsquad/gds-core': resolve(root, 'packages/gds-core/src'),
-  '@sovereignsquad/gds-admin': resolve(root, 'packages/gds-admin/src'),
-};
-
-import { INTERNAL_EXPORTS as ignoredExports } from './config/internal-exports.config.mjs';
-
-
-function walk(dir) {
-  const files = [];
-  for (const entry of readdirSync(dir)) {
-    const fullPath = join(dir, entry);
-    const stat = statSync(fullPath);
-    if (stat.isDirectory()) {
-      files.push(...walk(fullPath));
-    } else if (/\.(ts|tsx)$/.test(entry)) {
-      files.push(fullPath);
-    }
-  }
-  return files;
-}
-
-function collectRuntimeExports(sourceDir) {
-  const names = new Set();
-  for (const file of walk(sourceDir)) {
-    const source = readFileSync(file, 'utf8');
-    for (const match of source.matchAll(/export\s+(?:function|const|class)\s+([A-Za-z0-9_]+)/g)) {
-      names.add(match[1]);
-    }
-  }
-  return names;
-}
+const apiRegistrySource = readFileSync(resolve(root, 'apps/playground/src/api-reference-registry.ts'), 'utf8');
+const patternCoverageSource = readFileSync(resolve(root, 'apps/playground/src/pattern-export-coverage.ts'), 'utf8');
+const { runtime: publicRuntime, types: publicTypes } = readPublicExportSurface(root);
 
 const coverageEntries = [
   ...patternCoverageSource.matchAll(
@@ -64,16 +33,18 @@ for (const entry of coverageEntries) {
   seenCoverage.add(key);
 }
 
-for (const [packageName, sourceDir] of Object.entries(packageSourceDirs)) {
-  for (const exportName of collectRuntimeExports(sourceDir)) {
-    if (ignoredExports.has(exportName)) {
-      continue;
-    }
-
+for (const [packageName, names] of publicRuntime) {
+  for (const exportName of names) {
     const key = `${packageName}:${exportName}`;
     if (!seenCoverage.has(key)) {
       failures.push(`Missing API documentation registry source coverage for ${key}`);
     }
+  }
+}
+
+for (const entry of coverageEntries) {
+  if (!publicRuntime.get(entry.packageName)?.has(entry.exportName) && !publicTypes.get(entry.packageName)?.has(entry.exportName)) {
+    failures.push(`${entry.packageName}:${entry.exportName} has a coverage entry but no public entry of the package exports it. Export it deliberately or remove the entry.`);
   }
 }
 

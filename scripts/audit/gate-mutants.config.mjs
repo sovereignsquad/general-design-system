@@ -135,6 +135,30 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    // A member of the verify:references aggregate, run directly.
+    npmScript: 'verify:api-docs-coverage',
+    script: 'verify-api-docs-coverage.mjs',
+    standalone: true,
+    mutants: [
+      {
+        id: 'api-docs-coverage-detects-undocumented-public-export',
+        claim: 'Detects a runtime name a public entry exports (the Tooltip passthrough) with no coverage entry',
+        file: 'apps/playground/src/pattern-export-coverage.ts',
+        find: "  { packageName: '@sovereignsquad/gds-core', exportName: 'Tooltip',",
+        replace: "  { packageName: '@sovereignsquad/gds-core', exportName: 'TooltipRemoved',",
+        once: true,
+      },
+      {
+        id: 'api-docs-coverage-detects-entry-for-non-public-name',
+        claim: 'Detects a coverage entry for a name no public entry exports, at runtime or as a type (#1041)',
+        file: 'apps/playground/src/pattern-export-coverage.ts',
+        find: 'export const patternExportCoverage: ExportCoverageEntry[] = [\n',
+        replace: "export const patternExportCoverage: ExportCoverageEntry[] = [\n  { packageName: '@sovereignsquad/gds-theme', exportName: 'rgbToLab', status: 'support-api', registryId: 'color-theming', rationale: 'mutant' },\n",
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:budgets',
     script: 'verify-budgets.mjs',
     mutants: [

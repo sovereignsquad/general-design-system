@@ -35,6 +35,18 @@ All notable policy changes to the General Design System are recorded here.
 - **Compliance check.** `design-rule.missing-profile` no longer reports a `createBrandTheme(` that only appears inside a string or template literal, such as documentation copy naming the API. A call in code is still reported.
 - **Sheet corners (#1019).** A bottom `GdsSheet` rounds its top corners from `--gds-layout-sheet-top-radius`; `styles.content` overrides it.
 
+### API reference covers the public surface, and only it (#1041)
+
+- `verify:api-docs-coverage` and `verify:pattern-export-coverage` read the public surface from `generated-export-surface.ts` (every runtime name of every public entry), not every `export` under `src/`.
+  - A coverage entry for a name no public entry exports, at runtime or as a type, now fails.
+  - 23 entries documented names consumers could not import: the eleven `PADEL_AFRICA_*` swatches (the palette stays public as `PADEL_AFRICA_CORE_PALETTE`), `withGdsGovernedVariants`, `rgbToLab`, the Class USA and Gold Athlete shell and shape constants, `assertGdsHandAuthoredCardMatchesSurface`, `classifyGdsTileFailure`, `GDS_TILE_FAILURE_THRESHOLD`, `GDS_TILE_RETRY_DELAYS_MS`, `semanticRenderer` and `designRuleCoverageByPreset`. Those entries are removed.
+- 44 public names had no entry, so `/api` did not list them, and now have one:
+  - the 29 sanctioned Mantine passthroughs (`Button`, `Stack`, `Select` and the rest), each naming the GDS component to prefer where one exists;
+  - the twelve component message packs (`en`, `de`, ...) and `gdsLocales`;
+  - `PROVIDER_IDENTITY_REGISTRY` and `mixCssColors`.
+- The internal-exports allowlist (`scripts/config/internal-exports.config.mjs`) existed only because of the source scan and is removed. Sixteen of its 48 names were public.
+- Two new mutants check that the gate fails on an undocumented public export and on an entry for a non-public name.
+
 ### Links without a destination (#1021)
 
 - `href` is optional on `PublicNavItem`, `PartnerNavItem`, `PartnerEditorialLink` and `PartnerPlaceResult`.

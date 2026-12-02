@@ -135,7 +135,7 @@ npm run verify:accessibility-evidence
 npm run verify:a11y-package
 ```
 
-The command fails when runtime exports are not represented by the API reference registry source coverage.
+The command fails when a runtime name a public entry exports (the root, `/client`, `/server` or another subpath of gds-theme, gds-core or gds-admin, read from `apps/playground/src/generated-export-surface.ts`) has no entry in `pattern-export-coverage.ts`, or when an entry names something no public entry exports. A name exported only between a package's own modules needs no entry. `verify:pattern-export-coverage` reads the same surface.
 
 ## Release Gate
 

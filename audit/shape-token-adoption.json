@@ -1,15 +1,14 @@
 {
-  "declarationsScanned": 57,
-  "adopted": 42,
-  "allowlisted": 11,
+  "declarationsScanned": 56,
+  "adopted": 43,
+  "allowlisted": 9,
   "violationCount": 0,
   "byCategory": {
-    "circle": 9,
-    "debt": 2
+    "circle": 9
   },
   "allowed": [
     {
-      "at": "packages/gds-core/src/BottomTabBar.tsx:147",
+      "at": "packages/gds-core/src/BottomTabBar.tsx:121",
       "value": "'50%'",
       "category": "circle",
       "reviewBy": "2027-08-01"
@@ -55,18 +54,6 @@
       "value": "'50%'",
       "category": "circle",
       "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/ReferenceThemeExplorer.tsx:314",
-      "value": "18",
-      "category": "debt",
-      "reviewBy": "2027-03-01"
-    },
-    {
-      "at": "packages/gds-core/src/ReferenceThemeExplorer.tsx:745",
-      "value": "12",
-      "category": "debt",
-      "reviewBy": "2027-03-01"
     },
     {
       "at": "packages/gds-theme/src/VibeThemePicker.client.tsx:60",

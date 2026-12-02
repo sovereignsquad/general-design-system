@@ -1,9 +1,9 @@
 {
-  "releaseChainGates": 63,
-  "gatesWithMutants": 46,
-  "gatesExempted": 20,
-  "mutantsRun": 69,
-  "killed": 69,
+  "releaseChainGates": 65,
+  "gatesWithMutants": 47,
+  "gatesExempted": 22,
+  "mutantsRun": 73,
+  "killed": 73,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -51,6 +51,20 @@
       "detail": "gate exited 1"
     },
     {
+      "gate": "verify:api-docs-coverage",
+      "mutantId": "api-docs-coverage-detects-undocumented-public-export",
+      "claim": "Detects a runtime name a public entry exports (the Tooltip passthrough) with no coverage entry",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:api-docs-coverage",
+      "mutantId": "api-docs-coverage-detects-entry-for-non-public-name",
+      "claim": "Detects a coverage entry for a name no public entry exports, at runtime or as a type (#1041)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
       "gate": "verify:budgets",
       "mutantId": "budgets-detects-regression",
       "claim": "Detects a measured value exceeding its budget",
@@ -89,6 +103,20 @@
       "gate": "verify:site-facts",
       "mutantId": "site-facts-detects-unexported-import-in-example",
       "claim": "Detects a code example importing a name its GDS entry does not export",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-internal-shorthand-in-copy",
+      "claim": "Detects internal shorthand or a tracker number in site copy",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:site-facts",
+      "mutantId": "site-facts-detects-guidance-for-unknown-entry",
+      "claim": "Detects design guidance keyed to an entry the registry does not have",
       "status": "KILLED",
       "detail": "gate exited 1"
     },

@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { readPublicExportSurface } from './lib/public-export-surface.mjs';
 
 const root = process.cwd();
 const registryPath = resolve(root, 'apps/playground/src/pattern-registry.ts');
@@ -44,40 +45,9 @@ const coverageEntries = [
   registryId: match[4],
 }));
 
-function walk(dir) {
-  const files = [];
-  for (const entry of readdirSync(dir)) {
-    const fullPath = join(dir, entry);
-    const stat = statSync(fullPath);
-    if (stat.isDirectory()) {
-      files.push(...walk(fullPath));
-    } else if (/\.(ts|tsx)$/.test(entry)) {
-      files.push(fullPath);
-    }
-  }
-  return files;
-}
+const packageNames = new Set(['@sovereignsquad/gds-theme', '@sovereignsquad/gds-core', '@sovereignsquad/gds-admin']);
+const { runtime: publicRuntime } = readPublicExportSurface(root);
 
-function collectPublicRuntimeExports(sourceDir) {
-  const names = new Set();
-
-  for (const file of walk(sourceDir)) {
-    const source = readFileSync(file, 'utf8');
-    for (const match of source.matchAll(/export\s+(?:function|const|class)\s+([A-Za-z0-9_]+)/g)) {
-      names.add(match[1]);
-    }
-  }
-
-  return names;
-}
-
-const packageSourceDirs = {
-  '@sovereignsquad/gds-theme': resolve(root, 'packages/gds-theme/src'),
-  '@sovereignsquad/gds-core': resolve(root, 'packages/gds-core/src'),
-  '@sovereignsquad/gds-admin': resolve(root, 'packages/gds-admin/src'),
-};
-
-import { INTERNAL_EXPORTS as ignoredExports } from './config/internal-exports.config.mjs';
 
 
 const coveredByPackage = new Map();
@@ -92,8 +62,7 @@ for (const entry of coverageEntries) {
 const failures = [];
 
 for (const entry of coverageEntries) {
-  const sourceDir = packageSourceDirs[entry.packageName];
-  if (!sourceDir) {
+  if (!packageNames.has(entry.packageName)) {
     failures.push(`Unknown package in export coverage: ${entry.packageName}`);
     continue;
   }
@@ -116,12 +85,8 @@ for (const entry of coverageEntries) {
   }
 }
 
-for (const [packageName, sourceDir] of Object.entries(packageSourceDirs)) {
-  for (const exportName of collectPublicRuntimeExports(sourceDir)) {
-    if (ignoredExports.has(exportName)) {
-      continue;
-    }
-
+for (const [packageName, names] of publicRuntime) {
+  for (const exportName of names) {
     const key = `${packageName}:${exportName}`;
     if (!coveredByPackage.has(key)) {
       failures.push(`Missing export coverage entry for ${key}`);

@@ -1,10 +1,10 @@
 {
-  "evaluated": 1330,
+  "evaluated": 1331,
   "gapCount": 342,
   "excludedCount": 83,
   "byKind": {
     "prop": {
-      "evaluated": 1207,
+      "evaluated": 1208,
       "gaps": 304
     },
     "variant": {
@@ -3090,7 +3090,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 654
+        "line": 660
       },
       "unmet": [
         {
@@ -3104,7 +3104,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 654
+        "line": 660
       },
       "unmet": [
         {
@@ -3118,7 +3118,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 654
+        "line": 660
       },
       "unmet": [
         {
@@ -4000,7 +4000,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 18
+        "line": 22
       },
       "unmet": [
         {

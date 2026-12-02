@@ -34,7 +34,7 @@ Flow:
 1. Runtime export coverage defines shipped package symbols.
 2. API registry enriches each symbol with import path, runtime lane, state model, accessibility note, and test signal.
 3. `/api` renders the registry through GDS docs primitives.
-4. `verify:api-docs-coverage` validates registry coverage before release.
+4. `verify:api-docs-coverage` fails on a public runtime export with no coverage entry, and on an entry for a name no public entry exports. The public surface is `generated-export-surface.ts`, read from the built packages.
 
 ## i18n LLD
 

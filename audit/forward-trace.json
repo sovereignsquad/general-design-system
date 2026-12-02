@@ -7,7 +7,7 @@
     "demoed": 161,
     "explained": 126,
     "variationsShown": 44,
-    "useCase": 33
+    "useCase": 32
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -3398,6 +3398,23 @@
       ]
     },
     {
+      "token": "--gds-layout-sheet-top-radius",
+      "role": "layout-sheet-top-radius",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-weight-semibold",
       "role": "weight-semibold",
       "declaredIn": [
@@ -4614,22 +4631,6 @@
       "role": "space-sm",
       "declaredIn": [
         "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": true,
-      "gaps": [
-        "variationsShown"
-      ]
-    },
-    {
-      "token": "--gds-layout-sheet-top-radius",
-      "role": "layout-sheet-top-radius",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
