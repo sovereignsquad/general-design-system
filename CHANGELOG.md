@@ -47,6 +47,10 @@ All notable policy changes to the General Design System are recorded here.
 - The internal-exports allowlist (`scripts/config/internal-exports.config.mjs`) existed only because of the source scan and is removed. Sixteen of its 48 names were public.
 - Two new mutants check that the gate fails on an undocumented public export and on an entry for a non-public name.
 
+### Navigation gate waits for the new page (#1042)
+
+- `verify:site-navigation-runtime` read a page before it rendered. The router keeps the old page on screen while a lazily loaded route loads, so on a slow runner the gate measured the old page's scroll position and failed with "/install opened at 1500px". After a link changes the path, the gate now waits for `document.title` to change, and fails if the page has not rendered after 15 s. It passes at 6× CPU throttling and still fails when the route scroll-to-top is removed.
+
 ### Links without a destination (#1021)
 
 - `href` is optional on `PublicNavItem`, `PartnerNavItem`, `PartnerEditorialLink` and `PartnerPlaceResult`.

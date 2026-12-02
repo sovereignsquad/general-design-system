@@ -78,9 +78,13 @@ async function open(client, path) {
   return ready;
 }
 
-// Waits for an in-page navigation away from `fromHref` to commit (routes load lazily), then
-// for the page to render.
-async function settle(client, fromHref) {
+// Waits for an in-page navigation away from `from.href` to commit, then for the page to render.
+// The router renders a lazily loaded route inside a transition: the URL changes first and the
+// old page stays on screen until the new one commits. A new page sets document.title
+// (DocsPageShell), so after the URL moves to another path, wait for the title to change before
+// reading the page. A hash-only move stays on the same page and keeps its title.
+async function settle(client, from) {
+  const fromHref = from?.href;
   if (fromHref) {
     // A plain link loads a new document, which ends the evaluation; that counts as moved.
     const moved = await evaluate(client, `new Promise((resolve) => {
@@ -93,11 +97,22 @@ async function settle(client, fromHref) {
       poll();
     })`).catch((error) => (/navigated|closed|context/i.test(error.message) ? true : Promise.reject(error)));
     if (!moved) throw new Error(`location stayed on ${fromHref}`);
+    const rendered = await evaluate(client, `new Promise((resolve) => {
+      const fromPath = new URL(${JSON.stringify(fromHref)}).pathname;
+      const deadline = Date.now() + 15000;
+      const poll = () => {
+        if (location.pathname === fromPath || document.title !== ${JSON.stringify(from.title)}) resolve(true);
+        else if (Date.now() > deadline) resolve(false);
+        else setTimeout(poll, 25);
+      };
+      poll();
+    })`).catch((error) => (/navigated|closed|context/i.test(error.message) ? true : Promise.reject(error)));
+    if (!rendered) throw new Error(`the page for ${await evaluate(client, 'location.pathname')} did not render within 15 s (document.title unchanged)`);
   }
   await wait(300);
   return waitForReady(client);
 }
-const here = (client) => evaluate(client, 'location.href');
+const here = (client) => evaluate(client, '({ href: location.href, title: document.title })');
 
 try {
   const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
