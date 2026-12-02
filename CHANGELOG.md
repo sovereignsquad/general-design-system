@@ -47,6 +47,15 @@ All notable policy changes to the General Design System are recorded here.
 - The internal-exports allowlist (`scripts/config/internal-exports.config.mjs`) existed only because of the source scan and is removed. Sixteen of its 48 names were public.
 - Two new mutants check that the gate fails on an undocumented public export and on an entry for a non-public name.
 
+### Mutants for the browser-driven gates (#1017)
+
+- The 13 browser-driven gates and `verify:next-server-components` each have a mutant, and their exemptions are gone; 8 gates stay exempt.
+  - Each mutant plants a defect the gate already caught live once: a filled button label in its own colour, a badge tint mixed against transparent, dialog content without the opaque overlay surface, a clipped map preview, a page that keeps the previous scroll position, a scroll region the keyboard cannot reach, and others.
+  - Each mutant rebuilds the package it changes and the playground, then runs the gate.
+- `npm run verify:gates:runtime` (`verify-gates.mjs --runtime`) runs them, in a new `runtime gate mutants` CI job beside `validate`. The 14 gates take about 15 minutes to run once, so the suite takes about an hour and stays out of `verify:release`.
+- `npm run preflight -- --runtime-mutants` runs that job locally after the chain.
+- Each gate entry can set `timeoutMs`; three of these gates take longer than the 180 s default. `GDS_GATES_ONLY` limits a run to the named gates and writes no score.
+
 ### Navigation gate waits for the new page (#1042)
 
 - `verify:site-navigation-runtime` read a page before it rendered. The router keeps the old page on screen while a lazily loaded route loads, so on a slow runner the gate measured the old page's scroll position and failed with "/install opened at 1500px". After a link changes the path, the gate now waits for `document.title` to change, and fails if the page has not rendered after 15 s. It passes at 6× CPU throttling and still fails when the route scroll-to-top is removed.

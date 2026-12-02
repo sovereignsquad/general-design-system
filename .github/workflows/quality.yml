@@ -60,6 +60,35 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+  # Mutants of the browser-driven gates (#1017). Each one rebuilds the playground and runs its
+  # gate against the built site, about an hour in all, so they run here, in parallel with
+  # validate, rather than inside verify:release.
+  runtime-gate-mutants:
+    name: runtime gate mutants
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --omit=optional
+
+      - name: Install Linux native build bindings
+        run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
+
+      - name: Build
+        run: npm run build
+
+      - name: Mutate the runtime gates
+        run: npm run verify:gates:runtime
+
   # Issue 582 — surface budget deltas at review time, where the decision is made.
   #
   # Deliberately a SEPARATE job that never fails the build. #578's gate is what enforces

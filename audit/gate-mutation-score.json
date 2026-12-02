@@ -1,7 +1,7 @@
 {
   "releaseChainGates": 65,
   "gatesWithMutants": 47,
-  "gatesExempted": 22,
+  "gatesExempted": 8,
   "mutantsRun": 73,
   "killed": 73,
   "gateMutationSuiteScore": 100,

@@ -225,6 +225,9 @@ invented approximation.
   React 19. A change that touches Mantine component props, or bumps a Mantine or React
   dependency, needs `npm run preflight -- --mantine-9`. That runs CI's Mantine 9 steps, read
   from `.github/workflows/quality.yml`, on the committed HEAD in a throwaway worktree.
+- **Browser-gate mutants run in their own CI job.** A change to a browser-driven gate or to
+  `RUNTIME_GATE_MUTANTS` needs `npm run preflight -- --runtime-mutants`, which runs CI's
+  `runtime gate mutants` job after the chain (about an hour).
 - **Build artifacts must not be assumed.** A developer tree always has a `dist/` from an earlier
   build; a CI checkout doesn't. When a change touches the release chain's ordering or a gate
   that reads built output, delete every `dist/` and run the chain from scratch.

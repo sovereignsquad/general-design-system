@@ -37,23 +37,7 @@ export const EXEMPTIONS = {
   'audit:dependencies': { reason: 'Asserts against a live npm advisory database; a planted mutation cannot produce a deterministic verdict.', reviewBy: '2027-02-01' },
   'audit:board': { reason: 'Soft-warns by design when the GitHub API is unreachable, so it cannot be relied on to fail deterministically in a sandbox.', reviewBy: '2027-02-01' },
   'verify:mantine': { reason: 'Compatibility smoke across Mantine 7/8/9 x React 18/19; mutating it would test Mantine, not GDS.', reviewBy: '2027-08-01' },
-  // Runtime gates need a built playground and a browser.
-  'verify:forced-colors-runtime': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:theme-trust-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:input-zoom-guard-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:kanban-drag-accessibility-runtime': { reason: 'Browser-driven against the built playground; see verify:forced-colors-runtime. Tracked by #1017.', reviewBy: '2027-03-01' },
-  // Browser-driven. Negative control was observed live (344 uncomputable pairs, then 26 below 4.5:1) rather than planted.
-  'verify:card-surface-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: the first run failed on Card painting the body colour over a declared surface (#865) until theme.ts read --gds-vibe-card. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:button-variants-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: 91 failures before the fix (filled, outline and subtle labels below 4.5:1, filled and light sharing a background). Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:word-wrap-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: 40 mid-word breaks on the deployed site before the overflow-wrap fix (#982). Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:rendering-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live before the #986 fixes: 29 keyboard-unreachable scroll regions at 390px, a dialog title at body weight and size, and mixed h3 styles in one pattern entry. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:map-preview-runtime': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Its negative control was observed live on the deployed site before #1037: the 438px card lost 166px to the preview dock. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:overlay-opacity-runtime': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Its negative control was observed live on the deployed site before #1036: 60 of 108 overlays (dialogs in every translucent preset, select dropdowns in every dark translucent preset) had a non-opaque background. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:site-navigation-runtime': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Its negative control was observed live on the deployed site before #1009-#1014: 58 links outside the base path, a tour opening on arrival, deep links that did not scroll. Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:button-motion-runtime': { reason: 'Browser-driven against the built playground; a source mutation is invisible without a rebuild. requiresBuild rebuilds packages only; a mutant here also needs a playground build and a browser run. Its negative control was observed live: run against the deployed site without the onAction demo it fails, against a build with the button keyframes stripped it fails on every declared motion, and against a build with only the click-motion keyframes stripped it fails with 76 findings (#1000). Tracked by #1017.', reviewBy: '2027-03-01' },
-  'verify:next-server-components': { reason: 'Packs the packages and installs a Next.js app from the npm registry; a source mutation is invisible without a rebuild and a fresh install. Its negative control was observed: run against the published 6.11.0 packages it fails at next build with "Attempted to call mergeThemeOverrides() from the server" (#1002). Tracked by #1017.', reviewBy: '2027-03-01' },
   'verify:commit-authors': { reason: 'Reads git history, which a file mutation cannot change; the identity matcher is unit-tested in scripts/lib/commit-identity.test.mjs. Its negative control was observed: run against the pre-rewrite main (7020286, 1a20fc2) it fails on both commits\' author and committer (#1003).', reviewBy: '2027-05-01' },
-  'verify:badge-contrast': { reason: 'Browser-driven against the built playground; requiresBuild rebuilds packages only, so a mutant here also needs a playground build and a browser run. Its negative control was observed live on real defects (344 uncomputable, then 26 low pairs) rather than planted. Tracked by #1017.', reviewBy: '2027-03-01' },
   'verify:references': { reason: 'Aggregate of 25 sub-gates; mutants belong on the individual scripts, which the aggregate only runs in sequence.', reviewBy: '2027-08-01' },
 };
 
@@ -990,6 +974,200 @@ export const GATE_MUTANTS = [
         regenerate: ['registry'],
       },
     ],
+  },
+];
+
+
+/**
+ * Mutants of the browser-driven gates, run by `npm run verify:gates:runtime` (verify-gates.mjs
+ * --runtime) in its own CI job. Each mutant rebuilds the playground (and the package it plants a
+ * defect in) and runs the gate against the built site, so the suite takes about an hour; it is
+ * kept out of verify:release, which already runs each of these gates once.
+ */
+export const RUNTIME_GATE_MUTANTS = [
+  {
+    npmScript: 'verify:forced-colors-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      // Forced-colors mode itself replaces colours and gradient images, so a planted colour or
+      // gradient defect cannot reach the screen; outline width and style are not forced.
+      id: 'forced-colors-detects-missing-focus-outline',
+      claim: 'Detects a focused control with no visible focus outline in forced-colors mode',
+      file: 'packages/gds-theme/styles.css',
+      find: '    outline-color: Highlight !important;\n    outline-style: solid !important;\n    outline-width: 2px !important;',
+      replace: '    outline-color: Highlight !important;\n    outline-style: none !important;\n    outline-width: 0 !important;',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:theme-trust-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'theme-trust-detects-missing-header-marker',
+      claim: 'Detects a DocsShell header without its governed actions marker',
+      file: 'packages/gds-core/src/DocsShell.tsx',
+      find: '            data-gds-docs-shell-actions\n',
+      replace: '            data-gds-docs-shell-actions-removed\n',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:input-zoom-guard-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'input-zoom-guard-detects-small-input-font',
+      claim: 'Detects xs/sm inputs rendering below 16px, which iOS zooms on focus (issue 379)',
+      file: 'packages/gds-theme/src/theme.ts',
+      find: "? 'max(1rem, var(--mantine-font-size-sm))'",
+      replace: "? 'var(--mantine-font-size-sm)'",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:kanban-drag-accessibility-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'kanban-detects-unlabelled-drag-handle',
+      claim: 'Detects a Kanban drag handle with no accessible name',
+      file: 'packages/gds-core/src/KanbanBoard.client.tsx',
+      find: '              aria-label={dragHandleLabel}\n',
+      replace: '              aria-label={dragHandleLabel ? undefined : undefined}\n',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:card-surface-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'card-surface-detects-ignored-declared-surface',
+      claim: 'Detects Card painting the body colour over a preset\'s declared opaque surface (#865)',
+      file: 'packages/gds-theme/src/theme.ts',
+      find: "          background: 'var(--gds-vibe-card, var(--mantine-color-body))',",
+      replace: "          background: 'var(--mantine-color-body)',",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:button-variants-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'button-variants-detects-illegible-filled-label',
+      claim: 'Detects a filled button label painted in its own background colour',
+      file: 'packages/gds-theme/styles.css',
+      find: '  color: var(--gds-action-fill-fg, var(--mantine-color-white));\n  box-shadow: 0 12px 34px color-mix(in srgb, var(--gds-vibe-glow) 58%, transparent);',
+      replace: '  color: var(--gds-vibe-primary);\n  box-shadow: 0 12px 34px color-mix(in srgb, var(--gds-vibe-glow) 58%, transparent);',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:word-wrap-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'word-wrap-detects-mid-word-breaks',
+      claim: 'Detects text that breaks words which would have fitted on their line (#982)',
+      file: 'packages/gds-theme/styles.css',
+      find: '  overflow-wrap: break-word;\n',
+      replace: '  overflow-wrap: break-word;\n  word-break: break-all;\n',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:rendering-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'rendering-detects-keyboard-unreachable-scroll-region',
+      claim: 'Detects a scroll region that cannot be reached from the keyboard (WCAG 2.1.1, #986)',
+      file: 'packages/gds-theme/src/theme.ts',
+      find: '        viewportProps: { tabIndex: 0 },',
+      replace: '        viewportProps: {},',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:map-preview-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'map-preview-detects-clipped-preview-card',
+      claim: 'Detects the selected-pin preview card cut off by a clipping ancestor at 390px (#1037)',
+      file: 'packages/gds-core/src/GdsMap.client.tsx',
+      find: '<Box data-gds-map-preview-dock="">',
+      replace: '<Box data-gds-map-preview-dock="" style={{ maxHeight: 120, overflow: \'hidden\' }}>',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:overlay-opacity-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'overlay-opacity-detects-translucent-dialog',
+      claim: 'Detects dialog content without the opaque overlay surface under a translucent preset (#1036)',
+      file: 'packages/gds-theme/styles.css',
+      find: 'html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content.gds-paper',
+      replace: 'html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content-removed.gds-paper',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:site-navigation-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'site-navigation-detects-new-page-not-at-top',
+      claim: 'Detects a client-side navigation that keeps the previous page\'s scroll position',
+      file: 'packages/gds-core/src/GdsRouteScroll.client.tsx',
+      find: "      } else {\n        window.scrollTo({ left: 0, top: 0, behavior: 'auto' });\n        return;",
+      replace: '      } else {\n        return;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:button-motion-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'button-motion-detects-missing-keyframes',
+      claim: 'Detects a declared success motion whose keyframes do not exist (#1000)',
+      file: 'packages/gds-theme/styles.css',
+      find: '@keyframes gds-button-pop-in {',
+      replace: '@keyframes gds-button-pop-in-removed {',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:badge-contrast',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'badge-contrast-detects-translucent-badge',
+      claim: 'Detects a badge tint mixed against transparent, which has no contrast ratio of its own (issue 597)',
+      file: 'packages/gds-theme/styles.css',
+      find: '  background: color-mix(in srgb, var(--gds-vibe-primary) 15%, var(--gds-bg-card));',
+      replace: '  background: color-mix(in srgb, var(--gds-vibe-primary) 15%, transparent);',
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:next-server-components',
+    timeoutMs: 1200000,
+    mutants: [{
+      id: 'next-server-components-detects-hook-component-without-directive',
+      claim: 'Detects a /server-entry component that uses a hook but ships without \'use client\', which fails next build in a Server Component (#1002)',
+      file: 'packages/gds-core/src/PublicShell.tsx',
+      find: "'use client';\n\n",
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }],
   },
 ];
 

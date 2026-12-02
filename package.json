@@ -87,6 +87,7 @@
     "verify:budgets": "node scripts/verify-budgets.mjs",
     "audit:refresh": "node scripts/audit/extract-registry.mjs && node scripts/audit/forward-trace.mjs && node scripts/audit/dimensions.mjs",
     "verify:gates": "node scripts/verify-gates.mjs",
+    "verify:gates:runtime": "node scripts/verify-gates.mjs --runtime",
     "registry:build": "node scripts/audit/extract-registry.mjs",
     "verify:registry-drift": "node scripts/audit/extract-registry.mjs --check",
     "verify:obligation-coverage": "node scripts/verify-obligation-coverage.mjs",

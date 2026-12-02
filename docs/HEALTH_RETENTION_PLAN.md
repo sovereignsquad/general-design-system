@@ -87,6 +87,14 @@ against the gates themselves, on every CI run:
 - A new gate cannot be merged without at least one mutant proving it detects the
   thing it claims to detect.
 
+The browser-driven gates (`verify:*-runtime`, `verify:badge-contrast`) and
+`verify:next-server-components` read the built playground or a packed install, so each of their
+mutants rebuilds the package it plants a defect in and the playground, then runs the gate. Those
+mutants live in `RUNTIME_GATE_MUTANTS` and run as `npm run verify:gates:runtime`, in the separate
+`runtime gate mutants` CI job (about an hour), with scores in
+`audit/gate-mutation-score-runtime.json`. `GDS_GATES_ONLY=<npm script>[,...]` limits either suite
+to the named gates and writes no score.
+
 The audit already demonstrated why this is not theoretical: **six defects were
 found in the audit's own tooling**, and two of them (F20) were mutants that
 failed in the direction that *flattered* the audit. Without mutation, a gate

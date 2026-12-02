@@ -24,6 +24,9 @@ const CLEAN_DIST = process.argv.includes('--clean-dist');
 // Also runs the CI Mantine 9 leg on the committed HEAD in a throwaway worktree. The local tree
 // installs Mantine 7, so without it a Mantine 9 API removal in package sources fails only in CI.
 const MANTINE_9 = process.argv.includes('--mantine-9');
+// Also runs the CI runtime-gate-mutants job (about an hour) on this tree after the chain, which
+// leaves it built. Needed for a change to a browser-driven gate or to RUNTIME_GATE_MUTANTS.
+const RUNTIME_MUTANTS = process.argv.includes('--runtime-mutants');
 const WORKFLOW = join(ROOT, '.github/workflows/quality.yml');
 const MANTINE_9_STEPS = [
   'Install dependencies',
@@ -126,6 +129,18 @@ if (MANTINE_9) {
   }
   if (failed) die(`the Mantine 9 leg failed at "${failed}".`);
   console.log('preflight: Mantine 9 leg green');
+}
+
+if (RUNTIME_MUTANTS) {
+  console.log('\npreflight: running the CI runtime gate mutants job');
+  try {
+    execFileSync('bash', ['-eo', 'pipefail', '-c', workflowRun('Mutate the runtime gates')], { cwd: ROOT, stdio: 'inherit' });
+  } catch {
+    die('the runtime gate mutants failed.');
+  }
+  const afterRuntime = git('status', '--porcelain');
+  if (afterRuntime) die('the runtime gate mutants left the working tree dirty.', afterRuntime);
+  console.log('preflight: runtime gate mutants green');
 }
 
 console.log('\npreflight PASSED — clean before, chain green, clean after.');

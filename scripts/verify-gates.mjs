@@ -4,23 +4,33 @@
 // 0 has proven it does not detect that defect; the mutant's `claim` names the unsupported assertion.
 //
 // Output: audit/gate-mutation-score.json
+//
+// --runtime runs RUNTIME_GATE_MUTANTS instead: mutants of the browser-driven gates, each of which
+// rebuilds the playground (output: audit/gate-mutation-score-runtime.json). GDS_GATES_ONLY (comma-
+// separated npm script names) limits either mode to those gates.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { GATE_MUTANTS, EXEMPTIONS, KNOWN_SURVIVORS } from './audit/gate-mutants.config.mjs';
+import { GATE_MUTANTS, RUNTIME_GATE_MUTANTS, EXEMPTIONS, KNOWN_SURVIVORS } from './audit/gate-mutants.config.mjs';
 import { checkGateCoverage, readReleaseChain } from './lib/gate-coverage.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const TIMEOUT_MS = 180000;
+const REBUILD_TIMEOUT_MS = 600000;
+const RUNTIME = process.argv.includes('--runtime');
+const ONLY = (process.env.GDS_GATES_ONLY ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+const SUITE = (RUNTIME ? RUNTIME_GATE_MUTANTS : GATE_MUTANTS).filter((entry) => !ONLY.length || ONLY.includes(entry.npmScript));
+const SCORE_FILE = RUNTIME ? 'audit/gate-mutation-score-runtime.json' : 'audit/gate-mutation-score.json';
 const today = () => new Date();
 
 const fail = (msg) => { console.error(`FAIL ${msg}`); process.exit(1); };
 
 // ── Coverage: every release-chain gate needs mutants or a live exemption ─────
 const chain = readReleaseChain(ROOT);
-const coverageFailures = checkGateCoverage({ chain, gateMutants: GATE_MUTANTS, exemptions: EXEMPTIONS, now: today() });
+const coverageFailures = checkGateCoverage({ chain, gateMutants: [...GATE_MUTANTS, ...RUNTIME_GATE_MUTANTS], exemptions: EXEMPTIONS, now: today() });
 if (chain.length === 0 || GATE_MUTANTS.length === 0) fail(coverageFailures[0]);
+if (SUITE.length === 0) fail(`No gates selected${ONLY.length ? ` by GDS_GATES_ONLY=${ONLY.join(',')}` : ''} — refusing to pass vacuously.`);
 
 // ── Baseline tree state ─────────────────────────────────────────────────────
 // Compared against a baseline, not absolute cleanliness: pre-existing untracked files are not leaked mutations.
@@ -50,7 +60,7 @@ process.once('SIGTERM', () => { restoreAll(); process.exit(143); });
 
 function rebuild(workspaces) {
   for (const ws of workspaces) {
-    execFileSync('npm', ['run', 'build', '--workspace', ws], { cwd: ROOT, stdio: 'pipe', timeout: TIMEOUT_MS });
+    execFileSync('npm', ['run', 'build', '--workspace', ws], { cwd: ROOT, stdio: 'pipe', timeout: REBUILD_TIMEOUT_MS });
   }
 }
 
@@ -62,7 +72,7 @@ function runGate(entry) {
     ? ['node', [join(ROOT, 'scripts', entry.script)]]
     : ['npm', ['run', entry.npmScript]];
   try {
-    execFileSync(cmd[0], cmd[1], { cwd: ROOT, stdio: 'pipe', timeout: TIMEOUT_MS });
+    execFileSync(cmd[0], cmd[1], { cwd: ROOT, stdio: 'pipe', timeout: entry.timeoutMs ?? TIMEOUT_MS });
     return 0;
   } catch (error) {
     lastStderr.set(entry.npmScript, String(error.stderr ?? '').trim().split('\n').slice(-6).join(' | '));
@@ -79,9 +89,9 @@ const gateBaseline = (entry) => {
   return baselineExit.get(entry.npmScript);
 };
 
-console.log('Gate mutation suite (issue 580)\n');
+console.log(`Gate mutation suite (issue 580)${RUNTIME ? ' — runtime gates' : ''}${ONLY.length ? ` — only ${ONLY.join(', ')}` : ''}\n`);
 
-for (const entry of GATE_MUTANTS) {
+for (const entry of SUITE) {
   for (const mutant of entry.mutants) {
     const path = join(ROOT, mutant.file);
     const original = readFileSync(path, 'utf8');
@@ -118,7 +128,7 @@ for (const entry of GATE_MUTANTS) {
       }
       const exit = runGate(entry);
       if (exit === null) {
-        detail = `gate timed out after ${TIMEOUT_MS}ms`;
+        detail = `gate timed out after ${entry.timeoutMs ?? TIMEOUT_MS}ms`;
       } else {
         // INVERTED: non-zero means the gate detected the planted defect.
         status = exit !== 0 ? 'KILLED' : 'SURVIVED';
@@ -163,9 +173,10 @@ const invalid = results.filter((r) => r.status === 'INVALID');
 const score = applicable.length ? +(killed.length / applicable.length * 100).toFixed(1) : 0;
 
 mkdirSync(join(ROOT, 'audit'), { recursive: true });
-writeFileSync(join(ROOT, 'audit/gate-mutation-score.json'), JSON.stringify({
+// A run limited by GDS_GATES_ONLY measures a subset, so it does not overwrite the score.
+if (!ONLY.length) writeFileSync(join(ROOT, SCORE_FILE), JSON.stringify({
   releaseChainGates: chain.length,
-  gatesWithMutants: GATE_MUTANTS.length,
+  gatesWithMutants: SUITE.length,
   gatesExempted: Object.keys(EXEMPTIONS).length,
   mutantsRun: applicable.length,
   killed: killed.length,
@@ -176,7 +187,7 @@ writeFileSync(join(ROOT, 'audit/gate-mutation-score.json'), JSON.stringify({
 }, null, 2));
 
 console.log('');
-console.log(`  release-chain gates: ${chain.length}   with mutants: ${GATE_MUTANTS.length}   exempted: ${Object.keys(EXEMPTIONS).length}`);
+console.log(`  release-chain gates: ${chain.length}   with mutants: ${GATE_MUTANTS.length + RUNTIME_GATE_MUTANTS.length}   exempted: ${Object.keys(EXEMPTIONS).length}`);
 console.log(`  gate mutation score: ${killed.length}/${applicable.length} = ${score}%`);
 
 const problems = [];
