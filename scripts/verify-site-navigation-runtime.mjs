@@ -6,6 +6,7 @@
 // - reach: every declared route is linked from the shell navigation, or is a sub-page linked
 //   from the page of the navigation entry it sits under;
 // - first visit: no dialog opens on its own and the page starts at the top;
+// - dialogs: no route opens a dialog on its own;
 // - scroll: a new page starts at the top, Back returns to the position it was left at, and a
 //   #fragment link scrolls to its target and moves focus to it;
 // - search: Ctrl+K opens site search, and each query in SEARCH_EXPECTATIONS returns the expected
@@ -198,6 +199,10 @@ try {
     stats.pages += 1;
     const pageHeadings = await evaluate(client, `[...document.querySelectorAll('h1')].map((heading) => heading.textContent.trim())`);
     if (pageHeadings.length !== 1) problems.push(`${route}: ${pageHeadings.length} h1 headings (${pageHeadings.join(' | ')}); a page has exactly one.`);
+    const openDialogs = await evaluate(client, `[...document.querySelectorAll('[role="dialog"]')]
+      .filter((dialog) => dialog.getBoundingClientRect().height > 0)
+      .map((dialog) => dialog.getAttribute('aria-label') || document.getElementById(dialog.getAttribute('aria-labelledby') ?? '')?.textContent?.trim() || 'unnamed')`);
+    if (openDialogs.length) problems.push(`${route}: ${openDialogs.length} dialog(s) open without the reader asking (${openDialogs.join(' | ')}).`);
     if (!PLAIN_LANGUAGE_EXEMPT.has(route)) {
       for (const hit of await evaluate(client, PLAIN_LANGUAGE_EXPRESSION)) problems.push(`${route}: renders ${hit.label}: "${hit.line}"`);
     }
@@ -427,7 +432,7 @@ if (problems.length > 0) {
 }
 console.log(
   `Site navigation passed: ${routes.length} routes reachable from the navigation; ${stats.links} links on ${stats.pages} pages `
-  + `resolve to declared routes, with ${stats.targets} #fragment targets present; first visit opens no dialog; `
+  + `resolve to declared routes, with ${stats.targets} #fragment targets present; no route opens a dialog on its own; `
   + `${stats.journeys} scroll journeys and ${stats.queries} search queries behave as declared.`,
 );
 process.exit(0);

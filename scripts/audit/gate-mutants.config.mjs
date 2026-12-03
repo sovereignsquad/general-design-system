@@ -1171,6 +1171,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '  return order;',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'site-navigation-detects-a-dialog-open-on-arrival',
+      claim: 'Detects a catalog page that opens a dialog without the reader asking (#1052)',
+      file: 'apps/playground/src/pattern-pages.tsx',
+      find: '        opened={filtersOpen}',
+      replace: '        opened',
+      once: true,
+      requiresBuild: ['playground'],
     }],
   },
   {

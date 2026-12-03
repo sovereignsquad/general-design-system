@@ -1452,6 +1452,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Open command palette": "פתח את לוח הפקודות",
   "Open defects": "פגמים פתוחים",
   "Open dialog": "פתח דו-שיח",
+  "Open filters": "פתח מסננים",
   "Open governance": "ממשל פתוח",
   "Open group": "קבוצה פתוחה",
   "Open listing": "פתח רישום",

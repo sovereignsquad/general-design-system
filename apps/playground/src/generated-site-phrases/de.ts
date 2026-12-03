@@ -1452,6 +1452,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Open command palette": "Befehlspalette öffnen",
   "Open defects": "Offene Mängel",
   "Open dialog": "Dialog öffnen",
+  "Open filters": "Open filters",
   "Open governance": "Offene Governance",
   "Open group": "Offene Gruppe",
   "Open listing": "Eintrag öffnen",

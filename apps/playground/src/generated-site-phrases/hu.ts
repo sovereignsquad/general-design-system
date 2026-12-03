@@ -1452,6 +1452,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Open command palette": "Nyissa meg a parancspalettát",
   "Open defects": "Open defects",
   "Open dialog": "Nyissa meg a párbeszédpanelt",
+  "Open filters": "Nyissa meg a szűrőket",
   "Open governance": "Nyitott kormányzás",
   "Open group": "Nyitott csoport",
   "Open listing": "Nyissa meg a listát",

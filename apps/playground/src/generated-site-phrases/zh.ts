@@ -1452,6 +1452,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Open command palette": "打开命令面板",
   "Open defects": "开放缺陷",
   "Open dialog": "打开对话框",
+  "Open filters": "打开过滤器",
   "Open governance": "开放治理",
   "Open group": "公开组",
   "Open listing": "公开上市",

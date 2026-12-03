@@ -844,6 +844,29 @@ function MissingDataPromptDemo() {
   );
 }
 
+function FilterDrawerDemo() {
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const close = () => setFiltersOpen(false);
+
+  return (
+    <>
+      <Button variant="default" size="compact-sm" type="button" onClick={() => setFiltersOpen(true)}>Open filters</Button>
+      <FilterDrawer
+        opened={filtersOpen}
+        onClose={close}
+        title="Filter set"
+        description="One shared drawer contract for filters."
+        applyAction={<SemanticButton action="save" onClick={close} />}
+        resetAction={<SemanticButton action="reset" onClick={close} />}
+      >
+        <SectionPanel title="Filter controls" description="Scope, sort, and type remain bounded.">
+          <BodyText>Controls should stay compact and auditable.</BodyText>
+        </SectionPanel>
+      </FilterDrawer>
+    </>
+  );
+}
+
 function OverlayAliasDemo() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -3547,20 +3570,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </PublicSiteFooter>
       );
     case 'filter-drawer':
-      return (
-        <FilterDrawer
-          opened
-          onClose={() => {}}
-          title="Filter set"
-          description="One shared drawer contract for filters."
-          applyAction={<SemanticButton action="save" />}
-          resetAction={<SemanticButton action="reset" />}
-        >
-          <SectionPanel title="Filter controls" description="Scope, sort, and type remain bounded.">
-            <BodyText>Controls should stay compact and auditable.</BodyText>
-          </SectionPanel>
-        </FilterDrawer>
-      );
+      return <FilterDrawerDemo />;
     case 'docs-code-blocks':
       return (
         <GdsStack gap="sm">

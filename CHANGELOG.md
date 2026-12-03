@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### No catalog page opens a dialog on arrival (#1052)
+
+- The Filter drawer example on `/patterns/access` opens from an "Open filters" button and closes on Apply, Reset and Escape. Before, the drawer opened as soon as the page loaded, covered the right of the page and took focus from the `#entry-…` target a link arrived at.
+- `verify:site-navigation-runtime` fails any route that renders an open dialog the reader did not ask for; it checked only the first visit to `/`. The runtime mutant `site-navigation-detects-a-dialog-open-on-arrival` proves the check.
+
 ### Designer and phone polish (#1050)
 
 - New `GdsExampleScope`: every GDS heading rendered inside it as an example sits one level lower at its original size and weight, and `GdsDocumentTitle` leaves `document.title` alone. Package headings now render through the new `GdsTitle` (level from the new `useGdsHeadingOrder`); `DocsPageShell`, `PageHeader`, `ArticleShell`, `EditorialHero`, `BrowseSurface`, the `PartnerDiscovery` pages, `PageTitle` without an `order`, and the admin `PageHeader` and `WorkspaceHeader` render their title through the new `GdsPageTitle`. The scope marks its subtree with `data-gds-example-scope` (`display: contents`), and `verify:rendering-runtime` checks heading consistency within each example separately from the host page. `BoundedPreviewSurface` and every catalog example are wrapped in it, so a catalog page keeps one `h1` and its own tab title; before, `/patterns/public` was titled "Reference docs shell" and `/patterns/operations` had 16 `h1`s.

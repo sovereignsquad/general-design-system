@@ -1452,6 +1452,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Open command palette": "コマンドパレットを開く",
   "Open defects": "開いた欠陥",
   "Open dialog": "ダイアログを開く",
+  "Open filters": "フィルターを開く",
   "Open governance": "オープンガバナンス",
   "Open group": "オープングループ",
   "Open listing": "公開リスト",
