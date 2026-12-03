@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "10493a0b01b426bde92705aaf6d4ed59e3b75fce",
+  "commit": "2223e71ee108d7b7f9a3da963a920777cfecb541",
   "counts": {
     "token-published": 524,
     "token-declared": 272,
@@ -9194,7 +9194,7 @@
       "name": "--gds-chart-series-2",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 21
+        "line": 22
       }
     },
     {
@@ -9356,7 +9356,7 @@
       "name": "--gds-vibe-primary",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 72
+        "line": 73
       }
     },
     {
@@ -9365,7 +9365,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 73
+        "line": 74
       }
     },
     {
@@ -33329,7 +33329,7 @@
       "name": "AdminResourceToolbarProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 52
+        "line": 50
       },
       "type": "ReactNode"
     },
@@ -33339,7 +33339,7 @@
       "name": "AdminResourceToolbarProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 52
+        "line": 50
       },
       "type": "ReactNode"
     },
@@ -33349,7 +33349,7 @@
       "name": "AdminResourceToolbarProps.actionBar",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 52
+        "line": 50
       },
       "type": "ActionBarProps"
     },
@@ -33359,7 +33359,7 @@
       "name": "AdminResourceToolbarProps.filters",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 52
+        "line": 50
       },
       "type": "ReactNode"
     },
@@ -33369,7 +33369,7 @@
       "name": "AdminResourceEmptyStateProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 160
+        "line": 158
       },
       "type": "string"
     },
@@ -33379,7 +33379,7 @@
       "name": "AdminResourceEmptyStateProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 160
+        "line": 158
       },
       "type": "ReactNode"
     },
@@ -33389,7 +33389,7 @@
       "name": "AdminResourceEmptyStateProps.action",
       "source": {
         "file": "packages/gds-admin/src/AdminResourceManager.tsx",
-        "line": 160
+        "line": 158
       },
       "type": "ReactNode"
     },
@@ -33826,7 +33826,7 @@
       "name": "FormSectionProps.title",
       "source": {
         "file": "packages/gds-admin/src/FormSection.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -33836,7 +33836,7 @@
       "name": "FormSectionProps.description",
       "source": {
         "file": "packages/gds-admin/src/FormSection.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -33846,7 +33846,7 @@
       "name": "FormSectionProps.children",
       "source": {
         "file": "packages/gds-admin/src/FormSection.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -33856,7 +33856,7 @@
       "name": "FormSectionProps.withDivider",
       "source": {
         "file": "packages/gds-admin/src/FormSection.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "boolean"
     },
@@ -34236,7 +34236,7 @@
       "name": "AccentPanelProps.tone",
       "source": {
         "file": "packages/gds-core/src/AccentPanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "AccentTone"
     },
@@ -34246,7 +34246,7 @@
       "name": "AccentPanelProps.variant",
       "source": {
         "file": "packages/gds-core/src/AccentPanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "AccentPanelVariant"
     },
@@ -34256,7 +34256,7 @@
       "name": "AccentPanelProps.title",
       "source": {
         "file": "packages/gds-core/src/AccentPanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -34266,7 +34266,7 @@
       "name": "AccentPanelProps.badge",
       "source": {
         "file": "packages/gds-core/src/AccentPanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -34276,7 +34276,7 @@
       "name": "AccentPanelProps.children",
       "source": {
         "file": "packages/gds-core/src/AccentPanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -34396,7 +34396,7 @@
       "name": "AccessSummaryProps.title",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -34406,7 +34406,7 @@
       "name": "AccessSummaryProps.roles",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string[]"
     },
@@ -34416,7 +34416,7 @@
       "name": "AccessSummaryProps.scope",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -34426,7 +34426,7 @@
       "name": "AccessSummaryProps.blocked",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "boolean"
     },
@@ -34436,7 +34436,7 @@
       "name": "AccessSummaryProps.state",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "'allowed' | 'blocked' | 'forbidden' | 'expired' | 'permission-limited'"
     },
@@ -34446,7 +34446,7 @@
       "name": "AccessSummaryProps.state=allowed",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       }
     },
     {
@@ -34455,7 +34455,7 @@
       "name": "AccessSummaryProps.state=blocked",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       }
     },
     {
@@ -34464,7 +34464,7 @@
       "name": "AccessSummaryProps.state=forbidden",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       }
     },
     {
@@ -34473,7 +34473,7 @@
       "name": "AccessSummaryProps.state=expired",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       }
     },
     {
@@ -34482,7 +34482,7 @@
       "name": "AccessSummaryProps.state=permission-limited",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       }
     },
     {
@@ -34491,7 +34491,7 @@
       "name": "AccessSummaryProps.owner",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -34501,7 +34501,7 @@
       "name": "AccessSummaryProps.recoveryHint",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -34511,7 +34511,7 @@
       "name": "AccessSummaryProps.description",
       "source": {
         "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -34641,7 +34641,7 @@
       "name": "AuthShellProps.title",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "string"
     },
@@ -34651,7 +34651,7 @@
       "name": "AuthShellProps.description",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34661,7 +34661,7 @@
       "name": "AuthShellProps.intent",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "'sign-in' | 'sign-up' | 'account-linking' | 'guest-entry'"
     },
@@ -34671,7 +34671,7 @@
       "name": "AuthShellProps.intent=sign-in",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -34680,7 +34680,7 @@
       "name": "AuthShellProps.intent=sign-up",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -34689,7 +34689,7 @@
       "name": "AuthShellProps.intent=account-linking",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -34698,7 +34698,7 @@
       "name": "AuthShellProps.intent=guest-entry",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -34707,7 +34707,7 @@
       "name": "AuthShellProps.brand",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34717,7 +34717,7 @@
       "name": "AuthShellProps.headerActions",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34727,7 +34727,7 @@
       "name": "AuthShellProps.footer",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34737,7 +34737,7 @@
       "name": "AuthShellProps.helper",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34747,7 +34747,7 @@
       "name": "AuthShellProps.error",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34757,7 +34757,7 @@
       "name": "AuthShellProps.guestAction",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34767,7 +34767,7 @@
       "name": "AuthShellProps.supportAction",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34777,7 +34777,7 @@
       "name": "AuthShellProps.socialAuth",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34787,7 +34787,7 @@
       "name": "AuthShellProps.dividerLabel",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -34797,7 +34797,7 @@
       "name": "AuthShellProps.children",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -35167,7 +35167,7 @@
       "name": "ChartTokenPanelProps.title",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -35177,7 +35177,7 @@
       "name": "ChartTokenPanelProps.description",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -35187,7 +35187,7 @@
       "name": "ChartTokenPanelProps.summary",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -35197,7 +35197,7 @@
       "name": "ChartTokenPanelProps.state",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ChartTokenPanelState"
     },
@@ -35207,7 +35207,7 @@
       "name": "ChartTokenPanelProps.legend",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ChartLegendItem[]"
     },
@@ -35217,7 +35217,7 @@
       "name": "ChartTokenPanelProps.children",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -35227,7 +35227,7 @@
       "name": "ChartTokenPanelProps.tableFallback",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -35237,7 +35237,7 @@
       "name": "ChartTokenPanelProps.retryAction",
       "source": {
         "file": "packages/gds-core/src/ChartTokenPanel.tsx",
-        "line": 29
+        "line": 30
       },
       "type": "ReactNode"
     },
@@ -36422,7 +36422,7 @@
       "name": "EditorialCardProps.media",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36432,7 +36432,7 @@
       "name": "EditorialCardProps.mediaAlt",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "string"
     },
@@ -36442,7 +36442,7 @@
       "name": "EditorialCardProps.eyebrow",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36452,7 +36452,7 @@
       "name": "EditorialCardProps.badge",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36462,7 +36462,7 @@
       "name": "EditorialCardProps.title",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36472,7 +36472,7 @@
       "name": "EditorialCardProps.description",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36482,7 +36482,7 @@
       "name": "EditorialCardProps.meta",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36492,7 +36492,7 @@
       "name": "EditorialCardProps.ctaLabel",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -36502,7 +36502,7 @@
       "name": "EditorialCardProps.href",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "string"
     },
@@ -36512,7 +36512,7 @@
       "name": "EditorialCardProps.onClick",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "() => void"
     },
@@ -36522,7 +36522,7 @@
       "name": "EditorialCardProps.tone",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "'default' | 'warm' | 'cool' | 'muted'"
     },
@@ -36532,7 +36532,7 @@
       "name": "EditorialCardProps.tone=default",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       }
     },
     {
@@ -36541,7 +36541,7 @@
       "name": "EditorialCardProps.tone=warm",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       }
     },
     {
@@ -36550,7 +36550,7 @@
       "name": "EditorialCardProps.tone=cool",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       }
     },
     {
@@ -36559,7 +36559,7 @@
       "name": "EditorialCardProps.tone=muted",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       }
     },
     {
@@ -36568,7 +36568,7 @@
       "name": "EditorialCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "EditorialCardVariant"
     },
@@ -36578,7 +36578,7 @@
       "name": "EditorialCardProps.size",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "GdsCardSize"
     },
@@ -36588,7 +36588,7 @@
       "name": "EditorialCardProps.density",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "GdsCardDensity"
     },
@@ -36598,7 +36598,7 @@
       "name": "EditorialCardProps.classNames",
       "source": {
         "file": "packages/gds-core/src/EditorialCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "{"
     },
@@ -36857,7 +36857,7 @@
       "name": "EmptyStateProps.icon",
       "source": {
         "file": "packages/gds-core/src/EmptyState.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -36867,7 +36867,7 @@
       "name": "EmptyStateProps.title",
       "source": {
         "file": "packages/gds-core/src/EmptyState.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -36877,7 +36877,7 @@
       "name": "EmptyStateProps.description",
       "source": {
         "file": "packages/gds-core/src/EmptyState.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -36887,7 +36887,7 @@
       "name": "EmptyStateProps.action",
       "source": {
         "file": "packages/gds-core/src/EmptyState.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -36897,7 +36897,7 @@
       "name": "EvidencePanelProps.title",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36907,7 +36907,7 @@
       "name": "EvidencePanelProps.description",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36917,7 +36917,7 @@
       "name": "EvidencePanelProps.source",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36927,7 +36927,7 @@
       "name": "EvidencePanelProps.freshness",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36937,7 +36937,7 @@
       "name": "EvidencePanelProps.confidence",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36947,7 +36947,7 @@
       "name": "EvidencePanelProps.state",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "EvidencePanelState"
     },
@@ -36957,7 +36957,7 @@
       "name": "EvidencePanelProps.evidenceCount",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "number"
     },
@@ -36967,7 +36967,7 @@
       "name": "EvidencePanelProps.permissionNote",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36977,7 +36977,7 @@
       "name": "EvidencePanelProps.retryAction",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36987,7 +36987,7 @@
       "name": "EvidencePanelProps.details",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -36997,7 +36997,7 @@
       "name": "EvidencePanelProps.children",
       "source": {
         "file": "packages/gds-core/src/EvidencePanel.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -37007,7 +37007,7 @@
       "name": "FeatureBandProps.items",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "FeatureBandItem[]"
     },
@@ -37017,7 +37017,7 @@
       "name": "FeatureBandProps.columns",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "2 | 3 | 4"
     },
@@ -37027,7 +37027,7 @@
       "name": "FeatureBandProps.bordered",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "boolean"
     },
@@ -37037,7 +37037,7 @@
       "name": "FeatureBandProps.loading",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "boolean"
     },
@@ -37047,7 +37047,7 @@
       "name": "FeatureBandProps.emptyState",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -37057,7 +37057,7 @@
       "name": "FeatureBandProps.variant",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "'default' | 'process' | 'compact'"
     },
@@ -37067,7 +37067,7 @@
       "name": "FeatureBandProps.variant=default",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       }
     },
     {
@@ -37076,7 +37076,7 @@
       "name": "FeatureBandProps.variant=process",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       }
     },
     {
@@ -37085,7 +37085,7 @@
       "name": "FeatureBandProps.variant=compact",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 24
+        "line": 25
       }
     },
     {
@@ -37254,7 +37254,7 @@
       "name": "FoodMenuSectionProps.title",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37264,7 +37264,7 @@
       "name": "FoodMenuSectionProps.description",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37274,7 +37274,7 @@
       "name": "FoodMenuSectionProps.eyebrow",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37284,7 +37284,7 @@
       "name": "FoodMenuSectionProps.categories",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "FoodMenuCategory[]"
     },
@@ -37294,7 +37294,7 @@
       "name": "FoodMenuSectionProps.sectionNote",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37304,7 +37304,7 @@
       "name": "FoodMenuSectionProps.action",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37314,7 +37314,7 @@
       "name": "FoodMenuSectionProps.emptyState",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -37324,7 +37324,7 @@
       "name": "FoodMenuSectionProps.columns",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "1 | 2 | 3 | 4"
     },
@@ -37334,7 +37334,7 @@
       "name": "FoodMenuSectionProps.showEmptyCategories",
       "source": {
         "file": "packages/gds-core/src/FoodMenuSection.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "boolean"
     },
@@ -38032,7 +38032,7 @@
       "name": "GdsSliderProps.label",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "ReactNode"
     },
@@ -38042,7 +38042,7 @@
       "name": "GdsSliderProps.description",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "ReactNode"
     },
@@ -38052,7 +38052,7 @@
       "name": "GdsSliderProps.value",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "number"
     },
@@ -38062,7 +38062,7 @@
       "name": "GdsSliderProps.onChange",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "(value: number) => void"
     },
@@ -38072,7 +38072,7 @@
       "name": "GdsSliderProps.min",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "number"
     },
@@ -38082,7 +38082,7 @@
       "name": "GdsSliderProps.max",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "number"
     },
@@ -38092,7 +38092,7 @@
       "name": "GdsSliderProps.step",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "number"
     },
@@ -38102,7 +38102,7 @@
       "name": "GdsSliderProps.disabled",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "boolean"
     },
@@ -38112,7 +38112,7 @@
       "name": "GdsSliderProps.ariaLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "string"
     },
@@ -38122,7 +38122,7 @@
       "name": "GdsSliderProps.marks",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 87
+        "line": 88
       },
       "type": "{ value: number"
     },
@@ -38132,7 +38132,7 @@
       "name": "GdsWizardStepperProps.steps",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "GdsWizardStep[]"
     },
@@ -38142,7 +38142,7 @@
       "name": "GdsWizardStepperProps.activeStep",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "number"
     },
@@ -38152,7 +38152,7 @@
       "name": "GdsWizardStepperProps.onStepChange",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "(stepIndex: number) => void"
     },
@@ -38162,7 +38162,7 @@
       "name": "GdsWizardStepperProps.onBack",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "() => void"
     },
@@ -38172,7 +38172,7 @@
       "name": "GdsWizardStepperProps.onSaveNext",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "() => void | Promise<void>"
     },
@@ -38182,7 +38182,7 @@
       "name": "GdsWizardStepperProps.backLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "string"
     },
@@ -38192,7 +38192,7 @@
       "name": "GdsWizardStepperProps.saveNextLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "string"
     },
@@ -38202,7 +38202,7 @@
       "name": "GdsWizardStepperProps.finishLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "string"
     },
@@ -38212,7 +38212,7 @@
       "name": "GdsWizardStepperProps.loading",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "boolean"
     },
@@ -38222,7 +38222,7 @@
       "name": "GdsWizardStepperProps.ariaLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 166
+        "line": 167
       },
       "type": "string"
     },
@@ -39354,7 +39354,7 @@
       "name": "GdsMapPinPreviewCardProps.title",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39364,7 +39364,7 @@
       "name": "GdsMapPinPreviewCardProps.category",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39374,7 +39374,7 @@
       "name": "GdsMapPinPreviewCardProps.activity",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39384,7 +39384,7 @@
       "name": "GdsMapPinPreviewCardProps.neighbourhood",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39394,7 +39394,7 @@
       "name": "GdsMapPinPreviewCardProps.summary",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39404,7 +39404,7 @@
       "name": "GdsMapPinPreviewCardProps.audience",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39414,7 +39414,7 @@
       "name": "GdsMapPinPreviewCardProps.ageRange",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39424,7 +39424,7 @@
       "name": "GdsMapPinPreviewCardProps.trust",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "{ variant: MeaningVariant"
     },
@@ -39434,7 +39434,7 @@
       "name": "GdsMapPinPreviewCardProps.priceEstimate",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39444,7 +39444,7 @@
       "name": "GdsMapPinPreviewCardProps.lastChecked",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39454,7 +39454,7 @@
       "name": "GdsMapPinPreviewCardProps.thumbnailSeed",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "string"
     },
@@ -39464,7 +39464,7 @@
       "name": "GdsMapPinPreviewCardProps.categories",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "GdsGeneratedThumbnailCategory[]"
     },
@@ -39474,7 +39474,7 @@
       "name": "GdsMapPinPreviewCardProps.primaryAction",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "ReactNode"
     },
@@ -39484,7 +39484,7 @@
       "name": "GdsMapPinPreviewCardProps.saved",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "boolean"
     },
@@ -39494,7 +39494,7 @@
       "name": "GdsMapPinPreviewCardProps.saveLabel",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "string"
     },
@@ -39504,7 +39504,7 @@
       "name": "GdsMapPinPreviewCardProps.unsaveLabel",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "string"
     },
@@ -39514,7 +39514,7 @@
       "name": "GdsMapPinPreviewCardProps.onSaveChange",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "(saved: boolean) => void"
     },
@@ -39524,7 +39524,7 @@
       "name": "GdsMapPinPreviewCardProps.onClose",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "() => void"
     },
@@ -39534,7 +39534,7 @@
       "name": "GdsMapPinPreviewCardProps.closeLabel",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "string"
     },
@@ -39544,7 +39544,7 @@
       "name": "GdsMapPinPreviewCardProps.loading",
       "source": {
         "file": "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "type": "boolean"
     },
@@ -39724,7 +39724,7 @@
       "name": "GdsPageTemplateBaseProps.title",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "string"
     },
@@ -39734,7 +39734,7 @@
       "name": "GdsPageTemplateBaseProps.description",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "string"
     },
@@ -39744,7 +39744,7 @@
       "name": "GdsPageTemplateBaseProps.eyebrow",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "string"
     },
@@ -39754,7 +39754,7 @@
       "name": "GdsPageTemplateBaseProps.state",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "GdsPageTemplateState"
     },
@@ -39764,7 +39764,7 @@
       "name": "GdsPageTemplateBaseProps.actions",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "GdsPageTemplateAction[]"
     },
@@ -39774,7 +39774,7 @@
       "name": "GdsPageTemplateBaseProps.onRetry",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "() => void"
     },
@@ -39784,7 +39784,7 @@
       "name": "GdsPageTemplateBaseProps.retryLabel",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "string"
     },
@@ -39794,7 +39794,7 @@
       "name": "GdsPageTemplateBaseProps.statusLabel",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "string"
     },
@@ -39804,7 +39804,7 @@
       "name": "GdsPageTemplateBaseProps.children",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "ReactNode"
     },
@@ -39814,7 +39814,7 @@
       "name": "GdsPageTemplateBaseProps.metadata",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "ReactNode"
     },
@@ -39824,7 +39824,7 @@
       "name": "GdsPageTemplateBaseProps.landmark",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       },
       "type": "'main' | 'none'"
     },
@@ -39834,7 +39834,7 @@
       "name": "GdsPageTemplateBaseProps.landmark=main",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       }
     },
     {
@@ -39843,7 +39843,7 @@
       "name": "GdsPageTemplateBaseProps.landmark=none",
       "source": {
         "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 40
+        "line": 41
       }
     },
     {
@@ -40220,7 +40220,7 @@
       "name": "FileUploadFieldProps.id",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40230,7 +40230,7 @@
       "name": "FileUploadFieldProps.label",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40240,7 +40240,7 @@
       "name": "FileUploadFieldProps.field",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "GdsFieldDescriptor"
     },
@@ -40250,7 +40250,7 @@
       "name": "FileUploadFieldProps.value",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "unknown"
     },
@@ -40260,7 +40260,7 @@
       "name": "FileUploadFieldProps.describedBy",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40270,7 +40270,7 @@
       "name": "FileUploadFieldProps.invalid",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "boolean"
     },
@@ -40280,7 +40280,7 @@
       "name": "FileUploadFieldProps.required",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "boolean"
     },
@@ -40290,7 +40290,7 @@
       "name": "FileUploadFieldProps.accept",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40300,7 +40300,7 @@
       "name": "FileUploadFieldProps.multiple",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "boolean"
     },
@@ -40310,7 +40310,7 @@
       "name": "FileUploadFieldProps.maxFileSizeBytes",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "number"
     },
@@ -40320,7 +40320,7 @@
       "name": "FileUploadFieldProps.maxFileSizeLabel",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40330,7 +40330,7 @@
       "name": "FileUploadFieldProps.actionLabel",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40340,7 +40340,7 @@
       "name": "FileUploadFieldProps.policyText",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "string"
     },
@@ -40350,7 +40350,7 @@
       "name": "FileUploadFieldProps.state",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "UploadDropzoneState"
     },
@@ -40360,7 +40360,7 @@
       "name": "FileUploadFieldProps.progressValue",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "number"
     },
@@ -40370,7 +40370,7 @@
       "name": "FileUploadFieldProps.uploadAdapter",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "GdsSchemaUploadAdapter"
     },
@@ -40380,7 +40380,7 @@
       "name": "FileUploadFieldProps.onUploadEvent",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "(event: GdsSchemaFormEvent) => void"
     },
@@ -40390,7 +40390,7 @@
       "name": "FileUploadFieldProps.onChange",
       "source": {
         "file": "packages/gds-core/src/GdsSchemaForm.client.tsx",
-        "line": 420
+        "line": 421
       },
       "type": "(value: File[] | GdsSchemaUploadResult[]) => void"
     },
@@ -40730,7 +40730,7 @@
       "name": "GdsUsageGuidanceProps.whenToUse",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -40740,7 +40740,7 @@
       "name": "GdsUsageGuidanceProps.whenNotToUse",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -40750,7 +40750,7 @@
       "name": "GdsUsageGuidanceProps.variants",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "GdsUsageGuidanceItem[]"
     },
@@ -40760,7 +40760,7 @@
       "name": "GdsUsageGuidanceProps.states",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "GdsUsageGuidanceItem[]"
     },
@@ -40770,7 +40770,7 @@
       "name": "GdsUsageGuidanceProps.dos",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode[]"
     },
@@ -40780,7 +40780,7 @@
       "name": "GdsUsageGuidanceProps.donts",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "ReactNode[]"
     },
@@ -40790,7 +40790,7 @@
       "name": "GdsUsageGuidanceProps.headingOrder",
       "source": {
         "file": "packages/gds-core/src/GdsUsageGuidance.tsx",
-        "line": 15
+        "line": 16
       },
       "type": "3 | 4 | 5 | 6"
     },
@@ -41020,7 +41020,7 @@
       "name": "ListingCardProps.title",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41030,7 +41030,7 @@
       "name": "ListingCardProps.href",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "string"
     },
@@ -41040,7 +41040,7 @@
       "name": "ListingCardProps.description",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41050,7 +41050,7 @@
       "name": "ListingCardProps.image",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41060,7 +41060,7 @@
       "name": "ListingCardProps.imageAlt",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "string"
     },
@@ -41070,7 +41070,7 @@
       "name": "ListingCardProps.mediaSeed",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "string"
     },
@@ -41080,7 +41080,7 @@
       "name": "ListingCardProps.mediaRatio",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ListingCardMediaRatio"
     },
@@ -41090,7 +41090,7 @@
       "name": "ListingCardProps.metadata",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ListingMetadataRow[]"
     },
@@ -41100,7 +41100,7 @@
       "name": "ListingCardProps.featured",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean"
     },
@@ -41110,7 +41110,7 @@
       "name": "ListingCardProps.selected",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean"
     },
@@ -41120,7 +41120,7 @@
       "name": "ListingCardProps.sponsoredDisclosure",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41130,7 +41130,7 @@
       "name": "ListingCardProps.price",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41140,7 +41140,7 @@
       "name": "ListingCardProps.rating",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41150,7 +41150,7 @@
       "name": "ListingCardProps.ratingLabel",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "string"
     },
@@ -41160,7 +41160,7 @@
       "name": "ListingCardProps.primaryAction",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41170,7 +41170,7 @@
       "name": "ListingCardProps.reason",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41180,7 +41180,7 @@
       "name": "ListingCardProps.reasonLabel",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "string"
     },
@@ -41190,7 +41190,7 @@
       "name": "ListingCardProps.score",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41200,7 +41200,7 @@
       "name": "ListingCardProps.actions",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode[]"
     },
@@ -41210,7 +41210,7 @@
       "name": "ListingCardProps.mediaOverlay",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41220,7 +41220,7 @@
       "name": "ListingCardProps.mediaAffordance",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ListingCardAffordance"
     },
@@ -41230,7 +41230,7 @@
       "name": "ListingCardProps.pickBadge",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean | ListingCardPickBadge"
     },
@@ -41240,7 +41240,7 @@
       "name": "ListingCardProps.saveAction",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ListingCardAffordance"
     },
@@ -41250,7 +41250,7 @@
       "name": "ListingCardProps.saved",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean"
     },
@@ -41260,7 +41260,7 @@
       "name": "ListingCardProps.shareAction",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ListingCardAffordance"
     },
@@ -41270,7 +41270,7 @@
       "name": "ListingCardProps.compact",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean"
     },
@@ -41280,7 +41280,7 @@
       "name": "ListingCardProps.size",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "GdsCardSize"
     },
@@ -41290,7 +41290,7 @@
       "name": "ListingCardProps.density",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "GdsCardDensity"
     },
@@ -41300,7 +41300,7 @@
       "name": "ListingCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "GdsCardVariant"
     },
@@ -41310,7 +41310,7 @@
       "name": "ListingCardProps.interactiveMode",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "GdsCardInteractiveMode"
     },
@@ -41320,7 +41320,7 @@
       "name": "ListingCardProps.revealContent",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "ReactNode"
     },
@@ -41330,7 +41330,7 @@
       "name": "ListingCardProps.onSurfaceActivate",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "() => void"
     },
@@ -41340,7 +41340,7 @@
       "name": "ListingCardProps.defaultFlipped",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 50
+        "line": 51
       },
       "type": "boolean"
     },
@@ -41470,7 +41470,7 @@
       "name": "MapPanelProps.title",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -41480,7 +41480,7 @@
       "name": "MapPanelProps.description",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -41490,7 +41490,7 @@
       "name": "MapPanelProps.actions",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ActionBarProps"
     },
@@ -41500,7 +41500,7 @@
       "name": "MapPanelProps.loading",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "boolean"
     },
@@ -41510,7 +41510,7 @@
       "name": "MapPanelProps.empty",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -41520,7 +41520,7 @@
       "name": "MapPanelProps.error",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -41530,7 +41530,7 @@
       "name": "MapPanelProps.embedTitle",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "string"
     },
@@ -41540,7 +41540,7 @@
       "name": "MapPanelProps.iframeSrc",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "string"
     },
@@ -41550,7 +41550,7 @@
       "name": "MapPanelProps.iframeSandbox",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "string"
     },
@@ -41560,7 +41560,7 @@
       "name": "MapPanelProps.renderMap",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "() => ReactNode"
     },
@@ -41570,7 +41570,7 @@
       "name": "MapPanelProps.minHeight",
       "source": {
         "file": "packages/gds-core/src/MapPanel.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "number | string"
     },
@@ -41580,7 +41580,7 @@
       "name": "MediaCardProps.title",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "string"
     },
@@ -41590,7 +41590,7 @@
       "name": "MediaCardProps.image",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -41600,7 +41600,7 @@
       "name": "MediaCardProps.description",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -41610,7 +41610,7 @@
       "name": "MediaCardProps.status",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "string"
     },
@@ -41620,7 +41620,7 @@
       "name": "MediaCardProps.overlay",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "ReactNode"
     },
@@ -41630,7 +41630,7 @@
       "name": "MediaCardProps.actions",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "MediaCardAction[]"
     },
@@ -41640,7 +41640,7 @@
       "name": "MediaCardProps.size",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "GdsCardSize"
     },
@@ -41650,7 +41650,7 @@
       "name": "MediaCardProps.density",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "GdsCardDensity"
     },
@@ -41660,7 +41660,7 @@
       "name": "MediaCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 13
+        "line": 14
       },
       "type": "GdsCardVariant"
     },
@@ -41908,7 +41908,7 @@
       "name": "MediaPreviewCardProps.title",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -41918,7 +41918,7 @@
       "name": "MediaPreviewCardProps.src",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "string"
     },
@@ -41928,7 +41928,7 @@
       "name": "MediaPreviewCardProps.thumbnailSrc",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "string"
     },
@@ -41938,7 +41938,7 @@
       "name": "MediaPreviewCardProps.alt",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "string"
     },
@@ -41948,7 +41948,7 @@
       "name": "MediaPreviewCardProps.caption",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -41958,7 +41958,7 @@
       "name": "MediaPreviewCardProps.fit",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "MediaFit"
     },
@@ -41968,7 +41968,7 @@
       "name": "MediaPreviewCardProps.aspectRatio",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "MediaPreviewAspectRatio"
     },
@@ -41978,7 +41978,7 @@
       "name": "MediaPreviewCardProps.state",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "MediaPreviewState"
     },
@@ -41988,7 +41988,7 @@
       "name": "MediaPreviewCardProps.metadata",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "MediaPreviewMetadata[]"
     },
@@ -41998,7 +41998,7 @@
       "name": "MediaPreviewCardProps.actions",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ActionBarProps"
     },
@@ -42008,7 +42008,7 @@
       "name": "MediaPreviewCardProps.status",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "ReactNode"
     },
@@ -42018,7 +42018,7 @@
       "name": "MediaPreviewCardProps.hideWhenNoMedia",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 20
+        "line": 21
       },
       "type": "boolean"
     },
@@ -42254,7 +42254,7 @@
       "name": "InlineAlertProps.title",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "string"
     },
@@ -42264,7 +42264,7 @@
       "name": "InlineAlertProps.message",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -42274,7 +42274,7 @@
       "name": "InlineAlertProps.severity",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "GdsNotificationSeverity"
     },
@@ -42284,7 +42284,7 @@
       "name": "InlineAlertProps.status",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "GdsNotificationStatus"
     },
@@ -42294,7 +42294,7 @@
       "name": "InlineAlertProps.action",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -42304,7 +42304,7 @@
       "name": "InlineAlertProps.live",
       "source": {
         "file": "packages/gds-core/src/Notifications.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "boolean"
     },
@@ -42514,7 +42514,7 @@
       "name": "PartnerMapAdapterProps.places",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 55
+        "line": 39
       },
       "type": "PartnerPlaceResult[]"
     },
@@ -42524,7 +42524,7 @@
       "name": "PartnerMapAdapterProps.activePlaceId",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 55
+        "line": 39
       },
       "type": "string"
     },
@@ -42534,7 +42534,7 @@
       "name": "PartnerMapAdapterProps.onPinSelect",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 55
+        "line": 39
       },
       "type": "(placeId: string) => void"
     },
@@ -42544,7 +42544,7 @@
       "name": "PartnerMapAdapterProps.onViewportChange",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 55
+        "line": 39
       },
       "type": "(viewport: PartnerMapViewport) => void"
     },
@@ -42554,7 +42554,7 @@
       "name": "PartnerDiscoveryShellProps.logo",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 81
+        "line": 65
       },
       "type": "ReactNode"
     },
@@ -42564,7 +42564,7 @@
       "name": "PartnerDiscoveryShellProps.navItems",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 81
+        "line": 65
       },
       "type": "PartnerNavItem[]"
     },
@@ -42574,7 +42574,7 @@
       "name": "PartnerDiscoveryShellProps.footer",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 81
+        "line": 65
       },
       "type": "{"
     },
@@ -42584,7 +42584,7 @@
       "name": "PartnerDiscoveryShellProps.children",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 81
+        "line": 65
       },
       "type": "ReactNode"
     },
@@ -42594,7 +42594,7 @@
       "name": "AmenityChipGridProps.amenities",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 168
+        "line": 152
       },
       "type": "PartnerAmenityOption[]"
     },
@@ -42604,7 +42604,7 @@
       "name": "AmenityChipGridProps.selected",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 168
+        "line": 152
       },
       "type": "string[]"
     },
@@ -42614,7 +42614,7 @@
       "name": "AmenityChipGridProps.onToggle",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 168
+        "line": 152
       },
       "type": "(amenityId: string) => void"
     },
@@ -42624,7 +42624,7 @@
       "name": "PartnerDiscoveryFiltersProps.value",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "PartnerDiscoveryFilterState"
     },
@@ -42634,7 +42634,7 @@
       "name": "PartnerDiscoveryFiltersProps.amenities",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "PartnerAmenityOption[]"
     },
@@ -42644,7 +42644,7 @@
       "name": "PartnerDiscoveryFiltersProps.labels",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "PartnerDiscoveryFilterLabels"
     },
@@ -42654,7 +42654,7 @@
       "name": "PartnerDiscoveryFiltersProps.prices",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "PartnerPriceLevel[]"
     },
@@ -42664,7 +42664,7 @@
       "name": "PartnerDiscoveryFiltersProps.opened",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "boolean"
     },
@@ -42674,7 +42674,7 @@
       "name": "PartnerDiscoveryFiltersProps.loading",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "boolean"
     },
@@ -42684,7 +42684,7 @@
       "name": "PartnerDiscoveryFiltersProps.onQueryChange",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "(query: string) => void"
     },
@@ -42694,7 +42694,7 @@
       "name": "PartnerDiscoveryFiltersProps.onAmenityToggle",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "(amenityId: string) => void"
     },
@@ -42704,7 +42704,7 @@
       "name": "PartnerDiscoveryFiltersProps.onPriceToggle",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "(price: PartnerPriceLevel) => void"
     },
@@ -42714,7 +42714,7 @@
       "name": "PartnerDiscoveryFiltersProps.onOpen",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "() => void"
     },
@@ -42724,7 +42724,7 @@
       "name": "PartnerDiscoveryFiltersProps.onClose",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "() => void"
     },
@@ -42734,7 +42734,7 @@
       "name": "PartnerDiscoveryFiltersProps.onReset",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "() => void"
     },
@@ -42744,7 +42744,7 @@
       "name": "PartnerDiscoveryFiltersProps.onApply",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "() => void"
     },
@@ -42754,7 +42754,7 @@
       "name": "PartnerDiscoveryFiltersProps.onEvent",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 221
+        "line": 205
       },
       "type": "PartnerDiscoveryEventHandler"
     },
@@ -42764,7 +42764,7 @@
       "name": "PartnerPlaceResultCardProps.place",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "PartnerPlaceResult"
     },
@@ -42774,7 +42774,7 @@
       "name": "PartnerPlaceResultCardProps.amenityLabels",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "Record<string, string>"
     },
@@ -42784,7 +42784,7 @@
       "name": "PartnerPlaceResultCardProps.active",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "boolean"
     },
@@ -42794,7 +42794,7 @@
       "name": "PartnerPlaceResultCardProps.detailLabel",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "ReactNode"
     },
@@ -42804,7 +42804,7 @@
       "name": "PartnerPlaceResultCardProps.onSelect",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "(placeId: string) => void"
     },
@@ -42814,7 +42814,7 @@
       "name": "PartnerPlaceResultCardProps.onEvent",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 375
+        "line": 359
       },
       "type": "PartnerDiscoveryEventHandler"
     },
@@ -42824,7 +42824,7 @@
       "name": "PartnerMapPinProps.label",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 450
+        "line": 434
       },
       "type": "string"
     },
@@ -42834,7 +42834,7 @@
       "name": "PartnerMapPinProps.active",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 450
+        "line": 434
       },
       "type": "boolean"
     },
@@ -42844,7 +42844,7 @@
       "name": "PartnerMapPinProps.onSelect",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 450
+        "line": 434
       },
       "type": "() => void"
     },
@@ -42854,7 +42854,7 @@
       "name": "PartnerMapControlsProps.onZoomIn",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 486
+        "line": 470
       },
       "type": "() => void"
     },
@@ -42864,7 +42864,7 @@
       "name": "PartnerMapControlsProps.onZoomOut",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 486
+        "line": 470
       },
       "type": "() => void"
     },
@@ -42874,7 +42874,7 @@
       "name": "PartnerMapControlsProps.zoomInLabel",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 486
+        "line": 470
       },
       "type": "string"
     },
@@ -42884,7 +42884,7 @@
       "name": "PartnerMapControlsProps.zoomOutLabel",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 486
+        "line": 470
       },
       "type": "string"
     },
@@ -42894,7 +42894,7 @@
       "name": "PartnerMapListShellProps.places",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "PartnerPlaceResult[]"
     },
@@ -42904,7 +42904,7 @@
       "name": "PartnerMapListShellProps.filters",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "PartnerDiscoveryFilterState"
     },
@@ -42914,7 +42914,7 @@
       "name": "PartnerMapListShellProps.activePlaceId",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "string"
     },
@@ -42924,7 +42924,7 @@
       "name": "PartnerMapListShellProps.loading",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "boolean"
     },
@@ -42934,7 +42934,7 @@
       "name": "PartnerMapListShellProps.error",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "ReactNode"
     },
@@ -42944,7 +42944,7 @@
       "name": "PartnerMapListShellProps.empty",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "ReactNode"
     },
@@ -42954,7 +42954,7 @@
       "name": "PartnerMapListShellProps.onRetry",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "() => void"
     },
@@ -42964,7 +42964,7 @@
       "name": "PartnerMapListShellProps.onActivePlaceChange",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "(placeId: string) => void"
     },
@@ -42974,7 +42974,7 @@
       "name": "PartnerMapListShellProps.mapAdapter",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "(props: PartnerMapAdapterProps) => ReactNode"
     },
@@ -42984,7 +42984,7 @@
       "name": "PartnerMapListShellProps.amenityLabels",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "Record<string, string>"
     },
@@ -42994,7 +42994,7 @@
       "name": "PartnerMapListShellProps.onEvent",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 521
+        "line": 505
       },
       "type": "PartnerDiscoveryEventHandler"
     },
@@ -43004,7 +43004,7 @@
       "name": "PartnerPlaceDetailTemplateProps.place",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "PartnerPlaceDetail"
     },
@@ -43014,7 +43014,7 @@
       "name": "PartnerPlaceDetailTemplateProps.backHref",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "string"
     },
@@ -43024,7 +43024,7 @@
       "name": "PartnerPlaceDetailTemplateProps.labels",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "PartnerPlaceDetailLabels"
     },
@@ -43034,7 +43034,7 @@
       "name": "PartnerPlaceDetailTemplateProps.shareState",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "'idle' | 'copying' | 'copied' | 'failed'"
     },
@@ -43044,7 +43044,7 @@
       "name": "PartnerPlaceDetailTemplateProps.shareState=idle",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       }
     },
     {
@@ -43053,7 +43053,7 @@
       "name": "PartnerPlaceDetailTemplateProps.shareState=copying",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       }
     },
     {
@@ -43062,7 +43062,7 @@
       "name": "PartnerPlaceDetailTemplateProps.shareState=copied",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       }
     },
     {
@@ -43071,7 +43071,7 @@
       "name": "PartnerPlaceDetailTemplateProps.shareState=failed",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       }
     },
     {
@@ -43080,7 +43080,7 @@
       "name": "PartnerPlaceDetailTemplateProps.onShare",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "(url: string) => void"
     },
@@ -43090,7 +43090,7 @@
       "name": "PartnerPlaceDetailTemplateProps.onEvent",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 661
+        "line": 645
       },
       "type": "PartnerDiscoveryEventHandler"
     },
@@ -43100,7 +43100,7 @@
       "name": "PartnerNewsletterCaptureProps.opened",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "boolean"
     },
@@ -43110,7 +43110,7 @@
       "name": "PartnerNewsletterCaptureProps.labels",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "PartnerNewsletterLabels"
     },
@@ -43120,7 +43120,7 @@
       "name": "PartnerNewsletterCaptureProps.visual",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "ReactNode"
     },
@@ -43130,7 +43130,7 @@
       "name": "PartnerNewsletterCaptureProps.email",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "string"
     },
@@ -43140,7 +43140,7 @@
       "name": "PartnerNewsletterCaptureProps.state",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "'idle' | 'submitting' | 'success' | 'error'"
     },
@@ -43150,7 +43150,7 @@
       "name": "PartnerNewsletterCaptureProps.state=idle",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       }
     },
     {
@@ -43159,7 +43159,7 @@
       "name": "PartnerNewsletterCaptureProps.state=submitting",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       }
     },
     {
@@ -43168,7 +43168,7 @@
       "name": "PartnerNewsletterCaptureProps.state=success",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       }
     },
     {
@@ -43177,7 +43177,7 @@
       "name": "PartnerNewsletterCaptureProps.state=error",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       }
     },
     {
@@ -43186,7 +43186,7 @@
       "name": "PartnerNewsletterCaptureProps.onEmailChange",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "(email: string) => void"
     },
@@ -43196,7 +43196,7 @@
       "name": "PartnerNewsletterCaptureProps.onSubmit",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "() => void"
     },
@@ -43206,7 +43206,7 @@
       "name": "PartnerNewsletterCaptureProps.onDismiss",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "() => void"
     },
@@ -43216,7 +43216,7 @@
       "name": "PartnerNewsletterCaptureProps.onEvent",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 793
+        "line": 777
       },
       "type": "PartnerDiscoveryEventHandler"
     },
@@ -43346,7 +43346,7 @@
       "name": "PlaceholderPanelProps.title",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "string"
     },
@@ -43356,7 +43356,7 @@
       "name": "PlaceholderPanelProps.description",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "ReactNode"
     },
@@ -43366,7 +43366,7 @@
       "name": "PlaceholderPanelProps.badge",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "string"
     },
@@ -43376,7 +43376,7 @@
       "name": "PlaceholderPanelProps.footer",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "ReactNode"
     },
@@ -43386,7 +43386,7 @@
       "name": "PlaceholderPanelProps.children",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "ReactNode"
     },
@@ -43396,7 +43396,7 @@
       "name": "PlaceholderPanelProps.mode",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       },
       "type": "'placeholder' | 'live'"
     },
@@ -43406,7 +43406,7 @@
       "name": "PlaceholderPanelProps.mode=placeholder",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       }
     },
     {
@@ -43415,7 +43415,7 @@
       "name": "PlaceholderPanelProps.mode=live",
       "source": {
         "file": "packages/gds-core/src/PlaceholderPanel.tsx",
-        "line": 6
+        "line": 7
       }
     },
     {
@@ -43524,7 +43524,7 @@
       "name": "PlaybackSurfaceProps.title",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43534,7 +43534,7 @@
       "name": "PlaybackSurfaceProps.state",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "PlaybackSurfaceState"
     },
@@ -43544,7 +43544,7 @@
       "name": "PlaybackSurfaceProps.media",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43554,7 +43554,7 @@
       "name": "PlaybackSurfaceProps.statusMessage",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43564,7 +43564,7 @@
       "name": "PlaybackSurfaceProps.controls",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43574,7 +43574,7 @@
       "name": "PlaybackSurfaceProps.emptyState",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43584,7 +43584,7 @@
       "name": "PlaybackSurfaceProps.errorState",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43594,7 +43594,7 @@
       "name": "PlaybackSurfaceProps.overlays",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "ReactNode"
     },
@@ -43604,7 +43604,7 @@
       "name": "PlaybackSurfaceProps.mode",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "'fullscreen' | 'embedded' | 'kiosk'"
     },
@@ -43614,7 +43614,7 @@
       "name": "PlaybackSurfaceProps.mode=fullscreen",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       }
     },
     {
@@ -43623,7 +43623,7 @@
       "name": "PlaybackSurfaceProps.mode=embedded",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       }
     },
     {
@@ -43632,7 +43632,7 @@
       "name": "PlaybackSurfaceProps.mode=kiosk",
       "source": {
         "file": "packages/gds-core/src/PlaybackSurface.tsx",
-        "line": 10
+        "line": 11
       }
     },
     {
@@ -43641,7 +43641,7 @@
       "name": "ProductCardProps.title",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "string"
     },
@@ -43651,7 +43651,7 @@
       "name": "ProductCardProps.description",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43661,7 +43661,7 @@
       "name": "ProductCardProps.media",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43671,7 +43671,7 @@
       "name": "ProductCardProps.icon",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43681,7 +43681,7 @@
       "name": "ProductCardProps.status",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43691,7 +43691,7 @@
       "name": "ProductCardProps.metadata",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ProductCardMetaItem[]"
     },
@@ -43701,7 +43701,7 @@
       "name": "ProductCardProps.primaryAction",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43711,7 +43711,7 @@
       "name": "ProductCardProps.secondaryActions",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ProductCardAction[]"
     },
@@ -43721,7 +43721,7 @@
       "name": "ProductCardProps.footer",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -43731,7 +43731,7 @@
       "name": "ProductCardProps.size",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "GdsCardSize"
     },
@@ -43741,7 +43741,7 @@
       "name": "ProductCardProps.density",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "GdsCardDensity"
     },
@@ -43751,7 +43751,7 @@
       "name": "ProductCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "GdsCardVariant"
     },
@@ -43761,7 +43761,7 @@
       "name": "ProgressCardProps.label",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -43771,7 +43771,7 @@
       "name": "ProgressCardProps.value",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -43781,7 +43781,7 @@
       "name": "ProgressCardProps.progress",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "number"
     },
@@ -43791,7 +43791,7 @@
       "name": "ProgressCardProps.progressLabel",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "string"
     },
@@ -43801,7 +43801,7 @@
       "name": "ProgressCardProps.description",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -43811,7 +43811,7 @@
       "name": "ProgressCardProps.action",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 5
+        "line": 6
       },
       "type": "ReactNode"
     },
@@ -44106,7 +44106,7 @@
       "name": "PublicBrandFooterProps.media",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44116,7 +44116,7 @@
       "name": "PublicBrandFooterProps.brandTitle",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44126,7 +44126,7 @@
       "name": "PublicBrandFooterProps.description",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44136,7 +44136,7 @@
       "name": "PublicBrandFooterProps.actions",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44146,7 +44146,7 @@
       "name": "PublicBrandFooterProps.links",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "PublicBrandFooterLink[]"
     },
@@ -44156,7 +44156,7 @@
       "name": "PublicBrandFooterProps.secondary",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44166,7 +44166,7 @@
       "name": "PublicBrandFooterProps.legal",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "ReactNode"
     },
@@ -44176,7 +44176,7 @@
       "name": "PublicBrandFooterProps.compact",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "boolean"
     },
@@ -44186,7 +44186,7 @@
       "name": "PublicBrandFooterProps.layoutVariant",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "PublicBrandFooterLayoutVariant"
     },
@@ -44196,7 +44196,7 @@
       "name": "PublicBrandFooterProps.classNames",
       "source": {
         "file": "packages/gds-core/src/PublicBrandFooter.tsx",
-        "line": 24
+        "line": 25
       },
       "type": "PublicBrandFooterClassNames"
     },
@@ -44306,7 +44306,7 @@
       "name": "PublicFlowShellProps.stage",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "PublicFlowStage"
     },
@@ -44316,7 +44316,7 @@
       "name": "PublicFlowShellProps.eyebrow",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "ReactNode"
     },
@@ -44326,7 +44326,7 @@
       "name": "PublicFlowShellProps.exitAction",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "ReactNode"
     },
@@ -44336,7 +44336,7 @@
       "name": "PublicFlowShellProps.hardwareSurface",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "ReactNode"
     },
@@ -44346,7 +44346,7 @@
       "name": "PublicFlowShellProps.emptyState",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "ReactNode"
     },
@@ -44356,7 +44356,7 @@
       "name": "PublicFlowShellProps.errorState",
       "source": {
         "file": "packages/gds-core/src/PublicFlowShell.tsx",
-        "line": 41
+        "line": 42
       },
       "type": "ReactNode"
     },
@@ -44366,7 +44366,7 @@
       "name": "PublicFoodCardProps.title",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44376,7 +44376,7 @@
       "name": "PublicFoodCardProps.description",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44386,7 +44386,7 @@
       "name": "PublicFoodCardProps.image",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44396,7 +44396,7 @@
       "name": "PublicFoodCardProps.imageAlt",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "string"
     },
@@ -44406,7 +44406,7 @@
       "name": "PublicFoodCardProps.price",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44416,7 +44416,7 @@
       "name": "PublicFoodCardProps.priceNote",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44426,7 +44426,7 @@
       "name": "PublicFoodCardProps.state",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "FoodCardAvailabilityState"
     },
@@ -44436,7 +44436,7 @@
       "name": "PublicFoodCardProps.helperText",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44446,7 +44446,7 @@
       "name": "PublicFoodCardProps.pickupNote",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44456,7 +44456,7 @@
       "name": "PublicFoodCardProps.freshnessNote",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44466,7 +44466,7 @@
       "name": "PublicFoodCardProps.markers",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "FoodCardMarker[]"
     },
@@ -44476,7 +44476,7 @@
       "name": "PublicFoodCardProps.metadata",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "FoodCardMetadata[]"
     },
@@ -44486,7 +44486,7 @@
       "name": "PublicFoodCardProps.primaryAction",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44496,7 +44496,7 @@
       "name": "PublicFoodCardProps.secondaryAction",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44506,7 +44506,7 @@
       "name": "PublicFoodCardProps.quantityHint",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "ReactNode"
     },
@@ -44516,7 +44516,7 @@
       "name": "PublicFoodCardProps.mediaRatio",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "FoodCardMediaRatio"
     },
@@ -44526,7 +44526,7 @@
       "name": "PublicFoodCardProps.size",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "GdsCardSize"
     },
@@ -44536,7 +44536,7 @@
       "name": "PublicFoodCardProps.density",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "GdsCardDensity"
     },
@@ -44546,7 +44546,7 @@
       "name": "PublicFoodCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "GdsCardVariant"
     },
@@ -44556,7 +44556,7 @@
       "name": "PublicFoodCardProps.loading",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "boolean"
     },
@@ -44566,7 +44566,7 @@
       "name": "PublicFoodCardProps.disabled",
       "source": {
         "file": "packages/gds-core/src/PublicFoodCard.tsx",
-        "line": 28
+        "line": 29
       },
       "type": "boolean"
     },
@@ -44616,7 +44616,7 @@
       "name": "PublicProductCardProps.title",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "string"
     },
@@ -44626,7 +44626,7 @@
       "name": "PublicProductCardProps.description",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44636,7 +44636,7 @@
       "name": "PublicProductCardProps.image",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44646,7 +44646,7 @@
       "name": "PublicProductCardProps.imageAlt",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "string"
     },
@@ -44656,7 +44656,7 @@
       "name": "PublicProductCardProps.price",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44666,7 +44666,7 @@
       "name": "PublicProductCardProps.helperText",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44676,7 +44676,7 @@
       "name": "PublicProductCardProps.helperKind",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "PublicProductCardHelperKind"
     },
@@ -44686,7 +44686,7 @@
       "name": "PublicProductCardProps.pickupNote",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44696,7 +44696,7 @@
       "name": "PublicProductCardProps.inventoryNote",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44706,7 +44706,7 @@
       "name": "PublicProductCardProps.state",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "PublicProductCardState"
     },
@@ -44716,7 +44716,7 @@
       "name": "PublicProductCardProps.stateLabels",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "Partial<Record<PublicProductCardState, string>>"
     },
@@ -44726,7 +44726,7 @@
       "name": "PublicProductCardProps.primaryAction",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44736,7 +44736,7 @@
       "name": "PublicProductCardProps.secondaryAction",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "ReactNode"
     },
@@ -44746,7 +44746,7 @@
       "name": "PublicProductCardProps.metadata",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "PublicProductCardMetaItem[]"
     },
@@ -44756,7 +44756,7 @@
       "name": "PublicProductCardProps.compact",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "boolean"
     },
@@ -44766,7 +44766,7 @@
       "name": "PublicProductCardProps.size",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "GdsCardSize"
     },
@@ -44776,7 +44776,7 @@
       "name": "PublicProductCardProps.density",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "GdsCardDensity"
     },
@@ -44786,7 +44786,7 @@
       "name": "PublicProductCardProps.variant",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "GdsCardVariant"
     },
@@ -44796,7 +44796,7 @@
       "name": "PublicProductCardProps.loading",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "boolean"
     },
@@ -44806,7 +44806,7 @@
       "name": "PublicProductCardProps.disabled",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "boolean"
     },
@@ -44816,7 +44816,7 @@
       "name": "PublicProductCardProps.interactiveMode",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "GdsCardInteractiveMode"
     },
@@ -44826,7 +44826,7 @@
       "name": "PublicProductCardProps.onSurfaceActivate",
       "source": {
         "file": "packages/gds-core/src/PublicProductCard.tsx",
-        "line": 19
+        "line": 20
       },
       "type": "() => void"
     },
@@ -45083,7 +45083,7 @@
       "name": "ReferenceLinkGridProps.items",
       "source": {
         "file": "packages/gds-core/src/ReferenceLinkGrid.tsx",
-        "line": 18
+        "line": 19
       },
       "type": "ReferenceLinkGridItem[]"
     },
@@ -45093,7 +45093,7 @@
       "name": "ReferenceLinkGridProps.columns",
       "source": {
         "file": "packages/gds-core/src/ReferenceLinkGrid.tsx",
-        "line": 18
+        "line": 19
       },
       "type": "2 | 3 | 4"
     },
@@ -45213,7 +45213,7 @@
       "name": "ReportingSectionProps.title",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45223,7 +45223,7 @@
       "name": "ReportingSectionProps.description",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45233,7 +45233,7 @@
       "name": "ReportingSectionProps.state",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReportingSectionState"
     },
@@ -45243,7 +45243,7 @@
       "name": "ReportingSectionProps.periodControl",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45253,7 +45253,7 @@
       "name": "ReportingSectionProps.evidence",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45263,7 +45263,7 @@
       "name": "ReportingSectionProps.metrics",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45273,7 +45273,7 @@
       "name": "ReportingSectionProps.chart",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45283,7 +45283,7 @@
       "name": "ReportingSectionProps.table",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45293,7 +45293,7 @@
       "name": "ReportingSectionProps.action",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45303,7 +45303,7 @@
       "name": "ReportingSectionProps.stateMessage",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45313,7 +45313,7 @@
       "name": "ReportingSectionProps.retryAction",
       "source": {
         "file": "packages/gds-core/src/ReportingSection.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "ReactNode"
     },
@@ -45739,7 +45739,7 @@
       "name": "StatsSectionProps.title",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "string"
     },
@@ -45749,7 +45749,7 @@
       "name": "StatsSectionProps.loading",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "boolean"
     },
@@ -45759,7 +45759,7 @@
       "name": "StatsSectionProps.error",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "string | null"
     },
@@ -45769,7 +45769,7 @@
       "name": "StatsSectionProps.belowThreshold",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "boolean"
     },
@@ -45779,7 +45779,7 @@
       "name": "StatsSectionProps.thresholdMessage",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "ReactNode"
     },
@@ -45789,7 +45789,7 @@
       "name": "StatsSectionProps.children",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "ReactNode"
     },
@@ -45799,7 +45799,7 @@
       "name": "StatsSectionProps.placeholder",
       "source": {
         "file": "packages/gds-core/src/StatsSection.tsx",
-        "line": 7
+        "line": 8
       },
       "type": "Omit<PlaceholderPanelProps, 'mode'>"
     },

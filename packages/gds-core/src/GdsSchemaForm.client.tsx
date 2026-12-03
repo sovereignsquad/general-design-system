@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Button, Checkbox, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Button, Checkbox, Group, Paper, Stack, Text } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { FormField } from './FormField';
 import { GdsDateInput } from './GdsDateInput.client';
 import { GdsFormProvider, GdsValidationSummary, type GdsFormOrchestrationEvent, type ValidationIssue, ValidatedFieldMessage, useGdsFormOrchestration } from './GdsForm.client';
 import { StateBlock } from './StateBlock';
 import { UploadDropzone, type UploadDropzoneState } from './UploadDropzone';
+import { GdsTitle } from './GdsExampleScope.client';
 
 function toIsoDateString(date: Date): string {
   const year = date.getFullYear();
@@ -892,7 +893,7 @@ export function GdsSchemaForm<TValues extends Record<string, unknown> = Record<s
   return (
     <GdsFormProvider snapshot={form.snapshot}>
       <Stack gap="md">
-        {schema.title ? <Title order={4}>{schema.title}</Title> : null}
+        {schema.title ? <GdsTitle order={4}>{schema.title}</GdsTitle> : null}
         {schema.description ? <Text size="sm" c="dimmed">{schema.description}</Text> : null}
         <GdsValidationSummary />
         {schema.fields.map((field) => {

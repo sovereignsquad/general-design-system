@@ -1,4 +1,5 @@
-import { Badge, Card, Group, List, Stack, Text, Title } from '@mantine/core';
+import { Badge, Card, Group, List, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Lifecycle status of a design-to-code mapping. */
 export type GdsHandoffStatus = 'approved' | 'experimental' | 'deprecated' | 'missing-mapping' | 'stale-mapping';
@@ -258,7 +259,7 @@ export function GdsDesignHandoffCatalog() {
         <Card key={component.id} withBorder radius="lg" padding="lg">
           <Stack gap="sm">
             <Group justify="space-between" gap="sm" wrap="wrap">
-              <Title order={3}>{component.exportName}</Title>
+              <GdsTitle order={3}>{component.exportName}</GdsTitle>
               <Badge variant="light">{component.status}</Badge>
             </Group>
             <Text c="dimmed">{component.figmaComponent}</Text>

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Badge, Card, Group, Menu, Stack, Text, ThemeIcon, Title, ActionIcon } from '@mantine/core';
+import { Badge, Card, Group, Menu, Stack, Text, ThemeIcon, ActionIcon } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A label/value pair shown in the card's metadata list. */
 export interface ProductCardMetaItem {
@@ -78,7 +79,7 @@ export function ProductCard({
               </ThemeIcon>
             ) : null}
             <Stack gap={4}>
-              <Title order={contract.titleOrder}>{title}</Title>
+              <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
               {description ? (
                 <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
                   {description}

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect, useId } from 'react';
-import { Badge, Box, Button, Card, Group, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Button, Card, Group, Skeleton, Stack, Text } from '@mantine/core';
 import { gdsDevWarnOnce , useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { AccessRecoveryPanel } from './AccessRecoveryPanel';
 import { StateBlock } from './StateBlock';
@@ -17,6 +17,7 @@ import {
   type GdsAccessGateReason,
   type GdsAccessGateState,
 } from './GdsAccessGateRuntime';
+import { GdsTitle } from './GdsExampleScope.client';
 
 export * from './GdsAccessGateRuntime';
 
@@ -184,7 +185,7 @@ export function GdsAccessGate({
         <Group justify="space-between" gap="md" align="flex-start" wrap="wrap">
           <Stack gap={4}>
             <Badge variant="light">{teaserLabel}</Badge>
-            <Title id={headingId} order={3}>{title}</Title>
+            <GdsTitle id={headingId} order={3}>{title}</GdsTitle>
             <Text c="dimmed">{description}</Text>
           </Stack>
           {entitlementLabel ? <Badge variant={unlocked ? 'filled' : 'outline'}>{entitlementLabel}</Badge> : null}

@@ -547,7 +547,7 @@ html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content.gds-
 }
 
 /* A dialog or drawer close button meets the touch-target floor (Mantine draws it at 28px). */
-.gds-overlay-content :is(.mantine-Modal-close, .mantine-Drawer-close) {
+.gds-overlay-close {
   min-width: var(--gds-control-height-md);
   min-height: var(--gds-control-height-md);
 }

@@ -1770,6 +1770,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsTitle",
+    "status": "exempt",
+    "reason": "Typography primitive behind every package heading; renders one level lower at its original size inside GdsExampleScope. Covered by GdsExampleScope.test.tsx."
+  },
+  {
     "name": "GdsToastProvider",
     "status": "exempt",
     "reason": "Provider/context (toast) — non-visual; notification pattern is registered via GdsNotificationProvider."

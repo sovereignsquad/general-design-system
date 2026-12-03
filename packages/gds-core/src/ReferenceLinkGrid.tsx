@@ -1,8 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Anchor, Badge, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Badge, Group, Paper, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** One card in a {@link ReferenceLinkGrid}: a linked title and description with optional badge and meta. */
 export interface ReferenceLinkGridItem {
@@ -34,7 +35,7 @@ export function ReferenceLinkGrid({
           <Stack gap="md" miw={0}>
             <Group justify="space-between" align="flex-start" gap="sm" wrap="wrap">
               <Stack gap={6} maw={540} miw={0}>
-                <Title order={4}>
+                <GdsTitle order={4}>
                   <Anchor
                     href={item.href}
                     underline="never"
@@ -43,7 +44,7 @@ export function ReferenceLinkGrid({
                   >
                     {item.title}
                   </Anchor>
-                </Title>
+                </GdsTitle>
                 <Text size="sm" c="dimmed">
                   {item.description}
                 </Text>

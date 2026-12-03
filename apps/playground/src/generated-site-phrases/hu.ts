@@ -639,7 +639,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Do not render an empty table without the empty state.": "Ne jelenítsen meg üres táblát üres állapot nélkül.",
   "Do not restate the prop list; say what each choice is for.": "Ne állítsa újra a kelléklistát; mondd el, mire valók az egyes választások.",
   "Do not set responsiveFallback to none unless the columns fit a phone screen.": "Ne állítsa a responsiveFallback beállítást none értékre, hacsak az oszlopok nem illeszkednek a telefon képernyőjéhez.",
-  "Do not turn off stickyHeader on a long table.": "Do not turn off stickyHeader on a long table.",
+  "Do not turn off stickyHeader on a long table.": "Ne kapcsolja ki a stickyHeadert hosszú asztalon.",
   "Do not upload private customer data or unsupported file types.": "Ne töltsön fel privát ügyféladatokat vagy nem támogatott fájltípusokat.",
   "Do not use a dialog to show a success message; use a notification.": "Ne használjon párbeszédpanelt a sikerüzenet megjelenítésére; használjon értesítést.",
   "Do not use it for a list of records; use the resource-manager template.": "Ne használja feljegyzések listájához; használja az erőforrás-kezelő sablont.",

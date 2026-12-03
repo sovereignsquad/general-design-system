@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Alert, Badge, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Alert, Badge, Group, Paper, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Data-quality state of an evidence panel; drives the status badge and alert tone. */
 export type EvidencePanelState =
@@ -69,7 +70,7 @@ export function EvidencePanel({
       <Stack gap="md">
         <Group justify="space-between" align="flex-start" gap="sm">
           <Stack gap={4}>
-            <Title order={4}>{title}</Title>
+            <GdsTitle order={4}>{title}</GdsTitle>
             {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           </Stack>
           <Badge variant="light" color={tone.color}>

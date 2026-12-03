@@ -1,9 +1,10 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Group, List, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Group, List, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsIcons } from './icons';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A named variant or state with what it is for. */
 export interface GdsUsageGuidanceItem {
@@ -52,19 +53,19 @@ export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], state
   return (
     <Stack gap="md" data-gds-usage-guidance="">
       <Stack gap={4}>
-        <Title order={headingOrder}>{t('gds.usageGuidance.whenToUse', 'When to use')}</Title>
+        <GdsTitle order={headingOrder}>{t('gds.usageGuidance.whenToUse', 'When to use')}</GdsTitle>
         <Text size="sm">{whenToUse}</Text>
         {whenNotToUse ? <Text size="sm" c="dimmed">{whenNotToUse}</Text> : null}
       </Stack>
       {variants.length > 0 ? (
         <Stack gap={4}>
-          <Title order={headingOrder}>{t('gds.usageGuidance.variants', 'Variants')}</Title>
+          <GdsTitle order={headingOrder}>{t('gds.usageGuidance.variants', 'Variants')}</GdsTitle>
           <ItemList items={variants} />
         </Stack>
       ) : null}
       {states.length > 0 ? (
         <Stack gap={4}>
-          <Title order={headingOrder}>{t('gds.usageGuidance.states', 'States')}</Title>
+          <GdsTitle order={headingOrder}>{t('gds.usageGuidance.states', 'States')}</GdsTitle>
           <ItemList items={states} />
         </Stack>
       ) : null}
@@ -74,7 +75,7 @@ export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], state
             <Stack gap={4}>
               <Group gap="xs">
                 <GdsIcons.Success size="1rem" aria-hidden />
-                <Title order={headingOrder}>{t('gds.usageGuidance.do', 'Do')}</Title>
+                <GdsTitle order={headingOrder}>{t('gds.usageGuidance.do', 'Do')}</GdsTitle>
               </Group>
               <List size="sm" spacing={4}>
                 {dos.map((item, index) => <List.Item key={index}>{item}</List.Item>)}
@@ -85,7 +86,7 @@ export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], state
             <Stack gap={4}>
               <Group gap="xs">
                 <GdsIcons.Close size="1rem" aria-hidden />
-                <Title order={headingOrder}>{t('gds.usageGuidance.dont', "Don't")}</Title>
+                <GdsTitle order={headingOrder}>{t('gds.usageGuidance.dont', "Don't")}</GdsTitle>
               </Group>
               <List size="sm" spacing={4}>
                 {donts.map((item, index) => <List.Item key={index}>{item}</List.Item>)}

@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Divider, Group, Stack, Text, Title } from '@mantine/core';
-import { DiscoveryShell, ThemeToggle } from '@sovereignsquad/gds-core';
+import { Divider, Group, Stack, Text } from '@mantine/core';
+import { DiscoveryShell, ThemeToggle, GdsTitle } from '@sovereignsquad/gds-core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** Props for {@link AppShell}. */
@@ -88,9 +88,9 @@ export function AppShell({
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">
           <Group wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
             <Stack gap={0} style={{ minWidth: 0 }}>
-              <Title order={3} lineClamp={1}>
+              <GdsTitle order={3} lineClamp={1}>
                 {logoText}
-              </Title>
+              </GdsTitle>
               {headerContext ? (
                 <Text size="sm" c="dimmed" lineClamp={1}>
                   {headerContext}

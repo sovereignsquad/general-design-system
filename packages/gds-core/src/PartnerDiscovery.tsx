@@ -3,24 +3,8 @@
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import {
-  Anchor,
-  Badge,
-  Box,
-  Button,
-  Card,
-  Divider,
-  Group,
-  Modal,
-  Paper,
-  SimpleGrid,
-  Stack,
-  Text,
-  TextInput,
-  ThemeIcon,
-  Title,
-  VisuallyHidden,
-} from '@mantine/core';
-import { GdsPageTitle } from './GdsExampleScope.client';
+  Anchor, Badge, Box, Button, Card, Divider, Group, Modal, Paper, SimpleGrid, Stack, Text, TextInput, ThemeIcon, VisuallyHidden } from '@mantine/core';
+import { GdsPageTitle, GdsTitle } from './GdsExampleScope.client';
 import { GdsIcons } from './icons';
 import { StateBlock } from './StateBlock';
 import { filterPartnerPlaces, type PartnerMapViewport, type PartnerDiscoveryFilterState, type PartnerPriceLevel, type PartnerPlaceResult, emitPartnerDiscoveryEvent, type PartnerDiscoveryEventHandler, type PartnerAmenityOption } from './PartnerDiscovery.shared';
@@ -929,7 +913,7 @@ export function PartnerFaqList({ items }: { items: PartnerFaqItem[] }) {
     <Stack gap="md">
       {items.map((item) => (
         <Stack key={item.id} gap={4}>
-          <Title order={3}>{item.question}</Title>
+          <GdsTitle order={3}>{item.question}</GdsTitle>
           <Text>{item.answer}</Text>
         </Stack>
       ))}
@@ -950,7 +934,7 @@ export function PartnerContactBlock({
   return (
     <Paper withBorder radius="md" p="md">
       <Stack gap="xs">
-        <Title order={2}>{title}</Title>
+        <GdsTitle order={2}>{title}</GdsTitle>
         {description ? <Text>{description}</Text> : null}
         {email ? <Anchor href={`mailto:${email}`}>{email}</Anchor> : null}
       </Stack>
@@ -999,7 +983,7 @@ export function PartnerAboutPageSections({
       <GdsPageTitle>{title}</GdsPageTitle>
       {sections.map((section) => (
         <Stack key={section.id} gap="xs">
-          <Title order={2}>{section.title}</Title>
+          <GdsTitle order={2}>{section.title}</GdsTitle>
           <Divider />
           <Text>{section.body}</Text>
         </Stack>

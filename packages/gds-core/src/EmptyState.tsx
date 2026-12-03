@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Stack, Text, Title, Box } from '@mantine/core';
+import { Stack, Text, Box } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link EmptyState}. */
 export interface EmptyStateProps {
@@ -18,7 +19,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
   return (
     <Stack align="center" justify="center" gap="md" py="xl" ta="center">
       {icon && <Box c="dimmed">{icon}</Box>}
-      <Title order={3}>{title}</Title>
+      <GdsTitle order={3}>{title}</GdsTitle>
       <Text c="dimmed" maw={400}>
         {description}
       </Text>

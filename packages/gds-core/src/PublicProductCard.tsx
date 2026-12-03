@@ -1,8 +1,9 @@
 import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement } from 'react';
-import { AspectRatio, Badge, Card, Group, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { AspectRatio, Badge, Card, Group, Skeleton, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardInteractiveMode, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Availability state driving the product card's status badge and action gating. */
 export type PublicProductCardState = 'available' | 'limited' | 'sold-out' | 'preorder';
@@ -177,9 +178,9 @@ export function PublicProductCard({
 
         <Group justify="space-between" align="flex-start" wrap="nowrap" gap="sm">
           <Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
-            <Title order={contract.titleOrder} lineClamp={2}>
+            <GdsTitle order={contract.titleOrder} lineClamp={2}>
               {title}
-            </Title>
+            </GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
                 {description}

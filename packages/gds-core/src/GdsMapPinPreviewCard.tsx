@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { Box, CloseButton, Group, Paper, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { Box, CloseButton, Group, Paper, Skeleton, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import type { GdsGeneratedThumbnailCategory } from './GdsGeneratedThumbnail';
 import { GdsSavedIndicator } from './GdsSavedIndicator';
 import { MeaningBadge } from './MeaningBadge';
 import type { MeaningVariant } from './MeaningBadge';
 import { GdsBadge } from './GdsBadge';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /**
  * Governed pin preview card. Composes GdsGeneratedThumbnail (badges="none"), GdsSavedIndicator,
@@ -128,7 +129,7 @@ export function GdsMapPinPreviewCard({
           ) : null}
 
           <Stack gap={4}>
-            <Title order={3} size="h4">{title}</Title>
+            <GdsTitle order={3} size="h4">{title}</GdsTitle>
             {meta.length > 0 ? (
               <Text size="sm" c="dimmed" data-gds-map-pin-preview-meta>
                 {meta.map((part, index) => (

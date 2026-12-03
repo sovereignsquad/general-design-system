@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { AspectRatio, Badge, Box, Card, Group, Image, Stack, Text, Title } from '@mantine/core';
+import { AspectRatio, Badge, Box, Card, Group, Image, Stack, Text } from '@mantine/core';
 import { ActionBar, type ActionBarProps } from './ActionBar';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** `object-fit` policy for the preview image. */
 export type MediaFit = 'contain' | 'cover';
@@ -103,7 +104,7 @@ export function MediaPreviewCard({
         {caption ? <Text size="xs" c="dimmed">{caption}</Text> : null}
         <Group justify="space-between" align="flex-start" gap="md">
           <Stack gap={4}>
-            {typeof title === 'string' ? <Title order={4}>{title}</Title> : title}
+            {typeof title === 'string' ? <GdsTitle order={4}>{title}</GdsTitle> : title}
             {metadata.length ? (
               <Stack gap={2}>
                 {metadata.map((item, index) => (

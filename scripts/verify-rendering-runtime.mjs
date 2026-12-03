@@ -1,7 +1,7 @@
 // Rendering-quality rules on every reference-site route, at 390px and 1280px, in light and dark:
 //
-// 1. Heading consistency: within one scope (the page, one pattern entry, one dialog) each
-//    heading level renders at one font weight and one font size.
+// 1. Heading consistency: within one scope (the page, one pattern entry, one dialog, one
+//    GdsExampleScope) each heading level renders at one font weight and one font size.
 // 2. Headings read as headings: weight >= 600 or size >= 1.125x the body size.
 // 3. No near-miss overflow: an element that scrolls overflows by more than 8px. A smaller
 //    overflow is a rounding or border artefact that shows a scrollbar for nothing.
@@ -43,6 +43,7 @@ const AUDIT_EXPRESSION = `(() => {
   };
   const body = parseFloat(getComputedStyle(document.body).fontSize) || 16;
   const scopes = new Map();
+  const exampleIndex = new Map();
   for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
     if (!visible(h)) continue;
     const style = getComputedStyle(h);
@@ -51,8 +52,14 @@ const AUDIT_EXPRESSION = `(() => {
     if (weight < ${HEADING_MIN_WEIGHT} && size < body * ${HEADING_MIN_SIZE_RATIO}) {
       out.bodyLike.push(describe(h) + ' is ' + weight + ' at ' + size + 'px, like body text (' + body + 'px)');
     }
-    const scopeEl = h.closest('[id^="entry-"], [role="dialog"]');
-    const key = (scopeEl ? (scopeEl.id || 'dialog') : 'page') + ' ' + h.tagName.toLowerCase();
+    const scopeEl = h.closest('[id^="entry-"], [role="dialog"], [data-gds-example-scope]');
+    let scopeName = 'page';
+    if (scopeEl?.hasAttribute('data-gds-example-scope')) {
+      if (!exampleIndex.has(scopeEl)) exampleIndex.set(scopeEl, exampleIndex.size + 1);
+      const host = scopeEl.closest('[id^="entry-"]');
+      scopeName = 'example ' + exampleIndex.get(scopeEl) + (host ? ' in ' + host.id : '');
+    } else if (scopeEl) scopeName = scopeEl.id || 'dialog';
+    const key = scopeName + ' ' + h.tagName.toLowerCase();
     if (!scopes.has(key)) scopes.set(key, new Set());
     scopes.get(key).add(weight + '/' + size + 'px');
   }

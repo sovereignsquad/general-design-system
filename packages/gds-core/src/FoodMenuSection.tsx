@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { Box, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Box, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { EmptyState } from './EmptyState';
 import { PublicFoodCard } from './PublicFoodCard';
 import type { PublicFoodCardProps } from './PublicFoodCard';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** One menu item: {@link PublicFoodCard} props plus a stable `id`. */
 export type FoodMenuItem = PublicFoodCardProps & { id: string };
@@ -74,7 +75,7 @@ export function FoodMenuSection({
                 {eyebrow}
               </Text>
             ) : null}
-            <Title order={2}>{title}</Title>
+            <GdsTitle order={2}>{title}</GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed" maw={760}>
                 {description}
@@ -93,7 +94,7 @@ export function FoodMenuSection({
           {visibleCategories.map((category) => (
             <Stack key={category.id} gap="md">
               <Stack gap={4}>
-                <Title order={3}>{category.title}</Title>
+                <GdsTitle order={3}>{category.title}</GdsTitle>
                 {category.description ? (
                   <Text size="sm" c="dimmed">
                     {category.description}

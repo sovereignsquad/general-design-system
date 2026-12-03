@@ -2,12 +2,13 @@
 
 import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { ActionIcon, Badge, Box, Card, Group, Stack, Text, Title } from '@mantine/core';
+import { ActionIcon, Badge, Box, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import { GdsVocabulary, getSemanticActionLabel, type SemanticAction } from './vocabulary';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardInteractiveMode, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GDS_LISTING_PICK_BADGE_PADDING_INLINE_PX, GDS_LISTING_PICK_BADGE_PADDING_BLOCK_PX, GDS_LISTING_PICK_BADGE_LINE_HEIGHT_PX, GDS_LISTING_PICK_BADGE_FONT_SIZE_PX, GDS_LISTING_PICK_BADGE_ICON_PX, GDS_LISTING_PICK_BADGE_INSET_PX, GDS_LISTING_TILE_SIZE_PX, MAX_LISTING_CARD_ACTIONS } from './ListingCard.shared';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Aspect ratio for a `ListingCard`'s media slot. */
 export type ListingCardMediaRatio = '1:1' | '4:3' | '16:9';
@@ -488,9 +489,9 @@ export function ListingCard({
       ) : null}
 
       <Stack gap={4}>
-        <Title order={contract.titleOrder} lineClamp={2}>
+        <GdsTitle order={contract.titleOrder} lineClamp={2}>
           {titleContent}
-        </Title>
+        </GdsTitle>
         {description ? (
           <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
             {description}

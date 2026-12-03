@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Alert, Card, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Alert, Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import { ActionBar } from './ActionBar';
 import { DataToolbar } from './DataToolbar';
 import { GdsChart } from './GdsChart';
@@ -7,6 +7,7 @@ import { ListingCard } from './ListingCard';
 import { SectionPanel } from './SectionPanel';
 import { SimpleDataTable } from './SimpleDataTable';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Built-in layout block types the default renderers cover. */
 export type LayoutBlockType = 'hero' | 'stats' | 'cards-grid' | 'table' | 'chart' | 'filter' | 'cta' | 'footer';
@@ -210,7 +211,7 @@ function renderStatsBlock(block: LayoutBlock) {
         <Card key={`${block.id}-${asString(item.label, 'Metric')}`} withBorder>
           <Stack gap={2}>
             <Text size="sm" c="dimmed">{asString(item.label, 'Metric')}</Text>
-            <Title order={4}>{asString(item.value, '-')}</Title>
+            <GdsTitle order={4}>{asString(item.value, '-')}</GdsTitle>
           </Stack>
         </Card>
       ))}

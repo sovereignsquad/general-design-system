@@ -2,9 +2,10 @@
 
 import { useId, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Badge, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { type GdsNotificationStatus, type GdsNotificationSeverity, type GdsNotificationMessage, type GdsNotificationAction, type GdsNotificationLivePolicy, type GdsNotificationPersistence, getGdsNotificationLivePolicy } from './Notifications.shared';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** How a new notification is reconciled against an existing one with the same key. */
 export type GdsNotificationDedupePolicy = 'replace' | 'ignore' | 'append';
@@ -192,7 +193,7 @@ export function BannerNotice({
           </Group>
           {action}
         </Group>
-        <Title order={4}>{title}</Title>
+        <GdsTitle order={4}>{title}</GdsTitle>
         {message ? <Text size="sm" c="dimmed">{message}</Text> : null}
       </Stack>
     </Paper>
@@ -234,7 +235,7 @@ export function NotificationCenterView({
     <Paper withBorder radius="lg" p="md" role="region" aria-label={typeof title === 'string' ? title : 'Notifications'}>
       <Stack gap="md">
         <Group justify="space-between" align="center">
-          <Title order={4}>{title}</Title>
+          <GdsTitle order={4}>{title}</GdsTitle>
           <Button size="xs" variant="subtle" onClick={onClear} disabled={visibleNotifications.length === 0 || !onClear}>
             {t('gds.notifications.clearAll', 'Clear all')}
           </Button>

@@ -1931,7 +1931,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Selected filters": "選択したフィルター",
   "Selected item": "選択した項目",
   "Selected resource": "選択したリソース",
-  "selectedRowIds with onSelectedRowIdsChange controls which rows are selected.": "selectedRowIds with onSelectedRowIdsChange controls which rows are selected.",
+  "selectedRowIds with onSelectedRowIdsChange controls which rows are selected.": "selectedRowIds と onSelectedRowIdsChange は、選択される行を制御します。",
   "Selection": "選択",
   "selection count announced": "選抜数発表",
   "Selects / Combobox": "選択/コンボボックス",

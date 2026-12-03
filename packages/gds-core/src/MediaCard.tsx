@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { ActionIcon, Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import { ActionIcon, Badge, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** An icon action rendered in the media card's action row; `label` is used as the accessible name. */
 export interface MediaCardAction {
@@ -57,7 +58,7 @@ export function MediaCard({
       <Stack gap={contract.gap} mt={contract.gap}>
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
-            <Title order={contract.titleOrder}>{title}</Title>
+            <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
                 {description}

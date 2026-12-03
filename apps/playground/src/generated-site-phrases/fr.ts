@@ -1170,7 +1170,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Loading map": "Chargement de la carte",
   "Loading release notes…": "Chargement des notes de version…",
   "loading replaces the rows with a loading state.": "chargement remplace les lignes par un état de chargement.",
-  "loading replaces the table with a loading state.": "loading replaces the table with a loading state.",
+  "loading replaces the table with a loading state.": "chargement remplace la table par un état de chargement.",
   "Loading resources": "Chargement des ressources",
   "Loading results": "Chargement des résultats",
   "loading shows progress and blocks clicks.": "le chargement montre la progression et bloque les clics.",

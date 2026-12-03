@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { Box, Button, Grid, Title } from '@mantine/core';
+import { Box, Button, Grid } from '@mantine/core';
 import { useMediaQuery, useUncontrolled } from '@mantine/hooks';
 import { useGdsTranslation, type GdsShapeProfile } from '@sovereignsquad/gds-theme';
 import { GdsBulkActionBar, type GdsBulkActionBarProps } from './GdsBulkActionBar';
@@ -12,6 +12,7 @@ import { SectionPanel } from './SectionPanel';
 import { StateBlock } from './StateBlock';
 import { PageTemplateFrame, TemplateStateGate } from './GdsPageTemplateFrame';
 import type { GdsPageTemplateBaseProps } from './GdsPageTemplates';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for the asset-manager template: folder tree, toolbar, bulk actions, table/grid items, upload and detail. */
 export interface GdsAssetManagerTemplateProps extends GdsPageTemplateBaseProps {
@@ -161,9 +162,9 @@ export function GdsWorkspaceInboxTemplate({
             {t('gds.workspaceInboxTemplate.back', 'Back to conversations')}
           </Button>
         ) : null}
-        <Title order={2} size="h4" id={headingId} ref={headingRef} tabIndex={-1}>
+        <GdsTitle order={2} size="h4" id={headingId} ref={headingRef} tabIndex={-1}>
           {title}
-        </Title>
+        </GdsTitle>
         {detailLoading
           ? <StateBlock variant="loading" compact titleOrder={3} title={t('gds.workspaceInboxTemplate.loading', 'Loading conversation')} />
           : hasSelection

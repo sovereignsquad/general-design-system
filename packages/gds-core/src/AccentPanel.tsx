@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Badge, Box, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Group, Paper, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /**
  * Color family for an `AccentPanel`. Decorative only: a tone carries no severity, and the panel
@@ -99,9 +100,9 @@ export function AccentPanel({
         {(title || badge) ? (
           <Group justify="space-between" align="flex-start" gap="sm" wrap="wrap">
             {title ? (
-              <Title order={4} c="inherit">
+              <GdsTitle order={4} c="inherit">
                 {title}
-              </Title>
+              </GdsTitle>
             ) : (
               <Box />
             )}

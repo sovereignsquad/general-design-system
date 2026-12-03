@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Drawer, Group, Modal, Stack, Text, Title } from '@mantine/core';
+import { Drawer, Group, Modal, Stack, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { ActionBar, AsyncSurface, type ActionBarProps } from '@sovereignsquad/gds-core';
+import { ActionBar, AsyncSurface, type ActionBarProps, GdsTitle } from '@sovereignsquad/gds-core';
 import type { OverlayCloseReason } from '@sovereignsquad/gds-core';
 
 /** Governed lifecycle state for admin overlays; mapped onto `AsyncSurface` states. */
@@ -45,7 +45,7 @@ function AdminOverlayContent({
   return (
     <Stack gap="lg">
       <Stack gap={4}>
-        {typeof title === 'string' ? <Title order={3}>{title}</Title> : title}
+        {typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title}
         {description ? (
           typeof description === 'string' ? <Text size="sm" c="dimmed">{description}</Text> : description
         ) : null}

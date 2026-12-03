@@ -4,21 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { GdsAccentContrastMatrix } from './GdsAccentContrastMatrix';
 import { GdsDesignRuleProfilePanel } from './GdsDesignRuleProfilePanel';
 import {
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  Code,
-  Group,
-  NativeSelect,
-  Paper,
-  SimpleGrid,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-  useComputedColorScheme,
-} from '@mantine/core';
+  Badge, Box, Button, Checkbox, Code, Group, NativeSelect, Paper, SimpleGrid, Stack, Text, TextInput, useComputedColorScheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
 import { ActionBar } from './ActionBar';
 import { FormField } from './FormField';
@@ -46,6 +32,7 @@ import {
   type GdsFontLaneId,
   type GdsThemePresetId,
 } from '@sovereignsquad/gds-theme';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Id of a GDS theme preset (re-exported from the theme package). */
 export type ThemePresetId = GdsThemePresetId;
@@ -282,9 +269,9 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
             IQ
           </Box>
           <Stack gap={0}>
-            <Title order={3} style={{ color: athleteGold.textDark }}>
+            <GdsTitle order={3} style={{ color: athleteGold.textDark }}>
               Athlete IQ
-            </Title>
+            </GdsTitle>
             <Text size="sm" fw={700} tt="uppercase" style={{ color: athleteGold.accent, letterSpacing: 0 }}>
               Performance OS
             </Text>
@@ -473,7 +460,7 @@ export function ReferenceThemeExplorer({
             p={{ base: 'xs', sm: 'sm', md: 'lg' }}
           >
             <Stack gap="md">
-              <Title order={4}>{copy.themePresetTitle}</Title>
+              <GdsTitle order={4}>{copy.themePresetTitle}</GdsTitle>
               <Badge variant="light" w="fit-content" maw="100%" data-gds-theme-lab-active>
                 {copy.selected}: {selectionSummary.label}
               </Badge>
@@ -528,7 +515,7 @@ export function ReferenceThemeExplorer({
             p={{ base: 'xs', sm: 'sm', md: 'lg' }}
           >
             <Stack gap="md">
-              <Title order={4}>{copy.brandOptionsTitle}</Title>
+              <GdsTitle order={4}>{copy.brandOptionsTitle}</GdsTitle>
               <FormField label={copy.brandPrimaryColorLabel}>
                 <NativeSelect
                   aria-label={copy.brandPrimaryColorLabel}
@@ -562,7 +549,7 @@ export function ReferenceThemeExplorer({
             p={{ base: 'xs', sm: 'sm', md: 'lg' }}
           >
             <Stack gap="md" role="status" aria-live="polite">
-              <Title order={4}>{copy.currentSelectionTitle}</Title>
+              <GdsTitle order={4}>{copy.currentSelectionTitle}</GdsTitle>
               <Badge variant="light" w="fit-content" maw="100%" data-gds-theme-lab-active>
                 {copy.selected}: {selectionSummary.label}
               </Badge>

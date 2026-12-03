@@ -1,7 +1,7 @@
 import type { AriaRole, ElementType, ReactElement, ReactNode } from 'react';
-import { Text, Title } from '@mantine/core';
+import { Text } from '@mantine/core';
 import type { TitleProps } from '@mantine/core';
-import { GdsPageTitle } from './GdsExampleScope.client';
+import { GdsPageTitle, GdsTitle } from './GdsExampleScope.client';
 
 const TextRole = Text as unknown as (props: Record<string, unknown>) => ReactElement;
 
@@ -35,27 +35,27 @@ export function PageTitle({ children, id, className, role, order }: GdsTitleRole
     );
   }
   return (
-    <Title id={id} className={className} role={role} order={order} size="h1" lh={1.1}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h1" lh={1.1}>
       {children}
-    </Title>
+    </GdsTitle>
   );
 }
 
 /** Section-level heading rendered at `h2` visual size; defaults to a semantic `<h2>`. Use beneath {@link PageTitle}. */
 export function SectionTitle({ children, id, className, role, order = 2 }: GdsTitleRoleProps) {
   return (
-    <Title id={id} className={className} role={role} order={order} size="h2" lh={1.2}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h2" lh={1.2}>
       {children}
-    </Title>
+    </GdsTitle>
   );
 }
 
 /** Card or subsection heading rendered at `h4` visual size; defaults to a semantic `<h3>`. */
 export function CardTitle({ children, id, className, role, order = 3 }: GdsTitleRoleProps) {
   return (
-    <Title id={id} className={className} role={role} order={order} size="h4" lh={1.25}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h4" lh={1.25}>
       {children}
-    </Title>
+    </GdsTitle>
   );
 }
 

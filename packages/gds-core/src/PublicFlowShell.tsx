@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Badge, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Group, Paper, Stack, Text } from '@mantine/core';
 import type { ActionBarProps } from './ActionBar';
 import { ActionBar } from './ActionBar';
 import { EmptyState } from './EmptyState';
 import { StateBlock } from './StateBlock';
 import type { SemanticActionId } from './vocabulary';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Status of a public flow stage, driving its badge tone and body fallbacks. */
 export type PublicFlowStageStatus = 'idle' | 'loading' | 'ready' | 'error' | 'complete';
@@ -151,7 +152,7 @@ export function PublicFlowShell({
               </Text>
             ) : null}
             <Group gap="sm" wrap="wrap">
-              <Title order={2}>{stage.title}</Title>
+              <GdsTitle order={2}>{stage.title}</GdsTitle>
               <Badge variant="light" color={tone.color}>
                 {tone.label}
               </Badge>

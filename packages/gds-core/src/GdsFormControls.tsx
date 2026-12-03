@@ -2,8 +2,9 @@
 
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Box, Button, Group, Progress, SegmentedControl, Slider, Stack, Text, Title } from '@mantine/core';
+import { Box, Button, Group, Progress, SegmentedControl, Slider, Stack, Text } from '@mantine/core';
 import { FormField } from './FormField';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A single option in a {@link GdsSegmentedControl}. */
 export interface GdsSegmentedControlOption<T extends string = string> {
@@ -234,7 +235,7 @@ export function GdsWizardStepper({
         })}
       </Group>
       <Stack gap={4}>
-        <Title order={4}>{current.title}</Title>
+        <GdsTitle order={4}>{current.title}</GdsTitle>
         {current.description ? <Text size="sm" c="dimmed">{current.description}</Text> : null}
         {current.optional ? <Text size="xs" c="dimmed">Optional step</Text> : null}
       </Stack>

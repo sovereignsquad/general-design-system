@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Badge, Card, Stack, Text, Title } from '@mantine/core';
+import { Badge, Card, Stack, Text } from '@mantine/core';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link PlaceholderPanel}. */
 export interface PlaceholderPanelProps {
@@ -42,7 +43,7 @@ export function PlaceholderPanel({
           </Badge>
         ) : null}
         <Stack gap="xs">
-          <Title order={4}>{title}</Title>
+          <GdsTitle order={4}>{title}</GdsTitle>
           <Text c="dimmed">{description}</Text>
         </Stack>
         {footer ? <Text size="sm">{footer}</Text> : null}

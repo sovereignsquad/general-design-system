@@ -181,52 +181,24 @@
       },
       {
         "corpus": "site",
-        "locale": "es",
-        "total": 2458,
-        "untranslated": 2,
-        "rate": 0.08
-      },
-      {
-        "corpus": "site",
-        "locale": "it",
-        "total": 2458,
-        "untranslated": 2,
-        "rate": 0.08
-      },
-      {
-        "corpus": "site",
         "locale": "ar",
         "total": 2458,
-        "untranslated": 1,
-        "rate": 0.04
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "es",
+        "total": 2458,
+        "untranslated": 0,
+        "rate": 0
       },
       {
         "corpus": "site",
         "locale": "fr",
         "total": 2458,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "hu",
-        "total": 2458,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "ja",
-        "total": 2458,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "ru",
-        "total": 2458,
-        "untranslated": 1,
-        "rate": 0.04
+        "untranslated": 0,
+        "rate": 0
       },
       {
         "corpus": "site",
@@ -237,7 +209,35 @@
       },
       {
         "corpus": "site",
+        "locale": "hu",
+        "total": 2458,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "it",
+        "total": 2458,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "ja",
+        "total": 2458,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
         "locale": "ko",
+        "total": 2458,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "ru",
         "total": 2458,
         "untranslated": 0,
         "rate": 0

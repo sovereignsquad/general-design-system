@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Badge, Box, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Group, Paper, Stack, Text } from '@mantine/core';
 import { resolveGdsChartTokenColor } from './chart-colors';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Data/availability state of the chart panel. */
 export type ChartTokenPanelState =
@@ -79,7 +80,7 @@ export function ChartTokenPanel({
       <Stack gap="md">
         <Group justify="space-between" align="flex-start" gap="sm">
           <Stack gap={4}>
-            <Title order={4}>{title}</Title>
+            <GdsTitle order={4}>{title}</GdsTitle>
             {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           </Stack>
           {state !== 'ready' ? (

@@ -2,7 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Alert, Badge, Box, Card, Container, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { Alert, Badge, Box, Card, Container, Divider, Group, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link AuthShell}. */
 export interface AuthShellProps {
@@ -155,7 +156,7 @@ export function AuthShell({
                     {intent.replace('-', ' ')}
                   </Badge>
                 </Group>
-                <Title order={2}>{title}</Title>
+                <GdsTitle order={2}>{title}</GdsTitle>
                 {description ? (
                   <Text c="dimmed" size="sm">
                     {description}

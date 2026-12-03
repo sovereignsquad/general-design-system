@@ -1,10 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Box, Group, Paper, SimpleGrid, Skeleton, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { Box, Group, Paper, SimpleGrid, Skeleton, Stack, Text, ThemeIcon } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { EmptyState } from './EmptyState';
 import { GdsIcons } from './icons';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A single feature entry rendered as a card within a `FeatureBand`. */
 export interface FeatureBandItem {
@@ -121,7 +122,7 @@ export function FeatureBand({
                 </Group>
               )}
               <Stack gap="xs">
-                <Title order={4}>{item.title}</Title>
+                <GdsTitle order={4}>{item.title}</GdsTitle>
                 {item.description ? <Text c="dimmed">{item.description}</Text> : null}
                 {item.meta ? (
                   <Text size="sm" c="dimmed">

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Anchor, Box, Divider, Grid, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Box, Divider, Grid, Group, Paper, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Layout preset controlling the relative column widths of the brand footer. */
 export type PublicBrandFooterLayoutVariant = 'default' | 'immersive-media' | 'balanced-quote';
@@ -78,7 +79,7 @@ export function PublicBrandFooter({
           ) : null}
           <Grid.Col span={{ base: 12, md: primarySpan }}>
             <Stack gap={compact ? 'xs' : 'sm'} className={classNames?.primary}>
-              {brandTitle ? <Title order={4}>{brandTitle}</Title> : null}
+              {brandTitle ? <GdsTitle order={4}>{brandTitle}</GdsTitle> : null}
               {description ? <Text c="dimmed">{description}</Text> : null}
               {actions ? <Box>{actions}</Box> : null}
               {links.length > 0 ? (

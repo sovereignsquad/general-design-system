@@ -2,9 +2,10 @@
 
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Anchor, Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Badge, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Visual variant of an editorial card: standard, featured, or a base GDS card variant. */
 export type EditorialCardVariant = 'standard' | 'featured' | GdsCardVariant;
@@ -146,9 +147,9 @@ export function EditorialCard({
                 {eyebrow}
               </Text>
             ) : null}
-            <Title order={contract.titleOrder} className={classNames?.title}>
+            <GdsTitle order={contract.titleOrder} className={classNames?.title}>
               {title}
-            </Title>
+            </GdsTitle>
           </Stack>
           {badge ? (
             typeof badge === 'string' ? (

@@ -1,13 +1,11 @@
 import type { ReactNode } from 'react';
-import { ActionIcon, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import {
-  ActionBar,
+import { ActionIcon, Group, Paper, SimpleGrid, Stack, Text } from '@mantine/core';
+import { ActionBar,
   AsyncSurface,
   GdsIcons,
   MediaPreviewCard,
   type ActionBarProps,
-  type MediaPreviewMetadata,
-} from '@sovereignsquad/gds-core';
+  type MediaPreviewMetadata, GdsTitle } from '@sovereignsquad/gds-core';
 
 /** Governed lifecycle state for the resource manager; mapped onto `AsyncSurface` states. */
 export type AdminResourceState = 'loading' | 'ready' | 'empty' | 'error' | 'filtered' | 'permission-limited';
@@ -65,7 +63,7 @@ export function AdminResourceToolbar({ title, description, actionBar, filters }:
   return (
     <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
       <Stack gap={4}>
-        {title ? (typeof title === 'string' ? <Title order={3}>{title}</Title> : title) : null}
+        {title ? (typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title) : null}
         {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
         {filters}
       </Stack>
@@ -179,7 +177,7 @@ export function AdminResourceEmptyState({
           <GdsIcons.Inbox size="1.2rem" />
         </ActionIcon>
         <Stack gap={4} align="center" ta="center">
-          <Title order={3}>{title}</Title>
+          <GdsTitle order={3}>{title}</GdsTitle>
           <Text c="dimmed">{description}</Text>
         </Stack>
         {action}

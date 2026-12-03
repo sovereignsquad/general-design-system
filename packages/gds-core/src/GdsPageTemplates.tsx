@@ -1,7 +1,7 @@
 'use client';
 
 import type { Key, ReactNode } from 'react';
-import { Badge, Box, Button, Card, Divider, Group, List, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Button, Card, Divider, Group, List, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsGrid, GdsStack } from './LayoutPrimitives';
 import { MetricCard, type MetricCardProps } from './MetricCard';
@@ -10,6 +10,7 @@ import { SimpleDataTable, type SimpleTableColumn } from './SimpleDataTable';
 import { StateBlock } from './StateBlock';
 import { stateTitle, stateDescription, renderActions, PageTemplateFrame, TemplateStateGate, type GdsTemplateTranslate } from './GdsPageTemplateFrame';
 import { type GdsPageTemplateState, templateConfigs } from './GdsPageTemplates.shared';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A button/action rendered in a page template's header or state region. */
 export interface GdsPageTemplateAction {
@@ -443,7 +444,7 @@ export function GdsEmptyStateTemplate({
       <Card withBorder radius="lg" padding="xl">
         <Stack align="center" gap="lg" ta="center">
           {illustration}
-          <Title order={2}>{title}</Title>
+          <GdsTitle order={2}>{title}</GdsTitle>
           {description ? <Text c="dimmed" maw={560}>{description}</Text> : null}
           {renderActions(actions)}
         </Stack>
@@ -460,7 +461,7 @@ export function GdsPageTemplateCatalog() {
         <Card key={template.id} withBorder radius="lg" padding="lg">
           <Stack gap="sm">
             <Group justify="space-between" gap="sm" wrap="wrap">
-              <Title order={3}>{template.title}</Title>
+              <GdsTitle order={3}>{template.title}</GdsTitle>
               <Badge variant="light">{template.id}</Badge>
             </Group>
             <Text c="dimmed">{template.description}</Text>

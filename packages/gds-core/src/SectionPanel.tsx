@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Box, Divider, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Box, Divider, Group, Paper, Stack, Text } from '@mantine/core';
 import type { SurfacePresentationProps } from './SurfacePresentation';
 import { resolveSurfacePresentationStyles } from './SurfacePresentation';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Visual tone of a section panel, setting its background emphasis. */
 export type SectionPanelTone = 'default' | 'supporting' | 'warning' | 'critical';
@@ -90,7 +91,7 @@ export function SectionPanel({
                       {eyebrow}
                     </Text>
                   ) : null}
-                  {title ? <Title order={titleOrder}>{title}</Title> : null}
+                  {title ? <GdsTitle order={titleOrder}>{title}</GdsTitle> : null}
                   {description ? (
                     <Text size="sm" c="dimmed">
                       {description}

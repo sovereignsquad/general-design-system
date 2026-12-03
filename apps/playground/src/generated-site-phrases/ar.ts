@@ -737,7 +737,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Error page template": "قالب صفحة الخطأ",
   "error recovery": "استرداد الخطأ",
   "error shows the message instead of the rows.": "يظهر الخطأ الرسالة بدلاً من الصفوف.",
-  "error shows the message instead of the table.": "error shows the message instead of the table.",
+  "error shows the message instead of the table.": "خطأ يظهر الرسالة بدلا من الجدول.",
   "error shows the message under the field and marks it invalid.": "يظهر الخطأ الرسالة الموجودة أسفل الحقل ويضع عليها علامة غير صالحة.",
   "Error states must keep the next action visible and accessible.": "يجب أن تبقي حالات الخطأ الإجراء التالي مرئيًا ويمكن الوصول إليه.",
   "Errors": "أخطاء",

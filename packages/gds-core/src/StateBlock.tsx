@@ -2,12 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Loader, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { Loader, Stack, Text, ThemeIcon } from '@mantine/core';
 import { GdsIcons } from './icons';
 import {
   resolveSurfacePresentationStyles,
   type SurfacePresentationProps,
 } from './SurfacePresentation';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** The non-ready surface state a {@link StateBlock} represents. */
 export type StateBlockVariant =
@@ -96,7 +97,7 @@ export function StateBlock({
         {icon ?? config.icon}
       </ThemeIcon>
       <Stack gap={6} align={headingAlign}>
-        <Title order={titleOrder ?? (compact ? 4 : 3)}>{title}</Title>
+        <GdsTitle order={titleOrder ?? (compact ? 4 : 3)}>{title}</GdsTitle>
         {description ? (
           <Text c="dimmed" maw={compact ? undefined : 480}>
             {description}

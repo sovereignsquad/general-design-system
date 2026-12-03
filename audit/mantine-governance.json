@@ -865,6 +865,7 @@
         "packages/gds-core/src/GdsMap.client.tsx",
         "packages/gds-core/src/MapPanel.tsx",
         "packages/gds-theme/src/axes.ts",
+        "packages/gds-theme/src/length.ts",
         "packages/gds-theme/styles.css"
       ]
     },

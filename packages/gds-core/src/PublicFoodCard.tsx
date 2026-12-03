@@ -1,8 +1,9 @@
 import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement } from 'react';
-import { AspectRatio, Badge, Card, Group, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { AspectRatio, Badge, Card, Group, Skeleton, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Availability state of a food item; drives the status badge and whether the primary action is disabled. */
 export type FoodCardAvailabilityState = 'available' | 'preorder' | 'limited' | 'sold-out' | 'coming-soon';
@@ -190,9 +191,9 @@ export function PublicFoodCard({
 
         <Group justify="space-between" align="flex-start" gap="sm" wrap="nowrap">
           <Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
-            <Title order={contract.titleOrder} lineClamp={2}>
+            <GdsTitle order={contract.titleOrder} lineClamp={2}>
               {title}
-            </Title>
+            </GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
                 {description}

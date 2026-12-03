@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import { Badge, Card, Group, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link AccessSummary}. */
 export interface AccessSummaryProps {
@@ -33,7 +34,7 @@ export function AccessSummary({ title, roles, scope, blocked = false, state, own
     <Card withBorder radius="lg" padding="lg">
       <Stack gap="sm">
         <Group justify="space-between" align="center">
-          <Title order={4}>{title}</Title>
+          <GdsTitle order={4}>{title}</GdsTitle>
           <Badge color={meta.color} variant="light">
             {meta.label}
           </Badge>

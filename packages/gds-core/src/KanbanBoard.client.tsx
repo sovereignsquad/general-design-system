@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { ActionIcon, Badge, Box, Group, Menu, Paper, ScrollArea, Stack, Text, Title } from '@mantine/core';
+import { ActionIcon, Badge, Box, Group, Menu, Paper, ScrollArea, Stack, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { MantineBreakpoint } from '@mantine/core';
@@ -22,6 +22,7 @@ import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-
 import { CSS } from '@dnd-kit/utilities';
 import { GdsIcon } from './icons';
 import { gdsBreakpointByAlias } from './breakpoints';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** A single card on the kanban board. */
 export interface KanbanItem {
@@ -37,7 +38,7 @@ export interface KanbanItem {
 export interface KanbanColumnData<TItem extends KanbanItem = KanbanItem> {
   id: string;
   /**
-   * Column heading. A plain string renders as a governed `<Title>`; a
+   * Column heading. A plain string renders as a governed `<GdsTitle>`; a
    * `ReactNode` (icon + label, a colored dot, a custom count pill, …) renders
    * verbatim. When `title` is not a plain string, set `ariaLabel` so move-menu
    * targets and drag announcements still have a meaningful accessible name.
@@ -401,7 +402,7 @@ export function KanbanColumn<
                 <ColumnDisclosureGlyph collapsed={resolvedCollapsed} />
               </ActionIcon>
             ) : null}
-            <Title order={4}>{column.title}</Title>
+            <GdsTitle order={4}>{column.title}</GdsTitle>
           </Group>
           <Badge variant="light">{count}</Badge>
         </Group>
@@ -683,7 +684,7 @@ export function KanbanBoard<
 
   const board = (
     <Stack gap="md" role="region" aria-label={regionLabel} data-gds-kanban-orientation={resolvedOrientation}>
-      {title ? typeof title === 'string' ? <Title order={3}>{title}</Title> : title : null}
+      {title ? typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title : null}
       {resolvedOrientation === 'stacked' ? (
         <Stack gap="lg">{columnList(undefined)}</Stack>
       ) : (

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Group, Paper, Stack, Text } from '@mantine/core';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /**
  * State of a reporting section: `ready` shows content; `loading`/`empty`/`error`/
@@ -78,7 +79,7 @@ export function ReportingSection({
       <Stack gap="lg">
         <Group justify="space-between" align="flex-start" gap="md">
           <Stack gap={4}>
-            <Title order={3}>{title}</Title>
+            <GdsTitle order={3}>{title}</GdsTitle>
             {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           </Stack>
           {action}

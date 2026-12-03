@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Card, Group, Progress, Stack, Text, Title } from '@mantine/core';
+import { Card, Group, Progress, Stack, Text } from '@mantine/core';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link ProgressCard}. */
 export interface ProgressCardProps {
@@ -36,7 +37,7 @@ export function ProgressCard({
             <Text size="sm" c="dimmed" fw={600}>
               {label}
             </Text>
-            <Title order={3}>{value}</Title>
+            <GdsTitle order={3}>{value}</GdsTitle>
           </Stack>
           {action}
         </Group>

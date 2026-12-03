@@ -1374,7 +1374,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "No results": "Нет результатов",
   "No results found": "Результаты не найдены",
   "No rows available": "Нет доступных строк",
-  "No rows shows an empty state in place of the table.": "No rows shows an empty state in place of the table.",
+  "No rows shows an empty state in place of the table.": "При отсутствии строк вместо таблицы отображается пустое состояние.",
   "No rows shows emptyTitle and emptyDescription (translated defaults when omitted).": "Ни в одной строке не отображаются пустые названия и пустые описания (если они опущены, значения по умолчанию переводятся).",
   "No selection — the clearable control returns null, not an empty string.": "Нет выбора — очищаемый элемент управления возвращает значение NULL, а не пустую строку.",
   "No settings available": "Нет доступных настроек",

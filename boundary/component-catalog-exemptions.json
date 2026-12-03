@@ -140,6 +140,7 @@
     "GdsDocumentTitle": "Renders nothing: sets document.title for DocsPageShell inside a DocsShell with documentTitleSuffix; covered by DocsShell.test.tsx.",
     "GdsDocumentTitleProvider": "Context provider for GdsDocumentTitle's site-name suffix; rendered by DocsShell, not a catalog pattern.",
     "GdsExampleScope": "Context provider with no output of its own: wraps every catalog example, so page shells inside an example use h2 and leave document.title alone; covered by GdsExampleScope.test.tsx.",
+    "GdsTitle": "Typography primitive behind every package heading; renders one level lower at its original size inside GdsExampleScope. Covered by GdsExampleScope.test.tsx.",
     "GdsPageTitle": "The h1 (h2 inside GdsExampleScope) that DocsPageShell, PageHeader, ArticleShell, EditorialHero, BrowseSurface and PartnerDiscovery render as their title, as do PageTitle and the admin PageHeader and WorkspaceHeader; covered by GdsExampleScope.test.tsx."
   }
 }

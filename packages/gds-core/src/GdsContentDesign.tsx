@@ -1,5 +1,6 @@
-import { Badge, Card, Group, List, Stack, Text, Title } from '@mantine/core';
+import { Badge, Card, Group, List, Stack, Text } from '@mantine/core';
 import { createGdsTextExpansionFixture } from './GdsI18nRuntime.shared';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Severity/intent lane a content pattern or message belongs to. */
 export type GdsMessageSeverity = 'info' | 'success' | 'warning' | 'error' | 'destructive' | 'empty' | 'permission';
@@ -379,7 +380,7 @@ export function GdsContentPatternCatalog() {
         <Card key={pattern.id} withBorder radius="lg" padding="lg">
           <Stack gap="sm">
             <Group justify="space-between" gap="sm" wrap="wrap">
-              <Title order={3}>{pattern.title}</Title>
+              <GdsTitle order={3}>{pattern.title}</GdsTitle>
               <Badge variant="light">{pattern.severity}</Badge>
             </Group>
             <Text c="dimmed">{pattern.intent}</Text>

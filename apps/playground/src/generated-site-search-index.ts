@@ -3537,6 +3537,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsTitle",
+    "title": "GdsTitle",
+    "href": "/components#component-GdsTitle",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsToastProvider",
     "title": "GdsToastProvider",
     "href": "/components#component-GdsToastProvider",

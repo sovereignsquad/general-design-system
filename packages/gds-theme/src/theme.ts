@@ -155,8 +155,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     // Dialog titles are headings: they render as <h2>, so they carry heading weight rather than
     // the body weight Mantine gives them.
     Modal: {
-      // GDS-owned hook for the opaque overlay surface rule in styles.css.
-      classNames: { content: 'gds-overlay-content' },
+      // GDS-owned hooks for the opaque overlay surface and close-button rules in styles.css.
+      classNames: { content: 'gds-overlay-content', close: 'gds-overlay-close' },
       defaultProps: {
         radius: 'var(--gds-radius-modal)',
       },
@@ -165,8 +165,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
     },
     Drawer: {
-      // GDS-owned hook for the opaque overlay surface rule in styles.css.
-      classNames: { content: 'gds-overlay-content' },
+      // GDS-owned hooks for the opaque overlay surface and close-button rules in styles.css.
+      classNames: { content: 'gds-overlay-content', close: 'gds-overlay-close' },
       defaultProps: {
         radius: 'var(--gds-radius-drawer)',
       },

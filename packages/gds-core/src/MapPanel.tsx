@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { AspectRatio, Box, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { AspectRatio, Box, Group, Paper, Stack, Text } from '@mantine/core';
 import type { ActionBarProps } from './ActionBar';
 import { ActionBar } from './ActionBar';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for the `MapPanel` component. */
 export interface MapPanelProps {
@@ -92,7 +93,7 @@ export function MapPanel({
       <Stack gap="md">
         <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
           <Stack gap={4}>
-            <Title order={3}>{title}</Title>
+            <GdsTitle order={3}>{title}</GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed">
                 {description}

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Badge, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Group, Paper, Stack, Text } from '@mantine/core';
 import { EmptyState } from './EmptyState';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Lifecycle state of a `PlaybackSurface`, driving the status badge and rendered body. */
 export type PlaybackSurfaceState = 'loading' | 'ready' | 'playing' | 'empty' | 'error' | 'degraded';
@@ -87,7 +88,7 @@ export function PlaybackSurface({
         {(title || statusMessage || controls) ? (
           <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
             <Stack gap={4}>
-              {title ? <Title order={3}>{title}</Title> : null}
+              {title ? <GdsTitle order={3}>{title}</GdsTitle> : null}
               {statusMessage ? (
                 <Text size="sm" c="dimmed">
                   {statusMessage}

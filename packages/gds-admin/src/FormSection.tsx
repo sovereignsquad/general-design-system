@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Box, Title, Text, Stack, Divider } from '@mantine/core';
+import { Box, Text, Stack, Divider } from '@mantine/core';
+import { GdsTitle } from '@sovereignsquad/gds-core';
 
 /** Props for {@link FormSection}. */
 export interface FormSectionProps {
@@ -18,7 +19,7 @@ export function FormSection({ title, description, children, withDivider = true }
   return (
     <Box mb="xl">
       <Box mb="md">
-        <Title order={4}>{title}</Title>
+        <GdsTitle order={4}>{title}</GdsTitle>
         {description && <Text c="dimmed" size="sm">{description}</Text>}
       </Box>
       <Stack gap="md">

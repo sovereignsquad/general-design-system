@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Stack, Title } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { PlaceholderPanel, type PlaceholderPanelProps } from './PlaceholderPanel';
 import { StateBlock } from './StateBlock';
+import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link StatsSection}. */
 export interface StatsSectionProps {
@@ -54,7 +55,7 @@ export function StatsSection({
 
   return (
     <Stack gap="md">
-      <Title order={3}>{title}</Title>
+      <GdsTitle order={3}>{title}</GdsTitle>
       {content}
     </Stack>
   );
