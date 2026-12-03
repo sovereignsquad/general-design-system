@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The issue-board audit reads issues over REST (#1053)
+
+- `audit:board` and `audit:board:strict` list open issues through the REST issues endpoint, leaving pull requests out. They used `gh issue list`, which goes through GraphQL; where GraphQL is refused, the non-strict audit inside `verify:release` warned and skipped itself.
+
 ### No catalog page opens a dialog on arrival (#1052)
 
 - The Filter drawer example on `/patterns/access` opens from an "Open filters" button and closes on Apply, Reset and Escape. Before, the drawer opened as soon as the page loaded, covered the right of the page and took focus from the `#entry-…` target a link arrived at.

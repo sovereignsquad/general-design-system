@@ -117,7 +117,7 @@ never clears a field.
 | Command | What it does | Auth |
 | --- | --- | --- |
 | `npm run board:labels` | Idempotently provisions the label taxonomy (colors + descriptions) from the config SSOT | default `GITHUB_TOKEN` (`issues: write`) |
-| `npm run audit:board` | Reports each open issue's column; **warns and skips** if `gh` is unavailable | default `GITHUB_TOKEN` (`issues: read`) |
+| `npm run audit:board` | Reports each open issue's column, read through the REST issues endpoint (`gh api`, no GraphQL); **warns and skips** if `gh` or the API is unavailable | default `GITHUB_TOKEN` (`issues: read`) |
 | `npm run audit:board:strict` | Same audit, **fails hard** on any open issue missing/duplicating a status label — used for release sign-off | default `GITHUB_TOKEN` |
 | `npm run board:sync-release` | Closes each `GDS_RELEASE_DELIVERED_ISSUES` issue ("Done") and strips its status label | default `GITHUB_TOKEN` (`issues: write`) |
 | `node scripts/sync-project-board.mjs [--dry-run] [--issue N]` | Mirrors issues into Project 11; `--dry-run` reports without writing | board App installation token (Organization projects: read and write) |

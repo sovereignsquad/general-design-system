@@ -12,9 +12,10 @@
 // A CLOSED issue is "Done" by being closed, so closed issues are not required
 // to carry any status label and are not audited here.
 //
-// Reads issues with the GitHub CLI authenticated by the ambient GITHUB_TOKEN —
-// listing issues and their labels needs only default `issues: read`, NOT a
-// Projects v2 PAT. This is the simplification over the retired board sync.
+// Reads issues through the REST endpoint (`gh api repos/{owner}/{repo}/issues`)
+// with the ambient GITHUB_TOKEN; `issues: read` is enough. The REST listing
+// includes pull requests, which are dropped. `gh issue list` is not used: it
+// goes through GraphQL, which some environments refuse.
 //
 // Non-strict by default (`npm run audit:board`): if `gh` is unavailable or the
 // API can't be reached, it warns and exits 0 so it never blocks a release on a
@@ -43,14 +44,41 @@ function warnAndExitNonStrict(message) {
   process.exit(0);
 }
 
+export function classifyOpenIssues(issues) {
+  const rows = issues
+    .filter((issue) => !issue.pull_request)
+    .map((issue) => {
+      const labelNames = (issue.labels ?? []).map((label) => (typeof label === 'string' ? label : label.name));
+      const statuses = labelNames.filter((name) => name.startsWith('status:'));
+      return { number: issue.number, title: issue.title, statuses };
+    });
+  return {
+    rows,
+    missing: rows.filter((row) => row.statuses.length === 0),
+    ambiguous: rows.filter((row) => row.statuses.length > 1),
+    unknown: rows.filter((row) => row.statuses.some((name) => !statusSet.has(name))),
+  };
+}
+
+function fetchOpenIssues() {
+  const output = gh([
+    'api',
+    '--paginate',
+    `repos/${OWNER}/${REPO}/issues?state=open&per_page=100`,
+    '--jq',
+    '.[] | {number, title, pull_request: (.pull_request != null), labels: [.labels[].name]}',
+  ]);
+  return output
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line));
+}
+
 function main() {
   let openIssues;
   try {
-    openIssues = JSON.parse(
-      gh(['issue', 'list', '--repo', `${OWNER}/${REPO}`, '--state', 'open', '--limit', '1000', '--json', 'number,title,labels']),
-    );
-  } catch (error) {
-    const message = String(error?.stderr ?? error?.message ?? error);
+    openIssues = fetchOpenIssues();
+  } catch (error) {    const message = String(error?.stderr ?? error?.message ?? error);
     if (!strict) {
       warnAndExitNonStrict(message);
       return;
@@ -61,15 +89,7 @@ function main() {
     process.exit(1);
   }
 
-  const rows = openIssues.map((issue) => {
-    const labelNames = (issue.labels ?? []).map((label) => label.name);
-    const statuses = labelNames.filter((name) => name.startsWith('status:'));
-    return { number: issue.number, title: issue.title, statuses };
-  });
-
-  const missing = rows.filter((row) => row.statuses.length === 0);
-  const ambiguous = rows.filter((row) => row.statuses.length > 1);
-  const unknown = rows.filter((row) => row.statuses.some((name) => !statusSet.has(name)));
+  const { rows, missing, ambiguous, unknown } = classifyOpenIssues(openIssues);
 
   console.log(`repo: ${OWNER}/${REPO}`);
   console.log(`open issues: ${rows.length}`);
@@ -100,4 +120,6 @@ function main() {
   }
 }
 
-main();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
