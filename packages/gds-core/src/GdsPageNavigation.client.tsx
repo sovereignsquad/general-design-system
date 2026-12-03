@@ -160,7 +160,7 @@ export function GdsBackToTop({ label }: GdsBackToTopProps) {
   return (
     <Box
       data-gds-back-to-top=""
-      style={{ position: 'fixed', zIndex: gdsZIndexToken.app, insetBlockEnd: 'var(--mantine-spacing-md)', insetInlineEnd: 'var(--mantine-spacing-md)' }}
+      style={{ position: 'fixed', zIndex: gdsZIndexToken.app, insetBlockEnd: 'var(--gds-space-md)', insetInlineEnd: 'var(--gds-space-md)' }}
     >
       <Button variant="default" size="md" mih="var(--gds-control-height-md)" onClick={backToTop}>
         {label ?? t('gds.backToTop.label', 'Back to top')}
