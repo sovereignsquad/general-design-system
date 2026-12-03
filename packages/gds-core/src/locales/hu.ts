@@ -466,4 +466,6 @@ export const hu = {
   'gds.simpleDataTable.errorTitle': "Nem sikerült betölteni az adatokat",
   'gds.simpleDataTable.loadingTitle': "Adatok betöltése",
   'gds.simpleDataTable.loadingDescription': "Kérjük, várjon, amíg a megosztott adatkészlet elkészül.",
+  'gds.pageContents.label': "Ezen az oldalon",
+  'gds.backToTop.label': "Vissza az elejére",
 };

@@ -1179,6 +1179,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '  const [filtersOpen, setFiltersOpen] = useState(true);',
       once: true,
       requiresBuild: ['playground'],
+    }, {
+      id: 'site-navigation-detects-back-to-top-leaving-focus-behind',
+      claim: 'Detects Back to top that scrolls up without moving focus to the page title (#1051)',
+      file: 'packages/gds-core/src/GdsPageNavigation.client.tsx',
+      find: '      title.focus({ preventScroll: true });',
+      replace: '      void title;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],
   },
   {

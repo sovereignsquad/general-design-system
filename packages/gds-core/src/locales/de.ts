@@ -466,4 +466,6 @@ export const de = {
   'gds.simpleDataTable.errorTitle': "Daten können nicht geladen werden",
   'gds.simpleDataTable.loadingTitle': "Daten werden geladen",
   'gds.simpleDataTable.loadingDescription': "Bitte warten Sie, während der freigegebene Datensatz vorbereitet wird.",
+  'gds.pageContents.label': "Auf dieser Seite",
+  'gds.backToTop.label': "Zurück nach oben",
 };

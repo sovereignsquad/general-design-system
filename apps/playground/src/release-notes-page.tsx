@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, DocsPageShell, GdsReleaseNotes, GdsStack, MetadataText, StateBlock, type GdsRelease } from '@sovereignsquad/gds-core';
+import { Button, DocsPageShell, GdsBackToTop, GdsReleaseNotes, GdsStack, MetadataText, StateBlock, type GdsRelease } from '@sovereignsquad/gds-core';
 import { releaseGroups } from './generated-release-notes';
 
 const ISSUES_URL = 'https://github.com/sovereignsquad/general-design-system/issues/';
@@ -39,6 +39,7 @@ export function ReleaseNotesPage() {
           {`${releaseGroups.reduce((sum, group) => sum + group.count, 0)} entries across ${releaseGroups.length} groups: ${releaseGroups.map((group) => `${groupLabel(group.id)} (${group.count})`).join(', ')}.`}
         </MetadataText>
         <GdsReleaseNotes releases={releases} issueHref={(issue) => `${ISSUES_URL}${issue}`} indexLabel="Versions on this page" />
+        <GdsBackToTop />
         {failed ? (
           <StateBlock variant="error" title="Release notes did not load" description={`The ${groupLabel(failed)} releases could not be loaded. Reload the page to try again.`} />
         ) : null}

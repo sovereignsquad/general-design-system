@@ -79,8 +79,8 @@ describe('playground pattern registry', () => {
     renderWithGds(<PatternFamilyPage family="public" />);
 
     expect(screen.getAllByText('Public, Editorial, & Docs').length).toBeGreaterThan(0);
-    expect(screen.getByText('Public Shells')).toBeTruthy();
-    expect(screen.getByText('Editorial Hero')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Public Shells' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Editorial Hero' })).toBeTruthy();
     expect(screen.getAllByRole('heading').length).toBeGreaterThan(4);
   });
 
@@ -107,7 +107,7 @@ describe('playground pattern registry', () => {
       expect(screen.getAllByRole('heading', { level: 1 }).length).toBeGreaterThan(0);
       expect(screen.getAllByRole('heading').length).toBeGreaterThan(3);
       expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
-      expect(screen.getByText('How to use this family')).toBeTruthy();
+      expect(screen.getByRole('heading', { name: 'How to use this family' })).toBeTruthy();
       expect(screen.getByText('Live runtime proof')).toBeTruthy();
       unmount();
     }
@@ -120,8 +120,8 @@ describe('playground pattern registry', () => {
     renderWithGds(<ComponentsIndexPage />);
     expect(screen.getAllByRole('heading').length).toBeGreaterThan(3);
     expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
-    expect(screen.getByText('Jump to section')).toBeTruthy();
-    expect(screen.getByText('Buttons')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Jump to section' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Buttons' })).toBeTruthy();
 
     const { unmount } = renderWithGds(<SystemsPage />);
     expect(screen.getAllByRole('heading').length).toBeGreaterThan(3);

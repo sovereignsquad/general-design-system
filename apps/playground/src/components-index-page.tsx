@@ -53,7 +53,7 @@ export function ComponentsIndexPage() {
   }, []);
 
   return (
-    <DocsPageShell
+    <DocsPageShell pageNavigation
       title="Components — the complete element list"
       lead={`Every public component the packages export, derived from the same census the release gates read — ${gdsComponentIndex.length} components: ${registered} with a canonical catalog home, ${exempt} reviewed helpers that compose into them. A hand-maintained list hides its first omission; this one cannot omit.`}
     >

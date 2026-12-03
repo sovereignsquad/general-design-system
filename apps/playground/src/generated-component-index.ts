@@ -786,6 +786,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Sub-part of GdsAssetManager — asset preview cell, not a standalone catalog pattern."
   },
   {
+    "name": "GdsBackToTop",
+    "status": "registered",
+    "home": {
+      "id": "docs-page-shell",
+      "family": "public",
+      "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsBadge",
     "status": "registered",
     "home": {
@@ -1453,6 +1463,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsOverflowFrame",
     "status": "exempt",
     "reason": "Layout primitive (overflow frame) — composed into registered patterns."
+  },
+  {
+    "name": "GdsPageContents",
+    "status": "registered",
+    "home": {
+      "id": "docs-page-shell",
+      "family": "public",
+      "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsPageTemplateCatalog",

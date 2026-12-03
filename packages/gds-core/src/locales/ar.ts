@@ -466,4 +466,6 @@ export const ar = {
   'gds.simpleDataTable.errorTitle': "غير قادر على تحميل البيانات",
   'gds.simpleDataTable.loadingTitle': "جارٍ تحميل البيانات",
   'gds.simpleDataTable.loadingDescription': "يرجى الانتظار حتى يتم إعداد مجموعة البيانات المشتركة.",
+  'gds.pageContents.label': "في هذه الصفحة",
+  'gds.backToTop.label': "العودة إلى الأعلى",
 };

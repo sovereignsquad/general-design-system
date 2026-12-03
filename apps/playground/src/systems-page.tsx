@@ -6,7 +6,7 @@ import { FamilyEntryBrowser } from './pattern-pages';
 export function SystemsPage() {
   const systemsFamilyEntries = getFamilyEntries('systems');
   return (
-    <DocsPageShell
+    <DocsPageShell pageNavigation
       title="Systems"
       lead="The capabilities that make GDS more than a component list — each one documentation with live proofs, governed end to end, and available to any consumer of the packages."
     >

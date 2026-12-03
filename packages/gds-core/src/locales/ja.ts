@@ -466,4 +466,6 @@ export const ja = {
   'gds.simpleDataTable.errorTitle': "データをロードできません",
   'gds.simpleDataTable.loadingTitle': "データのロード中",
   'gds.simpleDataTable.loadingDescription': "共有データセットが準備されるまでお待ちください。",
+  'gds.pageContents.label': "このページでは",
+  'gds.backToTop.label': "トップに戻る",
 };

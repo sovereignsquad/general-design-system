@@ -54,14 +54,14 @@ describe('playground overview page', () => {
     renderWithGds(<CoveragePage />);
     expect(screen.getByRole('heading', { name: 'Coverage Matrix' })).toBeTruthy();
     expect(screen.getByText('Pattern parity status')).toBeTruthy();
-    expect(screen.getByText('Accessibility evidence')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Accessibility evidence' })).toBeTruthy();
   });
 
   it('renders API reference, maturity, and product-owner use-case routes', () => {
     const { unmount } = renderWithGds(<ApiReferencePage />);
     expect(screen.getByRole('heading', { name: 'API Reference' })).toBeTruthy();
     expect(screen.getByText('Published package contracts')).toBeTruthy();
-    expect(screen.getByText('Accessibility evidence contract')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Accessibility evidence contract' })).toBeTruthy();
     expect(screen.getAllByText('@sovereignsquad/gds-core').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Import from').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Defined in').length).toBeGreaterThan(0);

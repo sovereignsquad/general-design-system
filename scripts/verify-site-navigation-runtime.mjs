@@ -12,6 +12,9 @@
 // - search: Ctrl+K opens site search, and each query in SEARCH_EXPECTATIONS returns the expected
 //   destination among its first three results; Enter on a result lands on it.
 // - headings: every route renders exactly one h1.
+// - page navigation: on a phone, /install's section list starts collapsed, opens, and its link
+//   lands below the header; Back to top appears after the first screen, is at least 44px tall,
+//   returns to the top and focuses the h1.
 
 import {
   createCdpClient,
@@ -361,6 +364,62 @@ try {
     if (top === null) return `${href}: target missing`;
     return top >= -2 && top <= 200 ? null : `${href}: target sits ${top}px from the bottom of the header (negative is under it)`;
   });
+
+  // ── Page navigation on a phone ─────────────────────────────────────────────
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await open(client, '/install');
+  await wait(800);
+  await journey('on a phone, the section list opens and its link lands below the header', async () => {
+    const state = await evaluate(client, `(() => {
+      const details = document.querySelector('nav[data-gds-page-contents] details');
+      if (!details) return { found: false };
+      const wasOpen = details.open;
+      details.querySelector('summary').click();
+      return { found: true, wasOpen, links: details.querySelectorAll('a').length };
+    })()`);
+    if (!state.found) return '/install renders no section list';
+    if (state.wasOpen) return 'the section list starts open on a phone';
+    if (state.links < 2) return `the section list has ${state.links} link(s)`;
+    await wait(300);
+    const href = await evaluate(client, `(() => {
+      const links = document.querySelectorAll('nav[data-gds-page-contents] a');
+      const a = links[1];
+      a.click();
+      return a.getAttribute('href');
+    })()`);
+    await wait(800);
+    const id = decodeURIComponent(href.slice(href.indexOf('#') + 1));
+    const top = await evaluate(client, `(() => {
+      const el = document.getElementById(${JSON.stringify(id)});
+      const header = document.querySelector('header');
+      return el ? Math.round(el.getBoundingClientRect().top - (header ? header.getBoundingClientRect().bottom : 0)) + 0 : null;
+    })()`);
+    if (top === null) return `${href}: target missing`;
+    return top >= -2 && top <= 200 ? null : `${href}: target sits ${top}px from the bottom of the header`;
+  });
+  await journey('on a phone, Back to top returns to the top and focuses the h1', async () => {
+    await evaluate(client, 'window.scrollTo(0, window.innerHeight * 3)');
+    await wait(500);
+    const button = await evaluate(client, `(() => {
+      const button = document.querySelector('[data-gds-back-to-top] button');
+      return button ? Math.round(button.getBoundingClientRect().height) : null;
+    })()`);
+    if (button === null) return 'no Back to top button after scrolling three screens';
+    if (button < 44) return `Back to top is ${button}px tall, under the 44px target floor`;
+    await evaluate(client, `document.querySelector('[data-gds-back-to-top] button').click()`);
+    const state = await evaluate(client, `new Promise((resolve) => {
+      const deadline = Date.now() + 3000;
+      const poll = () => {
+        const y = Math.round(window.scrollY);
+        if (y === 0 || Date.now() > deadline) resolve({ y, focus: document.activeElement?.tagName ?? null });
+        else setTimeout(poll, 50);
+      };
+      poll();
+    })`);
+    if (state.y !== 0) return `the page stayed at ${state.y}px`;
+    return state.focus === 'H1' ? null : `focus is on ${state.focus}, not the h1`;
+  });
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
   // ── Search ─────────────────────────────────────────────────────────────────
   await open(client, '/');

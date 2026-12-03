@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { Anchor, Button, Container, Group, Stack, Text } from '@mantine/core';
+import { Anchor, Box, Button, Container, Group, Stack, Text } from '@mantine/core';
 import { GdsPageTitle } from './GdsExampleScope.client';
 import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsBreadcrumbs, type GdsBreadcrumbItem } from './GdsBreadcrumbs';
 import { GdsDocumentTitle } from './GdsDocumentTitle.client';
+import { GdsBackToTop, GdsPageContents } from './GdsPageNavigation.client';
 
 /** Breadcrumb item for the docs shell; alias of {@link GdsBreadcrumbItem}. */
 export type BreadcrumbItem = GdsBreadcrumbItem;
@@ -35,6 +36,13 @@ export interface DocsPageShellProps {
   sideRail?: ReactNode;
   /** "Next" link rendered at the foot of the article. */
   footerNext?: { label: string; href: string };
+  /**
+   * Adds a section list built from the article's section headings (`GdsPageContents`): a
+   * collapsed disclosure under the title block below the `lg` breakpoint, and an open list at the
+   * top of the side rail from `lg` up. Also adds a "Back to top" button once the reader scrolls
+   * past the first screen (`GdsBackToTop`). For long pages. Defaults to `false`.
+   */
+  pageNavigation?: boolean;
   children: ReactNode;
 }
 
@@ -55,10 +63,12 @@ export function DocsPageShell({
   actions,
   sideRail,
   footerNext,
+  pageNavigation = false,
   children,
 }: DocsPageShellProps) {
+  const rail = pageNavigation ? <><GdsPageContents collapsible={false} />{sideRail}</> : sideRail;
   return (
-    <Container fluid py="xl" px={{ base: 'md', md: 'lg', lg: 'xl' }} w="100%" maw="100%">
+    <Container fluid py="xl" px={{ base: 'md', md: 'lg', lg: 'xl' }} w="100%" maw="100%" data-gds-docs-page="">
       <GdsDocumentTitle title={title} />
       <Group align="flex-start" gap="xl" wrap="nowrap">
         <Stack component="article" gap="lg" flex={1} miw={0}>
@@ -84,6 +94,7 @@ export function DocsPageShell({
               />
             ) : null}
           </Stack>
+          {pageNavigation ? <Box hiddenFrom="lg"><GdsPageContents /></Box> : null}
           <Stack gap="md">{children}</Stack>
           {footerNext ? (
             <Anchor href={footerNext.href} fw={600}>
@@ -91,12 +102,13 @@ export function DocsPageShell({
             </Anchor>
           ) : null}
         </Stack>
-        {sideRail ? (
+        {rail ? (
           <Stack visibleFrom="lg" gap="md" w={240}>
-            {sideRail}
+            {rail}
           </Stack>
         ) : null}
       </Group>
+      {pageNavigation ? <GdsBackToTop /> : null}
     </Container>
   );
 }

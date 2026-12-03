@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Long pages list their sections and offer a way back to the top (#1051)
+
+- New `GdsPageContents` (gds-core): a section list for a page, built from the enclosing `article`'s section headings, the highest heading level below `h1` it contains (headings inside a `GdsExampleScope` are skipped, and a heading without an id gets one), or from passed `items`. By default it is a disclosure that starts collapsed; `collapsible={false}` makes it an open list for a side rail. It re-reads the headings when the article's content changes, so a filter that hides sections also drops their links, and renders nothing for fewer than two sections. `collectGdsPageSections` is the heading reader behind it.
+- New `GdsBackToTop` (gds-core): a fixed "Back to top" button, shown once the reader scrolls past the first screen. It scrolls to the top, instantly under `prefers-reduced-motion`, and moves focus to the page's `h1`.
+- `DocsPageShell` takes `pageNavigation` to add both: the section list as a collapsed disclosure under the title block below the `lg` breakpoint, and as an open list at the top of the side rail from `lg` up, so it never pushes the article down after the page renders. The reference site uses it on Install, API, Coverage Matrix, Components, Systems and every catalog family page, and the release notes page adds `GdsBackToTop` beside its version index. The labels are the new `gds.pageContents.label` and `gds.backToTop.label` messages in every core locale pack.
+
 ### Accessibility evidence says what was tested; counts, release notes and theme guidance agree (#1054)
 
 - No screen-reader testing has been recorded, and the evidence now says so. Every VoiceOver (iOS, macOS) and NVDA (Windows) row is `not-tested` with no date; before, each of the 139 entries claimed all three as verified on 2026-07-01, a date stamped by the registry, not taken from a test. The entry-level evidence names the automated release checks it rests on and is dated from the current release in `CHANGELOG.md`, through the new `releaseDate` site fact. `ACCESSIBILITY_EVIDENCE.md`, `docs/ACCESSIBILITY_PER_COMPONENT.md` and `VPAT_CONFORMANCE.md` say the same.

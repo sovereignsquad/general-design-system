@@ -466,4 +466,6 @@ export const ko = {
   'gds.simpleDataTable.errorTitle': "데이터를 로드할 수 없습니다.",
   'gds.simpleDataTable.loadingTitle': "데이터 로드 중",
   'gds.simpleDataTable.loadingDescription': "공유 데이터세트가 준비되는 동안 잠시 기다려 주세요.",
+  'gds.pageContents.label': "이 페이지에서",
+  'gds.backToTop.label': "맨 위로 돌아가기",
 };

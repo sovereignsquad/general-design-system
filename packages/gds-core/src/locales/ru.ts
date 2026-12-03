@@ -466,4 +466,6 @@ export const ru = {
   'gds.simpleDataTable.errorTitle': "Невозможно загрузить данные",
   'gds.simpleDataTable.loadingTitle': "Загрузка данных",
   'gds.simpleDataTable.loadingDescription': "Подождите, пока будет подготовлен общий набор данных.",
+  'gds.pageContents.label': "На этой странице",
+  'gds.backToTop.label': "Вернуться наверх",
 };

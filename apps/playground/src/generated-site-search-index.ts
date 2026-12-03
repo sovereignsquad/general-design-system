@@ -850,7 +850,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Docs Page Shell",
     "href": "/patterns/public#entry-docs-page-shell",
     "group": "Patterns",
-    "description": "Docs surfaces may add breadcrumbs, next-step links, and code-treatment slots without redefining readability.",
+    "description": "Docs surfaces may add breadcrumbs, next-step links, a section list, a back-to-top button and code-treatment slots without redefining readability.",
     "keywords": [
       "Public Shells & Docs"
     ]
@@ -2488,6 +2488,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsBackToTop",
+    "title": "GdsBackToTop",
+    "href": "/patterns/public#entry-docs-page-shell",
+    "group": "Components",
+    "description": "Docs Page Shell · Public Shells & Docs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsBadge",
     "title": "GdsBadge",
     "href": "/systems#entry-badges",
@@ -3212,6 +3220,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsOverflowFrame",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPageContents",
+    "title": "GdsPageContents",
+    "href": "/patterns/public#entry-docs-page-shell",
+    "group": "Components",
+    "description": "Docs Page Shell · Public Shells & Docs",
     "keywords": []
   },
   {

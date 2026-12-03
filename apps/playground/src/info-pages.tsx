@@ -840,7 +840,7 @@ export function CoveragePage() {
   }));
 
   return (
-    <DocsPageShell
+    <DocsPageShell pageNavigation
       title="Coverage Matrix"
       eyebrow="Pattern parity status"
       lead="Which documented components and patterns this site renders live, and which are still pending. Every status here is derived from what the catalog actually renders, not recorded by hand."
@@ -923,7 +923,7 @@ export function ApiReferencePage() {
   const publicCount = rows.length;
 
   return (
-    <DocsPageShell title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
+    <DocsPageShell pageNavigation title={i18n.title} eyebrow={i18n.eyebrow} lead={i18n.lead}>
       <SiteTourLauncher
         tourId="gds-api"
         steps={[
@@ -1133,7 +1133,7 @@ export function InstallPage() {
   const copy = getSiteCopy(installCopy, locale);
 
   return (
-    <DocsPageShell
+    <DocsPageShell pageNavigation
       title={copy.title}
       eyebrow={copy.eyebrow}
       lead={copy.lead}

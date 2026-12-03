@@ -466,4 +466,6 @@ export const zh = {
   'gds.simpleDataTable.errorTitle': "无法加载数据",
   'gds.simpleDataTable.loadingTitle': "加载数据",
   'gds.simpleDataTable.loadingDescription': "正在准备共享数据集，请稍候。",
+  'gds.pageContents.label': "在此页面上",
+  'gds.backToTop.label': "返回顶部",
 };

@@ -522,9 +522,9 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'public',
     section: 'Public Shells & Docs',
-    summary: 'Docs surfaces may add breadcrumbs, next-step links, and code-treatment slots without redefining readability.',
+    summary: 'Docs surfaces may add breadcrumbs, next-step links, a section list, a back-to-top button and code-treatment slots without redefining readability.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'DocsPageShell, GdsBreadcrumbs',
+    sourceComponent: 'DocsPageShell, GdsBreadcrumbs, GdsPageContents, GdsBackToTop',
   },
   {
     id: 'docs-shell',

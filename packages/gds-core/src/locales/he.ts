@@ -466,4 +466,6 @@ export const he = {
   'gds.simpleDataTable.errorTitle': "לא ניתן לטעון נתונים",
   'gds.simpleDataTable.loadingTitle': "טוען נתונים",
   'gds.simpleDataTable.loadingDescription': "המתן בזמן שמערך הנתונים המשותף מוכן.",
+  'gds.pageContents.label': "בעמוד הזה",
+  'gds.backToTop.label': "חזרה למעלה",
 };
