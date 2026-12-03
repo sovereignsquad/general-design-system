@@ -42,6 +42,7 @@ import {
   StatsSection,
   GdsLayoutTemplatePreview,
   useGdsBrowseSelection,
+  GdsExampleScope,
 } from '@sovereignsquad/gds-core';
 import { targetGdsVersion } from './site-copy';
 import type { AsyncSurfaceState } from '@sovereignsquad/gds-core';
@@ -472,22 +473,24 @@ export function LayoutsPage() {
         title="Detail profile shell"
         description="Drawer and page detail experiences should share one consistent hero, section stack, and related-items rhythm."
       >
-        <DetailProfileShell
-          hero={<PageHeader title="Universal SSO" description="OAuth/OIDC provider rollout detail surface" />}
-          actions={<ActionBar primary={{ action: 'edit', size: 'sm' }} secondary={[{ action: 'refer', size: 'sm' }]} />}
-          sections={[
-            <SectionPanel key="overview" title="Overview" description="Shared detail-shell content blocks.">
-              <BodyText>Use the same detail contract across page and drawer modes instead of growing product-local profile panels.</BodyText>
-            </SectionPanel>,
-            <AccessSummary
-              key="access"
-              title="Access summary"
-              roles={['platform-ui', 'maintainers']}
-              scope="Public adopters"
-              description="The detail shell can mix profile sections with access/readiness information without inventing a second layout contract."
-            />,
-          ]}
-        />
+        <GdsExampleScope>
+          <DetailProfileShell
+            hero={<PageHeader title="Universal SSO" description="OAuth/OIDC provider rollout detail surface" />}
+            actions={<ActionBar primary={{ action: 'edit', size: 'sm' }} secondary={[{ action: 'refer', size: 'sm' }]} />}
+            sections={[
+              <SectionPanel key="overview" title="Overview" description="Shared detail-shell content blocks.">
+                <BodyText>Use the same detail contract across page and drawer modes instead of growing product-local profile panels.</BodyText>
+              </SectionPanel>,
+              <AccessSummary
+                key="access"
+                title="Access summary"
+                roles={['platform-ui', 'maintainers']}
+                scope="Public adopters"
+                description="The detail shell can mix profile sections with access/readiness information without inventing a second layout contract."
+              />,
+            ]}
+          />
+        </GdsExampleScope>
       </ReferenceSection>
 
       <ReferenceSection

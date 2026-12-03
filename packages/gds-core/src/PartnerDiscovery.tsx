@@ -20,6 +20,7 @@ import {
   Title,
   VisuallyHidden,
 } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 import { GdsIcons } from './icons';
 import { StateBlock } from './StateBlock';
 import { filterPartnerPlaces, type PartnerMapViewport, type PartnerDiscoveryFilterState, type PartnerPriceLevel, type PartnerPlaceResult, emitPartnerDiscoveryEvent, type PartnerDiscoveryEventHandler, type PartnerAmenityOption } from './PartnerDiscovery.shared';
@@ -693,7 +694,7 @@ export function PartnerPlaceDetailTemplate({
         <Group gap={6}><GdsIcons.Back size="1rem" aria-hidden />{labels.back}</Group>
       </Anchor>
       <Stack gap="xs" align="center" ta="center">
-        <Title order={1}>{place.title}</Title>
+        <GdsPageTitle>{place.title}</GdsPageTitle>
         {place.address ? <Text>{place.address}</Text> : null}
         {place.phone ? <Anchor href={`tel:${place.phone.replace(/[^\d+]/g, '')}`}>{place.phone}</Anchor> : null}
       </Stack>
@@ -903,7 +904,7 @@ export function PartnerListIndex({
 }) {
   return (
     <Stack gap="md">
-      <Title order={1}>{title}</Title>
+      <GdsPageTitle>{title}</GdsPageTitle>
       {items.length ? items.map((item) => item.href ? (
         <Anchor key={item.id} href={item.href} fw={700} {...safeExternalProps(item)}>
           <Group component="span" gap={4} wrap="nowrap">
@@ -975,7 +976,7 @@ export function PartnerSubmissionEntry({
     <Paper withBorder radius="md" p="lg">
       <Stack gap="md">
         <Stack gap={4}>
-          <Title order={1}>{title}</Title>
+          <GdsPageTitle>{title}</GdsPageTitle>
           {description ? <Text c="dimmed">{description}</Text> : null}
         </Stack>
         {error ? <StateBlock variant="error" title="Submission failed" description={error} compact /> : null}
@@ -995,7 +996,7 @@ export function PartnerAboutPageSections({
 }) {
   return (
     <Stack gap="xl">
-      <Title order={1}>{title}</Title>
+      <GdsPageTitle>{title}</GdsPageTitle>
       {sections.map((section) => (
         <Stack key={section.id} gap="xs">
           <Title order={2}>{section.title}</Title>

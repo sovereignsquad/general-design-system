@@ -138,6 +138,8 @@
     "GdsInlineLink": "Inline text-link atom (governed Anchor) \u2014 composed into registered patterns and reference pages, not itself a catalog pattern; the typography-atom precedent.",
     "GdsRouteScroll": "Renders nothing: applies scroll position on route changes (top on a new page, the #id target, the saved position on Back) for the docs shell; its behaviour is checked by verify:site-navigation-runtime.",
     "GdsDocumentTitle": "Renders nothing: sets document.title for DocsPageShell inside a DocsShell with documentTitleSuffix; covered by DocsShell.test.tsx.",
-    "GdsDocumentTitleProvider": "Context provider for GdsDocumentTitle's site-name suffix; rendered by DocsShell, not a catalog pattern."
+    "GdsDocumentTitleProvider": "Context provider for GdsDocumentTitle's site-name suffix; rendered by DocsShell, not a catalog pattern.",
+    "GdsExampleScope": "Context provider with no output of its own: wraps every catalog example, so page shells inside an example use h2 and leave document.title alone; covered by GdsExampleScope.test.tsx.",
+    "GdsPageTitle": "The h1 (h2 inside GdsExampleScope) that DocsPageShell, PageHeader, ArticleShell, EditorialHero, BrowseSurface and PartnerDiscovery render as their title, as do PageTitle and the admin PageHeader and WorkspaceHeader; covered by GdsExampleScope.test.tsx."
   }
 }

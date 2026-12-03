@@ -98,6 +98,17 @@ export const GDS_TILE_FAILURE_THRESHOLD = 4;
 /** Bounded auto-retry delays (ms), jittered ±25% at use. Two attempts, then only manual retry. */
 export const GDS_TILE_RETRY_DELAYS_MS = [4000, 12000];
 
+// The pin's box in px; fitBounds pads by it so a pin on the bounds edge is drawn whole.
+const PIN_ICON_PX = 30;
+
+/** The smallest bounds holding every marker, for `fitBounds`; `undefined` with no markers. */
+export function getGdsMarkerBounds(markers: Array<Pick<GdsMapMarker, 'position'>>): GdsLatLngBounds | undefined {
+  if (markers.length === 0) return undefined;
+  const lats = markers.map((marker) => marker.position.lat);
+  const lngs = markers.map((marker) => marker.position.lng);
+  return { north: Math.max(...lats), south: Math.min(...lats), east: Math.max(...lngs), west: Math.min(...lngs) };
+}
+
 const DEFAULT_VIEWPORT: GdsMapViewport = { center: { lat: 51.505, lng: -0.09 }, zoom: 13 };
 
 /**
@@ -238,7 +249,7 @@ export function GdsMap({
             className: 'gds-map-pin',
             // Glyph is aria-hidden; the marker's accessible name carries the meaning.
             html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1, 0 1px 2px rgba(0,0,0,0.2)));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${accentVar}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="var(--gds-text-on-inverse, var(--mantine-color-white, #ffffff))"/></svg>`,
-            iconSize: [30, 30],
+            iconSize: [PIN_ICON_PX, PIN_ICON_PX],
             // Tail tip (12, 21.4 of 24) is the geographic point; anchoring at box centre would
             // offset ~9px north.
             iconAnchor: [15, 27],
@@ -274,8 +285,8 @@ export function GdsMap({
         }
 
         if (fitBounds) {
-          (map as unknown as { fitBounds: (b: [[number, number], [number, number]]) => void })
-            .fitBounds([[fitBounds.south, fitBounds.west], [fitBounds.north, fitBounds.east]]);
+          (map as unknown as { fitBounds: (b: [[number, number], [number, number]], o: { padding: [number, number] }) => void })
+            .fitBounds([[fitBounds.south, fitBounds.west], [fitBounds.north, fitBounds.east]], { padding: [PIN_ICON_PX, PIN_ICON_PX] });
         }
 
         // Leaflet measures the container once at init and lays tiles out against that

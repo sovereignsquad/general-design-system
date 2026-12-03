@@ -2,7 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Badge, Box, Button, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Badge, Box, Button, Group, Paper, SimpleGrid, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 import { GdsRemovableTag } from './GdsRemovableTag';
 import { DataToolbar, type DataToolbarProps } from './DataToolbar';
 import { StateBlock } from './StateBlock';
@@ -123,7 +124,7 @@ export function BrowseSurface({
                   {eyebrow}
                 </Text>
               ) : null}
-              <Title order={1}>{title}</Title>
+              <GdsPageTitle>{title}</GdsPageTitle>
               {description ? (
                 <Text size="lg" c="dimmed">
                   {description}

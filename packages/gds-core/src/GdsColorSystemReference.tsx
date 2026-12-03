@@ -1,4 +1,6 @@
-import { Box, Group, Stack, Text } from '@mantine/core';
+'use client';
+
+import { Box, Group, Stack, Text, useComputedColorScheme } from '@mantine/core';
 import {
   ACCENT_ROLES, DOMINANT_ROLES, SECONDARY_ROLES,
   GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_NAMES,
@@ -14,35 +16,45 @@ import { GdsAccentContrastMatrix } from './GdsAccentContrastMatrix';
 // classUsaDark['--gds-bg-canvas'] against the same base key, never a '-dark'-suffixed one.
 const roleVarName = (role: BrandSemanticRole) => `--gds-${role.replace('.', '-')}`;
 
-function RoleGroup({ title, description, roles, vars }: {
+function Swatch({ value, label }: { value: string | undefined; label: string }) {
+  return (
+    <Stack gap={2} align="center">
+      <Box
+        style={{
+          width: 40,
+          height: 40,
+          background: value,
+          border: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))',
+          borderRadius: 'var(--gds-radius-sm)',
+        }}
+      />
+      <Text size="xs" c="dimmed">{label}</Text>
+      <Text size="xs" c="dimmed" ff="monospace">{value ?? 'unset'}</Text>
+    </Stack>
+  );
+}
+
+function RoleGroup({ title, description, roles, light, dark }: {
   title: string;
   description: string;
   roles: BrandSemanticRole[];
-  vars: Record<string, string>;
+  light: Record<string, string>;
+  dark: Record<string, string>;
 }) {
   return (
     <Stack gap="2xs">
       <Text fw={700}>{title}</Text>
       <Text size="sm">{description}</Text>
       <Group gap="sm" wrap="wrap">
-        {roles.map((role) => {
-          const value = vars[roleVarName(role)];
-          return (
-            <Stack key={role} gap={4} align="center" miw={96}>
-              <Box
-                style={{
-                  width: 40,
-                  height: 40,
-                  background: value,
-                  border: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))',
-                  borderRadius: 'var(--gds-radius-sm)',
-                }}
-              />
-              <Text size="xs" fw={600}>{role}</Text>
-              <Text size="xs" c="dimmed" ff="monospace">{value ?? 'unset'}</Text>
-            </Stack>
-          );
-        })}
+        {roles.map((role) => (
+          <Stack key={role} gap={4} align="center" miw={96} data-gds-color-role={role}>
+            <Text size="xs" fw={600}>{role}</Text>
+            <Group gap="xs" wrap="nowrap" align="flex-start">
+              <Swatch value={light[roleVarName(role)]} label="Light" />
+              <Swatch value={dark[roleVarName(role)]} label="Dark" />
+            </Group>
+          </Stack>
+        ))}
       </Group>
     </Stack>
   );
@@ -57,6 +69,8 @@ function RoleGroup({ title, description, roles, vars }: {
  */
 export function GdsColorSystemReference() {
   const light = getGdsVibeThemeCssVariables('default', 'light');
+  const dark = getGdsVibeThemeCssVariables('default', 'dark');
+  const colorScheme = useComputedColorScheme('light');
   const presetPrimary = resolveGdsVibeTheme('default').primary;
 
   return (
@@ -66,7 +80,7 @@ export function GdsColorSystemReference() {
         <Text size="sm">
           Every BrandSemanticRole belongs to exactly one class, enforced at module load so a
           role added without a classification fails loudly rather than under-counting
-          silently. Swatches shown for the default preset, light scheme.
+          silently. Swatches shown for the default preset, in the light and dark schemes.
         </Text>
       </Stack>
 
@@ -74,19 +88,22 @@ export function GdsColorSystemReference() {
         title="Dominant (~60%)"
         description="Large-surface roles: backgrounds, body text, disabled states. Low-saturation by design so a 60% share reads calm, not loud."
         roles={DOMINANT_ROLES}
-        vars={light}
+        light={light}
+        dark={dark}
       />
       <RoleGroup
         title="Secondary (~30%)"
         description="Brand-chrome roles: moderate-frequency, identity-carrying. Appears often but never as the majority page fill."
         roles={SECONDARY_ROLES}
-        vars={light}
+        light={light}
+        dark={dark}
       />
       <RoleGroup
         title="Accent (~10%)"
         description="Scarce-signal roles: CTAs, status, badges, focus rings. Rare and attention-carrying, never a background fill for a large surface."
         roles={ACCENT_ROLES}
-        vars={light}
+        light={light}
+        dark={dark}
       />
 
       <Stack gap="2xs" data-gds-color-primary-explainer="">
@@ -125,13 +142,13 @@ export function GdsColorSystemReference() {
       </Stack>
 
       <Stack gap="2xs">
-        <Text fw={700}>Live contrast matrix — default preset, light scheme</Text>
+        <Text fw={700}>{`Live contrast matrix — default preset, ${colorScheme} scheme`}</Text>
         <Text size="sm">
           Every accent x shade x mode combination, with its measured ratio and required
           threshold. Computed by evaluateGdsAccentContrast() — the same function
-          verify:accent-contrast runs.
+          verify:accent-contrast runs. It follows the colour scheme the page is in.
         </Text>
-        <GdsAccentContrastMatrix preset="default" colorScheme="light" />
+        <GdsAccentContrastMatrix preset="default" colorScheme={colorScheme} />
       </Stack>
     </Stack>
   );

@@ -302,6 +302,7 @@ function PlaygroundContent() {
       />
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}
+        compactBrand={<InlineEmphasis>GDS</InlineEmphasis>}
         primaryNavigation={primaryNavigation}
         secondaryNavigation={secondaryNavigation}
         headerContext={headerContext}

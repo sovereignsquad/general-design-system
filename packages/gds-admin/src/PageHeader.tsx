@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { ActionIcon, Breadcrumbs, Group, Menu, Title, Text, Box, Stack } from '@mantine/core';
-import { GdsIcons } from '@sovereignsquad/gds-core';
+import { ActionIcon, Breadcrumbs, Group, Menu, Text, Box, Stack } from '@mantine/core';
+import { GdsIcons, GdsPageTitle } from '@sovereignsquad/gds-core';
 
 /** A single item in the {@link PageHeader} overflow ("More actions") menu. */
 export interface PageHeaderOverflowAction {
@@ -76,7 +76,7 @@ export function PageHeader({
               {eyebrow}
             </Text>
           ) : null}
-          <Title order={1} style={{ overflowWrap: 'break-word' }}>{title}</Title>
+          <GdsPageTitle style={{ overflowWrap: 'break-word' }}>{title}</GdsPageTitle>
           {subtitle ? (
             <Text c="dimmed" mt="xs" size="sm">
               {subtitle}

@@ -1,7 +1,7 @@
 import { Box, Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
   GDS_SPACE_STEPS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
-  resolveGdsDensityTokens,
+  resolveGdsDensityTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
@@ -15,7 +15,7 @@ export function GdsDensitySpacingSystemReference() {
         <Text fw={700}>Spacing steps — the whole scale</Text>
         <Text size="sm">
           Ten steps, none to 3xl; every margin, gap, and padding in the system is one of these.
-          Shown at the default comfortable density (factor 1).
+          Shown at the default comfortable density (factor 1), in px at a 16px root font size.
         </Text>
         <Group gap="sm" align="flex-end">
           {GDS_SPACE_STEPS.map((step) => (
@@ -31,7 +31,9 @@ export function GdsDensitySpacingSystemReference() {
                 }}
               />
               <Text size="xs" fw={600}>{step}</Text>
-              <Text size="xs" c="dimmed"><Code>{tokens[`--gds-space-${step}`]}</Code></Text>
+              <Text size="xs" c="dimmed" title={tokens[`--gds-space-${step}`]}>
+                <Code>{formatGdsLengthPx(tokens[`--gds-space-${step}`])}</Code>
+              </Text>
             </Stack>
           ))}
         </Group>

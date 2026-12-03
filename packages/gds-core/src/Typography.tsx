@@ -1,6 +1,7 @@
 import type { AriaRole, ElementType, ReactElement, ReactNode } from 'react';
 import { Text, Title } from '@mantine/core';
 import type { TitleProps } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 
 const TextRole = Text as unknown as (props: Record<string, unknown>) => ReactElement;
 
@@ -22,10 +23,17 @@ export interface GdsTitleRoleProps extends GdsTypographyProps {
  * The page's primary heading, rendered at `h1` visual size. Use exactly one
  * `PageTitle` per route so the document outline and assistive-tech landmark tree
  * have a single top-level heading; use {@link SectionTitle} / {@link CardTitle}
- * for the nested levels beneath it. `order` defaults to a semantic `<h1>` — set
- * it only to correct the heading level while keeping the h1 appearance.
+ * for the nested levels beneath it. `order` defaults to a semantic `<h1>` (`<h2>` inside a
+ * `GdsExampleScope`) — set it only to correct the heading level while keeping the h1 appearance.
  */
-export function PageTitle({ children, id, className, role, order = 1 }: GdsTitleRoleProps) {
+export function PageTitle({ children, id, className, role, order }: GdsTitleRoleProps) {
+  if (order === undefined) {
+    return (
+      <GdsPageTitle id={id} className={className} role={role} size="h1" lh={1.1}>
+        {children}
+      </GdsPageTitle>
+    );
+  }
   return (
     <Title id={id} className={className} role={role} order={order} size="h1" lh={1.1}>
       {children}

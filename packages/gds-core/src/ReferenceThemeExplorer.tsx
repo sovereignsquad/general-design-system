@@ -17,6 +17,7 @@ import {
   Text,
   TextInput,
   Title,
+  useComputedColorScheme,
 } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
 import { ActionBar } from './ActionBar';
@@ -369,7 +370,10 @@ export function ReferenceThemeExplorer({
   const copy = resolveExplorerCopy(locale);
   const previewMessages = useMemo(() => getGdsMessages(locale), [locale]);
   const [preset, setPreset] = useState<ThemePresetId>(initialSelection?.preset ?? 'default');
-  const [colorScheme, setColorScheme] = useState<ThemeSchemeId>(initialSelection?.colorScheme ?? 'light');
+  // Follows the host page's scheme until the reader picks one.
+  const hostColorScheme = useComputedColorScheme('light');
+  const [chosenColorScheme, setColorScheme] = useState<ThemeSchemeId | null>(initialSelection?.colorScheme ?? null);
+  const colorScheme: ThemeSchemeId = chosenColorScheme ?? hostColorScheme;
   const [brandPrimary, setBrandPrimary] = useState(initialSelection?.brandPrimary ?? 'blue');
   const [brandFlatSurfaces, setBrandFlatSurfaces] = useState(initialSelection?.brandFlatSurfaces ?? true);
   const [brandEditorialSerif, setBrandEditorialSerif] = useState(initialSelection?.brandEditorialSerif ?? false);
@@ -446,7 +450,7 @@ export function ReferenceThemeExplorer({
 
   const reset = () => {
     setPreset('default');
-    setColorScheme('light');
+    setColorScheme(null);
     setBrandPrimary('blue');
     setBrandFlatSurfaces(true);
     setBrandEditorialSerif(false);

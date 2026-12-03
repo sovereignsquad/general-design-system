@@ -1163,6 +1163,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: "rootStyle.setProperty('scroll-padding-top', '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'site-navigation-detects-a-second-h1-from-an-example',
+      claim: 'Detects a page shell inside a catalog example rendering a second h1 (#1050)',
+      file: 'packages/gds-core/src/GdsExampleScope.client.tsx',
+      find: '  return <Title {...props} order={useGdsInExample() ? 2 : 1} />;',
+      replace: '  return <Title {...props} order={1} />;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],
   },
   {

@@ -10,6 +10,11 @@ import { DiscoveryShell } from './DiscoveryShell';
 /** Props for {@link DocsShell}. */
 export interface DocsShellProps {
   brand: ReactNode;
+  /**
+   * Short brand (such as an acronym) shown instead of `brand` below the `sm` breakpoint, where the
+   * full brand would be cut off. With it, the header actions get the width a select needs on a phone.
+   */
+  compactBrand?: ReactNode;
   /** Main navigation shown in the sidebar under a "Primary" heading. */
   primaryNavigation?: ReactNode;
   /** Secondary navigation shown in the sidebar under a "More" heading. */
@@ -128,6 +133,7 @@ export function DocsHeaderActionSelect({
  */
 export function DocsShell({
   brand,
+  compactBrand,
   primaryNavigation,
   secondaryNavigation,
   headerContext,
@@ -227,7 +233,12 @@ export function DocsShell({
                 whiteSpace: 'nowrap',
               }}
             >
-              {brand}
+              {compactBrand ? (
+                <>
+                  <Box component="span" hiddenFrom="sm">{compactBrand}</Box>
+                  <Box component="span" visibleFrom="sm">{brand}</Box>
+                </>
+              ) : brand}
             </Box>
             {headerContext ? (
               <Text visibleFrom="sm" size="sm" c="dimmed" lineClamp={1} miw={0} flex="0 1 auto">
@@ -241,7 +252,7 @@ export function DocsShell({
             wrap="nowrap"
             justify="flex-end"
             miw={0}
-            maw={{ base: '46vw', sm: '40vw' }}
+            maw={{ base: compactBrand ? '64vw' : '46vw', sm: '40vw' }}
             style={{ overflow: 'hidden' }}
           >
             {actions}

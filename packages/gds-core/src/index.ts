@@ -189,6 +189,7 @@ export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';
 export * from './GdsDocumentTitle.client';
+export * from './GdsExampleScope.client';
 export * from './GdsSiteSearch.client';
 export * from './GdsI18nRuntime';
 export { resolveGdsLocale, formatGdsNumber, formatGdsCurrency, formatGdsDate, formatGdsRelativeTime, formatGdsPlural, compareGdsLocaleString, sortGdsLocaleStrings, createGdsMissingKeyTracker, resolveGdsMessage, createGdsTextExpansionFixture } from './GdsI18nRuntime.shared';

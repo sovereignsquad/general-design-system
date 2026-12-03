@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, Group, Stack, Text, Title } from '@mantine/core';
+import { Box, Group, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 
 /** Eyebrow styling: plain `neutral` text, or `ornamental` uppercase with wider letter-spacing. */
 export type PageHeaderEyebrowVariant = 'neutral' | 'ornamental';
@@ -48,7 +49,7 @@ export function PageHeader({
             {eyebrow}
           </Text>
         )}
-        <Title order={1}>{title}</Title>
+        <GdsPageTitle>{title}</GdsPageTitle>
         {resolvedDescription && (
           <Text c="dimmed" maw={720}>
             {resolvedDescription}

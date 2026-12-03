@@ -546,6 +546,12 @@ html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content.gds-
   background-color: var(--gds-vibe-card, var(--gds-overlay-surface)) !important;
 }
 
+/* A dialog or drawer close button meets the touch-target floor (Mantine draws it at 28px). */
+.gds-overlay-content :is(.mantine-Modal-close, .mantine-Drawer-close) {
+  min-width: var(--gds-control-height-md);
+  min-height: var(--gds-control-height-md);
+}
+
 html[data-gds-theme-preset] .mantine-Button-root:is(:not([data-variant]), [data-variant='filled']):not([style*='--button-bg: var(--mantine-color-red']):not([data-gds-brand-button='outline-accent']):not([data-gds-brand-button='gradient']):where(:not([data-gds-fixed-tone])) {
   /* Filled buttons only: light, subtle, outline, transparent and white keep
      their variant so the button hierarchy survives every preset. Solid fill,

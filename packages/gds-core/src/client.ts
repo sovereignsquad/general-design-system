@@ -122,6 +122,7 @@ export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';
 export * from './GdsDocumentTitle.client';
+export * from './GdsExampleScope.client';
 export * from './GdsSiteSearch.client';
 export * from './StatsSection';
 export * from './PeriodSelector';

@@ -94,6 +94,7 @@ Shell navigation slots:
 - `DocsCodeDisclosure` is a collapsed code block. Pass `code`, or `loadCode` to fetch the code on first open; loading and failure are announced, and reopening after a failure retries. It is exported from the package root and `/client`.
 - `GdsReleaseNotes` renders release notes from plain `GdsRelease` data (paragraphs, lists, code, tables; `#123` issue references link through `issueHref`). It is exported from the package root and `/client`.
 - `DocsShell` is exported from the package root and `/client` only. `DocsPageShell` and `ArticleShell` are also exported from `/server`.
+- `DocsShell` `compactBrand` (for example an acronym) replaces `brand` below the `sm` breakpoint. With it, the header actions may take 64% of the viewport width on a phone instead of 46%, enough for a language select to show its label.
 
 Close on select (`data-gds-nav-close`):
 
@@ -104,6 +105,12 @@ Close on select (`data-gds-nav-close`):
 - A routed item (`a[href]`) and a state-driven item (`button`) already match. `data-gds-nav-close` is for a custom element that is neither a link with `href`, a `button`, nor a `role="menuitem"` element and should still close the panel. It is never a fix for an `<a>` without `href`: that element stays unreachable by keyboard whether or not the panel closes.
 
 Page actions (`actions` on `DocsPageShell`): up to three `{ label, href }` links rendered as buttons under the meta row, through `CtaButtonGroup`. The first is the primary (filled) action; the others use the default variant. Use it for a page's next steps, such as Install on a product home page. In-content navigation belongs in the page body.
+
+Examples of whole pages (`GdsExampleScope`): wrap a page shell rendered as an example inside another page. `DocsPageShell`, `PageHeader`, `ArticleShell`, `EditorialHero`, `BrowseSurface`, the `PartnerDiscovery` pages, `PageTitle` without an `order`, and the admin `PageHeader` and `WorkspaceHeader` render their title through `GdsPageTitle`: an `h1`, or an `h2` inside the scope. `BoundedPreviewSurface` wraps its content in the scope. Inside the scope, `GdsDocumentTitle` does not change `document.title`. The host page keeps one `h1` and its own tab title.
+
+Chip groups (`PillBar`, `SoftChipGroup` and the others built on the shared scroller, including `GdsMapFilterRail`) scroll sideways when the chips do not fit. The edge with chips scrolled out of view fades over `--gds-space-xl`, following the writing direction, and the group carries `data-gds-overflow-start` or `data-gds-overflow-end`.
+
+Maps: `getGdsMarkerBounds(markers)` (from `@sovereignsquad/gds-core/map`) returns the bounds of a set of markers for `GdsMap` `fitBounds`. `fitBounds` pads by the pin's size, so a pin on the edge of the bounds is drawn whole.
 
 Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 

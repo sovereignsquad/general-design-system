@@ -136,7 +136,10 @@ export interface GdsPublicEventTemplateProps extends GdsPageTemplateBaseProps {
 
 /** Props for the error page template, restricted to error/not-found/permission-denied states. */
 export interface GdsErrorPageTemplateProps extends Omit<GdsPageTemplateBaseProps, 'state'> {
-  /** Error state to render. Defaults to `error`. */
+  /**
+   * Error state to render. Defaults from `code`: 404 and 410 are `not-found`, 401 and 403 are
+   * `permission-denied`, anything else is `error`.
+   */
   state?: Extract<GdsPageTemplateState, 'error' | 'not-found' | 'permission-denied'>;
   /** Optional status/error code prefixed to the title (e.g. `404`). */
   code?: string | number;
@@ -388,9 +391,16 @@ export function GdsPublicEventTemplate({
   );
 }
 
+function errorStateForCode(code: string | number | undefined): 'error' | 'not-found' | 'permission-denied' {
+  const status = Number(code);
+  if (status === 404 || status === 410) return 'not-found';
+  if (status === 401 || status === 403) return 'permission-denied';
+  return 'error';
+}
+
 /** Error / not-found / permission-denied page template with explicit recovery actions. */
 export function GdsErrorPageTemplate({
-  state = 'error',
+  state: stateProp,
   code,
   title,
   description,
@@ -402,6 +412,7 @@ export function GdsErrorPageTemplate({
 }: GdsErrorPageTemplateProps) {
   const { t } = useGdsTranslation();
   const retryLabel = retryLabelProp ?? t('gds.gdsPageTemplates.retryLabel', "Retry");
+  const state = stateProp ?? errorStateForCode(code);
 
   const resolvedTitle = title || stateTitle(state, t);
   const resolvedDescription = description || stateDescription(state, t);

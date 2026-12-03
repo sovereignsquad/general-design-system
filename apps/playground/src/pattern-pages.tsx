@@ -1,4 +1,4 @@
-import { GdsMap } from '@sovereignsquad/gds-core/map';
+import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsIconSystemReference, GdsPictogramSystemReference, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
@@ -226,6 +226,7 @@ import {
   CardTitle,
   InlineEmphasis,
   TextInput,
+  GdsExampleScope,
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
@@ -1039,7 +1040,7 @@ function MapSurfaceDemo() {
               }))}
               selectedMarkerId={selectedPinId}
               onMarkerSelect={(markerId) => setSelectedPinId((current) => (current === markerId ? undefined : markerId))}
-              defaultViewport={{ center: { lat: 51.5074, lng: -0.0965 }, zoom: 13 }}
+              fitBounds={getGdsMarkerBounds(MAP_PIN_MARKERS)}
               renderMarkerPreview={(markerId) => {
                 const pin = MAP_PIN_MARKERS.find((entry) => entry.id === markerId);
                 const detail = MAP_PIN_DETAILS[markerId];
@@ -4023,7 +4024,7 @@ function PatternEntryCard({ entry }: { entry: PatternRegistryEntry }) {
     return (
       <GdsBox id={`entry-${entry.id}`}>
         <CoverageText entry={entry} />
-        {renderEntryDemo(entry)}
+        <GdsExampleScope>{renderEntryDemo(entry)}</GdsExampleScope>
         <PatternUsage entry={entry} />
       </GdsBox>
     );
@@ -4033,7 +4034,7 @@ function PatternEntryCard({ entry }: { entry: PatternRegistryEntry }) {
     // id enables deep links: /patterns/<family>#entry-<id>.
     <SectionPanel id={`entry-${entry.id}`} title={entry.title} description={entry.summary}>
       <CoverageText entry={entry} />
-      {renderEntryDemo(entry)}
+      <GdsExampleScope>{renderEntryDemo(entry)}</GdsExampleScope>
       {patternGuidance[entry.id] ? <GdsUsageGuidance {...patternGuidance[entry.id]} headingOrder={3} /> : null}
       <PatternUsage entry={entry} />
     </SectionPanel>

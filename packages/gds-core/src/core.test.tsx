@@ -2,7 +2,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { Text, Title } from '@mantine/core';
+import { MantineProvider, Text, Title } from '@mantine/core';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
@@ -524,6 +524,15 @@ describe('@sovereignsquad/gds-core', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Upload asset' })).toBeInTheDocument();
+  });
+
+  it('takes an error page state from its status code', () => {
+    const { unmount } = renderWithGds(<GdsErrorPageTemplate code="404" />);
+    expect(screen.getByText('404: Not found')).toBeInTheDocument();
+    unmount();
+
+    renderWithGds(<GdsErrorPageTemplate code={403} />);
+    expect(screen.getByText('403: Permission denied')).toBeInTheDocument();
   });
 
   it('provides package-native i18n runtime formatting, sorting, fallback, and missing-key telemetry', () => {
@@ -3328,6 +3337,19 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
     expect(changes.at(-1)).toBe('light');
   });
 
+  it('opens the Theme Lab in the colour scheme the page is in, until the reader picks one', async () => {
+    const user = userEvent.setup();
+    renderWithGds(
+      <MantineProvider forceColorScheme="dark">
+        <ReferenceThemeExplorer />
+      </MantineProvider>,
+    );
+    const schemeSelect = screen.getByLabelText('Preview color scheme') as HTMLSelectElement;
+    expect(schemeSelect.value).toBe('dark');
+    await user.selectOptions(schemeSelect, 'light');
+    expect(schemeSelect.value).toBe('light');
+  });
+
   it('renders the reference theme explorer with all official lanes and recovery guidance', async () => {
     const user = userEvent.setup();
 
@@ -4966,6 +4988,14 @@ describe('GdsColorSystemReference (issue 661)', () => {
     expect(screen.getByText('bg.canvas')).toBeInTheDocument();
     expect(screen.getAllByText(/^#/).length).toBeGreaterThan(0);
     expect(screen.getByText('Accent names', { exact: false })).toBeInTheDocument();
+  });
+
+  it('shows each role in the light and dark schemes', () => {
+    const { container } = renderWithGds(<GdsColorSystemReference />);
+    const canvas = container.querySelector('[data-gds-color-role="bg.canvas"]');
+    expect(canvas?.textContent).toContain(getGdsVibeThemeCssVariables('default', 'light')['--gds-bg-canvas']);
+    expect(canvas?.textContent).toContain(getGdsVibeThemeCssVariables('default', 'dark')['--gds-bg-canvas']);
+    expect(screen.getByText('Live contrast matrix — default preset, light scheme')).toBeInTheDocument();
   });
 
   it('explains the preset primary and brand.primary with both values read from the default preset (#1038)', () => {

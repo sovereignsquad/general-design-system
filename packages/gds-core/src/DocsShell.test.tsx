@@ -5,6 +5,21 @@ import { DocsShell } from './DocsShell';
 import { DocsPageShell } from './DocsPageShell';
 
 describe('DocsShell pageFooter', () => {
+  it('renders the compact brand beside the full brand, each for its breakpoint', () => {
+    const { container } = renderWithGds(
+      <DocsShell brand="General Design System" compactBrand="GDS">
+        <div>Body</div>
+      </DocsShell>,
+    );
+    const brand = container.querySelector('[data-gds-docs-shell-brand]');
+    expect(brand?.textContent).toBe('GDSGeneral Design System');
+    const spans = [...(brand?.children ?? [])] as HTMLElement[];
+    expect(spans.map((span) => span.className)).toEqual([
+      expect.stringContaining('mantine-hidden-from-sm'),
+      expect.stringContaining('mantine-visible-from-sm'),
+    ]);
+  });
+
   it('renders the site footer after the page content, inside the main area', () => {
     renderWithGds(
       <DocsShell brand="GDS" pageFooter={<p>Site footer</p>}>

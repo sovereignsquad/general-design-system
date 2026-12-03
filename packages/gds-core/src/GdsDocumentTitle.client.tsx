@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { useGdsInExample } from './GdsExampleScope.client';
 
 const DocumentTitleSuffixContext = createContext<string | null>(null);
 
@@ -28,17 +29,18 @@ export interface GdsDocumentTitleProps {
 
 /**
  * Sets `document.title` to "title · suffix" (the suffix alone when the title is empty or equals it) while mounted, inside a {@link GdsDocumentTitleProvider},
- * and restores the previous title when it unmounts. Renders nothing.
+ * and restores the previous title when it unmounts. Does nothing inside a `GdsExampleScope`. Renders nothing.
  */
 export function GdsDocumentTitle({ title }: GdsDocumentTitleProps) {
   const suffix = useContext(DocumentTitleSuffixContext);
+  const inExample = useGdsInExample();
   useEffect(() => {
-    if (suffix === null) return undefined;
+    if (suffix === null || inExample) return undefined;
     const previous = document.title;
     document.title = title && title.trim() !== suffix.trim() ? `${title} · ${suffix}` : suffix;
     return () => {
       document.title = previous;
     };
-  }, [title, suffix]);
+  }, [title, suffix, inExample]);
   return null;
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 import { AccentPanel } from './AccentPanel';
 import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
@@ -282,9 +283,9 @@ export function EditorialHero({
             {eyebrow}
           </Text>
         ) : null}
-        <Title order={1} maw={760} ta={textAlign}>
+        <GdsPageTitle maw={760} ta={textAlign}>
           {title}
-        </Title>
+        </GdsPageTitle>
         {description ? (
           <Text size={compact ? 'md' : 'lg'} c="dimmed" maw={720} ta={textAlign}>
             {description}

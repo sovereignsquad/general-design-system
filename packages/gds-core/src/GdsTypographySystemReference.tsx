@@ -1,6 +1,6 @@
 import { Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
-  GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens,
+  GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
@@ -15,7 +15,8 @@ export function GdsTypographySystemReference() {
         <Text size="sm">
           Nine steps on a modular scale (base × ratio); <Code>xs</Code>–<Code>xl</Code> are
           overridden to match Mantine&rsquo;s own non-uniform ramp exactly, the rest are
-          computed from the ratio. Each line below renders at its own resolved size.
+          computed from the ratio. Each line below renders at its own resolved size; sizes are in
+          px at a 16px root font size.
         </Text>
         <Stack gap="xs">
           {GDS_TEXT_STEPS.map((step) => (
@@ -29,7 +30,9 @@ export function GdsTypographySystemReference() {
               >
                 {step}
               </Text>
-              <Text size="xs" c="dimmed"><Code>{tokens[`--gds-font-size-${step}`]}</Code></Text>
+              <Text size="xs" c="dimmed" title={tokens[`--gds-font-size-${step}`]}>
+                <Code>{formatGdsLengthPx(tokens[`--gds-font-size-${step}`])}</Code>
+              </Text>
             </Group>
           ))}
         </Stack>

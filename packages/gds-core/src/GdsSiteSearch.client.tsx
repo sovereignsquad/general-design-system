@@ -200,7 +200,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
         : null;
 
   return (
-    <Modal opened={opened} onClose={onClose} title={t('gds.search.title', 'Search')} size="lg" data-gds-site-search="">
+    <Modal opened={opened} onClose={onClose} title={t('gds.search.title', 'Search')} size="lg" closeButtonProps={{ 'aria-label': t('gds.overlay.close', 'Close') }} data-gds-site-search="">
       <Stack gap="sm">
         <TextInput
           data-autofocus

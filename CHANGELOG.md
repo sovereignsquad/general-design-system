@@ -4,6 +4,21 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Designer and phone polish (#1050)
+
+- New `GdsExampleScope`: page shells rendered inside it as an example title themselves with an `h2` and leave `document.title` alone. `DocsPageShell`, `PageHeader`, `ArticleShell`, `EditorialHero`, `BrowseSurface`, the `PartnerDiscovery` pages, `PageTitle` without an `order`, and the admin `PageHeader` and `WorkspaceHeader` render their title through the new `GdsPageTitle`. `BoundedPreviewSurface` and every catalog example are wrapped in it, so a catalog page keeps one `h1` and its own tab title; before, `/patterns/public` was titled "Reference docs shell" and `/patterns/operations` had 16 `h1`s.
+- New `resolveGdsLengthPx` and `formatGdsLengthPx` in `gds-theme` turn a length token into pixels. The spacing and typography references show "10px" in place of `calc(0.625rem * var(--mantine-scale))`, with the expression as the tooltip.
+- The colour reference shows every role in the light and dark schemes. Its contrast matrix follows the scheme the page is in.
+- The Theme Lab opens in the site's colour scheme until the reader picks one; before, it said "Light" on a dark site.
+- `GdsErrorPageTemplate` takes its state from `code` when `state` is not set: 404 and 410 read as not found, and 401 and 403 as permission denied. Before, a 404 was described as a failure to load.
+- Dialog and drawer close buttons meet the 44px touch-target floor, through `--gds-control-height-md`. The search dialog's close button is labelled "Close".
+- `DocsShell` takes a `compactBrand`, shown in place of `brand` on phones. With it, the header actions get the width the language select needs. The reference site passes "GDS".
+- Chip groups built on the shared scroller (`PillBar`, `SoftChipGroup`, `GdsMapFilterRail` and the others) fade the edge that has chips scrolled out of view, so a chip cut off at the edge reads as more to scroll to.
+- New `getGdsMarkerBounds` in `@sovereignsquad/gds-core/map`. `GdsMap` `fitBounds` pads by the pin's size. The map example fits its pins; at 390px wide, one pin was half outside the map.
+- `verify:site-navigation-runtime` fails a route that renders other than one `h1`.
+- The Admin Data Table entry has usage guidance.
+- The Analytics, Asset Manager and Workspace Inbox templates moved into the Page Templates section, beside the other page templates.
+
 ### The Components page links where things live (#1048)
 
 - Component names in the A–Z table link to the catalog entry that renders them.

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Container, Group, Stack, Text, Title } from '@mantine/core';
+import { Container, Group, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 
 /** Props for the `ArticleShell` component. */
 export interface ArticleShellProps {
@@ -33,7 +34,7 @@ export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }:
                 {eyebrow}
               </Text>
             ) : null}
-            <Title order={1}>{title}</Title>
+            <GdsPageTitle>{title}</GdsPageTitle>
             {lead ? (
               <Text size="lg" c="dimmed">
                 {lead}

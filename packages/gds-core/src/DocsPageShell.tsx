@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Anchor, Button, Container, Group, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Button, Container, Group, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from './GdsExampleScope.client';
 import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsBreadcrumbs, type GdsBreadcrumbItem } from './GdsBreadcrumbs';
 import { GdsDocumentTitle } from './GdsDocumentTitle.client';
@@ -68,7 +69,7 @@ export function DocsPageShell({
                 {eyebrow}
               </Text>
             ) : null}
-            <Title order={1}>{title}</Title>
+            <GdsPageTitle>{title}</GdsPageTitle>
             {lead ? (
               <Text size="lg" c="dimmed">
                 {lead}

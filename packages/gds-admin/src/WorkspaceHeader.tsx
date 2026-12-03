@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Breadcrumbs, Group, Stack, Text, Title } from '@mantine/core';
+import { Breadcrumbs, Group, Stack, Text } from '@mantine/core';
+import { GdsPageTitle } from '@sovereignsquad/gds-core';
 
 /** Props for {@link WorkspaceHeader}. */
 export interface WorkspaceHeaderProps {
@@ -39,7 +40,7 @@ export function WorkspaceHeader({
       ) : null}
       <Group justify="space-between" align="flex-start" gap="md">
         <Stack gap={6}>
-          <Title order={1}>{title}</Title>
+          <GdsPageTitle>{title}</GdsPageTitle>
           {description ? (
             <Text c="dimmed" maw={640}>
               {description}

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Badge, Box, Group } from '@mantine/core';
+import { Badge } from '@mantine/core';
 import type { BadgeProps } from '@mantine/core';
+import { SelectionScroller } from './SelectionScroller.client';
 
 /** Props for {@link ChoiceChip}; extends Mantine `BadgeProps` minus `children`/`variant`. */
 export interface ChoiceChipProps extends Omit<BadgeProps, 'children' | 'variant'> {
@@ -89,72 +90,6 @@ export interface GdsSelectionGroupProps<T extends string = string> {
   className?: string;
 }
 
-function SelectionScroller<T extends string>({
-  ariaLabel,
-  className,
-  options,
-  value,
-  onChange,
-  children,
-}: {
-  ariaLabel: string;
-  className?: string;
-  options: GdsSelectionOption<T>[];
-  value: T | null;
-  onChange: (value: T) => void;
-  children: ReactNode;
-}) {
-  // Roving tabindex: arrows move selection/focus among enabled radios (wrapping);
-  // Home/End jump to the ends. One tab stop per group.
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
-    const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
-    const home = event.key === 'Home';
-    const end = event.key === 'End';
-    if (!forward && !backward && !home && !end) {
-      return;
-    }
-    const enabled = options.filter((option) => !option.disabled);
-    if (enabled.length === 0) {
-      return;
-    }
-    event.preventDefault();
-    const currentIndex = Math.max(
-      0,
-      enabled.findIndex((option) => option.value === value),
-    );
-    let nextIndex = currentIndex;
-    if (forward) nextIndex = (currentIndex + 1) % enabled.length;
-    if (backward) nextIndex = (currentIndex - 1 + enabled.length) % enabled.length;
-    if (home) nextIndex = 0;
-    if (end) nextIndex = enabled.length - 1;
-    const nextValue = enabled[nextIndex].value;
-    onChange(nextValue);
-    const group = event.currentTarget;
-    const radio = group.querySelector<HTMLElement>(`[role="radio"][data-gds-selection-value="${nextValue}"]`);
-    radio?.focus();
-  };
-
-  return (
-    <Box
-      role="radiogroup"
-      aria-label={ariaLabel}
-      className={className}
-      onKeyDown={handleKeyDown}
-      style={{
-        overflowX: 'auto',
-        // The scroller clips on both axes; room for the focus and selection ring keeps it whole.
-        padding: 'calc(var(--gds-focus-ring-width) + var(--gds-focus-ring-offset))',
-        scrollbarWidth: 'thin',
-        WebkitOverflowScrolling: 'touch',
-      }}
-    >
-      <Group gap="xs" wrap="nowrap" style={{ minWidth: 'max-content' }}>
-        {children}
-      </Group>
-    </Box>
-  );
-}
 
 function SelectionBadge<T extends string>({
   option,

@@ -81,6 +81,13 @@ describe('GdsSiteSearch', () => {
     expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'p-tables' }));
   });
 
+  it('labels the close button and closes from it', async () => {
+    const onClose = vi.fn();
+    renderWithGds(<GdsSiteSearch opened onClose={onClose} items={items} onNavigate={() => {}} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('tells the reader when nothing matches and while the index loads', async () => {
     const { rerender } = renderWithGds(<GdsSiteSearch opened onClose={() => {}} items={undefined} onNavigate={() => {}} />);
     expect(await screen.findByText('Loading the search index…')).toBeInTheDocument();

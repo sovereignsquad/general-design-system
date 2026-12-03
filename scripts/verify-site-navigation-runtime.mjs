@@ -10,6 +10,7 @@
 //   #fragment link scrolls to its target and moves focus to it;
 // - search: Ctrl+K opens site search, and each query in SEARCH_EXPECTATIONS returns the expected
 //   destination among its first three results; Enter on a result lands on it.
+// - headings: every route renders exactly one h1.
 
 import {
   createCdpClient,
@@ -195,6 +196,8 @@ try {
       continue;
     }
     stats.pages += 1;
+    const pageHeadings = await evaluate(client, `[...document.querySelectorAll('h1')].map((heading) => heading.textContent.trim())`);
+    if (pageHeadings.length !== 1) problems.push(`${route}: ${pageHeadings.length} h1 headings (${pageHeadings.join(' | ')}); a page has exactly one.`);
     if (!PLAIN_LANGUAGE_EXEMPT.has(route)) {
       for (const hit of await evaluate(client, PLAIN_LANGUAGE_EXPRESSION)) problems.push(`${route}: renders ${hit.label}: "${hit.line}"`);
     }

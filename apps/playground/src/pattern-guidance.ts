@@ -50,6 +50,29 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
       'Do not put actions in cells of a read-only table; move to the Admin Data Table.',
     ],
   },
+  'admin-data-table': {
+    whenToUse: 'Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.',
+    whenNotToUse: 'For read-only rows, use SimpleDataTable. For search, filters and pages over a large set, use GdsDataTable.',
+    variants: [
+      { name: 'AdvancedDataTable', description: 'Columns ({ key, label, sortable, render, sortAccessor }) over rows; rowId gives each row a stable id.' },
+      { name: 'density', description: 'comfortable (the default) or compact rows.' },
+      { name: 'responsiveFallback', description: 'stacked-cards (the default) shows rows as cards on small screens; none keeps the table.' },
+    ],
+    states: [
+      { name: 'Loading', description: 'loading replaces the table with a loading state.' },
+      { name: 'Empty', description: 'No rows shows an empty state in place of the table.' },
+      { name: 'Error', description: 'error shows the message instead of the table.' },
+      { name: 'Selected', description: 'selectedRowIds with onSelectedRowIdsChange controls which rows are selected.' },
+    ],
+    dos: [
+      'Give rowId an id from the data, not the row index, so selection survives sorting.',
+      'Give sortAccessor a number or date for columns whose text does not sort in order, such as prices.',
+    ],
+    donts: [
+      'Do not turn off stickyHeader on a long table.',
+      'Do not set responsiveFallback to none unless the columns fit a phone screen.',
+    ],
+  },
   modals: {
     whenToUse: 'Ask for a decision or a short input that blocks the task until it is answered, such as confirming an irreversible action with ConfirmDialog.',
     whenNotToUse: 'For information the reader can read and move past, show it on the page; for a longer side task, use GdsDrawer or GdsSheet.',

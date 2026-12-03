@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { computeGdsThemeIdentity } from '@sovereignsquad/gds-theme';
-import { GdsMap } from './GdsMap.client';
+import { GdsMap, getGdsMarkerBounds } from './GdsMap.client';
 import { renderWithGds } from '../../../test-utils/render';
 
 const MARKERS = [
@@ -106,5 +106,16 @@ describe('GdsMap accessibility surface (issue 568)', () => {
   it('says "no places in view" rather than rendering an empty list', () => {
     renderWithGds(<GdsMap markers={[]} label="Venues" />);
     expect(screen.getByText('No places in view.')).toBeInTheDocument();
+  });
+});
+
+describe('getGdsMarkerBounds', () => {
+  it('returns the smallest bounds holding every marker', () => {
+    expect(getGdsMarkerBounds([
+      { position: { lat: 51.51, lng: -0.09 } },
+      { position: { lat: 51.5, lng: -0.12 } },
+      { position: { lat: 51.52, lng: -0.08 } },
+    ])).toEqual({ north: 51.52, south: 51.5, east: -0.08, west: -0.12 });
+    expect(getGdsMarkerBounds([])).toBeUndefined();
   });
 });
