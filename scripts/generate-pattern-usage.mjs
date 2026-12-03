@@ -6,7 +6,10 @@
 // - a bare `<SomeDemo />` is replaced by the source of that component;
 // - every top-level declaration of this file it references (transitively) is prepended in
 //   source order; names imported from site modules are listed in a comment, not inlined;
-// - package imports are rebuilt from the identifiers the snippet uses.
+// - package imports are rebuilt from the identifiers the snippet uses. A name imported from
+//   gds-theme, gds-core or gds-admin is shown from the @sovereignsquad/gds umbrella that /install
+//   teaches (its /client entry, else its root), read from generated-export-surface.ts; a name only
+//   a subpath exports (such as /map) keeps its path.
 //
 // Run: node scripts/generate-pattern-usage.mjs [--check]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -20,6 +23,21 @@ const PAGES = join(ROOT, 'apps/playground/src/pattern-pages.tsx');
 const OUT = join(ROOT, 'apps/playground/src/generated-pattern-usage.ts');
 const DATA = join(ROOT, 'apps/playground/public/pattern-usage.json');
 const check = process.argv.includes('--check');
+
+const surfaceSource = readFileSync(join(ROOT, 'apps/playground/src/generated-export-surface.ts'), 'utf8');
+const readSurfaceConst = (name) => JSON.parse(surfaceSource.match(new RegExp(`export const ${name}:[^=]*= (\\{[\\s\\S]*?\\n\\});`))[1]);
+const exportSurface = readSurfaceConst('exportSurface');
+const typeOnlyExports = readSurfaceConst('typeOnlyExports');
+const UMBRELLA = '@sovereignsquad/gds';
+const SPLIT_PACKAGES = new Set(['@sovereignsquad/gds-theme', '@sovereignsquad/gds-core', '@sovereignsquad/gds-admin']);
+function umbrellaPath(from, name, typeOnly) {
+  if (!SPLIT_PACKAGES.has(from)) return from;
+  const umbrella = exportSurface[UMBRELLA];
+  if (typeOnly) return (typeOnlyExports[UMBRELLA] ?? []).includes(name) || umbrella.root.includes(name) ? UMBRELLA : from;
+  if (umbrella.client.includes(name)) return `${UMBRELLA}/client`;
+  if (umbrella.root.includes(name)) return UMBRELLA;
+  return from;
+}
 
 const modules = new Map();
 
@@ -108,7 +126,7 @@ function collect(module, names, localScope, state) {
       state.relative.add(`${name} (${imported.from})`);
       continue;
     }
-    const key = `${imported.typeOnly ? 'type:' : ''}${imported.from}`;
+    const key = `${imported.typeOnly ? 'type:' : ''}${umbrellaPath(imported.from, imported.imported, imported.typeOnly)}`;
     if (!state.packages.has(key)) state.packages.set(key, new Set());
     state.packages.get(key).add(imported.imported === name ? name : `${imported.imported} as ${name}`);
   }

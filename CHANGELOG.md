@@ -4,6 +4,21 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Install answers the next questions (#1046)
+
+- The steps read 1, 2, 3 in page order: install, add the provider, adopt the contracts. "Upgrade existing clients" lost its number and moved after "When something fails", out of the new-install flow. This applies in every locale.
+- Server Components shows the `next.config.mjs` that `verify:next-server-components` builds a Next.js 16 app with on every release. The file is read from the fixture at build time. It needs no `transpilePackages`. The section links to the whole fixture app on GitHub.
+- "When something fails" has:
+  - a stylesheet load check;
+  - a table of the common failures from the install guide: the stylesheet not imported, `styles.css` not found under pnpm, "Attempted to call … from the server", a second provider, Mantine stylesheets imported directly;
+  - links to the open issues and to GitHub Discussions.
+- The footer links to Discussions as "Questions".
+- `/ai` shows the same install command, layout and provider file as `/install`, from the same constants. It had omitted the stylesheet and imported the provider from the umbrella root.
+- Pattern Usage snippets import from the `@sovereignsquad/gds` umbrella that Install teaches (`/client`, else the root). A subpath-only export such as `/map` keeps its path. `verify:site-import-paths` resolves all of them against the built packages.
+- `INSTALLATION_GUIDE.md`:
+  - The supported baseline lists Next.js 16 App Router, built with Turbopack on every release, and Next.js 15, type-checked only.
+  - The stylesheet table no longer says no GDS gate runs `next build` or exercises Turbopack. `verify:next-server-components` does both, as its build output shows: "Next.js 16.4.6 (Turbopack)".
+
 ### Search finds Install sections, providers and the licence (#1045)
 
 - `rankGdsSearchItems`:

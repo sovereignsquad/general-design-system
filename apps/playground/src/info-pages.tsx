@@ -245,6 +245,39 @@ npm ls @mantine/core @mantine/hooks @mantine/dates @mantine/modals @mantine/noti
 # Compliance failure: read the findings as text
 npx gds-compliance check --manifest ./gds-adoption.json --format text`;
 
+// Run in the browser console of the running app. --gds-overlay-surface is declared by styles.css
+// and written by no GDS runtime code, so only the stylesheet can make it non-empty.
+const stylesheetCheckCode = `getComputedStyle(document.documentElement).getPropertyValue('--gds-overlay-surface')
+// Non-empty: styles.css is applied. Empty: it is not loaded.`;
+
+const troubleshootingRows = [
+  {
+    id: 'unstyled',
+    symptom: 'The page renders without GDS colours, fonts or focus rings; the stylesheet check returns an empty string.',
+    fix: 'Import @sovereignsquad/gds-theme/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.',
+  },
+  {
+    id: 'styles-not-found',
+    symptom: "Module not found: Can't resolve '@sovereignsquad/gds-theme/styles.css', with only the umbrella installed (pnpm and other isolated linkers).",
+    fix: 'Add @sovereignsquad/gds-theme as a direct dependency at the same version as @sovereignsquad/gds. The umbrella does not export a stylesheet of its own.',
+  },
+  {
+    id: 'server-call',
+    symptom: 'next build fails with "Attempted to call … from the server".',
+    fix: 'A Server Component imported a client export. Import from the /server entries in Server Components, and from /client (or your own \'use client\' file) everywhere else. The API reference labels each export.',
+  },
+  {
+    id: 'second-provider',
+    symptom: 'Part of the page has a different theme, or notifications appear twice.',
+    fix: 'GdsProvider already renders MantineProvider, ModalsProvider and Notifications. Mount exactly one GdsProvider per React root and none of those three yourself.',
+  },
+  {
+    id: 'mantine-css',
+    symptom: 'Mantine components look right but GDS surfaces, overlays or tokens are missing.',
+    fix: 'Remove direct imports of @mantine/core/styles.css and @mantine/notifications/styles.css; styles.css already includes them.',
+  },
+];
+
 const consumerCiCode = `# In your CI, after install and build
 npx gds-compliance check --manifest ./gds-adoption.json`;
 
@@ -306,20 +339,6 @@ If any contract is missing locally, use:
 
 
 export function AiPage() {
-  const installCode = `# Installs anonymously from npmjs.com: no .npmrc entry and no token.
-npm install @sovereignsquad/gds @mantine/core @mantine/hooks @mantine/modals @mantine/notifications @tabler/icons-react react react-dom`;
-
-  const providerCode = `import { GdsProvider, MetricCard, SemanticButton } from '@sovereignsquad/gds';
-
-export default function App() {
-  return (
-    <GdsProvider defaultColorScheme="light">
-      <MetricCard label="Active adopters" value="18 apps" trend={{ tone: 'positive', label: '+2%' }} />
-      <SemanticButton action="save" />
-    </GdsProvider>
-  );
-}`;
-
   const agentsTemplate = `# AGENTS.md — UI is built with the General Design System (GDS)
 
 This project uses @sovereignsquad/gds for all UI.
@@ -386,7 +405,9 @@ Full rules: https://sovereignsquad.github.io/general-design-system/ai`;
         title="Install and bootstrap"
         description="One install command, one required provider. Agents follow these same steps."
       >
+        {/* The same snippets as /install, so the two pages cannot disagree. */}
         <DocsCodeBlock code={installCode} language="bash" />
+        <DocsCodeBlock code={nextLayoutCode} language="tsx" />
         <DocsCodeBlock code={providerCode} language="tsx" />
       </ReferenceSection>
       </GdsBox>
@@ -1137,10 +1158,11 @@ export function InstallPage() {
         <BodyText>
           The API reference marks each export universal (works in Server and Client Components, from the /server entries) or client (import it from a client component or the /client entries).
         </BodyText>
-      </ReferenceSection>
-
-      <ReferenceSection id="upgrade" title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
-        <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
+        <DocsCodeBlock code={siteFacts.nextFixtureConfig} language="js" title="next.config.mjs" />
+        <BodyText>
+          Every release builds a Next.js App Router app with Server Components against the packed packages, with exactly this config: it needs no transpilePackages, and optimizePackageImports is on because barrel-import rewriting is the setup consumers reported failing.{' '}
+          <GdsInlineLink href={siteFacts.nextFixtureUrl}>The whole app is on GitHub</GdsInlineLink>: layout, providers, a Server Component page, a table page and a client-only map page.
+        </BodyText>
       </ReferenceSection>
 
       <ReferenceSection title={copy.adoptSectionTitle} description={copy.adoptSectionDescription}>
@@ -1175,7 +1197,23 @@ export function InstallPage() {
       </ReferenceSection>
 
       <ReferenceSection id="when-something-fails" title="When something fails" description="Handle peer conflicts and compliance failures explicitly. Do not hide retries or continue with a partial install.">
+        <DocsCodeBlock code={stylesheetCheckCode} language="js" title="Is the stylesheet loaded?" />
+        <SimpleDataTable
+          columns={[
+            { key: 'symptom', header: 'What you see' },
+            { key: 'fix', header: 'Cause and fix' },
+          ]}
+          rows={troubleshootingRows}
+          getRowKey={(row) => row.id}
+        />
         <DocsCodeBlock code={failureRecoveryCode} language="bash" title={copy.recoveryCodeTitle} />
+        <BodyText>
+          Something else? <GdsInlineLink href={`${siteFacts.issuesUrl}?q=is%3Aissue+is%3Aopen`}>Search the open issues</GdsInlineLink>, which are the known problems, or <GdsInlineLink href={siteFacts.discussionsUrl}>ask in Discussions</GdsInlineLink>.
+        </BodyText>
+      </ReferenceSection>
+
+      <ReferenceSection id="upgrade" title={copy.upgradeSectionTitle} description={copy.upgradeSectionDescription}>
+        <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
       </ReferenceSection>
 
       <ReferenceSection id="github-packages-mirror" title="Optional: GitHub Packages mirror" description="Not needed for installs. GitHub Packages mirrors the same packages behind authentication.">

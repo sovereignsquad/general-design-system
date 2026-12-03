@@ -145,7 +145,8 @@ Current verified consumer line:
 
 - React `19.x`
 - Mantine `8.3.x` and `9.2.x`
-- Next.js `15.x` App Router
+- Next.js `16.x` App Router with Server Components: every release builds a Next.js 16 app with Turbopack from the packed packages (`verify:next-server-components`, fixture `scripts/fixtures/next-rsc-consumer`)
+- Next.js `15.x` App Router: `apps/reference-next` type-checks against it (`tsc --noEmit`); no gate runs `next build` on 15
 - Vite SPA consumers
 
 The Next.js Pages Router is not on the verified line: GDS has no Pages Router recipe, template, reference fixture or recorded install proof at this version. See [Next.js Pages Router](#nextjs-pages-router) for what still applies.
@@ -391,8 +392,8 @@ An empty result is an accessibility defect: the page has lost the opaque overlay
 |---|---|
 | `Module not found` / `Can't resolve '@sovereignsquad/gds-theme/styles.css'` with only the umbrella installed | The umbrella exports no stylesheet subpath (`@sovereignsquad/gds/styles.css` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`), and a package manager with an isolated linker (pnpm by default) does not expose the umbrella's own dependencies to the app. Add `@sovereignsquad/gds-theme` as a direct dependency at the same version as the umbrella. |
 | Vite: check fails | Confirm the import sits in the entry module (`main.tsx`), once, above app CSS. GDS's own reference site imports `styles.css` this way in `apps/playground/src/main.tsx` and builds it with `vite build` in `npm run build`. |
-| Next.js with webpack: check fails | App Router: import it in `app/layout`. Pages Router: only `pages/_app` may import global CSS. No GDS gate runs `next build` against the stylesheet (the `reference-next` fixture's `build` script is `tsc --noEmit`). |
-| Next.js with Turbopack: build or dev error on the stylesheet | No GDS build or recorded install proof exercises Turbopack. Record the exact error and the Next.js version and file a GDS issue. Next.js 16 is outside the verified line in [section 1](#1-supported-consumer-baseline). |
+| Next.js with webpack: check fails | App Router: import it in `app/layout`. Pages Router: only `pages/_app` may import global CSS. No GDS gate builds Next.js with webpack. |
+| Next.js with Turbopack: build or dev error on the stylesheet | Every release builds a Next.js 16 App Router app with Turbopack, importing `styles.css` in `app/layout.tsx` (`verify:next-server-components`). If yours fails, compare it with that fixture, `scripts/fixtures/next-rsc-consumer`, then file a GDS issue with the exact error and the Next.js version. `next dev` with Turbopack is not exercised by a gate. |
 | Check passes in dev, fails in production | `packages/gds-theme/package.json` declares `"sideEffects": false`. A bundler that applies that flag to a side-effect-only CSS import removes the stylesheet from production output. File a GDS issue with the bundler and version. |
 
 Never copy `styles.css` into the app, whole or in part, to get past a bundler error. A copy stays at the version it was taken from, receives no fixes, and keeps any font `@import` it carried.

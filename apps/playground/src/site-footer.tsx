@@ -22,6 +22,7 @@ export function SiteFooter() {
         { id: 'releases', label: 'Releases', href: '/general-design-system/releases' },
         { id: 'issues', label: 'Issues', href: siteFacts.issuesUrl },
         { id: 'bug', label: 'Report a bug', href: `${siteFacts.issuesUrl}/new?template=bug.yml` },
+        { id: 'questions', label: 'Questions', href: siteFacts.discussionsUrl },
         { id: 'email', label: siteFacts.supportEmail, href: `mailto:${siteFacts.supportEmail}` },
       ]}
       secondary={(
