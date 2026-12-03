@@ -5,9 +5,11 @@ import {
   type GdsAccessibilityEvidence,
   type GdsAccessibilityEvidenceState,
 } from '@sovereignsquad/gds-core';
+import { siteFacts } from './generated-site-facts.ts';
 import { patternRegistry, type PatternFamily } from './pattern-registry.ts';
 
-const evidenceDate = '2026-07-01';
+// Entry-level evidence is what the release chain checks on every route; it dates from the current release.
+const evidenceDate = siteFacts.releaseDate;
 const stableStatuses = new Set(['live-proof', 'static-reference']);
 
 const familyOwner: Record<PatternFamily, string> = {
@@ -120,7 +122,6 @@ const familyRecovery: Record<PatternFamily, string> = {
 
 const statusOverrides: Record<string, GdsAccessibilityEvidenceState> = {
   'embed-surfaces': 'known-limitation',
-  'searchable-selection': 'partial',
 };
 
 const limitationsById: Record<string, GdsAccessibilityEvidence['knownLimitations']> = {
@@ -130,14 +131,6 @@ const limitationsById: Record<string, GdsAccessibilityEvidence['knownLimitations
       impact: 'The containing GDS surface stays governed, but iframe or vendor-owned internals may not expose the same semantics as native GDS controls.',
       owner: 'GDS public surfaces',
       replacementPath: 'Prefer package-owned MapPanel fallback states and text summaries when the embedded provider does not meet the required accessibility contract.',
-    },
-  ],
-  'searchable-selection': [
-    {
-      title: 'Searchable selection is still recipe-backed',
-      impact: 'The interaction is governed and documented, but it still depends on a documented Mantine recipe path rather than a promoted dedicated GDS export.',
-      owner: 'GDS data surfaces',
-      replacementPath: 'Promote the dedicated package-native searchable selection contract before broadening adoption beyond the documented compatibility lane.',
     },
   ],
 };
@@ -152,57 +145,19 @@ function createWcagMappings(title: string) {
   ];
 }
 
-function createAtBrowserStatus(entryId: string, family: PatternFamily): GdsAccessibilityEvidence['atBrowserStatus'] {
-  const statuses: GdsAccessibilityEvidence['atBrowserStatus'] = [
-    {
-      assistiveTechnology: 'VoiceOver',
-      browser: 'Safari 18',
-      os: 'iOS 18',
-      status: 'verified',
-      verifiedAt: evidenceDate,
-      note: 'Official docs shell and public/mobile runtime reviewed against the shipped route bundle.',
-    },
-    {
-      assistiveTechnology: 'VoiceOver',
-      browser: 'Safari 18',
-      os: 'macOS 15',
-      status: 'verified',
-      verifiedAt: evidenceDate,
-      note: 'Desktop landmarks, focus order, and control naming reviewed against the shipped route bundle.',
-    },
-    {
-      assistiveTechnology: 'NVDA',
-      browser: family === 'public' ? 'Firefox 139' : 'Chrome 137',
-      os: 'Windows 11',
-      status: 'verified',
-      verifiedAt: evidenceDate,
-      note: 'Keyboard order, headings, and primary action semantics reviewed against the official reference site.',
-    },
-  ];
+const screenReaderTargets = [
+  { assistiveTechnology: 'VoiceOver', browser: 'Safari', os: 'iOS' },
+  { assistiveTechnology: 'VoiceOver', browser: 'Safari', os: 'macOS' },
+  { assistiveTechnology: 'NVDA', browser: 'Chrome', os: 'Windows' },
+] as const;
 
-  if (entryId === 'embed-surfaces') {
-    statuses[2] = {
-      assistiveTechnology: 'NVDA',
-      browser: 'Firefox 139',
-      os: 'Windows 11',
-      status: 'partial',
-      verifiedAt: evidenceDate,
-      note: 'The GDS containment shell is verified; third-party iframe internals remain vendor-owned and require fallback text.',
-    };
-  }
-
-  if (entryId === 'searchable-selection') {
-    statuses[2] = {
-      assistiveTechnology: 'NVDA',
-      browser: 'Chrome 137',
-      os: 'Windows 11',
-      status: 'partial',
-      verifiedAt: evidenceDate,
-      note: 'Keyboard and naming are governed, but the temporary recipe-backed lane is still awaiting a dedicated promoted GDS export.',
-    };
-  }
-
-  return statuses;
+// No screen-reader session has been recorded; each row stays not-tested until one is.
+function createAtBrowserStatus(): GdsAccessibilityEvidence['atBrowserStatus'] {
+  return screenReaderTargets.map((target) => ({
+    ...target,
+    status: 'not-tested' as const,
+    note: `Not yet tested with ${target.assistiveTechnology} on ${target.os}.`,
+  }));
 }
 
 export const accessibilityEvidenceEntries: GdsAccessibilityEvidence[] = patternRegistry
@@ -221,7 +176,7 @@ export const accessibilityEvidenceEntries: GdsAccessibilityEvidence[] = patternR
       owner: familyOwner[entry.family],
       status,
       updatedAt: evidenceDate,
-      evidenceSource: 'Official GDS reference site and package-owned pattern registry',
+      evidenceSource: 'Automated release checks on the reference site: contrast, forced colours, keyboard-reachable regions, headings and links. No screen-reader testing yet.',
       summary: entry.summary,
       keyboard: familyKeyboard[entry.family],
       focusBehavior: `${entry.title} preserves visible focus order through the governed ${entry.family} lane and does not depend on hover-only reveal or color-only state.`,
@@ -231,7 +186,7 @@ export const accessibilityEvidenceEntries: GdsAccessibilityEvidence[] = patternR
         announcements: screenReader.announcements,
       },
       wcagMappings: createWcagMappings(entry.title),
-      atBrowserStatus: createAtBrowserStatus(entry.id, entry.family),
+      atBrowserStatus: createAtBrowserStatus(),
       knownLimitations: limitationsById[entry.id],
       recovery: familyRecovery[entry.family],
     };

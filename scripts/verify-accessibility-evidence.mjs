@@ -29,10 +29,6 @@ if (!accessibilityEvidenceSummary.withKnownLimitations) {
   failures.push('Accessibility evidence summary must report at least one known limitation entry.');
 }
 
-if (!accessibilityEvidenceSummary.atStatuses.verified) {
-  failures.push('Accessibility evidence summary must include verified AT/browser rows.');
-}
-
 if (failures.length) {
   console.error('Accessibility evidence verification failed:');
   for (const failure of failures) {
@@ -46,5 +42,6 @@ console.log(
   + `${accessibilityEvidenceSummary.verified} verified, `
   + `${accessibilityEvidenceSummary.knownLimitation} known limitation, `
   + `${accessibilityEvidenceSummary.partial} partial, `
-  + `${accessibilityEvidenceSummary.atStatuses.verified} verified AT/browser rows.`,
+  + `${accessibilityEvidenceSummary.atStatuses.verified} verified and `
+  + `${accessibilityEvidenceSummary.atStatuses['not-tested']} not-tested screen-reader rows.`,
 );

@@ -3950,7 +3950,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <GdsStack gap="sm">
           <ActionBar primary={{ action: 'search' }} secondary={[{ action: 'submit' }]} />
           <DataToolbar
-            searchSlot={<TextInput aria-label="Search selection" />}
+            searchSlot={<SearchableSelectDemo />}
             filterSlot={<TextInput aria-label="Filter selection" />}
             sortSlot={<Button variant="default" size="compact-sm" type="button">Sort</Button>}
             resetAction={<Button variant="default" size="compact-sm" type="button">Reset</Button>}

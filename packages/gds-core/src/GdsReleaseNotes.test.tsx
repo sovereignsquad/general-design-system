@@ -33,8 +33,9 @@ const releases: GdsRelease[] = [
 describe('GdsReleaseNotes (#978)', () => {
   it('renders each release with its title, date, sections, lists, code and tables, and passes axe', async () => {
     const { container } = renderWithGds(<GdsReleaseNotes releases={releases} issueHref={(issue) => `https://example.com/issues/${issue}`} />);
-    expect(screen.getByRole('heading', { level: 2, name: '2.0.0 — Neutral presets' })).toBeInTheDocument();
-    expect(screen.getByText('2026-11-16')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: '2.0.0 · Nov 16, 2026' })).toBeInTheDocument();
+    expect(screen.getByText('Nov 16, 2026', { selector: 'time' })).toHaveAttribute('datetime', '2026-11-16');
+    expect(screen.getByText('Neutral presets')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: /Theme presets renamed/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '#985' })).toHaveAttribute('href', 'https://example.com/issues/985');
     expect(screen.getByText('harbor', { selector: 'code' })).toBeInTheDocument();
@@ -66,6 +67,19 @@ describe('GdsReleaseNotes (#978)', () => {
       expect(paragraph?.textContent).toBe('secondary/subtle/danger are unchanged (#12).');
       unmount();
     }
+  });
+
+  it('renders a version index linking to each release when given indexLabel', () => {
+    renderWithGds(<GdsReleaseNotes releases={releases} indexLabel="Versions" />);
+    const index = screen.getByRole('navigation', { name: 'Versions' });
+    const links = within(index).getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['#release-2-0-0', '#release-1-0-0', '#release-1-0-0-2']);
+    expect(links[0]).toHaveTextContent('2.0.0 (Nov 16, 2026)');
+  });
+
+  it('renders no version index without indexLabel', () => {
+    renderWithGds(<GdsReleaseNotes releases={releases} />);
+    expect(screen.queryByRole('navigation')).toBeNull();
   });
 
   it('leaves issue references as text without issueHref', () => {

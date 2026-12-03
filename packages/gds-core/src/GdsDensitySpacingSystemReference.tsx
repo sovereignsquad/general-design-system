@@ -42,8 +42,9 @@ export function GdsDensitySpacingSystemReference() {
       <Stack gap="2xs">
         <Text fw={700}>Control heights — the accessibility floor holds</Text>
         <Text size="sm">
-          Five control sizes. GDS holds a {GDS_MIN_TARGET_PX}px floor (stricter than WCAG
-          2.5.8&rsquo;s 24px — the AAA figure Apple and Google both publish). A compact or
+          Five control sizes. GDS holds a {GDS_MIN_TARGET_PX}px floor: the WCAG 2.5.5 Target
+          Size (Enhanced) figure at level AAA, and Apple&rsquo;s minimum. WCAG 2.5.8 Target Size
+          (Minimum), at level AA, asks for 24px. A compact or
           spacious density mode scales spacing freely, but a control height only shrinks below
           the floor when the size carries a recorded exception below.
         </Text>

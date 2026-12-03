@@ -19,6 +19,8 @@ import {
   type GdsTourStep,
   GdsBox,
   InlineText,
+  type GdsAccessibilityEvidenceSummary,
+  type GdsAtBrowserStatus,
 } from '@sovereignsquad/gds-core';
 // Statically imported (renders on first paint of / and /themes) from its own
 // subpath, not the main barrel, so consumers who don't use it don't bundle it.
@@ -800,6 +802,20 @@ export function OverviewPage({
   );
 }
 
+function describeScreenReaderTesting(rows: GdsAtBrowserStatus[]) {
+  const tested = rows.filter((row) => row.status !== 'not-tested');
+  if (tested.length === 0) return 'Not yet tested';
+  return tested.map((row) => `${row.assistiveTechnology} ${row.os}: ${row.status}, ${row.verifiedAt}`).join('; ');
+}
+
+function describeScreenReaderSummary(atStatuses: GdsAccessibilityEvidenceSummary['atStatuses']) {
+  const total = Object.values(atStatuses).reduce((sum, count) => sum + count, 0);
+  const tested = total - atStatuses['not-tested'];
+  return tested === 0
+    ? 'No entry has been tested with a screen reader yet.'
+    : `${tested} of ${total} screen-reader checks are recorded; ${atStatuses.verified} passed.`;
+}
+
 export function CoveragePage() {
   const statusCounts = patternRegistry.reduce<Record<string, number>>((acc, entry) => {
     acc[entry.coverageStatus] = (acc[entry.coverageStatus] ?? 0) + 1;
@@ -819,7 +835,8 @@ export function CoveragePage() {
     pattern: entry.title,
     status: entry.status,
     owner: entry.owner,
-    route: entry.route,
+    screenReaders: describeScreenReaderTesting(entry.atBrowserStatus),
+    checked: entry.updatedAt,
   }));
 
   return (
@@ -841,8 +858,8 @@ export function CoveragePage() {
           columns={2}
           variant="compact"
           items={[
-            { id: 'live-proof', title: 'Live proof', description: `${statusCounts['live-proof'] ?? 0} patterns are rendered in interactive routes.` },
-            { id: 'static-reference', title: 'Static reference', description: `${statusCounts['static-reference'] ?? 0} patterns are documented without a live runtime proof.` },
+            { id: 'live-proof', title: 'Live proof', description: `${statusCounts['live-proof'] ?? 0} of the ${patternRegistry.length} catalog entries (components, foundations, systems and patterns) render a live example.` },
+            { id: 'static-reference', title: 'Static reference', description: `${statusCounts['static-reference'] ?? 0} of the ${patternRegistry.length} catalog entries are documented without a live example.` },
           ]}
         />
       </ReferenceSection>
@@ -860,23 +877,24 @@ export function CoveragePage() {
         />
       </ReferenceSection>
       <GdsBox data-gds-tour-target="coverage-evidence">
-      <ReferenceSection title="Accessibility evidence" description="Every stable pattern publishes package-owned keyboard, focus, WCAG, screen-reader, and AT/browser evidence. Known limitations stay visible here instead of hiding in release notes.">
+      <ReferenceSection title="Accessibility evidence" description="Each entry's evidence comes from the automated checks the release chain runs on every route: contrast, forced colours, keyboard-reachable regions, headings and links. Checked is the release those checks last passed on. Screen-reader testing is recorded separately, per screen reader.">
         <FeatureBand
           columns={4}
           variant="compact"
           items={[
-            { id: 'evidence-total', title: 'Documented patterns', description: `${accessibilityEvidenceSummary.total} stable patterns publish structured accessibility evidence.` },
-            { id: 'evidence-verified', title: 'Verified', description: `${accessibilityEvidenceSummary.verified} patterns are currently marked verified.` },
-            { id: 'evidence-known', title: 'Known limitations', description: `${accessibilityEvidenceSummary.withKnownLimitations} patterns disclose an explicit limitation and recovery path.` },
-            { id: 'evidence-at', title: 'AT/browser checks', description: `${accessibilityEvidenceSummary.atStatuses.verified} verified assistive-technology/browser rows are shipped in the registry.` },
+            { id: 'evidence-total', title: 'Documented entries', description: `${accessibilityEvidenceSummary.total} catalog entries publish structured accessibility evidence.` },
+            { id: 'evidence-verified', title: 'Automated checks', description: `${accessibilityEvidenceSummary.verified} pass the automated release checks with no documented limitation.` },
+            { id: 'evidence-known', title: 'Known limitations', description: `${accessibilityEvidenceSummary.withKnownLimitations} document a limitation and a recovery path.` },
+            { id: 'evidence-at', title: 'Screen readers', description: describeScreenReaderSummary(accessibilityEvidenceSummary.atStatuses) },
           ]}
         />
         <SimpleDataTable
           columns={[
-            { key: 'pattern', header: 'Pattern' },
+            { key: 'pattern', header: 'Entry' },
             { key: 'status', header: 'Evidence' },
+            { key: 'checked', header: 'Checked' },
+            { key: 'screenReaders', header: 'Screen readers' },
             { key: 'owner', header: 'Owner' },
-            { key: 'route', header: 'Route' },
           ]}
           rows={evidenceRows}
           getRowKey={(row) => row.id}
@@ -891,13 +909,6 @@ export function ApiReferencePage() {
   const { locale } = useGdsTranslation();
   const i18n = getSiteCopy(apiReferenceCopy, locale);
   const summary = getApiReferenceSummary();
-  const evidenceRows = accessibilityEvidenceEntries.slice(0, 12).map((entry) => ({
-    id: entry.id,
-    pattern: entry.title,
-    status: entry.status,
-    route: entry.route,
-    source: entry.evidenceSource,
-  }));
   const rows = getApiReferenceEntries().map((entry) => ({
     id: `${entry.packageName}:${entry.exportName}`,
     exportName: entry.exportName,
@@ -927,10 +938,10 @@ export function ApiReferencePage() {
           variant="compact"
           items={[
             { id: 'exports', title: 'Exports', description: `${publicCount} public API entries are documented.` },
-            { id: 'live', title: 'Live proof', description: `${summary['live-proof'] ?? 0} entries have live route evidence.` },
-            { id: 'support', title: 'Support API', description: `${summary['support-api'] ?? 0} entries are documented support contracts.` },
-            { id: 'canonical', title: 'Canonical', description: `${summary.canonical ?? 0} entries are stable GDS contracts.` },
-            { id: 'boundary', title: 'Dependency-governed', description: `${(summary['mantine-backed'] ?? 0) + (summary['tabler-backed'] ?? 0)} entries expose governed implementation boundaries.` },
+            { id: 'live', title: 'Live proof', description: `${summary.status['live-proof'] ?? 0} of the ${publicCount} render in a live example on this site.` },
+            { id: 'support', title: 'Support API', description: `${summary.status['support-api'] ?? 0} of the ${publicCount} are helpers, types and registries documented here without a live example.` },
+            { id: 'canonical', title: 'Canonical', description: `${summary.stability.canonical ?? 0} of the ${publicCount} are stable GDS contracts.` },
+            { id: 'boundary', title: 'Dependency-governed', description: `${(summary.dependencyBoundary['mantine-backed'] ?? 0) + (summary.dependencyBoundary['tabler-backed'] ?? 0)} of the ${publicCount} expose a Mantine or Tabler implementation boundary.` },
           ]}
         />
       </ReferenceSection>
@@ -942,34 +953,25 @@ export function ApiReferencePage() {
             title: packageName,
             description: packageName === '@sovereignsquad/gds'
               ? `Re-exports ${getUmbrellaExportCount()} runtime exports of gds-theme, gds-core and gds-admin; each row below names the umbrella entry to import from.`
-              : `${summary[packageName] ?? 0} documented exports. Install this lane only when the package matches the product surface.`,
+              : `${summary.packageName[packageName] ?? 0} documented exports. Install this lane only when the package matches the product surface.`,
             href: '/general-design-system/api',
             badge: packageName.includes('admin') ? 'operator' : packageName.includes('theme') ? 'theme' : 'runtime',
           }))}
         />
       </ReferenceSection>
       </GdsBox>
-      <ReferenceSection title="Accessibility evidence contract" description="The API surface is paired with a package-owned evidence registry so consumers can audit keyboard behavior, visible focus, WCAG mapping, assistive-technology coverage, known limitations, and recovery notes before adoption.">
+      <ReferenceSection title="Accessibility evidence contract" description="The API surface is paired with a package-owned evidence registry so consumers can audit keyboard behavior, visible focus, WCAG mapping, screen-reader testing, known limitations, and recovery notes before adoption. The full table is on the Coverage Matrix.">
         <FeatureBand
           columns={4}
           variant="compact"
           items={[
-            { id: 'evidence-registry', title: 'Evidence records', description: `${accessibilityEvidenceSummary.total} stable pattern records are generated from the shipped registry.` },
+            { id: 'evidence-registry', title: 'Evidence records', description: `${accessibilityEvidenceSummary.total} catalog entries publish an evidence record.` },
             { id: 'evidence-helper', title: 'Lookup helpers', description: 'The public @sovereignsquad/gds-core helper exports resolve evidence by id, build deterministic indexes, summarize coverage, and validate freshness.' },
-            { id: 'evidence-status', title: 'Visible limitations', description: `${accessibilityEvidenceSummary.knownLimitation} patterns remain flagged as known limitations instead of pretending to be fully verified.` },
-            { id: 'evidence-at-status', title: 'AT/browser matrix', description: `${accessibilityEvidenceSummary.atStatuses.verified} verified assistive-technology/browser rows are included in the current release.` },
+            { id: 'evidence-status', title: 'Known limitations', description: `${accessibilityEvidenceSummary.withKnownLimitations} document a limitation and a recovery path.` },
+            { id: 'evidence-at-status', title: 'Screen readers', description: describeScreenReaderSummary(accessibilityEvidenceSummary.atStatuses) },
           ]}
         />
-        <SimpleDataTable
-          columns={[
-            { key: 'pattern', header: 'Pattern' },
-            { key: 'status', header: 'Evidence' },
-            { key: 'route', header: 'Route' },
-            { key: 'source', header: 'Source' },
-          ]}
-          rows={evidenceRows}
-          getRowKey={(row) => row.id}
-        />
+        <GdsInlineLink href="/general-design-system/coverage">Every entry's evidence, on the Coverage Matrix</GdsInlineLink>
       </ReferenceSection>
       <GdsBox data-gds-tour-target="api-table">
       <ReferenceSection title={i18n.tableTitle} description={i18n.tableDescription}>

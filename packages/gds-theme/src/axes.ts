@@ -287,8 +287,9 @@ export const GDS_SPACE_STEPS: GdsSpaceStep[] = ['none', '3xs', '2xs', 'xs', 'sm'
 export const GDS_CONTROL_SIZES: GdsControlSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /**
- * WCAG 2.2 Target Size (Minimum), 2.5.8: 24x24 CSS px. GDS holds the stricter AAA 2.5.5
- * figure of 44px instead (also published by Apple and Google).
+ * WCAG 2.2 Target Size (Minimum), 2.5.8, level AA: 24x24 CSS px. GDS holds the
+ * Target Size (Enhanced), 2.5.5, level AAA figure of 44px instead, which is also Apple's
+ * minimum (Google's is 48dp).
  *
  * Sizes below this are permitted only with a recorded exception — see
  * {@link GDS_CONTROL_HEIGHT_EXCEPTIONS}.

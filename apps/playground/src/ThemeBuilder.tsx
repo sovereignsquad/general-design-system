@@ -16,11 +16,11 @@ import { createBrandTheme, GdsBrandThemeError, GDS_DEFAULT_DESIGN_RULE_PROFILE }
 type BrandKey = 'navy' | 'terracotta' | 'sage' | 'cream' | 'slate';
 
 const BRAND_FIELDS: { key: BrandKey; label: string; hint: string }[] = [
-  { key: 'navy', label: 'Primary (navy)', hint: 'brand.primary / bg.inverse' },
-  { key: 'terracotta', label: 'Accent (terracotta)', hint: 'brand.accent / price' },
-  { key: 'sage', label: 'Support (sage)', hint: 'state.success' },
-  { key: 'cream', label: 'Page (cream)', hint: 'bg.page' },
-  { key: 'slate', label: 'Secondary text (slate)', hint: 'text.secondary' },
+  { key: 'navy', label: 'Primary', hint: 'brandColors.navy: brand.primary / bg.inverse' },
+  { key: 'terracotta', label: 'Accent', hint: 'brandColors.terracotta: brand.accent / price' },
+  { key: 'sage', label: 'Support', hint: 'brandColors.sage: state.success' },
+  { key: 'cream', label: 'Page background', hint: 'brandColors.cream: bg.page' },
+  { key: 'slate', label: 'Secondary text', hint: 'brandColors.slate: text.secondary' },
 ];
 
 const EMPTY_COLORS: Record<BrandKey, string> = {

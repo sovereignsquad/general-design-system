@@ -4,7 +4,9 @@ export type GdsAccessibilityEvidenceState =
   | 'partial'
   | 'known-limitation'
   | 'not-applicable'
-  | 'expired';
+  | 'expired'
+  /** No one has run this check yet. An AT/browser row with this status carries no `verifiedAt`. */
+  | 'not-tested';
 
 /** Documented keyboard behavior for a component or pattern. */
 export interface GdsKeyboardBehavior {
@@ -41,8 +43,8 @@ export interface GdsAtBrowserStatus {
   browser: string;
   os: string;
   status: GdsAccessibilityEvidenceState;
-  /** ISO date the AT/browser combination was last verified. */
-  verifiedAt: string;
+  /** ISO date the AT/browser combination was last tested. Required unless `status` is `'not-tested'`, which must leave it out. */
+  verifiedAt?: string;
   note: string;
 }
 
@@ -88,6 +90,7 @@ export interface GdsAccessibilityEvidenceSummary {
   knownLimitation: number;
   notApplicable: number;
   expired: number;
+  notTested: number;
   withKnownLimitations: number;
   /** Count of AT/browser rows by their individual status. */
   atStatuses: Record<GdsAccessibilityEvidenceState, number>;
@@ -128,6 +131,7 @@ export function getGdsAccessibilityEvidenceSummary(entries: GdsAccessibilityEvid
     'known-limitation': 0,
     'not-applicable': 0,
     expired: 0,
+    'not-tested': 0,
   };
 
   for (const entry of entries) {
@@ -143,6 +147,7 @@ export function getGdsAccessibilityEvidenceSummary(entries: GdsAccessibilityEvid
     knownLimitation: entries.filter((entry) => entry.status === 'known-limitation').length,
     notApplicable: entries.filter((entry) => entry.status === 'not-applicable').length,
     expired: entries.filter((entry) => entry.status === 'expired').length,
+    notTested: entries.filter((entry) => entry.status === 'not-tested').length,
     withKnownLimitations: entries.filter((entry) => (entry.knownLimitations?.length ?? 0) > 0).length,
     atStatuses,
   };
@@ -157,7 +162,8 @@ function diffDays(isoDate: string) {
 /**
  * Validates evidence entries against the governance rules — required fields,
  * unique ids, the mandatory WCAG criteria, staleness (older than 180 days must
- * be marked expired), and consistency of known-limitation records — returning
+ * be marked expired), AT/browser dates (required on a tested row, absent on a
+ * `'not-tested'` row), and consistency of known-limitation records — returning
  * the pass/fail result, failure messages, and the summary.
  */
 export function validateGdsAccessibilityEvidence(entries: GdsAccessibilityEvidence[]): GdsAccessibilityEvidenceValidationResult {
@@ -201,6 +207,16 @@ export function validateGdsAccessibilityEvidence(entries: GdsAccessibilityEviden
     }
 
     for (const status of entry.atBrowserStatus) {
+      if (status.status === 'not-tested') {
+        if (status.verifiedAt !== undefined) {
+          failures.push(`${entry.id} AT/browser status ${status.assistiveTechnology}/${status.browser} is not tested but carries a verifiedAt date.`);
+        }
+        continue;
+      }
+      if (status.verifiedAt === undefined) {
+        failures.push(`${entry.id} AT/browser status ${status.assistiveTechnology}/${status.browser} is ${status.status} but has no verifiedAt date.`);
+        continue;
+      }
       const age = diffDays(status.verifiedAt);
       if (Number.isNaN(age) || age < 0) {
         failures.push(`${entry.id} has an invalid AT/browser verifiedAt value.`);

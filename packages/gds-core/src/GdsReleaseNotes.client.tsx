@@ -1,13 +1,15 @@
 'use client';
 
 import { Fragment, type ReactNode } from 'react';
-import { Table } from '@mantine/core';
+import { Group, Table } from '@mantine/core';
 import { DocsCodeBlock } from './DocsCodeBlock';
 import { GdsInlineLink } from './GdsInlineLink';
 import { GdsBox, GdsStack } from './LayoutPrimitives';
 import { SectionPanel } from './SectionPanel';
 import { BodyText, CardTitle, InlineEmphasis, InlineText, MetadataText } from './Typography';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
+import { formatGdsDate } from './GdsI18nRuntime.shared';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** A run of inline release-note text. */
 export type GdsReleaseNoteInline =
@@ -52,6 +54,8 @@ export interface GdsReleaseNotesProps {
   issueHref?: (issue: number) => string;
   /** Heading level of each release title, so the list fits the page outline. Defaults to `2`. */
   headingLevel?: 2 | 3;
+  /** Accessible name of a version index linking to each release. Without it, no index renders. */
+  indexLabel?: string;
 }
 
 const ISSUE_REFERENCE = /#(\d+)/g;
@@ -150,21 +154,38 @@ function releaseAnchor(releases: GdsRelease[], index: number): string {
 
 /**
  * Release notes as a list of releases, newest first. Each release is a panel headed by its
- * version and title, with its date as metadata and each section as a sub-heading. Issue
+ * version and locale-formatted date, with its title as the summary below and each section as a
+ * sub-heading. With `indexLabel`, a version index links to each release. Issue
  * references such as `#123` link through `issueHref`. The content model is plain data, so a
  * changelog can be parsed at build time and rendered without a Markdown runtime.
  */
-export function GdsReleaseNotes({ releases, issueHref, headingLevel = 2 }: GdsReleaseNotesProps) {
+export function GdsReleaseNotes({ releases, issueHref, headingLevel = 2, indexLabel }: GdsReleaseNotesProps) {
   const sectionLevel = (headingLevel + 1) as 3 | 4;
+  const { locale } = useGdsTranslation();
+  // Changelog dates are calendar days; formatting in UTC keeps the day from shifting by time zone.
+  const dateLabel = (date: string) => formatGdsDate(`${date}T00:00:00Z`, { locale, dateStyle: 'medium', timeZone: 'UTC' });
   return (
     <GdsStack gap="lg" data-gds-release-notes="">
+      {indexLabel && releases.length ? (
+        <nav aria-label={indexLabel} data-gds-release-index="">
+          <Group component="ul" role="list" gap="md" wrap="wrap" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {releases.map((release, index) => (
+              <li key={`${release.version}-${index}`}>
+                <GdsInlineLink href={`#${releaseAnchor(releases, index)}`}>
+                  {release.date ? `${release.version} (${dateLabel(release.date)})` : release.version}
+                </GdsInlineLink>
+              </li>
+            ))}
+          </Group>
+        </nav>
+      ) : null}
       {releases.map((release, index) => (
         <SectionPanel
           key={`${release.version}-${index}`}
           id={releaseAnchor(releases, index)}
           titleOrder={headingLevel}
-          title={release.title ? `${release.version} — ${release.title}` : release.version}
-          description={release.date ? <MetadataText>{release.date}</MetadataText> : undefined}
+          title={release.date ? <>{release.version} · <time dateTime={release.date}>{dateLabel(release.date)}</time></> : release.version}
+          description={release.title ? <MetadataText>{release.title}</MetadataText> : undefined}
         >
           <GdsStack gap="md">
             {release.intro?.length ? renderBlocks(release.intro, issueHref, `${release.version}-intro`) : null}

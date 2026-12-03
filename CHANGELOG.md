@@ -4,6 +4,17 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Accessibility evidence says what was tested; counts, release notes and theme guidance agree (#1054)
+
+- No screen-reader testing has been recorded, and the evidence now says so. Every VoiceOver (iOS, macOS) and NVDA (Windows) row is `not-tested` with no date; before, each of the 139 entries claimed all three as verified on 2026-07-01, a date stamped by the registry, not taken from a test. The entry-level evidence names the automated release checks it rests on and is dated from the current release in `CHANGELOG.md`, through the new `releaseDate` site fact. `ACCESSIBILITY_EVIDENCE.md`, `docs/ACCESSIBILITY_PER_COMPONENT.md` and `VPAT_CONFORMANCE.md` say the same.
+- `gds-core`: `GdsAccessibilityEvidenceState` gains `'not-tested'`. `GdsAtBrowserStatus.verifiedAt` is optional: `validateGdsAccessibilityEvidence` requires it on a tested row and rejects it on a `'not-tested'` row. The summary gains `notTested`, and `atStatuses` counts `'not-tested'` rows.
+- The Coverage Matrix shows each entry's check date and screen-reader status. The API page links to it in place of a 12-row sample, and both pages count limitations the same way (entries with a documented limitation). The stale "searchable selection is recipe-backed" limitation is removed; its example renders `SearchableSelect`.
+- The API page's Support API figure counted each support entry twice; `getApiReferenceSummary` keeps each dimension separate. The Coverage Matrix counts catalog entries (components, foundations, systems and patterns), so its total no longer reads as a contradiction of the Patterns page's composition count.
+- Foundations describes 44px as the WCAG 2.5.5 Target Size (Enhanced, AAA) figure and Apple's minimum, and 24px as the WCAG 2.5.8 (AA) minimum.
+- `GdsReleaseNotes` headings carry the version and the locale-formatted date, with the release title as its summary below. With the new `indexLabel`, a version index links to each release; the release notes page uses it.
+- Themes lists `createBrandTheme(...)` with `createPublicBrandTheme(...)`, which it builds on, so the lane list and the brand-factory section agree. The theme builder labels its fields Primary, Accent, Support, Page background and Secondary text, with the `brandColors` key in the hint.
+- The use-case table's checks are commands a consumer runs in its own repository (`gds-compliance`, `@sovereignsquad/gds-a11y`), not this repository's scripts.
+
 ### The issue-board audit reads issues over REST (#1053)
 
 - `audit:board` and `audit:board:strict` list open issues through the REST issues endpoint, leaving pull requests out. They used `gh issue list`, which goes through GraphQL; where GraphQL is refused, the non-strict audit inside `verify:release` warned and skipped itself.

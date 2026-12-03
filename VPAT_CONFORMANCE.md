@@ -36,7 +36,7 @@ Conformance claims are grounded in first-party, re-runnable repository evidence,
 - **Input-zoom guard** — `scripts/verify-input-zoom-guard-runtime.mjs` asserts focused text controls compute to ≥ 16px so mobile browsers do not force-zoom (supports Resize Text).
 - **Kanban drag accessibility gate** — `scripts/verify-kanban-drag-accessibility-runtime.mjs` asserts the opt-in pointer/keyboard drag never removes the keyboard-and-screen-reader "Move to column" menu, and that the drag handle is itself a labeled, keyboard-focusable control (no native HTML5 drag).
 - **Consumer a11y CI package** — `@sovereignsquad/gds-a11y` ([`A11Y_CI_PACKAGE.md`](A11Y_CI_PACKAGE.md)) exposes axe scans, keyboard tab-order assertions, focus-trap assertions, and a contrast gate for the consumer's own routes, with a metadata-only suppression policy that refuses to hide expired suppressions or a missing GDS primitive.
-- **Assistive-technology coverage** — the registry tracks shipped evidence against VoiceOver + Safari (iOS, macOS) and NVDA + Chrome/Firefox (Windows).
+- **Assistive-technology coverage** — the registry has rows for VoiceOver + Safari (iOS, macOS) and NVDA + Chrome (Windows). No screen-reader testing has been recorded: every row is `not-tested`. The conformance claims in this document rest on the automated checks above, not on screen-reader sessions.
 
 Re-run the full evidence chain with `npm run verify:accessibility-evidence && npm run verify:release`.
 

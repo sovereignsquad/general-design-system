@@ -1264,7 +1264,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Required Reusable Pattern Families',
     family: 'data',
     section: 'Search & Data Views',
-    summary: 'Searchable selection follows the documented Mantine recipe path until a dedicated GDS export is promoted.',
+    summary: 'Searchable selection inside a data toolbar, with SearchableSelect as the search control.',
   },
   {
     id: 'vocabulary-extension-lane',

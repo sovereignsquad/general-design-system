@@ -29,7 +29,7 @@ These hold for every stable pattern regardless of family (mandatory registry fie
 - **Focus:** visible focus is preserved in light, dark, **and** forced-colors modes and never depends on hover-only reveal or color-only state.
 - **Screen reader:** documented semantics are exposed through semantic HTML or governed roles; state copy stays visible in the DOM (not color-only).
 - **WCAG baseline mapping:** `1.3.1` Info & Relationships, `1.4.3` Contrast (Minimum), `2.1.1` Keyboard, `2.4.7` Focus Visible, `4.1.2` Name, Role, Value.
-- **AT/browser evidence:** reviewed against VoiceOver + Safari (iOS, macOS) and NVDA + Chrome/Firefox (Windows).
+- **AT/browser evidence:** rows for VoiceOver + Safari (iOS, macOS) and NVDA + Chrome (Windows). None has been tested yet; every row is `not-tested`.
 
 ## Per-family reference
 

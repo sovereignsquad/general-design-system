@@ -44,11 +44,13 @@ Additional criteria may be added where a pattern needs them, but these five are 
 
 ## AT / Browser Matrix
 
-The registry currently tracks shipped evidence against these baseline environments:
+Each entry has one screen-reader row per target environment:
 
 - VoiceOver + Safari on iOS
 - VoiceOver + Safari on macOS
-- NVDA + Chrome or Firefox on Windows
+- NVDA + Chrome on Windows
+
+No screen-reader testing has been recorded yet, so every row has status `not-tested` and no `verifiedAt` date. A row moves to `verified`, `partial` or `known-limitation` only when a person runs the test, and it then carries the date of that test. The entry-level status and `updatedAt` describe the automated release checks (contrast, forced colours, keyboard-reachable regions, headings and links); `updatedAt` is the current release's date from `CHANGELOG.md`.
 
 Known limitations must stay visible in the registry. They are not allowed to hide behind vague “supported by browser defaults” wording.
 
@@ -67,5 +69,6 @@ The gate fails when:
 - required fields are missing
 - required WCAG mappings are absent
 - AT/browser rows are missing
+- a tested AT/browser row has no `verifiedAt` date, or a `not-tested` row has one
 - evidence is stale but not marked expired
 - a known limitation has no owner or recovery path

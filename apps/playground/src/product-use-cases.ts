@@ -10,6 +10,7 @@ export interface ProductUseCase {
   decisionRule: string;
   deliveryNotes: string[];
   accessibility: string;
+  /** Checks a consumer runs in its own repository with the published GDS tools. */
   operationalChecks: string[];
   risk: UseCaseRisk;
 }
@@ -29,7 +30,7 @@ export const productUseCases: ProductUseCase[] = [
       'Keep media, empty, loading, and error states visible in acceptance testing.',
     ],
     accessibility: 'Public pages must preserve heading order, visible focus, CTA names, contrast, and reduced-motion behavior.',
-    operationalChecks: ['npm run verify:references', 'npm run verify:i18n-route-coverage', 'gds-compliance check'],
+    operationalChecks: ['gds-compliance check --manifest ./gds-adoption.json', 'runGdsAxeScan and runGdsContrastGate (@sovereignsquad/gds-a11y) on each public route'],
     risk: 'medium',
   },
   {
@@ -46,7 +47,7 @@ export const productUseCases: ProductUseCase[] = [
       'Document retry and rollback behavior for destructive operations.',
     ],
     accessibility: 'Admin controls must keep labels, field errors, table headers, focus trap, and return focus intact.',
-    operationalChecks: ['npm run test:run --workspace=@sovereignsquad/gds-admin', 'npm run verify:api-docs-coverage'],
+    operationalChecks: ['gds-compliance check --manifest ./gds-adoption.json', 'expectGdsFocusTrap on every modal and drawer, expectGdsTabOrder on every form (@sovereignsquad/gds-a11y)'],
     risk: 'high',
   },
   {
@@ -63,7 +64,7 @@ export const productUseCases: ProductUseCase[] = [
       'Fail release when docs or i18n coverage drifts.',
     ],
     accessibility: 'Docs routes must expose landmarks, structured headings, keyboard navigation, readable code, and localized copy where declared.',
-    operationalChecks: ['npm run verify:api-docs-coverage', 'npm run verify:i18n-route-coverage', 'npm run verify:playground-internal-links'],
+    operationalChecks: ['gds-compliance check --manifest ./gds-adoption.json', 'runGdsAxeScan (@sovereignsquad/gds-a11y) on each docs route'],
     risk: 'low',
   },
   {
@@ -80,7 +81,7 @@ export const productUseCases: ProductUseCase[] = [
       'Provide reduced-motion behavior and keyboard alternatives for playback controls.',
     ],
     accessibility: 'Controls require names, keyboard operation, status announcements, non-color-only state, and mobile-safe layout.',
-    operationalChecks: ['npm run verify:references', 'npm run verify:api-docs-coverage'],
+    operationalChecks: ['gds-compliance check --manifest ./gds-adoption.json', 'expectGdsTabOrder on the playback controls (@sovereignsquad/gds-a11y)'],
     risk: 'high',
   },
 ];

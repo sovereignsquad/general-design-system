@@ -32,13 +32,13 @@ export function ReleaseNotesPage() {
     <DocsPageShell
       eyebrow="Changelog"
       title="Release notes"
-      lead="What each GDS release changed, built from CHANGELOG.md at build time. Issue numbers link to the issue that tracked the change."
+      lead="What each GDS release changed, built from CHANGELOG.md at build time. Unreleased lists changes on main that are not yet published to npm. Issue numbers link to the issue that tracked the change."
     >
       <GdsStack gap="lg">
         <MetadataText>
           {`${releaseGroups.reduce((sum, group) => sum + group.count, 0)} entries across ${releaseGroups.length} groups: ${releaseGroups.map((group) => `${groupLabel(group.id)} (${group.count})`).join(', ')}.`}
         </MetadataText>
-        <GdsReleaseNotes releases={releases} issueHref={(issue) => `${ISSUES_URL}${issue}`} />
+        <GdsReleaseNotes releases={releases} issueHref={(issue) => `${ISSUES_URL}${issue}`} indexLabel="Versions on this page" />
         {failed ? (
           <StateBlock variant="error" title="Release notes did not load" description={`The ${groupLabel(failed)} releases could not be loaded. Reload the page to try again.`} />
         ) : null}

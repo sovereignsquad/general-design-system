@@ -247,6 +247,40 @@ describe('@sovereignsquad/gds-core', () => {
     expect(validation.failures).toEqual([]);
   });
 
+  it('accepts an undated not-tested screen-reader row and rejects a dated one or an undated tested one', () => {
+    const base = {
+      id: 'demo',
+      title: 'Demo pattern',
+      kind: 'pattern' as const,
+      route: '/patterns/foundations',
+      owner: 'GDS foundations',
+      status: 'verified' as const,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      evidenceSource: 'Automated release checks',
+      summary: 'Structured accessibility evidence for a stable pattern.',
+      keyboard: { tabSequence: 'Tab moves in visible order.', activation: 'Enter activates.' },
+      focusBehavior: 'Visible focus remains present.',
+      screenReader: { summary: 'Named controls.', semantics: ['button'], announcements: ['state is announced'] },
+      wcagMappings: ['1.3.1', '1.4.3', '2.1.1', '2.4.7', '4.1.2'].map((criterion) => ({ criterion, level: 'A' as const, note: 'Mapped.' })),
+      recovery: 'Pin the previous package version.',
+    };
+    const row = { assistiveTechnology: 'NVDA', browser: 'Chrome', os: 'Windows', note: 'Row.' };
+
+    const notTested = [{ ...base, atBrowserStatus: [{ ...row, status: 'not-tested' as const }] }];
+    expect(validateGdsAccessibilityEvidence(notTested).ok).toBe(true);
+    expect(getGdsAccessibilityEvidenceSummary(notTested).atStatuses['not-tested']).toBe(1);
+
+    const datedNotTested = [{ ...base, atBrowserStatus: [{ ...row, status: 'not-tested' as const, verifiedAt: base.updatedAt }] }];
+    expect(validateGdsAccessibilityEvidence(datedNotTested).failures).toEqual([
+      'demo AT/browser status NVDA/Chrome is not tested but carries a verifiedAt date.',
+    ]);
+
+    const undatedVerified = [{ ...base, atBrowserStatus: [{ ...row, status: 'verified' as const }] }];
+    expect(validateGdsAccessibilityEvidence(undatedVerified).failures).toEqual([
+      'demo AT/browser status NVDA/Chrome is verified but has no verifiedAt date.',
+    ]);
+  });
+
   it('publishes the access gate state model, validation, action order, and privacy-safe events', () => {
     expect(getGdsAccessGateStates()).toEqual([
       'loading-auth',

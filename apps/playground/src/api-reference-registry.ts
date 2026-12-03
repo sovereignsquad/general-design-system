@@ -74,15 +74,20 @@ export function getApiReferenceEntries(packageName?: string) {
   return [...entries].sort((a, b) => `${a.packageName}:${a.exportName}`.localeCompare(`${b.packageName}:${b.exportName}`));
 }
 
-export function getApiReferenceSummary() {
-  return getApiReferenceEntries().reduce<Record<string, number>>((acc, entry) => {
-    acc[entry.packageName] = (acc[entry.packageName] ?? 0) + 1;
-    acc[entry.status] = (acc[entry.status] ?? 0) + 1;
-    acc[entry.stability] = (acc[entry.stability] ?? 0) + 1;
-    acc[entry.dependencyBoundary] = (acc[entry.dependencyBoundary] ?? 0) + 1;
-    acc[entry.runtimeLane] = (acc[entry.runtimeLane] ?? 0) + 1;
-    return acc;
-  }, {});
+type ApiSummaryDimension = 'packageName' | 'status' | 'stability' | 'dependencyBoundary' | 'runtimeLane';
+
+/** Public entry counts per value, kept separate per dimension: `status` and `stability` share value names. */
+export function getApiReferenceSummary(): Record<ApiSummaryDimension, Record<string, number>> {
+  const summary: Record<ApiSummaryDimension, Record<string, number>> = {
+    packageName: {}, status: {}, stability: {}, dependencyBoundary: {}, runtimeLane: {},
+  };
+  for (const entry of getApiReferenceEntries()) {
+    for (const dimension of Object.keys(summary) as ApiSummaryDimension[]) {
+      const value = String(entry[dimension]);
+      summary[dimension][value] = (summary[dimension][value] ?? 0) + 1;
+    }
+  }
+  return summary;
 }
 
 function inferStability(status: ExportCoverageStatus, exportName: string): ExportCoverageStability {

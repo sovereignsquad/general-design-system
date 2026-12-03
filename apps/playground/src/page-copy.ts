@@ -1228,7 +1228,7 @@ export const tokensCopy = {
       eyebrow: 'Official theme explorer',
       lead: 'Test the shipped GDS theme lanes, inspect the governed brand-theme generator, and verify how the official site behaves under each preset.',
       lanesTitle: 'Approved adopter theme lanes',
-      lanesDescription: `These are the only canonical theme ownership paths we recommend to client teams on ${targetGdsVersion}.`,
+      lanesDescription: `The theme ownership paths we recommend to client teams on ${targetGdsVersion}. A product theme starts from one of them.`,
       careTitle: 'What clients need to care about',
       careDescription: 'The governance change is about theme ownership and enforceability, not about forcing a visual redesign.',
       accessibilityTitle: 'Accessibility verification',
@@ -1412,7 +1412,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Dark-default public shell lane.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Flatter operational surface lane.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Serif-forward editorial/public lane.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Governed branded public composition helper.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Governed branded public composition. createBrandTheme(...) builds its Mantine theme with createPublicBrandTheme(...) and adds the brand\'s --gds-* role map; Which brand factory? below compares them.' },
         { id: 'vibes', title: 'Theme presets', description: 'Full-color package-owned presets for shell, canvas, surfaces, controls, focus, hero, and accent tokens.' },
       ],
       care: [
@@ -1432,7 +1432,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Dark-default Public-Shell-Lane.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Flachere operative Surface-Lane.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Serif-forward Editorial/Public-Lane.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Gesteuerter Brand-Public-Composition-Helper.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Gesteuerter Brand-Public-Composition-Helper.' },
         { id: 'vibes', title: 'Theme presets', description: 'Vollfarbige package-owned Presets für Shell, Canvas, Surfaces, Controls, Focus, Hero und Accent-Tokens.' },
       ],
       care: [
@@ -1452,7 +1452,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Carril de shell pública con dark por defecto.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Carril de superficie operativa más plana.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Carril editorial/pública orientado a serif.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Helper gobernado para composición pública con marca.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Helper gobernado para composición pública con marca.' },
         { id: 'vibes', title: 'Theme presets', description: 'Presets package-owned de color completo para shell, canvas, superficies, controles, focus, hero y tokens accent.' },
       ],
       care: [
@@ -1472,7 +1472,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Dark-default public shell lane.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Laposabb operációs surface lane.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Serif-forward editorial/public lane.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Szabályozott branded public composition helper.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Szabályozott branded public composition helper.' },
         { id: 'vibes', title: 'Theme presets', description: 'Teljes színű package-owned presetek shell, canvas, surface, control, focus, hero és accent tokenekhez.' },
       ],
       care: [
@@ -1512,7 +1512,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gds어두운공개테마', description: '다크 기본 공개 쉘 레인.' },
         { id: 'flat', title: 'gdsFlatSurface테마', description: '더 평평한 작동 표면 레인.' },
         { id: 'editorial', title: 'gdsEditorialPublic테마', description: '세리프 포워드 편집/공용 레인.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: '관리되는 브랜드 공개 구성 도우미입니다.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: '관리되는 브랜드 공개 구성 도우미입니다.' },
         { id: 'vibes', title: 'CSS 바이브 테마', description: '쉘, 캔버스, 표면, 컨트롤, 포커스, 히어로 및 액센트 토큰에 대한 풀 컬러 패키지 소유 사전 설정입니다.' },
       ],
       care: [
@@ -1532,7 +1532,7 @@ export const themePageLists = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'ダークデフォルトのパブリックシェルレーン。' },
         { id: 'flat', title: 'gdsFlatSurfaceテーマ', description: 'より平坦な操作面レーン。' },
         { id: 'editorial', title: 'gdsエディトリアルパブリックテーマ', description: 'セリフ順の編集/パブリックレーン。' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: '管理されたブランドのパブリック構成ヘルパー。' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: '管理されたブランドのパブリック構成ヘルパー。' },
         { id: 'vibes', title: 'CSS バイブテーマ', description: 'シェル、キャンバス、サーフェス、コントロール、フォーカス、ヒーロー、およびアクセント トークン用のフルカラーのパッケージ所有のプリセット。' },
       ],
       care: [
@@ -1555,7 +1555,7 @@ export const themePageListOverrides = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Lane de shell public sombre par défaut.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Lane opérationnelle avec surfaces plus plates.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Lane éditoriale/publique orientée serif.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Helper de composition publique de marque gouverné.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Helper de composition publique de marque gouverné.' },
         { id: 'vibes', title: 'Theme presets', description: 'Presets package-owned en couleur complète pour shell, canvas, surfaces, contrôles, focus, hero et tokens accent.' },
       ],
       care: [
@@ -1575,7 +1575,7 @@ export const themePageListOverrides = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Lane shell pubblico dark-default.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Lane operativa con superfici più piatte.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Lane editoriale/pubblica serif-forward.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Helper governato per composizione pubblica branded.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Helper governato per composizione pubblica branded.' },
         { id: 'vibes', title: 'Theme presets', description: 'Preset package-owned full-color per shell, canvas, superfici, controlli, focus, hero e token accent.' },
       ],
       care: [
@@ -1595,7 +1595,7 @@ export const themePageListOverrides = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'Публичная shell-линия с тёмным режимом по умолчанию.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'Более плоская операционная surface-линия.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'Редакционная/публичная линия с serif-направлением.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Управляемый helper для публичной бренд-композиции.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Управляемый helper для публичной бренд-композиции.' },
         { id: 'vibes', title: 'Theme presets', description: 'Полноцветные package-owned пресеты для shell, canvas, поверхностей, контролов, focus, hero и accent-токенов.' },
       ],
       care: [
@@ -1615,7 +1615,7 @@ export const themePageListOverrides = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'נתיב shell ציבורי כהה כברירת מחדל.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'נתיב תפעולי עם משטחים שטוחים יותר.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'נתיב עריכתי/ציבורי עם כיוון serif.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Helper מנוהל לקומפוזיציה ציבורית ממותגת.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Helper מנוהל לקומפוזיציה ציבורית ממותגת.' },
         { id: 'vibes', title: 'Theme presets', description: 'Presets צבעוניים package-owned עבור shell, canvas, surfaces, controls, focus, hero ו-tokenים accent.' },
       ],
       care: [
@@ -1635,7 +1635,7 @@ export const themePageListOverrides = {
         { id: 'dark', title: 'gdsDarkPublicTheme', description: 'مسار shell عام داكن افتراضيًا.' },
         { id: 'flat', title: 'gdsFlatSurfaceTheme', description: 'مسار تشغيلي بأسطح أكثر تسطيحًا.' },
         { id: 'editorial', title: 'gdsEditorialPublicTheme', description: 'مسار تحريري/عام باتجاه serif.' },
-        { id: 'brand', title: 'createPublicBrandTheme(...)', description: 'Helper محكوم لتركيب public branded.' },
+        { id: 'brand', title: 'createPublicBrandTheme(...) and createBrandTheme(...)', description: 'Helper محكوم لتركيب public branded.' },
         { id: 'vibes', title: 'Theme presets', description: 'Presetات package-owned كاملة اللون للـ shell وcanvas والأسطح وعناصر التحكم وfocus وhero وaccent tokens.' },
       ],
       care: [

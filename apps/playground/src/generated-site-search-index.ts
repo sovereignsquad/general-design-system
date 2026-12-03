@@ -1611,7 +1611,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Searchable Selection",
     "href": "/patterns/data#entry-searchable-selection",
     "group": "Patterns",
-    "description": "Searchable selection follows the documented Mantine recipe path until a dedicated GDS export is promoted.",
+    "description": "Searchable selection inside a data toolbar, with SearchableSelect as the search control.",
     "keywords": [
       "Search & Data Views"
     ]
