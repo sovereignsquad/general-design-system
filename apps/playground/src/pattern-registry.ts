@@ -1,4 +1,5 @@
 import { provenPatternIds } from './generated-pattern-coverage.ts';
+import { resolveSitePath } from './site-routes.ts';
 
 /** Derived, not authored — see the mapping at the bottom of this file. */
 export type PatternCoverageStatus = 'live-proof' | 'static-reference';
@@ -1391,7 +1392,8 @@ const provenIds = new Set(provenPatternIds);
 
 export const patternRegistry: PatternRegistryEntry[] = rawPatternRegistry.map((entry) => ({
   ...entry,
-  route: `/patterns/${entry.family}`,
+  // Families promoted to a top-level page (foundations, components, systems) live there now.
+  route: resolveSitePath(`/patterns/${entry.family}`),
   anchor: entry.id,
   // provenPatternIds is generated from pattern-pages.tsx's renderEntryDemo() cases.
   coverageStatus: provenIds.has(entry.id) ? 'live-proof' : 'static-reference',

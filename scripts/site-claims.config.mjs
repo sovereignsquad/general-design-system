@@ -17,6 +17,7 @@ export const SITE_CLAIM_SOURCES = [
   'apps/playground/src/site-copy.ts',
   'apps/playground/src/info-pages.tsx',
   'apps/playground/src/page-copy.ts',
+  'apps/playground/src/pattern-family-meta.ts',
   'apps/playground/src/pattern-pages.tsx',
   'apps/playground/src/pattern-registry.ts',
   'apps/playground/src/showcase-pages.tsx',

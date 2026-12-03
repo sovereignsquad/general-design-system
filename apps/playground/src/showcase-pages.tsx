@@ -440,7 +440,7 @@ export function LayoutsPage() {
               <SidebarNav ariaLabel="Catalog navigation">
                 <SidebarNavSection label="Primary">
                   <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/layouts" active />
-                  <SidebarNavItem action="calendar" href="/general-design-system/patterns/foundations" />
+                  <SidebarNavItem action="calendar" href="/general-design-system/foundations" />
                   <SidebarNavItem action="analytics" href="/general-design-system/live-proofs/analytics" />
                 </SidebarNavSection>
                 <SidebarNavSection label="Account" pushToBottom>

@@ -271,6 +271,11 @@ export function getSecondaryRoutes(intent: PublicAudienceIntent) {
   return publicSiteRoutes.filter((route) => route.navGroup === 'secondary' && route.audienceIntent === intent);
 }
 
+/** The current path for a path that moved; any other path is returned unchanged. */
+export function resolveSitePath(path: string) {
+  return publicSiteRoutes.find((route) => route.legacyPaths?.includes(path))?.path ?? path;
+}
+
 export function getLegacyRedirects() {
   return publicSiteRoutes.flatMap((route) =>
     (route.legacyPaths ?? []).map((legacyPath) => ({

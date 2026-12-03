@@ -14,6 +14,9 @@ import { gdsComponentIndex } from './generated-component-index';
 import type { GdsComponentIndexRow } from './generated-component-index';
 import { getFamilyEntries } from './pattern-registry';
 import { FamilyEntryBrowser } from './pattern-pages';
+import { familyMeta, patternsDefinition, sectionSlug } from './pattern-family-meta';
+import type { PatternFamily } from './pattern-registry';
+import { resolveSitePath } from './site-routes';
 
 /**
  * Composed exclusively from GDS exports; no raw Mantine table or styling of its own.
@@ -32,6 +35,9 @@ export function ComponentsIndexPage() {
   }, [query]);
 
   const registered = gdsComponentIndex.filter((row) => row.status === 'registered').length;
+  const familyHref = (family: string) => `/general-design-system${resolveSitePath(`/patterns/${family}`)}`;
+  const familyLabel = (family: string) => familyMeta[family as PatternFamily]?.title ?? family;
+  const homeHref = (home: NonNullable<GdsComponentIndexRow['home']>) => `${familyHref(home.family)}#entry-${home.id}`;
   const exempt = gdsComponentIndex.length - registered;
 
   const homes = useMemo(() => {
@@ -51,16 +57,28 @@ export function ComponentsIndexPage() {
       title="Components — the complete element list"
       lead={`Every public component the packages export, derived from the same census the release gates read — ${gdsComponentIndex.length} components: ${registered} with a canonical catalog home, ${exempt} reviewed helpers that compose into them. A hand-maintained list hides its first omission; this one cannot omit.`}
     >
+      <ReferenceSection title="How the catalog is organized" description="Four kinds of page document the system.">
+        <ReferenceLinkGrid
+          columns={2}
+          items={[
+            { id: 'kind-foundations', title: familyMeta.foundations.title, description: familyMeta.foundations.description, href: familyHref('foundations') },
+            { id: 'kind-components', title: familyMeta.components.title, description: familyMeta.components.description, href: familyHref('components') },
+            { id: 'kind-patterns', title: 'Patterns', description: patternsDefinition, href: '/general-design-system/patterns' },
+            { id: 'kind-systems', title: familyMeta.systems.title, description: familyMeta.systems.description, href: familyHref('systems') },
+          ]}
+        />
+      </ReferenceSection>
       <FamilyEntryBrowser entries={componentsFamilyEntries} />
-      <ReferenceSection title="Browse by home" description="Every canonical home a component links to, largest first.">
+      <ReferenceSection title="Where components are documented" description="Every catalog section that documents a component, on this page and on others, largest first.">
         <ReferenceLinkGrid
           columns={3}
           items={homes.map((home) => ({
             id: `${home.family}-${home.section}`,
-            title: home.section,
+            // Two families can use the same section name; the family keeps the titles apart.
+            title: homes.filter((other) => other.section === home.section).length > 1 ? `${home.section} · ${familyLabel(home.family)}` : home.section,
             description: `${home.count} component${home.count === 1 ? '' : 's'} live here.`,
-            href: `/general-design-system/patterns/${home.family}`,
-            meta: home.family,
+            href: `${familyHref(home.family)}#${sectionSlug(home.section)}`,
+            meta: familyLabel(home.family),
           }))}
         />
       </ReferenceSection>
@@ -79,14 +97,20 @@ export function ComponentsIndexPage() {
         </BodyText>
         <SimpleDataTable<GdsComponentIndexRow & Record<string, unknown>>
           columns={[
-            { key: 'name', header: 'Component', render: (row) => <InlineText>{row.name}</InlineText> },
+            {
+              key: 'name',
+              header: 'Component',
+              render: (row) => (row.home
+                ? <GdsInlineLink href={homeHref(row.home)}>{row.name}</GdsInlineLink>
+                : <InlineText>{row.name}</InlineText>),
+            },
             {
               key: 'home',
               header: 'Home',
               render: (row) => (row.home
                 ? (
-                  <GdsInlineLink href={`/general-design-system/patterns/${row.home.family}#entry-${row.home.id}`}>
-                    {`${row.home.section} (${row.home.family})`}
+                  <GdsInlineLink href={homeHref(row.home)}>
+                    {`${row.home.section} (${familyLabel(row.home.family)})`}
                   </GdsInlineLink>
                 )
                 : <MetadataText>composition helper</MetadataText>),

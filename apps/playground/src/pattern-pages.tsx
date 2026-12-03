@@ -256,6 +256,7 @@ import {
   type PatternFamily,
   type PatternRegistryEntry,
 } from './pattern-registry';
+import { familyMeta, patternsDefinition, sectionSlug } from './pattern-family-meta';
 import { SiteTourLauncher } from './SiteTourLauncher';
 import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
@@ -1881,40 +1882,6 @@ function AccessGatePlaygroundDemo() {
   );
 }
 
-const familyMeta: Record<PatternFamily, { title: string; description: string }> = {
-  foundations: {
-    title: 'Foundations',
-    description: 'The axes every component and pattern in this system builds on: colour and theming, typography, density and spacing, shape and elevation, motion and micro-interactions, icons, and accessibility.',
-  },
-  components: {
-    title: 'Components',
-    description: 'The controls, inputs, and shell/navigation primitives every product assembles pages from — one canonical page per piece.',
-  },
-  systems: {
-    title: 'Systems',
-    description: 'The doc-with-proof deep dives: badge system and generated imagery, hosted here; theming, map system, and i18n stay one click away on their own pages.',
-  },
-  public: {
-    title: 'Public, Editorial, & Docs',
-    description: 'Public navigation, discovery, storytelling, docs, and branded outward-facing composition.',
-  },
-  operations: {
-    title: 'Operations',
-    description: 'Dashboard, editing, section, and operational workflow patterns for day-to-day platform work.',
-  },
-  data: {
-    title: 'Data & Search',
-    description: 'Search, filters, tables, analytics rhythm, and responsive data views.',
-  },
-  access: {
-    title: 'Access & Recovery',
-    description: 'Auth, access summaries, recovery, sharing, and bounded hardware-adjacent flows.',
-  },
-  feedback: {
-    title: 'Feedback & Messaging',
-    description: 'State communication, confirmations, placeholders, and threshold-aware response patterns.',
-  },
-};
 
 // Registered as a vocabulary pack so the footer button is a themed SemanticButton, not a raw control.
 const KANBAN_LOAD_MORE_VOCAB = createGdsVocabularyPack('board', {
@@ -2796,7 +2763,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return (
         <SidebarNav ariaLabel="Pattern reference sidebar">
           <SidebarNavSection label="Primary">
-            <SidebarNavItem action="dashboard" href="/general-design-system/patterns/foundations" active />
+            <SidebarNavItem action="dashboard" href="/general-design-system/foundations" active />
             <SidebarNavItem action="profile" href="/general-design-system/patterns/operations" />
           </SidebarNavSection>
           <SidebarNavSection label="More">
@@ -3002,8 +2969,13 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return (
         <CtaButtonGroup
           primary={<SemanticButton action="save" />}
-          secondary={<SemanticButton action="cancel" />}
-          tertiary={<SemanticButton action="preview" />}
+          secondary={<SemanticButton action="cancel" variant="default" />}
+          tertiary={(
+            <CtaButtonGroup
+              primary={<SemanticButton action="preview" variant="subtle" />}
+              secondary={<SemanticButton action="delete" destructive />}
+            />
+          )}
         />
       );
     case 'choice-chips':
@@ -4091,7 +4063,7 @@ export function PatternsIndexPage() {
     <DocsPageShell
       title="Pattern Catalog"
       eyebrow="How components combine"
-      lead="Patterns show how GDS components combine for common tasks: forms, tables, dashboards, sign-in, messaging. Each entry renders the shipped components live, with the code to use them."
+      lead={patternsDefinition}
     >
       <ReferenceSection title="Three ways into GDS" description="The site has three catalogues, each answering a different question.">
         <ReferenceLinkGrid
@@ -4131,9 +4103,6 @@ export function PatternsIndexPage() {
   );
 }
 
-function sectionSlug(section: string) {
-  return `section-${section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
-}
 
 /**
  * Filter + jump-to-section + grouped-sections rendering for a set of registry entries.
@@ -4157,7 +4126,7 @@ export function FamilyEntryBrowser({ entries }: { entries: PatternRegistryEntry[
     <>
       <ReferenceSection
         title="Jump to section"
-        description="Every section here, largest first — click through, or filter below to search across all of them."
+        description={`The ${Object.keys(groupedEntries).length} section${Object.keys(groupedEntries).length === 1 ? '' : 's'} on this page, largest first. The filter below searches every entry on this page.`}
       >
         <ReferenceLinkGrid
           columns={3}

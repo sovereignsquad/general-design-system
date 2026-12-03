@@ -5,6 +5,7 @@ import { screen } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { PatternFamilyPage, PatternsIndexPage } from './pattern-pages';
 import { patternRegistry } from './pattern-registry';
+import { getLegacyRedirects, resolveSitePath } from './site-routes';
 import { TokensPage } from './info-pages';
 import { ComponentsIndexPage } from './components-index-page';
 import { SystemsPage } from './systems-page';
@@ -20,7 +21,8 @@ describe('playground pattern registry', () => {
 
   it('assigns each entry to the expected family route', () => {
     for (const entry of patternRegistry) {
-      expect(entry.route).toBe(`/patterns/${entry.family}`);
+      expect(entry.route).toBe(resolveSitePath(`/patterns/${entry.family}`));
+      expect(getLegacyRedirects().some((redirect) => redirect.legacyPath === entry.route)).toBe(false);
       expect(entry.anchor).toBe(entry.id);
     }
   });
@@ -125,6 +127,32 @@ describe('playground pattern registry', () => {
     expect(screen.getAllByRole('heading').length).toBeGreaterThan(3);
     expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Badges').length).toBeGreaterThan(0);
+    unmount();
+  }, 30000);
+
+  it('links every Components page destination to a current route, with unique section titles', () => {
+    const { container, unmount } = renderWithGds(<ComponentsIndexPage />);
+    const legacy = new Set(getLegacyRedirects().map((redirect) => `/general-design-system${redirect.legacyPath}`));
+    const hrefs = [...container.querySelectorAll('a[href]')].map((link) => link.getAttribute('href') ?? '');
+    expect(hrefs.filter((href) => legacy.has(href.split('#')[0]))).toEqual([]);
+
+    // Component names link to the entry that renders them.
+    const badgeLink = screen.getAllByRole('link').find((link) => link.textContent === 'SemanticButton');
+    expect(badgeLink?.getAttribute('href')).toMatch(/^\/general-design-system\/[a-z/-]+#entry-/);
+
+    // "Where components are documented" cards link to a section on a page; each reads differently.
+    const homeCards = [...container.querySelectorAll('h4 > a[data-gds-target-exception="reference-link-grid-card"][href^="/general-design-system/"][href*="#section-"]')];
+    const cardTexts = homeCards.map((card) => card.textContent);
+    expect(homeCards.length).toBeGreaterThan(1);
+    expect(cardTexts.filter((text, index) => cardTexts.indexOf(text) !== index)).toEqual([]);
+
+    for (const kind of ['Foundations', 'Components', 'Patterns', 'Systems']) {
+      expect(screen.getAllByText(kind).length).toBeGreaterThan(0);
+    }
+    expect(screen.getByText(/sections? on this page, largest first/)).toBeTruthy();
+    // The Buttons entry shows every emphasis, the destructive one included.
+    const buttonLabels = [...container.querySelectorAll('#entry-buttons button')].map((button) => button.textContent);
+    expect(buttonLabels.slice(0, 4)).toEqual(['Save', 'Cancel', 'Preview', 'Delete']);
     unmount();
   }, 30000);
 

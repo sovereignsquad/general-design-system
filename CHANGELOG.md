@@ -4,6 +4,15 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The Components page links where things live (#1048)
+
+- Component names in the A–Z table link to the catalog entry that renders them.
+- Catalog links resolve moved pages to their current address. Pattern registry routes for Foundations, Components and Systems now point at `/foundations`, `/components` and `/systems`, not their old `/patterns/<family>` paths, so the Coverage Matrix, the accessibility evidence and the Components page no longer link through a redirect.
+- "Browse by home" is now "Where components are documented". Each card links to its section, and a section name that appears in two families carries the family name ("Controls & Inputs · Components").
+- "Jump to section" gives the number of sections on the page it is on, not "Every section here".
+- A new "How the catalog is organized" block defines Foundations, Components, Patterns and Systems in one line each, from the same descriptions their own pages use.
+- The Buttons entry shows all four emphases: primary, secondary (default), subtle, and destructive.
+
 ### The home page says what GDS is first (#1047)
 
 - The home page opens with what GDS is, why it helps and where to start. The Theme Lab moved below them; before, the explanation began about 9,980px down an 11,872px page. The guided tour follows the new order.

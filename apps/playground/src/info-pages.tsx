@@ -810,10 +810,8 @@ export function CoveragePage() {
     id: entry.id,
     pattern: entry.title,
     family: entry.family,
-    // entry.route names only the family page ("/patterns/<family>"); PatternEntryCard sets
-    // `#entry-<id>` as its own anchor id (pattern-pages.tsx), so this is what actually lands
-    // on the specific pattern rather than the top of its family page.
-    route: `/general-design-system/patterns/${entry.family}#entry-${entry.anchor}`,
+    // entry.route names the family page; PatternEntryCard's own anchor is `#entry-<id>`.
+    route: `/general-design-system${entry.route}#entry-${entry.anchor}`,
     status: entry.coverageStatus,
   }));
   const evidenceRows = accessibilityEvidenceEntries.map((entry) => ({
