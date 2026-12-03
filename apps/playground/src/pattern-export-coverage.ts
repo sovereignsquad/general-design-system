@@ -852,6 +852,6 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsInExample', status: 'support-api', registryId: 'docs-page-shell', rationale: 'True inside a GdsExampleScope, for a component that must behave differently when rendered as an example.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsHeadingOrder', status: 'support-api', registryId: 'page-headers', rationale: 'The heading level a GDS heading renders at: one lower inside a GdsExampleScope.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsTitle', status: 'support-api', registryId: 'page-headers', rationale: 'Heading primitive behind every package heading; its level follows useGdsHeadingOrder and it keeps its original size inside an example.' },
-  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsPageTitle', status: 'support-api', registryId: 'page-headers', rationale: 'A page's main heading: h1, or an h2 at h1 size inside a GdsExampleScope.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsPageTitle', status: 'support-api', registryId: 'page-headers', rationale: 'A page\'s main heading: h1, or an h2 at h1 size inside a GdsExampleScope.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'getGdsMarkerBounds', status: 'support-api', registryId: 'gds-map', rationale: 'Computes the bounds of a marker set, for fitting a GdsMap to every pin.' },
 ];
