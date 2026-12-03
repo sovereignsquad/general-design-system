@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The home page says what GDS is first (#1047)
+
+- The home page opens with what GDS is, why it helps and where to start. The Theme Lab moved below them; before, the explanation began about 9,980px down an 11,872px page. The guided tour follows the new order.
+- A new meta badge names the stack, read from the umbrella's peer ranges: "React 18 / 19 · Mantine 7 / 8 / 9".
+- The header has Install and Components buttons, labelled with the localized menu names, through the new `DocsPageShell` `actions` prop: up to three links rendered as buttons in a `CtaButtonGroup`, the first one filled.
+- "Start here" leads with Components and Foundations.
+- Theme cards and the Theme Lab no longer print the same "Best for: General product adoption with …" and "Avoid for: Avoid creating a local non-canonical theme authority." on every preset.
+
 ### Install answers the next questions (#1046)
 
 - The steps read 1, 2, 3 in page order: install, add the provider, adopt the contracts. "Upgrade existing clients" lost its number and moved after "When something fails", out of the new-install flow. This applies in every locale.

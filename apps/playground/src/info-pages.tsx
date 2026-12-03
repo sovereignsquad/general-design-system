@@ -43,6 +43,7 @@ import { siteFacts } from './generated-site-facts';
 import { ThemeBuilder } from './ThemeBuilder';
 import {
   getSiteCopy,
+  getSiteRouteLabel,
   targetGdsVersion,
 } from './site-copy';
 import {
@@ -697,17 +698,13 @@ export function OverviewPage({
 
   // Home is a theme-trust route, only ever visited as "/?locale=xx", so the
   // no-query auto-start guard keeps the tour from firing during that check.
+  // The stack, from the umbrella's peer ranges: "React 18 / 19 · Mantine 7 / 8 / 9".
+  const majors = (name: string) => [...new Set([...(siteFacts.peers.find((peer) => peer.name === name)?.range ?? '').matchAll(/\^(\d+)/g)].map((m) => m[1]))].join(' / ');
+  const stackLine = `React ${majors('react')} · Mantine ${majors('@mantine/core')}`;
   const themesRef = useRef<HTMLDivElement>(null);
   const whatRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const homeSteps: GdsTourStep[] = [
-    {
-      id: 'home-themes',
-      target: themesRef,
-      title: 'Try any theme live',
-      body: 'This is the Theme Lab — switch presets, light/dark, and brand lanes and watch the whole site re-theme instantly.',
-      placement: 'bottom',
-    },
     {
       id: 'home-what',
       target: whatRef,
@@ -724,6 +721,13 @@ export function OverviewPage({
       body: 'Install once, wrap your app in GdsProvider, and compose shipped components. These links take you to install, patterns, and the API.',
       placement: 'top',
     },
+    {
+      id: 'home-themes',
+      target: themesRef,
+      title: 'Try any theme live',
+      body: 'This is the Theme Lab — switch presets, light/dark, and brand lanes and watch the whole site re-theme instantly.',
+      placement: 'bottom',
+    },
   ];
   return (
     <DocsPageShell
@@ -735,22 +739,15 @@ export function OverviewPage({
           {i18n.meta.map((item) => (
             <InlineText key={item}>{item}</InlineText>
           ))}
+          <InlineText>{stackLine}</InlineText>
         </>
       )}
+      actions={[
+        { label: getSiteRouteLabel('install', 'Install', locale), href: '/general-design-system/install' },
+        { label: getSiteRouteLabel('components', 'Components', locale), href: '/general-design-system/components' },
+      ]}
     >
       <SiteTourLauncher tourId="gds-home" steps={homeSteps} />
-
-      <GdsBox ref={themesRef} data-gds-tour-target="home-themes">
-      <ReferenceSection
-        title={i18n.themesTitle}
-        description={i18n.themesDescription}
-      >
-        <ReferenceThemeExplorer
-          initialSelection={initialThemeSelection}
-          onSelectionChange={onSiteThemeSelectionChange}
-        />
-      </ReferenceSection>
-      </GdsBox>
 
       <GdsBox ref={whatRef} data-gds-tour-target="home-what">
       <ReferenceSection
@@ -778,7 +775,23 @@ export function OverviewPage({
       <GdsBox ref={startRef} data-gds-tour-target="home-start">
       <ReferenceSection title={i18n.startTitle} description={i18n.startDescription}>
         <ReferenceLinkGrid
-          items={[...i18n.links]}
+          items={[
+            { id: 'components', title: 'Browse components', description: 'Every component the packages export, A to Z, each linked to where it renders live.', href: '/general-design-system/components' },
+            { id: 'foundations', title: 'Explore foundations', description: 'Colour, spacing, type, motion, icons and the accessibility floor, read live from the tokens.', href: '/general-design-system/foundations' },
+            ...i18n.links,
+          ]}
+        />
+      </ReferenceSection>
+      </GdsBox>
+
+      <GdsBox ref={themesRef} data-gds-tour-target="home-themes">
+      <ReferenceSection
+        title={i18n.themesTitle}
+        description={i18n.themesDescription}
+      >
+        <ReferenceThemeExplorer
+          initialSelection={initialThemeSelection}
+          onSelectionChange={onSiteThemeSelectionChange}
         />
       </ReferenceSection>
       </GdsBox>

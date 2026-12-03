@@ -103,6 +103,8 @@ Close on select (`data-gds-nav-close`):
 - `DiscoveryShell` sets `scroll-padding-top` on the document to its `headerHeight` plus `--gds-space-xs` while mounted and restores the previous value on unmount, so `#fragment` jumps and `scrollIntoView` stop below the fixed header.
 - A routed item (`a[href]`) and a state-driven item (`button`) already match. `data-gds-nav-close` is for a custom element that is neither a link with `href`, a `button`, nor a `role="menuitem"` element and should still close the panel. It is never a fix for an `<a>` without `href`: that element stays unreachable by keyboard whether or not the panel closes.
 
+Page actions (`actions` on `DocsPageShell`): up to three `{ label, href }` links rendered as buttons under the meta row, through `CtaButtonGroup`. The first is the primary (filled) action; the others use the default variant. Use it for a page's next steps, such as Install on a product home page. In-content navigation belongs in the page body.
+
 Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 
 - The rail holds secondary, on-page content: a table of contents for the current page, related links, version or edit metadata.

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Anchor, Container, Group, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Button, Container, Group, Stack, Text, Title } from '@mantine/core';
+import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsBreadcrumbs, type GdsBreadcrumbItem } from './GdsBreadcrumbs';
 import { GdsDocumentTitle } from './GdsDocumentTitle.client';
 
@@ -18,6 +19,11 @@ export interface DocsPageShellProps {
   eyebrow?: string;
   /** Meta row (dates, tags, etc.) under the lead. */
   meta?: ReactNode;
+  /**
+   * Up to three links shown as buttons under the meta row: the page's next steps. The first is the
+   * primary action (filled); the others use the default variant.
+   */
+  actions?: Array<{ label: string; href: string }>;
   /**
    * Optional right-hand rail, shown from the `lg` breakpoint up. For secondary, on-page content: a
    * table of contents for this page, related links, version or edit metadata. It renders after the
@@ -45,6 +51,7 @@ export function DocsPageShell({
   lead,
   eyebrow,
   meta,
+  actions,
   sideRail,
   footerNext,
   children,
@@ -68,6 +75,13 @@ export function DocsPageShell({
               </Text>
             ) : null}
             {meta ? <Group gap="md">{meta}</Group> : null}
+            {actions?.length ? (
+              <CtaButtonGroup
+                primary={<Button component="a" href={actions[0].href}>{actions[0].label}</Button>}
+                secondary={actions[1] ? <Button component="a" href={actions[1].href} variant="default">{actions[1].label}</Button> : undefined}
+                tertiary={actions[2] ? <Button component="a" href={actions[2].href} variant="default">{actions[2].label}</Button> : undefined}
+              />
+            ) : null}
           </Stack>
           <Stack gap="md">{children}</Stack>
           {footerNext ? (

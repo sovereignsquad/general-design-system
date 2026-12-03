@@ -60,14 +60,15 @@ describe('playground theme explorer and live proofs hub', () => {
     expect((editorialCheckbox as HTMLInputElement).disabled).toBe(true);
   });
 
-  it('shows supported and avoid guidance for each shipped lane', () => {
+  it('shows each shipped lane without generic guidance filler', () => {
     renderWithGds(<TokensPage />);
 
     expect(screen.getAllByText('Theme preset').length).toBeGreaterThanOrEqual(12);
     expect(screen.getByText('Current theme preset contract')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Preview this vibe' }).length).toBeGreaterThanOrEqual(12);
-    expect(screen.getAllByText(/Best for:/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Avoid for:/i).length).toBeGreaterThan(0);
+    // Lane cards carry no generic "best for" or "avoid for" filler.
+    expect(screen.queryByText(/Avoid creating a local non-canonical theme authority/i)).toBeNull();
+    expect(screen.queryByText(/General product adoption with/i)).toBeNull();
     expect(screen.getAllByText('Unsupported lane boundary').length).toBeGreaterThan(0);
     expect(screen.getByText(/Do not create local branding-layer helpers/i)).toBeTruthy();
   });

@@ -60,3 +60,31 @@ describe('DocsShell documentTitleSuffix', () => {
     expect(document.title).toBe('Untouched');
   });
 });
+
+describe('DocsPageShell actions', () => {
+  it('renders up to three links as buttons, the first one filled', () => {
+    renderWithGds(
+      <DocsPageShell
+        title="Home"
+        actions={[
+          { label: 'Install', href: '/install' },
+          { label: 'Components', href: '/components' },
+        ]}
+      >
+        body
+      </DocsPageShell>,
+    );
+    const install = screen.getByRole('link', { name: 'Install' });
+    const components = screen.getByRole('link', { name: 'Components' });
+    expect(install).toHaveAttribute('href', '/install');
+    expect(components).toHaveAttribute('href', '/components');
+    // The theme's default variant (filled) carries no data-variant; the secondary action is 'default'.
+    expect(install.getAttribute('data-variant') ?? 'filled').toBe('filled');
+    expect(components).toHaveAttribute('data-variant', 'default');
+  });
+
+  it('renders no action row without actions', () => {
+    renderWithGds(<DocsPageShell title="Plain">body</DocsPageShell>);
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+});

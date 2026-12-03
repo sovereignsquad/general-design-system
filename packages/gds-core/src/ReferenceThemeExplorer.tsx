@@ -168,9 +168,6 @@ function ThemePreviewSurface({
               {preset.summary}
             </Text>
             <Text size="sm">
-              <strong>{copy.previewBestFor}</strong> {preset.bestFor}
-            </Text>
-            <Text size="sm">
               <strong>{copy.previewColorScheme}</strong> {colorScheme} ({copy.schemes[colorScheme]})
             </Text>
             <Text size="sm">
@@ -571,9 +568,6 @@ export function ReferenceThemeExplorer({
                   {selectionSummary.summary}
                 </Text>
                 <Text size="sm">
-                  <strong>{copy.bestFor}</strong> {selectionSummary.bestFor}
-                </Text>
-                <Text size="sm">
                   <strong>{copy.runtimeLane}</strong> <Code>{selectionSummary.themeKey}</Code>
                 </Text>
                 <Text size="sm">
@@ -686,9 +680,6 @@ export function ReferenceThemeExplorer({
                 <Text size="sm" c="dimmed">
                   {lane.summary}
                 </Text>
-                <Text size="xs">
-                  <strong>{copy.bestFor}</strong> {lane.supportedUse}
-                </Text>
                 <Code block fz="10px" tabIndex={0} role="group" aria-label={lane.label}>
                   {lane.themeKey}
                 </Code>
@@ -699,9 +690,6 @@ export function ReferenceThemeExplorer({
                 >
                   {copy.previewVibe}
                 </Button>
-                <Text size="xs" c="dimmed">
-                  <strong>{copy.avoidFor}</strong> {lane.avoidFor ?? copy.noSpecialExclusion}
-                </Text>
               </Stack>
             </Paper>
             );
