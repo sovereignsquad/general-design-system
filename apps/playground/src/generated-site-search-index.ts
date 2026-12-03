@@ -1385,31 +1385,31 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "pattern:analytics-template",
     "title": "Analytics Template",
-    "href": "/patterns/data#entry-analytics-template",
+    "href": "/patterns/operations#entry-analytics-template",
     "group": "Patterns",
     "description": "KPI summary row, a period control, gradient area and line charts on the chart tokens, and a data table, as one governed page.",
     "keywords": [
-      "Search & Data Views"
+      "Page Templates"
     ]
   },
   {
     "id": "pattern:asset-manager-template",
     "title": "Asset Manager Template",
-    "href": "/patterns/data#entry-asset-manager-template",
+    "href": "/patterns/operations#entry-asset-manager-template",
     "group": "Patterns",
     "description": "Folder tree, bulk actions and a table or grid of items on the operations shape profile, as one governed page.",
     "keywords": [
-      "Search & Data Views"
+      "Page Templates"
     ]
   },
   {
     "id": "pattern:workspace-inbox-template",
     "title": "Workspace Inbox Template",
-    "href": "/patterns/data#entry-workspace-inbox-template",
+    "href": "/patterns/operations#entry-workspace-inbox-template",
     "group": "Patterns",
     "description": "Conversation list beside the open conversation, with list then detail navigation and a back action on narrow viewports.",
     "keywords": [
-      "Search & Data Views"
+      "Page Templates"
     ]
   },
   {
@@ -2450,9 +2450,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAnalyticsTemplate",
     "title": "GdsAnalyticsTemplate",
-    "href": "/patterns/data#entry-analytics-template",
+    "href": "/patterns/operations#entry-analytics-template",
     "group": "Components",
-    "description": "Analytics Template · Search & Data Views",
+    "description": "Analytics Template · Page Templates",
     "keywords": []
   },
   {
@@ -2474,9 +2474,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAssetManagerTemplate",
     "title": "GdsAssetManagerTemplate",
-    "href": "/patterns/data#entry-asset-manager-template",
+    "href": "/patterns/operations#entry-asset-manager-template",
     "group": "Components",
-    "description": "Asset Manager Template · Search & Data Views",
+    "description": "Asset Manager Template · Page Templates",
     "keywords": []
   },
   {
@@ -2902,6 +2902,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsExampleScope",
+    "title": "GdsExampleScope",
+    "href": "/components#component-GdsExampleScope",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsFormattedCurrency",
     "title": "GdsFormattedCurrency",
     "href": "/components#component-GdsFormattedCurrency",
@@ -3210,6 +3218,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "id": "component:GdsPageTemplateCatalog",
     "title": "GdsPageTemplateCatalog",
     "href": "/components#component-GdsPageTemplateCatalog",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPageTitle",
+    "title": "GdsPageTitle",
+    "href": "/components#component-GdsPageTitle",
     "group": "Components",
     "description": "Its row on the Components page.",
     "keywords": []
@@ -3599,9 +3615,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsViewToggle",
     "title": "GdsViewToggle",
-    "href": "/patterns/data#entry-asset-manager-template",
+    "href": "/patterns/operations#entry-asset-manager-template",
     "group": "Components",
-    "description": "Asset Manager Template · Search & Data Views",
+    "description": "Asset Manager Template · Page Templates",
     "keywords": []
   },
   {
@@ -3623,9 +3639,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsWorkspaceInboxTemplate",
     "title": "GdsWorkspaceInboxTemplate",
-    "href": "/patterns/data#entry-workspace-inbox-template",
+    "href": "/patterns/operations#entry-workspace-inbox-template",
     "group": "Components",
-    "description": "Workspace Inbox Template · Search & Data Views",
+    "description": "Workspace Inbox Template · Page Templates",
     "keywords": []
   },
   {

@@ -106,67 +106,67 @@
     "siteParity": [
       {
         "locale": "ar",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 2424,
+        "keys": 2458,
         "missing": 0,
         "extra": 0
       }
@@ -175,77 +175,77 @@
       {
         "corpus": "site",
         "locale": "de",
-        "total": 2424,
+        "total": 2458,
         "untranslated": 3,
         "rate": 0.12
       },
       {
         "corpus": "site",
-        "locale": "ar",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
-      },
-      {
-        "corpus": "site",
         "locale": "es",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
-      },
-      {
-        "corpus": "site",
-        "locale": "fr",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
-      },
-      {
-        "corpus": "site",
-        "locale": "he",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
-      },
-      {
-        "corpus": "site",
-        "locale": "hu",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
+        "total": 2458,
+        "untranslated": 2,
+        "rate": 0.08
       },
       {
         "corpus": "site",
         "locale": "it",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
+        "total": 2458,
+        "untranslated": 2,
+        "rate": 0.08
+      },
+      {
+        "corpus": "site",
+        "locale": "ar",
+        "total": 2458,
+        "untranslated": 1,
+        "rate": 0.04
+      },
+      {
+        "corpus": "site",
+        "locale": "fr",
+        "total": 2458,
+        "untranslated": 1,
+        "rate": 0.04
+      },
+      {
+        "corpus": "site",
+        "locale": "hu",
+        "total": 2458,
+        "untranslated": 1,
+        "rate": 0.04
       },
       {
         "corpus": "site",
         "locale": "ja",
-        "total": 2424,
+        "total": 2458,
+        "untranslated": 1,
+        "rate": 0.04
+      },
+      {
+        "corpus": "site",
+        "locale": "ru",
+        "total": 2458,
+        "untranslated": 1,
+        "rate": 0.04
+      },
+      {
+        "corpus": "site",
+        "locale": "he",
+        "total": 2458,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ko",
-        "total": 2424,
-        "untranslated": 0,
-        "rate": 0
-      },
-      {
-        "corpus": "site",
-        "locale": "ru",
-        "total": 2424,
+        "total": 2458,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "zh",
-        "total": 2424,
+        "total": 2458,
         "untranslated": 0,
         "rate": 0
       },
@@ -372,11 +372,11 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1482
+        "atoms": 1485
       },
       {
         "kind": "prop",
-        "atoms": 1287
+        "atoms": 1290
       },
       {
         "kind": "variant",

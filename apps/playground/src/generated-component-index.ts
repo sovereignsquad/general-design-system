@@ -750,8 +750,8 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "status": "registered",
     "home": {
       "id": "analytics-template",
-      "family": "data",
-      "section": "Search & Data Views"
+      "family": "operations",
+      "section": "Page Templates"
     },
     "alsoAppearsIn": []
   },
@@ -775,8 +775,8 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "status": "registered",
     "home": {
       "id": "asset-manager-template",
-      "family": "data",
-      "section": "Search & Data Views"
+      "family": "operations",
+      "section": "Page Templates"
     },
     "alsoAppearsIn": []
   },
@@ -1163,6 +1163,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsExampleScope",
+    "status": "exempt",
+    "reason": "Context provider with no output of its own: wraps every catalog example, so page shells inside an example use h2 and leave document.title alone; covered by GdsExampleScope.test.tsx."
+  },
+  {
     "name": "GdsFormattedCurrency",
     "status": "exempt",
     "reason": "i18n formatter surface (GdsI18nRuntime) — value formatter, not a catalog pattern."
@@ -1453,6 +1458,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsPageTemplateCatalog",
     "status": "exempt",
     "reason": "Catalog component (GdsPageTemplates) — template index, not a catalog pattern."
+  },
+  {
+    "name": "GdsPageTitle",
+    "status": "exempt",
+    "reason": "The h1 (h2 inside GdsExampleScope) that DocsPageShell, PageHeader, ArticleShell, EditorialHero, BrowseSurface and PartnerDiscovery render as their title, as do PageTitle and the admin PageHeader and WorkspaceHeader; covered by GdsExampleScope.test.tsx."
   },
   {
     "name": "GdsPictogram",
@@ -1839,8 +1849,8 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "status": "registered",
     "home": {
       "id": "asset-manager-template",
-      "family": "data",
-      "section": "Search & Data Views"
+      "family": "operations",
+      "section": "Page Templates"
     },
     "alsoAppearsIn": []
   },
@@ -1864,8 +1874,8 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "status": "registered",
     "home": {
       "id": "workspace-inbox-template",
-      "family": "data",
-      "section": "Search & Data Views"
+      "family": "operations",
+      "section": "Page Templates"
     },
     "alsoAppearsIn": []
   },
