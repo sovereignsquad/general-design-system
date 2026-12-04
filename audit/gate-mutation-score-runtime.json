@@ -1,5 +1,5 @@
 {
-  "releaseChainGates": 65,
+  "releaseChainGates": 66,
   "gatesWithMutants": 14,
   "gatesExempted": 8,
   "mutantsRun": 20,
