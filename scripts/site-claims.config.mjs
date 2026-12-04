@@ -99,6 +99,11 @@ export const REGISTERED_CLAIMS = {
     ref: 'verify:access-gate',
     note: 'The access-gate verification covers the policy value named here; a renamed or removed policy fails it.',
   },
+  'Support is best effort, through GitHub issues or email. There is no service-level agreement and no guaranteed response time.': {
+    evidence: 'contract',
+    reviewBy: '2027-06-01',
+    note: 'A maintainer support policy, stated as policy on the install page; nothing in the system can measure it. The issues and email links are derived from packages/gds/package.json "bugs".',
+  },
   'Irreversible actions require an explicit, dismissible confirmation — never a permanently-open dialog.': {
     evidence: 'contract',
     reviewBy: '2027-02-01',
