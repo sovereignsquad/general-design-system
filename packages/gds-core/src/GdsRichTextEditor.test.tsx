@@ -34,8 +34,11 @@ describe('GdsRichTextEditor', () => {
     await user.click(screen.getByRole('button', { name: 'Bold' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true'));
 
-    await user.type(editable, 'Hi');
-    await waitFor(() => expect(onChange).toHaveBeenCalledWith(expect.stringContaining('<strong>')));
+    // The Bold button returns focus to the editor. Type without clicking it: a click moves the
+    // caret, and moving the caret drops the pending bold mark, as it does in a browser.
+    await waitFor(() => expect(document.activeElement).toBe(editable));
+    await user.keyboard('Hi');
+    await waitFor(() => expect(onChange).toHaveBeenLastCalledWith('<p><strong>Hi</strong></p>'));
   });
 
   it('reports text the editor reads from a DOM change, which scrolls the selection into view (issue 1055)', async () => {

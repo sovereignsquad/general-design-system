@@ -7,6 +7,7 @@ All notable policy changes to the General Design System are recorded here.
 ### The rich text editor test no longer loses typed text in jsdom (#1055)
 
 - jsdom's `Range` has no `getClientRects` or `getBoundingClientRect`. When ProseMirror read typed text through its DOM observer, scrolling the selection into view threw, the edit was lost, and `GdsRichTextEditor`'s bold-typing test failed intermittently (seen on the Mantine 9 CI leg). `vitest.setup.ts` gives `Range` the empty geometry jsdom already gives `Element`, and a new test changes the editor text through the DOM, which failed every time before.
+- The bold-typing test types into the editor the Bold button refocused, as a user does. It used `user.type`, which clicks the field first; the click moves the caret, which drops the pending bold mark, so the text sometimes arrived without bold. It now waits for focus, types with `user.keyboard`, and checks the final value is `<p><strong>Hi</strong></p>`.
 
 ### The install page publishes the support, versioning, browser and adopter policy (#1049)
 
