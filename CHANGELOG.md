@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The rich text editor test no longer loses typed text in jsdom (#1055)
+
+- jsdom's `Range` has no `getClientRects` or `getBoundingClientRect`. When ProseMirror read typed text through its DOM observer, scrolling the selection into view threw, the edit was lost, and `GdsRichTextEditor`'s bold-typing test failed intermittently (seen on the Mantine 9 CI leg). `vitest.setup.ts` gives `Range` the empty geometry jsdom already gives `Element`, and a new test changes the editor text through the DOM, which failed every time before.
+
 ### The install page publishes the support, versioning, browser and adopter policy (#1049)
 
 - Install has four new sections. Support: best effort, through GitHub issues, Discussions or gds@moldovancsaba.com, with no service-level agreement. Versioning and deprecation: semantic versioning; a deprecated name stays exported through at least one full major release after the one that deprecated it; from 7.0.0 on, every major release has a migration section and there is at most one major per calendar quarter. Browser support: the tested browsers. Production adopters: none listed without the owner's written permission.

@@ -63,3 +63,19 @@ if (typeof document !== 'undefined' && !document.fonts) {
     },
   });
 }
+
+// jsdom has no layout, and its Range lacks getClientRects/getBoundingClientRect. ProseMirror calls
+// them to scroll the selection into view after reading a DOM change; without them the transaction
+// throws and the edit is lost. Element already has both, returning empty geometry; Range matches.
+if (typeof Range !== 'undefined') {
+  if (!Range.prototype.getClientRects) {
+    Range.prototype.getClientRects = function getClientRects() {
+      return document.createElement('span').getClientRects();
+    };
+  }
+  if (!Range.prototype.getBoundingClientRect) {
+    Range.prototype.getBoundingClientRect = function getBoundingClientRect() {
+      return document.createElement('span').getBoundingClientRect();
+    };
+  }
+}

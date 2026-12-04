@@ -38,6 +38,20 @@ describe('GdsRichTextEditor', () => {
     await waitFor(() => expect(onChange).toHaveBeenCalledWith(expect.stringContaining('<strong>')));
   });
 
+  it('reports text the editor reads from a DOM change, which scrolls the selection into view (issue 1055)', async () => {
+    const onChange = vi.fn();
+    renderWithGds(<GdsRichTextEditor label="Notes" value="<p>Draft</p>" onChange={onChange} />);
+
+    const editable = await screen.findByRole('textbox', { name: 'Notes' });
+    editable.focus();
+    const text = editable.querySelector('p')?.firstChild;
+    expect(text?.nodeType).toBe(Node.TEXT_NODE);
+    const selection = document.getSelection();
+    selection?.collapse(text!, text!.textContent!.length);
+    text!.textContent = 'Draft edited';
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith(expect.stringContaining('Draft edited')));
+  });
+
   it('omits the toolbar and disables editing in read-only mode', async () => {
     renderWithGds(<GdsRichTextEditor label="Notes" value="<p>Locked</p>" readOnly />);
     expect(screen.queryByRole('toolbar')).not.toBeInTheDocument();
