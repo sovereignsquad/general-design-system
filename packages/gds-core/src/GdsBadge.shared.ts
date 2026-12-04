@@ -51,7 +51,7 @@ export const gdsResolvedAccentTokens = resolveGdsAccentTokens(undefined, 'light'
 
 /**
  * @deprecated Derived from the accent axis; read `var(--gds-accent-<name>-base)` instead so
- * the value follows the active theme. Removed in 8.0.0.
+ * the value follows the active theme. Deprecated in 6.1.0. Removed in 8.0.0.
  */
 export const gdsBadgeAccentColors: Record<GdsBadgeAccentName, string> = Object.fromEntries(
   GDS_ACCENT_NAMES.map((name) => [name, gdsResolvedAccentTokens[`--gds-accent-${name}-base`]]),
@@ -59,7 +59,7 @@ export const gdsBadgeAccentColors: Record<GdsBadgeAccentName, string> = Object.f
 
 /**
  * @deprecated Derived from the accent axis; read `var(--gds-accent-<name>-<shade>)` instead.
- * Removed in 8.0.0.
+ * Deprecated in 6.1.0. Removed in 8.0.0.
  */
 export const gdsBadgeAccentShades: Record<GdsBadgeAccentName, Record<GdsBadgeAccentShade, string>> = Object.fromEntries(
   GDS_ACCENT_NAMES.map((name) => [

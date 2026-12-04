@@ -28,8 +28,8 @@ export interface GdsPageTemplateAction {
   /**
    * @deprecated Use {@link GdsPageTemplateAction.loading} instead — renamed for
    * consistency with every other GDS action/button API. `pending` is still
-   * honored as an alias (mapped to `loading`, with a dev-only warning) and will
-   * be removed in a future major version. If both are set, `loading` wins.
+   * honored as an alias (mapped to `loading`, with a dev-only warning). If both
+   * are set, `loading` wins. Deprecated in 3.13.0. Removed in 8.0.0.
    */
   pending?: boolean;
   /** Marks the action as destructive, rendering it in the danger (red) color. */

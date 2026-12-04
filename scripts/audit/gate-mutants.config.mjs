@@ -926,6 +926,42 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:release-policy',
+    script: null,
+    mutants: [
+      {
+        id: 'release-policy-detects-removal-in-the-next-major',
+        claim: 'Detects a deprecated name scheduled for removal before a full major has passed (#1049)',
+        file: 'packages/gds-theme/src/theme-presets.ts',
+        find: '/** @deprecated Use `harborThemePreset`. Deprecated in 6.10.0. Removed in 8.0.0. */',
+        replace: '/** @deprecated Use `harborThemePreset`. Deprecated in 6.10.0. Removed in 7.0.0. */',
+      },
+      {
+        id: 'release-policy-detects-deprecation-without-version',
+        claim: 'Detects a @deprecated note that does not say when it was deprecated (#1049)',
+        file: 'packages/gds-core/src/GdsMapPinPreviewCard.tsx',
+        find: '/** @deprecated Use `category`. Deprecated in 6.10.0. Removed in 8.0.0. */',
+        replace: '/** @deprecated Use `category`. Removed in 8.0.0. */',
+      },
+      {
+        id: 'release-policy-detects-major-without-migration',
+        claim: 'Detects a major release whose notes have no migration section (#1049)',
+        file: 'CHANGELOG.md',
+        find: 'All notable policy changes to the General Design System are recorded here.',
+        replace: 'All notable policy changes to the General Design System are recorded here.\n\n## 7.0.0 - 2027-01-04 — Planted\n\n- A breaking change.',
+        once: true,
+      },
+      {
+        id: 'release-policy-detects-two-majors-in-a-quarter',
+        claim: 'Detects two major releases in one calendar quarter (#1049)',
+        file: 'CHANGELOG.md',
+        find: 'All notable policy changes to the General Design System are recorded here.',
+        replace: 'All notable policy changes to the General Design System are recorded here.\n\n## 8.0.0 - 2027-02-01 — Planted\n\n### Migration\n\n- A step.\n\n## 7.0.0 - 2027-01-04 — Planted\n\n### Migration\n\n- A step.',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:pattern-usage',
     script: null,
     mutants: [

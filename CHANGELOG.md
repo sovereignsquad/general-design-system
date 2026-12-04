@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The install page publishes the support, versioning, browser and adopter policy (#1049)
+
+- Install has four new sections. Support: best effort, through GitHub issues, Discussions or gds@moldovancsaba.com, with no service-level agreement. Versioning and deprecation: semantic versioning; a deprecated name stays exported through at least one full major release after the one that deprecated it; from 7.0.0 on, every major release has a migration section and there is at most one major per calendar quarter. Browser support: the tested browsers. Production adopters: none listed without the owner's written permission.
+- The policy numbers, the major release history and the list of current deprecations come from `RELEASE_POLICY` and the readers in `scripts/lib/release-policy.mjs`, through new site facts. The tested browsers come from `RUNTIME_GATE_BROWSERS` in `scripts/lib/browser-runtime.mjs`, the list the browser-driven gates launch from: Google Chrome and Chromium. Firefox and Safari are not tested, and the page says so.
+- New `verify:release-policy` gate in `verify:release`. Every `@deprecated` note in `packages/*/src` must say `Deprecated in x.y.z.` and either `Removed in x.0.0.` (at least one full major later, and not yet reached) or `Not scheduled for removal.`. Every major release from 7.0.0 on needs a `### Migration` section, and only one major is allowed per calendar quarter. Four gate mutants cover it.
+- Every existing deprecation note now states both versions. `GdsPageTemplateAction.pending`, deprecated in 3.13.0, was the one with no removal version; it is now removed in 8.0.0, like the others. `extendGdsTheme` stays for use inside the packages and is not scheduled for removal.
+
 ### Long pages list their sections and offer a way back to the top (#1051)
 
 - New `GdsPageContents` (gds-core): a section list for a page, built from the enclosing `article`'s section headings, the highest heading level below `h1` it contains (headings inside a `GdsExampleScope` are skipped, and a heading without an id gets one), or from passed `items`. By default it is a disclosure that starts collapsed; `collapsible={false}` makes it an open list for a side rail. It re-reads the headings when the article's content changes, so a filter that hides sections also drops their links, and renders nothing for fewer than two sections. `collectGdsPageSections` is the heading reader behind it.

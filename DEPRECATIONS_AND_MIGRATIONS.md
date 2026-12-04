@@ -2,7 +2,7 @@
 
 Status: Active SSOT
 Version: 6.13.0
-Last updated: 2026-11-13
+Last updated: 2026-12-04
 
 This document defines how `@sovereignsquad/gds-*` contracts are deprecated, replaced, and removed.
 
@@ -24,13 +24,17 @@ Example:
 {
   "contract": "LegacyPageHeader",
   "replacement": "@sovereignsquad/gds-core PageHeader",
-  "deprecatedIn": "2.4.0",
-  "removalTarget": "2.6.0",
+  "deprecatedIn": "6.10.0",
+  "removalTarget": "8.0.0",
   "detectionRule": "deprecated-import",
   "migrationGuide": "Replace the local wrapper with @sovereignsquad/gds-core PageHeader.",
   "riskLevel": "medium"
 }
 ```
+
+## Deprecation window
+
+A deprecated name stays exported through at least one full major release after the one that deprecated it: a name deprecated in `6.x` is removed no earlier than `8.0.0`. Its `@deprecated` JSDoc note states both versions, as `Deprecated in x.y.z. Removed in x.0.0.`, or `Deprecated in x.y.z. Not scheduled for removal.` for a name kept for use inside the GDS packages. `npm run verify:release-policy` rejects a note without them, a removal earlier than the window allows, and a removal version the current release has already reached. The install page lists every current deprecation from these notes.
 
 ## Deprecation lifecycle
 

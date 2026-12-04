@@ -120,8 +120,8 @@ Actions use `GdsPageTemplateAction`:
 > `loading` is the busy-state flag (renders the action disabled with a `…`
 > suffix), named for consistency with every other GDS action/button API. The
 > older `pending` prop is **deprecated**: it is still honored as an alias for
-> `loading` (with a dev-only console warning) and will be removed in a future
-> major version — migrate to `loading`. If both are set, `loading` wins.
+> `loading` (with a dev-only console warning), deprecated in 3.13.0 and removed
+> in 8.0.0. Migrate to `loading`. If both are set, `loading` wins.
 
 Action requirements:
 

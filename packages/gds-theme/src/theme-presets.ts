@@ -74,8 +74,8 @@ export const harborThemePreset = resolveGdsThemePreset('harbor');
 /** Mantine theme for the Ochre brand lane (deep gold on cream). */
 export const ochreThemePreset = resolveGdsThemePreset('ochre');
 
-/** @deprecated Use `harborThemePreset`. Removed in 8.0.0. */
+/** @deprecated Use `harborThemePreset`. Deprecated in 6.10.0. Removed in 8.0.0. */
 export const classUsaThemePreset = harborThemePreset;
 
-/** @deprecated Use `ochreThemePreset`. Removed in 8.0.0. */
+/** @deprecated Use `ochreThemePreset`. Deprecated in 6.10.0. Removed in 8.0.0. */
 export const goldAthleteThemePreset = ochreThemePreset;

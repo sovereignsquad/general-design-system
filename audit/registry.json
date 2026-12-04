@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "6db6929f08279e446d6f4aca9356c289ade02cd3",
+  "commit": "132b6c40fe9d71b2b626d25cdf2f35a503c71b89",
   "counts": {
     "token-published": 524,
     "token-declared": 272,
@@ -48835,7 +48835,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:de#4832",
@@ -48845,7 +48845,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:es#4833",
@@ -48855,7 +48855,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:fr#4834",
@@ -48865,7 +48865,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:he#4835",
@@ -48875,7 +48875,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:hu#4836",
@@ -48885,7 +48885,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:it#4837",
@@ -48895,7 +48895,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:ja#4838",
@@ -48905,7 +48905,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:ko#4839",
@@ -48915,7 +48915,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:ru#4840",
@@ -48925,7 +48925,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "locale-pack-site:zh#4841",
@@ -48935,7 +48935,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2460
+      "keyCount": 2479
     },
     {
       "id": "route:/#4842",

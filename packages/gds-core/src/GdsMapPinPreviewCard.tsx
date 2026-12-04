@@ -24,7 +24,7 @@ export interface GdsMapPinPreviewCardProps {
   title: ReactNode;
   /** First half of the meta line — what the listing is. Rendered as `category · neighbourhood`. */
   category?: ReactNode;
-  /** @deprecated Use `category`. Removed in 8.0.0. */
+  /** @deprecated Use `category`. Deprecated in 6.10.0. Removed in 8.0.0. */
   activity?: ReactNode;
   /** Second half of the meta line — the neighbourhood. Either half renders alone. */
   neighbourhood?: ReactNode;
@@ -32,7 +32,7 @@ export interface GdsMapPinPreviewCardProps {
   summary?: ReactNode;
   /** Audience chip content (e.g. "All ages", "18+", "Members"). */
   audience?: ReactNode;
-  /** @deprecated Use `audience`. Removed in 8.0.0. */
+  /** @deprecated Use `audience`. Deprecated in 6.10.0. Removed in 8.0.0. */
   ageRange?: ReactNode;
   /** Trust badge. Omitted entirely when absent. */
   trust?: { variant: MeaningVariant; label: ReactNode };

@@ -77,7 +77,7 @@ function actionIsBusy(action: GdsPageTemplateAction): boolean {
   if (action.pending !== undefined && action.loading === undefined) {
     gdsDevWarnOnce(
       'GdsPageTemplateAction:pending-deprecated',
-      'GdsPageTemplateAction.pending is deprecated; rename it to `loading` for consistency with every other GDS action API. `pending` is still honored for now and will be removed in a future major version.',
+      'GdsPageTemplateAction.pending is deprecated; rename it to `loading` for consistency with every other GDS action API. `pending` is still honored and is removed in 8.0.0.',
     );
   }
   return action.loading ?? action.pending ?? false;

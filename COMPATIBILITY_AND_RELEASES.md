@@ -2,7 +2,7 @@
 
 Status: Active SSOT
 Version: 6.13.0
-Last updated: 2026-11-13
+Last updated: 2026-12-04
 
 This document defines the supported package/runtime contract for the umbrella package `@sovereignsquad/gds` and the granular runtime packages `@sovereignsquad/gds-theme`, `@sovereignsquad/gds-core`, and `@sovereignsquad/gds-admin`.
 
@@ -18,6 +18,7 @@ The machine-readable authority for the supported lines lives in [compatibility.m
 | Next.js | App Router consumers | `apps/reference-next` builds on Next `^15.5.29`; `verify:next-server-components` builds a Next 16.4.6 App Router consumer with Server Components from the packed packages on every release. Use the `/server` entries in Server Components and the `/client` entries in client components. No Pages Router recipe or install proof exists (see INSTALLATION_GUIDE.md) |
 | Vite | Supported | Playground and static/Multi-Page App consumers remain valid |
 | TypeScript | `5.9.x` (packages build), `6.0.x` (reference apps) | Published packages are typechecked and their `.d.ts` emitted under TS 5.9.x (peer floor `5.4.5`); the private reference apps run TS 6.0.x — an intentional cross-major lane. A package-build TS major bump gets its own dedicated verification pass, not a routine bump. |
+| Browsers | Google Chrome, Chromium (Blink) | The only browsers the browser-driven release gates launch (`RUNTIME_GATE_BROWSERS` in `scripts/lib/browser-runtime.mjs`). Firefox and Safari are not tested |
 
 ## Install contract
 
@@ -186,10 +187,19 @@ See [ADOPTION_AND_MIGRATION_PLAYBOOK.md](ADOPTION_AND_MIGRATION_PLAYBOOK.md) for
 
 ## Versioning policy
 
+- GDS follows semantic versioning: a breaking change ships only in a major release
 - `VERSION` is the release-line authority for this repository
 - publishable package versions must match `VERSION`
 - normative changes must land in `CHANGELOG.md`
 - package metadata, docs, and project plans may not drift across release lines
+- a deprecated name stays exported through at least one full major release after the one that deprecated it: a name deprecated in `6.x` is removed no earlier than `8.0.0`
+- from `7.0.0` on, every major release has a `### Migration` section in its `CHANGELOG.md` entry, and there is at most one major release per calendar quarter
+
+`npm run verify:release-policy` enforces the last two rules. The numbers live in `RELEASE_POLICY` (`scripts/lib/release-policy.mjs`), and the install page publishes them with the major release history and every current deprecation. Majors before `7.0.0` predate the policy; the install page lists them with their dates and whether each has a migration section.
+
+## Support
+
+Support is best effort, through [GitHub issues](https://github.com/sovereignsquad/general-design-system/issues), [Discussions](https://github.com/sovereignsquad/general-design-system/discussions) or gds@moldovancsaba.com. There is no service-level agreement and no guaranteed response time. No production adopters are listed; a product is listed only with its owner's written permission.
 
 ## Upgrade policy
 

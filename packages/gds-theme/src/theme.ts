@@ -379,7 +379,7 @@ export function createPublicBrandTheme({
  * `gdsEditorialPublicTheme` or `createPublicBrandTheme({ overrides })`, or
  * `createBrandTheme(...).mantineTheme` when the brand also needs a `--gds-*` role map
  * (THEME_GOVERNANCE.md, "Choosing a brand factory"). It stays exported for composition inside
- * the GDS packages only.
+ * the GDS packages only. Deprecated in 2.6.4. Not scheduled for removal.
  */
 export function extendGdsTheme(overrides: MantineThemeOverride = {}) {
   return composeGdsTheme(overrides);

@@ -31,15 +31,18 @@ export function pickDevToolsPort(portBase, portRange, random = Math.random) {
 // deadlock) exist in some copies but not others, unnoticed until this module
 // consolidated them.
 
+// The browsers the runtime gates launch, in lookup order after CHROME_PATH. The reference site's
+// browser support statement is generated from this list.
+export const RUNTIME_GATE_BROWSERS = [
+  { name: 'Google Chrome', engine: 'Blink', paths: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'] },
+  { name: 'Chromium', engine: 'Blink', paths: ['/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser'] },
+];
+
 export function resolveChromePath() {
   const candidates = [
     process.env.CHROME_PATH,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
+    ...RUNTIME_GATE_BROWSERS.flatMap((browser) => browser.paths.filter((path) => path.startsWith('/Applications/'))),
+    ...RUNTIME_GATE_BROWSERS.flatMap((browser) => browser.paths.filter((path) => !path.startsWith('/Applications/'))),
   ].filter(Boolean);
 
   return candidates.find((candidate) => existsSync(candidate));

@@ -9,7 +9,7 @@ export type GdsDetailFactId = (typeof GDS_DETAIL_FACT_IDS)[number];
 
 /**
  * @deprecated Value keys through 6.9.0: `ageRange` fills `audience` and `activityType`
- * fills `category`. Removed in 8.0.0.
+ * fills `category`. Deprecated in 6.10.0. Removed in 8.0.0.
  */
 export type GdsDeprecatedDetailFactId = 'ageRange' | 'activityType';
 

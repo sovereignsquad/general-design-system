@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { ApiReferencePage, CoveragePage, InstallPage, MaturityPage, OverviewPage, RequestFeaturePage, RulebookPage, TokensPage, UseCasesPage } from './info-pages';
+import { siteFacts } from './generated-site-facts';
 import { targetGdsVersion } from './site-copy';
 
 describe('playground overview page', () => {
@@ -48,6 +49,22 @@ describe('playground overview page', () => {
 
     expect(screen.getByRole('heading', { name: 'Installer GDS' })).toBeTruthy();
     expect(screen.getByText(`Parcours d’installation public ${targetGdsVersion}`)).toBeTruthy();
+  });
+
+  it('publishes the support, versioning, browser and adopter policy from the site facts (#1049)', () => {
+    renderWithGds(<InstallPage />);
+
+    for (const name of ['Support', 'Versioning and deprecation', 'Browser support', 'Production adopters']) {
+      expect(screen.getByRole('heading', { name })).toBeTruthy();
+    }
+    expect(screen.getByText(/no service-level agreement and no guaranteed response time/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: siteFacts.supportEmail }).getAttribute('href')).toBe(`mailto:${siteFacts.supportEmail}`);
+    expect(screen.getByText(new RegExp(`From ${siteFacts.releasePolicy.enforcedFromMajor}\\.0\\.0 on, every major release has a migration section`))).toBeTruthy();
+    for (const release of siteFacts.majorReleases) expect(screen.getByRole('cell', { name: release.version })).toBeTruthy();
+    for (const item of siteFacts.deprecations) expect(screen.getAllByRole('cell', { name: item.name }).length).toBeGreaterThan(0);
+    for (const browser of siteFacts.testedBrowsers) expect(screen.getByRole('cell', { name: browser.name })).toBeTruthy();
+    expect(screen.getByText(/support for Firefox and Safari is not verified/)).toBeTruthy();
+    expect(screen.getByText(/No adopters are listed/)).toBeTruthy();
   });
 
   it('renders parity matrix route with coverage summary', () => {

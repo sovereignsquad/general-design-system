@@ -14,6 +14,8 @@ npm install @sovereignsquad/gds react react-dom
 
 Every release is also published to GitHub Packages (`https://npm.pkg.github.com`) as an authenticated mirror. No install needs it. If the project's `.npmrc` contains `@sovereignsquad:registry=https://npm.pkg.github.com`, installs go to the mirror and fail without a `read:packages` token: remove that line unless the project deliberately uses the mirror (INSTALLATION_GUIDE.md "Switching an existing app from GitHub Packages to npmjs.com"). Never ask for or paste a token to install GDS. Do not pin `3.9.0`: it is a frozen, deprecated snapshot.
 
+GDS follows semantic versioning. A deprecated name keeps working through at least one full major release after the one that deprecated it, and its `@deprecated` JSDoc says `Deprecated in x.y.z. Removed in x.0.0.`; do not use a deprecated name in new code. From `7.0.0` on, each major release's CHANGELOG.md entry has a `### Migration` section. Support is best effort, through GitHub issues or gds@moldovancsaba.com, with no service-level agreement (COMPATIBILITY_AND_RELEASES.md "Versioning policy" and "Support").
+
 npm 7+ installs the umbrella's `peerDependencies` automatically. When peer auto-install is off (for example `--legacy-peer-deps`), follow the peer-dependency rule in INSTALLATION_GUIDE.md "Single install surface".
 
 Bootstrap is two steps. Both are required; neither replaces the other.

@@ -2,7 +2,7 @@
  * Preset ids renamed to neutral names, mapped to the id that replaced them. An old id resolves
  * to the same preset everywhere a preset id is accepted.
  *
- * @deprecated Use the current ids. The old ids are removed in 8.0.0.
+ * @deprecated Use the current ids. Deprecated in 6.10.0. Removed in 8.0.0.
  */
 export const GDS_THEME_PRESET_ALIASES = {
   'class-usa': 'harbor',
@@ -12,7 +12,7 @@ export const GDS_THEME_PRESET_ALIASES = {
   'athlete-gold': 'gilded',
 } as const;
 
-/** @deprecated An old preset id; see {@link GDS_THEME_PRESET_ALIASES}. Removed in 8.0.0. */
+/** @deprecated An old preset id; see {@link GDS_THEME_PRESET_ALIASES}. Deprecated in 6.10.0. Removed in 8.0.0. */
 export type GdsDeprecatedThemePresetId = keyof typeof GDS_THEME_PRESET_ALIASES;
 
 /** Returns the current id for a preset id, mapping a deprecated id to its replacement. */

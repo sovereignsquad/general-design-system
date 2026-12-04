@@ -614,7 +614,7 @@ export interface PartnerPlaceDetail {
   category?: string;
   /** Tip highlighted on the detail page. */
   tip?: string;
-  /** @deprecated Use `tip`. Removed in 8.0.0. */
+  /** @deprecated Use `tip`. Deprecated in 6.10.0. Removed in 8.0.0. */
   parentTip?: string;
   amenities: PartnerAmenityOption[];
   /** Optional outbound links (photos, website, menu, and share URL). */
@@ -635,7 +635,7 @@ export interface PartnerPlaceDetailLabels {
   share: string;
   /** Heading of the tip panel. */
   tip?: string;
-  /** @deprecated Use `tip`. Removed in 8.0.0. */
+  /** @deprecated Use `tip`. Deprecated in 6.10.0. Removed in 8.0.0. */
   parentTip?: string;
   copied: string;
   shareFailed: string;

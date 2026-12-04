@@ -1229,6 +1229,13 @@ export function InstallPage() {
         <DocsCodeBlock code={updateCode} language="bash" title={copy.upgradeCodeTitle} />
       </ReferenceSection>
 
+      <SupportPolicySection />
+      <VersioningPolicySection />
+      <BrowserSupportSection />
+      <ReferenceSection id="adopters" title="Production adopters" description="Products that use GDS in production.">
+        <BodyText>No adopters are listed. A product appears here only with its owner&apos;s written permission.</BodyText>
+      </ReferenceSection>
+
       <ReferenceSection id="github-packages-mirror" title="Optional: GitHub Packages mirror" description="Not needed for installs. GitHub Packages mirrors the same packages behind authentication.">
         <DocsCodeBlock code={npmrcCode} language="ini" title={copy.npmrcCodeTitle} />
       </ReferenceSection>
@@ -1273,6 +1280,95 @@ function SupportedVersionsSection() {
         rows={testedRows}
         getRowKey={(row) => row.id}
       />
+    </ReferenceSection>
+  );
+}
+
+const countWord = (count: number) => (count === 1 ? 'one' : String(count));
+
+function SupportPolicySection() {
+  return (
+    <ReferenceSection id="support" title="Support" description="Support is best effort, through GitHub issues or email. There is no service-level agreement and no guaranteed response time.">
+      <BodyText>
+        <GdsInlineLink href={siteFacts.issuesUrl}>Open an issue</GdsInlineLink> for a bug or a request, <GdsInlineLink href={siteFacts.discussionsUrl}>ask in Discussions</GdsInlineLink> for a question, or email{' '}
+        <GdsInlineLink href={`mailto:${siteFacts.supportEmail}`}>{siteFacts.supportEmail}</GdsInlineLink> for anything that cannot be public.
+      </BodyText>
+    </ReferenceSection>
+  );
+}
+
+// Policy numbers, release history and deprecations come from scripts/lib/release-policy.mjs via the site facts.
+function VersioningPolicySection() {
+  const policy = siteFacts.releasePolicy;
+  const earlier = siteFacts.majorReleases.filter((release) => Number(release.version.split('.')[0]) < policy.enforcedFromMajor);
+  const earlierWithoutMigration = earlier.filter((release) => !release.hasMigrationSection).length;
+  const majorRows = siteFacts.majorReleases.map((release) => ({
+    id: release.version,
+    version: release.version,
+    date: release.date,
+    migration: release.hasMigrationSection ? 'Yes' : 'No',
+  }));
+  const deprecationRows = siteFacts.deprecations.map((item) => ({
+    id: `${item.package} ${item.name}`,
+    name: item.name,
+    package: item.package,
+    deprecatedIn: item.deprecatedIn,
+    removedIn: item.removedIn ?? 'Not scheduled',
+  }));
+  return (
+    <ReferenceSection
+      id="versioning"
+      title="Versioning and deprecation"
+      description={`GDS follows semantic versioning. A deprecated name stays exported through at least ${countWord(policy.minFullMajorsKept)} full major release after the one that deprecated it. From ${policy.enforcedFromMajor}.0.0 on, every major release has a migration section in its release notes, and there is at most ${countWord(policy.maxMajorsPerQuarter)} major release per calendar quarter. A release gate checks all three.`}
+    >
+      {earlier.length > 0 ? (
+        <BodyText>
+          {`${earlier.length} major releases came out between ${earlier[0].date} and ${earlier[earlier.length - 1].date}, before this policy. ${earlierWithoutMigration} of them have no migration section.`}
+        </BodyText>
+      ) : null}
+      <SimpleDataTable
+        columns={[
+          { key: 'version', header: 'Major release' },
+          { key: 'date', header: 'Date' },
+          { key: 'migration', header: 'Migration notes' },
+        ]}
+        rows={majorRows}
+        getRowKey={(row) => row.id}
+      />
+      <SimpleDataTable
+        columns={[
+          { key: 'name', header: 'Deprecated name' },
+          { key: 'package', header: 'Package' },
+          { key: 'deprecatedIn', header: 'Deprecated in' },
+          { key: 'removedIn', header: 'Removed in' },
+        ]}
+        rows={deprecationRows}
+        getRowKey={(row) => row.id}
+      />
+    </ReferenceSection>
+  );
+}
+
+function BrowserSupportSection() {
+  const browsers = siteFacts.testedBrowsers;
+  const engines = [...new Set(browsers.map((browser) => browser.engine))];
+  return (
+    <ReferenceSection
+      id="browser-support"
+      title="Browser support"
+      description="Only the browsers the release gates run are listed."
+    >
+      <SimpleDataTable
+        columns={[
+          { key: 'name', header: 'Tested browser' },
+          { key: 'engine', header: 'Browser engine' },
+        ]}
+        rows={browsers.map((browser) => ({ id: browser.name, name: browser.name, engine: browser.engine }))}
+        getRowKey={(row) => row.id}
+      />
+      <BodyText>
+        {`The release gates that render the site run headless ${browsers.map((browser) => browser.name).join(' or ')}, on the ${engines.join(' and ')} engine. No other browser is tested, so support for Firefox and Safari is not verified.`}
+      </BodyText>
     </ReferenceSection>
   );
 }
