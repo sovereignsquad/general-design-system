@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 6.14.0 - 2026-12-04 — Long pages list their sections, the install page publishes the support and versioning policy, and accessibility evidence says what was tested (#1039, #1044, #1045, #1046, #1047, #1048, #1049, #1050, #1051, #1052, #1053, #1054, #1055, #1056)
 
 ### The rich text editor test no longer loses typed text in jsdom (#1055)
 

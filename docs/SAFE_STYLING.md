@@ -1,7 +1,7 @@
 # Safe Styling API
 
 Status: Active SSOT
-Version: 6.13.0
+Version: 6.14.0
 Last updated: 2026-11-13
 
 The safe styling API is the approved replacement for product-local inline styles and arbitrary CSS when a full component contract is not the right fit. It constrains common visual needs to GDS tokens and semantic enums.
