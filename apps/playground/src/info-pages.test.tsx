@@ -51,7 +51,7 @@ describe('playground overview page', () => {
     expect(screen.getByText(`Parcours d’installation public ${targetGdsVersion}`)).toBeTruthy();
   });
 
-  it('publishes the support, versioning, browser and adopter policy from the site facts (#1049)', () => {
+  it('publishes the support, versioning, browser and adopter policy from the site facts', () => {
     renderWithGds(<InstallPage />);
 
     for (const name of ['Support', 'Versioning and deprecation', 'Browser support', 'Production adopters']) {
