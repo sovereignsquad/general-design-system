@@ -1,9 +1,9 @@
 {
-  "releaseChainGates": 65,
-  "gatesWithMutants": 47,
+  "releaseChainGates": 66,
+  "gatesWithMutants": 48,
   "gatesExempted": 8,
-  "mutantsRun": 74,
-  "killed": 74,
+  "mutantsRun": 78,
+  "killed": 78,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -488,6 +488,34 @@
       "gate": "verify:release-notes",
       "mutantId": "release-notes-detect-unregenerated-changelog",
       "claim": "Detects a CHANGELOG.md edit whose release notes data was not regenerated",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:release-policy",
+      "mutantId": "release-policy-detects-removal-in-the-next-major",
+      "claim": "Detects a deprecated name scheduled for removal before a full major has passed (#1049)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:release-policy",
+      "mutantId": "release-policy-detects-deprecation-without-version",
+      "claim": "Detects a @deprecated note that does not say when it was deprecated (#1049)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:release-policy",
+      "mutantId": "release-policy-detects-major-without-migration",
+      "claim": "Detects a major release whose notes have no migration section (#1049)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:release-policy",
+      "mutantId": "release-policy-detects-two-majors-in-a-quarter",
+      "claim": "Detects two major releases in one calendar quarter (#1049)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
