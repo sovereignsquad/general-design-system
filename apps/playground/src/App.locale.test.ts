@@ -4,6 +4,7 @@ import App from './App';
 import { getFullCopyLocalesForRoute, hasFullRouteLocalization } from './locale-coverage';
 import { translateSiteDom } from './site-phrase-translation';
 import { siteLocaleRegistry } from './site-copy';
+import { siteFacts } from './generated-site-facts';
 
 // Derived from the registry, not listed. A written list made this test assert the locale set
 // of the day it was written: adding `ja`, `ko` and `zh` (issue 587) failed it for being right.
@@ -55,6 +56,27 @@ describe('playground route locale coverage', () => {
     await waitFor(() => expect(localeSelect.value).toBe('hu'));
 
     expect(Array.from(localeSelect.options).map((option) => option.value)).toEqual(allLocaleIds);
+  });
+
+  it('says a translated page is machine-translated and links to a prefilled error report (issue 1057)', async () => {
+    window.history.pushState({}, '', '/general-design-system/install');
+    window.localStorage.setItem('gds-reference-locale', 'en');
+    render(createElement(App));
+    const reportLink = (locale: string) => document.querySelector(`a[href*="${encodeURIComponent(`Translation error (${locale}): `)}"]`);
+
+    const localeSelect = screen.getByLabelText('Select site locale') as HTMLSelectElement;
+    expect(screen.queryByText('Machine translation')).toBeNull();
+    expect(reportLink('en')).toBeNull();
+
+    fireEvent.change(localeSelect, { target: { value: 'de' } });
+    await waitFor(() => expect(reportLink('de')).not.toBeNull());
+    const href = reportLink('de')!.getAttribute('href')!;
+    expect(href.startsWith(`${siteFacts.issuesUrl}/new?title=`)).toBe(true);
+    expect(decodeURIComponent(href)).toContain('Page: http://localhost:3000/general-design-system/install');
+    expect(reportLink('de')!.getAttribute('target')).toBe('_blank');
+
+    fireEvent.change(localeSelect, { target: { value: 'en' } });
+    await waitFor(() => expect(reportLink('de')).toBeNull());
   });
 
   // CONTRACT CHANGED, issue 617. This used to assert that `button`, `label` and `a` text was

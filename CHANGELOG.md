@@ -2,6 +2,14 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### The site says when a page is machine-translated (#1057)
+
+- No fluent speaker has reviewed the site's copy in any of its 11 translated locales (#1033). In those locales every page now shows a "Machine translation" notice under the header, with a "Report a translation error" link to a new GitHub issue prefilled with the locale and the page address. English shows no notice.
+- `apps/playground/src/locale-review.ts` lists the reviewed locales, each with its reviewer and review date. The list is empty; a locale leaves the notice only when a review is recorded there.
+- `ReferenceLocaleNotice` (gds-core) takes an optional `title` (default "Localization status") and an optional `link` (`href`, `label`, `external`) rendered below the detail.
+
 ## 6.14.0 - 2026-12-04 — Long pages list their sections, the install page publishes the support and versioning policy, and accessibility evidence says what was tested (#1039, #1044, #1045, #1046, #1047, #1048, #1049, #1050, #1051, #1052, #1053, #1054, #1055, #1056)
 
 ### The rich text editor test no longer loses typed text in jsdom (#1055)

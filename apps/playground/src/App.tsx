@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { loadSitePhraseIndex } from './site-phrase-translation';
+import { isMachineTranslatedLocale } from './locale-review';
+import { MachineTranslationNotice } from './machine-translation-notice';
 import { BrowserRouter as Router, Link, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import {
   GdsProvider,
@@ -316,6 +318,12 @@ function PlaygroundContent() {
           <ReferenceLocaleNotice
             localeLabel={appShell.localeFallbackLabel}
             detail={appShell.localeFallbackDetail.replace('{localeLabel}', getSiteLocale(locale).label)}
+          />
+        ) : isMachineTranslatedLocale(effectiveLocale) ? (
+          <MachineTranslationNotice
+            locale={effectiveLocale}
+            localeLabel={effectiveSiteLocale.label}
+            pageUrl={typeof window === 'undefined' ? location.pathname : window.location.href}
           />
         ) : null}
         <Routes>

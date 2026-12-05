@@ -14,6 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const LISTED_FILES = [
   'apps/playground/src/info-pages.tsx',
   'apps/playground/src/site-footer.tsx',
+  'apps/playground/src/machine-translation-notice.tsx',
   'apps/playground/src/components-index-page.tsx',
   'apps/playground/src/systems-page.tsx',
   'apps/playground/src/pattern-guidance.ts',

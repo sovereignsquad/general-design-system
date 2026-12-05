@@ -232,6 +232,11 @@ when the check was added (`gds.navigation.openMobile` and three `gds.featureBand
 As with the site phrases, **the wording is machine translation and has not been reviewed by a
 human.** The same single-word limits below apply, and for the same reason.
 
+The reference site says so on every page. In a locale with no entry in `reviewedSiteLocales`
+(`apps/playground/src/locale-review.ts`), a `ReferenceLocaleNotice` states that the page is
+machine-translated and links to a new GitHub issue prefilled with the locale and the page. Add a
+locale there, with its reviewer and date, only after a fluent speaker has reviewed its site copy.
+
 **Site phrase packs are regenerated**, so an edit there is overwritten on the next
 `npm run artifacts:refresh`. The generator keeps any existing non-empty value, with **three
 exceptions**:
