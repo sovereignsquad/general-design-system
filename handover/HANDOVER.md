@@ -3,7 +3,7 @@
 Status: Active reference
 Last updated: 2026-12-05
 
-Working notes for anyone changing this repository: the current state and open work, the commands, the conventions that are easy to get wrong, and how to read gate output. Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md); release history is in [CHANGELOG.md](CHANGELOG.md) and the GitHub issues. Earlier revisions of this file were session logs; they remain in git history.
+Working notes for anyone changing this repository: the current state and open work, the commands, the conventions that are easy to get wrong, and how to read gate output. Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md); release history is in [CHANGELOG.md](../CHANGELOG.md) and the GitHub issues. Earlier revisions of this file were session logs; they remain in git history.
 
 ## 0. Current state and open work
 
@@ -19,10 +19,13 @@ Working notes for anyone changing this repository: the current state and open wo
 | 4 | [#1060 Firefox and WebKit in the runtime gates](https://github.com/sovereignsquad/general-design-system/issues/1060) | ready | a CI job runs the chosen runtime gates in both engines, and `RUNTIME_GATE_BROWSERS` lists them only once it is green |
 | 5 | [#1063 Retire `status:done` and `status:in-progress`](https://github.com/sovereignsquad/general-design-system/issues/1063) | ready | the five issues carrying them are relabelled from `scripts/board-labels.config.mjs`, both labels are deleted, and the board audit and sync are green |
 | 6 | [#1062 HANDOVER.md current state](https://github.com/sovereignsquad/general-design-system/issues/1062) | in progress | this section is current and CI is green |
+| 7 | [#1065 `handover/` folder](https://github.com/sovereignsquad/general-design-system/issues/1065) | in progress | the handover documents and their evidence live in `handover/`, with every link updated |
 | 90 | [#685 Map fails to mount on a consumer site](https://github.com/sovereignsquad/general-design-system/issues/685) | blocked | measured on the deployed consumer page; moved to the consumer's repository if the failing map is its own MapLibre component |
 | 91 | [#1033 Fluent review of the site translations](https://github.com/sovereignsquad/general-design-system/issues/1033) | blocked | a fluent speaker has reviewed a locale, its corrections are recorded and it is listed in `reviewedSiteLocales` (`apps/playground/src/locale-review.ts`) |
 
 Known wrong translations still on the site, listed in #1033: German "Foundations" as "Stiftungen" and "Governance" as "Regierungsführung"; Hungarian "Governance" as "Kormányzás" and "Governance rules" as "Kormányzási szabályok". A correction to a site-only phrase goes in `scripts/site-phrase-corrections.mjs`; a short label that a package message translates is corrected in `packages/gds-core/src/locales/<locale>.ts` (see section 2).
+
+Evidence for this section is in [`evidence/`](evidence/): the 6.15.0 live check (script, result and screenshots), the machine-translation wording fix, and every pre-push run since 2026-12-03 with what ended it.
 
 **Run times, for planning (measured 2026-12-03 to 2026-12-05):** `npm run preflight` took about 30 minutes; with `--mantine-9`, 25–70 minutes; a separate runtime gate mutants run (`npm run build && npm run verify:gates:runtime`) about 70 minutes. In CI, GDS Quality took about 62 minutes. On a release, the two publish workflows took 30–33 minutes after the tag.
 

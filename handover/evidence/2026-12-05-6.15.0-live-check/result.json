@@ -1,0 +1,233 @@
+{
+  "checkedAt": "2026-12-05T20:26:17.794Z",
+  "site": "https://sovereignsquad.github.io/general-design-system",
+  "version": "6.15.0",
+  "rows": [
+    {
+      "width": "desktop",
+      "locale": "en",
+      "version": true,
+      "notice": false,
+      "linkTarget": null,
+      "sentence": null,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "page": "/releases",
+      "firstListedRelease": "6.15.0"
+    },
+    {
+      "width": "desktop",
+      "locale": "ar",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "de",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "es",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "fr",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "he",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "hu",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "it",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "ja",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "ko",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "ru",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "desktop",
+      "locale": "zh",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "en",
+      "version": true,
+      "notice": false,
+      "linkTarget": null,
+      "sentence": null,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "page": "/releases",
+      "firstListedRelease": "6.15.0"
+    },
+    {
+      "width": "phone",
+      "locale": "ar",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "de",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "es",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "fr",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "he",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "hu",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "it",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "ja",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "ko",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "ru",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    },
+    {
+      "width": "phone",
+      "locale": "zh",
+      "version": true,
+      "notice": true,
+      "linkTarget": "_blank",
+      "sentence": true,
+      "overflowX": false
+    }
+  ]
+}

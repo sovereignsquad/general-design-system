@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Handover notes move to `handover/` (#1062, #1064, #1065)
+
+- `HANDOVER.md`, `HANDOVER_3_0_0_RELEASE_BLOCKER.md` and `HANDOVER_GITHUB_PENDING.md` move to `handover/`, with an index in `handover/README.md`. `handover/HANDOVER.md` section 0 lists the open work by issue, milestone and board order.
+- `handover/evidence/` holds the 6.15.0 live check (a rerunnable script, its result and screenshots), the machine-translation wording fix, and the pre-push run times from 2026-12-03 to 2026-12-05.
+
 ## 6.15.0 - 2026-12-05 — Translated pages say they are machine-translated, with a link to report errors, and minimatch moves to 11.0.10 (#1057, #1058, #1059)
 
 ### Dependencies: minimatch 11.0.10 (#1058)
