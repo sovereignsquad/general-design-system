@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Dependencies: minimatch 11.0.10 (#1058)
+
+- `npm audit --omit=dev` reported GHSA-3924-r96c-gp9w in `minimatch` 11.0.6 to 11.0.9, reached through `@sovereignsquad/gds-eslint-config` → `eslint` 10. The root override moves from `11.0.8` to `11.0.10`; `npm audit` reports nothing.
+
 ### The site says when a page is machine-translated (#1057)
 
 - No fluent speaker has reviewed the site's copy in any of its 11 translated locales (#1033). In those locales every page now shows a "Machine translation" notice under the header, with a "Report a translation error" link to a new GitHub issue prefilled with the locale and the page address. English shows no notice.
