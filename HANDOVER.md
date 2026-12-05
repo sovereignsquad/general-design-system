@@ -9,17 +9,20 @@ Working notes for anyone changing this repository: the current state and open wo
 
 **Released:** 6.15.0 (2026-12-05, tag `gds-v6.15.0`, commit `f454b51`). All seven packages show `latest` 6.15.0 on npmjs.com and are published to GitHub Packages. The reference site is deployed from the same commit. GDS Quality is green on Mantine 7, Mantine 9 and the runtime gate mutants. `main` has no unreleased changes.
 
-**Open work, in the order to continue:**
+**Open work.** Every item is a GitHub issue in the milestone [Handover after 6.15.0](https://github.com/sovereignsquad/general-design-system/milestone/40), grouped by the tracking issue [#1064](https://github.com/sovereignsquad/general-design-system/issues/1064) and mirrored on the project board [{GDS} - From IDEA to LIVE](https://github.com/orgs/sovereignsquad/projects/11). Each issue holds its deliverables checklist and its `HVB:` (order) and `Depends on:` (blocker) lines. Work them in HVB order:
 
-1. **#1033 — fluent review of the site translations.** Every non-English page shows a "Machine translation" notice with a link to report errors (#1057). A locale loses the notice only when it is added to `reviewedSiteLocales` in `apps/playground/src/locale-review.ts` with its reviewer and date, after a fluent speaker has reviewed it. Known wrong translations still on the site:
-   - German: "Foundations" as "Stiftungen", "Governance" as "Regierungsführung".
-   - Hungarian: "Governance" as "Kormányzás", "Governance rules" as "Kormányzási szabályok".
+| HVB | Issue | Status | Done when |
+| --- | --- | --- | --- |
+| 1 | [#1061 Preflight order](https://github.com/sovereignsquad/general-design-system/issues/1061) | ready | the fast, commonly failing checks run before the browser gates and the Mantine 9 leg, and each stage prints its elapsed time |
+| 2 | [#748 `createGdsA11yTest` passes when axe never ran](https://github.com/sovereignsquad/general-design-system/issues/748) | ready | the test fails when axe did not run, with a regression test |
+| 3 | [#769 One canonical focus-ring role](https://github.com/sovereignsquad/general-design-system/issues/769) | backlog | one focus role feeds the global ring, the input focus border and the accessibility floor, checked live in every preset |
+| 4 | [#1060 Firefox and WebKit in the runtime gates](https://github.com/sovereignsquad/general-design-system/issues/1060) | ready | a CI job runs the chosen runtime gates in both engines, and `RUNTIME_GATE_BROWSERS` lists them only once it is green |
+| 5 | [#1063 Retire `status:done` and `status:in-progress`](https://github.com/sovereignsquad/general-design-system/issues/1063) | ready | the five issues carrying them are relabelled from `scripts/board-labels.config.mjs`, both labels are deleted, and the board audit and sync are green |
+| 6 | [#1062 HANDOVER.md current state](https://github.com/sovereignsquad/general-design-system/issues/1062) | in progress | this section is current and CI is green |
+| 90 | [#685 Map fails to mount on a consumer site](https://github.com/sovereignsquad/general-design-system/issues/685) | blocked | measured on the deployed consumer page; moved to the consumer's repository if the failing map is its own MapLibre component |
+| 91 | [#1033 Fluent review of the site translations](https://github.com/sovereignsquad/general-design-system/issues/1033) | blocked | a fluent speaker has reviewed a locale, its corrections are recorded and it is listed in `reviewedSiteLocales` (`apps/playground/src/locale-review.ts`) |
 
-   A reviewer's correction to a site-only phrase goes in `scripts/site-phrase-corrections.mjs`; a short label that a package message also translates is corrected in `packages/gds-core/src/locales/<locale>.ts` (see section 2).
-2. **#1061 — preflight order.** Run the fast checks that fail most often before the browser gates and the Mantine 9 leg, so a defect costs minutes instead of a full rerun.
-3. **#1060 — Firefox and WebKit in the runtime gates.** The published browser support lists only what `RUNTIME_GATE_BROWSERS` runs (Chrome and Chromium); add an engine there only once its CI job is green.
-4. **Board labels outside the taxonomy.** `status:done` (#531, #533) and `status:in-progress` (#509, #510, #511) are not in `scripts/board-labels.config.mjs`. Relabel those issues with the canonical `status: ` labels, then delete the two labels.
-5. **Open p0 backlog:** #685 (map fails to mount, no tiles requested), #748 (`createGdsA11yTest` passes when axe never ran), #769 (one canonical focus-ring role).
+Known wrong translations still on the site, listed in #1033: German "Foundations" as "Stiftungen" and "Governance" as "Regierungsführung"; Hungarian "Governance" as "Kormányzás" and "Governance rules" as "Kormányzási szabályok". A correction to a site-only phrase goes in `scripts/site-phrase-corrections.mjs`; a short label that a package message translates is corrected in `packages/gds-core/src/locales/<locale>.ts` (see section 2).
 
 **Run times, for planning (measured 2026-12-03 to 2026-12-05):** `npm run preflight` took about 30 minutes; with `--mantine-9`, 25–70 minutes; a separate runtime gate mutants run (`npm run build && npm run verify:gates:runtime`) about 70 minutes. In CI, GDS Quality took about 62 minutes. On a release, the two publish workflows took 30–33 minutes after the tag.
 
