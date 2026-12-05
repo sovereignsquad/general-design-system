@@ -1,5 +1,5 @@
 {
-  "gdsVersion": "6.14.0",
+  "gdsVersion": "6.15.0",
   "typescript": {
     "packagesBuild": "5.9.x",
     "referenceApps": "6.0.x",

@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 6.15.0 - 2026-12-05 — Translated pages say they are machine-translated, with a link to report errors, and minimatch moves to 11.0.10 (#1057, #1058, #1059)
 
 ### Dependencies: minimatch 11.0.10 (#1058)
 
