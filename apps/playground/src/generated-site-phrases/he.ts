@@ -2295,7 +2295,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "This is a real DiscoveryShell contract shown inside a bounded preview rather than a fake nested website.": "זהו חוזה DiscoveryShell אמיתי המוצג בתוך תצוגה מקדימה מוגבלת ולא באתר מקונן מזויף.",
   "This is the Theme Lab — switch presets, light/dark, and brand lanes and watch the whole site re-theme instantly.": "זוהי מעבדת הנושא - החלף הגדרות קבועות מראש, מסלולי אור/חושך ומותג וצפה בכל האתר מחדש את העיצוב באופן מיידי.",
   "This is where a staged flow explains the next irreversible step.": "זה המקום שבו זרימה מדורגת מסבירה את הצעד הבלתי הפיך הבא.",
-  "This page was translated from English by machine, and no fluent speaker has reviewed it yet. Some wording may be wrong.": "דף זה תורגם מאנגלית במכונה, ואף דובר שוטף לא בדק אותו עדיין. ניסוח מסוים עשוי להיות שגוי.",
+  "This page was machine-translated from English and has not yet been checked by a fluent speaker of this language. Some wording may be wrong.": "דף זה תורגם במכונה מאנגלית ועדיין לא נבדק על ידי דובר שוטף של שפה זו. ניסוח מסוים עשוי להיות שגוי.",
   "This report remains hidden until the consumer has enough live traffic to produce stable numbers.": "דוח זה נשאר מוסתר עד שלצרכן יש מספיק תעבורה חיה כדי לייצר מספרים יציבים.",
   "This section is the package-owned docs contract used across the official site.": "סעיף זה הוא חוזה המסמכים בבעלות החבילה המשמש באתר הרשמי.",
   "This section is the public runtime showcase for shipped GDS surfaces. Use it to inspect real compositions and interaction contracts before building locally.": "חלק זה הוא חלון הראווה של זמן הריצה הציבורי עבור משטחי GDS שנשלחו. השתמש בו כדי לבדוק קומפוזיציות אמיתיות וחוזי אינטראקציה לפני בנייה מקומית.",

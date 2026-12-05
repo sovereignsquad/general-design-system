@@ -2295,7 +2295,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "This is a real DiscoveryShell contract shown inside a bounded preview rather than a fake nested website.": "これは、偽のネストされた Web サイトではなく、制限されたプレビュー内に表示される本物の DiscoveryShell コントラクトです。",
   "This is the Theme Lab — switch presets, light/dark, and brand lanes and watch the whole site re-theme instantly.": "これはテーマ ラボです。プリセット、明/暗、ブランド レーンを切り替えて、サイト全体のテーマが瞬時に変更されるのを確認します。",
   "This is where a staged flow explains the next irreversible step.": "ここでは、段階的なフローによって次の不可逆的なステップが説明されます。",
-  "This page was translated from English by machine, and no fluent speaker has reviewed it yet. Some wording may be wrong.": "このページは英語から機械翻訳されたもので、流暢な話者がまだレビューしていません。一部の文言が間違っている可能性があります。",
+  "This page was machine-translated from English and has not yet been checked by a fluent speaker of this language. Some wording may be wrong.": "このページは英語から機械翻訳されたもので、この言語を流暢に話す人によってまだチェックされていません。一部の文言が間違っている可能性があります。",
   "This report remains hidden until the consumer has enough live traffic to produce stable numbers.": "このレポートは、消費者が安定した数値を生成するのに十分なライブ トラフィックを獲得するまで非表示のままです。",
   "This section is the package-owned docs contract used across the official site.": "このセクションは、公式サイト全体で使用されるパッケージ所有のドキュメント コントラクトです。",
   "This section is the public runtime showcase for shipped GDS surfaces. Use it to inspect real compositions and interaction contracts before building locally.": "このセクションは、出荷された GDS サーフェスのパブリック ランタイム ショーケースです。これを使用して、ローカルに構築する前に実際の構成とインタラクション コントラクトを検査します。",
