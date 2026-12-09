@@ -6,7 +6,7 @@ import { SITE_PHRASE_CORRECTIONS } from './site-phrase-corrections.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
-describe('reviewed site phrase corrections (#999)', () => {
+describe('site phrase corrections (#999)', () => {
   it('covers only supported locales, with non-empty values', () => {
     for (const [locale, entries] of Object.entries(SITE_PHRASE_CORRECTIONS)) {
       expect(TRANSLATION_LOCALES).toContain(locale);

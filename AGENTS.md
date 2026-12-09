@@ -306,6 +306,22 @@ Excluded: legally required notices, third-party license/copyright text, external
 attribution, protocol/standards references, and technically meaningful AI references where AI
 is genuinely part of the product.
 
+## 18. Translations are AI-produced; errors are fixed when reported
+
+GDS is AI-first. Every non-English string, in the package message packs and the site phrase
+packs, is machine-translated and ships as is.
+
+- **No human-review gate.** No issue, change or release waits for a human or fluent-speaker
+  review of a translation, and no issue is marked blocked on one. Don't propose such a review as a
+  prerequisite or a next step.
+- **A wrong translation is a defect, fixed when reported or found.** Reports arrive through the
+  site's "Report a translation error" link, an issue, or the user. Fix the value at its source: the
+  package pack (`packages/gds-core/src/locales/<locale>.ts`) for a package message, or
+  `scripts/site-phrase-corrections.mjs` for a site-only phrase. Then run `npm run artifacts:refresh`
+  and verify the corrected text live.
+- **Check the meaning, not only the words.** After regenerating translated copy, read it back in
+  every locale and confirm it says what the English says, before shipping.
+
 ## Portable lesson: a framework silently picking one of two ambiguous configs is a real failure mode
 
 A production outage in a sibling project (the `management` engine repo, built on Next.js, 2026-08-20)

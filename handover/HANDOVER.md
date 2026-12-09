@@ -1,29 +1,28 @@
 # Maintainer Notes
 
 Status: Active reference
-Last updated: 2026-12-05
+Last updated: 2026-12-09
 
 Working notes for anyone changing this repository: the current state and open work, the commands, the conventions that are easy to get wrong, and how to read gate output. Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md); release history is in [CHANGELOG.md](../CHANGELOG.md) and the GitHub issues. Earlier revisions of this file were session logs; they remain in git history.
 
 ## 0. Current state and open work
 
-**Released:** 6.15.0 (2026-12-05, tag `gds-v6.15.0`, commit `f454b51`). All seven packages show `latest` 6.15.0 on npmjs.com and are published to GitHub Packages. The reference site is deployed from the same commit. GDS Quality is green on Mantine 7, Mantine 9 and the runtime gate mutants. `main` has no unreleased changes.
+**Released:** 6.15.0 (2026-12-05, tag `gds-v6.15.0`, commit `f454b51`). All seven packages show `latest` 6.15.0 on npmjs.com and are published to GitHub Packages. The reference site is deployed from the same commit. GDS Quality is green on Mantine 7, Mantine 9 and the runtime gate mutants. Changes on `main` since then are listed under `## Unreleased` in the CHANGELOG.
 
 **Open work.** Every item is a GitHub issue in the milestone [Handover after 6.15.0](https://github.com/sovereignsquad/general-design-system/milestone/40), grouped by the tracking issue [#1064](https://github.com/sovereignsquad/general-design-system/issues/1064) and mirrored on the project board [{GDS} - From IDEA to LIVE](https://github.com/orgs/sovereignsquad/projects/11). Each issue holds its deliverables checklist and its `HVB:` (order) and `Depends on:` (blocker) lines. Work them in HVB order:
 
 | HVB | Issue | Status | Done when |
 | --- | --- | --- | --- |
+| 1 | [#1066 Translations ship without a human review step](https://github.com/sovereignsquad/general-design-system/issues/1066) | in progress | the review list is gone, the notice is reworded, the known wrong labels are corrected, and de and hu are checked live |
 | 1 | [#1061 Preflight order](https://github.com/sovereignsquad/general-design-system/issues/1061) | ready | the fast, commonly failing checks run before the browser gates and the Mantine 9 leg, and each stage prints its elapsed time |
 | 2 | [#748 `createGdsA11yTest` passes when axe never ran](https://github.com/sovereignsquad/general-design-system/issues/748) | ready | the test fails when axe did not run, with a regression test |
 | 3 | [#769 One canonical focus-ring role](https://github.com/sovereignsquad/general-design-system/issues/769) | backlog | one focus role feeds the global ring, the input focus border and the accessibility floor, checked live in every preset |
 | 4 | [#1060 Firefox and WebKit in the runtime gates](https://github.com/sovereignsquad/general-design-system/issues/1060) | ready | a CI job runs the chosen runtime gates in both engines, and `RUNTIME_GATE_BROWSERS` lists them only once it is green |
 | 5 | [#1063 Retire `status:done` and `status:in-progress`](https://github.com/sovereignsquad/general-design-system/issues/1063) | ready | the five issues carrying them are relabelled from `scripts/board-labels.config.mjs`, both labels are deleted, and the board audit and sync are green |
-| 6 | [#1062 HANDOVER.md current state](https://github.com/sovereignsquad/general-design-system/issues/1062) | in progress | this section is current and CI is green |
-| 7 | [#1065 `handover/` folder](https://github.com/sovereignsquad/general-design-system/issues/1065) | in progress | the handover documents and their evidence live in `handover/`, with every link updated |
-| 90 | [#685 Map fails to mount on a consumer site](https://github.com/sovereignsquad/general-design-system/issues/685) | blocked | measured on the deployed consumer page; moved to the consumer's repository if the failing map is its own MapLibre component |
-| 91 | [#1033 Fluent review of the site translations](https://github.com/sovereignsquad/general-design-system/issues/1033) | blocked | a fluent speaker has reviewed a locale, its corrections are recorded and it is listed in `reviewedSiteLocales` (`apps/playground/src/locale-review.ts`) |
 
-Known wrong translations still on the site, listed in #1033: German "Foundations" as "Stiftungen" and "Governance" as "Regierungsführung"; Hungarian "Governance" as "Kormányzás" and "Governance rules" as "Kormányzási szabályok". A correction to a site-only phrase goes in `scripts/site-phrase-corrections.mjs`; a short label that a package message translates is corrected in `packages/gds-core/src/locales/<locale>.ts` (see section 2).
+Closed without a fix in this repository: [#685](https://github.com/sovereignsquad/general-design-system/issues/685), because the consumer deployment it measured no longer exists (`padel-africa.vercel.app` returns `DEPLOYMENT_NOT_FOUND` on 2026-12-09). [#1033](https://github.com/sovereignsquad/general-design-system/issues/1033) is delivered by #1066.
+
+Translations are machine-produced and ship without a human review step. A wrong translation is corrected at its source when reported: a site-only phrase in `scripts/site-phrase-corrections.mjs`, a short label that a package message translates in `packages/gds-core/src/locales/<locale>.ts` (see section 2), then `npm run artifacts:refresh`.
 
 Evidence for this section is in [`evidence/`](evidence/): the 6.15.0 live check (script, result and screenshots), the machine-translation wording fix, and every pre-push run since 2026-12-03 with what ended it.
 

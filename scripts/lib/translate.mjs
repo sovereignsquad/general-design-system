@@ -5,8 +5,8 @@
 // the same locale ids, or a phrase and a component default rendering the same English word could
 // disagree between the site and the package a visitor installs.
 //
-// The output is machine translation and is labelled as such wherever it lands. Human review of
-// the copy is a separate, later pass — not something this helper claims to have done.
+// The output is machine translation and is labelled as such wherever it lands. Wrong values are
+// corrected at their source when reported.
 
 import { request } from 'node:https';
 

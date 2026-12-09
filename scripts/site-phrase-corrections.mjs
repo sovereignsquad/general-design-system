@@ -1,4 +1,4 @@
-// Reviewed corrections for site phrases that have no gds-core package message. Each value
+// Corrections for site phrases that have no gds-core package message. Each value
 // replaces a machine translation that took the wrong sense of a short label (for example
 // "Slug" as the animal, "Lists" as a slope). The generator applies them over stored and machine
 // values. A phrase that also exists as a package message is corrected in the package pack
@@ -144,5 +144,30 @@ export const SITE_PHRASE_CORRECTIONS = {
     Validation: '유효성 검사',
     Visibility: '표시 여부',
     Web: '웹',
+  },
+  ar: {
+    Governance: 'الحوكمة',
+  },
+  de: {
+    Foundations: 'Grundlagen',
+    Governance: 'Governance',
+  },
+  es: {
+    Foundations: 'Fundamentos',
+    Governance: 'Gobernanza',
+  },
+  fr: {
+    Foundations: 'Fondements',
+  },
+  hu: {
+    Governance: 'Irányítás',
+    'Governance rules': 'Irányítási szabályok',
+  },
+  it: {
+    Foundations: 'Fondamenti',
+    Governance: 'Governance',
+  },
+  ru: {
+    Foundations: 'Основы',
   },
 };

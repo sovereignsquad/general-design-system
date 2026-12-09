@@ -12,7 +12,7 @@ export function MachineTranslationNotice({ locale, localeLabel, pageUrl }: Machi
     <ReferenceLocaleNotice
       localeLabel={localeLabel}
       title="Machine translation"
-      detail="This page was machine-translated from English and has not yet been checked by a fluent speaker of this language. Some wording may be wrong."
+      detail="This page was machine-translated from English. Wrong wording is corrected as soon as it is reported."
       link={{ href: getTranslationErrorReportUrl(locale, pageUrl), label: 'Report a translation error', external: true }}
     />
   );

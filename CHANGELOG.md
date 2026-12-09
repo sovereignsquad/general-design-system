@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Translations ship without a human review step; reported errors are corrected at source (#1066, #1033, #685)
+
+- The site's 11 translated locales are machine-translated and stay so: there is no reviewed-locale state. `apps/playground/src/locale-review.ts` drops `reviewedSiteLocales` and `SiteLocaleReview`, and every non-English page shows the "Machine translation" notice with its "Report a translation error" link.
+- The notice now reads "This page was machine-translated from English. Wrong wording is corrected as soon as it is reported." Every locale's translation was read back for meaning.
+- Corrected site labels, in `scripts/site-phrase-corrections.mjs`: "Foundations" (de Grundlagen, es Fundamentos, fr Fondements, it Fondamenti, ru Основы, which had read as charitable foundations, building foundations or funds) and "Governance" (de Governance, es Gobernanza, it Governance, ar الحوكمة, hu Irányítás, which had read as government), plus hu "Governance rules" (Irányítási szabályok).
+- README's localization sections describe the correction path in place of a human review.
+
 ### Handover notes move to `handover/` (#1062, #1064, #1065)
 
 - `HANDOVER.md`, `HANDOVER_3_0_0_RELEASE_BLOCKER.md` and `HANDOVER_GITHUB_PENDING.md` move to `handover/`, with an index in `handover/README.md`. `handover/HANDOVER.md` section 0 lists the open work by issue, milestone and board order.

@@ -100,7 +100,7 @@ export function extractPhrases(source) {
     // HTML attribute keyword lists (`rel="noreferrer noopener"`) are protocol tokens, not copy.
     if (/^(?:noreferrer|noopener|nofollow|external|alternate|_blank|_self)(?:\s+(?:noreferrer|noopener|nofollow|external|alternate))*$/.test(value.trim())) return;
     // Single-token strings excluded from machine translation: one-word UI vocabulary needs
-    // human-reviewed context and belongs in `getGdsMessages` instead.
+    // context and belongs in `getGdsMessages` instead.
     const token = value.trim();
     const isSingleToken = !/\s/.test(token);
     // Identifier shapes stay out: internal capitals (`GdsBadge`), separators

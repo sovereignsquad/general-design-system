@@ -140,7 +140,7 @@ for (const locale of localeIds) {
 const totalPairs = localeIds.reduce((sum, locale) => sum + Object.keys(generated[locale]).length, 0);
 console.log(`Generated ${sortedPhrases.length} phrases across ${localeIds.length} locales (${totalPairs} translated pairs).`);
 console.log(`  package pack labels  ${fromPackage} taken from packages/gds-core/src/locales (${replacedByPackage} changed).`);
-console.log(`  reviewed corrections ${corrected} taken from scripts/site-phrase-corrections.mjs.`);
+console.log(`  corrections ${corrected} taken from scripts/site-phrase-corrections.mjs.`);
 
 const attempted = translationJobs.length;
 if (attempted > 0) {

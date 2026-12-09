@@ -83,7 +83,7 @@ for (const phrase of requiredPhrases) {
   }
 }
 
-// Every reviewed correction must still be a site phrase, and the site pack must carry it (issue 999).
+// Every correction must still be a site phrase, and the site pack must carry it (issue 999).
 let correctionChecks = 0;
 for (const [locale, entries] of Object.entries(SITE_PHRASE_CORRECTIONS)) {
   for (const [phrase, expected] of Object.entries(entries)) {
@@ -109,4 +109,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Site phrase translation verification passed for ${requiredPhrases.size} phrases across ${localeIds.length} locales (${packageLabelChecks} short labels match their package pack value, ${correctionChecks} reviewed corrections applied).`);
+console.log(`Site phrase translation verification passed for ${requiredPhrases.size} phrases across ${localeIds.length} locales (${packageLabelChecks} short labels match their package pack value, ${correctionChecks} corrections applied).`);

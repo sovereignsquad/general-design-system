@@ -229,13 +229,13 @@ passes happily when an id is missing from *all* twelve packs, and that component
 English fallback in every language, permanently and silently — four ids were in exactly that state
 when the check was added (`gds.navigation.openMobile` and three `gds.featureBand.*`).
 
-As with the site phrases, **the wording is machine translation and has not been reviewed by a
-human.** The same single-word limits below apply, and for the same reason.
+As with the site phrases, **the wording is machine translation and ships without a human review
+step.** A wrong translation is fixed at its source when it is reported. The same single-word
+limits below apply, and for the same reason.
 
-The reference site says so on every page. In a locale with no entry in `reviewedSiteLocales`
-(`apps/playground/src/locale-review.ts`), a `ReferenceLocaleNotice` states that the page is
-machine-translated and links to a new GitHub issue prefilled with the locale and the page. Add a
-locale there, with its reviewer and date, only after a fluent speaker has reviewed its site copy.
+The reference site says so on every page. In every locale other than English, a
+`ReferenceLocaleNotice` states that the page is machine-translated and links to a new GitHub issue
+prefilled with the locale and the page.
 
 **Site phrase packs are regenerated**, so an edit there is overwritten on the next
 `npm run artifacts:refresh`. The generator keeps any existing non-empty value, with **three
@@ -278,8 +278,9 @@ preserves what is committed, reports how many calls succeeded, and exits non-zer
 than 10% of them failed, because a run against a dead endpoint must not be mistaken for a
 refresh.
 
-Machine translation is the current source and **the wording has not been reviewed by a human**.
-Two known limits, both measured rather than assumed:
+Machine translation is the source and **there is no human review step**: a reported error is
+corrected in `scripts/site-phrase-corrections.mjs` (or the package pack, for a package message)
+and regenerated. Two known limits, both measured rather than assumed:
 
 - **Single words are unreliable**, because one word carries no context. Measured on Korean:
   `Browse` → 먹다 ("to eat"), `About` → the preposition, `Adoption` → adopting a child. Ordinary

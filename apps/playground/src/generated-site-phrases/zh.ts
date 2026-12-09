@@ -2295,7 +2295,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "This is a real DiscoveryShell contract shown inside a bounded preview rather than a fake nested website.": "这是在有限预览中显示的真实 DiscoveryShell 合约，而不是虚假的嵌套网站。",
   "This is the Theme Lab — switch presets, light/dark, and brand lanes and watch the whole site re-theme instantly.": "这是主题实验室——切换预设、亮/暗和品牌通道，并立即观看整个网站重新主题。",
   "This is where a staged flow explains the next irreversible step.": "这是分阶段流程解释下一个不可逆步骤的地方。",
-  "This page was machine-translated from English and has not yet been checked by a fluent speaker of this language. Some wording may be wrong.": "此页面是由英语机器翻译的，尚未经过该语言流利使用者的检查。有些措辞可能是错误的。",
+  "This page was machine-translated from English. Wrong wording is corrected as soon as it is reported.": "此页面是从英语机器翻译的。错误措辞一经举报立即更正。",
   "This report remains hidden until the consumer has enough live traffic to produce stable numbers.": "该报告将一直隐藏，直到消费者有足够的实时流量来产生稳定的数字。",
   "This section is the package-owned docs contract used across the official site.": "此部分是整个官方网站使用的包拥有的文档合约。",
   "This section is the public runtime showcase for shipped GDS surfaces. Use it to inspect real compositions and interaction contracts before building locally.": "此部分是已发布的 GDS 表面的公共运行时展示。在本地构建之前，用它来检查真实的组合和交互契约。",
