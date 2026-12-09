@@ -1,0 +1,72 @@
+{
+  "base": "https://sovereignsquad.github.io/general-design-system",
+  "checkedAt": "2026-12-09T19:32:17.906Z",
+  "nav": {
+    "ar": {
+      "found": {
+        "الحوكمة": true
+      },
+      "reportLink": true
+    },
+    "de": {
+      "found": {
+        "Grundlagen": true,
+        "Governance": true
+      },
+      "reportLink": true
+    },
+    "es": {
+      "found": {
+        "Fundamentos": true,
+        "Gobernanza": true
+      },
+      "reportLink": true
+    },
+    "fr": {
+      "found": {
+        "Fondements": true
+      },
+      "reportLink": true
+    },
+    "hu": {
+      "found": {
+        "Irányítás": true
+      },
+      "reportLink": true
+    },
+    "it": {
+      "found": {
+        "Fondamenti": true,
+        "Governance": true
+      },
+      "reportLink": true
+    },
+    "ru": {
+      "found": {
+        "Основы": true
+      },
+      "reportLink": true
+    }
+  },
+  "pages": [
+    {
+      "locale": "hu",
+      "path": "/patterns/public",
+      "text": "Irányítási szabályok",
+      "found": true
+    },
+    {
+      "locale": "de",
+      "path": "/governance",
+      "text": "Diese Seite wurde maschinell aus dem Englischen übersetzt. Falsche Formulierungen werden sofort nach der Meldung korrigiert.",
+      "found": true
+    },
+    {
+      "locale": "hu",
+      "path": "/governance",
+      "text": "Ezt az oldalt géppel fordították angolból. A hibás megfogalmazást a bejelentést követően azonnal kijavítjuk.",
+      "found": true
+    }
+  ],
+  "pass": true
+}

@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Issue labels and handover agree with issue state (#1067, #1063)
+
+- No closed issue carries a `status:` label: a closed issue is Done by being closed. 241 closed issues had kept one, and the off-taxonomy labels `status:done` and `status:in-progress` are deleted.
+- `handover/HANDOVER.md` records #1066, #1033, #1063 and #1067 as closed, and its site-phrase correction step runs `npm run artifacts:refresh`, matching section 0.
+- `handover/evidence/2026-12-09-translation-corrections-live-check/` holds a rerunnable live check of the corrected labels and the reworded notice, with its result.
+
 ### Translations ship without a human review step; reported errors are corrected at source (#1066, #1033, #685)
 
 - The site's 11 translated locales are machine-translated and stay so: there is no reviewed-locale state. `apps/playground/src/locale-review.ts` drops `reviewedSiteLocales` and `SiteLocaleReview`, and every non-English page shows the "Machine translation" notice with its "Report a translation error" link.
