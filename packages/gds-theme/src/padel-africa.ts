@@ -170,20 +170,17 @@ export const padelAfricaThemePreset: MantineThemeOverride = {
     padelAfrica: PADEL_AFRICA_ROLES,
   },
   components: {
-    Button: {
-      defaultProps: { radius: 'md' },
-    },
+    // Corner radii come from the Meadow shape axis (`MEADOW_IDENTITY`), not from per-component steps.
     Badge: {
       // Price badges are Gold with Deep Jungle text, bold, and never uppercased.
-      defaultProps: { radius: 'md' },
       styles: { root: { textTransform: 'none' } },
     },
     Card: {
-      defaultProps: { radius: 'lg', padding: 'md', withBorder: false },
+      defaultProps: { padding: 'md', withBorder: false },
       styles: { root: { background: PADEL_AFRICA_CARD_WHITE } },
     },
     Chip: {
-      defaultProps: { radius: 'xl', size: 'lg' },
+      defaultProps: { size: 'lg' },
       styles: { label: { textTransform: 'none' } },
     },
   },

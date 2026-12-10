@@ -22,6 +22,7 @@ export type GdsFontLaneId =
   | 'cinzel'
   | 'oswald'
   | 'syne'
+  | 'jost'
   | 'patrick-hand'
   | 'noto-sans-universal';
 
@@ -145,6 +146,7 @@ const lanes: readonly GdsFontLane[] = [
   // Oswald stops at weight 700.
   lane({ id: 'oswald', label: 'Oswald', body: sansFallback, heading: `Oswald, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&${universalFamilyParams}&display=swap` }),
   lane({ id: 'syne', label: 'Syne', body: sansFallback, heading: `Syne, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Syne') }),
+  lane({ id: 'jost', label: 'Jost', body: sansFallback, heading: `Jost, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Jost') }),
   // Patrick Hand ships one weight, 400.
   lane({ id: 'patrick-hand', label: 'Patrick Hand', body: `"Patrick Hand", ${sansFallback}`, heading: `"Patrick Hand", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Patrick+Hand&${universalFamilyParams}&display=swap` }),
   // A lane that leads with the universal families themselves, for products whose primary

@@ -1,8 +1,6 @@
 import { defineGdsThemePreset } from './define';
-import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
 import { neutralVibe } from './default';
-import { HARBOR_IDENTITY } from './identities';
-import { GDS_CLASS_USA_SHAPE_AXIS, GDS_CLASS_USA_SHELL, classUsaDefaultColorRamps, emitClassUsaCssVariables } from '../semantic-token-source';
+import { GDS_CLASS_USA_SHELL, GDS_HARBOR_AXES, classUsaDefaultColorRamps, emitClassUsaCssVariables } from '../semantic-token-source';
 
 export default defineGdsThemePreset({
   id: 'harbor',
@@ -11,7 +9,7 @@ export default defineGdsThemePreset({
     description: 'Warm cream, ink navy and action orange, with a trust-green accent for source and freshness and Playfair Display headings.',
     runtimeLane: 'resolveGdsThemePreset(harbor)',
   },
-  mantine: ({ createBrandTheme }) => createBrandTheme('harbor').mantineTheme,
+  mantine: ({ createBrandTheme }) => createBrandTheme('harbor', { fonts: { display: 'var(--gds-font-family-display)', body: 'var(--gds-font-family-body)' } }).mantineTheme,
   semanticOverrides: emitClassUsaCssVariables(classUsaDefaultColorRamps),
   vibe: {
     ...neutralVibe,
@@ -23,7 +21,7 @@ export default defineGdsThemePreset({
     // dark-mode badge tint). `brand[5]` (#f5793b) does not (2.56:1/2.73:1 on cream/white).
     // The full light/dark accent split lives in the scheme-aware `--gds-*` semantic-role
     // tokens (this preset's `semanticOverrides`), not in this single-value field.
-    axes: { shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS, ...HARBOR_IDENTITY },
+    axes: GDS_HARBOR_AXES,
     primary: '#0f2c4a',
     accent: '#c24a0a',
     glow: 'rgba(194, 74, 10, 0.2)',

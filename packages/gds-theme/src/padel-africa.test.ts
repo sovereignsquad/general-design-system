@@ -21,7 +21,7 @@ describe('meadow preset', () => {
     const resolved = resolveGdsThemePreset('meadow');
     expect(resolved.primaryColor).toBe(padelAfricaThemePreset.primaryColor);
     expect(resolved.components?.Input?.vars).toBe(gdsTheme.components.Input.vars);
-    expect(resolved.components?.Button?.defaultProps).toMatchObject(padelAfricaThemePreset.components!.Button!.defaultProps!);
+    expect(resolved.components?.Card?.defaultProps).toMatchObject(padelAfricaThemePreset.components!.Card!.defaultProps!);
     expect(getGdsVibeThemes().map((v) => v.id)).toContain('meadow');
   });
 

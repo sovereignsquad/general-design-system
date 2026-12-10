@@ -8,7 +8,8 @@
 // cycle. The dependency-free extraction is what makes single-sourcing possible.
 
 import { blend, ensureContrast, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
-import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS, resolveGdsAxisTokens, type GdsShapeAxis } from './axes';
+import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS, resolveGdsAxisTokens, type GdsShapeAxis, type GdsThemeAxes } from './axes';
+import { HARBOR_IDENTITY } from './presets/identities';
 import { emitChartCssVariables } from './chart-tokens';
 // Type-only, so this is erased at compile time and creates no runtime cycle. The generic
 // lanes derive their roles FROM the atmosphere palette, so the shape has to be visible
@@ -354,11 +355,23 @@ export function emitSurfaceHierarchyCssVariables(base: Record<string, string>, s
   return vars;
 }
 
+
+/** Every axis the Harbor preset declares; the preset and its emitted variable set read this one value. */
+export const GDS_HARBOR_AXES: GdsThemeAxes = { shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS, ...HARBOR_IDENTITY };
+
+/** Every axis the Ochre preset declares; the preset and its emitted variable set read this one value. */
+export const GDS_OCHRE_AXES: GdsThemeAxes = {
+  shape: GDS_GOLD_ATHLETE_SHAPE_AXIS,
+  density: GDS_BRAND_LANE_DENSITY_AXIS,
+  // Bogart and Garet are licensed faces a consumer installs; the preset renders their open fallbacks.
+  type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'archivo', body: 'inter', mono: 'inter' } },
+};
+
 /** Complete `--gds-*` variable set for the Harbor lane. */
 export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps): Record<string, string> {
   // Axis tokens are part of a lane's complete variable set. Emitting them only on the
   // document path would leave the two consumption paths with different key sets.
-  const vars = { ...resolveGdsAxisTokens({ shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS }, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
+  const vars = { ...resolveGdsAxisTokens(GDS_HARBOR_AXES, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.action[6];
   vars['--gds-brand-accent-action-dark'] = ramps.brand[5];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so
@@ -371,7 +384,7 @@ export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps): Record<stri
 
 /** Complete `--gds-*` variable set for the Ochre lane. */
 export function emitGoldAthleteCssVariables(ramps: GoldAthleteColorRamps): Record<string, string> {
-  const vars = { ...resolveGdsAxisTokens({ shape: GDS_GOLD_ATHLETE_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS }, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
+  const vars = { ...resolveGdsAxisTokens(GDS_OCHRE_AXES, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.gold[6];
   vars['--gds-brand-accent-action-dark'] = ramps.gold[3];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so

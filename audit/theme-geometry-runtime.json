@@ -2,116 +2,71 @@
   "tolerancePx": 0.5,
   "failing": {
     "amber": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "aurora": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "brand": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "canary": [
-      "layout.header",
       "type.family.body",
       "type.family.display"
     ],
     "colorblind-safe": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "coral": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "cosmic": [
-      "identity",
-      "layout.header"
-    ],
+    "cosmic": [],
     "dark-public": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "default": [
-      "layout.header"
-    ],
-    "editorial": [
-      "identity",
-      "layout.header"
-    ],
+    "default": [],
+    "editorial": [],
     "flat-surface": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "forest": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "gilded": [
-      "identity",
-      "layout.header"
-    ],
-    "harbor": [
-      "layout.header"
-    ],
+    "gilded": [],
+    "harbor": [],
     "high-contrast": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "linen": [
-      "layout.header",
-      "radius.role.button"
-    ],
-    "meadow": [
-      "identity",
-      "layout.header"
-    ],
-    "mint": [
-      "identity",
-      "layout.header"
-    ],
+    "linen": [],
+    "meadow": [],
+    "mint": [],
+    "monochrome": [],
     "neon-night": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "oceanic": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "ochre": [
-      "layout.header"
-    ],
+    "ochre": [],
     "orchid": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
     "partner-discovery": [
-      "layout.header",
       "radius.role.button",
       "radius.role.card",
       "radius.role.input"
     ],
     "royal": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "ruby": [
-      "identity",
-      "layout.header"
-    ],
+    "ruby": [],
     "skyline": [
-      "identity",
-      "layout.header"
+      "identity"
     ],
-    "sunset": [
-      "identity",
-      "layout.header"
-    ],
+    "sunset": [],
     "warm": [
-      "identity",
-      "layout.header"
-    ]
+      "identity"
+    ],
+    "wireframe": []
   }
 }

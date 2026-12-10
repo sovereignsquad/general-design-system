@@ -31866,15 +31866,15 @@
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
           "$description": "editorial semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+                "dark": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
               }
             }
           }
@@ -31911,15 +31911,15 @@
         },
         "font-lane-display": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "inter",
+          "$value": "instrument-serif",
           "$description": "editorial semantic role \"font-lane-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-lane-display",
               "lane": "semantic",
               "scheme": {
-                "light": "inter",
-                "dark": "inter"
+                "light": "instrument-serif",
+                "dark": "instrument-serif"
               }
             }
           }
@@ -43334,15 +43334,15 @@
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "partner-discovery semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
@@ -43379,15 +43379,15 @@
         },
         "font-lane-display": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "inter",
+          "$value": "jost",
           "$description": "partner-discovery semantic role \"font-lane-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-lane-display",
               "lane": "semantic",
               "scheme": {
-                "light": "inter",
-                "dark": "inter"
+                "light": "jost",
+                "dark": "jost"
               }
             }
           }
@@ -48693,15 +48693,15 @@
         },
         "disclosure-edge-width": {
           "$type": "dimension",
-          "$value": "0px",
+          "$value": "1px",
           "$description": "harbor semantic role \"disclosure-edge-width\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "disclosure-edge-width",
               "lane": "semantic",
               "scheme": {
-                "light": "0px",
-                "dark": "0px"
+                "light": "1px",
+                "dark": "1px"
               }
             }
           }
@@ -49068,15 +49068,15 @@
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
           "$description": "harbor semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+                "dark": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
               }
             }
           }
@@ -49113,15 +49113,15 @@
         },
         "font-lane-display": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "inter",
+          "$value": "playfair-display",
           "$description": "harbor semantic role \"font-lane-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-lane-display",
               "lane": "semantic",
               "scheme": {
-                "light": "inter",
-                "dark": "inter"
+                "light": "playfair-display",
+                "dark": "playfair-display"
               }
             }
           }
@@ -51617,31 +51617,31 @@
           }
         },
         "surface-header-fill": {
-          "$type": "color",
-          "$value": "transparent",
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
           "$description": "harbor semantic role \"surface-header-fill\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-header-fill",
               "lane": "semantic",
               "scheme": {
-                "light": "transparent",
-                "dark": "transparent"
+                "light": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
+                "dark": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)"
               }
             }
           }
         },
         "surface-header-rule-width": {
           "$type": "dimension",
-          "$value": "0px",
+          "$value": "1px",
           "$description": "harbor semantic role \"surface-header-rule-width\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-header-rule-width",
               "lane": "semantic",
               "scheme": {
-                "light": "0px",
-                "dark": "0px"
+                "light": "1px",
+                "dark": "1px"
               }
             }
           }
@@ -51663,15 +51663,15 @@
         },
         "surface-stripe-inline-start": {
           "$type": "dimension",
-          "$value": "0px",
+          "$value": "4px",
           "$description": "harbor semantic role \"surface-stripe-inline-start\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-stripe-inline-start",
               "lane": "semantic",
               "scheme": {
-                "light": "0px",
-                "dark": "0px"
+                "light": "4px",
+                "dark": "4px"
               }
             }
           }
@@ -51887,16 +51887,16 @@
           }
         },
         "type-heading-weight": {
-          "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "initial",
+          "$type": "number",
+          "$value": "700",
           "$description": "harbor semantic role \"type-heading-weight\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "type-heading-weight",
               "lane": "semantic",
               "scheme": {
-                "light": "initial",
-                "dark": "initial"
+                "light": "700",
+                "dark": "700"
               }
             }
           }
@@ -51977,16 +51977,16 @@
           }
         },
         "type-overline-tracking": {
-          "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "normal",
+          "$type": "dimension",
+          "$value": "0.12em",
           "$description": "harbor semantic role \"type-overline-tracking\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "type-overline-tracking",
               "lane": "semantic",
               "scheme": {
-                "light": "normal",
-                "dark": "normal"
+                "light": "0.12em",
+                "dark": "0.12em"
               }
             }
           }
@@ -54802,15 +54802,15 @@
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "ochre semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
@@ -54847,15 +54847,15 @@
         },
         "font-lane-display": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
-          "$value": "inter",
+          "$value": "archivo",
           "$description": "ochre semantic role \"font-lane-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-lane-display",
               "lane": "semantic",
               "scheme": {
-                "light": "inter",
-                "dark": "inter"
+                "light": "archivo",
+                "dark": "archivo"
               }
             }
           }
@@ -66929,61 +66929,61 @@
           }
         },
         "radius-avatar": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-avatar\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-avatar",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-badge": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(2rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "9999px",
           "$description": "linen semantic role \"radius-badge\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-badge",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(2rem * var(--mantine-scale))",
-                "dark": "calc(2rem * var(--mantine-scale))"
+                "light": "9999px",
+                "dark": "9999px"
               }
             }
           }
         },
         "radius-button": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1.25rem",
           "$description": "linen semantic role \"radius-button\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-button",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1.25rem",
+                "dark": "1.25rem"
               }
             }
           }
         },
         "radius-card": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(1rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-card\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-card",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(1rem * var(--mantine-scale))",
-                "dark": "calc(1rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
@@ -67005,90 +67005,90 @@
         },
         "radius-drawer": {
           "$type": "dimension",
-          "$value": "0",
+          "$value": "1.5rem",
           "$description": "linen semantic role \"radius-drawer\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-drawer",
               "lane": "semantic",
               "scheme": {
-                "light": "0",
-                "dark": "0"
+                "light": "1.5rem",
+                "dark": "1.5rem"
               }
             }
           }
         },
         "radius-image": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-image\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-image",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-input": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-input\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-input",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-lg": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(1rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1.25rem",
           "$description": "linen semantic role \"radius-lg\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-lg",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(1rem * var(--mantine-scale))",
-                "dark": "calc(1rem * var(--mantine-scale))"
+                "light": "1.25rem",
+                "dark": "1.25rem"
               }
             }
           }
         },
         "radius-md": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-md\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-md",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-modal": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1.5rem",
           "$description": "linen semantic role \"radius-modal\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-modal",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1.5rem",
+                "dark": "1.5rem"
               }
             }
           }
@@ -67109,16 +67109,16 @@
           }
         },
         "radius-panel": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(1rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-panel\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-panel",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(1rem * var(--mantine-scale))",
-                "dark": "calc(1rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
@@ -67139,31 +67139,31 @@
           }
         },
         "radius-pin": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-pin\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-pin",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-sheet": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-sheet\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-sheet",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
@@ -67184,46 +67184,46 @@
           }
         },
         "radius-surface": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-surface\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-surface",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-thumbnail": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(0.5rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1rem",
           "$description": "linen semantic role \"radius-thumbnail\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-thumbnail",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(0.5rem * var(--mantine-scale))",
-                "dark": "calc(0.5rem * var(--mantine-scale))"
+                "light": "1rem",
+                "dark": "1rem"
               }
             }
           }
         },
         "radius-xl": {
-          "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "calc(2rem * var(--mantine-scale))",
+          "$type": "dimension",
+          "$value": "1.5rem",
           "$description": "linen semantic role \"radius-xl\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "radius-xl",
               "lane": "semantic",
               "scheme": {
-                "light": "calc(2rem * var(--mantine-scale))",
-                "dark": "calc(2rem * var(--mantine-scale))"
+                "light": "1.5rem",
+                "dark": "1.5rem"
               }
             }
           }

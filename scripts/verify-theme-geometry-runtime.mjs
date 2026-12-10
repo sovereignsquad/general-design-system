@@ -73,10 +73,10 @@ const MEASURE = `(() => {
     id: row.dataset.gdsGeometryRow, declared: row.dataset.declared ?? null, rendered: row.dataset.rendered ?? null, match: row.dataset.match === 'true',
   }));
   const rootStyle = getComputedStyle(document.documentElement);
-  const resolve = (name, property) => {
+  const resolve = (name, property, host = document.body) => {
     const probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;visibility:hidden;' + property + ':var(' + name + ')';
-    document.body.appendChild(probe);
+    host.appendChild(probe);
     const box = probe.getBoundingClientRect();
     probe.remove();
     return property === 'height' ? box.height : box.width;
@@ -94,7 +94,8 @@ const MEASURE = `(() => {
   const headerBox = docsHeader ? docsHeader.getBoundingClientRect() : null;
   const brandBox = brandRow ? brandRow.getBoundingClientRect() : null;
   const contentWidths = {};
-  for (const size of ['sm', 'md', 'xl']) contentWidths[size] = resolve('--container-size-' + size, 'width');
+  // Mantine declares --container-size-* on the container element, not on :root.
+  for (const size of ['sm', 'md', 'xl']) contentWidths[size] = content ? resolve('--container-size-' + size, 'width', content) : null;
   const structure = {
     navigation: shellRoot ? shellRoot.getAttribute('data-gds-navigation') : null,
     navVisible: Boolean(regionBox && regionBox.width > 0 && regionBox.right > 0 && regionBox.left < window.innerWidth),
@@ -111,7 +112,7 @@ const MEASURE = `(() => {
     rows,
     shell: {
       header: { declared: resolve('--gds-layout-header-height', 'height'), rendered: header ? header.getBoundingClientRect().height : null },
-      sidebar: { declared: resolve('--gds-layout-sidebar-width', 'width'), rendered: nav ? nav.getBoundingClientRect().width : null },
+      sidebar: { declared: resolve('--gds-layout-sidebar-width', 'width'), rendered: regionBox ? regionBox.width : nav ? nav.getBoundingClientRect().width : null },
     },
     canary: Boolean(document.querySelector('[data-gds-geometry-canary]')),
     declaredSignature: rows.map((row) => row.declared).join('|') + '|' + rootStyle.getPropertyValue('--gds-layout-header-height').trim() + '|' + rootStyle.getPropertyValue('--gds-layout-sidebar-width').trim(),

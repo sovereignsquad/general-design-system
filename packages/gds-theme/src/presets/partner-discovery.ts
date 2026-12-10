@@ -1,14 +1,12 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
-import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
+import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
 import { neutralVibe } from './default';
 
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */
 const partnerDiscoveryMantineOverride: MantineThemeOverride = {
   primaryColor: 'teal',
-  fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {
-    fontFamily: 'Jost, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     sizes: {
       h1: { fontSize: '2rem', fontWeight: '500', lineHeight: '1.2' },
       h2: { fontSize: '1.5rem', fontWeight: '500', lineHeight: '1.25' },
@@ -117,7 +115,10 @@ export default defineGdsThemePreset({
   mantine: ({ extendGdsTheme }) => extendGdsTheme(partnerDiscoveryMantineOverride),
   vibe: {
     ...neutralVibe,
-    axes: { density: GDS_BRAND_LANE_DENSITY_AXIS },
+    axes: {
+      density: GDS_BRAND_LANE_DENSITY_AXIS,
+      type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'jost', body: 'inter', mono: 'inter' } },
+    },
     id: 'partner-discovery',
     label: 'Partner discovery theme',
     primary: '#08463b',

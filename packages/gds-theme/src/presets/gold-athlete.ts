@@ -1,7 +1,6 @@
 import { defineGdsThemePreset } from './define';
-import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
 import { neutralVibe } from './default';
-import { GDS_GOLD_ATHLETE_SHAPE_AXIS, GDS_GOLD_ATHLETE_SHELL, emitGoldAthleteCssVariables, goldAthleteDefaultColorRamps } from '../semantic-token-source';
+import { GDS_GOLD_ATHLETE_SHELL, GDS_OCHRE_AXES, emitGoldAthleteCssVariables, goldAthleteDefaultColorRamps } from '../semantic-token-source';
 
 export default defineGdsThemePreset({
   id: 'ochre',
@@ -10,13 +9,13 @@ export default defineGdsThemePreset({
     description: 'Black and metallic gold: charcoal text on ivory in light mode, ivory text with gold accents in dark mode.',
     runtimeLane: 'resolveGdsThemePreset(ochre)',
   },
-  mantine: ({ createBrandTheme }) => createBrandTheme('ochre').mantineTheme,
+  mantine: ({ createBrandTheme }) => createBrandTheme('ochre', { fonts: { display: 'var(--gds-font-family-display)', body: 'var(--gds-font-family-body)' } }).mantineTheme,
   semanticOverrides: emitGoldAthleteCssVariables(goldAthleteDefaultColorRamps),
   vibe: {
     ...neutralVibe,
     id: 'ochre',
     label: 'Ochre',
-    axes: { shape: GDS_GOLD_ATHLETE_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS },
+    axes: GDS_OCHRE_AXES,
     primary: '#8a5a00',
     accent: '#f0b642',
     glow: 'rgba(240, 182, 66, 0.24)',

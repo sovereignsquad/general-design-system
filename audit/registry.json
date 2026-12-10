@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "af8d1b82bcb84d06fd8dad9ec761d2b57ae4c2ca",
+  "commit": "3658efc98d805f2bf7b26c05c160b396f4eb140c",
   "counts": {
     "token-published": 560,
     "token-declared": 407,
@@ -16502,7 +16502,7 @@
       "name": "--gds-brand-primary-pressed",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 213
+        "line": 214
       }
     },
     {
@@ -16511,7 +16511,7 @@
       "name": "--gds-brand-primary-pressed-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 214
+        "line": 215
       }
     },
     {
@@ -16520,7 +16520,7 @@
       "name": "--gds-text-on-inverse",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 215
+        "line": 216
       }
     },
     {
@@ -16529,7 +16529,7 @@
       "name": "--gds-text-on-inverse-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 216
+        "line": 217
       }
     },
     {
@@ -16538,7 +16538,7 @@
       "name": "--gds-text-on-support",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 220
+        "line": 221
       }
     },
     {
@@ -16547,7 +16547,7 @@
       "name": "--gds-text-on-support-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 221
+        "line": 222
       }
     },
     {
@@ -16556,7 +16556,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 222
+        "line": 223
       }
     },
     {
@@ -16565,7 +16565,7 @@
       "name": "--gds-brand-accent-action-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 223
+        "line": 224
       }
     },
     {
@@ -16574,7 +16574,7 @@
       "name": "--gds-brand-accent-tint",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 224
+        "line": 225
       }
     },
     {
@@ -16583,7 +16583,7 @@
       "name": "--gds-brand-accent-tint-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 225
+        "line": 226
       }
     },
     {
@@ -16592,7 +16592,7 @@
       "name": "--gds-bg-info-tag",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 226
+        "line": 227
       }
     },
     {
@@ -16601,7 +16601,7 @@
       "name": "--gds-bg-info-tag-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 227
+        "line": 228
       }
     },
     {
@@ -16610,7 +16610,7 @@
       "name": "--gds-bg-surface",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 228
+        "line": 229
       }
     },
     {
@@ -16619,7 +16619,7 @@
       "name": "--gds-bg-surface-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 229
+        "line": 230
       }
     },
     {
@@ -16628,7 +16628,7 @@
       "name": "--gds-text-primary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 230
+        "line": 231
       }
     },
     {
@@ -16637,7 +16637,7 @@
       "name": "--gds-text-primary-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 231
+        "line": 232
       }
     },
     {
@@ -16646,7 +16646,7 @@
       "name": "--gds-text-secondary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 232
+        "line": 233
       }
     },
     {
@@ -16655,7 +16655,7 @@
       "name": "--gds-text-secondary-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 233
+        "line": 234
       }
     },
     {
@@ -16664,7 +16664,7 @@
       "name": "--gds-brand-primaryPressed",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 236
+        "line": 237
       }
     },
     {
@@ -16673,7 +16673,7 @@
       "name": "--gds-control-disabledBg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 240
+        "line": 241
       }
     },
     {
@@ -16682,7 +16682,7 @@
       "name": "--gds-brand-primaryPressed",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 242
+        "line": 243
       }
     },
     {
@@ -16691,7 +16691,7 @@
       "name": "--gds-brand-primaryPressed-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 243
+        "line": 244
       }
     },
     {
@@ -16700,7 +16700,7 @@
       "name": "--gds-text-onInverse",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 244
+        "line": 245
       }
     },
     {
@@ -16709,7 +16709,7 @@
       "name": "--gds-text-onInverse-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 245
+        "line": 246
       }
     },
     {
@@ -16718,7 +16718,7 @@
       "name": "--gds-state-success",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 246
+        "line": 247
       }
     },
     {
@@ -16727,7 +16727,7 @@
       "name": "--gds-state-success-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 247
+        "line": 248
       }
     },
     {
@@ -16736,7 +16736,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 256
+        "line": 257
       }
     },
     {
@@ -16745,7 +16745,7 @@
       "name": "--gds-bg-sidebar",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 307
+        "line": 308
       }
     },
     {
@@ -16754,7 +16754,7 @@
       "name": "--gds-bg-raised",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 309
+        "line": 310
       }
     },
     {
@@ -16763,7 +16763,7 @@
       "name": "--gds-border-subtle",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 311
+        "line": 312
       }
     },
     {
@@ -16772,7 +16772,7 @@
       "name": "--gds-border-strong",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 312
+        "line": 313
       }
     },
     {
@@ -16781,7 +16781,7 @@
       "name": "--gds-nav-active-bg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 315
+        "line": 316
       }
     },
     {
@@ -16790,7 +16790,7 @@
       "name": "--gds-nav-active-fg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 316
+        "line": 317
       }
     },
     {
@@ -16799,7 +16799,7 @@
       "name": "--gds-nav-active-indicator",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 317
+        "line": 318
       }
     },
     {
@@ -16808,7 +16808,7 @@
       "name": "--gds-nav-hover-bg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 319
+        "line": 320
       }
     },
     {
@@ -16817,7 +16817,7 @@
       "name": "--gds-message-self-bg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 322
+        "line": 323
       }
     },
     {
@@ -16826,7 +16826,7 @@
       "name": "--gds-message-other-bg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 324
+        "line": 325
       }
     },
     {
@@ -16835,7 +16835,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 329
+        "line": 330
       }
     },
     {
@@ -16844,7 +16844,7 @@
       "name": "--gds-bg-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 330
+        "line": 331
       }
     },
     {
@@ -16853,7 +16853,7 @@
       "name": "--gds-border-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 331
+        "line": 332
       }
     },
     {
@@ -16862,7 +16862,7 @@
       "name": "--gds-text-body",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 339
+        "line": 340
       }
     },
     {
@@ -16871,7 +16871,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 340
+        "line": 341
       }
     },
     {
@@ -16880,7 +16880,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 362
+        "line": 375
       }
     },
     {
@@ -16889,7 +16889,7 @@
       "name": "--gds-brand-accent-action-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 363
+        "line": 376
       }
     },
     {
@@ -16898,7 +16898,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 375
+        "line": 388
       }
     },
     {
@@ -16907,7 +16907,7 @@
       "name": "--gds-brand-accent-action-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 376
+        "line": 389
       }
     },
     {
@@ -16916,7 +16916,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 426
+        "line": 439
       }
     },
     {
@@ -16925,7 +16925,7 @@
       "name": "--gds-state-info",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 426
+        "line": 439
       }
     },
     {
@@ -16934,7 +16934,7 @@
       "name": "--gds-bg-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 433
+        "line": 446
       }
     },
     {
@@ -16943,7 +16943,7 @@
       "name": "--gds-bg-card-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 434
+        "line": 447
       }
     },
     {
@@ -16952,7 +16952,7 @@
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 435
+        "line": 448
       }
     },
     {
@@ -16961,7 +16961,7 @@
       "name": "--gds-text-body",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 435
+        "line": 448
       }
     },
     {
@@ -16970,7 +16970,7 @@
       "name": "--gds-text-body",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 438
+        "line": 451
       }
     },
     {
@@ -16979,7 +16979,7 @@
       "name": "--gds-text-body-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 439
+        "line": 452
       }
     },
     {
@@ -16988,7 +16988,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 493
+        "line": 506
       }
     },
     {
@@ -16997,7 +16997,7 @@
       "name": "--gds-brand-primary-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 494
+        "line": 507
       }
     },
     {
@@ -17006,7 +17006,7 @@
       "name": "--gds-brand-primary-pressed",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 495
+        "line": 508
       }
     },
     {
@@ -17015,7 +17015,7 @@
       "name": "--gds-brand-primary-pressed-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 496
+        "line": 509
       }
     },
     {
@@ -17024,7 +17024,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 497
+        "line": 510
       }
     },
     {
@@ -17033,7 +17033,7 @@
       "name": "--gds-brand-accent-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 498
+        "line": 511
       }
     },
     {
@@ -17042,7 +17042,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 499
+        "line": 512
       }
     },
     {
@@ -17051,7 +17051,7 @@
       "name": "--gds-brand-accent-action-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 500
+        "line": 513
       }
     },
     {
@@ -17060,7 +17060,7 @@
       "name": "--gds-accent",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 501
+        "line": 514
       }
     },
     {
@@ -17069,7 +17069,7 @@
       "name": "--gds-accent-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 502
+        "line": 515
       }
     },
     {
@@ -17078,7 +17078,7 @@
       "name": "--gds-support",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 503
+        "line": 516
       }
     },
     {
@@ -17087,7 +17087,7 @@
       "name": "--gds-support-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 504
+        "line": 517
       }
     },
     {
@@ -17096,7 +17096,7 @@
       "name": "--gds-text-on-support",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 505
+        "line": 518
       }
     },
     {
@@ -17105,7 +17105,7 @@
       "name": "--gds-text-on-support-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 506
+        "line": 519
       }
     },
     {
@@ -17114,7 +17114,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 507
+        "line": 520
       }
     },
     {
@@ -17123,7 +17123,7 @@
       "name": "--gds-bg-canvas-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 508
+        "line": 521
       }
     },
     {
@@ -17132,7 +17132,7 @@
       "name": "--gds-bg-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 509
+        "line": 522
       }
     },
     {
@@ -17141,7 +17141,7 @@
       "name": "--gds-bg-card-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 510
+        "line": 523
       }
     },
     {
@@ -17150,7 +17150,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 511
+        "line": 524
       }
     },
     {
@@ -17159,7 +17159,7 @@
       "name": "--gds-bg-page-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 512
+        "line": 525
       }
     },
     {
@@ -17168,7 +17168,7 @@
       "name": "--gds-bg-surface",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 513
+        "line": 526
       }
     },
     {
@@ -17177,7 +17177,7 @@
       "name": "--gds-bg-surface-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 514
+        "line": 527
       }
     },
     {
@@ -17186,7 +17186,7 @@
       "name": "--gds-bg-inverse",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 515
+        "line": 528
       }
     },
     {
@@ -17195,7 +17195,7 @@
       "name": "--gds-bg-inverse-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 516
+        "line": 529
       }
     },
     {
@@ -17204,7 +17204,7 @@
       "name": "--gds-border-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 517
+        "line": 530
       }
     },
     {
@@ -17213,7 +17213,7 @@
       "name": "--gds-border-card-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 518
+        "line": 531
       }
     },
     {
@@ -17222,7 +17222,7 @@
       "name": "--gds-text-body",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 519
+        "line": 532
       }
     },
     {
@@ -17231,7 +17231,7 @@
       "name": "--gds-text-body-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 520
+        "line": 533
       }
     },
     {
@@ -17240,7 +17240,7 @@
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 521
+        "line": 534
       }
     },
     {
@@ -17249,7 +17249,7 @@
       "name": "--gds-text-meta-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 522
+        "line": 535
       }
     },
     {
@@ -17258,7 +17258,7 @@
       "name": "--gds-text-primary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 523
+        "line": 536
       }
     },
     {
@@ -17267,7 +17267,7 @@
       "name": "--gds-text-primary-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 524
+        "line": 537
       }
     },
     {
@@ -17276,7 +17276,7 @@
       "name": "--gds-text-secondary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 525
+        "line": 538
       }
     },
     {
@@ -17285,7 +17285,7 @@
       "name": "--gds-text-secondary-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 526
+        "line": 539
       }
     },
     {
@@ -17294,7 +17294,7 @@
       "name": "--gds-text-on-inverse",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 527
+        "line": 540
       }
     },
     {
@@ -17303,7 +17303,7 @@
       "name": "--gds-text-on-inverse-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 528
+        "line": 541
       }
     },
     {
@@ -17312,7 +17312,7 @@
       "name": "--gds-nav-inactiveOnInverse",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 529
+        "line": 542
       }
     },
     {
@@ -17321,7 +17321,7 @@
       "name": "--gds-nav-inactiveOnInverse-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 530
+        "line": 543
       }
     },
     {
@@ -17330,7 +17330,7 @@
       "name": "--gds-price",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 531
+        "line": 544
       }
     },
     {
@@ -17339,7 +17339,7 @@
       "name": "--gds-price-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 532
+        "line": 545
       }
     },
     {
@@ -17348,7 +17348,7 @@
       "name": "--gds-star",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 533
+        "line": 546
       }
     },
     {
@@ -17357,7 +17357,7 @@
       "name": "--gds-star-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 534
+        "line": 547
       }
     },
     {
@@ -17366,7 +17366,7 @@
       "name": "--gds-state-success",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 535
+        "line": 548
       }
     },
     {
@@ -17375,7 +17375,7 @@
       "name": "--gds-state-success-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 536
+        "line": 549
       }
     },
     {
@@ -17384,7 +17384,7 @@
       "name": "--gds-state-warning",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 537
+        "line": 550
       }
     },
     {
@@ -17393,7 +17393,7 @@
       "name": "--gds-state-warning-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 538
+        "line": 551
       }
     },
     {
@@ -17402,7 +17402,7 @@
       "name": "--gds-state-danger",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 539
+        "line": 552
       }
     },
     {
@@ -17411,7 +17411,7 @@
       "name": "--gds-state-danger-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 540
+        "line": 553
       }
     },
     {
@@ -17420,7 +17420,7 @@
       "name": "--gds-state-info",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 541
+        "line": 554
       }
     },
     {
@@ -17429,7 +17429,7 @@
       "name": "--gds-state-info-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 542
+        "line": 555
       }
     },
     {
@@ -17438,7 +17438,7 @@
       "name": "--gds-badge-attention",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 543
+        "line": 556
       }
     },
     {
@@ -17447,7 +17447,7 @@
       "name": "--gds-badge-attention-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 544
+        "line": 557
       }
     },
     {
@@ -17456,7 +17456,7 @@
       "name": "--gds-badge-validation",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 545
+        "line": 558
       }
     },
     {
@@ -17465,7 +17465,7 @@
       "name": "--gds-badge-validation-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 546
+        "line": 559
       }
     },
     {
@@ -17474,7 +17474,7 @@
       "name": "--gds-badge-info",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 547
+        "line": 560
       }
     },
     {
@@ -17483,7 +17483,7 @@
       "name": "--gds-badge-info-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 548
+        "line": 561
       }
     },
     {
@@ -17492,7 +17492,7 @@
       "name": "--gds-badge-urgencyBg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 549
+        "line": 562
       }
     },
     {
@@ -17501,7 +17501,7 @@
       "name": "--gds-badge-urgencyBg-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 550
+        "line": 563
       }
     },
     {
@@ -17510,7 +17510,7 @@
       "name": "--gds-bg-info-tag",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 551
+        "line": 564
       }
     },
     {
@@ -17519,7 +17519,7 @@
       "name": "--gds-bg-info-tag-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 552
+        "line": 565
       }
     },
     {
@@ -17528,7 +17528,7 @@
       "name": "--gds-brand-accent-tint",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 553
+        "line": 566
       }
     },
     {
@@ -17537,7 +17537,7 @@
       "name": "--gds-brand-accent-tint-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 554
+        "line": 567
       }
     },
     {
@@ -17546,7 +17546,7 @@
       "name": "--gds-focus-ring",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 555
+        "line": 568
       }
     },
     {
@@ -17555,7 +17555,7 @@
       "name": "--gds-focus-ring-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 556
+        "line": 569
       }
     },
     {
@@ -17564,7 +17564,7 @@
       "name": "--gds-control-disabledBg",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 557
+        "line": 570
       }
     },
     {
@@ -17573,7 +17573,7 @@
       "name": "--gds-control-disabledBg-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 558
+        "line": 571
       }
     },
     {
@@ -17582,7 +17582,7 @@
       "name": "--gds-control-disabledText",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 559
+        "line": 572
       }
     },
     {
@@ -17591,7 +17591,7 @@
       "name": "--gds-control-disabledText-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 560
+        "line": 573
       }
     },
     {
@@ -17600,7 +17600,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 579
+        "line": 592
       }
     },
     {
@@ -17609,7 +17609,7 @@
       "name": "--gds-bg-card",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 580
+        "line": 593
       }
     },
     {
@@ -17618,7 +17618,7 @@
       "name": "--gds-bg-page-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 581
+        "line": 594
       }
     },
     {
@@ -17627,7 +17627,7 @@
       "name": "--gds-bg-card-dark",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 582
+        "line": 595
       }
     },
     {
@@ -17636,7 +17636,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 604
+        "line": 617
       }
     },
     {
@@ -17645,7 +17645,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 604
+        "line": 617
       }
     },
     {
@@ -17654,7 +17654,7 @@
       "name": "--gds-brand-accent-action",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 604
+        "line": 617
       }
     },
     {
@@ -17663,7 +17663,7 @@
       "name": "--gds-bg-info-tag",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 604
+        "line": 617
       }
     },
     {
@@ -17672,7 +17672,7 @@
       "name": "--gds-brand-accent-tint",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 604
+        "line": 617
       }
     },
     {
@@ -17681,7 +17681,7 @@
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
-        "line": 619
+        "line": 632
       }
     },
     {
@@ -54577,7 +54577,7 @@
       "name": "harbor",
       "source": {
         "file": "packages/gds-theme/src/presets/class-usa.ts",
-        "line": 7
+        "line": 5
       }
     },
     {
@@ -54631,7 +54631,7 @@
       "name": "editorial",
       "source": {
         "file": "packages/gds-theme/src/presets/editorial.ts",
-        "line": 4
+        "line": 5
       }
     },
     {
@@ -54658,7 +54658,7 @@
       "name": "ochre",
       "source": {
         "file": "packages/gds-theme/src/presets/gold-athlete.ts",
-        "line": 6
+        "line": 5
       }
     },
     {
@@ -54730,7 +54730,7 @@
       "name": "partner-discovery",
       "source": {
         "file": "packages/gds-theme/src/presets/partner-discovery.ts",
-        "line": 110
+        "line": 108
       }
     },
     {

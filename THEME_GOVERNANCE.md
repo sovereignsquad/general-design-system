@@ -644,6 +644,12 @@ typefaces as well as the layout and the surfaces.
 
 Both pass the same accessibility floor as every other preset.
 
+A preset's fonts and corner radii come only from its axes. Presets whose Mantine theme once set
+faces or radii directly now declare them as lanes and shape roles: Editorial (`instrument-serif`),
+Partner Discovery (`jost`), Ochre (`archivo` and `inter`, the open fallbacks of its licensed
+faces), Meadow and Linen (radius roles). Harbor and Ochre emit their variables from
+`GDS_HARBOR_AXES` and `GDS_OCHRE_AXES`, the values their presets declare.
+
 `GdsThemeCardWall` (gds-core) renders one card per preset inside `GdsVibeThemeScope`, so each
 card is set in its own preset's fonts, text treatments, surface treatment and colours, and lists
 its lanes and layout structure. Its button calls `onChange` with the preset id. With

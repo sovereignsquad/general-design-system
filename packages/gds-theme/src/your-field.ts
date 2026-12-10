@@ -23,15 +23,12 @@
  * the brand's own anchor index as a *proposal* awaiting a Theme Lab review — see the per-ramp
  * comments for exactly which index is fig-verified and which are proposed.
  *
- * ## The radius decision: literal values, never a redefined Mantine step
+ * ## Corner radii live on the Linen shape axis
  *
- * Redefining Mantine's `xl` radius *step name* to mean "pill" (`624.9375rem`) instead of Mantine's
- * own ~32px convention turns every consumer call site that passes `radius="xl"` expecting a rounded
- * *rectangle* into an ellipse as soon as the theme applies. The correct place for
- * "pill" is a literal value passed to the specific components that need it — never a redefinition
- * of what a shared step name means for every consumer. Every `radius` reference in this preset is
- * therefore a literal CSS length (e.g. `'20px'`, `'9999px'`) at the exact component that needs it;
- * the shared Mantine radius scale (`xs`…`xl`) is left untouched.
+ * `LINEN_IDENTITY.shape` (`presets/identities.ts`) sets 16px surfaces, 20px buttons, 24px overlays
+ * and pill chips and badges through radius roles. Its `xl` step stays a rounded rectangle
+ * (`1.5rem`); pill is the separate `pill` step, so a consumer passing `radius="xl"` never gets an
+ * ellipse.
  *
  * ## Accessibility, stated rather than hidden
  *
@@ -193,15 +190,11 @@ export const yourFieldThemePreset: MantineThemeOverride = {
   components: {
     Button: {
       defaultProps: {
-        // Pill-like rounded rect, per the source's button/nav-item radius — a literal value, not
-        // a redefined Mantine step (see the module doc's radius-collision incident).
-        radius: '20px',
         fw: 600,
       },
     },
     Card: {
       defaultProps: {
-        radius: '16px',
         withBorder: true,
         shadow: 'sm',
       },
@@ -211,24 +204,8 @@ export const yourFieldThemePreset: MantineThemeOverride = {
         },
       },
     },
-    Paper: {
-      defaultProps: {
-        radius: '16px',
-      },
-    },
-    Modal: {
-      defaultProps: {
-        radius: '24px',
-      },
-    },
-    Drawer: {
-      defaultProps: {
-        radius: '24px',
-      },
-    },
     Chip: {
       defaultProps: {
-        radius: '9999px',
         size: 'lg',
       },
       styles: {
@@ -236,9 +213,6 @@ export const yourFieldThemePreset: MantineThemeOverride = {
       },
     },
     Badge: {
-      defaultProps: {
-        radius: '9999px',
-      },
       styles: {
         root: { textTransform: 'none' },
       },

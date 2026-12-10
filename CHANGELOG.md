@@ -18,7 +18,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - Meadow, Ruby spark, Mint circuit, Gilded, Linen, Harbor, Sunset pulse and Cosmic burst now declare their own radius scale, space roles, layout structure, type lanes and treatments, elevation and surface treatment, so selecting one changes the navigation placement, header alignment, content width, typefaces, casing, strokes and card treatment as well as the colours.
 - New presets `monochrome` (Monochrome) and `wireframe` (Wireframe sketch).
-- New font lanes: `archivo`, `jetbrains-mono`, `cinzel`, `oswald`, `syne` and `patrick-hand`. Each requests only the weights its family has.
+- New font lanes: `archivo`, `jetbrains-mono`, `cinzel`, `oswald`, `syne`, `patrick-hand` and `jost`. Each requests only the weights its family has.
+- Fixed: Harbor and Ochre re-emitted their axis tokens from a shape-and-density set that ignored the rest of the preset's axes, so Harbor rendered default fonts, heading weight, card header, stripe and disclosure frame. Both now emit `GDS_HARBOR_AXES` / `GDS_OCHRE_AXES`, the same value the preset declares, and `createBrandTheme('harbor' | 'ochre')` fonts read the lane variables.
+- Fonts that presets set directly in their Mantine theme are now font lanes: Editorial declares `instrument-serif`, Partner Discovery `jost`, and Ochre `archivo` with `inter` (the open fallbacks of the licensed Bogart and Garet faces).
+- Meadow and Linen corner radii move from per-component `radius` props to their shape axes, so `--gds-radius-*` roles reach Button, Badge, Card, Chip, Paper, Modal and Drawer: Meadow's pill buttons and Linen's 16/20/24px corners render through the role tokens.
+- `verify:theme-geometry-runtime` resolves Mantine container sizes inside the content container, where Mantine declares them, and measures the sidebar from the navbar or aside region, so an end-side sidebar is measured.
 
 ### A theme decides its fonts and how text is set (#1073, #1079, #1077)
 

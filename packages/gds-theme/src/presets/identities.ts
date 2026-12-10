@@ -97,6 +97,10 @@ export const GILDED_IDENTITY: GdsThemeAxes = {
 
 /** Editorial: display serif headlines, a centred masthead, a reading column, quiet rules. */
 export const LINEN_IDENTITY: GdsThemeAxes = {
+  // 16px surfaces, 20px buttons, 24px overlays, pill chips and badges.
+  shape: shape({ md: '1rem', lg: '1.25rem', xl: '1.5rem' }, {
+    card: 'md', panel: 'md', surface: 'md', button: 'lg', modal: 'xl', drawer: 'xl', chip: 'pill', badge: 'pill',
+  }),
   layout: layout({ navigation: 'drawer', headerAlign: 'center', contentWidth: 'standard' }),
   // DM Serif Display ships one weight, so headings are set at regular.
   type: typography('dm-serif-display', 'plus-jakarta', {

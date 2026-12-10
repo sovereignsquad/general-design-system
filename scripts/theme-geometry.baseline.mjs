@@ -8,8 +8,7 @@
 export const THEME_GEOMETRY_KNOWN_FAILURES = [
   { check: 'type.family.body', scopes: ['canary'], issue: 1073 },
   { check: 'type.family.display', scopes: ['canary'], issue: 1073 },
-  { check: 'layout.header', scopes: '*', issue: 1072 },
-  { check: 'radius.role.button', scopes: ['partner-discovery', 'linen'], issue: 1074 },
+  { check: 'radius.role.button', scopes: ['partner-discovery'], issue: 1074 },
   { check: 'radius.role.input', scopes: ['partner-discovery'], issue: 1074 },
   { check: 'radius.role.card', scopes: ['partner-discovery'], issue: 1074 },
   { check: 'identity', scopes: '*', issue: 1074 },

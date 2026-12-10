@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
 
 export default defineGdsThemePreset({
   id: 'editorial',
@@ -23,5 +24,6 @@ export default defineGdsThemePreset({
     borderLight: 'rgba(154, 52, 18, 0.22)',
     gradient: 'radial-gradient(circle at 12% 12%, rgba(251, 146, 60, 0.22), transparent 28%), radial-gradient(circle at 84% 10%, rgba(190, 18, 60, 0.12), transparent 28%)',
     hero: 'linear-gradient(135deg, rgba(251, 146, 60, 0.18), rgba(190, 18, 60, 0.12))',
+    axes: { type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'instrument-serif', body: 'inter', mono: 'inter' } } },
   },
 });
