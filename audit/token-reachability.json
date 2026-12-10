@@ -1,7 +1,7 @@
 {
-  "declared": 464,
-  "referenced": 296,
-  "extensionPoints": 104,
+  "declared": 497,
+  "referenced": 330,
+  "extensionPoints": 103,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -529,13 +529,6 @@
       "classification": "extension-point",
       "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
       "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-layout-content-bottom-padding",
-      "classification": "extension-point",
-      "reason": "Layout axis (issue 698). Bottom-clearance padding for content stacked above the fixed bottom tab bar; no scrollable content region owns this concern yet. Consumed by whichever page shell adopts it first (candidate: issue 707's browse canvas, open).",
-      "reviewBy": "2027-03-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
