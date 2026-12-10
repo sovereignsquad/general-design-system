@@ -1,7 +1,7 @@
 {
   "declared": 362,
-  "referenced": 178,
-  "extensionPoints": 116,
+  "referenced": 180,
+  "extensionPoints": 114,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -738,20 +738,6 @@
       "token": "--gds-reaction-pressed",
       "classification": "extension-point",
       "reason": "Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-space-2xl",
-      "classification": "extension-point",
-      "reason": "Density-axis spacing step (issue 556). Published contract a theme overrides; components consume the steps they need.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-space-3xl",
-      "classification": "extension-point",
-      "reason": "Density-axis spacing step (issue 556). Published contract a theme overrides; components consume the steps they need.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
