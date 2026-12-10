@@ -155,7 +155,7 @@ export function PublicShell({
     <AppShell
       className={classNames?.root}
       header={{ height: headerHeight }}
-      footer={usesSheetMobileNavigation ? { height: 68 } : undefined}
+      footer={usesSheetMobileNavigation ? { height: 'var(--gds-layout-footer-height, 68px)' } : undefined}
       padding={0}
     >
       <AppShell.Header withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
@@ -203,7 +203,7 @@ export function PublicShell({
           className={classNames?.content}
           style={
             usesBottomTabNavigation
-              ? { paddingBottom: `calc(${BOTTOM_TAB_HEIGHT}px + env(safe-area-inset-bottom, 0px) + var(--mantine-spacing-xl))` }
+              ? { paddingBottom: `calc(var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl))) + env(safe-area-inset-bottom, 0px))` }
               : undefined
           }
         >

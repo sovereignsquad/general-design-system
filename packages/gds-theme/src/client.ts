@@ -26,9 +26,10 @@ export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightNam
 export { gdsSpace, resolveGdsDensityTokens, resolveGdsShellHeightTokens, GDS_SHELL_HEIGHTS, validateGdsDensityAxis, GDS_DEFAULT_DENSITY_AXIS, GDS_BRAND_LANE_DENSITY_AXIS, GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, GDS_DEFAULT_SPACE_ROLES, gdsSpaceRoleKey, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS } from './axes';
 export type { GdsThemeAxes, GdsShapeAxis, GdsRadiusStep, GdsRadiusRole, GdsResolvedShapeTokens, GdsShapeProfile } from './axes';
 export type { GdsDensityAxis, GdsSpaceStep, GdsSpaceRole, GdsSpaceTier, GdsSpaceRoleKey, GdsControlSize, GdsDensityMode } from './axes';
-export { resolveGdsAxisTokens, resolveGdsLayoutTokens, validateGdsLayoutAxis, GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS } from './axes';
+export { resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis, GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_NAVIGATION_PLACEMENTS, GDS_HEADER_ALIGNS, GDS_CONTENT_WIDTH_MODES } from './axes';
+export type { GdsNavigationPlacement, GdsHeaderAlign, GdsContentWidthMode, GdsLayoutStructure } from './axes';
 export type { GdsLayoutAxis } from './axes';
-export { getGdsVibeThemes, resolveGdsVibeTheme, getGdsVibeThemeCssVariables, getGdsDefaultLaneCssVariables, getGdsVibeCardSurface, GdsCardSurfaceError, deriveVibeSemanticCssVariables, getGdsAiAccentLane } from './vibe-themes';
+export { getGdsVibeThemes, resolveGdsVibeTheme, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables, getGdsDefaultLaneCssVariables, getGdsVibeCardSurface, GdsCardSurfaceError, deriveVibeSemanticCssVariables, getGdsAiAccentLane } from './vibe-themes';
 export { applyGdsStyleProfile, getGdsStyleProfileCssVariables, normalizeGdsStyleProfile, GDS_STYLE_PROFILES, GDS_STYLE_PROFILE_IDS, GDS_UTILITY_RADIUS_CAP, GDS_UTILITY_RADIUS_ROLES, type GdsStyleProfile, type GdsStyleProfileDefinition } from './style-profiles';
 export type { GdsVibeTheme, GdsAiAccentLane } from './vibe-themes';
 export { VibeThemePicker } from './VibeThemePicker.client';
@@ -43,7 +44,7 @@ export { createGdsTokenDiff, createGdsTokenGraph, createGdsThemeCompatibilityRep
 export type { GdsThemeCompatibilityReport, GdsThemeCompatibilityResult, GdsThemeCompatibilitySurface, GdsTokenDiffChangeType, GdsTokenDiffEntry, GdsTokenDiffReport, GdsTokenGraph, GdsTokenNode, GdsTokenSeverity, GdsTokenValidationFinding, GdsTokenValidationReport } from './token-operations';
 export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId } from './font-lanes';
 export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource } from './font-lanes';
-export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme } from './theme-runtime';
+export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme, useGdsLayoutStructure } from './theme-runtime';
 export { useGdsLocalePreference } from './locale-preference';
 export type { UseGdsLocalePreferenceOptions, UseGdsLocalePreferenceResult } from './locale-preference';
 export type { GdsAmbientTheme } from './theme-runtime';

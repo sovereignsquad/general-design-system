@@ -4,7 +4,8 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { GdsDocumentTitleProvider } from './GdsDocumentTitle.client';
 import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition } from '@mantine/core';
 import type { NativeSelectProps } from '@mantine/core';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import type { GdsContentWidthMode, GdsHeaderAlign } from '@sovereignsquad/gds-theme';
 import { DiscoveryShell } from './DiscoveryShell';
 
 /** Props for {@link DocsShell}. */
@@ -26,15 +27,20 @@ export interface DocsShellProps {
   mobileNavigation?: ReactNode;
   /** Whether mobile navigation collapses inline under the header or opens in a drawer. Defaults to `'drawer'`. */
   mobileNavigationMode?: 'inline-collapse' | 'drawer';
-  /** A fixed bar along the bottom of the viewport (68px tall), such as a mobile tab bar. */
+  /** A fixed bar along the bottom of the viewport (`--gds-layout-footer-height` tall), such as a mobile tab bar. */
   footer?: ReactNode;
   /** Site footer shown after the page content on every page, in the document flow (links, licence, version). */
   pageFooter?: ReactNode;
   /** Site name appended to each `DocsPageShell` title in `document.title` ("Install · Site"). Omit to leave the title alone. */
   documentTitleSuffix?: string;
   children: ReactNode;
-  /** Content container width; `'full'` spans the viewport. Defaults to `'full'`. */
-  contentWidth?: number | 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  /**
+   * Content container width: a width mode (`narrow`, `standard`, `wide`, `full`), a Mantine
+   * container size or a number. Defaults to the active theme's layout structure.
+   */
+  contentWidth?: number | 'sm' | 'md' | 'lg' | 'xl' | GdsContentWidthMode;
+  /** Brand position in the header. Defaults to the active theme's layout structure. */
+  headerAlign?: GdsHeaderAlign;
 }
 
 interface DocsShellSidebarProps {
@@ -91,12 +97,17 @@ function DocsShellSidebar({ primaryNavigation, secondaryNavigation }: DocsShellS
   );
 }
 
-function resolveContentContainerSize(value: DocsShellProps['contentWidth']) {
-  if (value === 'full') {
-    return '100%';
-  }
+const CONTENT_WIDTH_CONTAINER_SIZE: Record<GdsContentWidthMode, string> = {
+  narrow: 'sm',
+  standard: 'md',
+  wide: 'xl',
+  full: '100%',
+};
 
-  return value ?? 'lg';
+function resolveContentContainerSize(value: NonNullable<DocsShellProps['contentWidth']>) {
+  return typeof value === 'string' && value in CONTENT_WIDTH_CONTAINER_SIZE
+    ? CONTENT_WIDTH_CONTAINER_SIZE[value as GdsContentWidthMode]
+    : value;
 }
 
 /** Compact, width-clamped native select for the docs header action row (e.g. version/language pickers). */
@@ -144,8 +155,12 @@ export function DocsShell({
   pageFooter,
   documentTitleSuffix,
   children,
-  contentWidth = 'full',
+  contentWidth: contentWidthProp,
+  headerAlign: headerAlignProp,
 }: DocsShellProps) {
+  const structure = useGdsLayoutStructure();
+  const contentWidth = contentWidthProp ?? structure.contentWidth;
+  const centered = (headerAlignProp ?? structure.headerAlign) === 'center';
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { t } = useGdsTranslation();
   const inlineNavId = `gds-docs-shell-inline-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -168,6 +183,7 @@ export function DocsShell({
       header={(
         <Box
           data-gds-docs-shell-header
+          data-gds-header-align={centered ? 'center' : 'start'}
           h="100%"
           w="100%"
           miw={0}
@@ -175,7 +191,7 @@ export function DocsShell({
             alignItems: 'center',
             columnGap: 'var(--mantine-spacing-xs)',
             display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) auto',
+            gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
             overflow: 'hidden',
           }}
         >
@@ -185,7 +201,8 @@ export function DocsShell({
             align="center"
             wrap="nowrap"
             miw={0}
-            style={{ overflow: 'hidden' }}
+            justify={centered ? 'center' : undefined}
+            style={{ overflow: 'hidden', gridColumn: centered ? 2 : undefined }}
           >
             {mobileNavigationMode === 'inline-collapse' && mobileNavigation ? (
               <>
@@ -252,8 +269,8 @@ export function DocsShell({
             wrap="nowrap"
             justify="flex-end"
             miw={0}
+            style={{ overflow: 'hidden', gridColumn: centered ? 3 : undefined }}
             maw={{ base: compactBrand ? '64vw' : '46vw', sm: '40vw' }}
-            style={{ overflow: 'hidden' }}
           >
             {actions}
           </Group>
@@ -268,7 +285,6 @@ export function DocsShell({
       footer={footer}
       mobileNavigationLabel={t('gds.navigation.openMobile', 'Open docs navigation')}
       hideMobileNavigationToggle={mobileNavigationMode === 'inline-collapse' && Boolean(mobileNavigation)}
-      headerHeight={72}
     >
       {/* The shell's main area already pads; on phones a second inset only costs width. */}
       <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'page-gutter' }} py="section-gap-loose" w="100%">

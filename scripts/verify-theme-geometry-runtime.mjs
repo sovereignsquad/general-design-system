@@ -3,7 +3,9 @@
 // For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
 // components (radius, spacing steps and space roles, the size of every control at every size step, text sizes, font lanes) against the tokens the
 // active theme declares. This gate reads those rows and adds the shell: header height and
-// sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width.
+// sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width, and the
+// preset's layout structure (navigation placement, header alignment, content width) against
+// where the sidebar, brand and content column actually render.
 //
 // The `canary` scope loads the default preset with every checked token overridden to an
 // off-scale value, so a component that ignores a token fails even when no preset changes it.
@@ -21,7 +23,7 @@ import {
 } from './lib/browser-runtime.mjs';
 import { THEME_GEOMETRY_KNOWN_FAILURES } from './theme-geometry.baseline.mjs';
 
-const { getGdsThemePresets, getGdsFontLanes } = await import('../packages/gds-theme/dist/index.mjs');
+const { getGdsThemePresets, getGdsFontLanes, getGdsThemeLayoutStructure } = await import('../packages/gds-theme/dist/index.mjs');
 
 const baseUrl = (process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system').replace(/\/$/, '');
 const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
@@ -81,7 +83,30 @@ const MEASURE = `(() => {
   };
   const header = document.querySelector('header');
   const nav = document.querySelector('nav');
+  const shellRoot = document.querySelector('[data-gds-navigation]');
+  const region = document.querySelector('.mantine-AppShell-navbar, .mantine-AppShell-aside');
+  const main = document.querySelector('.mantine-AppShell-main');
+  const regionBox = region ? region.getBoundingClientRect() : null;
+  const mainBox = main ? main.getBoundingClientRect() : null;
+  const docsHeader = document.querySelector('[data-gds-docs-shell-header]');
+  const brandRow = document.querySelector('[data-gds-docs-shell-brand-row]');
+  const content = document.querySelector('[data-gds-docs-shell-content]');
+  const headerBox = docsHeader ? docsHeader.getBoundingClientRect() : null;
+  const brandBox = brandRow ? brandRow.getBoundingClientRect() : null;
+  const contentWidths = {};
+  for (const size of ['sm', 'md', 'xl']) contentWidths[size] = resolve('--container-size-' + size, 'width');
+  const structure = {
+    navigation: shellRoot ? shellRoot.getAttribute('data-gds-navigation') : null,
+    navVisible: Boolean(regionBox && regionBox.width > 0 && regionBox.right > 0 && regionBox.left < window.innerWidth),
+    navSide: regionBox && mainBox ? (regionBox.left + regionBox.width / 2 < mainBox.left + mainBox.width / 2 ? 'start' : 'end') : null,
+    headerAlign: docsHeader ? docsHeader.getAttribute('data-gds-header-align') : null,
+    brandOffset: headerBox && brandBox ? Math.abs((brandBox.left + brandBox.width / 2) - (headerBox.left + headerBox.width / 2)) : null,
+    contentWidth: content ? content.getBoundingClientRect().width : null,
+    contentAvailable: content && content.parentElement ? content.parentElement.getBoundingClientRect().width - parseFloat(getComputedStyle(content.parentElement).paddingLeft) - parseFloat(getComputedStyle(content.parentElement).paddingRight) : null,
+    contentWidths,
+  };
   return {
+    structure,
     preset: document.documentElement.getAttribute('data-gds-theme-preset'),
     rows,
     shell: {
@@ -160,9 +185,26 @@ try {
       if (rendered === null) problems.push(`${scope}: shell ${name} not found.`);
       else if (Math.abs(declared - rendered) > TOLERANCE_PX) addFailure(scope, `layout.${name}`, `declared ${declared}px, rendered ${rendered}px`);
     }
-    if (!canary) signatures[scope] = result.declaredSignature;
+    if (!canary) {
+      const declared = getGdsThemeLayoutStructure(preset);
+      const rendered = result.structure;
+      const checkStructure = (check, ok, detail) => { if (!ok) addFailure(scope, `layout.structure.${check}`, detail); };
+      checkStructure('navigation', rendered.navigation === declared.navigation && (declared.navigation === 'drawer'
+        ? !rendered.navVisible
+        : rendered.navVisible && rendered.navSide === (declared.navigation === 'sidebar-end' ? 'end' : 'start')),
+      `declared ${declared.navigation}, rendered ${rendered.navigation} (visible ${rendered.navVisible}, side ${rendered.navSide})`);
+      checkStructure('headerAlign', rendered.headerAlign === declared.headerAlign && (declared.headerAlign !== 'center' || (rendered.brandOffset ?? Infinity) <= 2),
+        `declared ${declared.headerAlign}, rendered ${rendered.headerAlign} (brand ${rendered.brandOffset}px off centre)`);
+      const expectedWidth = declared.contentWidth === 'full'
+        ? rendered.contentAvailable
+        : Math.min(rendered.contentAvailable ?? Infinity, rendered.contentWidths[{ narrow: 'sm', standard: 'md', wide: 'xl' }[declared.contentWidth]]);
+      checkStructure('contentWidth', rendered.contentWidth !== null && Math.abs(rendered.contentWidth - expectedWidth) <= 1,
+        `declared ${declared.contentWidth} (${expectedWidth}px), rendered ${rendered.contentWidth}px`);
+      signatures[scope] = result.declaredSignature + '|' + JSON.stringify(declared);
+    }
     report[scope] = result.rows.filter((row) => !row.match).map((row) => row.id)
-      .concat(Object.entries(result.shell).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`));
+      .concat(Object.entries(result.shell).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`))
+      .concat([...failures].filter(([check, scopes]) => check.startsWith('layout.structure.') && scopes.has(scope)).map(([check]) => check));
   }
   for (const preset of presets) {
     if (preset !== 'default' && signatures[preset] !== undefined && signatures[preset] === signatures.default) {

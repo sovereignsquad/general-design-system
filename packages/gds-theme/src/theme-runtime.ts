@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import type { MantineThemeOverride } from '@mantine/core';
 import { applyGdsFontLane, isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
-import { getGdsVibeThemeCssVariables } from './vibe-themes';
+import { getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables } from './vibe-themes';
+import type { GdsLayoutStructure } from './axes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { normalizeGdsStyleProfile, type GdsStyleProfile } from './style-profiles';
 
@@ -270,6 +271,16 @@ export function useGdsAmbientTheme(): GdsAmbientTheme {
   }, []);
 
   return ambient;
+}
+
+/**
+ * The page structure of the ambient theme preset: where navigation sits, how the header
+ * aligns and how wide content runs. Shells read it so selecting a theme re-lays out the page.
+ * Follows {@link useGdsAmbientTheme}, so it updates when the runtime switches presets.
+ */
+export function useGdsLayoutStructure(): GdsLayoutStructure {
+  const { preset } = useGdsAmbientTheme();
+  return getGdsThemeLayoutStructure(preset);
 }
 
 /**

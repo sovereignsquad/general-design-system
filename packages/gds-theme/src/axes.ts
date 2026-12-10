@@ -148,6 +148,35 @@ export interface GdsLayoutAxis {
    * gets matching bottom-sheet geometry for free instead of declaring the radius twice.
    */
   sheetTopRadius?: GdsRadiusStep | string;
+  /** Width of a page's side rail, such as an on-page contents list. */
+  sideRailWidth?: string;
+  /** Max width of a reading column (article body, long-form docs). */
+  readingMaxWidth?: string;
+  /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
+  structure?: Partial<GdsLayoutStructure>;
+}
+
+/**
+ * Where a shell places its primary navigation at desktop width. On phone width every placement
+ * opens the navigation from the header toggle.
+ *
+ * - `sidebar`: a fixed column at the inline start.
+ * - `sidebar-end`: a fixed column at the inline end.
+ * - `drawer`: hidden behind the header toggle at every width; content takes the full width.
+ */
+export type GdsNavigationPlacement = 'sidebar' | 'sidebar-end' | 'drawer';
+
+/** How a shell header lays out its brand: at the inline start, or centred between the toggle and the actions. */
+export type GdsHeaderAlign = 'start' | 'center';
+
+/** How wide a shell's content column runs: `narrow` 720px, `standard` 960px, `wide` 1320px, `full` the whole main area. */
+export type GdsContentWidthMode = 'narrow' | 'standard' | 'wide' | 'full';
+
+/** A theme's page-structure decisions, read by the shells at render time. */
+export interface GdsLayoutStructure {
+  navigation: GdsNavigationPlacement;
+  headerAlign: GdsHeaderAlign;
+  contentWidth: GdsContentWidthMode;
 }
 
 /** Font lane roles a theme assigns. */
@@ -491,7 +520,7 @@ export const GDS_LAYOUT_DIMENSION_EXCEPTIONS: Partial<Record<keyof GdsLayoutAxis
 
 /**
  * The default layout axis: today's `DiscoveryShell`/`BottomTabBar` literals, captured as
- * tokens rather than component defaults, so a lane overriding one field keeps the other eight
+ * tokens rather than component defaults, so a lane overriding one field keeps the others
  * unchanged.
  *
  * `contentBottomPadding` is derived rather than a literal — `bottomBarHeight + space-xl`,
@@ -509,7 +538,34 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   bottomBarHeight: '64px',
   contentBottomPadding: 'calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl))',
   sheetTopRadius: 'var(--gds-radius-sheet)',
+  sideRailWidth: '240px',
+  readingMaxWidth: '760px',
+  structure: { navigation: 'sidebar', headerAlign: 'start', contentWidth: 'full' },
 };
+
+/** Every navigation placement. */
+export const GDS_NAVIGATION_PLACEMENTS: readonly GdsNavigationPlacement[] = ['sidebar', 'sidebar-end', 'drawer'];
+/** Every header alignment. */
+export const GDS_HEADER_ALIGNS: readonly GdsHeaderAlign[] = ['start', 'center'];
+/** Every content width mode. */
+export const GDS_CONTENT_WIDTH_MODES: readonly GdsContentWidthMode[] = ['narrow', 'standard', 'wide', 'full'];
+
+/**
+ * The structure a layout axis declares, merged over the defaults (`sidebar`, `start`, `full`).
+ * Throws on a value outside the closed sets.
+ */
+export function resolveGdsLayoutStructure(axis: GdsLayoutAxis = {}, themeId = 'theme'): GdsLayoutStructure {
+  const structure = { ...GDS_DEFAULT_LAYOUT_AXIS.structure, ...axis.structure } as GdsLayoutStructure;
+  const check = <T extends string>(field: keyof GdsLayoutStructure, allowed: readonly T[]) => {
+    if (!allowed.includes(structure[field] as T)) {
+      throw new GdsAxisError(`${themeId}: layout structure "${field}" is "${String(structure[field])}"; it must be one of ${allowed.join(', ')}.`);
+    }
+  };
+  check('navigation', GDS_NAVIGATION_PLACEMENTS);
+  check('headerAlign', GDS_HEADER_ALIGNS);
+  check('contentWidth', GDS_CONTENT_WIDTH_MODES);
+  return structure;
+}
 
 /** Every text size step, smallest first. */
 export const GDS_TEXT_STEPS: GdsTextSizeStep[] = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
@@ -845,6 +901,7 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
       throw new GdsAxisError(`${themeId}: layout field "${key}" is empty. Every declared layout value must be a non-empty CSS value or radius step name.`);
     }
     if (key === 'sheetTopRadius') continue; // A step name or a literal CSS value; non-empty is the only rule.
+    if (key === 'structure') continue; // Keywords, checked by resolveGdsLayoutStructure.
 
     const pxMatch = /^(-?\d*\.?\d+)px$/.exec(trimmed);
     if (!pxMatch) continue; // calc()/var() pass through unchecked, as in the density resolver.
@@ -871,7 +928,7 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
 /**
  * Resolves a layout axis into `--gds-layout-*` custom properties.
  *
- * Emitted unconditionally, like shape and density: every preset gets the full nine-token
+ * Emitted unconditionally, like shape and density: every preset gets the full `--gds-layout-*`
  * namespace whether or not it declares `layout`, so a component's
  * `var(--gds-layout-*, <literal>)` fallback is a safety net for token-less renders (no GDS
  * theme runtime present), not the normal path. Density mode does not scale these values —
@@ -880,6 +937,7 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
 export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'theme'): Record<string, string> {
   const merged: Required<GdsLayoutAxis> = { ...GDS_DEFAULT_LAYOUT_AXIS, ...axis };
   validateGdsLayoutAxis(merged, themeId);
+  resolveGdsLayoutStructure(merged, themeId);
 
   const sheetTopRadius = isGdsRadiusStep(merged.sheetTopRadius)
     ? `var(--gds-radius-${merged.sheetTopRadius})`
@@ -895,6 +953,8 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-bottom-bar-height': merged.bottomBarHeight,
     '--gds-layout-content-bottom-padding': merged.contentBottomPadding,
     '--gds-layout-sheet-top-radius': sheetTopRadius,
+    '--gds-layout-side-rail-width': merged.sideRailWidth,
+    '--gds-layout-reading-max-width': merged.readingMaxWidth,
   };
 }
 
@@ -1192,7 +1252,7 @@ export function resolveGdsAxisTokens(
     // Fixed, not per-theme — see resolveGdsShellHeightTokens.
     ...resolveGdsShellHeightTokens(),
     // Shell geometry (issue 698): unconditional, like shape/density above — every preset gets
-    // the full nine-token namespace even with no layout axis declared.
+    // the full `--gds-layout-*` namespace even with no layout axis declared.
     ...resolveGdsLayoutTokens(axes?.layout ?? GDS_DEFAULT_LAYOUT_AXIS, String(themeId)),
     ...resolveGdsTypographyTokens(axes?.type ?? GDS_DEFAULT_TYPOGRAPHY_AXIS, String(themeId)),
     ...resolveGdsElevationTokens(axes?.elevation ?? GDS_DEFAULT_ELEVATION_AXIS, String(themeId)),

@@ -1,5 +1,5 @@
 import type { GdsThemePresetId } from './theme-presets';
-import { resolveGdsAxisTokens, type GdsThemeAxes } from './axes';
+import { resolveGdsAxisTokens, resolveGdsLayoutStructure, type GdsLayoutStructure, type GdsThemeAxes } from './axes';
 import { ensureContrast, readableForeground, resolveOpaque, toRgbString } from './color-math';
 import { emitChartCssVariables } from './chart-tokens';
 import {
@@ -140,6 +140,12 @@ export function getGdsVibeThemes() {
 /** Resolves the vibe theme for a preset id, falling back to the neutral default. */
 export function resolveGdsVibeTheme(id: GdsThemePresetId) {
   return vibeThemes[normalizeGdsThemePresetId(id) as keyof typeof vibeThemes] ?? neutralVibe;
+}
+
+/** The page structure (navigation placement, header alignment, content width) a preset declares. */
+export function getGdsThemeLayoutStructure(id: GdsThemePresetId | string): GdsLayoutStructure {
+  const presetId = normalizeGdsThemePresetId(id as GdsThemePresetId);
+  return resolveGdsLayoutStructure(resolveGdsVibeTheme(presetId).axes?.layout, presetId);
 }
 
 /**

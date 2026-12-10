@@ -1,5 +1,6 @@
 'use client';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import type { GdsNavigationPlacement } from '@sovereignsquad/gds-theme';
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
@@ -107,6 +108,8 @@ export interface DiscoveryShellProps {
   collapseBreakpoint?: MantineBreakpoint;
   /** Closes the mobile drawer when a nav item is activated; defaults to true. */
   closeMobileNavigationOnItemSelect?: boolean;
+  /** Where the sidebar sits at desktop width. Defaults to the active theme's layout structure. */
+  navigation?: GdsNavigationPlacement;
 }
 
 const navigationActivationSelector = 'a[href], button, [role="menuitem"], [data-gds-nav-close]';
@@ -138,7 +141,12 @@ export function DiscoveryShell({
   shellPadding = 'panel-padding',
   collapseBreakpoint = 'sm',
   closeMobileNavigationOnItemSelect = true,
+  navigation,
 }: DiscoveryShellProps) {
+  const structure = useGdsLayoutStructure();
+  const placement = navigation ?? structure.navigation;
+  const drawerAtEveryWidth = placement === 'drawer';
+  const atEnd = placement === 'sidebar-end';
   const { t } = useGdsTranslation();
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");
@@ -148,6 +156,7 @@ export function DiscoveryShell({
   const opened = sidebarOpened ?? shellState.opened;
   const close = onSidebarOpenedChange ? () => onSidebarOpenedChange(false) : shellState.close;
   const toggle = onSidebarOpenedChange ? () => onSidebarOpenedChange(!opened) : shellState.toggle;
+  const overlaysContent = isMobile || drawerAtEveryWidth;
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
@@ -165,7 +174,7 @@ export function DiscoveryShell({
 
   // Escape closes the open mobile navigation and returns focus to its toggle.
   useEffect(() => {
-    if (!isMobile || !opened) return undefined;
+    if (!overlaysContent || !opened) return undefined;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       close();
@@ -173,28 +182,32 @@ export function DiscoveryShell({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isMobile, opened, close]);
+  }, [overlaysContent, opened, close]);
 
   const openMobileNavbarStyle = isMobile && opened
     ? ({
-        '--app-shell-navbar-transform': 'translateX(0)',
-        '--app-shell-navbar-transform-rtl': 'translateX(0)',
+        [atEnd ? '--app-shell-aside-transform' : '--app-shell-navbar-transform']: 'translateX(0)',
+        [atEnd ? '--app-shell-aside-transform-rtl' : '--app-shell-navbar-transform-rtl']: 'translateX(0)',
       } as CSSProperties)
     : undefined;
+  const navigationConfig = {
+    width: sidebarWidth,
+    breakpoint: collapseBreakpoint,
+    collapsed: {
+      mobile: !opened,
+      desktop: desktopCollapsible || drawerAtEveryWidth ? !opened : false,
+    },
+  };
+  const NavigationRegion = atEnd ? MantineAppShell.Aside : MantineAppShell.Navbar;
 
   return (
     <MantineAppShell
       header={{ height: headerHeight }}
       footer={footer ? { height: 'var(--gds-layout-footer-height, 68px)' } : undefined}
-      navbar={{
-        width: sidebarWidth,
-        breakpoint: collapseBreakpoint,
-        collapsed: {
-          mobile: !opened,
-          desktop: desktopCollapsible ? !opened : false,
-        },
-      }}
+      navbar={atEnd ? undefined : navigationConfig}
+      aside={atEnd ? navigationConfig : undefined}
       padding={shellPadding}
+      data-gds-navigation={placement}
     >
       <MantineAppShell.Header>
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
@@ -203,14 +216,14 @@ export function DiscoveryShell({
               ref={mobileToggleRef}
               opened={opened}
               onClick={toggle}
-              hiddenFrom={collapseBreakpoint}
+              hiddenFrom={drawerAtEveryWidth ? undefined : collapseBreakpoint}
               size="sm"
               aria-label={mobileNavigationLabel}
               aria-expanded={opened}
               aria-controls={navbarId}
             />
           )}
-          {desktopCollapsible ? (
+          {(drawerAtEveryWidth ? hideMobileNavigationToggle : desktopCollapsible) ? (
             <Burger
               opened={opened}
               onClick={toggle}
@@ -227,13 +240,13 @@ export function DiscoveryShell({
         </Group>
       </MantineAppShell.Header>
 
-      <MantineAppShell.Navbar
+      <NavigationRegion
         id={navbarId}
         p="panel-padding"
         data-gds-mobile-navbar-open={isMobile && opened ? 'true' : undefined}
         style={openMobileNavbarStyle}
         onClickCapture={(event) => {
-          if (closeMobileNavigationOnItemSelect && opened && isMobile && isNavigationActivationTarget(event.target)) {
+          if (closeMobileNavigationOnItemSelect && opened && overlaysContent && isNavigationActivationTarget(event.target)) {
             close();
           }
         }}
@@ -253,7 +266,7 @@ export function DiscoveryShell({
             {sidebar}
           </Box>
         </ScrollArea>
-      </MantineAppShell.Navbar>
+      </NavigationRegion>
 
       {footer ? (
         <MantineAppShell.Footer>
@@ -264,7 +277,7 @@ export function DiscoveryShell({
       ) : null}
 
       <MantineAppShell.Main onClick={() => {
-        if (isMobile) {
+        if (overlaysContent) {
           close();
         }
       }}

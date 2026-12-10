@@ -7,13 +7,13 @@ import {
   gdsElevation, gdsRadius, resolveGdsDensityTokens, resolveGdsElevationTokens, resolveGdsShapeTokens,
   resolveGdsTypographyTokens, resolveGdsMotionTokens, resolveGdsReactionTokens, validateGdsShapeAxis,
   GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_MIN_TARGET_PX,
-  resolveGdsAxisTokens, resolveGdsLayoutTokens, validateGdsLayoutAxis,
+  resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis,
   GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, gdsSpace, gdsSpaceRoleKey,
 } from './axes';
 import type { GdsTypographyAxis } from './axes';
 import { gdsTheme } from './theme';
 import { resolveGdsTypeScaleProfile } from './type-scale-profile';
-import { getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
+import { getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
 
 describe('shape axis (issue 555)', () => {
   it('reproduces Mantine\'s radius values exactly, including the scale factor', () => {
@@ -346,9 +346,11 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-bottom-bar-height',
     '--gds-layout-content-bottom-padding',
     '--gds-layout-sheet-top-radius',
+    '--gds-layout-side-rail-width',
+    '--gds-layout-reading-max-width',
   ] as const;
 
-  it('emits all nine tokens at their documented defaults when no layout axis is declared (zero declarations)', () => {
+  it('emits every layout token at its documented defaults when no layout axis is declared (zero declarations)', () => {
     const tokens = resolveGdsLayoutTokens();
     expect(tokens['--gds-layout-sidebar-width']).toBe('280px');
     expect(tokens['--gds-layout-header-height']).toBe('60px');
@@ -359,9 +361,12 @@ describe('layout axis (issue 698)', () => {
     expect(tokens['--gds-layout-bottom-bar-height']).toBe('64px');
     expect(tokens['--gds-layout-content-bottom-padding']).toBe('calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl))');
     expect(tokens['--gds-layout-sheet-top-radius']).toBe('var(--gds-radius-sheet)');
+    expect(tokens['--gds-layout-side-rail-width']).toBe('240px');
+    expect(tokens['--gds-layout-reading-max-width']).toBe('760px');
+    expect(Object.keys(tokens).sort()).toEqual([...LAYOUT_TOKEN_NAMES].sort());
   });
 
-  it('emits the full nine-token namespace for every preset, whether or not it declares a layout override', () => {
+  it('emits the full namespace for every preset, whether or not it declares a layout override', () => {
     // Unconditional, like shape/density: a preset that stays silent still gets every token, so
     // a component's var(--gds-layout-*, ...) fallback is a safety net, not the normal path.
     for (const { id } of getGdsVibeThemes()) {
@@ -370,7 +375,7 @@ describe('layout axis (issue 698)', () => {
     }
   });
 
-  it('overrides one declared field and keeps the other eight at their defaults (one declaration)', () => {
+  it('overrides one declared field and keeps the others at their defaults (one declaration)', () => {
     const tokens = resolveGdsLayoutTokens({ sidebarWidth: '240px' });
     expect(tokens['--gds-layout-sidebar-width']).toBe('240px');
     expect(tokens['--gds-layout-header-height']).toBe(GDS_DEFAULT_LAYOUT_AXIS.headerHeight);
@@ -383,7 +388,7 @@ describe('layout axis (issue 698)', () => {
     expect(tokens['--gds-layout-sheet-top-radius']).toBe('var(--gds-radius-sheet)');
   });
 
-  it('resolves a full nine-field declaration to the linen target values (many declarations, the expressibility proof)', () => {
+  it('resolves a full length declaration to the linen target values (many declarations, the expressibility proof)', () => {
     const tokens = resolveGdsLayoutTokens({
       sidebarWidth: '240px',
       headerHeight: '56px',
@@ -394,6 +399,8 @@ describe('layout axis (issue 698)', () => {
       bottomBarHeight: '64px',
       contentBottomPadding: 'calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl))',
       sheetTopRadius: 'lg',
+      sideRailWidth: '200px',
+      readingMaxWidth: '680px',
     }, 'linen');
     expect(tokens).toEqual({
       '--gds-layout-sidebar-width': '240px',
@@ -405,7 +412,19 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-bottom-bar-height': '64px',
       '--gds-layout-content-bottom-padding': 'calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl))',
       '--gds-layout-sheet-top-radius': 'var(--gds-radius-lg)',
+      '--gds-layout-side-rail-width': '200px',
+      '--gds-layout-reading-max-width': '680px',
     });
+  });
+
+  it('resolves the layout structure over its defaults and rejects a value outside each closed set (#1072)', () => {
+    expect(resolveGdsLayoutStructure()).toEqual({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'full' });
+    expect(resolveGdsLayoutStructure({ structure: { navigation: 'drawer', contentWidth: 'narrow' } })).toEqual({ navigation: 'drawer', headerAlign: 'start', contentWidth: 'narrow' });
+    expect(() => resolveGdsLayoutStructure({ structure: { navigation: 'top' as never } }, 'x')).toThrow(/navigation" is "top"/);
+    expect(() => resolveGdsLayoutTokens({ structure: { headerAlign: 'middle' as never } }, 'x')).toThrow(/headerAlign/);
+    for (const { id } of getGdsVibeThemes()) {
+      expect(() => getGdsThemeLayoutStructure(id)).not.toThrow();
+    }
   });
 
   it('resolves a GdsRadiusStep name for sheetTopRadius to its step token, a literal through verbatim, and the default to the sheet ROLE token', () => {

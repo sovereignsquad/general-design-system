@@ -310,7 +310,6 @@ function PlaygroundContent() {
         headerContext={headerContext}
         actions={headerActions}
         mobileNavigationMode="drawer"
-        contentWidth="full"
         pageFooter={<SiteFooter />}
         documentTitleSuffix="General Design System"
       >

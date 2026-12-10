@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### A theme decides the page structure (#1072, #1077)
+
+- `GdsLayoutAxis.structure` declares where navigation sits (`sidebar`, `sidebar-end`, `drawer`), how the header aligns its brand (`start`, `center`) and how wide content runs (`full`, `narrow`, `standard`, `wide`). `DiscoveryShell`, `DocsShell` and the gds-admin `AppShell` read it at render time, so switching the theme at runtime moves the sidebar, centres the brand or narrows the content without a reload. New exports: `useGdsLayoutStructure`, `getGdsThemeLayoutStructure`, `resolveGdsLayoutStructure`, `GDS_NAVIGATION_PLACEMENTS`, `GDS_HEADER_ALIGNS`, `GDS_CONTENT_WIDTH_MODES`, and the types `GdsLayoutStructure`, `GdsNavigationPlacement`, `GdsHeaderAlign`, `GdsContentWidthMode`.
+- New props: `DiscoveryShell` `navigation`; `DocsShell` `headerAlign`, and `contentWidth` accepts the width modes. Each overrides the theme. `DocsShell`'s `contentWidth` default moves from `'full'` to the theme's value, which is `full` unless a theme declares otherwise.
+- New layout tokens `--gds-layout-side-rail-width` (240px) and `--gds-layout-reading-max-width` (760px), read by `DocsPageShell` and `ArticleShell` in place of literal widths. `PublicShell`'s sheet footer reads `--gds-layout-footer-height` and its bottom-tab padding `--gds-layout-content-bottom-padding`.
+- Changed: `DocsShell` no longer fixes its header at 72px; it follows `--gds-layout-header-height`, 60px by default.
+- `verify:theme-geometry-runtime` checks each preset's declared structure against where the sidebar, brand and content column render.
+
 ### Spacing inside components follows the theme's space roles (#1071, #1078, #1077)
 
 - The density axis gains 11 space roles, each with seven tiers: `card-padding`, `panel-padding`, `pill-padding`, `section-gap`, `stack-gap`, `inline-gap`, `grid-gap`, `form-row-gap`, `list-item-padding`, `page-gutter` and `text-gap`, from `2xtight` to `2xloose`. They are emitted as `--gds-space-<role>` (the `default` tier) and `--gds-space-<role>-<tier>`, and a theme moves any tier with `GdsDensityAxis.spaceRoles`. New exports: `GDS_SPACE_ROLES`, `GDS_SPACE_TIERS`, `GDS_SPACE_ROLE_KEYS`, `GDS_DEFAULT_SPACE_ROLES`, `gdsSpaceRoleKey`, and the types `GdsSpaceRole`, `GdsSpaceTier`, `GdsSpaceRoleKey`. `gdsSpace()` accepts a role name.

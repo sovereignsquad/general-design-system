@@ -27,7 +27,7 @@ export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }:
   return (
     <Container size="lg" py="section-gap-xloose">
       <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
-        <Stack gap="stack-gap-loose" maw={760} flex={1}>
+        <Stack gap="stack-gap-loose" maw="var(--gds-layout-reading-max-width, 760px)" flex={1}>
           <Stack gap="stack-gap-tight">
             {eyebrow ? (
               <Text size="sm" fw={700} c="dimmed" tt="uppercase">
@@ -45,7 +45,7 @@ export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }:
           <Stack gap="stack-gap">{children}</Stack>
         </Stack>
         {sideRail ? (
-          <Stack visibleFrom="lg" gap="stack-gap" w={240}>
+          <Stack visibleFrom="lg" gap="stack-gap" w="var(--gds-layout-side-rail-width, 240px)">
             {sideRail}
           </Stack>
         ) : null}

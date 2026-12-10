@@ -103,7 +103,7 @@ export function DocsPageShell({
           ) : null}
         </Stack>
         {rail ? (
-          <Stack visibleFrom="lg" gap="stack-gap" w={240}>
+          <Stack visibleFrom="lg" gap="stack-gap" w="var(--gds-layout-side-rail-width, 240px)">
             {rail}
           </Stack>
         ) : null}

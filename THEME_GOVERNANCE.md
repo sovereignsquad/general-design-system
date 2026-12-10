@@ -805,6 +805,7 @@ declare. `0`, `none`, `auto` and props passed through from a caller are allowed.
 `npm run verify:theme-geometry-runtime` reads those rows on the built reference site for every preset, plus:
 
 - the shell: header height against `--gds-layout-header-height` and sidebar width against `--gds-layout-sidebar-width`;
+- the layout structure (#1072): `layout.structure.navigation` (the sidebar is visible on the declared side, or hidden for `drawer`), `layout.structure.headerAlign` (the brand row is centred within 2px for `center`) and `layout.structure.contentWidth` (the docs content column is the declared container width);
 - a `canary` scope: the default preset with every checked token overridden to an off-scale value, which fails any component that ignores a token even when no preset changes it;
 - `identity`: a preset whose declared geometry equals the default preset's.
 
@@ -846,16 +847,37 @@ following the file's own recipe for adding an axis: a type, `GDS_DEFAULT_LAYOUT_
 `validateGdsLayoutAxis`, and a `resolveGdsLayoutTokens` branch in `resolveGdsAxisTokens`.
 
 Unlike `motion` (which emits only declared overrides), `layout` is emitted unconditionally, like
-`shape` and `density`: every preset resolves the full nine-token `--gds-layout-*` namespace
+`shape` and `density`: every preset resolves the full `--gds-layout-*` namespace
 whether or not it declares `layout` at all, so `DiscoveryShell`/`BottomTabBar` reading
 `var(--gds-layout-*, ...)` get a real token on every preset, and their literal fallback is a
 safety net for rendering with no GDS theme runtime present, not the normal path.
 
-The nine tokens: `sidebar-width` (280px default), `header-height` (60px), `footer-height`
+The tokens: `sidebar-width` (280px default), `header-height` (60px), `footer-height`
 (68px), `nav-item-height` (44px), `content-max-width` (1400px), `list-rail-width` (480px),
 `bottom-bar-height` (64px), `content-bottom-padding` (derived, `calc(bottom-bar-height +
-space-xl)`), and `sheet-top-radius` (defaults to the shape axis's `sheet` ROLE token, not a
-step, so repointing that role repaints bottom sheets without a second declaration).
+space-xl)`), `sheet-top-radius` (defaults to the shape axis's `sheet` ROLE token, not a
+step, so repointing that role repaints bottom sheets without a second declaration),
+`side-rail-width` (240px, the on-page contents rail of `DocsPageShell` and `ArticleShell`) and
+`reading-max-width` (760px, the `ArticleShell` reading column).
+
+### Layout structure (#1072)
+
+`GdsLayoutAxis.structure` decides the page structure. It holds keywords, not lengths, so it is
+not emitted as CSS: the shells read it at render time through `useGdsLayoutStructure()`, which
+follows the preset the theme runtime has applied to `<html>`, and re-render when it changes.
+`getGdsThemeLayoutStructure(presetId)` and `resolveGdsLayoutStructure(axis)` return the same
+value outside React. Each field is a closed set, and an unknown value throws.
+
+| Field | Values (default first) | Read by |
+| --- | --- | --- |
+| `navigation` | `sidebar`, `sidebar-end`, `drawer` | `DiscoveryShell` and every shell built on it (`DocsShell`, the gds-admin `AppShell`): a column at the inline start, a column at the inline end (Mantine's `aside` region), or no column, with the header toggle shown at every width |
+| `headerAlign` | `start`, `center` | `DocsShell`: the brand row at the inline start, or centred between the toggle and the actions |
+| `contentWidth` | `full`, `narrow` (720px), `standard` (960px), `wide` (1320px) | `DocsShell`'s content column, through the Mantine container sizes `sm`, `md` and `xl` |
+
+A shell prop (`navigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width
+every placement opens the navigation from the header toggle. `PublicShell` keeps its own
+`maxContentWidth` and `compact` props; its footer height and the padding above a bottom tab bar
+read `--gds-layout-footer-height` and `--gds-layout-content-bottom-padding`.
 
 Governance rules:
 
@@ -874,7 +896,9 @@ Governance rules:
   visual height only where the interactive row (full row width plus vertical padding) still
   preserves a 44px effective hit target. A consumer declaring a sub-44px `navItemHeight` owns
   that obligation.
-- **Backward-compatible by construction.** `DiscoveryShell`'s `sidebarWidth`/`headerHeight`
+- **Backward-compatible by construction, with one change.** `DocsShell` no longer passes a
+  72px header height, so its header follows `--gds-layout-header-height` (60px by default).
+  `DiscoveryShell`'s `sidebarWidth`/`headerHeight`
   prop defaults and its inline footer height, and `BottomTabBar`'s bar-height `calc()`, changed
   to `var(--gds-layout-*, <same literal as before>)` — with no theme runtime present, rendered
   geometry is pixel-identical to before this axis existed. An explicit prop still wins over the
