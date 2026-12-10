@@ -758,8 +758,7 @@
       "declaredIn": "gdsTheme.fontSizes.sm",
       "value": "var(--gds-font-size-sm)",
       "files": [
-        "packages/gds-core/src/GdsRichTextEditor.client.tsx",
-        "packages/gds-theme/src/theme.ts"
+        "packages/gds-core/src/GdsRichTextEditor.client.tsx"
       ]
     },
     {
