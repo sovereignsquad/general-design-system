@@ -62,8 +62,8 @@
     },
     {
       "key": "undeclaredMantineDependencies",
-      "measured": 81,
-      "value": 81,
+      "measured": 72,
+      "value": 72,
       "direction": "max",
       "unit": "count",
       "finding": "F17",
