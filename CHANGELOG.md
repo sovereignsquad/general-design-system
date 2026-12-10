@@ -13,6 +13,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Theme geometry is measured: declared versus rendered, for every preset (#1068, #1077)
 
+- The geometry baseline can key a check's scopes by `@mantine/core` major version. Mantine 9 already applies the input radius role in `meadow` and `linen`; Mantine 7 does not.
 - `GdsThemeGeometryReference` (gds-core) renders buttons, inputs, cards, stacks and text in the active theme and measures each against the token the theme declares: radius steps and roles, spacing steps, button and input heights at every size, text sizes and font lanes. It is on Foundations as "Sizes and Shapes per Theme" and re-measures when the theme changes.
 - `npm run verify:theme-geometry-runtime`, in `verify:release`, reads those rows for all 27 presets, checks the shell header and sidebar against the layout tokens, runs a canary with every token overridden, and flags presets with no geometry of their own. Today's 252 failures across 32 checks are listed in `scripts/theme-geometry.baseline.mjs` with the issues that remove them (#1069 to #1074); the list can only shrink.
 - Findings on the default preset: buttons and inputs at `xs`, `md` and `lg` render 2px below their declared control heights, and the reference site header renders 72px against a declared 60px.

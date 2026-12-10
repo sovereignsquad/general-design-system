@@ -15,7 +15,7 @@
 // gate, and a listed failure that no longer occurs fails it until its entry is removed.
 // The result is written to audit/theme-geometry-runtime.json.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   createCdpClient, evaluate, launchBrowser, startPreviewServer, wait,
 } from './lib/browser-runtime.mjs';
@@ -167,14 +167,22 @@ try {
   if (server) await server.kill();
 }
 
-const known = new Map(THEME_GEOMETRY_KNOWN_FAILURES.map((entry) => [entry.check, entry]));
+// An entry's `scopes` may be keyed by @mantine/core major version where the versions render differently.
+const mantineMajor = String(JSON.parse(readFileSync('node_modules/@mantine/core/package.json', 'utf8')).version.split('.')[0]);
+const baseline = THEME_GEOMETRY_KNOWN_FAILURES.map((entry) => {
+  if (entry.scopes === '*' || Array.isArray(entry.scopes)) return entry;
+  const scopes = entry.scopes[mantineMajor];
+  if (!scopes) throw new Error(`theme-geometry.baseline.mjs: ${entry.check} has no scopes for Mantine ${mantineMajor}.`);
+  return { ...entry, scopes };
+}).filter((entry) => entry.scopes === '*' || entry.scopes.length > 0);
+const known = new Map(baseline.map((entry) => [entry.check, entry]));
 for (const [check, scopes] of failures) {
   const entry = known.get(check);
   for (const [scope, detail] of scopes) {
     if (!entry || (entry.scopes !== '*' && !entry.scopes.includes(scope))) problems.push(`${scope}: ${check} ${detail}.`);
   }
 }
-for (const entry of THEME_GEOMETRY_KNOWN_FAILURES) {
+for (const entry of baseline) {
   const scopes = failures.get(entry.check);
   if (!scopes) problems.push(`baseline: ${entry.check} (#${entry.issue}) no longer fails; remove its entry.`);
   else if (entry.scopes !== '*') {
