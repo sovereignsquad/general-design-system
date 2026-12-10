@@ -2863,15 +2863,28 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'detail-surfaces':
     case 'detail-profile-shell':
       return (
-        <DetailProfileShell
-          hero={<PageHeader title="Universal profile" description="Canonical detail shell example." />}
-          actions={<ActionBar primary={{ action: 'edit' }} secondary={[{ action: 'refer' }]} />}
-          sections={[
-            <SectionPanel key="overview" title="Overview" description="One detail contract for page and drawer modes.">
-              <BodyText>Use one reusable composition, not local detail shells.</BodyText>
-            </SectionPanel>,
-          ]}
-        />
+        <GdsStack gap="xl">
+          <DetailProfileShell
+            hero={<PageHeader title="Universal profile" description="Canonical detail shell example." />}
+            actions={<ActionBar primary={{ action: 'edit' }} secondary={[{ action: 'refer' }]} />}
+            sections={[
+              <SectionPanel key="overview" title="Overview" description="One detail contract for page and drawer modes.">
+                <BodyText>Use one reusable composition, not local detail shells.</BodyText>
+              </SectionPanel>,
+            ]}
+          />
+          {(['card-padding-tight', 'card-padding', 'card-padding-loose'] as const).map((padding) => (
+            <GdsStack key={padding} gap="sm">
+              <MetadataText>{`padding="${padding}"`}</MetadataText>
+              <DetailProfileShell
+                mode="drawer"
+                padding={padding}
+                hero={<PageHeader title="Universal profile" />}
+                sections={[<BodyText key="body">The surface padding follows the theme's card-padding role.</BodyText>]}
+              />
+            </GdsStack>
+          ))}
+        </GdsStack>
       );
     case 'detail-facts-provider-cta':
       return (

@@ -2272,6 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "현재 색상 사전 설정 및 구성표로 모든 스타일 프로필에 동일한 템플릿이 제공됩니다. 밝은 것과 어두운 것을 비교하기 위해 구성표를 전환하십시오. 프로필은 모서리 반경, 밀도, 정지 고도 및 면적 차트 그라데이션을 변경합니다. 색상은 사전 설정에서 나옵니다.",
   "The selected file is larger than the allowed size.": "선택한 파일이 허용된 크기보다 큽니다.",
   "The site has three catalogues, each answering a different question.": "이 사이트에는 세 개의 카탈로그가 있으며 각각 다른 질문에 답합니다.",
+  "The surface padding follows the theme's card-padding role.": "표면 패딩은 테마의 카드 패딩 역할을 따릅니다.",
   "The systems": "시스템",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "표는 각 사용 사례를 대상, 위험, 권장 패키지 및 제품 소유자가 작업을 승인하기 전에 확인해야 하는 확인 사항과 연결합니다.",
   "The theme sets a value that the component does not use. The row shows both values.": "테마는 구성 요소가 사용하지 않는 값을 설정합니다. 행에는 두 값이 모두 표시됩니다.",

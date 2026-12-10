@@ -2272,6 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "نفس القالب الذي تم شحنه ضمن كل ملف تعريف نمط، في الإعداد المسبق للألوان والنظام الحالي. قم بتبديل المخطط لمقارنة الضوء والظلام. يغير ملف التعريف نصف قطر الزاوية والكثافة وارتفاع الراحة وتدرج مخطط المنطقة؛ الألوان تأتي من الإعداد المسبق.",
   "The selected file is larger than the allowed size.": "الملف المحدد أكبر من الحجم المسموح به.",
   "The site has three catalogues, each answering a different question.": "يحتوي الموقع على ثلاثة كتالوجات، كل منها يجيب على سؤال مختلف.",
+  "The surface padding follows the theme's card-padding role.": "تتبع حشوة السطح دور حشوة البطاقة الخاصة بالموضوع.",
   "The systems": "الأنظمة",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "يربط الجدول كل حالة استخدام بجمهورها، والمخاطر، والحزم الموصى بها، والفحوصات التي يجب على مالك المنتج تأكيدها قبل الموافقة على العمل.",
   "The theme sets a value that the component does not use. The row shows both values.": "يقوم السمة بتعيين قيمة لا يستخدمها المكون. يعرض الصف كلتا القيمتين.",

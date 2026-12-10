@@ -2272,6 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "現在のカラー プリセットとスキームで、すべてのスタイル プロファイルに同梱されている同じテンプレート。スキームを切り替えて明暗を比較します。プロファイルにより、コーナー半径、密度、静止標高、および面グラフの勾配が変更されます。色はプリセットから取得されます。",
   "The selected file is larger than the allowed size.": "選択したファイルは許可されているサイズを超えています。",
   "The site has three catalogues, each answering a different question.": "このサイトには 3 つのカタログがあり、それぞれが異なる質問に答えています。",
+  "The surface padding follows the theme's card-padding role.": "表面のパディングは、テーマのカード パディングの役割に従います。",
   "The systems": "システム",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "この表は、各ユースケースとその対象者、リスク、推奨パッケージ、および製品所有者が作業を承認する前に確認する必要があるチェックを組み合わせています。",
   "The theme sets a value that the component does not use. The row shows both values.": "テーマは、コンポーネントが使用しない値を設定します。行には両方の値が表示されます。",
