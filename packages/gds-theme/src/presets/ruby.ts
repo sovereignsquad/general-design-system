@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { RUBY_IDENTITY } from './identities';
 
 export default defineGdsThemePreset({
   id: 'ruby',
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'ruby',
+    axes: RUBY_IDENTITY,
     mutedLight: '#5f6d82',
     label: 'Ruby spark',
     primary: '#e11d48',

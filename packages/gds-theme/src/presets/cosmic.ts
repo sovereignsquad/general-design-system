@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { COSMIC_IDENTITY } from './identities';
 
 export default defineGdsThemePreset({
   id: 'cosmic',
@@ -10,6 +11,7 @@ export default defineGdsThemePreset({
   mantine: ({ createVibrantPresetTheme }) => createVibrantPresetTheme('violet'),
   vibe: {
     id: 'cosmic',
+    axes: COSMIC_IDENTITY,
     label: 'Cosmic burst',
     primary: '#7c3cff',
     accent: '#e018ff',

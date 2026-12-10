@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { GILDED_IDENTITY } from './identities';
 
 export default defineGdsThemePreset({
   id: 'gilded',
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'gilded',
+    axes: GILDED_IDENTITY,
     label: 'Gilded',
     primary: '#e4a623',
     accent: '#ffd76a',

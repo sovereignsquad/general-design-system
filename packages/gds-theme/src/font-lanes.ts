@@ -17,6 +17,12 @@ export type GdsFontLaneId =
   | 'source-serif'
   | 'playfair-display'
   | 'dm-serif-display'
+  | 'archivo'
+  | 'jetbrains-mono'
+  | 'cinzel'
+  | 'oswald'
+  | 'syne'
+  | 'patrick-hand'
   | 'noto-sans-universal';
 
 /** Where a lane's fonts come from: a native system stack or a Google-Fonts-compatible web font. */
@@ -133,6 +139,14 @@ const lanes: readonly GdsFontLane[] = [
   // below requests the family's actual ital axis instead, still appending universalFamilyParams
   // so every supported locale's fallback face loads alongside it.
   lane({ id: 'dm-serif-display', label: 'DM Serif Display', body: sansFallback, heading: `"DM Serif Display", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&${universalFamilyParams}&display=swap` }),
+  lane({ id: 'archivo', label: 'Archivo', body: `Archivo, ${sansFallback}`, heading: `Archivo, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Archivo') }),
+  lane({ id: 'jetbrains-mono', label: 'JetBrains Mono', body: `"JetBrains Mono", ${monoFallback}`, heading: `"JetBrains Mono", ${monoFallback}`, mono: `"JetBrains Mono", ${monoFallback}`, fallbackStack: monoFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('JetBrains+Mono') }),
+  lane({ id: 'cinzel', label: 'Cinzel', body: sansFallback, heading: `Cinzel, ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Cinzel') }),
+  // Oswald stops at weight 700.
+  lane({ id: 'oswald', label: 'Oswald', body: sansFallback, heading: `Oswald, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&${universalFamilyParams}&display=swap` }),
+  lane({ id: 'syne', label: 'Syne', body: sansFallback, heading: `Syne, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Syne') }),
+  // Patrick Hand ships one weight, 400.
+  lane({ id: 'patrick-hand', label: 'Patrick Hand', body: `"Patrick Hand", ${sansFallback}`, heading: `"Patrick Hand", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Patrick+Hand&${universalFamilyParams}&display=swap` }),
   // A lane that leads with the universal families themselves, for products whose primary
   // audience reads a non-Latin script and want that face to set the tone rather than sit in
   // the fallback position. Every other lane also covers these languages; this one puts them

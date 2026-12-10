@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { LINEN_IDENTITY } from './identities';
 import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_DESIGN_RULE_PROFILE } from '../axes';
 import { YOUR_FIELD_NAVY_DEEP, YOUR_FIELD_SCOUT, YOUR_FIELD_SCOUT_2, yourFieldThemePreset } from '../your-field';
 import { ensureContrast, mixCssColors } from '../color-math';
@@ -105,6 +106,7 @@ export default defineGdsThemePreset({
       },
     },
     axes: {
+      ...LINEN_IDENTITY,
       density: GDS_BRAND_LANE_DENSITY_AXIS,
       designRuleProfile: {
         ...GDS_DEFAULT_DESIGN_RULE_PROFILE,

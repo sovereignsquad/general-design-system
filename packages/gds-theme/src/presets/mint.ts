@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { MINT_IDENTITY } from './identities';
 
 export default defineGdsThemePreset({
   id: 'mint',
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'mint',
+    axes: MINT_IDENTITY,
     label: 'Mint circuit',
     primary: '#059669',
     accent: '#14b8a6',

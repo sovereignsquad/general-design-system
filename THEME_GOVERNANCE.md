@@ -626,6 +626,24 @@ What GDS does not provide for this shape:
 - `withGdsMotion()` remains opt-in only. Shared motion is not part of the canonical base theme.
 - `AccentPanel` is the approved cross-mode accent-surface primitive. If a product needs emphasis or rollout surfaces, start there before inventing page-local color-mode handling.
 
+## Theme identities (#1074, #1080)
+
+Meadow, Ruby spark, Mint circuit, Gilded, Linen, Harbor, Sunset pulse, Cosmic burst, Monochrome
+and Wireframe sketch each declare a complete identity on every axis: radius scale and roles,
+space roles, layout structure, display and body lanes with text treatments, elevation and
+surface treatment. The declarations are in `packages/gds-theme/src/presets/identities.ts`; the
+Theme Lab and `verify:theme-geometry-runtime` read them from there. No two of these presets
+share the same display and body lane pair, so a switch between any two of them changes the
+typefaces as well as the layout and the surfaces.
+
+- **Monochrome** (`monochrome`) is black and white only: grey primary palette shaded to black in
+  light and to white in dark, no shadows, square corners and 2px strokes.
+- **Wireframe sketch** (`wireframe`) renders the page as a low-fidelity prototype: the
+  handwritten `patrick-hand` lane at a single weight, grey dashed 2px strokes on a paper canvas,
+  flat surfaces and no decoration.
+
+Both pass the same accessibility floor as every other preset.
+
 ## Style profiles
 
 A style profile is a visual personality built from the shape, density and elevation axes. It is independent of the colour preset, so any profile combines with any preset (#987).

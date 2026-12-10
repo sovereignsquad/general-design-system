@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Ten presets with a complete identity, and two new presets (#1074, #1080, #1077)
+
+- Meadow, Ruby spark, Mint circuit, Gilded, Linen, Harbor, Sunset pulse and Cosmic burst now declare their own radius scale, space roles, layout structure, type lanes and treatments, elevation and surface treatment, so selecting one changes the navigation placement, header alignment, content width, typefaces, casing, strokes and card treatment as well as the colours.
+- New presets `monochrome` (Monochrome) and `wireframe` (Wireframe sketch).
+- New font lanes: `archivo`, `jetbrains-mono`, `cinzel`, `oswald`, `syne` and `patrick-hand`. Each requests only the weights its family has.
+
 ### A theme decides its fonts and how text is set (#1073, #1079, #1077)
 
 - The typography axis emits `--gds-font-family-body`, `--gds-font-family-display` and `--gds-font-family-mono` from the lanes a preset declares, and `gdsTheme` reads them, so each preset renders its own faces. `useGdsThemePresetState` loads every declared lane's stylesheet. New export: `getGdsThemeFontLanes`.

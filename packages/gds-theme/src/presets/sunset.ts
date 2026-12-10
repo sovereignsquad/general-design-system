@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { SUNSET_IDENTITY } from './identities';
 
 export default defineGdsThemePreset({
   id: 'sunset',
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'sunset',
+    axes: SUNSET_IDENTITY,
     mutedLight: '#5f6d82',
     label: 'Sunset pulse',
     primary: '#f97316',

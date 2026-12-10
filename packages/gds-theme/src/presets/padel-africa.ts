@@ -1,5 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
+import { MEADOW_IDENTITY } from './identities';
 import { padelAfricaThemePreset } from '../padel-africa';
 
 export default defineGdsThemePreset({
@@ -13,6 +14,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'meadow',
+    axes: MEADOW_IDENTITY,
     label: 'Meadow',
     // `primary` is what the governed Button rule paints with, so it carries the guide's primary
     // CTA (Emerald) rather than the darkest brand tone.
