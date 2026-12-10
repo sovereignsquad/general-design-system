@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 6.16.0 - 2026-12-10 — Ten theme identities that change fonts, page structure, strokes and surfaces, a theme card wall to choose them, and theme-owned control sizes and spacing (#1062, #1063, #1064, #1065, #1066, #1067, #1068, #1069, #1070, #1071, #1072, #1073, #1074, #1077, #1078, #1079, #1080, #1081, #1082)
 
 ### Theme card wall (#1081, #1077)
 
