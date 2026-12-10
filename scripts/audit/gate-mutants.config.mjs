@@ -1072,6 +1072,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: "'panelpadding-unresolved': 'var(--gds-space-panel-padding)'",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }, {
+      id: 'theme-geometry-detects-navigation-placement-ignored',
+      claim: 'Detects a shell that renders sidebar-end navigation at the start edge',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: "  const atEnd = placement === 'sidebar-end';",
+      replace: '  const atEnd = false;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],
   },
   {

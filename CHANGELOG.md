@@ -35,7 +35,7 @@ All notable policy changes to the General Design System are recorded here.
 - New props: `DiscoveryShell` `navigation`; `DocsShell` `headerAlign`, and `contentWidth` accepts the width modes. Each overrides the theme. `DocsShell`'s `contentWidth` default moves from `'full'` to the theme's value, which is `full` unless a theme declares otherwise.
 - New layout tokens `--gds-layout-side-rail-width` (240px) and `--gds-layout-reading-max-width` (760px), read by `DocsPageShell` and `ArticleShell` in place of literal widths. `PublicShell`'s sheet footer reads `--gds-layout-footer-height` and its bottom-tab padding `--gds-layout-content-bottom-padding`.
 - Changed: `DocsShell` no longer fixes its header at 72px; it follows `--gds-layout-header-height`, 60px by default.
-- `verify:theme-geometry-runtime` checks each preset's declared structure against where the sidebar, brand and content column render.
+- `verify:theme-geometry-runtime` checks each preset's declared structure against where the sidebar, brand and content column render. The runtime mutant `theme-geometry-detects-navigation-placement-ignored` renders `sidebar-end` navigation at the start edge, and the gate catches it.
 
 ### Spacing inside components follows the theme's space roles (#1071, #1078, #1077)
 
