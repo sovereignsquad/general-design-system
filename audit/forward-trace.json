@@ -1,11 +1,11 @@
 {
-  "tokenUniverse": 404,
+  "tokenUniverse": 416,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2020,
+  "cellsEvaluated": 2080,
   "obligationsSatisfied": {
-    "listed": 145,
-    "demoed": 299,
-    "explained": 130,
+    "listed": 148,
+    "demoed": 311,
+    "explained": 133,
     "variationsShown": 44,
     "useCase": 31
   },
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 9,
-  "tokensWithGaps": 395,
+  "tokensWithGaps": 407,
   "gapsClassified": 9,
   "classificationsExpiredOrStale": [],
   "rows": [
@@ -3919,60 +3919,6 @@
       ]
     },
     {
-      "token": "--gds-font-family-body",
-      "role": "font-family-body",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-font-family-display",
-      "role": "font-family-display",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-font-family-mono",
-      "role": "font-family-mono",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-type-heading-transform",
       "role": "type-heading-transform",
       "declaredIn": [
@@ -4347,6 +4293,234 @@
       "role": "reaction-pressed-lift",
       "declaredIn": [
         "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-stroke-width",
+      "role": "stroke-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-stroke-width-control",
+      "role": "stroke-width-control",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-stroke-style",
+      "role": "stroke-style",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-surface-stripe-block-start",
+      "role": "surface-stripe-block-start",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-surface-stripe-inline-start",
+      "role": "surface-stripe-inline-start",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-surface-header-fill",
+      "role": "surface-header-fill",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-surface-header-rule-width",
+      "role": "surface-header-rule-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-disclosure-edge-width",
+      "role": "disclosure-edge-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-disclosure-rule-width",
+      "role": "disclosure-rule-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-disclosure-joined-edge-width",
+      "role": "disclosure-joined-edge-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-disclosure-gap",
+      "role": "disclosure-gap",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-disclosure-radius",
+      "role": "disclosure-radius",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": false,
       "demoed": true,
@@ -5648,6 +5822,54 @@
     {
       "token": "--gds-weight-bold",
       "role": "weight-bold",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-family-body",
+      "role": "font-family-body",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-family-display",
+      "role": "font-family-display",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-family-mono",
+      "role": "font-family-mono",
       "declaredIn": [
         "styles.css"
       ],

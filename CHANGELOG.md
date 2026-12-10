@@ -11,6 +11,7 @@ All notable policy changes to the General Design System are recorded here.
 - Text treatment roles `heading`, `label`, `button` and `overline` each declare casing, tracking, weight and style, emitted as `--gds-type-<role>-*`. New exports: `GDS_TEXT_ROLES`, `GDS_DEFAULT_TEXT_TREATMENTS`, and the types `GdsTextRole`, `GdsTextTreatment`, `GdsTextTransform`.
 - Overline captions in `ArticleShell`, `BrowseSurface`, `FoodMenuSection`, `ListingCard`, `PublicFlowShell`, `GdsSiteSearch` and the gds-admin `InfoCard`, `StatsStrip` and `WorkspaceHeader` carry `data-gds-text-role="overline"` in place of their own casing and weight. `BrowseSurface`'s overline no longer sets 0.18em tracking.
 - The DTCG export types font-family tokens as `fontFamily`.
+- A new surface axis (`axes.surface`) sets stroke width and style, a card accent stripe, the card header treatment and the disclosure frame, emitted as `--gds-stroke-*`, `--gds-surface-*` and `--gds-disclosure-*`. Its defaults render as before. New exports: `resolveGdsSurfaceTokens`, `GDS_DEFAULT_SURFACE_AXIS`, `GDS_STROKE_STYLES`, `GDS_ACCENT_STRIPES`, `GDS_CARD_HEADER_TREATMENTS`, `GDS_DISCLOSURE_FRAMES`, and the types `GdsSurfaceAxis`, `GdsStrokeStyle`, `GdsAccentStripe`, `GdsCardHeaderTreatment`, `GdsDisclosureFrame`.
 
 ### A theme decides the page structure (#1072, #1077)
 

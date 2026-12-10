@@ -31,6 +31,8 @@ export { gdsAccessibilityFloorRules, validateGdsAccessibilityFloor, auditGdsAcce
 export type { GdsFloorRule, GdsFloorViolation, GdsFloorContext, GdsFloorSeverity } from './accessibility-floor';
 export { resolveGdsMotionTokens, resolveGdsReactionTokens, GDS_DEFAULT_REACTION_AXIS, GDS_DEFAULT_FOCUS_RING } from './axes';
 export type { GdsMotionAxis, GdsReactionAxis, GdsReactionIntensity, GdsFocusRingSpec } from './axes';
+export { resolveGdsSurfaceTokens, GDS_DEFAULT_SURFACE_AXIS, GDS_STROKE_STYLES, GDS_ACCENT_STRIPES, GDS_CARD_HEADER_TREATMENTS, GDS_DISCLOSURE_FRAMES } from './axes';
+export type { GdsSurfaceAxis, GdsStrokeStyle, GdsAccentStripe, GdsCardHeaderTreatment, GdsDisclosureFrame } from './axes';
 export { gdsElevation, resolveGdsTypographyTokens, resolveGdsElevationTokens, GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_DEFAULT_TEXT_TREATMENTS, GDS_TEXT_ROLES, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, GDS_ELEVATION_STEPS, GDS_ELEVATION_ROLES } from './axes';
 export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightName, GdsFontLaneRole, GdsElevationStep, GdsElevationValue, GdsElevationRole, GdsFontStyle, GdsTextRole, GdsTextTreatment, GdsTextTransform } from './axes';
 export { resolveGdsLengthPx, formatGdsLengthPx, type GdsLengthPxOptions } from './length';

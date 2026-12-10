@@ -299,6 +299,49 @@ export interface GdsReactionAxis {
   transitionScope?: Array<'color' | 'background' | 'border' | 'shadow' | 'transform' | 'opacity'>;
 }
 
+/** Line style of a surface stroke. */
+export type GdsStrokeStyle = 'solid' | 'dashed' | 'dotted';
+/** Where a card carries an accent stripe. */
+export type GdsAccentStripe = 'none' | 'block-start' | 'inline-start';
+/** How a card header (`[data-gds-card-header]`) sets itself off from the body. */
+export type GdsCardHeaderTreatment = 'plain' | 'rule' | 'band';
+/** How the items of a default-variant Accordion are framed. */
+export type GdsDisclosureFrame = 'rule' | 'boxed' | 'separated';
+
+/** A theme's surface treatment: stroke, card accents and disclosure framing. */
+export interface GdsSurfaceAxis {
+  /** Border width of bordered cards, papers and default-variant inputs and disclosure items. 0px to 4px. */
+  strokeWidth?: string;
+  /** Border width of buttons. 0px to 4px. */
+  controlStrokeWidth?: string;
+  strokeStyle?: GdsStrokeStyle;
+  accentStripe?: GdsAccentStripe;
+  /** Stripe thickness. 2px to 12px. */
+  accentStripeWidth?: string;
+  cardHeader?: GdsCardHeaderTreatment;
+  disclosure?: GdsDisclosureFrame;
+}
+
+/** Every stroke style. */
+export const GDS_STROKE_STYLES: GdsStrokeStyle[] = ['solid', 'dashed', 'dotted'];
+/** Every accent stripe placement. */
+export const GDS_ACCENT_STRIPES: GdsAccentStripe[] = ['none', 'block-start', 'inline-start'];
+/** Every card header treatment. */
+export const GDS_CARD_HEADER_TREATMENTS: GdsCardHeaderTreatment[] = ['plain', 'rule', 'band'];
+/** Every disclosure frame. */
+export const GDS_DISCLOSURE_FRAMES: GdsDisclosureFrame[] = ['rule', 'boxed', 'separated'];
+
+/** The surface treatment every theme starts from; it reproduces Mantine's own borders. */
+export const GDS_DEFAULT_SURFACE_AXIS: Required<GdsSurfaceAxis> = {
+  strokeWidth: '1px',
+  controlStrokeWidth: '1px',
+  strokeStyle: 'solid',
+  accentStripe: 'none',
+  accentStripeWidth: '4px',
+  cardHeader: 'plain',
+  disclosure: 'rule',
+};
+
 /**
  * The generic axis container on a theme.
  *
@@ -314,6 +357,7 @@ export interface GdsThemeAxes {
   motion?: GdsMotionAxis;
   reaction?: GdsReactionAxis;
   accent?: GdsAccentAxis;
+  surface?: GdsSurfaceAxis;
   designRuleProfile?: GdsDesignRuleProfile;
 }
 
@@ -1299,6 +1343,53 @@ export function resolveGdsReactionTokens(axis: GdsReactionAxis = GDS_DEFAULT_REA
   return tokens;
 }
 
+function surfacePx(value: string, min: number, max: number, field: string, themeId: string): number {
+  const m = /^(\d*\.?\d+)px$/.exec(String(value).trim());
+  if (!m || parseFloat(m[1]) < min || parseFloat(m[1]) > max) {
+    throw new GdsAxisError(`${themeId}: surface ${field} is "${value}"; it must be a px length from ${min}px to ${max}px.`);
+  }
+  return parseFloat(m[1]);
+}
+
+function surfaceKeyword<T extends string>(value: T, allowed: readonly T[], field: string, themeId: string): T {
+  if (!allowed.includes(value)) {
+    throw new GdsAxisError(`${themeId}: surface ${field} "${value}" is not one of ${allowed.join(', ')}.`);
+  }
+  return value;
+}
+
+/**
+ * Resolves the surface axis into `--gds-stroke-*`, `--gds-surface-*` and `--gds-disclosure-*` tokens.
+ *
+ * The defaults render Mantine's own 1px solid borders, no stripe, a plain card header and
+ * bottom-ruled disclosure items.
+ */
+export function resolveGdsSurfaceTokens(axis: GdsSurfaceAxis = GDS_DEFAULT_SURFACE_AXIS, themeId = 'theme'): Record<string, string> {
+  const merged: Required<GdsSurfaceAxis> = { ...GDS_DEFAULT_SURFACE_AXIS, ...axis };
+  surfacePx(merged.strokeWidth, 0, 4, 'strokeWidth', themeId);
+  surfacePx(merged.controlStrokeWidth, 0, 4, 'controlStrokeWidth', themeId);
+  surfacePx(merged.accentStripeWidth, 2, 12, 'accentStripeWidth', themeId);
+  const style = surfaceKeyword(merged.strokeStyle, GDS_STROKE_STYLES, 'strokeStyle', themeId);
+  const stripe = surfaceKeyword(merged.accentStripe, GDS_ACCENT_STRIPES, 'accentStripe', themeId);
+  const header = surfaceKeyword(merged.cardHeader, GDS_CARD_HEADER_TREATMENTS, 'cardHeader', themeId);
+  const disclosure = surfaceKeyword(merged.disclosure, GDS_DISCLOSURE_FRAMES, 'disclosure', themeId);
+
+  return {
+    '--gds-stroke-width': merged.strokeWidth,
+    '--gds-stroke-width-control': merged.controlStrokeWidth,
+    '--gds-stroke-style': style,
+    '--gds-surface-stripe-block-start': stripe === 'block-start' ? merged.accentStripeWidth : '0px',
+    '--gds-surface-stripe-inline-start': stripe === 'inline-start' ? merged.accentStripeWidth : '0px',
+    '--gds-surface-header-fill': header === 'band' ? 'var(--mantine-primary-color-light)' : 'transparent',
+    '--gds-surface-header-rule-width': header === 'plain' ? '0px' : merged.strokeWidth,
+    '--gds-disclosure-edge-width': disclosure === 'rule' ? '0px' : merged.strokeWidth,
+    '--gds-disclosure-rule-width': merged.strokeWidth,
+    '--gds-disclosure-joined-edge-width': disclosure === 'separated' ? merged.strokeWidth : '0px',
+    '--gds-disclosure-gap': disclosure === 'separated' ? 'var(--gds-space-stack-gap-tight)' : '0px',
+    '--gds-disclosure-radius': disclosure === 'separated' ? 'var(--gds-radius-card)' : '0px',
+  };
+}
+
 /**
  * All axis tokens for a theme's axis declarations.
  *
@@ -1321,6 +1412,7 @@ export function resolveGdsAxisTokens(
     ...resolveGdsTypographyTokens(axes?.type ?? GDS_DEFAULT_TYPOGRAPHY_AXIS, String(themeId)),
     ...resolveGdsElevationTokens(axes?.elevation ?? GDS_DEFAULT_ELEVATION_AXIS, String(themeId)),
     ...resolveGdsReactionTokens(axes?.reaction ?? GDS_DEFAULT_REACTION_AXIS, String(themeId)),
+    ...resolveGdsSurfaceTokens(axes?.surface ?? GDS_DEFAULT_SURFACE_AXIS, String(themeId)),
     // Motion last and conditional: it overrides the generated global scale, so a preset that
     // declares nothing must emit nothing rather than restating the default 25 times.
     ...resolveGdsMotionTokens(axes?.motion, String(themeId)),

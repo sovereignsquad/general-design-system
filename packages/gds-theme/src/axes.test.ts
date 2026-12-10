@@ -8,7 +8,7 @@ import {
   resolveGdsTypographyTokens, resolveGdsMotionTokens, resolveGdsReactionTokens, validateGdsShapeAxis,
   GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_MIN_TARGET_PX,
   resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis,
-  GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, gdsSpace, gdsSpaceRoleKey,
+  GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, gdsSpace, gdsSpaceRoleKey, resolveGdsSurfaceTokens,
 } from './axes';
 import type { GdsTypographyAxis } from './axes';
 import { gdsTheme } from './theme';
@@ -667,5 +667,58 @@ describe('typography axis: tracking validation, fontStyles, and the non-modular 
     const axis: GdsTypographyAxis = { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, scale: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS.scale, ratio: 1.55 } };
     expect(() => resolveGdsTypographyTokens(axis, 'probe')).not.toThrow();
     expect(() => resolveGdsTypeScaleProfile('default', axis)).toThrow(/not one of the six named/);
+  });
+});
+
+describe('resolveGdsSurfaceTokens', () => {
+  it('reproduces Mantine borders by default', () => {
+    expect(resolveGdsSurfaceTokens()).toEqual({
+      '--gds-stroke-width': '1px',
+      '--gds-stroke-width-control': '1px',
+      '--gds-stroke-style': 'solid',
+      '--gds-surface-stripe-block-start': '0px',
+      '--gds-surface-stripe-inline-start': '0px',
+      '--gds-surface-header-fill': 'transparent',
+      '--gds-surface-header-rule-width': '0px',
+      '--gds-disclosure-edge-width': '0px',
+      '--gds-disclosure-rule-width': '1px',
+      '--gds-disclosure-joined-edge-width': '0px',
+      '--gds-disclosure-gap': '0px',
+      '--gds-disclosure-radius': '0px',
+    });
+  });
+
+  it('maps each treatment onto its tokens', () => {
+    const tokens = resolveGdsSurfaceTokens({
+      strokeWidth: '2px', strokeStyle: 'dashed', accentStripe: 'inline-start', accentStripeWidth: '6px',
+      cardHeader: 'band', disclosure: 'separated',
+    });
+    expect(tokens['--gds-stroke-style']).toBe('dashed');
+    expect(tokens['--gds-surface-stripe-inline-start']).toBe('6px');
+    expect(tokens['--gds-surface-stripe-block-start']).toBe('0px');
+    expect(tokens['--gds-surface-header-fill']).toBe('var(--mantine-primary-color-light)');
+    expect(tokens['--gds-surface-header-rule-width']).toBe('2px');
+    expect(tokens['--gds-disclosure-edge-width']).toBe('2px');
+    expect(tokens['--gds-disclosure-joined-edge-width']).toBe('2px');
+    expect(tokens['--gds-disclosure-gap']).toBe('var(--gds-space-stack-gap-tight)');
+    expect(tokens['--gds-disclosure-radius']).toBe('var(--gds-radius-card)');
+
+    const boxed = resolveGdsSurfaceTokens({ disclosure: 'boxed' });
+    expect(boxed['--gds-disclosure-edge-width']).toBe('1px');
+    expect(boxed['--gds-disclosure-joined-edge-width']).toBe('0px');
+    expect(boxed['--gds-disclosure-gap']).toBe('0px');
+  });
+
+  it('rejects out-of-range widths and unknown keywords', () => {
+    expect(() => resolveGdsSurfaceTokens({ strokeWidth: '5px' }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ strokeWidth: '1rem' }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ accentStripeWidth: '1px' }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ strokeStyle: 'groove' as never }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ disclosure: 'pill' as never }, 'x')).toThrow(GdsAxisError);
+  });
+
+  it('is part of every theme', () => {
+    expect(resolveGdsAxisTokens(undefined)['--gds-stroke-width']).toBe('1px');
+    expect(resolveGdsAxisTokens({ surface: { cardHeader: 'rule' } })['--gds-surface-header-rule-width']).toBe('1px');
   });
 });

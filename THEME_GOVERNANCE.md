@@ -1057,6 +1057,25 @@ weight is `initial` unless a theme declares one, so `h1`-`h3` keep their own wei
 captions with `data-gds-text-role` and set no casing, tracking or weight of their own.
 `--gds-type-*` is separate from `--gds-text-*`, which holds text colours.
 
+### Surface treatment
+
+`GdsSurfaceAxis` (`axes.surface`) sets strokes, card accents and disclosure framing. Each field
+is a closed set or a bounded length, and a value outside it throws `GdsAxisError`. The defaults
+reproduce Mantine's own borders.
+
+| Field | Values (default first) | Tokens | Rendered on |
+| --- | --- | --- | --- |
+| `strokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width` | bordered `Card` and `Paper`, default-variant inputs, disclosure items, the card header rule |
+| `controlStrokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width-control` | `Button` |
+| `strokeStyle` | `solid`, `dashed`, `dotted` | `--gds-stroke-style` | the same surfaces as `strokeWidth` |
+| `accentStripe` | `none`, `block-start`, `inline-start` | `--gds-surface-stripe-block-start`, `--gds-surface-stripe-inline-start` | a primary-colour stripe along one edge of every `Card` |
+| `accentStripeWidth` | `4px`, any px from 2 to 12 | as above | |
+| `cardHeader` | `plain`, `rule`, `band` | `--gds-surface-header-fill`, `--gds-surface-header-rule-width` | an element marked `data-gds-card-header` inside a `Card`: no treatment, a stroke under it, or a primary-tint band with the stroke |
+| `disclosure` | `rule`, `boxed`, `separated` | `--gds-disclosure-*` | items of a default-variant `Accordion`: a rule under each item, joined boxes, or separate boxes with the card radius and the `stack-gap-tight` gap |
+
+The rules are in `packages/gds-theme/styles.css`. A component that wants a card header marks
+it with `data-gds-card-header` and sets no fill or rule of its own.
+
 ## Reserved sub-brand accent lanes (`ai.*`, issue #697)
 
 A preset may declare a reserved sub-brand accent lane — `GdsVibeTheme.ai` in
