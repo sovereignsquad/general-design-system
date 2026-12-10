@@ -4,7 +4,7 @@
   "cellsEvaluated": 1395,
   "obligationsSatisfied": {
     "listed": 141,
-    "demoed": 161,
+    "demoed": 163,
     "explained": 126,
     "variationsShown": 44,
     "useCase": 31
@@ -158,25 +158,6 @@
     {
       "token": "--gds-space-lg",
       "role": "space-lg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "demoed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-2xl",
-      "role": "space-2xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -2004,6 +1985,24 @@
       ]
     },
     {
+      "token": "--gds-space-2xl",
+      "role": "space-2xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-control-height-sm",
       "role": "control-height-sm",
       "declaredIn": [
@@ -2665,23 +2664,6 @@
       }
     },
     {
-      "token": "--gds-space-3xl",
-      "role": "space-3xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-layout-nav-item-height",
       "role": "layout-nav-item-height",
       "declaredIn": [
@@ -3316,6 +3298,22 @@
     {
       "token": "--gds-space-xl",
       "role": "space-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-space-3xl",
+      "role": "space-3xl",
       "declaredIn": [
         "styles.css"
       ],

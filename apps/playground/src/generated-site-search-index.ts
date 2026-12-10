@@ -1483,6 +1483,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:theme-geometry",
+    "title": "Sizes and Shapes per Theme",
+    "href": "/foundations#entry-theme-geometry",
+    "group": "Patterns",
+    "description": "The active theme's sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces.",
+    "keywords": [
+      "Sizes and Shapes per Theme"
+    ]
+  },
+  {
     "id": "pattern:icon-system",
     "title": "Icon System",
     "href": "/foundations#entry-icon-system",
@@ -3542,6 +3552,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/feedback#entry-alerts",
     "group": "Components",
     "description": "Alerts · Overlays & Feedback",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsThemeGeometryReference",
+    "title": "GdsThemeGeometryReference",
+    "href": "/foundations#entry-theme-geometry",
+    "group": "Components",
+    "description": "Sizes and Shapes per Theme · Sizes and Shapes per Theme",
     "keywords": []
   },
   {

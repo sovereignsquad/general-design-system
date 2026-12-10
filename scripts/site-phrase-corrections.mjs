@@ -70,7 +70,6 @@ export const SITE_PHRASE_CORRECTIONS = {
     Talks: '讲座',
     Templates: '模板',
     Tooling: '工具',
-    Typography: '字体排印',
     Urgent: '紧急',
     Usage: '使用情况',
     Viewer: '查看器',
@@ -146,9 +145,14 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '웹',
   },
   ar: {
+    'Sizes and Shapes per Theme': 'الأحجام والأشكال لكل سمة',
     Governance: 'الحوكمة',
   },
   de: {
+    'Read it on a page that uses the theme exactly as your product applies it.': 'Lesen Sie es auf einer Seite, die das Design genau so verwendet, wie Ihr Produkt es anwendet.',
+    'The theme sets a value that the component does not use. The row shows both values.': 'Das Design legt einen Wert fest, den die Komponente nicht verwendet. Die Zeile zeigt beide Werte.',
+    'Sizes and Shapes per Theme': 'Größen und Formen pro Design',
+    'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.': 'Die Größen und Formen des aktiven Designs, gemessen: Eckenradius, Abstand, Schaltflächen- und Feldhöhen, Textgrößen und Schriftarten. Jede Zeile zeigt eine reale Komponente neben dem Wert, den das Design dafür festlegt. Wenn Sie ein anderes Design wählen, werden die Zeilen erneut gemessen. Eine nicht übereinstimmende Zeile zeigt einen Designwert, den noch keine Komponente verwendet.',
     Foundations: 'Grundlagen',
     Governance: 'Governance',
   },
@@ -159,7 +163,12 @@ export const SITE_PHRASE_CORRECTIONS = {
   fr: {
     Foundations: 'Fondements',
   },
+  he: {
+    'Sizes and Shapes per Theme': 'גדלים וצורות לכל ערכת נושא',
+    'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.': 'הגדלים והצורות של ערכת הנושא הפעילה, כפי שנמדדו: רדיוס פינות, מרווח, גובה כפתורים ושדות, גדלי טקסט וגופנים. כל שורה מציגה רכיב אמיתי ליד הערך שערכת הנושא מגדירה עבורו. כשבוחרים ערכת נושא אחרת, השורות נמדדות מחדש. שורה שאינה תואמת מציגה ערך של ערכת הנושא שאף רכיב עדיין לא משתמש בו.',
+  },
   hu: {
+    'Measuring': 'Mérés folyamatban',
     Governance: 'Irányítás',
     'Governance rules': 'Irányítási szabályok',
   },
@@ -168,6 +177,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Governance',
   },
   ru: {
+    'Sizes and Shapes per Theme': 'Размеры и формы для каждой темы',
     Foundations: 'Основы',
   },
 };

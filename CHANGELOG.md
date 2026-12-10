@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Theme geometry is measured: declared versus rendered, for every preset (#1068, #1077)
+
+- `GdsThemeGeometryReference` (gds-core) renders buttons, inputs, cards, stacks and text in the active theme and measures each against the token the theme declares: radius steps and roles, spacing steps, button and input heights at every size, text sizes and font lanes. It is on Foundations as "Sizes and Shapes per Theme" and re-measures when the theme changes.
+- `npm run verify:theme-geometry-runtime`, in `verify:release`, reads those rows for all 27 presets, checks the shell header and sidebar against the layout tokens, runs a canary with every token overridden, and flags presets with no geometry of their own. Today's 252 failures across 32 checks are listed in `scripts/theme-geometry.baseline.mjs` with the issues that remove them (#1069 to #1074); the list can only shrink.
+- Findings on the default preset: buttons and inputs at `xs`, `md` and `lg` render 2px below their declared control heights, and the reference site header renders 72px against a declared 60px.
+- Corrected translations: de "Theme" as "Design" (was "Thema", a topic); the "Component" table header in he, ja and zh (was vowel-marked in he and read as a chemical component in ja and zh).
+
 ### Issue labels and handover agree with issue state (#1067, #1063)
 
 - No closed issue carries a `status:` label: a closed issue is Done by being closed. 241 closed issues had kept one, and the off-taxonomy labels `status:done` and `status:in-progress` are deleted.

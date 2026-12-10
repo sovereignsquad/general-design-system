@@ -102,6 +102,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Pass the real state from your data loading, so readers see loading and errors instead of an empty page.'],
     donts: ['Do not rebuild a template\'s empty or error screen by hand next to it.'],
   },
+  'theme-geometry': {
+    whenToUse: 'Check that a theme you are building renders the way you declared it: place GdsThemeGeometryReference on a page that uses the theme, and see which sizes and shapes the components follow.',
+    whenNotToUse: 'To document the default scales, use the components GdsDensitySpacingSystemReference, GdsTypographySystemReference and GdsShapeElevationSystemReference.',
+    states: [
+      { name: 'Measuring', description: 'Each row shows a dash until the page has finished loading, including its fonts.' },
+      { name: 'Does not match', description: 'The theme sets a value that the component does not use. The row shows both values.' },
+    ],
+    dos: ['Read it on a page that uses the theme exactly as your product applies it.'],
+    donts: ['Do not treat a matching row as proof for a component the table does not render.'],
+  },
   'usage-guidance': {
     whenToUse: 'Document how to use a component or pattern in your own docs, next to its example.',
     dos: ['Name the alternative in whenNotToUse, so the reader knows where to go instead.'],

@@ -235,6 +235,7 @@ export * from './useGdsDomPhraseTranslation.client';
 export * from './GdsMotionSystemReference';
 export * from './GdsShapeElevationSystemReference';
 export * from './GdsDensitySpacingSystemReference';
+export * from './GdsThemeGeometryReference';
 export * from './GdsIconSystemReference';
 export * from './GdsPictogramSystemReference';
 export * from './GdsTypographySystemReference';

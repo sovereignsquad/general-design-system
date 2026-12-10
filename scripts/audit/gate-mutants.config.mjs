@@ -1030,6 +1030,19 @@ export const GATE_MUTANTS = [
  */
 export const RUNTIME_GATE_MUTANTS = [
   {
+    npmScript: 'verify:theme-geometry-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'theme-geometry-detects-card-ignoring-radius-role',
+      claim: 'Detects a Card whose radius no longer follows the theme card radius role',
+      file: 'packages/gds-theme/src/theme.ts',
+      find: "        radius: 'var(--gds-radius-card)',",
+      replace: "        radius: 'lg',",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }],
+  },
+  {
     npmScript: 'verify:forced-colors-runtime',
     timeoutMs: 600000,
     mutants: [{

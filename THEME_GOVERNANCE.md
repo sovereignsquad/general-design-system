@@ -702,6 +702,18 @@ number — read that page, not this paragraph, for a theme's current state.
 
 **Radius is no longer split (#953).** `gdsTheme`'s Card, Paper, Button, TextInput, Badge, Chip, Modal and Drawer take their `radius` from the role tokens (`var(--gds-radius-card)` and so on), so the raw role tokens and what those components render are the same value. The `default` shape profile sets the roles to what the components rendered before: card and panel `lg`, badge `xl`, chip `pill`, drawer `none`, the rest `md`. A lane that remaps Mantine's radius scale declares the scale on its shape axis and feeds Mantine from it (`GDS_CLASS_USA_SHAPE_AXIS`); presets whose Mantine `defaultRadius` is not `md` carry it on the `modal` role (`high-contrast` `sm`, `ochre` `lg`). Components that set their own `radius` prop, and brand themes that override component defaults, are unaffected.
 
+## Declared versus rendered geometry (#1068)
+
+`GdsThemeGeometryReference` (Foundations, "Sizes and Shapes per Theme") renders real components in the active theme beside hidden probes that resolve the tokens the theme declares, and measures both: radius steps and the button, input and card radius roles; spacing steps; button and input heights at every size; text sizes; body and display font lanes. Each row states the declared value, the rendered value and whether they match, within 0.5px.
+
+`npm run verify:theme-geometry-runtime` reads those rows on the built reference site for every preset, plus:
+
+- the shell: header height against `--gds-layout-header-height` and sidebar width against `--gds-layout-sidebar-width`;
+- a `canary` scope: the default preset with every checked token overridden to an off-scale value, which fails any component that ignores a token even when no preset changes it;
+- `identity`: a preset whose declared geometry equals the default preset's.
+
+Known failures are listed in `scripts/theme-geometry.baseline.mjs`, each with the issue that removes it. An unlisted failure fails the gate, and so does a listed failure that no longer occurs, so the list only shrinks. The current result is in `audit/theme-geometry-runtime.json`. The two-scale split described in the previous section is one of the listed failures: the Mantine spacing, radius and font-size scales do not follow a theme's axes until #1069.
+
 ### Shape profiles (#953)
 
 `GdsShapeAxis.profile` selects a role map from `GDS_SHAPE_PROFILES`: `default`, `operations` (cards, panels, surfaces, buttons, inputs, chips and media on `sm`, for dense tables and lists) or `workspace` (surfaces, modals, drawers, sheets and media on `lg`). `operations` and `workspace` are layered over `default`, and explicit `roles` win over the profile. No preset selects a profile, so the default output is unchanged.

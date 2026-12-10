@@ -1145,6 +1145,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsDensitySpacingSystemReference',
   },
   {
+    id: 'theme-geometry',
+    title: 'Sizes and Shapes per Theme',
+    docSection: 'Core Component Contracts',
+    family: 'foundations',
+    section: 'Sizes and Shapes per Theme',
+    summary: 'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsThemeGeometryReference',
+  },
+  {
     id: 'icon-system',
     title: 'Icon System',
     docSection: 'Core Component Contracts',

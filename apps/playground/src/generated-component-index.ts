@@ -1780,6 +1780,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsThemeGeometryReference",
+    "status": "registered",
+    "home": {
+      "id": "theme-geometry",
+      "family": "foundations",
+      "section": "Sizes and Shapes per Theme"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsThreadList",
     "status": "registered",
     "home": {

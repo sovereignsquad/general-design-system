@@ -133,6 +133,7 @@ export const provenPatternIds: readonly string[] = [
   "stats-strip",
   "surface-presentation",
   "table-responsive-strategies",
+  "theme-geometry",
   "theme-toggle",
   "thread-list",
   "tree-view",

@@ -1,0 +1,195 @@
+// A theme's declared geometry is what renders. Checked in a browser against the built playground.
+//
+// For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
+// components (radius, spacing, control heights, text sizes, font lanes) against the tokens the
+// active theme declares. This gate reads those rows and adds the shell: header height and
+// sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width.
+//
+// The `canary` scope loads the default preset with every checked token overridden to an
+// off-scale value, so a component that ignores a token fails even when no preset changes it.
+//
+// Each preset must also declare geometry that differs from the default preset somewhere
+// (`identity`).
+//
+// Failures are compared with scripts/theme-geometry.baseline.mjs: an unlisted failure fails the
+// gate, and a listed failure that no longer occurs fails it until its entry is removed.
+// The result is written to audit/theme-geometry-runtime.json.
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import {
+  createCdpClient, evaluate, launchBrowser, startPreviewServer, wait,
+} from './lib/browser-runtime.mjs';
+import { THEME_GEOMETRY_KNOWN_FAILURES } from './theme-geometry.baseline.mjs';
+
+const { getGdsThemePresets, getGdsFontLanes } = await import('../packages/gds-theme/dist/index.mjs');
+
+const baseUrl = (process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system').replace(/\/$/, '');
+const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
+const STORAGE_KEY = 'gds-reference-theme-selection';
+const TOLERANCE_PX = 0.5;
+
+const presets = getGdsThemePresets().map((preset) => preset.id);
+if (presets.length === 0) {
+  console.error('No theme presets found — refusing to pass vacuously.');
+  process.exit(1);
+}
+
+const firstFamily = (stack) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+// A lane whose body and heading families both differ from the default lane's, so neither font check passes by coincidence.
+const defaultLane = getGdsFontLanes().find((lane) => lane.id === 'inter');
+const canaryLane = getGdsFontLanes().find((lane) => firstFamily(lane.body) !== firstFamily(defaultLane.body) && firstFamily(lane.heading) !== firstFamily(defaultLane.heading));
+const CANARY_TOKENS = {
+  '--gds-radius-xs': '3px', '--gds-radius-sm': '5px', '--gds-radius-md': '7px', '--gds-radius-lg': '11px', '--gds-radius-xl': '13px',
+  '--gds-radius-button': '6px', '--gds-radius-input': '9px', '--gds-radius-card': '19px',
+  '--gds-space-xs': '7px', '--gds-space-sm': '9px', '--gds-space-md': '15px', '--gds-space-lg': '21px', '--gds-space-xl': '27px',
+  '--gds-control-height-xs': '34px', '--gds-control-height-sm': '40px', '--gds-control-height-md': '48px', '--gds-control-height-lg': '56px', '--gds-control-height-xl': '64px',
+  '--gds-font-size-xs': '11px', '--gds-font-size-sm': '13px', '--gds-font-size-md': '17px', '--gds-font-size-lg': '19px', '--gds-font-size-xl': '23px',
+  '--gds-font-lane-body': canaryLane.id, '--gds-font-lane-display': canaryLane.id,
+  '--gds-layout-header-height': '81px', '--gds-layout-sidebar-width': '301px',
+};
+const canaryCss = `:root, :root[data-gds-theme-preset] { ${Object.entries(CANARY_TOKENS).map(([name, value]) => `${name}: ${value} !important;`).join(' ')} }`;
+
+const selectionScript = (preset) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme: 'light' }))}); } catch {}`;
+const canaryScript = `(() => {
+  const add = () => { const style = document.createElement('style'); style.setAttribute('data-gds-geometry-canary', ''); style.textContent = ${JSON.stringify(canaryCss)}; (document.head ?? document.documentElement).appendChild(style); };
+  if (document.head) add(); else document.addEventListener('DOMContentLoaded', add, { once: true });
+})()`;
+
+const MEASURE = `(() => {
+  const root = document.querySelector('[data-gds-theme-geometry-reference]');
+  if (!root || root.dataset.measured !== 'true') return null;
+  const rows = [...root.querySelectorAll('[data-gds-geometry-row]')].map((row) => ({
+    id: row.dataset.gdsGeometryRow, declared: row.dataset.declared ?? null, rendered: row.dataset.rendered ?? null, match: row.dataset.match === 'true',
+  }));
+  const rootStyle = getComputedStyle(document.documentElement);
+  const resolve = (name, property) => {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;' + property + ':var(' + name + ')';
+    document.body.appendChild(probe);
+    const box = probe.getBoundingClientRect();
+    probe.remove();
+    return property === 'height' ? box.height : box.width;
+  };
+  const header = document.querySelector('header');
+  const nav = document.querySelector('nav');
+  return {
+    preset: document.documentElement.getAttribute('data-gds-theme-preset'),
+    rows,
+    shell: {
+      header: { declared: resolve('--gds-layout-header-height', 'height'), rendered: header ? header.getBoundingClientRect().height : null },
+      sidebar: { declared: resolve('--gds-layout-sidebar-width', 'width'), rendered: nav ? nav.getBoundingClientRect().width : null },
+    },
+    canary: Boolean(document.querySelector('[data-gds-geometry-canary]')),
+    declaredSignature: rows.map((row) => row.declared).join('|') + '|' + rootStyle.getPropertyValue('--gds-layout-header-height').trim() + '|' + rootStyle.getPropertyValue('--gds-layout-sidebar-width').trim(),
+  };
+})()`;
+
+async function measureScope(client, { preset, canary }) {
+  const scripts = [selectionScript(preset), ...(canary ? [canaryScript] : [])];
+  const ids = [];
+  for (const source of scripts) {
+    const { identifier } = await client.send('Page.addScriptToEvaluateOnNewDocument', { source });
+    ids.push(identifier);
+  }
+  await client.send('Page.navigate', { url: `${baseUrl}/foundations` });
+  let result = null;
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline && !result) {
+    await wait(250);
+    try {
+      result = await evaluate(client, MEASURE);
+    } catch {
+      result = null;
+    }
+  }
+  if (result) {
+    await evaluate(client, 'document.fonts.ready.then(() => new Promise((resolve) => setTimeout(resolve, 300)))');
+    result = await evaluate(client, MEASURE);
+  }
+  for (const identifier of ids) await client.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  return result;
+}
+
+const server = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'theme-geometry' });
+const session = await launchBrowser({
+  tmpPrefix: 'gds-theme-geometry-',
+  portBase: 9560,
+  portRange: 100,
+  windowSize: '1440,900',
+  verificationLabel: 'theme-geometry',
+  unrefBrowser: true,
+});
+
+const problems = [];
+const failures = new Map();
+const report = {};
+const addFailure = (scope, check, detail) => {
+  if (!failures.has(check)) failures.set(check, new Map());
+  failures.get(check).set(scope, detail);
+};
+
+try {
+  const client = await createCdpClient(session.webSocketDebuggerUrl);
+  await client.send('Page.enable');
+  await client.send('Runtime.enable');
+  const scopes = [...presets.map((preset) => ({ scope: preset, preset, canary: false })), { scope: 'canary', preset: 'default', canary: true }];
+  const signatures = {};
+  for (const { scope, preset, canary } of scopes) {
+    const result = await measureScope(client, { preset, canary });
+    if (!result) {
+      problems.push(`${scope}: GdsThemeGeometryReference did not finish measuring on /foundations.`);
+      continue;
+    }
+    if (result.preset !== preset) problems.push(`${scope}: the page applied preset "${result.preset}", expected "${preset}".`);
+    if (canary && !result.canary) problems.push('canary: the token override stylesheet was not applied.');
+    if (result.rows.length === 0) problems.push(`${scope}: no geometry rows rendered.`);
+    for (const row of result.rows) {
+      if (row.declared === null) problems.push(`${scope}: ${row.id} was not measured.`);
+      else if (!row.match) addFailure(scope, row.id, `declared ${row.declared}, rendered ${row.rendered}`);
+    }
+    for (const [name, { declared, rendered }] of Object.entries(result.shell)) {
+      if (rendered === null) problems.push(`${scope}: shell ${name} not found.`);
+      else if (Math.abs(declared - rendered) > TOLERANCE_PX) addFailure(scope, `layout.${name}`, `declared ${declared}px, rendered ${rendered}px`);
+    }
+    if (!canary) signatures[scope] = result.declaredSignature;
+    report[scope] = result.rows.filter((row) => !row.match).map((row) => row.id)
+      .concat(Object.entries(result.shell).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`));
+  }
+  for (const preset of presets) {
+    if (preset !== 'default' && signatures[preset] !== undefined && signatures[preset] === signatures.default) {
+      addFailure(preset, 'identity', 'declares the same geometry as the default preset');
+      report[preset].push('identity');
+    }
+  }
+  await client.close();
+} finally {
+  await session.close();
+  if (server) await server.kill();
+}
+
+const known = new Map(THEME_GEOMETRY_KNOWN_FAILURES.map((entry) => [entry.check, entry]));
+for (const [check, scopes] of failures) {
+  const entry = known.get(check);
+  for (const [scope, detail] of scopes) {
+    if (!entry || (entry.scopes !== '*' && !entry.scopes.includes(scope))) problems.push(`${scope}: ${check} ${detail}.`);
+  }
+}
+for (const entry of THEME_GEOMETRY_KNOWN_FAILURES) {
+  const scopes = failures.get(entry.check);
+  if (!scopes) problems.push(`baseline: ${entry.check} (#${entry.issue}) no longer fails; remove its entry.`);
+  else if (entry.scopes !== '*') {
+    for (const scope of entry.scopes) if (!scopes.has(scope)) problems.push(`baseline: ${entry.check} no longer fails in ${scope} (#${entry.issue}); remove it from the entry.`);
+  }
+}
+
+mkdirSync('audit', { recursive: true });
+const sorted = Object.fromEntries(Object.keys(report).sort().map((scope) => [scope, [...report[scope]].sort()]));
+writeFileSync('audit/theme-geometry-runtime.json', `${JSON.stringify({ tolerancePx: TOLERANCE_PX, failing: sorted }, null, 2)}\n`);
+
+const total = [...failures.values()].reduce((sum, scopes) => sum + scopes.size, 0);
+if (problems.length > 0) {
+  console.error(`Theme geometry runtime verification failed:\n- ${problems.join('\n- ')}`);
+  process.exit(1);
+}
+console.log(`Theme geometry runtime verification passed: ${presets.length} presets and the canary; ${total} known failures across ${failures.size} checks, all listed in scripts/theme-geometry.baseline.mjs.`);
+process.exit(0);

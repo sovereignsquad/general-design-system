@@ -1,5 +1,5 @@
 import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
-import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsIconSystemReference, GdsPictogramSystemReference, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
+import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
@@ -3984,6 +3984,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <GdsShapeElevationSystemReference />;
     case 'density-spacing':
       return <GdsDensitySpacingSystemReference />;
+    case 'theme-geometry':
+      return <GdsThemeGeometryReference />;
     case 'icon-system':
       return <GdsIconSystemReference />;
     case 'activity-pictograms':

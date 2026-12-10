@@ -139,7 +139,7 @@ of `PatternFamilyPage`) is shared by `PatternFamilyPage`, `ComponentsIndexPage`,
 Four new axis reference components, each reading live from its axis's resolver:
 `GdsShapeElevationSystemReference` (`shape-elevation`, issue 634), `GdsDensitySpacingSystemReference`
 (`density-spacing`, issue 635), `GdsIconSystemReference` (`icon-system`, issue 636),
-`GdsTypographySystemReference` (`typography`, issue 637). The compact colour/theming entry
+`GdsTypographySystemReference` (`typography`, issue 637). `GdsThemeGeometryReference` (`theme-geometry`, issue 1068) measures the active theme instead of the default one: each row compares a real component with the token the theme declares, and `verify:theme-geometry-runtime` reads the same rows for every preset. The compact colour/theming entry
 linking to `/themes` is now delivered too: `GdsDesignRuleProfilePanel` (`design-rule-profile-panel`,
 issue 651), rendered inside `ReferenceThemeExplorer` itself rather than a standalone Foundations
 page, since it displays a *selected preset's* data (declared color-proportion classification vs.

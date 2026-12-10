@@ -1,0 +1,313 @@
+{
+  "tolerancePx": 0.5,
+  "failing": {
+    "amber": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "aurora": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "brand": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "canary": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.sm",
+      "control.button.xl",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.sm",
+      "control.input.xl",
+      "control.input.xs",
+      "layout.header",
+      "radius.step.lg",
+      "radius.step.md",
+      "radius.step.sm",
+      "radius.step.xl",
+      "radius.step.xs",
+      "space.step.lg",
+      "space.step.md",
+      "space.step.sm",
+      "space.step.xl",
+      "space.step.xs",
+      "type.family.body",
+      "type.family.display",
+      "type.size.lg",
+      "type.size.md",
+      "type.size.sm",
+      "type.size.xl",
+      "type.size.xs"
+    ],
+    "colorblind-safe": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "coral": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "cosmic": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "dark-public": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "default": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "layout.header"
+    ],
+    "editorial": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "flat-surface": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "forest": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "gilded": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "harbor": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.sm",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "layout.header"
+    ],
+    "high-contrast": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "linen": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.sm",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header",
+      "radius.role.button",
+      "radius.role.input"
+    ],
+    "meadow": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header",
+      "radius.role.input"
+    ],
+    "mint": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "neon-night": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "oceanic": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "ochre": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.sm",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "layout.header"
+    ],
+    "orchid": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "partner-discovery": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.sm",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.sm",
+      "control.input.xs",
+      "identity",
+      "layout.header",
+      "radius.role.button",
+      "radius.role.card",
+      "radius.role.input"
+    ],
+    "royal": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "ruby": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "skyline": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "sunset": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ],
+    "warm": [
+      "control.button.lg",
+      "control.button.md",
+      "control.button.xs",
+      "control.input.lg",
+      "control.input.md",
+      "control.input.xs",
+      "identity",
+      "layout.header"
+    ]
+  }
+}

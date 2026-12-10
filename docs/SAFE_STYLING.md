@@ -129,7 +129,7 @@ This table is not generated. Each row names the declaration it describes; where 
 | `GdsIcon` `size` | `xs`, `sm`, `md`, `lg` | Fixed `rem` sizes in `packages/gds-core/src/icons.ts`, not axis tokens. A number or other string is used as a literal size. | No | `icons.ts` |
 | Axis variable in a prop or style value: `var(--gds-space-<step>)`, `var(--gds-font-size-<step>)` | `GDS_SPACE_STEPS`: `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`. `GDS_TEXT_STEPS`: `2xs`–`4xl`. | The custom property. It is declared only where a lane emits axis tokens through `resolveGdsAxisTokens`: the theme-preset runtime and the `harbor` and `ochre` brand lanes. `styles.css` does not declare these at `:root`, so elsewhere the reference is undefined. | `--gds-space-*` follows the lane's density-axis mode | `packages/gds-theme/src/axes.ts` |
 
-The density, typography and shape scales render on the reference site through `GdsDensitySpacingSystemReference`, `GdsTypographySystemReference` and `GdsShapeElevationSystemReference`, which read the resolved values from the same resolvers a theme calls.
+The density, typography and shape scales render on the reference site through `GdsDensitySpacingSystemReference`, `GdsTypographySystemReference` and `GdsShapeElevationSystemReference`, which read the resolved values from the same resolvers a theme calls. Those three show the default values. `GdsThemeGeometryReference` measures what the active theme renders, against what it declares.
 
 ### Section-scale spacing
 
