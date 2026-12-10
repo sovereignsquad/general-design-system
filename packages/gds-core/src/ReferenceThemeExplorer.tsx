@@ -34,6 +34,10 @@ import {
   type GdsThemePresetId,
 } from '@sovereignsquad/gds-theme';
 import { GdsTitle } from './GdsExampleScope.client';
+import { GdsThemeCardWall } from './GdsThemeCardWall.client';
+
+/** Presets with a complete identity, shown first on the card wall. */
+const GDS_THEME_CARD_WALL_LEAD: ThemePresetId[] = ['meadow', 'ruby', 'mint', 'gilded', 'linen', 'harbor', 'sunset', 'cosmic', 'monochrome', 'wireframe'];
 
 /** Id of a GDS theme preset (re-exported from the theme package). */
 export type ThemePresetId = GdsThemePresetId;
@@ -387,6 +391,11 @@ export function ReferenceThemeExplorer({
     return chosenFontLane ? applyGdsFontLane(presetTheme, chosenFontLane) : presetTheme;
   };
 
+  const cardWallPresets = useMemo<ThemePresetId[]>(() => {
+    const all = Object.keys(themePresetCatalog) as ThemePresetId[];
+    const lead = GDS_THEME_CARD_WALL_LEAD.filter((id) => all.includes(id));
+    return [...lead, ...all.filter((id) => !lead.includes(id))];
+  }, []);
   const localizedThemeCatalog = useMemo(() => {
     const presetLabels = copy.presetLabels as Partial<Record<ThemePresetId, string>>;
     const presetSummaries = copy.presetSummaries as Partial<Record<ThemePresetId, string>>;
@@ -406,6 +415,10 @@ export function ReferenceThemeExplorer({
       }];
     })) as Record<ThemePresetId, { label: string; bestFor: string; summary: string; themeKey: string; supportedUse: string; avoidFor?: string }>;
   }, [copy]);
+  const cardWallCopy = useMemo(
+    () => Object.fromEntries(cardWallPresets.map((id) => [id, { label: localizedThemeCatalog[id].label, description: localizedThemeCatalog[id].summary }])),
+    [cardWallPresets, localizedThemeCatalog],
+  );
   const selectionSummary = localizedThemeCatalog[preset];
   const comparisonSummary = localizedThemeCatalog[comparisonPreset];
   const selectedTheme = useMemo(() => resolveTheme(preset), [preset, brandPrimary, brandFlatSurfaces, brandEditorialSerif, chosenFontLane]);
@@ -460,6 +473,20 @@ export function ReferenceThemeExplorer({
 
   return (
     <Stack gap="stack-gap-xloose">
+      <ReferenceSection
+        title={t('gds.themeCardWall.title', 'Choose a theme')}
+        description={t('gds.themeCardWall.description', 'Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.')}
+      >
+        <GdsThemeCardWall
+          label={t('gds.themeCardWall.title', 'Choose a theme')}
+          value={preset}
+          onChange={setPreset}
+          presets={cardWallPresets}
+          copy={cardWallCopy}
+          collapsedCount={GDS_THEME_CARD_WALL_LEAD.length}
+          scheme={effectiveColorScheme === 'dark' ? 'dark' : 'light'}
+        />
+      </ReferenceSection>
       <ReferenceSection
         title={copy.themeLabTitle}
         description={copy.themeLabDescription}

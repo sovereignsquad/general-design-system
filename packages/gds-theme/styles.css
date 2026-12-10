@@ -458,7 +458,7 @@ html[data-mantine-color-scheme='dark'] {
   position: absolute;
   z-index: 1;
   pointer-events: none;
-  background: var(--mantine-primary-color-filled);
+  background: var(--gds-vibe-primary, var(--mantine-primary-color-filled));
 }
 .gds-card::before {
   inset-block-start: 0;

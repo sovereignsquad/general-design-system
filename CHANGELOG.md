@@ -4,6 +4,16 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Theme card wall (#1081, #1077)
+
+- New `GdsThemeCardWall` (gds-core): one card per preset, each rendered inside `GdsVibeThemeScope` for that preset, so every card shows the preset's own typefaces, casing, header treatment, accent stripe, disclosure frame, button shape and colours. Each card lists its display and body lanes and its navigation placement, header alignment and content width, and its button selects the preset (`aria-pressed` marks the current one). `collapsedCount` shows that many cards plus the selected one, and puts the rest behind a "Show all themes" control (`aria-expanded`). The Theme Lab opens with it: the ten identity presets, then the rest on request.
+- The accent stripe and the `band` card header take the preset primary (`--gds-vibe-primary`), so a scoped card shows its own preset's colour.
+
+### Forward trace reads semantic roles published per theme (#1082)
+
+- `scripts/audit/forward-trace.mjs` counts the roles under `gds[theme].semantic` in `tokens/gds.tokens.json` as published and compares their values across themes. `tokensWithGaps` is ratcheted from 374 to 357.
+- `docs/THEME_STYLING_HOOKS.md` names each typography, layout and surface token with its use.
+
 ### Ten presets with a complete identity, and two new presets (#1074, #1080, #1077)
 
 - Meadow, Ruby spark, Mint circuit, Gilded, Linen, Harbor, Sunset pulse and Cosmic burst now declare their own radius scale, space roles, layout structure, type lanes and treatments, elevation and surface treatment, so selecting one changes the navigation placement, header alignment, content width, typefaces, casing, strokes and card treatment as well as the colours.

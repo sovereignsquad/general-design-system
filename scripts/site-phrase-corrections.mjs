@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "每张卡片都以其自身的主题呈现。选择后，整个页面的颜色、字体、布局、线条和表面都会随之改变。",
     "Monochrome": "单色",
     "Wireframe sketch": "线框草图",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "仅黑白：直角、粗线条、大写标签，无阴影或色调。",
@@ -82,6 +83,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '网页',
   },
   ko: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "각 카드는 고유한 테마로 표시됩니다. 하나를 선택하면 페이지 전체의 색상, 서체, 레이아웃, 선, 표면이 바뀝니다.",
     "Monochrome": "모노크롬",
     "Wireframe sketch": "와이어프레임 스케치",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "흑백만 사용: 각진 모서리, 굵은 선, 대문자 레이블, 그림자나 색조 없음.",
@@ -138,7 +140,6 @@ export const SITE_PHRASE_CORRECTIONS = {
     Replace: '바꾸기',
     Reservations: '예약',
     Secondary: '보조',
-    Selected: '선택됨',
     Shells: '셸',
     Showing: '표시 중',
     Slug: '슬러그',
@@ -155,6 +156,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '웹',
   },
   ar: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "تُعرض كل بطاقة بسمتها الخاصة. يؤدي اختيار إحداها إلى تغيير الألوان والخطوط والتخطيط والحدود والأسطح في الصفحة بأكملها.",
     "Monochrome": "أحادي اللون",
     "Wireframe sketch": "رسم تخطيطي أولي",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "الأبيض والأسود فقط: زوايا قائمة، وخطوط عريضة، وتسميات بأحرف كبيرة، دون ظلال أو تلوين.",
@@ -164,6 +166,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'الحوكمة',
   },
   de: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Jede Karte wird in ihrem eigenen Theme dargestellt. Die Auswahl ändert Farben, Schriften, Layout, Linien und Flächen der ganzen Seite.",
     "Monochrome": "Monochrom",
     "Wireframe sketch": "Wireframe-Skizze",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Nur Schwarz und Weiß: eckige Ecken, kräftige Linien, Beschriftungen in Großbuchstaben und keine Schatten oder Tönung.",
@@ -177,6 +180,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Governance',
   },
   es: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Cada tarjeta se muestra con su propio tema. Al seleccionar uno cambian los colores, las tipografías, el diseño, los trazos y las superficies de toda la página.",
     "Monochrome": "Monocromo",
     "Wireframe sketch": "Boceto de wireframe",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Solo blanco y negro: esquinas rectas, trazos gruesos, etiquetas en mayúsculas y sin sombras ni tintes.",
@@ -186,6 +190,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Gobernanza',
   },
   fr: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Chaque carte s’affiche dans son propre thème. En choisir un change les couleurs, les polices, la mise en page, les traits et les surfaces de toute la page.",
     "Monochrome": "Monochrome",
     "Wireframe sketch": "Croquis filaire",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Uniquement noir et blanc : angles droits, traits épais, libellés en majuscules, sans ombre ni teinte.",
@@ -194,6 +199,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Foundations: 'Fondements',
   },
   he: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "כל כרטיס מוצג בערכת הנושא שלו. בחירה באחד משנה את הצבעים, הגופנים, הפריסה, הקווים והמשטחים של העמוד כולו.",
     "Monochrome": "מונוכרום",
     "Wireframe sketch": "סקיצת שלד",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "שחור ולבן בלבד: פינות ישרות, קווים עבים, תוויות באותיות רישיות וללא צללים או גוונים.",
@@ -203,6 +209,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.': 'הגדלים והצורות של ערכת הנושא הפעילה, כפי שנמדדו: רדיוס פינות, מרווח, גובה כפתורים ושדות, גדלי טקסט וגופנים. כל שורה מציגה רכיב אמיתי ליד הערך שערכת הנושא מגדירה עבורו. כשבוחרים ערכת נושא אחרת, השורות נמדדות מחדש. שורה שאינה תואמת מציגה ערך של ערכת הנושא שאף רכיב עדיין לא משתמש בו.',
   },
   hu: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Minden kártya a saját témájában jelenik meg. A kiválasztás az egész oldal színeit, betűtípusait, elrendezését, vonalait és felületeit megváltoztatja.",
     "Monochrome": "Monokróm",
     "Wireframe sketch": "Drótváz-vázlat",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Csak fekete és fehér: szögletes sarkok, vastag vonalak, nagybetűs címkék, árnyékok és színezés nélkül.",
@@ -213,6 +220,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     'Governance rules': 'Irányítási szabályok',
   },
   it: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Ogni scheda è mostrata nel proprio tema. Selezionarne uno cambia colori, caratteri, layout, tratti e superfici dell’intera pagina.",
     "Monochrome": "Monocromatico",
     "Wireframe sketch": "Bozza wireframe",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Solo bianco e nero: angoli retti, tratti spessi, etichette in maiuscolo e nessuna ombra o tinta.",
@@ -222,6 +230,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Governance',
   },
   ja: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "各カードはそれぞれのテーマで表示されます。選択すると、ページ全体の色、書体、レイアウト、線、サーフェスが変わります。",
     "Monochrome": "モノクローム",
     "Wireframe sketch": "ワイヤーフレームスケッチ",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "白と黒のみ：直角の角、太い線、大文字のラベル、影や色味なし。",
@@ -229,6 +238,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The surface padding follows the theme's card-padding role.": 'サーフェスのパディングはテーマの card-padding ロールに従います。',
   },
   ru: {
+    "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Каждая карточка отображается в своей теме. Выбор темы меняет цвета, шрифты, макет, линии и поверхности всей страницы.",
     "Monochrome": "Монохром",
     "Wireframe sketch": "Эскиз-вайрфрейм",
     "Black and white only: square corners, heavy strokes, uppercase labels and no shadows or tint.": "Только чёрный и белый: прямые углы, толстые линии, подписи заглавными буквами, без теней и оттенков.",

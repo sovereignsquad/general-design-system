@@ -24,6 +24,7 @@ export * from './ThemeToggle';
 export * from './ReferenceLocaleNotice';
 export * from './ReferenceLinkGrid';
 export * from './ReferenceSection';
+export * from './GdsThemeCardWall.client';
 // ReferenceThemeExplorer lives behind the `./reference-theme-explorer` subpath
 // (see src/reference-theme-explorer.ts) — not re-exported here; issue 532.
 export * from './vocabulary';

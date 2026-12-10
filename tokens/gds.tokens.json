@@ -63086,15 +63086,15 @@
         },
         "surface-header-fill": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--mantine-primary-color-light)",
+          "$value": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
           "$description": "meadow semantic role \"surface-header-fill\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-header-fill",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--mantine-primary-color-light)",
-                "dark": "var(--mantine-primary-color-light)"
+                "light": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
+                "dark": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)"
               }
             }
           }
@@ -74599,15 +74599,15 @@
         },
         "surface-header-fill": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--mantine-primary-color-light)",
+          "$value": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
           "$description": "sunset semantic role \"surface-header-fill\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-header-fill",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--mantine-primary-color-light)",
-                "dark": "var(--mantine-primary-color-light)"
+                "light": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
+                "dark": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)"
               }
             }
           }
@@ -154875,15 +154875,15 @@
         },
         "surface-header-fill": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--mantine-primary-color-light)",
+          "$value": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
           "$description": "cosmic semantic role \"surface-header-fill\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "surface-header-fill",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--mantine-primary-color-light)",
-                "dark": "var(--mantine-primary-color-light)"
+                "light": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)",
+                "dark": "color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)"
               }
             }
           }

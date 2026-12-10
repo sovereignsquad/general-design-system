@@ -3555,6 +3555,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsThemeCardWall",
+    "title": "GdsThemeCardWall",
+    "href": "/patterns/public#entry-reference-theme-explorer",
+    "group": "Components",
+    "description": "Reference Theme Explorer · Public Shells & Docs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsThemeGeometryReference",
     "title": "GdsThemeGeometryReference",
     "href": "/foundations#entry-theme-geometry",

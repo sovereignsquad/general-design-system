@@ -256,6 +256,7 @@ export type { PartnerPriceLevel, PartnerAmenityOption, PartnerDiscoveryFilterSta
 export * from './ReferenceLocaleNotice';
 export * from './ReferenceLinkGrid';
 export * from './ReferenceSection';
+export * from './GdsThemeCardWall.client';
 
 // ── i18n message packs ──
 export * from './locales';

@@ -58,3 +58,46 @@ deliberately, never grows by accident.
 ## Declared card paint: `--gds-vibe-card`
 
 The preset runtime sets `--gds-vibe-card` on `<html>` only for a preset and scheme whose declared surface is opaque (#865). The `.gds-card`/`.gds-paper` rules, the dark `Popover` dropdown and the Mantine `Card` root read `var(--gds-vibe-card, <previous paint>)`, so a preset gets a flat card from data with no preset-id selector. It is reset inside `data-gds-owned-contrast` and `data-gds-local-contrast` surfaces and set to `Canvas` under forced colours. Switching to a preset without an opaque surface removes it.
+
+## Identity tokens the hooks read
+
+A preset's typography, layout and surface axes emit these variables; `resolveGdsAxisTokens` is the
+only writer, and `GdsVibeThemeScope` scopes them for a nested preview. Each row is used for the
+surface named; set the axis on the preset rather than the variable on an element. The value
+ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
+
+| Token | Used for |
+| --- | --- |
+| `--gds-font-family-body` | Used for body text face of every component |
+| `--gds-font-family-display` | Used for heading face read by `Title` |
+| `--gds-font-family-mono` | Used for code and numeric face read by `Code` |
+| `--gds-type-heading-transform` | Used for letter casing applied to `Title` |
+| `--gds-type-heading-tracking` | Used for letter spacing applied to `Title` |
+| `--gds-type-heading-weight` | Used for font weight applied to `Title` when a theme declares one |
+| `--gds-type-heading-style` | Used for italic slant applied to `Title` |
+| `--gds-type-label-transform` | Used for letter casing applied to input labels and accordion controls |
+| `--gds-type-label-tracking` | Used for letter spacing applied to input labels and accordion controls |
+| `--gds-type-label-weight` | Used for font weight applied to input labels and accordion controls |
+| `--gds-type-label-style` | Used for italic slant applied to input labels and accordion controls |
+| `--gds-type-button-transform` | Used for letter casing applied to the `Button` label |
+| `--gds-type-button-tracking` | Used for letter spacing applied to the `Button` label |
+| `--gds-type-button-weight` | Used for font weight applied to the `Button` label |
+| `--gds-type-button-style` | Used for italic slant applied to the `Button` label |
+| `--gds-type-overline-transform` | Used for letter casing applied to `data-gds-text-role="overline"` captions |
+| `--gds-type-overline-tracking` | Used for letter spacing applied to overline captions |
+| `--gds-type-overline-weight` | Used for font weight applied to overline captions |
+| `--gds-type-overline-style` | Used for italic slant applied to overline captions |
+| `--gds-layout-side-rail-width` | Used for width of the contents rail in `ArticleShell` and `DocsPageShell` |
+| `--gds-layout-reading-max-width` | Used for maximum line length of the `ArticleShell` reading column |
+| `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |
+| `--gds-stroke-width-control` | Used for border width of `Button` |
+| `--gds-stroke-style` | Used for border style (solid, dashed or dotted) of the same surfaces as `--gds-stroke-width` |
+| `--gds-surface-stripe-block-start` | Used for height of the accent stripe along the top edge of a `Card` |
+| `--gds-surface-stripe-inline-start` | Used for width of the accent stripe along the start edge of a `Card` |
+| `--gds-surface-header-fill` | Used for background of a `data-gds-card-header` section |
+| `--gds-surface-header-rule-width` | Used for stroke under a `data-gds-card-header` section |
+| `--gds-disclosure-edge-width` | Used for outer border of a boxed or separated `Accordion` item |
+| `--gds-disclosure-rule-width` | Used for rule under each `Accordion` item |
+| `--gds-disclosure-joined-edge-width` | Used for top border of an `Accordion` item that follows another |
+| `--gds-disclosure-gap` | Used for space between separated `Accordion` items |
+| `--gds-disclosure-radius` | Used for corner radius of separated `Accordion` items |

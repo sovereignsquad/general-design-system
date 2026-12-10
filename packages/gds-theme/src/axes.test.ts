@@ -696,7 +696,7 @@ describe('resolveGdsSurfaceTokens', () => {
     expect(tokens['--gds-stroke-style']).toBe('dashed');
     expect(tokens['--gds-surface-stripe-inline-start']).toBe('6px');
     expect(tokens['--gds-surface-stripe-block-start']).toBe('0px');
-    expect(tokens['--gds-surface-header-fill']).toBe('var(--mantine-primary-color-light)');
+    expect(tokens['--gds-surface-header-fill']).toBe('color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)');
     expect(tokens['--gds-surface-header-rule-width']).toBe('2px');
     expect(tokens['--gds-disclosure-edge-width']).toBe('2px');
     expect(tokens['--gds-disclosure-joined-edge-width']).toBe('2px');

@@ -1780,6 +1780,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsThemeCardWall",
+    "status": "registered",
+    "home": {
+      "id": "reference-theme-explorer",
+      "family": "public",
+      "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsThemeGeometryReference",
     "status": "registered",
     "home": {

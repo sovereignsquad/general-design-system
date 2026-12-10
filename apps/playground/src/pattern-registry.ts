@@ -604,7 +604,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Public Shells & Docs',
     summary: 'Official interactive explorer for shipped theme lanes, color-scheme preview, and bounded brand-theme controls.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'ReferenceThemeExplorer',
+    sourceComponent: 'ReferenceThemeExplorer / GdsThemeCardWall',
   },
   {
     id: 'pin-system',

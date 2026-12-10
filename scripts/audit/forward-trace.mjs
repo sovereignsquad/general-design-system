@@ -47,7 +47,15 @@ const isDarkSibling = (t) => t.endsWith('-dark') && tokens.has(t.slice(0, -5));
 // ── 2. Obligation sources ───────────────────────────────────────────────────
 const dtcg = JSON.parse(readFileSync(join(ROOT, 'tokens/gds.tokens.json'), 'utf8'));
 const publishedRoles = new Set();
-for (const roles of Object.values(dtcg.gds ?? {})) for (const r of Object.keys(roles)) if (!r.startsWith('$')) publishedRoles.add(r);
+// Each theme publishes atmosphere roles at its top level and semantic roles under `.semantic`.
+const publishedValue = (group, role) => group?.[role]?.$value
+  ?? group?.semantic?.[role]?.$extensions?.['com.sovereignsquad.gds']?.scheme
+  ?? group?.semantic?.[role]?.$value;
+for (const group of Object.values(dtcg.gds ?? {})) {
+  for (const r of [...Object.keys(group), ...Object.keys(group.semantic ?? {})]) {
+    if (!r.startsWith('$') && r !== 'semantic') publishedRoles.add(r);
+  }
+}
 
 const docFiles = [
   ...readAll(join(ROOT, 'docs'), ['.md']),
@@ -94,7 +102,7 @@ for (const [name, meta] of tokens) {
   // Variations shown = the token's value differs across themes in the published
   // graph (i.e. its range is actually displayed), or the site renders a swatch set.
   const variationsShown = publishedRoles.has(role)
-    ? new Set(Object.values(dtcg.gds).map((r) => JSON.stringify(r[role]?.$value))).size > 1
+    ? new Set(Object.values(dtcg.gds).map((g) => JSON.stringify(publishedValue(g, role)))).size > 1
     : /ThemeExplorer|VibeThemePicker|swatch/i.test(siteBlob) && siteBlob.includes(name);
 
   // Use case = prose containing a directive phrase near the token.

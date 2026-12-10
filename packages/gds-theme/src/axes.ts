@@ -1380,7 +1380,7 @@ export function resolveGdsSurfaceTokens(axis: GdsSurfaceAxis = GDS_DEFAULT_SURFA
     '--gds-stroke-style': style,
     '--gds-surface-stripe-block-start': stripe === 'block-start' ? merged.accentStripeWidth : '0px',
     '--gds-surface-stripe-inline-start': stripe === 'inline-start' ? merged.accentStripeWidth : '0px',
-    '--gds-surface-header-fill': header === 'band' ? 'var(--mantine-primary-color-light)' : 'transparent',
+    '--gds-surface-header-fill': header === 'band' ? 'color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)' : 'transparent',
     '--gds-surface-header-rule-width': header === 'plain' ? '0px' : merged.strokeWidth,
     '--gds-disclosure-edge-width': disclosure === 'rule' ? '0px' : merged.strokeWidth,
     '--gds-disclosure-rule-width': merged.strokeWidth,

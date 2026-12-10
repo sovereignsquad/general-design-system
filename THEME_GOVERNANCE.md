@@ -644,6 +644,12 @@ typefaces as well as the layout and the surfaces.
 
 Both pass the same accessibility floor as every other preset.
 
+`GdsThemeCardWall` (gds-core) renders one card per preset inside `GdsVibeThemeScope`, so each
+card is set in its own preset's fonts, text treatments, surface treatment and colours, and lists
+its lanes and layout structure. Its button calls `onChange` with the preset id. With
+`collapsedCount`, it shows that many cards and the selected one until the reader asks for all of
+them. The Theme Lab opens with it, showing these ten presets first.
+
 ## Style profiles
 
 A style profile is a visual personality built from the shape, density and elevation axes. It is independent of the colour preset, so any profile combines with any preset (#987).
@@ -1086,9 +1092,9 @@ reproduce Mantine's own borders.
 | `strokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width` | bordered `Card` and `Paper`, default-variant inputs, disclosure items, the card header rule |
 | `controlStrokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width-control` | `Button` |
 | `strokeStyle` | `solid`, `dashed`, `dotted` | `--gds-stroke-style` | the same surfaces as `strokeWidth` |
-| `accentStripe` | `none`, `block-start`, `inline-start` | `--gds-surface-stripe-block-start`, `--gds-surface-stripe-inline-start` | a primary-colour stripe along one edge of every `Card` |
+| `accentStripe` | `none`, `block-start`, `inline-start` | `--gds-surface-stripe-block-start`, `--gds-surface-stripe-inline-start` | a stripe in the preset primary (`--gds-vibe-primary`) along one edge of every `Card` |
 | `accentStripeWidth` | `4px`, any px from 2 to 12 | as above | |
-| `cardHeader` | `plain`, `rule`, `band` | `--gds-surface-header-fill`, `--gds-surface-header-rule-width` | an element marked `data-gds-card-header` inside a `Card`: no treatment, a stroke under it, or a primary-tint band with the stroke |
+| `cardHeader` | `plain`, `rule`, `band` | `--gds-surface-header-fill`, `--gds-surface-header-rule-width` | an element marked `data-gds-card-header` inside a `Card`: no treatment, a stroke under it, or a 12% tint of the preset primary (`--gds-vibe-primary`) with the stroke |
 | `disclosure` | `rule`, `boxed`, `separated` | `--gds-disclosure-*` | items of a default-variant `Accordion`: a rule under each item, joined boxes, or separate boxes with the card radius and the `stack-gap-tight` gap |
 
 The rules are in `packages/gds-theme/styles.css`. A component that wants a card header marks
