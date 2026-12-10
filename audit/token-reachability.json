@@ -1,7 +1,7 @@
 {
-  "declared": 362,
-  "referenced": 180,
-  "extensionPoints": 114,
+  "declared": 387,
+  "referenced": 216,
+  "extensionPoints": 107,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -399,27 +399,6 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
-      "token": "--gds-control-height-lg",
-      "classification": "extension-point",
-      "reason": "Density-axis control height (issue 556). Emitted so a control can size to the governed hit-target scale; the 44px floor is enforced in resolveGdsDensityTokens.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-control-height-xl",
-      "classification": "extension-point",
-      "reason": "Density-axis control height (issue 556). Emitted so a control can size to the governed hit-target scale; the 44px floor is enforced in resolveGdsDensityTokens.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-control-height-xs",
-      "classification": "extension-point",
-      "reason": "Density-axis control height (issue 556). Emitted so a control can size to the governed hit-target scale; the 44px floor is enforced in resolveGdsDensityTokens.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
       "token": "--gds-density",
       "classification": "extension-point",
       "reason": "Density-axis mode keyword (issue 556). Exposed so CSS and consumers can branch on the active density without re-deriving it from spacing values.",
@@ -547,34 +526,6 @@
     },
     {
       "token": "--gds-font-size-4xl",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-font-size-lg",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-font-size-md",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-font-size-sm",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-font-size-xl",
       "classification": "extension-point",
       "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
       "reviewBy": "2027-08-01",

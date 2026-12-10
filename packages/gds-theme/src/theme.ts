@@ -24,12 +24,36 @@ function controlStep(size: unknown, fallback: GdsControlStep): GdsControlStep | 
   return (GDS_MANTINE_SCALE_STEPS as readonly unknown[]).includes(size) ? size as GdsControlStep : null;
 }
 
-/** `--<prefix>-<key>` scaled from Mantine's own per-size value by `--gds-control-scale-<step>`. */
+/** The density axis's per-size control tokens, as `var()` references. */
+const GDS_CONTROL_TOKENS = {
+  xs: {
+    height: 'var(--gds-control-height-xs)', paddingX: 'var(--gds-control-padding-x-xs)', fontSize: 'var(--gds-control-font-size-xs)',
+    iconSize: 'var(--gds-control-icon-size-xs)', gap: 'var(--gds-control-gap-xs)', scale: 'var(--gds-control-scale-xs)',
+  },
+  sm: {
+    height: 'var(--gds-control-height-sm)', paddingX: 'var(--gds-control-padding-x-sm)', fontSize: 'var(--gds-control-font-size-sm)',
+    iconSize: 'var(--gds-control-icon-size-sm)', gap: 'var(--gds-control-gap-sm)', scale: 'var(--gds-control-scale-sm)',
+  },
+  md: {
+    height: 'var(--gds-control-height-md)', paddingX: 'var(--gds-control-padding-x-md)', fontSize: 'var(--gds-control-font-size-md)',
+    iconSize: 'var(--gds-control-icon-size-md)', gap: 'var(--gds-control-gap-md)', scale: 'var(--gds-control-scale-md)',
+  },
+  lg: {
+    height: 'var(--gds-control-height-lg)', paddingX: 'var(--gds-control-padding-x-lg)', fontSize: 'var(--gds-control-font-size-lg)',
+    iconSize: 'var(--gds-control-icon-size-lg)', gap: 'var(--gds-control-gap-lg)', scale: 'var(--gds-control-scale-lg)',
+  },
+  xl: {
+    height: 'var(--gds-control-height-xl)', paddingX: 'var(--gds-control-padding-x-xl)', fontSize: 'var(--gds-control-font-size-xl)',
+    iconSize: 'var(--gds-control-icon-size-xl)', gap: 'var(--gds-control-gap-xl)', scale: 'var(--gds-control-scale-xl)',
+  },
+} as const satisfies Record<GdsControlStep, Record<string, string>>;
+
+/** `--<prefix>-<key>` scaled from Mantine's own per-size value by the step's control scale. */
 function scaledControlVars(prefix: string, keys: string[], step: GdsControlStep | null): Record<string, string> | undefined {
   if (!step) return undefined;
   return Object.fromEntries(keys.map((key) => [
     `--${prefix}-${key}`,
-    `calc(var(--${prefix}-${key}-${step}) * var(--gds-control-scale-${step}))`,
+    `calc(var(--${prefix}-${key}-${step}) * ${GDS_CONTROL_TOKENS[step].scale})`,
   ]));
 }
 
@@ -120,13 +144,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         return {
           root: {
             ...(step ? {
-              '--button-height': `var(--gds-control-height-${step})`,
-              '--button-padding-x': `var(--gds-control-padding-x-${step})`,
-              '--button-fz': `var(--gds-control-font-size-${step})`,
+              '--button-height': GDS_CONTROL_TOKENS[step].height,
+              '--button-padding-x': GDS_CONTROL_TOKENS[step].paddingX,
+              '--button-fz': GDS_CONTROL_TOKENS[step].fontSize,
             } : {}),
             ...(sectionStep ? {
-              '--gds-control-icon-size': `var(--gds-control-icon-size-${sectionStep})`,
-              '--gds-control-gap': `var(--gds-control-gap-${sectionStep})`,
+              '--gds-control-icon-size': GDS_CONTROL_TOKENS[sectionStep].iconSize,
+              '--gds-control-gap': GDS_CONTROL_TOKENS[sectionStep].gap,
             } : {}),
           },
         };
@@ -134,10 +158,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     },
     ActionIcon: {
       vars: (_theme: unknown, props: SizeProps) => {
-        const size = typeof props.size === 'string' && props.size.startsWith('input-') ? props.size.slice(6) : null;
-        if (size && (GDS_MANTINE_SCALE_STEPS as readonly string[]).includes(size)) {
-          return { root: { '--ai-size': `var(--gds-control-height-${size})` } };
-        }
+        const inputStep = typeof props.size === 'string' && props.size.startsWith('input-') ? controlStep(props.size.slice(6), 'md') : null;
+        if (inputStep) return { root: { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } };
         return { root: scaledControlVars('ai', ['size'], controlStep(props.size, 'md')) ?? {} };
       },
     },
@@ -169,7 +191,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     SegmentedControl: {
       vars: (_theme: unknown, props: SizeProps) => {
         const step = controlStep(props.size, 'sm');
-        return { root: step ? { '--sc-font-size': `var(--gds-control-font-size-${step})` } : {} };
+        return { root: step ? { '--sc-font-size': GDS_CONTROL_TOKENS[step].fontSize } : {} };
       },
     },
     Card: {
@@ -212,8 +234,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         const step = controlStep(props.size, 'sm');
         return {
           wrapper: step ? {
-            '--input-height': `var(--gds-control-height-${step})`,
-            '--input-fz': `max(1rem, var(--gds-control-font-size-${step}))`,
+            '--input-height': GDS_CONTROL_TOKENS[step].height,
+            '--input-fz': `max(1rem, ${GDS_CONTROL_TOKENS[step].fontSize})`,
           } : {},
         };
       },
@@ -229,8 +251,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
       vars: (_theme: unknown, props: SizeProps) => {
         const step = controlStep(props.size, 'sm');
-        const scaled = scaledControlVars('chip', ['size', 'icon-size', 'padding', 'checked-padding', 'spacing'], step);
-        return { root: scaled ? { ...scaled, '--chip-fz': `var(--gds-control-font-size-${step})` } : {} };
+        if (!step) return { root: {} };
+        return {
+          root: {
+            ...scaledControlVars('chip', ['size', 'icon-size', 'padding', 'checked-padding', 'spacing'], step),
+            '--chip-fz': GDS_CONTROL_TOKENS[step].fontSize,
+          },
+        };
       },
     },
     // Dialog titles are headings: they render as <h2>, so they carry heading weight rather than
