@@ -2272,7 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "每个样式配置文件下使用当前颜色预设和方案的相同交付模板。切换方案以比较明暗。轮廓会改变拐角半径、密度、静止高程和面积图梯度；颜色来自预设。",
   "The selected file is larger than the allowed size.": "所选文件大于允许的大小。",
   "The site has three catalogues, each answering a different question.": "该网站有三个目录，每个目录回答不同的问题。",
-  "The surface padding follows the theme's card-padding role.": "表面填充遵循主题的卡片填充角色。",
+  "The surface padding follows the theme's card-padding role.": "表面内边距遵循主题的 card-padding 角色。",
   "The systems": "系统",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "该表将每个用例与其受众、风险、推荐的软件包以及产品所有者在批准工作之前应确认的检查配对。",
   "The theme sets a value that the component does not use. The row shows both values.": "主题设置了组件不使用的值。该行显示两个值。",

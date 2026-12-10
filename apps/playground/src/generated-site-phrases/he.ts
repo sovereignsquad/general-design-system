@@ -2272,7 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "אותה תבנית שנשלחה מתחת לכל פרופיל סגנון, בקביעת הצבעים והסכימה הנוכחית. החלף את הסכימה כדי להשוות בין אור לחושך. פרופיל משנה את רדיוס הפינה, הצפיפות, גובה המנוחה ואת שיפוע התרשים; הצבעים מגיעים מההגדרה מראש.",
   "The selected file is larger than the allowed size.": "הקובץ שנבחר גדול מהגודל המותר.",
   "The site has three catalogues, each answering a different question.": "באתר שלושה קטלוגים, כל אחד עונה על שאלה אחרת.",
-  "The surface padding follows the theme's card-padding role.": "ריפוד המשטח עוקב אחר תפקיד ריפוד הקלפים של הנושא.",
+  "The surface padding follows the theme's card-padding role.": "המרווח הפנימי של המשטח נקבע לפי תפקיד card-padding של ערכת הנושא.",
   "The systems": "המערכות",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "הטבלה משלבת כל מקרה שימוש עם הקהל שלו, הסיכון, החבילות המומלצות והבדיקות שעל בעל מוצר לאשר לפני אישור העבודה.",
   "The theme sets a value that the component does not use. The row shows both values.": "ערכת הנושא מגדירה ערך שהרכיב אינו משתמש בו. השורה מציגה את שני הערכים.",

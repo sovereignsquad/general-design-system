@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "The surface padding follows the theme's card-padding role.": '表面内边距遵循主题的 card-padding 角色。',
     Accent: '强调色',
     Access: '访问权限',
     Accessibility: '无障碍',
@@ -77,6 +78,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '网页',
   },
   ko: {
+    "The surface padding follows the theme's card-padding role.": '표면 패딩은 테마의 card-padding 역할을 따릅니다.',
     About: '소개',
     Accessibility: '접근성',
     Action: '작업',
@@ -145,10 +147,12 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '웹',
   },
   ar: {
+    "The surface padding follows the theme's card-padding role.": 'تتبع الحشوة الداخلية للسطح دور card-padding في السمة.',
     'Sizes and Shapes per Theme': 'الأحجام والأشكال لكل سمة',
     Governance: 'الحوكمة',
   },
   de: {
+    "The surface padding follows the theme's card-padding role.": 'Der Innenabstand der Fläche folgt der card-padding-Rolle des Themes.',
     'Read it on a page that uses the theme exactly as your product applies it.': 'Lesen Sie es auf einer Seite, die das Design genau so verwendet, wie Ihr Produkt es anwendet.',
     'The theme sets a value that the component does not use. The row shows both values.': 'Das Design legt einen Wert fest, den die Komponente nicht verwendet. Die Zeile zeigt beide Werte.',
     'Sizes and Shapes per Theme': 'Größen und Formen pro Design',
@@ -157,26 +161,35 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Governance',
   },
   es: {
+    "The surface padding follows the theme's card-padding role.": 'El relleno interior de la superficie sigue el rol card-padding del tema.',
     Foundations: 'Fundamentos',
     Governance: 'Gobernanza',
   },
   fr: {
+    "The surface padding follows the theme's card-padding role.": 'La marge intérieure de la surface suit le rôle card-padding du thème.',
     Foundations: 'Fondements',
   },
   he: {
+    "The surface padding follows the theme's card-padding role.": 'המרווח הפנימי של המשטח נקבע לפי תפקיד card-padding של ערכת הנושא.',
     'Sizes and Shapes per Theme': 'גדלים וצורות לכל ערכת נושא',
     'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.': 'הגדלים והצורות של ערכת הנושא הפעילה, כפי שנמדדו: רדיוס פינות, מרווח, גובה כפתורים ושדות, גדלי טקסט וגופנים. כל שורה מציגה רכיב אמיתי ליד הערך שערכת הנושא מגדירה עבורו. כשבוחרים ערכת נושא אחרת, השורות נמדדות מחדש. שורה שאינה תואמת מציגה ערך של ערכת הנושא שאף רכיב עדיין לא משתמש בו.',
   },
   hu: {
+    "The surface padding follows the theme's card-padding role.": 'A felület belső margója a téma card-padding szerepét követi.',
     'Measuring': 'Mérés folyamatban',
     Governance: 'Irányítás',
     'Governance rules': 'Irányítási szabályok',
   },
   it: {
+    "The surface padding follows the theme's card-padding role.": 'La spaziatura interna della superficie segue il ruolo card-padding del tema.',
     Foundations: 'Fondamenti',
     Governance: 'Governance',
   },
+  ja: {
+    "The surface padding follows the theme's card-padding role.": 'サーフェスのパディングはテーマの card-padding ロールに従います。',
+  },
   ru: {
+    "The surface padding follows the theme's card-padding role.": 'Внутренний отступ поверхности следует роли card-padding темы.',
     'Sizes and Shapes per Theme': 'Размеры и формы для каждой темы',
     Foundations: 'Основы',
   },

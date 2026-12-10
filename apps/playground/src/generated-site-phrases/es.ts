@@ -2272,7 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "La misma plantilla enviada en cada perfil de estilo, en el esquema y preajuste de color actual. Cambie el esquema para comparar la luz y la oscuridad. Un perfil cambia el radio de las esquinas, la densidad, la elevación en reposo y el gradiente del gráfico de áreas; los colores provienen del preset.",
   "The selected file is larger than the allowed size.": "El archivo seleccionado es más grande que el tamaño permitido.",
   "The site has three catalogues, each answering a different question.": "El sitio tiene tres catálogos, cada uno de los cuales responde a una pregunta diferente.",
-  "The surface padding follows the theme's card-padding role.": "El relleno de la superficie sigue la función de relleno de la tarjeta del tema.",
+  "The surface padding follows the theme's card-padding role.": "El relleno interior de la superficie sigue el rol card-padding del tema.",
   "The systems": "los sistemas",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "La tabla combina cada caso de uso con su audiencia, riesgo, paquetes recomendados y las comprobaciones que el propietario del producto debe confirmar antes de aprobar el trabajo.",
   "The theme sets a value that the component does not use. The row shows both values.": "El tema establece un valor que el componente no utiliza. La fila muestra ambos valores.",

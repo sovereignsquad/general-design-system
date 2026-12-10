@@ -2272,7 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "Один и тот же шаблон поставляется для каждого профиля стиля, в текущей цветовой настройке и схеме. Переключите схему, чтобы сравнить свет и тьму. Профиль изменяет угловой радиус, плотность, высоту покоя и градиент диаграммы площадей; цвета берутся из предустановки.",
   "The selected file is larger than the allowed size.": "Размер выбранного файла превышает допустимый.",
   "The site has three catalogues, each answering a different question.": "На сайте есть три каталога, каждый из которых отвечает на отдельный вопрос.",
-  "The surface padding follows the theme's card-padding role.": "Заполнение поверхности соответствует роли заполнения карты в теме.",
+  "The surface padding follows the theme's card-padding role.": "Внутренний отступ поверхности следует роли card-padding темы.",
   "The systems": "Системы",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "В таблице каждый вариант использования сопоставлен с его аудиторией, риском, рекомендуемыми пакетами и проверками, которые владелец продукта должен подтвердить перед утверждением работы.",
   "The theme sets a value that the component does not use. The row shows both values.": "Тема устанавливает значение, которое компонент не использует. В строке показаны оба значения.",

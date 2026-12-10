@@ -2272,7 +2272,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset.": "Ugyanaz a szállított sablon minden stílusprofil alatt, az aktuális színbeállítással és sémával. Váltsa át a sémát a világos és a sötét összehasonlításához. A profil megváltoztatja a sarok sugarát, a sűrűséget, a nyugalmi magasságot és a területdiagram gradienst; a színek az előre beállítottból származnak.",
   "The selected file is larger than the allowed size.": "A kiválasztott fájl nagyobb, mint a megengedett méret.",
   "The site has three catalogues, each answering a different question.": "Az oldalon három katalógus található, amelyek mindegyike más-más kérdésre ad választ.",
-  "The surface padding follows the theme's card-padding role.": "A felületi párnázás követi a téma kártyakitöltő szerepét.",
+  "The surface padding follows the theme's card-padding role.": "A felület belső margója a téma card-padding szerepét követi.",
   "The systems": "The systems",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "A táblázat párosítja az egyes használati eseteket a célközönségével, a kockázattal, az ajánlott csomagokkal és azokkal az ellenőrzésekkel, amelyeket a terméktulajdonosnak meg kell erősítenie a munka jóváhagyása előtt.",
   "The theme sets a value that the component does not use. The row shows both values.": "A téma olyan értéket állít be, amelyet az összetevő nem használ. A sorban mindkét érték látható.",
