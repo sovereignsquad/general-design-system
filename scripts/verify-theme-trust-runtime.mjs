@@ -123,7 +123,9 @@ async function verifyRouteCase(client, route, testCase, viewport) {
 
       // The control/result cards must re-theme globally exactly like any other
       // plain .gds-paper on the page — same computed background — rather than
-      // carrying a divergent (dark) owned surface.
+      // carrying a divergent (dark) owned surface. SectionPanel paints its tone
+      // background inline and a vibe theme scope renders another preset, so
+      // neither is a plain page paper.
       const controlCard = activeMarkers[0] ? activeMarkers[0].closest('.gds-paper') : null;
       if (controlCard && controlCard.matches('[data-gds-owned-contrast], [data-gds-local-contrast]')) {
         failures.push('Theme Lab control card must not be a bespoke owned-contrast surface (issue #461).');
@@ -131,9 +133,13 @@ async function verifyRouteCase(client, route, testCase, viewport) {
       const plainPageCard = [...document.querySelectorAll('.gds-paper')].find((element) =>
         element !== controlCard
         && !element.closest('[data-gds-owned-contrast]')
+        && !element.matches('[data-gds-section-panel]')
+        && !element.closest('[data-gds-vibe-theme-scope]')
         && !element.querySelector('[data-gds-theme-lab-active]')
         && visible(element));
-      if (controlCard && plainPageCard) {
+      if (!controlCard || !plainPageCard) {
+        failures.push('Theme Lab control card or a plain page paper to compare it with was not found.');
+      } else {
         const controlBackground = getComputedStyle(controlCard).backgroundImage;
         const pageBackground = getComputedStyle(plainPageCard).backgroundImage;
         if (controlBackground !== pageBackground) {
