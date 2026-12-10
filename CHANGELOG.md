@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Mantine's radius, spacing and font-size steps follow the theme (#1069, #1077)
+
+- `gdsTheme.radius`, `gdsTheme.spacing` and `gdsTheme.fontSizes` (`xs`-`xl`) are now `var(--gds-radius-<step>)`, `var(--gds-space-<step>)` and `var(--gds-font-size-<step>)`. A preset or brand theme that declares a shape, density or typography axis changes what `radius="md"`, `p="md"`, `fz="md"` and `var(--mantine-*-md)` render. Default values are unchanged: the default axes equal Mantine's own scales.
+- `createBrandTheme('harbor')` no longer sets a separate Mantine radius scale; its steps come from `GDS_CLASS_USA_SHAPE_AXIS` through the same variables.
+- Consumer impact: code that read `theme.radius.md`, `theme.spacing.md` or `theme.fontSizes.md` as a length in JavaScript now receives a `var()` string. The `--gds-*` variables must be on the page: they come from `styles.css`, `GdsProvider` or a preset's CSS variables.
+- `verify:theme-geometry-runtime` no longer lists the radius, spacing and font-size step mismatches in its baseline.
+
 ### Theme geometry is measured: declared versus rendered, for every preset (#1068, #1077)
 
 - `GdsThemeGeometryReference` (gds-core) renders buttons, inputs, cards, stacks and text in the active theme and measures each against the token the theme declares: radius steps and roles, spacing steps, button and input heights at every size, text sizes and font lanes. It is on Foundations as "Sizes and Shapes per Theme" and re-measures when the theme changes.

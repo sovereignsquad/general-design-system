@@ -36,10 +36,12 @@ describe('createBrandTheme', () => {
     expect(result.tokenGraph.themes).toEqual(['harbor']);
     expect(result.mantineTheme.primaryColor).toBe('classUsaNavy');
 
-    // Named radius steps map to the handoff's 8/12/16/24/pill scale.
+    // Named radius steps read the lane's shape axis, which carries the handoff's 8/12/16/24/pill scale.
     expect(result.mantineTheme.radius).toEqual({
-      xs: '0.5rem', sm: '0.75rem', md: '1rem', lg: '1.5rem', xl: '624.9375rem',
+      xs: 'var(--gds-radius-xs)', sm: 'var(--gds-radius-sm)', md: 'var(--gds-radius-md)', lg: 'var(--gds-radius-lg)', xl: 'var(--gds-radius-xl)',
     });
+    expect([result.cssVariables['--gds-radius-xs'], result.cssVariables['--gds-radius-sm'], result.cssVariables['--gds-radius-md'], result.cssVariables['--gds-radius-lg'], result.cssVariables['--gds-radius-xl']])
+      .toEqual(['0.5rem', '0.75rem', '1rem', '1.5rem', '624.9375rem']);
     expect(result.mantineTheme.defaultRadius).toBe('md');
     // Components read the radius roles, which the lane's shape axis puts on these steps (#953).
     expect(result.mantineTheme.components?.Button?.defaultProps?.radius).toBe('var(--gds-radius-button)');

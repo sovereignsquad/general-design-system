@@ -21,7 +21,8 @@ describe('shape axis (issue 555)', () => {
     // rendering change dressed as a tidy-up.
     for (const step of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
       expect(GDS_DEFAULT_SHAPE_AXIS.scale[step]).toBe(DEFAULT_THEME.radius[step]);
-      expect(gdsTheme.radius[step]).toBe(DEFAULT_THEME.radius[step]);
+      expect(gdsTheme.radius[step]).toBe(`var(--gds-radius-${step})`);
+      expect(resolveGdsAxisTokens()[`--gds-radius-${step}`]).toBe(DEFAULT_THEME.radius[step]);
     }
   });
 
@@ -79,7 +80,15 @@ describe('density axis (issue 556)', () => {
   it('reproduces Mantine\'s spacing values exactly, scale factor included', () => {
     for (const step of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
       expect(GDS_DEFAULT_DENSITY_AXIS.scale[step]).toBe(DEFAULT_THEME.spacing[step]);
-      expect(gdsTheme.spacing[step]).toBe(DEFAULT_THEME.spacing[step]);
+      expect(gdsTheme.spacing[step]).toBe(`var(--gds-space-${step})`);
+      expect(resolveGdsAxisTokens()[`--gds-space-${step}`]).toBe(DEFAULT_THEME.spacing[step]);
+    }
+  });
+
+  it('feeds Mantine\'s font-size steps from the typography axis, at Mantine\'s default values', () => {
+    for (const step of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
+      expect(gdsTheme.fontSizes[step]).toBe(`var(--gds-font-size-${step})`);
+      expect(resolveGdsAxisTokens()[`--gds-font-size-${step}`]).toBe(DEFAULT_THEME.fontSizes[step]);
     }
   });
 

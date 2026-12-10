@@ -4,7 +4,13 @@ import {
 } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
-import { GDS_DEFAULT_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS } from './axes';
+
+const GDS_MANTINE_SCALE_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+
+/** Mantine scale steps that read `--gds-<family>-<step>`. */
+function gdsAxisScale(family: 'space' | 'radius' | 'font-size'): Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string> {
+  return Object.fromEntries(GDS_MANTINE_SCALE_STEPS.map((step) => [step, `var(--gds-${family}-${step})`])) as Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string>;
+}
 
 const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   primaryColor: 'violet',
@@ -38,30 +44,16 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       border: base.border,
     };
   }) satisfies VariantColorsResolver,
-  // Mantine's radius scale is fed from the shape axis, so `radius="md"` on any component
-  // (146 such references) and every `var(--mantine-radius-*)` resolve through the same
-  // declaration as `--gds-radius-*`. Without this the axis would be a parallel scale only
-  // new code consults.
+  // Mantine's radius, spacing and font-size steps resolve through the axis variables, so
+  // `radius="md"`, `p="md"`, `fz="md"` and every `var(--mantine-*-md)` follow the active
+  // theme's shape, density and typography axes. The values are bare `var()` references:
+  // Mantine's rem() splits strings on commas, so a fallback inside var() would be mangled.
+  // The defaults are declared in styles.css and re-declared by every preset's resolver.
   //
-  // `none` and `pill` are intentionally absent: Mantine's scale has no such keys.
-  //
-  // Mantine's spacing scale is fed from the density axis for the same reason: otherwise
-  // `p="md"` and `--mantine-spacing-md` would resolve through a different declaration than
-  // `--gds-space-md`.
-  spacing: {
-    xs: GDS_DEFAULT_DENSITY_AXIS.scale.xs,
-    sm: GDS_DEFAULT_DENSITY_AXIS.scale.sm,
-    md: GDS_DEFAULT_DENSITY_AXIS.scale.md,
-    lg: GDS_DEFAULT_DENSITY_AXIS.scale.lg,
-    xl: GDS_DEFAULT_DENSITY_AXIS.scale.xl,
-  },
-  radius: {
-    xs: GDS_DEFAULT_SHAPE_AXIS.scale.xs,
-    sm: GDS_DEFAULT_SHAPE_AXIS.scale.sm,
-    md: GDS_DEFAULT_SHAPE_AXIS.scale.md,
-    lg: GDS_DEFAULT_SHAPE_AXIS.scale.lg,
-    xl: GDS_DEFAULT_SHAPE_AXIS.scale.xl,
-  },
+  // Mantine's scales have no `none`, `pill` or `2xs`-`4xl` keys; those stay GDS-only.
+  spacing: gdsAxisScale('space'),
+  radius: gdsAxisScale('radius'),
+  fontSizes: gdsAxisScale('font-size'),
   black: '#111827',
   white: '#ffffff',
   headings: {

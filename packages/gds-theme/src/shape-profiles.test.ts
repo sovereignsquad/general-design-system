@@ -57,7 +57,7 @@ describe('shape profiles (#953)', () => {
     const { mantineTheme, cssVariables } = createBrandTheme('harbor');
     const preset = getGdsVibeThemeCssVariables('harbor', 'light');
     for (const step of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
-      expect((mantineTheme.radius as Record<string, string>)[step]).toBe(GDS_CLASS_USA_SHAPE_AXIS.scale[step]);
+      expect((mantineTheme.radius as Record<string, string>)[step]).toBe(`var(--gds-radius-${step})`);
       expect(cssVariables[`--gds-radius-${step}`]).toBe(GDS_CLASS_USA_SHAPE_AXIS.scale[step]);
       expect(preset[`--gds-radius-${step}`]).toBe(GDS_CLASS_USA_SHAPE_AXIS.scale[step]);
     }

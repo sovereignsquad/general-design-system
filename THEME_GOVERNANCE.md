@@ -678,29 +678,28 @@ The `:root` block is a plain `:root` rule, so the provider's and the preset runt
 
 **Flat-surface lane elevation.** `createPublicBrandTheme({ flatSurfaces: true })` (`gdsFlatSurfaceTheme`) sets Mantine's own shadow scale to `none` but keeps the default `--gds-elevation-*` tokens, the same as the flat presets (`high-contrast`, `harbor`, `ochre`, `meadow`, `linen`), which all emit a non-`none` `--gds-elevation-card`. Mantine components render flat in this lane; GDS components that read `--gds-elevation-*` keep their elevation.
 
-## Raw `--gds-*` custom properties vs. the Mantine-rendered scale (issue #642)
+## Raw `--gds-*` custom properties and Mantine's scales (#642, #1069)
 
-A brand theme built with `createBrandTheme(...)` exposes the same design decision through
-**two intentionally different scales**, not one value in two formats:
+Mantine's `xs`-`xl` steps for radius, spacing and font size are `var()` references to the axis
+variables: `theme.radius.md` is `var(--gds-radius-md)`, `theme.spacing.md` is
+`var(--gds-space-md)`, `theme.fontSizes.md` is `var(--gds-font-size-md)`. A preset that declares
+a shape, density or typography axis therefore changes what `radius="md"`, `p="md"`, `fz="md"` and
+every `var(--mantine-radius-md)` render, with no Mantine override of its own. The defaults in
+`styles.css` and in the default preset equal Mantine's own values, so the default lane renders
+the same as before.
 
-- **The raw `--gds-*` custom properties** (`cssVariables`, e.g. `--gds-radius-xs/sm/md/lg`)
-  are the **public, consumer-facing design-intent scale** — documented in
-  `DESIGN_TOKENS_DTCG.md`/`docs/SAFE_STYLING.md`, meant to be read directly in plain CSS or
-  via `var()`, and the values this repository treats as governed.
-- **The `mantineTheme` object's own scales** (`theme.radius`, `theme.fontSizes`, etc.) are a
-  **separate, brand-remapped rendering scale** that Mantine components consume directly
-  (`radius="md"`) and that a brand handoff may set independently of the raw axis. This is
-  not a bug or a pending reconciliation — a theme is free to render at different steps than
-  its own raw scale states, the same way a design system's spacing tokens and its grid
-  columns are related but not identical.
+The references carry no fallback. Mantine converts scale values with `rem()`, which splits a
+string on commas, so `var(--gds-radius-md, 0.5rem)` would be broken apart. The variables are
+always defined: the `:root` block in `styles.css`, the provider and every preset resolver emit
+them. `--mantine-radius-md` is declared on the theme root, so it resolves against the
+`--gds-radius-md` in effect there; a subtree scope that redeclares `--gds-radius-md` changes the
+role tokens and `var(--gds-radius-md)` inside it, not `--mantine-radius-md`.
 
-A consumer who wires the raw custom properties onto the document for use in plain CSS gets
-different values than what GDS's own Mantine components render on the same page **by
-design**, except for radius, below. `GdsShapeElevationSystemReference` computes and states live how many of the 14
-semantic radius roles a given theme actually differentiates, rather than asserting a fixed
-number — read that page, not this paragraph, for a theme's current state.
+Not yet routed through the axes: heading sizes, line heights and font families (#1073), and
+control heights, which Mantine reads from its own size tables (#1070). The
+`GdsThemeGeometryReference` page measures each of these per preset.
 
-**Radius is no longer split (#953).** `gdsTheme`'s Card, Paper, Button, TextInput, Badge, Chip, Modal and Drawer take their `radius` from the role tokens (`var(--gds-radius-card)` and so on), so the raw role tokens and what those components render are the same value. The `default` shape profile sets the roles to what the components rendered before: card and panel `lg`, badge `xl`, chip `pill`, drawer `none`, the rest `md`. A lane that remaps Mantine's radius scale declares the scale on its shape axis and feeds Mantine from it (`GDS_CLASS_USA_SHAPE_AXIS`); presets whose Mantine `defaultRadius` is not `md` carry it on the `modal` role (`high-contrast` `sm`, `ochre` `lg`). Components that set their own `radius` prop, and brand themes that override component defaults, are unaffected.
+**Radius roles (#953).** `gdsTheme`'s Card, Paper, Button, TextInput, Badge, Chip, Modal and Drawer take their `radius` from the role tokens (`var(--gds-radius-card)` and so on). The `default` shape profile sets the roles to what the components rendered before: card and panel `lg`, badge `xl`, chip `pill`, drawer `none`, the rest `md`. A lane with its own radius scale declares it on its shape axis (`GDS_CLASS_USA_SHAPE_AXIS`); presets whose Mantine `defaultRadius` is not `md` carry it on the `modal` role (`high-contrast` `sm`, `ochre` `lg`). Components that set their own `radius` prop, and brand themes that override component defaults, are unaffected. `GdsShapeElevationSystemReference` states live how many of the 14 radius roles a theme differentiates.
 
 ## Declared versus rendered geometry (#1068)
 

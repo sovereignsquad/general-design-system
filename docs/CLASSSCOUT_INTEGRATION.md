@@ -61,14 +61,11 @@ The theme emits semantic variables including `--gds-brand-primary`, `--gds-brand
 
 To override the locked ramps, pass 10-step tuples under `colorRamps`. The composer validates ramp length, hex format, token graph shape, and AA text/surface contrast.
 
-**Two separate radius scales, by design, not a bug to reconcile.** GDS's own shape axis
-(`GDS_DEFAULT_SHAPE_AXIS`, `--gds-radius-*`) is a different scale from `createBrandTheme`'s
-Mantine `theme.radius` override — Class USA's handoff specifies its own `theme.radius` steps
-independently of GDS's shape axis, and neither is derived from the other. The shape axis's 14
-semantic radius roles (`card`, `modal`, `chip`, etc.) fall back to one default step when a
-theme declares no per-role overrides, which Class USA currently doesn't — see the live,
-computed proof (how many of the 14 roles currently share a value) on the reference site's
-Foundations → Shape & Elevation page.
+**One radius scale.** Class USA's handoff radius steps (8/12/16/24/pill) are its shape axis,
+`GDS_CLASS_USA_SHAPE_AXIS`, emitted as `--gds-radius-*`. Mantine's `theme.radius` steps read those
+variables (#1069), so `radius="md"` and `--gds-radius-md` are the same value. How many of the 14
+radius roles the theme differentiates is computed live on the reference site's Foundations →
+Shape & Elevation page.
 
 **Design rule profile (issue #648).** `createBrandTheme`'s result now includes
 `designRuleProfile` — the 60-30-10 color-proportion classification, color-harmony

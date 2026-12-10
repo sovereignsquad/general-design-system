@@ -270,25 +270,6 @@
       ]
     },
     {
-      "token": "--gds-font-size-md",
-      "role": "font-size-md",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "demoed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-line-height-md",
       "role": "line-height-md",
       "declaredIn": [
@@ -1877,6 +1858,24 @@
       }
     },
     {
+      "token": "--gds-radius-xs",
+      "role": "radius-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-radius-pill",
       "role": "radius-pill",
       "declaredIn": [
@@ -2736,6 +2735,23 @@
       ]
     },
     {
+      "token": "--gds-font-size-md",
+      "role": "font-size-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-weight-medium",
       "role": "weight-medium",
       "declaredIn": [
@@ -3100,22 +3116,6 @@
       "useCase": false,
       "gaps": [
         "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-radius-xs",
-      "role": "radius-xs",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "variationsShown",
         "useCase"
       ]
     },

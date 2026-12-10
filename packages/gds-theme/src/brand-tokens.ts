@@ -17,7 +17,6 @@ import {
   emitCssVariables,
   emitGoldAthleteCssVariables,
   classUsaDefaultColorRamps,
-  GDS_CLASS_USA_SHAPE_AXIS,
   goldAthleteDefaultColorRamps,
   type BrandColorRamp,
   type BrandSemanticRole,
@@ -677,15 +676,6 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
       classUsaTrust: ramps.trust as unknown as MantineColorsTuple,
       classUsaCream: ramps.cream as unknown as MantineColorsTuple,
       classUsaSlate: ramps.slate as unknown as MantineColorsTuple,
-    },
-    // The handoff's radius scale, from the lane's shape axis so the Mantine steps and the
-    // --gds-radius-* tokens cannot disagree.
-    radius: {
-      xs: GDS_CLASS_USA_SHAPE_AXIS.scale.xs,
-      sm: GDS_CLASS_USA_SHAPE_AXIS.scale.sm,
-      md: GDS_CLASS_USA_SHAPE_AXIS.scale.md,
-      lg: GDS_CLASS_USA_SHAPE_AXIS.scale.lg,
-      xl: GDS_CLASS_USA_SHAPE_AXIS.scale.xl,
     },
     defaultRadius: 'md',
     black: tokens['brand.primaryPressed'].light,
