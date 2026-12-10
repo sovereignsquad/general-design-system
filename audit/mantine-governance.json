@@ -1,11 +1,11 @@
 {
   "consumed": 95,
-  "governed": 15,
+  "governed": 16,
   "delegated": 7,
   "dynamic": 1,
   "laneGoverned": 8,
-  "ungovernedCount": 72,
-  "budget": 72,
+  "ungovernedCount": 71,
+  "budget": 71,
   "rows": [
     {
       "variable": "--mantine-",
@@ -202,7 +202,8 @@
         "packages/gds-core/src/PublicShell.tsx",
         "packages/gds-core/src/QuickStartCard.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/StyleUtilities.tsx"
+        "packages/gds-core/src/StyleUtilities.tsx",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -739,15 +740,16 @@
       "variable": "--mantine-font-family",
       "classification": "governed",
       "declaredIn": "gdsTheme.fontFamily",
-      "value": "Inter, system-ui, Avenir, Helvetica, Arial, sans-serif",
+      "value": "var(--gds-font-family-body, Inter, system-ui, Avenir, Helvet",
       "files": [
         "packages/gds-core/src/GdsGeneratedAvatar.tsx"
       ]
     },
     {
       "variable": "--mantine-font-family-monospace",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.fontFamilyMonospace from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.fontFamilyMonospace",
+      "value": "var(--gds-font-family-mono, ui-monospace, SFMono-Regular, Me",
       "files": [
         "packages/gds-core/src/StyleUtilities.tsx"
       ]

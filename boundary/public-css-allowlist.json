@@ -1,5 +1,8 @@
 {
   "packages/gds-theme/styles.css": [
+    ".mantine-Accordion-item",
+    ".mantine-Accordion-label",
+    ".mantine-Accordion-root",
     ".mantine-ActionIcon-root",
     ".mantine-Anchor-root",
     ".mantine-AppShell-footer",
@@ -8,6 +11,7 @@
     ".mantine-AppShell-navbar",
     ".mantine-Autocomplete-dropdown",
     ".mantine-Badge-root",
+    ".mantine-Button-label",
     ".mantine-Button-root",
     ".mantine-Checkbox-input",
     ".mantine-Checkbox-label",
