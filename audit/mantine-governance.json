@@ -1,12 +1,20 @@
 {
   "consumed": 95,
-  "governed": 5,
+  "governed": 15,
   "delegated": 7,
-  "dynamic": 2,
-  "laneGoverned": 12,
-  "ungovernedCount": 81,
-  "budget": 81,
+  "dynamic": 1,
+  "laneGoverned": 8,
+  "ungovernedCount": 72,
+  "budget": 72,
   "rows": [
+    {
+      "variable": "--mantine-",
+      "classification": "ungoverned",
+      "why": "no GDS theme field maps to this variable",
+      "files": [
+        "packages/gds-theme/src/theme.ts"
+      ]
+    },
     {
       "variable": "--mantine-color-",
       "classification": "dynamic",
@@ -746,8 +754,9 @@
     },
     {
       "variable": "--mantine-font-size-sm",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.fontSizes.sm from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.fontSizes.sm",
+      "value": "var(--gds-font-size-sm)",
       "files": [
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
         "packages/gds-theme/src/theme.ts"
@@ -790,20 +799,10 @@
       ]
     },
     {
-      "variable": "--mantine-radius-",
-      "classification": "dynamic",
-      "reason": "Constructed at runtime in GdsGeneratedThumbnail.tsx from a radius prop; the reachable step set is not statically knowable, exactly as the --mantine-color- case below.",
-      "files": [
-        "packages/gds-theme/src/theme.ts"
-      ]
-    },
-    {
       "variable": "--mantine-radius-lg",
-      "classification": "lane-governed",
-      "lanes": [
-        "classUsaThemePreset"
-      ],
-      "why": "governed by classUsaThemePreset but not by the default gdsTheme; renders Mantine's default under every other lane",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.radius.lg",
+      "value": "var(--gds-radius-lg)",
       "files": [
         "packages/gds-core/src/PublicShell.tsx",
         "packages/gds-core/src/ReferenceThemeExplorer.tsx",
@@ -814,11 +813,9 @@
     },
     {
       "variable": "--mantine-radius-md",
-      "classification": "lane-governed",
-      "lanes": [
-        "classUsaThemePreset"
-      ],
-      "why": "governed by classUsaThemePreset but not by the default gdsTheme; renders Mantine's default under every other lane",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.radius.md",
+      "value": "var(--gds-radius-md)",
       "files": [
         "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/GdsGeneratedHero.tsx",
@@ -831,11 +828,9 @@
     },
     {
       "variable": "--mantine-radius-sm",
-      "classification": "lane-governed",
-      "lanes": [
-        "classUsaThemePreset"
-      ],
-      "why": "governed by classUsaThemePreset but not by the default gdsTheme; renders Mantine's default under every other lane",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.radius.sm",
+      "value": "var(--gds-radius-sm)",
       "files": [
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
@@ -845,11 +840,9 @@
     },
     {
       "variable": "--mantine-radius-xl",
-      "classification": "lane-governed",
-      "lanes": [
-        "classUsaThemePreset"
-      ],
-      "why": "governed by classUsaThemePreset but not by the default gdsTheme; renders Mantine's default under every other lane",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.radius.xl",
+      "value": "var(--gds-radius-xl)",
       "files": [
         "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/ReferenceThemeExplorer.tsx",
@@ -905,8 +898,9 @@
     },
     {
       "variable": "--mantine-spacing-lg",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.spacing.lg from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.spacing.lg",
+      "value": "var(--gds-space-lg)",
       "files": [
         "packages/gds-admin/src/EditorScaffold.tsx",
         "packages/gds-core/src/EditorialHero.tsx",
@@ -918,8 +912,9 @@
     },
     {
       "variable": "--mantine-spacing-md",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.spacing.md from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.spacing.md",
+      "value": "var(--gds-space-md)",
       "files": [
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/HeroSearchPanel.client.tsx",
@@ -931,8 +926,9 @@
     },
     {
       "variable": "--mantine-spacing-sm",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.spacing.sm from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.spacing.sm",
+      "value": "var(--gds-space-sm)",
       "files": [
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
@@ -943,8 +939,9 @@
     },
     {
       "variable": "--mantine-spacing-xl",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.spacing.xl from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.spacing.xl",
+      "value": "var(--gds-space-xl)",
       "files": [
         "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
@@ -955,8 +952,9 @@
     },
     {
       "variable": "--mantine-spacing-xs",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.spacing.xs from Mantine's default",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.spacing.xs",
+      "value": "var(--gds-space-xs)",
       "files": [
         "packages/gds-core/src/DocsShell.tsx",
         "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
