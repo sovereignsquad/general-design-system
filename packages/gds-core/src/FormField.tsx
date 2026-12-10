@@ -23,7 +23,7 @@ export interface FormFieldProps {
 export function FormField({ label, description, error, children }: FormFieldProps) {
   return (
     <Box component="label">
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         {typeof label === 'string' ? (
           <Text size="xs" fw={600} c="dimmed">
             {label}

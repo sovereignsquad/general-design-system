@@ -149,7 +149,7 @@ export function CreatorThemeDiagnostics({ issues }: { issues: CreatorCssValidati
   }
 
   return (
-    <Stack gap="xs">
+    <Stack gap="stack-gap-xtight">
       {issues.map((issue, index) => (
         <Alert key={`${issue.code}-${index}`} color={issue.severity === 'error' ? 'red' : 'yellow'} title={issue.code}>
           <Text size="sm">{issue.message}</Text>

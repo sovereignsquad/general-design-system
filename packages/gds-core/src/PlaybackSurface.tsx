@@ -75,7 +75,7 @@ export function PlaybackSurface({
     );
   } else {
     content = (
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         {media}
         {overlays}
       </Stack>
@@ -83,11 +83,11 @@ export function PlaybackSurface({
   }
 
   return (
-    <Paper withBorder radius="xl" p="lg" data-playback-mode={mode}>
-      <Stack gap="md">
+    <Paper withBorder radius="xl" p="card-padding-loose" data-playback-mode={mode}>
+      <Stack gap="stack-gap">
         {(title || statusMessage || controls) ? (
-          <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
-            <Stack gap={4}>
+          <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
+            <Stack gap="text-gap-tight">
               {title ? <GdsTitle order={3}>{title}</GdsTitle> : null}
               {statusMessage ? (
                 <Text size="sm" c="dimmed">
@@ -95,7 +95,7 @@ export function PlaybackSurface({
                 </Text>
               ) : null}
             </Stack>
-            <Group gap="sm" align="center" wrap="wrap">
+            <Group gap="inline-gap-tight" align="center" wrap="wrap">
               <Badge variant="light" color={tone.color}>
                 {tone.label}
               </Badge>

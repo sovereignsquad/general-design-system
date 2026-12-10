@@ -62,7 +62,7 @@ export function ReferenceSiteShell({
       headerContext={headerContext}
       showThemeToggle={false}
       headerActions={(
-        <Group gap="sm" wrap="nowrap">
+        <Group gap="inline-gap-tight" wrap="nowrap">
           <Menu position="bottom-end" withArrow>
             <Menu.Target>
               {/* Icon-only on phones so the brand keeps its width; the name stays the locale. */}
@@ -88,7 +88,7 @@ export function ReferenceSiteShell({
         </Group>
       )}
     >
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         {localizationNotice ? (
           typeof localizationNotice === 'string' ? (
             <AccentPanel tone="amber" variant="soft-outline" title="Localization status" badge={activeLocale?.label ?? locale}>

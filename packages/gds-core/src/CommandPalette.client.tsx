@@ -117,7 +117,7 @@ export function CommandPalette({ opened, onClose }: { opened: boolean; onClose: 
 
   return (
     <Modal opened={opened} onClose={onClose} title="Quick actions" centered>
-      <Stack gap="sm">
+      <Stack gap="stack-gap-tight">
         <TextInput
           aria-label="Command search"
           placeholder="Search commands"

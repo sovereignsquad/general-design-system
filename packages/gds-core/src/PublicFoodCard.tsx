@@ -114,7 +114,7 @@ function LoadingFoodCard({ mediaRatio, size, density, variant }: { mediaRatio: F
         <AspectRatio ratio={ratioMap[mediaRatio]}>
           <Skeleton radius="md" />
         </AspectRatio>
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <Skeleton height={20} radius="sm" width="72%" />
           <Skeleton height={14} radius="sm" width="96%" />
           <Skeleton height={14} radius="sm" width="78%" />
@@ -173,8 +173,8 @@ export function PublicFoodCard({
         {image ?? <FoodImageFallback mediaRatio={mediaRatio} seed={typeof name === 'string' ? name : 'gds-food'} label={typeof name === 'string' ? name : 'Dish'} />}
 
         {(markers.length > 0 || quantityHint) ? (
-          <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-            <Group gap="xs" wrap="wrap">
+          <Group justify="space-between" align="center" wrap="wrap" gap="inline-gap-xtight">
+            <Group gap="inline-gap-xtight" wrap="wrap">
               {markers.map((marker) => (
                 <Badge key={marker.id} variant="light" color={markerToneMap[marker.tone ?? 'default']}>
                   {marker.label}
@@ -189,8 +189,8 @@ export function PublicFoodCard({
           </Group>
         ) : null}
 
-        <Group justify="space-between" align="flex-start" gap="sm" wrap="nowrap">
-          <Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
+        <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="nowrap">
+          <Stack gap="text-gap-tight" style={{ minWidth: 0, flex: 1 }}>
             <GdsTitle order={contract.titleOrder} lineClamp={2}>
               {title}
             </GdsTitle>
@@ -205,8 +205,8 @@ export function PublicFoodCard({
           </Badge>
         </Group>
 
-        <Group justify="space-between" align="flex-end" gap="sm" wrap="nowrap">
-          <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
+        <Group justify="space-between" align="flex-end" gap="inline-gap-tight" wrap="nowrap">
+          <Stack gap="text-gap-xtight" style={{ minWidth: 0, flex: 1 }}>
             {price ? (
               <Text fw={800} size={contract.size === 'xs' || contract.size === 'sm' ? 'md' : 'lg'}>
                 {price}
@@ -227,9 +227,9 @@ export function PublicFoodCard({
         </Group>
 
         {(pickupNote || freshnessNote || metadata.length > 0) ? (
-          <Stack gap={6}>
+          <Stack gap="text-gap">
             {pickupNote ? (
-              <Group justify="space-between" align="flex-start" gap="sm">
+              <Group justify="space-between" align="flex-start" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   Pickup
                 </Text>
@@ -239,7 +239,7 @@ export function PublicFoodCard({
               </Group>
             ) : null}
             {freshnessNote ? (
-              <Group justify="space-between" align="flex-start" gap="sm">
+              <Group justify="space-between" align="flex-start" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   Freshness
                 </Text>
@@ -249,8 +249,8 @@ export function PublicFoodCard({
               </Group>
             ) : null}
             {metadata.map((item) => (
-              <Group key={item.id} justify="space-between" align="flex-start" gap="sm">
-                <Group gap="xs" wrap="nowrap">
+              <Group key={item.id} justify="space-between" align="flex-start" gap="inline-gap-tight">
+                <Group gap="inline-gap-xtight" wrap="nowrap">
                   {item.icon}
                   <Text size="sm" c="dimmed">
                     {item.label}

@@ -19,13 +19,13 @@ export interface StatsStripProps {
 /** Responsive 1/2/3-column grid of stat cards, each showing a label, value, and optional signed delta. */
 export function StatsStrip({ stats }: StatsStripProps) {
   const items = stats.map((stat, index) => (
-    <Paper key={index} p="lg" withBorder radius="md">
-      <Group justify="space-between" align="flex-end" gap="xs">
+    <Paper key={index} p="card-padding-loose" withBorder radius="md">
+      <Group justify="space-between" align="flex-end" gap="inline-gap-xtight">
         <Box>
           <Text c="dimmed" tt="uppercase" fw={700} size="xs">
             {stat.label}
           </Text>
-          <Text fw={700} size="xl" mt="sm">
+          <Text fw={700} size="xl" mt="section-gap-tight">
             {stat.value}
           </Text>
         </Box>
@@ -45,7 +45,7 @@ export function StatsStrip({ stats }: StatsStripProps) {
   ));
 
   return (
-    <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+    <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="grid-gap">
       {items}
     </SimpleGrid>
   );

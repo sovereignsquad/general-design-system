@@ -89,10 +89,10 @@ export function MapPanel({
   }
 
   return (
-    <Paper withBorder radius="xl" p="lg">
-      <Stack gap="md">
-        <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
-          <Stack gap={4}>
+    <Paper withBorder radius="xl" p="card-padding-loose">
+      <Stack gap="stack-gap">
+        <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
+          <Stack gap="text-gap-tight">
             <GdsTitle order={3}>{title}</GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed">

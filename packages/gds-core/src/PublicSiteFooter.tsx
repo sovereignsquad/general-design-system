@@ -11,10 +11,10 @@ export interface PublicSiteFooterProps {
 /** Minimal public `<footer>` with a primary content line and an optional dimmed meta line. */
 export function PublicSiteFooter({ children, meta }: PublicSiteFooterProps) {
   return (
-    <Stack component="footer" gap="xs">
+    <Stack component="footer" gap="stack-gap-xtight">
       {children ? <Text size="sm">{children}</Text> : null}
       {meta ? (
-        <Group gap="sm">
+        <Group gap="inline-gap-tight">
           <Text size="xs" c="dimmed">
             {meta}
           </Text>

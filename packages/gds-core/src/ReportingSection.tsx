@@ -75,10 +75,10 @@ export function ReportingSection({
   }
 
   return (
-    <Paper withBorder radius="xl" p="lg">
-      <Stack gap="lg">
-        <Group justify="space-between" align="flex-start" gap="md">
-          <Stack gap={4}>
+    <Paper withBorder radius="xl" p="card-padding-loose">
+      <Stack gap="stack-gap-loose">
+        <Group justify="space-between" align="flex-start" gap="inline-gap">
+          <Stack gap="text-gap-tight">
             <GdsTitle order={3}>{title}</GdsTitle>
             {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           </Stack>

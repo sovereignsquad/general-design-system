@@ -18,7 +18,7 @@ const roleVarName = (role: BrandSemanticRole) => `--gds-${role.replace('.', '-')
 
 function Swatch({ value, label }: { value: string | undefined; label: string }) {
   return (
-    <Stack gap={2} align="center">
+    <Stack gap="text-gap-xtight" align="center">
       <Box
         style={{
           width: 40,
@@ -42,14 +42,14 @@ function RoleGroup({ title, description, roles, light, dark }: {
   dark: Record<string, string>;
 }) {
   return (
-    <Stack gap="2xs">
+    <Stack gap="text-gap-tight">
       <Text fw={700}>{title}</Text>
       <Text size="sm">{description}</Text>
-      <Group gap="sm" wrap="wrap">
+      <Group gap="inline-gap-tight" wrap="wrap">
         {roles.map((role) => (
-          <Stack key={role} gap={4} align="center" miw={96} data-gds-color-role={role}>
+          <Stack key={role} gap="text-gap-tight" align="center" miw={96} data-gds-color-role={role}>
             <Text size="xs" fw={600}>{role}</Text>
-            <Group gap="xs" wrap="nowrap" align="flex-start">
+            <Group gap="inline-gap-xtight" wrap="nowrap" align="flex-start">
               <Swatch value={light[roleVarName(role)]} label="Light" />
               <Swatch value={dark[roleVarName(role)]} label="Dark" />
             </Group>
@@ -74,8 +74,8 @@ export function GdsColorSystemReference() {
   const presetPrimary = resolveGdsVibeTheme('default').primary;
 
   return (
-    <Stack gap="md" data-gds-color-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-color-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Semantic roles — the 60-30-10 classification</Text>
         <Text size="sm">
           Every BrandSemanticRole belongs to exactly one class, enforced at module load so a
@@ -106,7 +106,7 @@ export function GdsColorSystemReference() {
         dark={dark}
       />
 
-      <Stack gap="2xs" data-gds-color-primary-explainer="">
+      <Stack gap="text-gap-tight" data-gds-color-primary-explainer="">
         <Text fw={700}>Two different "primary" colours</Text>
         <Text size="sm">
           The preset primary ({presetPrimary} in the default preset, shown as Primary in the Theme
@@ -117,7 +117,7 @@ export function GdsColorSystemReference() {
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The accent axis — governed names, shades, and modes</Text>
         <Text size="sm">
           A theme supplies one ramp per accent name; every shade and mode below is derived from
@@ -129,9 +129,9 @@ export function GdsColorSystemReference() {
           three wrapped mode-reason sentences. This isn't tabular data (two heterogeneous rows),
           so a plain Stack of labeled rows sidesteps the column-width problem entirely.
         */}
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <Text size="sm"><Text component="span" fw={600}>Accent names</Text>: {GDS_ACCENT_NAMES.join(', ')}</Text>
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             {GDS_ACCENT_MODES.map((mode) => (
               <Text key={mode} size="sm">
                 <Text component="span" fw={600}>{mode}</Text> — {GDS_ACCENT_MODE_ENFORCEMENT[mode].enforced ? 'enforced' : 'measured only'}: {GDS_ACCENT_MODE_ENFORCEMENT[mode].reason}
@@ -141,7 +141,7 @@ export function GdsColorSystemReference() {
         </Stack>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>{`Live contrast matrix — default preset, ${colorScheme} scheme`}</Text>
         <Text size="sm">
           Every accent x shade x mode combination, with its measured ratio and required

@@ -1,6 +1,8 @@
 {
-  "declarationsScanned": 94,
+  "declarationsScanned": 95,
   "adopted": 29,
+  "jsxSpacingProps": 829,
+  "jsxPropsOnRoles": 817,
   "allowlisted": 0,
   "violationCount": 0,
   "allowed": [],

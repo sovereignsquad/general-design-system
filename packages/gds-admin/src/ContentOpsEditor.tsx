@@ -35,12 +35,12 @@ export function ContentOpsEditor({
   settings,
 }: ContentOpsEditorProps) {
   return (
-    <Stack gap="lg">
+    <Stack gap="stack-gap-loose">
       {header}
       {status}
       <EditorScaffold
         context={context}
-        form={<Stack gap="lg">{sections}</Stack>}
+        form={<Stack gap="stack-gap-loose">{sections}</Stack>}
         preview={preview}
         settings={settings}
         footer={actionBar}

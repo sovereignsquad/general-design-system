@@ -17,15 +17,15 @@ export interface FormSectionProps {
 /** Titled form section: a heading, optional description, a stacked field group, and an optional trailing divider. */
 export function FormSection({ title, description, children, withDivider = true }: FormSectionProps) {
   return (
-    <Box mb="xl">
-      <Box mb="md">
+    <Box mb="section-gap-xloose">
+      <Box mb="section-gap">
         <GdsTitle order={4}>{title}</GdsTitle>
         {description && <Text c="dimmed" size="sm">{description}</Text>}
       </Box>
-      <Stack gap="md">
+      <Stack gap="form-row-gap">
         {children}
       </Stack>
-      {withDivider && <Divider my="xl" />}
+      {withDivider && <Divider my="section-gap-xloose" />}
     </Box>
   );
 }

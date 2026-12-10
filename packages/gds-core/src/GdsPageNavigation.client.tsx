@@ -91,7 +91,7 @@ export function GdsPageContents({ items, label, collapsible = true }: GdsPageCon
   if (!items && sections.length < 2) return <nav ref={ref} aria-label={name} hidden />;
 
   const list = (
-    <Stack component="ul" gap="xs" m={0} pl={collapsible ? 'md' : 0} style={collapsible ? undefined : { listStyle: 'none' }}>
+    <Stack component="ul" gap="stack-gap-xtight" m={0} pl={collapsible ? 'panel-padding' : 0} style={collapsible ? undefined : { listStyle: 'none' }}>
       {sections.map((section) => (
         <li key={section.id}>
           <GdsInlineLink href={`#${section.id}`}>{section.label}</GdsInlineLink>
@@ -110,7 +110,7 @@ export function GdsPageContents({ items, label, collapsible = true }: GdsPageCon
           {list}
         </details>
       ) : (
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <Text fw={600}>{name}</Text>
           {list}
         </Stack>

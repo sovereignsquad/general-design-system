@@ -57,7 +57,7 @@ export function MediaCard({
       </Card.Section>
       <Stack gap={contract.gap} mt={contract.gap}>
         <Group justify="space-between" align="flex-start">
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
             {description ? (
               <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
@@ -69,7 +69,7 @@ export function MediaCard({
         </Group>
 
         {actions.length ? (
-          <Group justify="flex-end" gap="xs">
+          <Group justify="flex-end" gap="inline-gap-xtight">
             {actions.map((action) => (
               <ActionIcon key={action.label} variant="light" aria-label={action.label} onClick={action.onClick}>
                 <EyeIcon size="1rem" />

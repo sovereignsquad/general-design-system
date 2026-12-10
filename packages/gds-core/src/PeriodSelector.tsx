@@ -53,7 +53,7 @@ export function PeriodSelector({
 
   return (
     <FormField label={label} description={description} error={error}>
-      <Stack gap="sm">
+      <Stack gap="stack-gap-tight">
         <select
           aria-label={typeof label === 'string' ? label : 'Reporting period'}
           value={value}
@@ -67,7 +67,7 @@ export function PeriodSelector({
           ))}
         </select>
 
-        <Group gap="xs" wrap="wrap">
+        <Group gap="inline-gap-xtight" wrap="wrap">
           {timezone ? <Badge variant="outline" color="gray">Timezone: {timezone}</Badge> : null}
           {filtered ? <Badge variant="light" color="blue">Filtered</Badge> : null}
           {stale ? <Badge variant="light" color="orange">Stale data</Badge> : null}

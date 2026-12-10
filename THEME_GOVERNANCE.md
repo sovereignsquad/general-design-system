@@ -662,7 +662,7 @@ FOUNDATION.md's "no decorative shadow layering" policy governs cards and surface
 
 ## Density
 
-`GdsDensityProvider`/`useGdsDensity` (`@sovereignsquad/gds-core`) publish a global density-mode axis (`compact`/`comfortable`/`spacious`) that a product can set once at the app or section level, rather than relying only on each component's own scattered local density prop (`AdvancedDataTable`'s density state, `CardContracts`'s `density` prop). This is new and purely additive: existing components' own defaults and props are unchanged. New density-aware call sites should read `useGdsDensity()` (or use `useGdsCardContract()`, the density-aware wrapper around `resolveGdsCardContract`) as the extension pattern, falling back to the ambient value only when no explicit `density` prop is passed — an explicit prop always wins.
+`GdsDensityProvider`/`useGdsDensity` (`@sovereignsquad/gds-core`) publish a global density-mode axis (`compact`/`comfortable`/`spacious`) that a product can set once at the app or section level, rather than relying only on each component's own scattered local density prop (`AdvancedDataTable`'s density state, `CardContracts`'s `density` prop). The provider does not change spacing tokens; the axis `mode` does (see Space roles). New density-aware call sites should read `useGdsDensity()` (or use `useGdsCardContract()`, the density-aware wrapper around `resolveGdsCardContract`) as the extension pattern, falling back to the ambient value only when no explicit `density` prop is passed — an explicit prop always wins.
 
 ## Where each lane gets its axis tokens (issue #765)
 
@@ -682,7 +682,11 @@ The `:root` block is a plain `:root` rule, so the provider's and the preset runt
 
 Mantine's `xs`-`xl` steps for radius, spacing and font size are `var()` references to the axis
 variables: `theme.radius.md` is `var(--gds-radius-md)`, `theme.spacing.md` is
-`var(--gds-space-md)`, `theme.fontSizes.md` is `var(--gds-font-size-md)`. A preset that declares
+`var(--gds-space-md)`, `theme.fontSizes.md` is `var(--gds-font-size-md)`. `theme.spacing` also
+carries `none`, `3xs`, `2xs`, `2xl`, `3xl` and every space role (next sections), so
+`gap="2xs"` and `gap="stack-gap-tight"` resolve. Before #1078 it carried only `xs`-`xl`, and a
+prop naming any other key read an undefined `--mantine-spacing-*` variable and fell back to the
+component's own default (16px for `Stack` and `Group`). A preset that declares
 a shape, density or typography axis therefore changes what `radius="md"`, `p="md"`, `fz="md"` and
 every `var(--mantine-radius-md)` render, with no Mantine override of its own. The defaults in
 `styles.css` and in the default preset equal Mantine's own values, so the default lane renders
@@ -729,11 +733,74 @@ than Mantine's 30, 42 and 50px, matching the declared 32, 44 and 52px; `md` now 
 target floor. Tabler icons in button sections render at the theme's icon size, 1rem by default;
 pass `style` on the icon to size one differently.
 
+## Space roles (#1071)
+
+Spacing inside components is part of the density axis. A component names a space role and a
+tier for every gap, padding and margin (`gap="stack-gap-tight"`, `p="card-padding"`), never a
+step, so a theme can open up card padding without moving the gap between a title and its
+description.
+
+| Role | Where it applies |
+|---|---|
+| `card-padding` | inset of a `Card` or `Paper` |
+| `panel-padding` | inset of an unframed region, toolbar or row container |
+| `pill-padding` | block inset of a pill-shaped label |
+| `section-gap` | space between page sections, and the margin around a block |
+| `stack-gap` | space between stacked blocks inside one region |
+| `inline-gap` | space between items in a row |
+| `grid-gap` | gutter of a card or tile grid |
+| `form-row-gap` | space between the rows of a form |
+| `list-item-padding` | inset of a table cell or list item |
+| `page-gutter` | inline inset of page content from the viewport edge |
+| `text-gap` | space between tightly related elements: a title and its description, an icon and its label |
+
+Each role has seven tiers, tightest first: `2xtight`, `xtight`, `tight`, `default`, `loose`,
+`xloose`, `2xloose`. The name of the `default` tier is the role itself (`stack-gap`); the others
+append the tier (`stack-gap-tight`). `GDS_SPACE_ROLE_KEYS` lists all 77 names, and
+`gdsSpaceRoleKey(role, tier)` builds one. Each resolves to `--gds-space-<name>`, and
+`gdsTheme.spacing` names every one, so Mantine spacing props, Mantine style props and the
+`GdsStack`/`GdsInline`/`GdsGrid` layout primitives all accept them. Mantine style props
+(`p`, `px`, `py`, `m*`) drop the first hyphen of a key before looking it up, so
+`gdsTheme.spacing` also carries that spelling of every role key (`cardpadding-tight`), reading
+the same token; without it `p="card-padding"` renders 0px. `theme.test.ts` checks both
+spellings, and `verify:theme-geometry-runtime` measures a style-prop role (`panel-padding`,
+`pill-padding`) in every preset.
+
+Default tiers (`GDS_DEFAULT_SPACE_ROLES`), in px at the default scale:
+
+| Roles | `2xtight` | `xtight` | `tight` | `default` | `loose` | `xloose` | `2xloose` |
+|---|---|---|---|---|---|---|---|
+| `text-gap`, `pill-padding` | 0 | 2 | 4 | 6 | 8 | 10 | 12 |
+| `list-item-padding` | 4 | 6 | 8 | 10 | 12 | 16 | 20 |
+| `section-gap` | 4 | 10 | 12 | 16 | 20 | 32 | 64 |
+| every other role | 4 | 10 | 12 | 16 | 20 | 32 | 48 |
+
+A tier that defaults to a step reads that step's token, so it follows the theme's scale and the
+density factor. A theme moves a tier with `GdsDensityAxis.spaceRoles`, to a step or a CSS length:
+
+```ts
+axes: { density: { ...GDS_DEFAULT_DENSITY_AXIS, spaceRoles: { 'card-padding': { default: 'xl' }, 'inline-gap': { tight: '14px' } } } }
+```
+
+A length is scaled by the density factor too, so `compact` and `spacious` change every role.
+An unknown role, an unknown tier, or a value that is neither a step nor a length throws
+`GdsAxisError`.
+
+The defaults reproduce the steps the components named before, with one change: the `gap="2xs"`
+and `gap="4xs"` sites, which rendered 16px through an undefined variable (#1078), now render 4px. Literal pixel gaps (`gap={4}`, `gap={6}`) moved onto `text-gap` tiers of the
+same size and now follow the density factor. `resolveGdsCardContract` returns `padding` as a
+`card-padding` tier and `gap` as a `stack-gap` tier; `DetailProfileShell`'s `padding` prop takes
+`card-padding-tight`, `card-padding` or `card-padding-loose`.
+
+`npm run verify:density-token-adoption` fails a JSX spacing prop in a gds-core or gds-admin
+component that names a step, a number other than `0`, or a key `gdsTheme.spacing` does not
+declare. `0`, `none`, `auto` and props passed through from a caller are allowed.
+
 **Radius roles (#953).** `gdsTheme`'s Card, Paper, Button, TextInput, Badge, Chip, Modal and Drawer take their `radius` from the role tokens (`var(--gds-radius-card)` and so on). The `default` shape profile sets the roles to what the components rendered before: card and panel `lg`, badge `xl`, chip `pill`, drawer `none`, the rest `md`. A lane with its own radius scale declares it on its shape axis (`GDS_CLASS_USA_SHAPE_AXIS`); presets whose Mantine `defaultRadius` is not `md` carry it on the `modal` role (`high-contrast` `sm`, `ochre` `lg`). Components that set their own `radius` prop, and brand themes that override component defaults, are unaffected. `GdsShapeElevationSystemReference` states live how many of the 14 radius roles a theme differentiates.
 
 ## Declared versus rendered geometry (#1068)
 
-`GdsThemeGeometryReference` (Foundations, "Sizes and Shapes per Theme") renders real components in the active theme beside hidden probes that resolve the tokens the theme declares, and measures both: radius steps and the button, input and card radius roles; spacing steps; at every size step, the height, padding, label size, icon size and gap of `Button`, the height and label size of inputs, and the size of `ActionIcon`, `CloseButton`, `Checkbox`, `Radio`, `Switch`, `Chip`, `Badge`, `Pill` and the `SegmentedControl` label; text sizes; body and display font lanes. Each row states the declared value, the rendered value and whether they match, within 0.5px.
+`GdsThemeGeometryReference` (Foundations, "Sizes and Shapes per Theme") renders real components in the active theme beside hidden probes that resolve the tokens the theme declares, and measures both: radius steps and the button, input and card radius roles; spacing steps `3xs`-`3xl` and the `default` tier of every space role; at every size step, the height, padding, label size, icon size and gap of `Button`, the height and label size of inputs, and the size of `ActionIcon`, `CloseButton`, `Checkbox`, `Radio`, `Switch`, `Chip`, `Badge`, `Pill` and the `SegmentedControl` label; text sizes; body and display font lanes. Each row states the declared value, the rendered value and whether they match, within 0.5px.
 
 `npm run verify:theme-geometry-runtime` reads those rows on the built reference site for every preset, plus:
 

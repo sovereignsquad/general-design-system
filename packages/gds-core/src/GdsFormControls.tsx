@@ -214,9 +214,9 @@ export function GdsWizardStepper({
   }
 
   return (
-    <Stack gap="md" aria-label={ariaLabel}>
+    <Stack gap="form-row-gap" aria-label={ariaLabel}>
       <Progress value={progress} radius="xl" size="sm" aria-label={`${safeIndex + 1} of ${steps.length} steps complete`} />
-      <Group component="ol" gap="xs" wrap="nowrap" style={{ overflowX: 'auto', padding: 0, margin: 0 }}>
+      <Group component="ol" gap="inline-gap-xtight" wrap="nowrap" style={{ overflowX: 'auto', padding: 0, margin: 0 }}>
         {steps.map((step, index) => {
           const active = index === safeIndex;
           return (
@@ -234,12 +234,12 @@ export function GdsWizardStepper({
           );
         })}
       </Group>
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         <GdsTitle order={4}>{current.title}</GdsTitle>
         {current.description ? <Text size="sm" c="dimmed">{current.description}</Text> : null}
         {current.optional ? <Text size="xs" c="dimmed">Optional step</Text> : null}
       </Stack>
-      <Group justify="space-between" gap="sm">
+      <Group justify="space-between" gap="inline-gap-tight">
         <Button variant="default" onClick={onBack} disabled={loading || atFirst}>
           {backLabel}
         </Button>

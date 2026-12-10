@@ -39,21 +39,21 @@ export function DataToolbar({
   activeFilters = [],
 }: DataToolbarProps) {
   return (
-    <Stack gap="sm">
-      <Group justify="space-between" align="flex-start" gap="sm">
-        <Group flex={1} align="flex-start" gap="sm">
+    <Stack gap="stack-gap-tight">
+      <Group justify="space-between" align="flex-start" gap="inline-gap-tight">
+        <Group flex={1} align="flex-start" gap="inline-gap-tight">
           {searchSlot}
           {filterSlot}
           {sortSlot}
         </Group>
-        <Group gap="sm">
+        <Group gap="inline-gap-tight">
           {resetAction}
           {createAction}
         </Group>
       </Group>
 
       {activeFilters.length ? (
-        <Group gap="xs">
+        <Group gap="inline-gap-xtight">
           {activeFilters.map((filter) =>
             filter.onRemove ? (
               <GdsRemovableTag

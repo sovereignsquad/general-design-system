@@ -17,17 +17,17 @@ export interface InfoCardProps {
 /** Compact metric card pairing a labelled value with an optional description and themed icon. */
 export function InfoCard({ title, value, description, icon, color = 'blue' }: InfoCardProps) {
   return (
-    <Card p="xl">
+    <Card p="card-padding-xloose">
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         <Box>
           <Text tt="uppercase" fw={700} c="dimmed" size="xs">
             {title}
           </Text>
-          <Text fw={700} size="xl" mt="sm">
+          <Text fw={700} size="xl" mt="section-gap-tight">
             {value}
           </Text>
           {description && (
-            <Text c="dimmed" size="sm" mt="xs">
+            <Text c="dimmed" size="sm" mt="section-gap-xtight">
               {description}
             </Text>
           )}

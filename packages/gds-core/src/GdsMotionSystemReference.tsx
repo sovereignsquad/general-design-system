@@ -23,26 +23,26 @@ export function GdsMotionSystemReference() {
   const axis = GDS_DEFAULT_REACTION_AXIS;
 
   return (
-    <Stack gap="md" data-gds-motion-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-motion-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Durations and easings — the whole vocabulary</Text>
         <Text size="sm">
           Six durations and five easings; every transition in the system is composed from
           these. Nothing animates outside this table.
         </Text>
-        <Group gap="xs">
+        <Group gap="inline-gap-xtight">
           {Object.entries(gdsMotionDurations).map(([name, ms]) => (
             <Badge key={name} variant="light">{name} · {ms}ms</Badge>
           ))}
         </Group>
-        <Group gap="xs">
+        <Group gap="inline-gap-xtight">
           {Object.entries(gdsMotionEasings).map(([name, curve]) => (
             <Badge key={name} variant="outline">{name} · {curve}</Badge>
           ))}
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The seven presets, live</Text>
         <Text size="sm">
           A preset names an intent — overlay, drawer, command, list, feedback, skeleton,
@@ -53,7 +53,7 @@ export function GdsMotionSystemReference() {
             ? ' This visit has prefers-reduced-motion, so every specimen is showing its reduced form — that fallback being automatic is the feature.'
             : ''}
         </Text>
-        <Group gap="sm" align="stretch">
+        <Group gap="inline-gap-tight" align="stretch">
           {Object.values(gdsMotionPresets).map((preset) => (
             <UnstyledButton
               key={preset.id}
@@ -76,7 +76,7 @@ export function GdsMotionSystemReference() {
                 event.currentTarget.style.opacity = '0.85';
               }}
             >
-              <Stack gap={2}>
+              <Stack gap="text-gap-xtight">
                 <Text size="sm" fw={600}>{preset.id}</Text>
                 <Text size="xs" c="dimmed">{preset.duration} · {preset.easing}</Text>
                 <Text size="xs" c="dimmed">{preset.usage}</Text>
@@ -86,7 +86,7 @@ export function GdsMotionSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The reaction axis — micro-feedback on every control</Text>
         <Text size="sm">
           Hover, active, and pressed treatments plus the focus ring are an AXIS a theme

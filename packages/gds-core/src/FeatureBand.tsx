@@ -42,12 +42,12 @@ function FeatureBandSkeleton({
   variant = 'default',
 }: Pick<FeatureBandProps, 'columns' | 'bordered' | 'variant'>) {
   return (
-    <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="lg">
+    <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
       {Array.from({ length: columns }).map((_, index) => (
-        <Paper key={index} withBorder={bordered} radius="lg" p={variant === 'compact' ? 'md' : 'lg'}>
-          <Stack gap="md">
+        <Paper key={index} withBorder={bordered} radius="lg" p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
+          <Stack gap="stack-gap">
             <Skeleton height={variant === 'process' ? 28 : 42} width={variant === 'process' ? 72 : 42} radius="xl" />
-            <Stack gap="xs">
+            <Stack gap="stack-gap-xtight">
               <Skeleton height={20} width="75%" radius="md" />
               <Skeleton height={14} width="100%" radius="md" />
               <Skeleton height={14} width="82%" radius="md" />
@@ -87,17 +87,17 @@ export function FeatureBand({
 
   return (
     <Box component="section" aria-label={t('gds.featureBand.sectionLabel', 'Supporting features')}>
-      <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="lg">
+      <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
         {items.map((item, index) => (
-          <Paper key={item.id} withBorder={bordered} radius="lg" p={variant === 'compact' ? 'md' : 'lg'}>
-            <Stack gap="md">
+          <Paper key={item.id} withBorder={bordered} radius="lg" p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
+            <Stack gap="stack-gap">
               {variant === 'process' ? (
                 <Group>
                   <Text
                     fw={800}
                     size="sm"
-                    px="sm"
-                    py={6}
+                    px="panel-padding-tight"
+                    py="pill-padding"
                     style={{
                       borderRadius: 'var(--gds-radius-pill)',
                       background: 'var(--mantine-color-violet-light)',
@@ -121,7 +121,7 @@ export function FeatureBand({
                   </ThemeIcon>
                 </Group>
               )}
-              <Stack gap="xs">
+              <Stack gap="stack-gap-xtight">
                 <GdsTitle order={4}>{item.title}</GdsTitle>
                 {item.description ? <Text c="dimmed">{item.description}</Text> : null}
                 {item.meta ? (

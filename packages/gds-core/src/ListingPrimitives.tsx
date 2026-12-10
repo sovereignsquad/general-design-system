@@ -65,7 +65,7 @@ export function ActiveFilterChips({
   }
 
   return (
-    <Group gap="xs">
+    <Group gap="inline-gap-xtight">
       {filters.map((filter) =>
         filter.onRemove ? (
           <GdsRemovableTag
@@ -91,7 +91,7 @@ export function ResultSummary({
   description,
 }: ResultSummaryProps) {
   return (
-    <Stack gap={2}>
+    <Stack gap="text-gap-xtight">
       <Text size="sm" fw={600}>{resultCount} {noun}</Text>
       {description ? <Text size="xs" c="dimmed">{description}</Text> : null}
     </Stack>
@@ -139,7 +139,7 @@ export function BulkActionsBar({
       <Text size="sm" fw={600}>
         {selectedCount} selected
       </Text>
-      <Group gap="xs">
+      <Group gap="inline-gap-xtight">
         {actions}
         {clearAction ?? <Button variant="subtle" size="xs">Clear selection</Button>}
       </Group>

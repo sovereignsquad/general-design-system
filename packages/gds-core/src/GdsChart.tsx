@@ -92,8 +92,8 @@ function DefaultChartRenderer(context: GdsChartRendererContext) {
   const drawn = DRAWN_CHART_TYPES[type];
   if (drawn) return semanticRenderer(drawn, 'primary')(context);
   return (
-    <Paper withBorder radius="md" p="md" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
-      <Stack gap="sm">
+    <Paper withBorder radius="md" p="card-padding" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
+      <Stack gap="stack-gap-tight">
         <Group justify="space-between">
           <Text id={labelledBy} fw={700}>{title}</Text>
           <Badge variant="light">{type}</Badge>

@@ -24,8 +24,8 @@ export interface SemanticChartFrameProps {
  */
 export function SemanticChartFrame({ title, summary, children, labelledBy, describedBy }: SemanticChartFrameProps) {
   return (
-    <Paper withBorder radius="md" p="md" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
-      <Stack gap="sm">
+    <Paper withBorder radius="md" p="card-padding" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
+      <Stack gap="stack-gap-tight">
         <Text id={labelledBy} fw={700}>{title}</Text>
         <Text id={describedBy} size="sm" c="dimmed">{summary}</Text>
         {children}
@@ -41,9 +41,9 @@ function getMaxValue(data: GdsChartDatum[]) {
 function Bars({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: GdsSeriesTone }) {
   const max = getMaxValue(data);
   return (
-    <Stack gap="xs">
+    <Stack gap="stack-gap-xtight">
       {data.map((item) => (
-        <Group key={`${item.group ?? 'series'}-${item.label}`} gap="xs" wrap="nowrap">
+        <Group key={`${item.group ?? 'series'}-${item.label}`} gap="inline-gap-xtight" wrap="nowrap">
           <Text size="xs" miw={96}>{item.label}</Text>
           <Box h={12} bg={getGdsSeriesColor(tone)} style={{ width: `${Math.max(4, Math.abs(item.value ?? 0) / max * 100)}%`, borderRadius: 'var(--mantine-radius-sm)' }} />
           <Text size="xs" c="dimmed">{item.value ?? '-'}</Text>
@@ -77,7 +77,7 @@ function AxisLabels({ data }: { data: GdsChartDatum[] }) {
   if (data.length === 0) return null;
   const picks = data.length > 2 ? [data[0], data[Math.floor((data.length - 1) / 2)], data[data.length - 1]] : data;
   return (
-    <Group justify="space-between" gap="xs" wrap="nowrap" aria-hidden className="gds-chart-axis">
+    <Group justify="space-between" gap="inline-gap-xtight" wrap="nowrap" aria-hidden className="gds-chart-axis">
       {picks.map((item, index) => (
         <Text key={`${item.label}-${index}`} size="xs" className="gds-chart-axis-label" style={{ color: 'var(--gds-chart-axis-text)' }}>
           {item.label}
@@ -103,7 +103,7 @@ function SeriesLine({ points, color }: { points: string; color: string }) {
 
 function Line({ data, tone = 'primary', axisLabels = false }: { data: GdsChartDatum[]; tone?: GdsSeriesTone; axisLabels?: boolean }) {
   return (
-    <Stack gap={4}>
+    <Stack gap="text-gap-tight">
       <PlotSvg>
         <Gridlines />
         <SeriesLine points={plotPoints(data)} color={getGdsSeriesColor(tone)} />
@@ -120,7 +120,7 @@ function Area({ data, tone = 'primary', axisLabels = false }: { data: GdsChartDa
   const color = getGdsSeriesColor(tone);
 
   return (
-    <Stack gap={4}>
+    <Stack gap="text-gap-tight">
       <PlotSvg>
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -173,7 +173,7 @@ function Gauge({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: GdsSe
   const width = `${Math.min(100, (current / max) * 100)}%`;
 
   return (
-    <Stack gap="xs">
+    <Stack gap="stack-gap-xtight">
       <Box h={18} bg="var(--gds-bg-info-tag, var(--mantine-color-gray-1))" style={{ borderRadius: 'var(--mantine-radius-xl)', overflow: 'hidden' }}>
         <Box h="100%" bg={getGdsSeriesColor(tone)} style={{ width, borderRadius: 'var(--mantine-radius-xl)' }} />
       </Box>
@@ -196,7 +196,7 @@ function Heatmap({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: Gds
       {data.map((item) => (
         <Box
           key={`${item.group ?? 'row'}-${item.label}`}
-          p="xs"
+          p="panel-padding-xtight"
           style={{
             minHeight: 48,
             borderRadius: 'var(--mantine-radius-sm)',

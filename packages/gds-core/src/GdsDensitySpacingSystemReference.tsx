@@ -1,25 +1,28 @@
 import { Box, Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
-  GDS_SPACE_STEPS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
-  resolveGdsDensityTokens, formatGdsLengthPx,
+  GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
+  resolveGdsDensityTokens, formatGdsLengthPx, gdsSpaceRoleKey,
 } from '@sovereignsquad/gds-theme';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
-/** Reference for the density/spacing axis: spacing steps and control heights read from resolveGdsDensityTokens(). */
+/** Reference for the density/spacing axis: spacing steps, space roles and control heights read from resolveGdsDensityTokens(). */
 export function GdsDensitySpacingSystemReference() {
   const tokens = resolveGdsDensityTokens();
+  // A role tier reads a step token; show the step's length.
+  const resolve = (value: string) => tokens[/^var\((--gds-space-[a-z0-9]+)\)$/.exec(value)?.[1] ?? ''] ?? value;
 
   return (
-    <Stack gap="md" data-gds-density-spacing-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-density-spacing-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Spacing steps — the whole scale</Text>
         <Text size="sm">
-          Ten steps, none to 3xl; every margin, gap, and padding in the system is one of these.
-          Shown at the default comfortable density (factor 1), in px at a 16px root font size.
+          {GDS_SPACE_STEPS.length} steps, {GDS_SPACE_STEPS[0]} to {GDS_SPACE_STEPS[GDS_SPACE_STEPS.length - 1]}. Components do not name a step: they name a space role, below,
+          which the theme maps to a step or a length. Shown at the default comfortable density
+          (factor 1), in px at a 16px root font size.
         </Text>
-        <Group gap="sm" align="flex-end">
+        <Group gap="inline-gap-tight" align="flex-end">
           {GDS_SPACE_STEPS.map((step) => (
-            <Stack key={step} gap={4} align="center">
+            <Stack key={step} gap="text-gap-tight" align="center">
               <Box
                 style={{
                   width: tokens[`--gds-space-${step}`],
@@ -39,7 +42,37 @@ export function GdsDensitySpacingSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
+        <Text fw={700}>Space roles — where a component spends space</Text>
+        <Text size="sm">
+          Every gap, padding and margin in a component names one of these roles and a tier, such
+          as <Code>stack-gap-tight</Code>. A theme can move any tier, and the density mode scales
+          all of them. Default values, in px.
+        </Text>
+        <GdsTableScrollContainer>
+          <Table withTableBorder data-gds-space-roles="">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>Role</Table.Th>
+                {GDS_SPACE_TIERS.map((tier) => <Table.Th key={tier}>{tier}</Table.Th>)}
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {GDS_SPACE_ROLES.map((role) => (
+                <Table.Tr key={role}>
+                  <Table.Td><Code>{role}</Code></Table.Td>
+                  {GDS_SPACE_TIERS.map((tier) => {
+                    const value = tokens[`--gds-space-${gdsSpaceRoleKey(role, tier)}`];
+                    return <Table.Td key={tier} title={value}>{formatGdsLengthPx(resolve(value))}</Table.Td>;
+                  })}
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </GdsTableScrollContainer>
+      </Stack>
+
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Control heights — the accessibility floor holds</Text>
         <Text size="sm">
           Five control sizes. GDS holds a {GDS_MIN_TARGET_PX}px floor: the WCAG 2.5.5 Target

@@ -77,15 +77,15 @@ export function SectionPanel({
       data-gds-section-panel=""
       withBorder
       radius="lg"
-      p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+      p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
       style={{ background: toneBackgrounds[tone] }}
     >
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         {(eyebrow || title || description || action) ? (
           <>
-            <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
+            <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
               {(eyebrow || title || description) ? (
-                <Stack gap={4}>
+                <Stack gap="text-gap-tight">
                   {eyebrow ? (
                     <Text size="xs" fw={700} c="dimmed">
                       {eyebrow}

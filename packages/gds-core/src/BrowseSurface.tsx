@@ -114,11 +114,11 @@ export function BrowseSurface({
   }
 
   return (
-    <Stack gap="lg">
-      <Paper withBorder radius="xl" p="xl">
-        <Stack gap="lg">
-          <Group justify="space-between" align="flex-start" gap="md">
-            <Stack gap="xs" maw={760}>
+    <Stack gap="stack-gap-loose">
+      <Paper withBorder radius="xl" p="card-padding-xloose">
+        <Stack gap="stack-gap-loose">
+          <Group justify="space-between" align="flex-start" gap="inline-gap">
+            <Stack gap="stack-gap-xtight" maw={760}>
               {eyebrow ? (
                 <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: '0.18em' }}>
                   {eyebrow}
@@ -131,7 +131,7 @@ export function BrowseSurface({
                 </Text>
               ) : null}
             </Stack>
-            <Stack align="flex-end" gap="xs">
+            <Stack align="flex-end" gap="stack-gap-xtight">
               {typeof resultCount === 'number' ? (
                 <Badge size="lg" radius="xl" variant="light" color="violet">
                   {resultCount} {resultLabel}
@@ -142,11 +142,11 @@ export function BrowseSurface({
           </Group>
 
           {scopeOptions.length ? (
-            <Stack gap="xs">
+            <Stack gap="stack-gap-xtight">
               <Text size="sm" fw={600} c="dimmed">
                 {scopeLabel}
               </Text>
-              <Group gap="xs" wrap="wrap">
+              <Group gap="inline-gap-xtight" wrap="wrap">
                 {scopeOptions.map((option) => (
                   <Button
                     key={option.id}
@@ -164,7 +164,7 @@ export function BrowseSurface({
           ) : null}
 
           {locationControls ? (
-            <Stack gap="xs">
+            <Stack gap="stack-gap-xtight">
               <Text size="sm" fw={600} c="dimmed">
                 Location
               </Text>
@@ -173,7 +173,7 @@ export function BrowseSurface({
           ) : null}
 
           {toolbar || sortControl ? (
-            <SimpleGrid cols={{ base: 1, lg: sortControl ? 2 : 1 }} spacing="md">
+            <SimpleGrid cols={{ base: 1, lg: sortControl ? 2 : 1 }} spacing="grid-gap">
               {toolbar ? (
                 <DataToolbar
                   {...toolbar}
@@ -183,7 +183,7 @@ export function BrowseSurface({
                 <Box />
               )}
               {sortControl ? (
-                <Stack gap="xs" align="stretch">
+                <Stack gap="stack-gap-xtight" align="stretch">
                   <Text size="sm" fw={600} c="dimmed">
                     Sort
                   </Text>
@@ -194,7 +194,7 @@ export function BrowseSurface({
           ) : null}
 
           {mobileFilters ? (
-            <Stack hiddenFrom="lg" gap="xs">
+            <Stack hiddenFrom="lg" gap="stack-gap-xtight">
               <Text size="sm" fw={600} c="dimmed">
                 Filters
               </Text>
@@ -205,7 +205,7 @@ export function BrowseSurface({
           {filterDrawer ? <Box hiddenFrom="lg">{filterDrawer}</Box> : null}
 
           {activeFilters.length ? (
-            <Group gap="xs" wrap="wrap">
+            <Group gap="inline-gap-xtight" wrap="wrap">
               {activeFilters.map((filter) =>
                 filter.onRemove ? (
                   <GdsRemovableTag

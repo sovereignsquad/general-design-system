@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
+import { GDS_SPACE_ROLES, GDS_SPACE_STEPS } from '@sovereignsquad/gds-theme';
 import { GDS_THEME_GEOMETRY_CHECKS, GdsThemeGeometryReference } from './GdsThemeGeometryReference';
 
 describe('GdsThemeGeometryReference (#1068)', () => {
@@ -8,6 +9,12 @@ describe('GdsThemeGeometryReference (#1068)', () => {
     const ids = GDS_THEME_GEOMETRY_CHECKS.map((check) => check.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const check of GDS_THEME_GEOMETRY_CHECKS) expect(check.token).toMatch(/^--gds-/);
+  });
+
+  it('measures every spacing step except none and every space role (#1071, #1078)', () => {
+    const ids = new Set(GDS_THEME_GEOMETRY_CHECKS.map((check) => check.id));
+    for (const step of GDS_SPACE_STEPS.filter((s) => s !== 'none')) expect(ids).toContain(`space.step.${step}`);
+    for (const role of GDS_SPACE_ROLES) expect(ids).toContain(`space.role.${role}`);
   });
 
   it('renders one row per check with a component sample and a probe in the same cell', () => {

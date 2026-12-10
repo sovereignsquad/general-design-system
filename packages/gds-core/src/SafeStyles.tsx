@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 import { Box } from '@mantine/core';
 import type { BoxProps } from '@mantine/core';
 import type { GdsLayoutBreakpoint, GdsLayoutToken, GdsResponsiveValue } from './LayoutPrimitives';
+import type { GdsSpaceRoleKey } from '@sovereignsquad/gds-theme';
 
 /** CSS `object-fit` policy for governed media. */
 export type GdsMediaFit = 'cover' | 'contain' | 'fill' | 'scale-down';
@@ -136,7 +137,7 @@ const aspectRatioMap: Record<NonNullable<GdsSafeStyleProps['aspectRatio']>, CSSP
   portrait: '3 / 4',
 };
 
-const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0>, string> = {
+const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey>, string> = {
   none: '0',
   xs: 'var(--mantine-spacing-xs)',
   sm: 'var(--mantine-spacing-sm)',
@@ -149,7 +150,7 @@ const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0>, string> = {
 function spacing(value: GdsLayoutToken | undefined) {
   if (value === undefined) return undefined;
   if (value === 0) return '0';
-  return spacingTokenMap[value];
+  return value in spacingTokenMap ? spacingTokenMap[value as keyof typeof spacingTokenMap] : `var(--gds-space-${value})`;
 }
 
 function normalizeResponsiveValue<T>(value: GdsResponsiveValue<T> | undefined) {

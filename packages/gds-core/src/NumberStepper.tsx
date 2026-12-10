@@ -97,7 +97,7 @@ export function NumberStepper({
 
   return (
     <Group
-      gap="xs"
+      gap="inline-gap-xtight"
       wrap="nowrap"
       role="spinbutton"
       aria-label={ariaLabel}

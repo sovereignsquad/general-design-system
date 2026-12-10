@@ -119,10 +119,10 @@ export function MediaField({
       description={description}
       error={error}
     >
-      <Paper withBorder radius="xl" p="lg">
-        <Stack gap="md">
-          <Group justify="flex-end" align="center" gap="sm">
-            <Group gap="xs" justify="flex-end">
+      <Paper withBorder radius="xl" p="card-padding-loose">
+        <Stack gap="stack-gap">
+          <Group justify="flex-end" align="center" gap="inline-gap-tight">
+            <Group gap="inline-gap-xtight" justify="flex-end">
               <Badge variant="light" color={stateBadge.color}>
                 {stateBadge.label}
               </Badge>
@@ -133,7 +133,7 @@ export function MediaField({
           {preview ? preview : null}
 
           {typeof boundedProgress === 'number' ? (
-            <Stack gap={4}>
+            <Stack gap="text-gap-tight">
               <Progress value={boundedProgress} aria-label="Upload progress" />
               <Text size="xs" c="dimmed">
                 {boundedProgress}% complete
@@ -144,7 +144,7 @@ export function MediaField({
           {(uploadControl || urlInput) && !readonly ? (
             <>
               <Divider />
-              <Stack gap="sm" style={mode === 'split' ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' } : undefined}>
+              <Stack gap="stack-gap-tight" style={mode === 'split' ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' } : undefined}>
                 {uploadControl}
                 {urlInput}
               </Stack>
@@ -164,7 +164,7 @@ export function MediaField({
           ) : null}
 
           {(acceptedTypes || maxSize) ? (
-            <Group gap="xs" wrap="wrap">
+            <Group gap="inline-gap-xtight" wrap="wrap">
               {acceptedTypes ? <Badge variant="outline" color="gray">{acceptedTypes}</Badge> : null}
               {maxSize ? <Badge variant="outline" color="gray">{maxSize}</Badge> : null}
             </Group>
@@ -179,7 +179,7 @@ export function MediaField({
           {typeof error !== 'string' && error ? error : null}
 
           {(replaceAction || resolvedRemoveAction || resolvedResetAction || retryAction) ? (
-            <Group gap="sm">
+            <Group gap="inline-gap-tight">
               {replaceAction}
               {resolvedResetAction}
               {retryAction}

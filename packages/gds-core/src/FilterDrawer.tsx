@@ -50,7 +50,7 @@ export function FilterDrawer({
       size={mode === 'bottom-sheet' ? 'auto' : 'md'}
       radius={mode === 'bottom-sheet' ? 'xl' : undefined}
     >
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         {description ? (
           <Text size="sm" c="dimmed">
             {description}
@@ -58,8 +58,8 @@ export function FilterDrawer({
         ) : null}
         {children}
         {(resolvedPrimaryAction || resolvedSecondaryAction || closeAction) ? (
-          <Group justify="space-between" mt="md">
-            <Group gap="sm">
+          <Group justify="space-between" mt="section-gap">
+            <Group gap="inline-gap-tight">
               {closeAction}
               {resolvedSecondaryAction}
             </Group>

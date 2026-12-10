@@ -113,7 +113,7 @@ export function SelectionScroller<T extends string>({
         WebkitOverflowScrolling: 'touch',
       }}
     >
-      <Group gap="xs" wrap="nowrap" style={{ minWidth: 'max-content' }}>
+      <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 'max-content' }}>
         {children}
       </Group>
     </Box>

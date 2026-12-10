@@ -242,7 +242,7 @@ function ListingPickBadge({
 
   return (
     <Group
-      gap={4}
+      gap="text-gap-tight"
       wrap="nowrap"
       align="center"
       role="group"
@@ -413,7 +413,7 @@ export function ListingCard({
       }}
     >
       {mediaOverlay ? (
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {pickBadgeElement}
           {mediaOverlay}
         </Stack>
@@ -466,7 +466,7 @@ export function ListingCard({
   const contentItems = (
     <>
       {(featured || sponsoredDisclosure) ? (
-        <Group justify="space-between" gap="sm" wrap="wrap">
+        <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
           {featured ? (
             <Badge
               variant="light"
@@ -488,7 +488,7 @@ export function ListingCard({
         </Group>
       ) : null}
 
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         <GdsTitle order={contract.titleOrder} lineClamp={2}>
           {titleContent}
         </GdsTitle>
@@ -500,10 +500,10 @@ export function ListingCard({
       </Stack>
 
       {metadata.length ? (
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {metadata.map((item) => (
-            <Group key={item.id} justify="space-between" align="flex-start" gap="sm" wrap="nowrap">
-              <Group gap="xs" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
+            <Group key={item.id} justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="nowrap">
+              <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
                 {item.icon}
                 <Text size="sm" c={item.tone ? toneColorMap[item.tone] : 'dimmed'} lineClamp={1}>
                   {item.label}
@@ -520,7 +520,7 @@ export function ListingCard({
       ) : null}
 
       {reason ? (
-        <Stack gap={4} role="group" aria-label={reasonLabel}>
+        <Stack gap="text-gap-tight" role="group" aria-label={reasonLabel}>
           <Text size="xs" fw={700} tt="uppercase" c="dimmed">
             {reasonLabel}
           </Text>
@@ -528,8 +528,8 @@ export function ListingCard({
         </Stack>
       ) : null}
 
-      <Group justify="space-between" align="center" gap="sm" wrap="wrap">
-        <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
+      <Group justify="space-between" align="center" gap="inline-gap-tight" wrap="wrap">
+        <Stack gap="text-gap-xtight" style={{ minWidth: 0, flex: 1 }}>
           {price ? (
             <Text
               fw={700}
@@ -540,7 +540,7 @@ export function ListingCard({
             </Text>
           ) : null}
           {rating ? (
-            <Group gap={4} wrap="nowrap" aria-label={ratingLabel}>
+            <Group gap="text-gap-tight" wrap="nowrap" aria-label={ratingLabel}>
               <GdsIcons.Star
                 size="1rem"
                 stroke={1.75}
@@ -554,9 +554,9 @@ export function ListingCard({
           ) : null}
         </Stack>
 
-        {score ? <Group gap="xs" wrap="nowrap">{score}</Group> : null}
+        {score ? <Group gap="inline-gap-xtight" wrap="nowrap">{score}</Group> : null}
 
-        <Group gap="xs" wrap="nowrap" justify="flex-end" style={{ marginInlineStart: 'auto' }}>
+        <Group gap="inline-gap-xtight" wrap="nowrap" justify="flex-end" style={{ marginInlineStart: 'auto' }}>
           {resolvedSaveAction ? <ListingAffordance affordance={resolvedSaveAction} /> : null}
           {shareAction ? <ListingAffordance affordance={shareAction} /> : null}
           {resolvedActions ? null : primaryAction}
@@ -565,7 +565,7 @@ export function ListingCard({
       </Group>
 
       {resolvedActions ? (
-        <Group gap="sm" wrap="wrap" role="group" aria-label="Listing actions">
+        <Group gap="inline-gap-tight" wrap="wrap" role="group" aria-label="Listing actions">
           {resolvedActions.map((action, index) => (
             // eslint-disable-next-line react/no-array-index-key
             <span key={index}>{action}</span>

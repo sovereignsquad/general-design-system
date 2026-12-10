@@ -1,7 +1,7 @@
 // A theme's declared geometry is what renders. Checked in a browser against the built playground.
 //
 // For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
-// components (radius, spacing, the size of every control at every size step, text sizes, font lanes) against the tokens the
+// components (radius, spacing steps and space roles, the size of every control at every size step, text sizes, font lanes) against the tokens the
 // active theme declares. This gate reads those rows and adds the shell: header height and
 // sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width.
 //
@@ -41,7 +41,11 @@ const canaryLane = getGdsFontLanes().find((lane) => firstFamily(lane.body) !== f
 const CANARY_TOKENS = {
   '--gds-radius-xs': '3px', '--gds-radius-sm': '5px', '--gds-radius-md': '7px', '--gds-radius-lg': '11px', '--gds-radius-xl': '13px',
   '--gds-radius-button': '6px', '--gds-radius-input': '9px', '--gds-radius-card': '19px',
-  '--gds-space-xs': '7px', '--gds-space-sm': '9px', '--gds-space-md': '15px', '--gds-space-lg': '21px', '--gds-space-xl': '27px',
+  '--gds-space-3xs': '3px', '--gds-space-2xs': '5px', '--gds-space-xs': '7px', '--gds-space-sm': '9px', '--gds-space-md': '15px', '--gds-space-lg': '21px', '--gds-space-xl': '27px', '--gds-space-2xl': '41px', '--gds-space-3xl': '57px',
+  // Space roles get values off every step, so a component reading a step instead of its role fails.
+  '--gds-space-card-padding': '17px', '--gds-space-panel-padding': '19px', '--gds-space-pill-padding': '11px',
+  '--gds-space-section-gap': '23px', '--gds-space-stack-gap': '13px', '--gds-space-inline-gap': '29px', '--gds-space-grid-gap': '31px',
+  '--gds-space-form-row-gap': '25px', '--gds-space-list-item-padding': '14px', '--gds-space-page-gutter': '33px', '--gds-space-text-gap': '8px',
   '--gds-control-height-xs': '34px', '--gds-control-height-sm': '40px', '--gds-control-height-md': '48px', '--gds-control-height-lg': '56px', '--gds-control-height-xl': '64px',
   '--gds-control-padding-x-xs': '13px', '--gds-control-padding-x-sm': '17px', '--gds-control-padding-x-md': '21px', '--gds-control-padding-x-lg': '25px', '--gds-control-padding-x-xl': '31px',
   '--gds-control-font-size-xs': '12px', '--gds-control-font-size-sm': '14px', '--gds-control-font-size-md': '18px', '--gds-control-font-size-lg': '20px', '--gds-control-font-size-xl': '24px',

@@ -77,8 +77,8 @@ export function MediaPreviewCard({
   const suppressMediaArea = hideWhenNoMedia && mediaState === 'missing';
 
   return (
-    <Card withBorder radius="lg" padding="md">
-      <Stack gap="md">
+    <Card withBorder radius="lg" padding="card-padding">
+      <Stack gap="stack-gap">
         {suppressMediaArea ? null : (
           <AspectRatio ratio={aspectRatios[aspectRatio]}>
             {mediaState === 'ready' || mediaState === 'readonly' ? (
@@ -102,11 +102,11 @@ export function MediaPreviewCard({
           </AspectRatio>
         )}
         {caption ? <Text size="xs" c="dimmed">{caption}</Text> : null}
-        <Group justify="space-between" align="flex-start" gap="md">
-          <Stack gap={4}>
+        <Group justify="space-between" align="flex-start" gap="inline-gap">
+          <Stack gap="text-gap-tight">
             {typeof title === 'string' ? <GdsTitle order={4}>{title}</GdsTitle> : title}
             {metadata.length ? (
-              <Stack gap={2}>
+              <Stack gap="text-gap-xtight">
                 {metadata.map((item, index) => (
                   <Text key={index} size="xs" c="dimmed">
                     <Text span fw={600}>{item.label}: </Text>

@@ -274,7 +274,7 @@ export function GdsAssetManager({
   const accept = useMemo(() => policy?.acceptedTypes?.join(',') ?? undefined, [policy]);
 
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       <UploadDropzone
         title={title}
         description={description}
@@ -288,7 +288,7 @@ export function GdsAssetManager({
       />
       {!queue.items.length ? <StateBlock variant="empty" title="No assets selected" description="Choose files to start the governed upload queue." compact /> : null}
       {queue.items.map((item) => (
-        <Stack key={item.id} gap="xs">
+        <Stack key={item.id} gap="stack-gap-xtight">
           {item.asset ? <GdsAssetPreviewCard asset={{ ...item.asset, displayMode }} /> : <StateBlock variant={item.status === 'failed' ? 'error' : 'loading'} title={item.fileName} description={item.error ?? `${item.status} ${item.progress}%`} compact />}
           {item.status === 'failed' ? <Button onClick={() => { void queue.retry(item.id); }}>Retry upload</Button> : null}
           {item.asset ? (

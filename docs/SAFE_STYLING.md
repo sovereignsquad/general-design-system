@@ -117,9 +117,9 @@ This table is not generated. Each row names the declaration it describes; where 
 
 | Prop family | Accepted step names | Resolves to | Follows a density-axis mode | Declared in |
 |---|---|---|---|---|
-| Mantine style props `m*` and `p*` (`p`, `px`, `py`, `mt`, …) | The keys of `gdsTheme.spacing`: `xs`, `sm`, `md`, `lg`, `xl` | `var(--mantine-spacing-<step>)`. Any other string is passed through as the CSS value, so `py="2xl"` produces the invalid value `2xl`. A number becomes a literal `rem` length. | Yes. Each step is `var(--gds-space-<step>)`, which the preset's density axis sets (#1069). | `packages/gds-theme/src/theme.ts` (`spacing`) |
-| Mantine component `gap` and `spacing` (`Stack`, `Group`, `SimpleGrid`, …) | Same keys | `var(--mantine-spacing-<step>)`. Another name, such as `gap="2xl"`, produces `var(--mantine-spacing-2xl)`, which no GDS or Mantine stylesheet declares, so no gap is applied. | No | `packages/gds-theme/src/theme.ts` (`spacing`) |
-| GDS layout primitives `gap`, `padding`, `margin`, `bleed`; `safeStyle.inset` | `GdsLayoutToken`: `0`, `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` | `xs`–`xl`: `var(--mantine-spacing-<step>)`. `2xl`: `calc(var(--mantine-spacing-xl) * 1.5)`, declared by the layout primitives themselves, separately from the density-axis `2xl`. `3xl` is not accepted. | No | `GdsLayoutToken` in `packages/gds-core/src/LayoutPrimitives.tsx`; spacing maps in `LayoutPrimitives.tsx` and `SafeStyles.tsx` |
+| Mantine style props `m*` and `p*` (`p`, `px`, `py`, `mt`, …) | The keys of `gdsTheme.spacing`: every space role name (`GDS_SPACE_ROLE_KEYS`, such as `stack-gap-tight`) and every density step, `none` and `3xs`–`3xl` | `var(--mantine-spacing-<key>)`, which is `var(--gds-space-<key>)`. Any other string is passed through as the CSS value. A number becomes a literal `rem` length. | Yes: every key reads the density axis (#1069, #1071) | `packages/gds-theme/src/theme.ts` (`GDS_MANTINE_SPACING`) |
+| Mantine component `gap` and `spacing` (`Stack`, `Group`, `SimpleGrid`, `Card` `padding`, `Table` `verticalSpacing`, …) | Same keys | `var(--mantine-spacing-<key>)`. Another name produces an undeclared variable and the component's own default applies (16px for `Stack` and `Group`, #1078). | Yes | `packages/gds-theme/src/theme.ts` (`GDS_MANTINE_SPACING`) |
+| GDS layout primitives `gap`, `padding`, `margin`, `bleed`; `safeStyle.inset` | `GdsLayoutToken`: `0`, `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and every space role name | Role names: `var(--gds-space-<name>)`. `xs`–`xl`: `var(--mantine-spacing-<step>)`. `2xl`: `calc(var(--mantine-spacing-xl) * 1.5)`, declared by the layout primitives themselves. `3xl` is not accepted. | Role names and `xs`–`xl` | `GdsLayoutToken` in `packages/gds-core/src/LayoutPrimitives.tsx`; spacing maps in `LayoutPrimitives.tsx` and `SafeStyles.tsx` |
 | GDS layout widths: `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth`, `GdsGrid` `minColumnWidth` | `GdsLayoutSize`: the `GdsLayoutToken` names except `0`, plus `aside`, `content`, `narrow`, `page`, `wide`, `full` | Spacing names as above. `aside`–`wide` are fixed `rem` widths in `LayoutPrimitives.tsx`, not axis tokens. `full` is `100%`. `maxWidth` and `GdsContainer` `size` set a maximum width, so content reflows below it. | No | `GdsLayoutSize` in `LayoutPrimitives.tsx` |
 | `safeStyle.radius` | `GdsRadiusToken`: `none`, `sm`, `md`, `lg`, `xl`, `round` | `var(--mantine-radius-<step>)`; `none` is `0`; `round` is a fixed full-round value. There is no `xs`. | No | `SafeStyles.tsx` |
 | Mantine `radius` prop | The keys of `gdsTheme.radius`: `xs`, `sm`, `md`, `lg`, `xl` | `var(--mantine-radius-<step>)`, fed from `GDS_DEFAULT_SHAPE_AXIS.scale`. The shape axis's `none` and `pill` are not Mantine keys and resolve to undeclared variables. | No | `packages/gds-theme/src/theme.ts` (`radius`) |
@@ -127,23 +127,19 @@ This table is not generated. Each row names the declaration it describes; where 
 | Text: `fz` style prop, `Text` `size` | The theme's `fontSizes` keys, `xs`–`xl` (`gdsTheme` keeps Mantine's); `fz` also takes `h1`–`h6` | `var(--mantine-font-size-<step>)` or `var(--mantine-h<n>-font-size)`. `fz="2xl"` passes through as the invalid value `2xl`; `<Text size="2xl">` resolves to an undeclared variable. | Not applicable | Mantine default theme |
 | Headings: `Title` `size`; `PageTitle`, `SectionTitle`, `CardTitle` | `Title` `size`: `h1`–`h6`, `xs`–`xl`. The heading roles fix their size (`h1`, `h2`, `h4`) and take `order` for the semantic level. | `var(--mantine-h<n>-font-size)`, set from `gdsTheme.headings.sizes` for `h1`–`h3`. Other strings pass through as literals. The largest step is `h1`. | Not applicable | `theme.ts` (`headings`); `packages/gds-core/src/Typography.tsx` |
 | `GdsIcon` `size` | `xs`, `sm`, `md`, `lg` | Fixed `rem` sizes in `packages/gds-core/src/icons.ts`, not axis tokens. A number or other string is used as a literal size. | No | `icons.ts` |
-| Axis variable in a prop or style value: `var(--gds-space-<step>)`, `var(--gds-font-size-<step>)` | `GDS_SPACE_STEPS`: `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`. `GDS_TEXT_STEPS`: `2xs`–`4xl`. | The custom property. It is declared only where a lane emits axis tokens through `resolveGdsAxisTokens`: the theme-preset runtime and the `harbor` and `ochre` brand lanes. `styles.css` does not declare these at `:root`, so elsewhere the reference is undefined. | `--gds-space-*` follows the lane's density-axis mode | `packages/gds-theme/src/axes.ts` |
+| Axis variable in a prop or style value: `var(--gds-space-<step or role>)`, `var(--gds-font-size-<step>)` | `GDS_SPACE_STEPS`: `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, and `GDS_SPACE_ROLE_KEYS`. `GDS_TEXT_STEPS`: `2xs`–`4xl`. | The custom property, declared in every lane (THEME_GOVERNANCE.md "Where each lane gets its axis tokens") | `--gds-space-*` follows the lane's density-axis mode | `packages/gds-theme/src/axes.ts` |
 
 The density, typography and shape scales render on the reference site through `GdsDensitySpacingSystemReference`, `GdsTypographySystemReference` and `GdsShapeElevationSystemReference`, which read the resolved values from the same resolvers a theme calls. Those three show the default values. `GdsThemeGeometryReference` measures what the active theme renders, against what it declares.
 
 ### Section-scale spacing
 
-The density axis declares `2xl` and `3xl` above `xl`. From props on this version:
-
-- Mantine style props and component `gap`/`spacing` stop at `xl`.
-- GDS layout primitives reach `2xl`. Compose section spacing from them, for example `<GdsStack gap="2xl">` or `<GdsContainer padding="2xl">`.
-- `3xl` is reachable only as `var(--gds-space-3xl)`, and only in a lane that emits it. In any other lane, use the layout primitive step.
+The density axis declares `2xl` and `3xl` above `xl`. Mantine props reach both, as steps (`py="3xl"`) or through the `section-gap` role, whose `xloose` and `2xloose` tiers default to `xl` and `3xl` (`py="section-gap-2xloose"`). GDS layout primitives accept the role names and their own `2xl`.
 
 ### No step exists
 
 These values have no token a prop can reach on this version:
 
-- spacing above the density-axis `3xl`, and `3xl` itself outside lanes that emit `--gds-space-3xl`
+- spacing above the density-axis `3xl`
 - content measures other than the named layout widths (`aside`, `content`, `narrow`, `page`, `wide`); there is no text-measure (line-length) token
 - display type larger than the `h1` heading size: no heading role or `Title` step is larger, and text steps above `xl` are not reachable from `fz` or `size`
 - letter spacing: the default typography axis declares no tracking, so no `--gds-tracking-*` is emitted by default, and no GDS component reads one

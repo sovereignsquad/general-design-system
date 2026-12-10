@@ -77,13 +77,13 @@ export function ChatMessage({
   const hiddenCount = cards.length - visibleCards.length;
 
   return (
-    <Stack gap={4} align={isUser ? 'flex-end' : 'flex-start'}>
+    <Stack gap="text-gap-tight" align={isUser ? 'flex-end' : 'flex-start'}>
       <Text fz={11} c="dimmed">
         {roleLabel}
         {message.createdAt ? <time dateTime={message.createdAt}> · {new Date(message.createdAt).toLocaleTimeString()}</time> : null}
       </Text>
       <Paper
-        p="sm"
+        p="card-padding-tight"
         radius="lg"
         style={{
           maxWidth: '85%',
@@ -94,7 +94,7 @@ export function ChatMessage({
       >
         {message.content}
         {message.state === 'error' ? (
-          <Group gap="xs" mt="xs">
+          <Group gap="inline-gap-xtight" mt="section-gap-xtight">
             <Text fz="sm" c="red">
               Failed to send.
             </Text>
@@ -107,7 +107,7 @@ export function ChatMessage({
         ) : null}
       </Paper>
       {visibleCards.length > 0 ? (
-        <Stack gap="sm" style={{ width: '100%' }}>
+        <Stack gap="stack-gap-tight" style={{ width: '100%' }}>
           {visibleCards.map((card, index) => (
             // eslint-disable-next-line react/no-array-index-key
             <Box key={index}>{card}</Box>
@@ -129,7 +129,7 @@ export function StreamingIndicator({ label: labelProp }: { label?: string }) {
   const label = labelProp ?? t('gds.chatSurface.label', "Assistant is typing");
 
   return (
-    <Group gap={6} aria-label={label}>
+    <Group gap="text-gap" aria-label={label}>
       {/* data-gds-motion lets styles.css disable animation under prefers-reduced-motion (WCAG 2.2.2). */}
       <Box className="gds-chat-typing-dot" data-gds-motion style={dotStyle(0)} />
       <Box className="gds-chat-typing-dot" data-gds-motion style={dotStyle(1)} />
@@ -177,7 +177,7 @@ export function ChatInput({
   };
 
   return (
-    <Group gap="xs" align="flex-end" wrap="nowrap">
+    <Group gap="inline-gap-xtight" align="flex-end" wrap="nowrap">
       <Textarea
         value={value}
         onChange={(event) => setValue(event.currentTarget.value)}
@@ -235,7 +235,7 @@ export function ChatThread({
   };
 
   return (
-    <Stack gap="sm" style={{ height: '100%' }}>
+    <Stack gap="stack-gap-tight" style={{ height: '100%' }}>
       {errorBanner}
       <Box
         ref={scrollRef}
@@ -246,12 +246,12 @@ export function ChatThread({
       >
         {messages.length === 0 ? (
           emptyState ?? (
-            <Text c="dimmed" ta="center" py="xl">
+            <Text c="dimmed" ta="center" py="panel-padding-xloose">
               Ask a question to get started.
             </Text>
           )
         ) : (
-          <Stack gap="md">
+          <Stack gap="stack-gap">
             {messages.map((message) => (
               <ChatMessage
                 key={message.id}

@@ -8,6 +8,7 @@ import {
   resolveGdsTypographyTokens, resolveGdsMotionTokens, resolveGdsReactionTokens, validateGdsShapeAxis,
   GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_MIN_TARGET_PX,
   resolveGdsAxisTokens, resolveGdsLayoutTokens, validateGdsLayoutAxis,
+  GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, gdsSpace, gdsSpaceRoleKey,
 } from './axes';
 import type { GdsTypographyAxis } from './axes';
 import { gdsTheme } from './theme';
@@ -129,6 +130,54 @@ describe('density axis (issue 556)', () => {
     expect(compact['--gds-control-gap-md']).toBe('calc(var(--gds-space-xs) * 0.75)');
     expect(compact['--gds-control-font-size-md']).toBe('var(--gds-font-size-md)');
     expect(compact['--gds-control-icon-size-md']).toBe('1rem');
+  });
+
+  it('emits a token for every space role and tier (#1071)', () => {
+    const tokens = resolveGdsDensityTokens(GDS_DEFAULT_DENSITY_AXIS, 'probe');
+    expect(GDS_SPACE_ROLE_KEYS).toHaveLength(GDS_SPACE_ROLES.length * GDS_SPACE_TIERS.length);
+    for (const key of GDS_SPACE_ROLE_KEYS) expect(tokens[`--gds-space-${key}`]).toBeTruthy();
+    expect(tokens['--gds-space-stack-gap']).toBe('var(--gds-space-md)');
+    expect(tokens['--gds-space-stack-gap-tight']).toBe('var(--gds-space-sm)');
+    expect(tokens['--gds-space-inline-gap-2xloose']).toBe('var(--gds-space-2xl)');
+    expect(tokens['--gds-space-text-gap-tight']).toBe('var(--gds-space-2xs)');
+    expect(tokens['--gds-space-text-gap']).toBe('calc(0.375rem * var(--mantine-scale))');
+    expect(gdsSpaceRoleKey('card-padding')).toBe('card-padding');
+    expect(gdsSpaceRoleKey('card-padding', 'loose')).toBe('card-padding-loose');
+    expect(gdsSpace('stack-gap-tight')).toBe('var(--gds-space-stack-gap-tight)');
+  });
+
+  it('lets a theme move one role tier to a step or a length, keeping the rest (#1071)', () => {
+    const tokens = resolveGdsDensityTokens({
+      ...GDS_DEFAULT_DENSITY_AXIS,
+      spaceRoles: { 'card-padding': { default: 'xl' }, 'inline-gap': { tight: '14px' } },
+    }, 'probe');
+    expect(tokens['--gds-space-card-padding']).toBe('var(--gds-space-xl)');
+    expect(tokens['--gds-space-card-padding-loose']).toBe('var(--gds-space-lg)');
+    expect(tokens['--gds-space-inline-gap-tight']).toBe('14px');
+    expect(tokens['--gds-space-stack-gap']).toBe('var(--gds-space-md)');
+  });
+
+  it('changes every space role with the density mode (#1071)', () => {
+    const tokens = (mode: 'compact' | 'comfortable' | 'spacious') => resolveGdsDensityTokens({
+      ...GDS_DEFAULT_DENSITY_AXIS, mode, spaceRoles: { 'inline-gap': { tight: '16px' } },
+    }, 'probe');
+    const compact = tokens('compact');
+    const spacious = tokens('spacious');
+    // A step-backed role follows the scaled step; a literal role is scaled itself.
+    expect(compact['--gds-space-md']).toBe('calc(calc(1rem * var(--mantine-scale)) * 0.75)');
+    expect(compact['--gds-space-stack-gap']).toBe('var(--gds-space-md)');
+    expect(compact['--gds-space-inline-gap-tight']).toBe('12px');
+    expect(spacious['--gds-space-inline-gap-tight']).toBe('20px');
+    expect(compact['--gds-space-text-gap']).toBe('calc(calc(0.375rem * var(--mantine-scale)) * 0.75)');
+  });
+
+  it('rejects an unknown space role, an unknown tier and a value that is neither step nor length (#1071)', () => {
+    expect(() => resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, spaceRoles: { 'hero-gap': { default: 'md' } } as never }, 'probe'))
+      .toThrow(/"hero-gap" is not a known space role/);
+    expect(() => resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, spaceRoles: { 'stack-gap': { huge: 'md' } } as never }, 'probe'))
+      .toThrow(/has no "huge" tier/);
+    expect(() => resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, spaceRoles: { 'stack-gap': { default: 'roomy' } } }, 'probe'))
+      .toThrow(/"stack-gap.default" is "roomy"/);
   });
 
   it('rejects a control size field that is not a length, and a scale outside 0.5-2', () => {

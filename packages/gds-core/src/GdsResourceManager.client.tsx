@@ -334,9 +334,9 @@ export function GdsResourceManager<T extends GdsResourceRecord>({
   if (manager.state === 'empty') return <StateBlock variant="empty" title={emptyLabel} description="Create or import a resource to continue." compact />;
 
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       <Group justify="space-between" align="start">
-        <Stack gap={2}>
+        <Stack gap="text-gap-xtight">
           <Text fw={700}>{title}</Text>
           {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           {manager.error ? <Text role="alert" size="sm" c="red.7">{manager.error}</Text> : null}
@@ -351,7 +351,7 @@ export function GdsResourceManager<T extends GdsResourceRecord>({
             key: 'id' as keyof T & string,
             label: 'Actions',
             render: (row) => (
-              <Group gap="xs">
+              <Group gap="inline-gap-xtight">
                 <Button size="xs" variant="light" onClick={() => { void manager.openDetail(row.id); }}>Details</Button>
                 <Button size="xs" variant="light" onClick={() => { void manager.runAction('activate', row); }} disabled={!manager.canRunAction('activate', row).allowed}>Activate</Button>
                 <Button size="xs" variant="light" color="red" onClick={() => { void manager.runAction('delete', row); }} disabled={!manager.canRunAction('delete', row).allowed}>Delete</Button>

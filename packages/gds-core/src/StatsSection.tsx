@@ -54,7 +54,7 @@ export function StatsSection({
   }
 
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       <GdsTitle order={3}>{title}</GdsTitle>
       {content}
     </Stack>

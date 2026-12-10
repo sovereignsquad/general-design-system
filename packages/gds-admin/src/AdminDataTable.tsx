@@ -119,27 +119,27 @@ export function AdminDataTable<T extends Record<string, unknown>>({
   return (
     <Paper withBorder radius="lg" p={0} data-gds-admin-table-state={state}>
       {(toolbar || actions) ? (
-        <Group justify="space-between" align="center" gap="md" p="md" wrap="wrap">
+        <Group justify="space-between" align="center" gap="inline-gap" p="panel-padding" wrap="wrap">
           {toolbar}
           {actions}
         </Group>
       ) : null}
 
       {caption ? (
-        <Text size="sm" c="dimmed" px="md" pb="xs">
+        <Text size="sm" c="dimmed" px="panel-padding" pb="panel-padding-xtight">
           {caption}
         </Text>
       ) : null}
 
       {!shouldRenderRows ? (
-        <Box p="xl">
+        <Box p="panel-padding-xloose">
           <StateBlock {...stateProps} compact />
         </Box>
       ) : (
         <>
           {renderMobileCard ? (
-            <Box hiddenFrom="sm" p="md">
-              <Group gap="md" align="stretch">
+            <Box hiddenFrom="sm" p="panel-padding">
+              <Group gap="inline-gap" align="stretch">
                 {rows.map((row, index) => (
                   <Box key={getRowKey(row, index)} w="100%">
                     {renderMobileCard(row, index)}
@@ -169,7 +169,7 @@ export function AdminDataTable<T extends Record<string, unknown>>({
                             onClick={() => onSortChange?.(nextSort(column as AdminDataTableColumn<unknown>, sort))}
                             aria-label={`Sort by ${typeof column.header === 'string' ? column.header : column.key}`}
                           >
-                            <Group gap={4} wrap="nowrap">
+                            <Group gap="text-gap-tight" wrap="nowrap">
                               <span>{column.header}</span>
                               <GdsIcons.Sort size="0.9rem" aria-hidden />
                             </Group>

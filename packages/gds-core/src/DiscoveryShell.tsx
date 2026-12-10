@@ -135,7 +135,7 @@ export function DiscoveryShell({
   desktopNavigationLabel: desktopNavigationLabelProp,
   sidebarWidth = 'var(--gds-layout-sidebar-width, 280px)',
   headerHeight = 'var(--gds-layout-header-height, 60px)',
-  shellPadding = 'md',
+  shellPadding = 'panel-padding',
   collapseBreakpoint = 'sm',
   closeMobileNavigationOnItemSelect = true,
 }: DiscoveryShellProps) {
@@ -197,7 +197,7 @@ export function DiscoveryShell({
       padding={shellPadding}
     >
       <MantineAppShell.Header>
-        <Group h="100%" px="md" gap="sm" wrap="nowrap">
+        <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
           {hideMobileNavigationToggle ? null : (
             <Burger
               ref={mobileToggleRef}
@@ -229,7 +229,7 @@ export function DiscoveryShell({
 
       <MantineAppShell.Navbar
         id={navbarId}
-        p="md"
+        p="panel-padding"
         data-gds-mobile-navbar-open={isMobile && opened ? 'true' : undefined}
         style={openMobileNavbarStyle}
         onClickCapture={(event) => {
@@ -257,7 +257,7 @@ export function DiscoveryShell({
 
       {footer ? (
         <MantineAppShell.Footer>
-          <Group h="100%" px="md" justify="space-around" wrap="nowrap">
+          <Group h="100%" px="panel-padding" justify="space-around" wrap="nowrap">
             {footer}
           </Group>
         </MantineAppShell.Footer>

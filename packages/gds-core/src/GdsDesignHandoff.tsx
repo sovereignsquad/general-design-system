@@ -254,11 +254,11 @@ export function generateGdsDesignHandoffReport(generatedAt = 'static') {
 export function GdsDesignHandoffCatalog() {
   const report = generateGdsDesignHandoffReport();
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {report.components.map((component) => (
-        <Card key={component.id} withBorder radius="lg" padding="lg">
-          <Stack gap="sm">
-            <Group justify="space-between" gap="sm" wrap="wrap">
+        <Card key={component.id} withBorder radius="lg" padding="card-padding-loose">
+          <Stack gap="stack-gap-tight">
+            <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{component.exportName}</GdsTitle>
               <Badge variant="light">{component.status}</Badge>
             </Group>

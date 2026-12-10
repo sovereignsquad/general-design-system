@@ -91,7 +91,7 @@ export function PartnerDiscoveryShell({
         background: partnerSurface.page,
       }}
     >
-      <Stack gap="lg" maw={940} mx="auto" px={{ base: 'md', sm: 'lg' }} py="md">
+      <Stack gap="stack-gap-loose" maw={940} mx="auto" px={{ base: 'panel-padding', sm: 'panel-padding-loose' }} py="panel-padding">
         <PartnerDiscoveryHeader logo={logo} navItems={navItems} />
         <Box component="main">{children}</Box>
         {footer ? <PartnerDiscoveryFooter {...footer} /> : null}
@@ -107,9 +107,9 @@ export function PartnerDiscoveryHeader({
 }: Pick<PartnerDiscoveryShellProps, 'logo' | 'navItems'>) {
   return (
     <Box component="header">
-      <Group component="nav" aria-label="Primary navigation" justify="space-between" align="center" gap="md" wrap="wrap">
+      <Group component="nav" aria-label="Primary navigation" justify="space-between" align="center" gap="inline-gap" wrap="wrap">
         <Box style={{ minWidth: 0 }}>{logo}</Box>
-        <Group gap="lg" wrap="wrap" justify="flex-end">
+        <Group gap="inline-gap-loose" wrap="wrap" justify="flex-end">
           {navItems.map((item) => {
             const style = { c: item.current ? 'teal.8' : undefined, fw: item.current ? 700 : 500, size: 'sm' as const };
             return item.href ? (
@@ -135,7 +135,7 @@ export function PartnerDiscoveryFooter({
   socialLinks = [],
 }: NonNullable<PartnerDiscoveryShellProps['footer']>) {
   return (
-    <Group component="footer" gap="md" wrap="wrap" c="dimmed" fz="sm" pt="md">
+    <Group component="footer" gap="inline-gap" wrap="wrap" c="dimmed" fz="sm" pt="panel-padding">
       <Text size="sm">{copyright}</Text>
       {[...legalLinks, ...socialLinks].map((item) => item.href ? (
         <Anchor key={item.id} href={item.href} size="sm" {...safeExternalProps(item)}>
@@ -169,7 +169,7 @@ export function AmenityChipGrid({
   }
 
   return (
-    <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="xs">
+    <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="grid-gap-xtight">
       {amenities.map((amenity) => {
         const active = selected.includes(amenity.id);
         return (
@@ -180,8 +180,8 @@ export function AmenityChipGrid({
             color={active ? 'teal' : 'gray'}
             radius="md"
             h="auto"
-            py="xs"
-            px="xs"
+            py="panel-padding-xtight"
+            px="panel-padding-xtight"
             aria-pressed={active}
             leftSection={amenity.icon}
             onClick={() => onToggle?.(amenity.id)}
@@ -253,8 +253,8 @@ export function PartnerDiscoveryFilters({
   const hasFilters = Boolean(value.query || value.amenities.length || value.prices.length);
 
   return (
-    <Stack gap="sm">
-      <Group align="flex-end" gap="sm" wrap="wrap">
+    <Stack gap="stack-gap-tight">
+      <Group align="flex-end" gap="inline-gap-tight" wrap="wrap">
         <TextInput
           aria-label={labels.search}
           placeholder={labels.searchPlaceholder}
@@ -292,7 +292,7 @@ export function PartnerDiscoveryFilters({
       </Group>
 
       {hasFilters ? (
-        <Group gap="xs" aria-label={labels.selected ?? 'Selected filters'}>
+        <Group gap="inline-gap-xtight" aria-label={labels.selected ?? 'Selected filters'}>
           {value.amenities.map((id) => (
             <Badge key={id} color="teal" variant="light">{amenities.find((item) => item.id === id)?.label ?? id}</Badge>
           ))}
@@ -303,14 +303,14 @@ export function PartnerDiscoveryFilters({
       ) : null}
 
       <Modal opened={opened} onClose={onClose ?? (() => {})} title={labels.filters} centered radius="md" trapFocus>
-        <Stack gap="md">
-          <Stack gap="xs">
+        <Stack gap="stack-gap">
+          <Stack gap="stack-gap-xtight">
             <Text fw={700}>{labels.amenities}</Text>
             <AmenityChipGrid amenities={amenities} selected={value.amenities} onToggle={onAmenityToggle} />
           </Stack>
-          <Stack gap="xs">
+          <Stack gap="stack-gap-xtight">
             <Text fw={700}>{labels.price}</Text>
-            <Group gap="xs">
+            <Group gap="inline-gap-xtight">
               {prices.map((price) => {
                 const active = value.prices.includes(price);
                 return (
@@ -331,7 +331,7 @@ export function PartnerDiscoveryFilters({
           </Stack>
           <Group justify="space-between" wrap="wrap">
             <Button type="button" variant="subtle" onClick={onClose}>{labels.close}</Button>
-            <Group gap="xs">
+            <Group gap="inline-gap-xtight">
               <Button type="button" variant="light" disabled={!hasFilters} onClick={onReset}>{labels.reset}</Button>
               <Button
                 type="button"
@@ -392,14 +392,14 @@ export function PartnerPlaceResultCard({
       component="article"
       withBorder
       radius="md"
-      p="sm"
+      p="card-padding-tight"
       data-active={active || undefined}
       style={{
         borderColor: active ? partnerSurface.borderActive : partnerSurface.border,
         background: active ? partnerSurface.cardActive : partnerSurface.card,
       }}
     >
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         {place.href ? (
           <Anchor href={place.href} fw={700} c="teal.8" onClick={selectPlace}>
             {place.title}
@@ -410,7 +410,7 @@ export function PartnerPlaceResultCard({
           </Anchor>
         )}
         <Text size="xs" c="dimmed">{[place.category, place.neighborhood, place.price].filter(Boolean).join(' · ')}</Text>
-        <Group gap={4} aria-label="Amenities" wrap="wrap">
+        <Group gap="text-gap-tight" aria-label="Amenities" wrap="wrap">
           {place.amenities.slice(0, 8).map((amenity) => (
             <Badge key={amenity} variant="light" color="teal" radius="md">
               {amenityLabels[amenity] ?? amenity}
@@ -419,7 +419,7 @@ export function PartnerPlaceResultCard({
         </Group>
         {place.href ? (
           <Anchor href={place.href} size="sm" c="teal.8">
-            <Group component="span" gap={4} wrap="nowrap">
+            <Group component="span" gap="text-gap-tight" wrap="nowrap">
               <span>{detailLabel}</span>
               <GdsIcons.Forward size="0.95rem" aria-hidden />
             </Group>
@@ -490,7 +490,7 @@ export function PartnerMapControls({
   const zoomOutLabel = zoomOutLabelProp ?? t('gds.partnerDiscovery.zoomOutLabel', "Zoom out");
 
   return (
-    <Group gap="xs">
+    <Group gap="inline-gap-xtight">
       <Button type="button" variant="default" aria-label={zoomInLabel} onClick={onZoomIn} w={32} h={32} p={0}>
         <GdsIcons.Add size="1rem" aria-hidden />
       </Button>
@@ -567,11 +567,11 @@ export function PartnerMapListShell({
   );
 
   return (
-    <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" style={{ alignItems: 'start' }}>
+    <SimpleGrid cols={{ base: 1, md: 2 }} spacing="grid-gap" style={{ alignItems: 'start' }}>
       <Paper
         withBorder
         radius="md"
-        p="sm"
+        p="card-padding-tight"
         style={{
           minHeight: 360,
           overflow: 'hidden',
@@ -580,7 +580,7 @@ export function PartnerMapListShell({
       >
         {mapBody}
       </Paper>
-      <Stack gap="xs" component="section" aria-label="Results">
+      <Stack gap="stack-gap-xtight" component="section" aria-label="Results">
         {loading ? (
           <StateBlock variant="loading" title="Loading results" compact />
         ) : error ? (
@@ -673,16 +673,16 @@ export function PartnerPlaceDetailTemplate({
   ].filter(Boolean) as PartnerNavItem[];
 
   return (
-    <Stack gap="lg">
+    <Stack gap="stack-gap-loose">
       <Anchor href={backHref} size="sm">
-        <Group gap={6}><GdsIcons.Back size="1rem" aria-hidden />{labels.back}</Group>
+        <Group gap="text-gap"><GdsIcons.Back size="1rem" aria-hidden />{labels.back}</Group>
       </Anchor>
-      <Stack gap="xs" align="center" ta="center">
+      <Stack gap="stack-gap-xtight" align="center" ta="center">
         <GdsPageTitle>{place.title}</GdsPageTitle>
         {place.address ? <Text>{place.address}</Text> : null}
         {place.phone ? <Anchor href={`tel:${place.phone.replace(/[^\d+]/g, '')}`}>{place.phone}</Anchor> : null}
       </Stack>
-      <Group justify="center" gap="xs" wrap="wrap">
+      <Group justify="center" gap="inline-gap-xtight" wrap="wrap">
         {actions.map((action) => (
           <Button
             key={action.id}
@@ -711,7 +711,7 @@ export function PartnerPlaceDetailTemplate({
           </Button>
         ) : null}
       </Group>
-      <Group justify="center" gap="xs">
+      <Group justify="center" gap="inline-gap-xtight">
         {place.neighborhood ? <Badge variant="light">{place.neighborhood}</Badge> : null}
         {place.category ? <Badge variant="light">{place.category}</Badge> : null}
       </Group>
@@ -732,8 +732,8 @@ export function PartnerParentTipPanel({
   children: ReactNode;
 }) {
   return (
-    <Paper withBorder radius="md" p="md">
-      <Stack gap="xs" align="center">
+    <Paper withBorder radius="md" p="card-padding">
+      <Stack gap="stack-gap-xtight" align="center">
         <Badge color="teal" radius="md" tt="uppercase" lts={1.5}>{label}</Badge>
         <Text fs="italic" ta="center">{children}</Text>
       </Stack>
@@ -748,10 +748,10 @@ export function PartnerAmenityBadgeGrid({ amenities }: { amenities: PartnerAmeni
   }
 
   return (
-    <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="xs">
+    <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="grid-gap-xtight">
       {amenities.map((amenity) => (
-        <Paper key={amenity.id} withBorder radius="md" p="sm">
-          <Stack gap={4} align="center" ta="center">
+        <Paper key={amenity.id} withBorder radius="md" p="card-padding-tight">
+          <Stack gap="text-gap-tight" align="center" ta="center">
             {amenity.icon ? <ThemeIcon variant="light" radius="xl">{amenity.icon}</ThemeIcon> : null}
             <Text size="sm" fw={600}>{amenity.label}</Text>
           </Stack>
@@ -836,7 +836,7 @@ export function PartnerNewsletterForm({
   onDismiss,
 }: Omit<PartnerNewsletterCaptureProps, 'opened' | 'onEvent'>) {
   return (
-    <Stack gap="md" ta="center">
+    <Stack gap="stack-gap" ta="center">
       {visual ? <Box aria-hidden>{visual}</Box> : null}
       {labels.description ? <Text>{labels.description}</Text> : null}
       <TextInput
@@ -887,11 +887,11 @@ export function PartnerListIndex({
   empty?: ReactNode;
 }) {
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       <GdsPageTitle>{title}</GdsPageTitle>
       {items.length ? items.map((item) => item.href ? (
         <Anchor key={item.id} href={item.href} fw={700} {...safeExternalProps(item)}>
-          <Group component="span" gap={4} wrap="nowrap">
+          <Group component="span" gap="text-gap-tight" wrap="nowrap">
             <span>{item.title}</span>
             <GdsIcons.Forward size="0.95rem" aria-hidden />
           </Group>
@@ -910,9 +910,9 @@ export function PartnerFaqList({ items }: { items: PartnerFaqItem[] }) {
   }
 
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {items.map((item) => (
-        <Stack key={item.id} gap={4}>
+        <Stack key={item.id} gap="text-gap-tight">
           <GdsTitle order={3}>{item.question}</GdsTitle>
           <Text>{item.answer}</Text>
         </Stack>
@@ -932,8 +932,8 @@ export function PartnerContactBlock({
   email?: string;
 }) {
   return (
-    <Paper withBorder radius="md" p="md">
-      <Stack gap="xs">
+    <Paper withBorder radius="md" p="card-padding">
+      <Stack gap="stack-gap-xtight">
         <GdsTitle order={2}>{title}</GdsTitle>
         {description ? <Text>{description}</Text> : null}
         {email ? <Anchor href={`mailto:${email}`}>{email}</Anchor> : null}
@@ -957,9 +957,9 @@ export function PartnerSubmissionEntry({
   error?: ReactNode;
 }) {
   return (
-    <Paper withBorder radius="md" p="lg">
-      <Stack gap="md">
-        <Stack gap={4}>
+    <Paper withBorder radius="md" p="card-padding-loose">
+      <Stack gap="stack-gap">
+        <Stack gap="text-gap-tight">
           <GdsPageTitle>{title}</GdsPageTitle>
           {description ? <Text c="dimmed">{description}</Text> : null}
         </Stack>
@@ -979,10 +979,10 @@ export function PartnerAboutPageSections({
   sections: Array<{ id: string; title: ReactNode; body: ReactNode }>;
 }) {
   return (
-    <Stack gap="xl">
+    <Stack gap="stack-gap-xloose">
       <GdsPageTitle>{title}</GdsPageTitle>
       {sections.map((section) => (
-        <Stack key={section.id} gap="xs">
+        <Stack key={section.id} gap="stack-gap-xtight">
           <GdsTitle order={2}>{section.title}</GdsTitle>
           <Divider />
           <Text>{section.body}</Text>

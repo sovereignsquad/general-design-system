@@ -92,8 +92,8 @@ function InlineMobileNavigation({
         </Text>
       </Box>
       <Box
-        mt="sm"
-        p="sm"
+        mt="section-gap-tight"
+        p="panel-padding-tight"
         onClickCapture={(event) => {
           if (isNavigationActivationTarget(event.target) && detailsRef.current) {
             detailsRef.current.open = false;
@@ -108,7 +108,7 @@ function InlineMobileNavigation({
               : 'var(--mantine-color-body)',
         }}
       >
-        <Stack gap="sm">{mobileNavigation}</Stack>
+        <Stack gap="stack-gap-tight">{mobileNavigation}</Stack>
       </Box>
     </Box>
   );
@@ -145,7 +145,7 @@ export function PublicShell({
     headerVariant === 'compact' ? 'var(--gds-shell-height-header-compact, 64px)'
       : headerVariant === 'branded-quiet' ? 'var(--gds-shell-height-header-branded-quiet, 88px)'
         : 'var(--gds-shell-height-header-default, 72px)';
-  const mainPadding = headerVariant === 'compact' ? 'lg' : 'xl';
+  const mainPadding = headerVariant === 'compact' ? 'section-gap-loose' : 'section-gap-xloose';
   const usesBottomTabNavigation = mobileNavigationMode === 'bottom-tab' && Boolean(navItems?.length);
   const usesInlineMobileNavigation =
     Boolean(mobileNavigation) && mobileNavigationMode !== 'sheet' && mobileNavigationMode !== 'bottom-tab';
@@ -159,14 +159,14 @@ export function PublicShell({
       padding={0}
     >
       <AppShell.Header withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
-        <Container size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'sm' : 0}>
+        <Container size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
           <Group
             h="100%"
             justify="space-between"
             wrap="nowrap"
-            gap={headerVariant === 'compact' ? 'sm' : 'lg'}
+            gap={headerVariant === 'compact' ? 'inline-gap-tight' : 'inline-gap-loose'}
           >
-            <Group wrap="nowrap" gap={headerVariant === 'compact' ? 'xs' : 'sm'} miw={0} className={classNames?.brand}>
+            <Group wrap="nowrap" gap={headerVariant === 'compact' ? 'inline-gap-xtight' : 'inline-gap-tight'} miw={0} className={classNames?.brand}>
               {usesInlineMobileNavigation ? (
                 <InlineMobileNavigation
                   mobileNavigation={mobileNavigation}
@@ -176,10 +176,10 @@ export function PublicShell({
               ) : null}
               <Box miw={0}>{brand}</Box>
             </Group>
-            <Group visibleFrom="sm" gap={headerVariant === 'compact' ? 'md' : 'lg'} className={classNames?.navigation}>
+            <Group visibleFrom="sm" gap={headerVariant === 'compact' ? 'inline-gap' : 'inline-gap-loose'} className={classNames?.navigation}>
               {resolvedNavigation}
             </Group>
-            <Group gap="sm" wrap="nowrap" style={{ flexShrink: 0 }} className={classNames?.actions}>
+            <Group gap="inline-gap-tight" wrap="nowrap" style={{ flexShrink: 0 }} className={classNames?.actions}>
               {actions}
             </Group>
           </Group>
@@ -207,10 +207,10 @@ export function PublicShell({
               : undefined
           }
         >
-          <Stack gap="xl">{children}</Stack>
+          <Stack gap="stack-gap-xloose">{children}</Stack>
         </Container>
         {footer ? (
-          <Box component={typeof footer === 'string' ? 'footer' : 'div'} py="xl">
+          <Box component={typeof footer === 'string' ? 'footer' : 'div'} py="panel-padding-xloose">
             <Container size={containerSize}>
               {typeof footer === 'string' ? (
                 <Text size="sm" c="dimmed">

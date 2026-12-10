@@ -86,7 +86,7 @@ export function ProviderCTA({
 
   return (
     <div style={containerStyle}>
-      <GdsStack gap="xs">
+      <GdsStack gap="stack-gap-xtight">
         <Text fw={700} size="sm" c="inherit">
           {resolvedHeadline}
         </Text>

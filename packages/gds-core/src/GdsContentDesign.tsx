@@ -375,11 +375,11 @@ export function createGdsContentExpansionReport(locale = 'de') {
 /** Renders the full content-pattern catalog as cards, listing each pattern's contracts, tasks, telemetry, and "do not write" guidance. */
 export function GdsContentPatternCatalog() {
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {contentPatterns.map((pattern) => (
-        <Card key={pattern.id} withBorder radius="lg" padding="lg">
-          <Stack gap="sm">
-            <Group justify="space-between" gap="sm" wrap="wrap">
+        <Card key={pattern.id} withBorder radius="lg" padding="card-padding-loose">
+          <Stack gap="stack-gap-tight">
+            <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{pattern.title}</GdsTitle>
               <Badge variant="light">{pattern.severity}</Badge>
             </Group>

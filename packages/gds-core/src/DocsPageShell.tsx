@@ -68,12 +68,12 @@ export function DocsPageShell({
 }: DocsPageShellProps) {
   const rail = pageNavigation ? <><GdsPageContents collapsible={false} />{sideRail}</> : sideRail;
   return (
-    <Container fluid py="xl" px={{ base: 'md', md: 'lg', lg: 'xl' }} w="100%" maw="100%" data-gds-docs-page="">
+    <Container fluid py="section-gap-xloose" px={{ base: 'page-gutter', md: 'page-gutter-loose', lg: 'page-gutter-xloose' }} w="100%" maw="100%" data-gds-docs-page="">
       <GdsDocumentTitle title={title} />
-      <Group align="flex-start" gap="xl" wrap="nowrap">
-        <Stack component="article" gap="lg" flex={1} miw={0}>
+      <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
+        <Stack component="article" gap="stack-gap-loose" flex={1} miw={0}>
           <GdsBreadcrumbs items={breadcrumbs} />
-          <Stack gap="sm">
+          <Stack gap="stack-gap-tight">
             {eyebrow ? (
               <Text size="sm" fw={700} c="dimmed">
                 {eyebrow}
@@ -85,7 +85,7 @@ export function DocsPageShell({
                 {lead}
               </Text>
             ) : null}
-            {meta ? <Group gap="md">{meta}</Group> : null}
+            {meta ? <Group gap="inline-gap">{meta}</Group> : null}
             {actions?.length ? (
               <CtaButtonGroup
                 primary={<Button component="a" href={actions[0].href}>{actions[0].label}</Button>}
@@ -95,7 +95,7 @@ export function DocsPageShell({
             ) : null}
           </Stack>
           {pageNavigation ? <Box hiddenFrom="lg"><GdsPageContents /></Box> : null}
-          <Stack gap="md">{children}</Stack>
+          <Stack gap="stack-gap">{children}</Stack>
           {footerNext ? (
             <Anchor href={footerNext.href} fw={600}>
               {footerNext.label}
@@ -103,7 +103,7 @@ export function DocsPageShell({
           ) : null}
         </Stack>
         {rail ? (
-          <Stack visibleFrom="lg" gap="md" w={240}>
+          <Stack visibleFrom="lg" gap="stack-gap" w={240}>
             {rail}
           </Stack>
         ) : null}

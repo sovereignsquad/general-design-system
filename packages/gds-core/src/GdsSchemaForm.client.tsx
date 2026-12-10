@@ -603,7 +603,7 @@ export function FileUploadField({
   };
 
   return (
-    <Stack gap={4}>
+    <Stack gap="text-gap-tight">
       <UploadDropzone
         title={label}
         inputId={id}
@@ -660,7 +660,7 @@ function CheckboxGroupField({ field, value, setValue, describedBy, invalid }: Gd
       style={{ border: 0, margin: 0, padding: 0, minInlineSize: 'auto' }}
     >
       <legend style={visuallyHidden}>{field.label}</legend>
-      <Stack gap={6}>
+      <Stack gap="text-gap">
         {(field.options ?? []).map((option) => (
           // Mantine Checkbox (not a raw native input) so the control inherits the GDS
           // theme styling and the governed forced-colors remap like every other control.
@@ -734,10 +734,10 @@ function RepeatableField({ field, value, setValue, describedBy, invalid, rendere
   };
 
   return (
-    <Stack gap="sm" ref={containerRef} data-gds-repeatable={field.name} aria-describedby={describedBy} aria-invalid={invalid || undefined}>
+    <Stack gap="form-row-gap-tight" ref={containerRef} data-gds-repeatable={field.name} aria-describedby={describedBy} aria-invalid={invalid || undefined}>
       {rows.map((row, index) => (
-        <Paper key={index} withBorder radius="md" p="sm" data-gds-repeatable-row={index}>
-          <Stack gap="xs">
+        <Paper key={index} withBorder radius="md" p="card-padding-tight" data-gds-repeatable-row={index}>
+          <Stack gap="form-row-gap-xtight">
             <Group justify="space-between" align="center" wrap="nowrap">
               <Text size="xs" fw={600} c="dimmed">{`${field.label} ${index + 1}`}</Text>
               <Button
@@ -892,7 +892,7 @@ export function GdsSchemaForm<TValues extends Record<string, unknown> = Record<s
 
   return (
     <GdsFormProvider snapshot={form.snapshot}>
-      <Stack gap="md">
+      <Stack gap="form-row-gap">
         {schema.title ? <GdsTitle order={4}>{schema.title}</GdsTitle> : null}
         {schema.description ? <Text size="sm" c="dimmed">{schema.description}</Text> : null}
         <GdsValidationSummary />

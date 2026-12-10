@@ -69,9 +69,9 @@ function simulatedAction(latencyMs: number, succeed: boolean) {
 
 function PressMotionCatalog() {
   return (
-    <SimpleGrid cols={{ base: 1, xs: 2, sm: 3, md: 4 }} spacing="xs" data-gds-button-press-reference="">
+    <SimpleGrid cols={{ base: 1, xs: 2, sm: 3, md: 4 }} spacing="grid-gap-xtight" data-gds-button-press-reference="">
       {motionRows.map((row) => (
-        <Group key={row.action} gap="xs" wrap="nowrap" data-gds-button-press-demo={row.action}>
+        <Group key={row.action} gap="inline-gap-xtight" wrap="nowrap" data-gds-button-press-demo={row.action}>
           <SemanticButton action={row.action as never} variant="light" />
         </Group>
       ))}
@@ -84,8 +84,8 @@ function ActionMotionDemo() {
   const [speed, setSpeed] = useState<'fast' | 'slow'>('slow');
   const run = simulatedAction(DEMO_LATENCIES[speed], outcome === 'success');
   return (
-    <Stack gap="xs" data-gds-button-motion-reference="">
-      <Group gap="sm" wrap="wrap">
+    <Stack gap="stack-gap-xtight" data-gds-button-motion-reference="">
+      <Group gap="inline-gap-tight" wrap="wrap">
         <SegmentedControl
           aria-label="Simulated outcome"
           value={outcome}
@@ -102,9 +102,9 @@ function ActionMotionDemo() {
           ]}
         />
       </Group>
-      <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }} spacing="xs">
+      <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }} spacing="grid-gap-xtight">
         {cycleRows.map((row) => (
-          <Group key={row.action} gap="xs" wrap="nowrap" data-gds-button-motion-demo={row.action}>
+          <Group key={row.action} gap="inline-gap-xtight" wrap="nowrap" data-gds-button-motion-demo={row.action}>
             <SemanticButton action={row.action as never} onAction={run} />
           </Group>
         ))}
@@ -133,7 +133,7 @@ function LiveFeedbackButton({ action }: { action: string }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   return (
-    <Group gap="xs" wrap="nowrap">
+    <Group gap="inline-gap-xtight" wrap="nowrap">
       <SemanticButton action={action as never} feedbackState={state} onClick={() => fire('success')} />
       <SemanticButton action={action as never} variant="light" feedbackState={state} onClick={() => fire('error')} />
     </Group>
@@ -168,7 +168,7 @@ function BrandIntentDemo({ variant }: { variant: 'outline-accent' | 'gradient' }
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   return (
-    <Group gap="xs" wrap="wrap" data-gds-brand-intent-demo={variant} align="center">
+    <Group gap="inline-gap-xtight" wrap="wrap" data-gds-brand-intent-demo={variant} align="center">
       <SemanticButton action="save" brandVariant={variant} feedbackState={state} onClick={() => fire('success')} />
       <SemanticButton action="delete" brandVariant={variant} feedbackState={state} onClick={() => fire('error')} />
       <SemanticButton action="preview" brandVariant={variant} loading />
@@ -191,8 +191,8 @@ function BrandIntentDemo({ variant }: { variant: 'outline-accent' | 'gradient' }
  */
 export function GdsButtonFeedbackReference() {
   return (
-    <Stack gap="md" data-gds-button-feedback-reference="">
-      <Stack gap="2xs" data-gds-button-variant-reference="">
+    <Stack gap="stack-gap" data-gds-button-feedback-reference="">
+      <Stack gap="text-gap-tight" data-gds-button-variant-reference="">
         <Text fw={700}>Variants</Text>
         <Text size="sm">
           Emphasis from strongest to weakest. Under every preset the filled button takes the
@@ -200,19 +200,19 @@ export function GdsButtonFeedbackReference() {
           primary action and the rest read as secondary. Red marks a destructive action at the same
           two emphasis levels.
         </Text>
-        <Group gap="xs" wrap="wrap">
+        <Group gap="inline-gap-xtight" wrap="wrap">
           {GDS_BUTTON_VARIANT_HIERARCHY.map((variant) => (
             <Button key={variant} variant={variant} data-gds-button-variant-probe={variant}>{variant}</Button>
           ))}
         </Group>
-        <Group gap="xs" wrap="wrap">
+        <Group gap="inline-gap-xtight" wrap="wrap">
           {(['filled', 'light'] as const).map((variant) => (
             <Button key={variant} color="red" variant={variant} data-gds-button-variant-probe={`red-${variant}`}>{`red ${variant}`}</Button>
           ))}
         </Group>
       </Stack>
-      <Stack gap="2xs">
-        <Group gap="xs" align="center">
+      <Stack gap="text-gap-tight">
+        <Group gap="inline-gap-xtight" align="center">
           <Text fw={700}>Live — click either button</Text>
           <Badge variant="light">{GDS_BUTTON_FEEDBACK_DURATION_MS}ms</Badge>
         </Group>
@@ -223,9 +223,9 @@ export function GdsButtonFeedbackReference() {
           (`GDS_BUTTON_FEEDBACK_DURATION_MS`), not by the caller. One row per distinct feedback
           colour declared in the vocabulary.
         </Text>
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {representativeByColor.map((row) => (
-            <Group key={row.action} gap="sm" align="center" wrap="wrap">
+            <Group key={row.action} gap="inline-gap-tight" align="center" wrap="wrap">
               <Box miw={110}>
                 <Text size="xs" c="dimmed" ff="monospace">{row.color}</Text>
               </Box>
@@ -235,8 +235,8 @@ export function GdsButtonFeedbackReference() {
         </Stack>
       </Stack>
 
-      <Stack gap="2xs">
-        <Group gap="xs" align="center">
+      <Stack gap="text-gap-tight">
+        <Group gap="inline-gap-xtight" align="center">
           <Text fw={700}>Action micro-interactions — onAction</Text>
           <Badge variant="light">pending after {GDS_BUTTON_PENDING_DELAY_MS}ms</Badge>
           <Badge variant="light">pending at least {GDS_BUTTON_PENDING_MIN_MS}ms</Badge>
@@ -277,7 +277,7 @@ export function GdsButtonFeedbackReference() {
         />
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Success feedback is per action</Text>
         <Text size="sm">
           {feedbackRows.length} of {totalActions} governed actions declare their own success
@@ -313,7 +313,7 @@ export function GdsButtonFeedbackReference() {
         />
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Error feedback is uniform</Text>
         <Text size="sm">
           Where success is per action, the error treatment is fixed for every action: the same
@@ -324,8 +324,8 @@ export function GdsButtonFeedbackReference() {
         </Text>
       </Stack>
 
-      <Stack gap="2xs" data-gds-brand-intent-reference="">
-        <Group gap="xs" align="center">
+      <Stack gap="text-gap-tight" data-gds-brand-intent-reference="">
+        <Group gap="inline-gap-xtight" align="center">
           <Text fw={700}>Brand intents — outline-accent &amp; gradient</Text>
           <Badge variant="light">{GDS_BUTTON_OUTLINE_ACCENT_STROKE_PX}px stroke</Badge>
           <Badge variant="light">{GDS_BUTTON_GRADIENT_TEXT_FLOOR.fontSizePx}px / {GDS_BUTTON_GRADIENT_TEXT_FLOOR.fontWeight} label floor</Badge>
@@ -339,9 +339,9 @@ export function GdsButtonFeedbackReference() {
           treatment as above, which fully replaces the intent&apos;s own paint for its duration.
           The third and fourth buttons in each row are the loading and disabled states.
         </Text>
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {brandIntentDemos.map((demo) => (
-            <Group key={demo.variant} gap="sm" align="center" wrap="wrap">
+            <Group key={demo.variant} gap="inline-gap-tight" align="center" wrap="wrap">
               <Box miw={110}>
                 <Text size="xs" c="dimmed" ff="monospace">{demo.label}</Text>
               </Box>

@@ -67,12 +67,12 @@ export function AISearchCard({
   };
 
   return (
-    <Card withBorder radius="lg" padding="lg" role="search" aria-label={ariaLabel}>
-      <Stack gap="sm">
+    <Card withBorder radius="lg" padding="card-padding-loose" role="search" aria-label={ariaLabel}>
+      <Stack gap="stack-gap-tight">
         <Group justify="flex-end">
           <MeaningBadge variant="info" label={betaLabel} />
         </Group>
-        <Group gap="xs" wrap="nowrap">
+        <Group gap="inline-gap-xtight" wrap="nowrap">
           <TextInput
             value={query}
             onChange={(event) => setQuery(event.currentTarget.value)}
@@ -92,7 +92,7 @@ export function AISearchCard({
           </ActionIcon>
         </Group>
         {prompts.length > 0 ? (
-          <Group gap="xs" wrap="wrap" role="group" aria-label="Suggested prompts">
+          <Group gap="inline-gap-xtight" wrap="wrap" role="group" aria-label="Suggested prompts">
             {prompts.map((prompt) => (
               <ChoiceChip
                 key={prompt}

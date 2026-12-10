@@ -134,7 +134,7 @@ export function BottomTabBar({
             </Text>
           </Box>
         ) : (
-          <Stack gap={2} align="center" justify="center">
+          <Stack gap="text-gap-xtight" align="center" justify="center">
             {item.icon}
             <Text span fz={11} fw={active ? 700 : 500} style={{ lineHeight: 1 }}>
               {item.label}

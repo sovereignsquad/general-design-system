@@ -61,8 +61,8 @@ export interface AdminResourceToolbarProps {
 /** Header row for the resource manager: title, description, filters, and a trailing action bar. */
 export function AdminResourceToolbar({ title, description, actionBar, filters }: AdminResourceToolbarProps) {
   return (
-    <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
-      <Stack gap={4}>
+    <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
+      <Stack gap="text-gap-tight">
         {title ? (typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title) : null}
         {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
         {filters}
@@ -146,7 +146,7 @@ export interface AdminResourceGridProps<T extends AdminResourceRecord> {
 /** Responsive 1/2/3-column grid of {@link AdminResourceCard}s. */
 export function AdminResourceGrid<T extends AdminResourceRecord>({ records, actions, onPreview, hideWhenNoMedia }: AdminResourceGridProps<T>) {
   return (
-    <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
+    <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="grid-gap">
       {records.map((record) => (
         <AdminResourceCard key={record.id} record={record} actions={actions} onPreview={onPreview} hideWhenNoMedia={hideWhenNoMedia} />
       ))}
@@ -171,12 +171,12 @@ export function AdminResourceEmptyState({
   action,
 }: AdminResourceEmptyStateProps) {
   return (
-    <Paper withBorder radius="lg" p="xl">
-      <Stack align="center" gap="md">
+    <Paper withBorder radius="lg" p="card-padding-xloose">
+      <Stack align="center" gap="stack-gap">
         <ActionIcon variant="light" size="xl" radius="xl" aria-hidden>
           <GdsIcons.Inbox size="1.2rem" />
         </ActionIcon>
-        <Stack gap={4} align="center" ta="center">
+        <Stack gap="text-gap-tight" align="center" ta="center">
           <GdsTitle order={3}>{title}</GdsTitle>
           <Text c="dimmed">{description}</Text>
         </Stack>
@@ -240,7 +240,7 @@ export function AdminResourceManager<T extends AdminResourceRecord>({
         : 'loading';
 
   return (
-    <Stack gap="lg">
+    <Stack gap="stack-gap-loose">
       {toolbar ?? <AdminResourceToolbar title={title} description={description} actionBar={actionBar} />}
       <AsyncSurface
         state={asyncState}

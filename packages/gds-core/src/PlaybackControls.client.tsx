@@ -86,7 +86,7 @@ export function PlaybackControls({
   const disabled = state === 'loading' || state === 'empty' || state === 'error';
 
   return (
-    <Group gap="xs" wrap="wrap" align="center">
+    <Group gap="inline-gap-xtight" wrap="wrap" align="center">
       <ActionIcon variant="default" size="lg" aria-label="Previous" onClick={onPrevious} disabled={disabled || !canGoPrevious}>
         <GdsIcons.Back size="1rem" />
       </ActionIcon>

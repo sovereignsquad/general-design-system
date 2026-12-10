@@ -55,9 +55,9 @@ export function PageHeader({
   overflowActions = [],
 }: PageHeaderProps) {
   return (
-    <Stack gap="sm" mb="xl">
+    <Stack gap="stack-gap-tight" mb="section-gap-xloose">
       {breadcrumbs?.length ? <Breadcrumbs>{breadcrumbs}</Breadcrumbs> : null}
-      <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
+      <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
         {/*
          * No explicit minWidth: the previous `minWidth: 0` overrode the flex
          * item's default `min-width: auto`, which let this box shrink to
@@ -72,22 +72,22 @@ export function PageHeader({
          */}
         <Box style={{ flex: 1 }}>
           {eyebrow ? (
-            <Text c="dimmed" size="sm" fw={700} mb={4}>
+            <Text c="dimmed" size="sm" fw={700} mb="text-gap-tight">
               {eyebrow}
             </Text>
           ) : null}
           <GdsPageTitle style={{ overflowWrap: 'break-word' }}>{title}</GdsPageTitle>
           {subtitle ? (
-            <Text c="dimmed" mt="xs" size="sm">
+            <Text c="dimmed" mt="section-gap-xtight" size="sm">
               {subtitle}
             </Text>
           ) : null}
           {description && (
-            <Text c="dimmed" mt="xs" size="lg">
+            <Text c="dimmed" mt="section-gap-xtight" size="lg">
               {description}
             </Text>
           )}
-          {status ? <Group mt="sm" gap="sm">{status}</Group> : null}
+          {status ? <Group mt="section-gap-tight" gap="inline-gap-tight">{status}</Group> : null}
         </Box>
         {(secondaryActions || primaryAction || overflowActions.length) && (
           <Group wrap="wrap" justify="flex-end">

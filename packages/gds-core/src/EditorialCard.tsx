@@ -140,8 +140,8 @@ export function EditorialCard({
       <Card.Section className={classNames?.media}>{media ?? <EditorialMediaFallback compact={compact} seed={mediaAlt ?? (typeof title === 'string' ? title : 'gds-editorial')} label={typeof title === 'string' ? title : (mediaAlt ?? 'Editorial')} />}</Card.Section>
 
       <Stack gap={contract.gap} p={contract.padding} className={classNames?.body}>
-        <Group justify="space-between" align="flex-start" gap="sm" wrap="wrap">
-          <Stack gap={4} flex={1}>
+        <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">
+          <Stack gap="text-gap-tight" flex={1}>
             {eyebrow ? (
               <Text size="xs" fw={700} c="dimmed">
                 {eyebrow}
@@ -176,7 +176,7 @@ export function EditorialCard({
 
         {(href || onClick || ctaLabel) ? (
           <Group
-            gap={6}
+            gap="text-gap"
             c={`light-dark(var(--mantine-color-${palette.accent}-7), var(--mantine-color-${palette.accent}-3))`}
             className={classNames?.action}
           >

@@ -42,8 +42,8 @@ export function PageHeader({
       : {};
 
   return (
-    <Group justify="space-between" align="flex-start" gap="lg" wrap="wrap">
-      <Stack gap="xs">
+    <Group justify="space-between" align="flex-start" gap="inline-gap-loose" wrap="wrap">
+      <Stack gap="stack-gap-xtight">
         {eyebrow && (
           <Text size="xs" fw={700} c="dimmed" {...eyebrowProps}>
             {eyebrow}

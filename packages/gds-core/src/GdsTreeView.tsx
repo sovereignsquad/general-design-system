@@ -205,12 +205,12 @@ export function GdsTreeView({
           <Box component="ul" role="group" style={{ margin: 0, padding: 0 }}>
             {loadState?.status === 'loading' ? (
               <Box component="li" role="none" style={{ listStyle: 'none', paddingInlineStart: `calc(var(--gds-space-xs) + ${level} * var(--gds-space-md))` }}>
-                <Group gap="xs"><Loader size="xs" /><Text size="sm">{t('gds.treeView.loading', 'Loading…')}</Text></Group>
+                <Group gap="inline-gap-xtight"><Loader size="xs" /><Text size="sm">{t('gds.treeView.loading', 'Loading…')}</Text></Group>
               </Box>
             ) : null}
             {loadState?.status === 'error' ? (
               <Box component="li" role="none" style={{ listStyle: 'none', paddingInlineStart: `calc(var(--gds-space-xs) + ${level} * var(--gds-space-md))` }}>
-                <Group gap="xs">
+                <Group gap="inline-gap-xtight">
                   <Text size="sm" role="alert">{t('gds.treeView.loadError', 'Could not load these items.')}</Text>
                   <Button size="compact-xs" variant="subtle" onClick={() => void load(node)}>
                     {t('gds.treeView.retry', 'Retry')}
@@ -226,7 +226,7 @@ export function GdsTreeView({
   });
 
   return (
-    <Paper withBorder p="xs" style={{ ['--paper-border-color' as string]: 'var(--gds-border-subtle)' }} data-gds-tree-view="">
+    <Paper withBorder p="card-padding-xtight" style={{ ['--paper-border-color' as string]: 'var(--gds-border-subtle)' }} data-gds-tree-view="">
       <Box component="ul" role="tree" aria-label={ariaLabel} style={{ margin: 0, padding: 0 }}>
         {renderLevel(nodes, 1)}
       </Box>

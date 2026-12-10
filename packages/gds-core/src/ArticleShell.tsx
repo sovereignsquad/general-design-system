@@ -25,10 +25,10 @@ export interface ArticleShellProps {
 /** Long-form article layout: a centered content column with eyebrow/title/lead/meta header and an optional right side rail on large screens. */
 export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }: ArticleShellProps) {
   return (
-    <Container size="lg" py="xl">
-      <Group align="flex-start" gap="xl" wrap="nowrap">
-        <Stack gap="lg" maw={760} flex={1}>
-          <Stack gap="sm">
+    <Container size="lg" py="section-gap-xloose">
+      <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
+        <Stack gap="stack-gap-loose" maw={760} flex={1}>
+          <Stack gap="stack-gap-tight">
             {eyebrow ? (
               <Text size="sm" fw={700} c="dimmed" tt="uppercase">
                 {eyebrow}
@@ -40,12 +40,12 @@ export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }:
                 {lead}
               </Text>
             ) : null}
-            {meta ? <Group gap="md">{meta}</Group> : null}
+            {meta ? <Group gap="inline-gap">{meta}</Group> : null}
           </Stack>
-          <Stack gap="md">{children}</Stack>
+          <Stack gap="stack-gap">{children}</Stack>
         </Stack>
         {sideRail ? (
-          <Stack visibleFrom="lg" gap="md" w={240}>
+          <Stack visibleFrom="lg" gap="stack-gap" w={240}>
             {sideRail}
           </Stack>
         ) : null}

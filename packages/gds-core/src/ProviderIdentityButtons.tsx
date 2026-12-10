@@ -278,11 +278,11 @@ export function ProviderIdentityButtonGroup({ providers, layout = 'stack' }: Pro
 
   if (layout === 'grid') {
     return (
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="grid-gap-tight">
         {content}
       </SimpleGrid>
     );
   }
 
-  return <Stack gap="sm">{content}</Stack>;
+  return <Stack gap="stack-gap-tight">{content}</Stack>;
 }

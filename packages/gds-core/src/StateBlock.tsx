@@ -88,15 +88,15 @@ export function StateBlock({
       data-gds-state-block={variant}
       align={headingAlign}
       justify={presentation === 'inline' ? 'center' : undefined}
-      gap="md"
-      py={compact ? 'md' : 'xl'}
+      gap="stack-gap"
+      py={compact ? 'panel-padding' : 'panel-padding-xloose'}
       ta={centeredText ? 'center' : 'left'}
       style={layout}
     >
       <ThemeIcon variant="light" color={config.color} size={compact ? 'lg' : 'xl'} radius="xl">
         {icon ?? config.icon}
       </ThemeIcon>
-      <Stack gap={6} align={headingAlign}>
+      <Stack gap="text-gap" align={headingAlign}>
         <GdsTitle order={titleOrder ?? (compact ? 4 : 3)}>{title}</GdsTitle>
         {description ? (
           <Text c="dimmed" maw={compact ? undefined : 480}>
@@ -130,9 +130,9 @@ export function MissingDataPrompt({
   const description = descriptionProp ?? t('gds.stateBlock.description', "Add the required data before this view can show a reliable result.");
 
   const details = missingFields.length ? (
-    <Stack gap={4}>
+    <Stack gap="text-gap-tight">
       {description ? <Text c="dimmed">{description}</Text> : null}
-      <Stack component="ul" gap={2} m={0} pl="md" ta="left">
+      <Stack component="ul" gap="text-gap-xtight" m={0} pl="panel-padding" ta="left">
         {missingFields.map((field, index) => (
           // eslint-disable-next-line react/no-array-index-key
           <Text component="li" key={index} c="dimmed">

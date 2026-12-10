@@ -1,13 +1,18 @@
 import { forwardRef, type AriaRole, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import { Box } from '@mantine/core';
 import type { BoxProps } from '@mantine/core';
+import type { GdsSpaceRoleKey } from '@sovereignsquad/gds-theme';
 
 /** Breakpoint keys used across the layout primitives, from `base` (no min-width) up through `xl`. */
 export type GdsLayoutBreakpoint = 'base' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-/** Spacing-scale token for gap/padding/margin. `0`/`none` is zero; `xs`–`xl` map to Mantine spacing vars; `2xl` is 1.5× `xl`. */
-export type GdsLayoutToken = 0 | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+/**
+ * Spacing token for gap/padding/margin: a space role such as `stack-gap` or `card-padding-loose`,
+ * which the theme resolves, or a step. `0`/`none` is zero; `xs`–`xl` map to Mantine spacing vars;
+ * `2xl` is 1.5× `xl`.
+ */
+export type GdsLayoutToken = 0 | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | GdsSpaceRoleKey;
 /** Width/size token: the spacing tokens plus named content widths (`aside`, `content`, `narrow`, `page`, `wide`) and `full` (100%). */
-export type GdsLayoutSize = Exclude<GdsLayoutToken, 0> | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
+export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
 /** Either a single value applied at all breakpoints, or a partial per-breakpoint map. */
 export type GdsResponsiveValue<T> = T | Partial<Record<GdsLayoutBreakpoint, T>>;
 /** Cross-axis (`align-items`) alignment keyword. */
@@ -114,7 +119,7 @@ export interface GdsSidebarProps extends GdsLayoutPrimitiveBaseProps {
 
 /** Full-bleed wrapper that pulls its content outward with negative inline margins. */
 export interface GdsBleedProps extends GdsLayoutPrimitiveBaseProps {
-  /** Amount to bleed outward, as a spacing token; may vary per breakpoint. Defaults to `md`. */
+  /** Amount to bleed outward, as a spacing token; may vary per breakpoint. Defaults to `page-gutter`. */
   bleed?: GdsResponsiveValue<GdsLayoutToken>;
 }
 
@@ -136,7 +141,7 @@ const breakpointPixels: Record<Exclude<GdsLayoutBreakpoint, 'base'>, number> = {
 
 const GdsMantineBox = Box as unknown as ElementType;
 
-const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0>, string> = {
+const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey>, string> = {
   none: '0',
   xs: 'var(--mantine-spacing-xs)',
   sm: 'var(--mantine-spacing-sm)',
@@ -204,7 +209,7 @@ export function normalizeGdsResponsiveValue<T>(value: GdsResponsiveValue<T> | un
 function resolveSpacing(value: GdsLayoutToken | undefined) {
   if (value === undefined) return undefined;
   if (value === 0) return '0';
-  return spacingTokenMap[value];
+  return value in spacingTokenMap ? spacingTokenMap[value as keyof typeof spacingTokenMap] : `var(--gds-space-${value})`;
 }
 
 function resolveSize(value: GdsLayoutSize | undefined) {
@@ -362,10 +367,10 @@ export const GdsBox = forwardRef<HTMLElement, GdsBoxProps>(function GdsBox({
   );
 });
 
-/** Vertical flex stack (`gap` defaults to `md`, `align` to `stretch`); `reverse` flips to `column-reverse`. */
+/** Vertical flex stack (`gap` defaults to `stack-gap`, `align` to `stretch`); `reverse` flips to `column-reverse`. */
 export const GdsStack = forwardRef<HTMLElement, GdsStackProps>(function GdsStack({
   reverse = false,
-  gap = 'md',
+  gap = 'stack-gap',
   align = 'stretch',
   component = 'div',
   style,
@@ -384,9 +389,9 @@ export const GdsStack = forwardRef<HTMLElement, GdsStackProps>(function GdsStack
   );
 });
 
-/** Horizontal flex row (`gap` defaults to `sm`, `align` to `center`, `wrap` to `wrap`). */
+/** Horizontal flex row (`gap` defaults to `inline-gap-tight`, `align` to `center`, `wrap` to `wrap`). */
 export const GdsInline = forwardRef<HTMLElement, GdsInlineProps>(function GdsInline({
-  gap = 'sm',
+  gap = 'inline-gap-tight',
   align = 'center',
   justify = 'start',
   wrap = 'wrap',
@@ -419,7 +424,7 @@ export const GdsInline = forwardRef<HTMLElement, GdsInlineProps>(function GdsInl
 export const GdsCluster = forwardRef<HTMLElement, GdsClusterProps>(function GdsCluster({
   align = 'center',
   justify = 'between',
-  gap = 'sm',
+  gap = 'inline-gap-tight',
   ...props
 }, ref) {
   return <GdsInline ref={ref} align={align} justify={justify} gap={gap} {...props} />;
@@ -439,7 +444,7 @@ function resolveGridColumns(columns: number | 'auto-fit' | 'auto-fill' | undefin
 export const GdsGrid = forwardRef<HTMLElement, GdsGridProps>(function GdsGrid({
   columns = { base: 1, md: 2 },
   minColumnWidth = 'content',
-  gap = 'md',
+  gap = 'grid-gap',
   component = 'div',
   className,
   style,
@@ -473,7 +478,7 @@ export const GdsGrid = forwardRef<HTMLElement, GdsGridProps>(function GdsGrid({
  */
 export const GdsColumnGrid = forwardRef<HTMLElement, GdsColumnGridProps>(function GdsColumnGrid({
   columns = 12,
-  gap = 'md',
+  gap = 'grid-gap',
   component = 'div',
   className,
   style,
@@ -541,7 +546,7 @@ function splitTemplate(ratio: NonNullable<GdsSplitProps['ratio']>) {
 export const GdsSplit = forwardRef<HTMLElement, GdsSplitProps>(function GdsSplit({
   ratio = '1:1',
   collapseBelow = 'md',
-  gap = 'lg',
+  gap = 'grid-gap-loose',
   className,
   style,
   ...props
@@ -568,7 +573,7 @@ export const GdsSidebar = forwardRef<HTMLElement, GdsSidebarProps>(function GdsS
   side = 'start',
   sidebarWidth = 'content',
   collapseBelow = 'md',
-  gap = 'lg',
+  gap = 'grid-gap-loose',
   className,
   style,
   ...props
@@ -594,7 +599,7 @@ export const GdsSidebar = forwardRef<HTMLElement, GdsSidebarProps>(function GdsS
 
 /** Breaks its content out of the parent's inline padding via negative inline margins (`bleed` default `md`). */
 export const GdsBleed = forwardRef<HTMLElement, GdsBleedProps>(function GdsBleed({
-  bleed = 'md',
+  bleed = 'page-gutter',
   className,
   style,
   ...props
@@ -622,7 +627,7 @@ export const GdsBleed = forwardRef<HTMLElement, GdsBleedProps>(function GdsBleed
 export const GdsContainer = forwardRef<HTMLElement, GdsContainerProps>(function GdsContainer({
   size = 'page',
   center = true,
-  padding = { base: 'md', md: 'lg' },
+  padding = { base: 'page-gutter', md: 'page-gutter-loose' },
   className,
   style,
   ...props

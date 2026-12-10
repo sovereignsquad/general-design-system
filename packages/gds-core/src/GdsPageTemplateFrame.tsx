@@ -86,7 +86,7 @@ function actionIsBusy(action: GdsPageTemplateAction): boolean {
 export function renderActions(actions: GdsPageTemplateAction[] = []) {
   if (!actions.length) return null;
   return (
-    <Group gap="sm" wrap="wrap">
+    <Group gap="inline-gap-tight" wrap="wrap">
       {actions.map((action) => {
         const busy = actionIsBusy(action);
         return (
@@ -121,20 +121,20 @@ export function PageTemplateFrame({
 }: GdsPageTemplateBaseProps & { id: GdsPageTemplateId }) {
   const { t } = useGdsTranslation();
   return (
-    <GdsBox component={landmark === 'main' ? 'main' : 'div'} padding={{ base: 'md', md: 'xl' }} data-gds-page-template={id}>
-      <GdsStack gap="lg">
+    <GdsBox component={landmark === 'main' ? 'main' : 'div'} padding={{ base: 'panel-padding', md: 'panel-padding-xloose' }} data-gds-page-template={id}>
+      <GdsStack gap="stack-gap-loose">
         <PageHeader
           title={title}
           description={description}
           eyebrow={eyebrow}
           actions={(
-            <Group gap="sm" wrap="wrap">
+            <Group gap="inline-gap-tight" wrap="wrap">
               <StatusBadge status={statusVariantForState(state)}>{statusLabel ?? stateTitle(state, t)}</StatusBadge>
               {renderActions(actions)}
             </Group>
           )}
         />
-        {metadata ? <Card withBorder radius="lg" padding="md">{metadata}</Card> : null}
+        {metadata ? <Card withBorder radius="lg" padding="card-padding">{metadata}</Card> : null}
         {children}
       </GdsStack>
     </GdsBox>

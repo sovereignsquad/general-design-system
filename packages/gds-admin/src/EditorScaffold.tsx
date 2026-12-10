@@ -34,7 +34,7 @@ export function EditorScaffold({
   stickyFooter = false,
 }: EditorScaffoldProps) {
   return (
-    <Stack gap="lg">
+    <Stack gap="stack-gap-loose">
       {header}
       {context}
       <Grid style={{ gap: 'var(--mantine-spacing-lg)', alignItems: 'start' }}>
@@ -43,7 +43,7 @@ export function EditorScaffold({
         </Grid.Col>
         {(preview || settings) ? (
           <Grid.Col span={{ base: 12, md: preview ? 5 : 4 }}>
-            <Stack gap="lg">
+            <Stack gap="stack-gap-loose">
               {preview}
               {settings}
             </Stack>
@@ -55,7 +55,7 @@ export function EditorScaffold({
           <Paper
             withBorder
             radius="xl"
-            p="md"
+            p="card-padding"
             style={{
               position: 'sticky',
               bottom: '1rem',

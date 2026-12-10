@@ -155,7 +155,7 @@ function ActionGroup({
   }
 
   return (
-    <Group gap="sm" justify="center" wrap="wrap">
+    <Group gap="inline-gap-tight" justify="center" wrap="wrap">
       {actions.map((actionConfig, index) => (
         <SemanticButton
           key={`${actionConfig.action}-${index}`}

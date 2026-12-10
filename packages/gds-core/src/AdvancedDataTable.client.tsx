@@ -128,11 +128,11 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
   }
 
   // `sm` keeps comfortable rows readable without widening narrow tables past their container.
-  const horizontalSpacing = density === 'compact' ? 'xs' : 'sm';
-  const verticalSpacing = density === 'compact' ? 6 : 10;
+  const horizontalSpacing = density === 'compact' ? 'list-item-padding' : 'list-item-padding-loose';
+  const verticalSpacing = density === 'compact' ? 'list-item-padding-xtight' : 'list-item-padding';
 
   return (
-    <Stack gap="sm">
+    <Stack gap="stack-gap-tight">
       <Group justify="space-between" align="center">
         <Text size="sm" fw={600}>{rows.length} rows</Text>
         <SegmentedControl
@@ -234,7 +234,7 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
       </ScrollArea>
 
       {responsiveFallback === 'stacked-cards' ? (
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {sortedRows.slice(0, 3).map((row, index) => {
             const id = rowId(row, index);
             return (

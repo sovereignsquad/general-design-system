@@ -46,10 +46,10 @@ const trendLane: Record<MetricTrendTone, 'success' | 'danger' | 'neutral'> = {
  */
 export function MetricCard({ label, value, description, trend, icon, footer }: MetricCardProps) {
   return (
-    <Card withBorder radius="lg" padding="lg">
-      <Stack gap="md">
+    <Card withBorder radius="lg" padding="card-padding-loose">
+      <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start" wrap="nowrap">
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             <Text size="sm" c="dimmed" fw={600}>
               {label}
             </Text>
@@ -64,7 +64,7 @@ export function MetricCard({ label, value, description, trend, icon, footer }: M
         </Group>
 
         {(description || trend) ? (
-          <Group justify="space-between" align="center" gap="sm">
+          <Group justify="space-between" align="center" gap="inline-gap-tight">
             {description ? (
               <Text size="sm" c="dimmed" flex={1}>
                 {description}

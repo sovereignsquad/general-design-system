@@ -138,7 +138,7 @@ export function MonospaceInputFrame({ children, style, ...props }: GdsBoxWithChi
 /** Padded box with a leading accent border in the primary color, for inset or quoted content. */
 export function SemanticInset({ children, style, ...props }: GdsBoxWithChildrenProps) {
   return (
-    <Box p="md" style={{ borderInlineStart: '3px solid var(--mantine-primary-color-filled)', ...style }} {...props}>
+    <Box p="panel-padding" style={{ borderInlineStart: '3px solid var(--mantine-primary-color-filled)', ...style }} {...props}>
       {children}
     </Box>
   );
@@ -147,7 +147,7 @@ export function SemanticInset({ children, style, ...props }: GdsBoxWithChildrenP
 /** List-item box with vertical padding and a bottom divider, with list markers removed. */
 export function ListItemSection({ children, style, ...props }: GdsBoxWithChildrenProps) {
   return (
-    <Box component="li" py="sm" style={{ listStyle: 'none', borderBlockEnd: '1px solid var(--mantine-color-default-border)', ...style }} {...props}>
+    <Box component="li" py="panel-padding-tight" style={{ listStyle: 'none', borderBlockEnd: '1px solid var(--mantine-color-default-border)', ...style }} {...props}>
       {children}
     </Box>
   );

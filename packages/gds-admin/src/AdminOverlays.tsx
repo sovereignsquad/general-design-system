@@ -43,8 +43,8 @@ function AdminOverlayContent({
   children,
 }: Omit<AdminOverlayBaseProps, 'opened' | 'onClose'>) {
   return (
-    <Stack gap="lg">
-      <Stack gap={4}>
+    <Stack gap="stack-gap-loose">
+      <Stack gap="text-gap-tight">
         {typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title}
         {description ? (
           typeof description === 'string' ? <Text size="sm" c="dimmed">{description}</Text> : description
@@ -138,7 +138,7 @@ export function AdminDetailDrawer({
       title={null}
     >
       <AdminOverlayContent title={title} description={description} state={state} actions={actions}>
-        <Stack gap="md">
+        <Stack gap="stack-gap">
           {media}
           {metadata}
           {children}
@@ -163,7 +163,7 @@ export interface AdminReviewLayoutProps {
 /** Simple vertical review layout stacking media, metadata, content, and actions in order. */
 export function AdminReviewLayout({ media, metadata, children, actions }: AdminReviewLayoutProps) {
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {media}
       {metadata}
       {children}

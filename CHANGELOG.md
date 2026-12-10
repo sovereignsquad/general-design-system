@@ -4,6 +4,18 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Spacing inside components follows the theme's space roles (#1071, #1078, #1077)
+
+- The density axis gains 11 space roles, each with seven tiers: `card-padding`, `panel-padding`, `pill-padding`, `section-gap`, `stack-gap`, `inline-gap`, `grid-gap`, `form-row-gap`, `list-item-padding`, `page-gutter` and `text-gap`, from `2xtight` to `2xloose`. They are emitted as `--gds-space-<role>` (the `default` tier) and `--gds-space-<role>-<tier>`, and a theme moves any tier with `GdsDensityAxis.spaceRoles`. New exports: `GDS_SPACE_ROLES`, `GDS_SPACE_TIERS`, `GDS_SPACE_ROLE_KEYS`, `GDS_DEFAULT_SPACE_ROLES`, `gdsSpaceRoleKey`, and the types `GdsSpaceRole`, `GdsSpaceTier`, `GdsSpaceRoleKey`. `gdsSpace()` accepts a role name.
+- Every `compact`/`spacious` density mode scales every role, including tiers declared as lengths.
+- `gdsTheme.spacing` declares every density step and every role name, so Mantine spacing props, style props and the `GdsStack`/`GdsInline`/`GdsGrid` primitives accept `gap="stack-gap-tight"`.
+- Fixed (#1078): `gdsTheme.spacing` declared only `xs`-`xl`, so the 44 `gap="2xs"` props and the one `gap="4xs"` in gds-core and gds-admin rendered Mantine's 16px fallback. They render 4px.
+- `gdsTheme.spacing` carries every role key and its first-hyphen-free spelling (`cardpadding-tight`), which Mantine style props (`p`, `px`, `m*`) look up, so `p="card-padding"` resolves to the role token.
+- Every gds-core and gds-admin component names a space role for its gaps, paddings and margins (829 props). Default rendering is unchanged apart from the #1078 fix; the literal pixel gaps (`gap={2}`, `{4}`, `{6}`, `{8}`) become `text-gap` tiers of the same size, which now follow the density factor.
+- Breaking: `resolveGdsCardContract` returns `padding` as a `card-padding` tier and `gap` as a `stack-gap` tier instead of a step; `DetailProfileShell`'s `padding` prop takes `card-padding-tight`, `card-padding` or `card-padding-loose`. The defaults of `GdsStack`, `GdsInline`, `GdsCluster`, `GdsGrid`, `GdsColumnGrid`, `GdsSplit`, `GdsSidebar`, `GdsBleed`, `GdsContainer`, `ActionBar`, `SidebarNav` and `DiscoveryShell` are role names of the same size.
+- `verify:density-token-adoption` fails a JSX spacing prop in a gds-core or gds-admin component that names a step, a number other than 0, or an undeclared key.
+- The geometry reference and `verify:theme-geometry-runtime` measure spacing steps `3xs`-`3xl` and every role's default tier; the canary overrides each with an off-scale value.
+
 ### Every size of every control follows the theme (#1070, #1077)
 
 - The density axis gains `controlPaddingX`, `controlFontSizes`, `controlIconSizes`, `controlGaps` and `controlScale`, emitted per size step as `--gds-control-padding-x-*`, `--gds-control-font-size-*`, `--gds-control-icon-size-*`, `--gds-control-gap-*` and `--gds-control-scale-*`. Defaults equal Mantine's own values.

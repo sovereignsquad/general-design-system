@@ -113,7 +113,7 @@ export function InlineAlert({
     <Paper
       withBorder
       radius="md"
-      p="sm"
+      p="card-padding-tight"
       role={live ? (severity === 'error' ? 'alert' : 'status') : 'group'}
       aria-live={live && livePolicy !== 'off' ? livePolicy : undefined}
       aria-atomic={live ? 'true' : undefined}
@@ -121,9 +121,9 @@ export function InlineAlert({
       data-gds-inline-alert={severity}
       style={{ background: tone.bg, color: tone.fg, ['--paper-border-color' as string]: 'var(--gds-border-subtle)' }}
     >
-      <Group gap="sm" wrap="nowrap" align="flex-start">
+      <Group gap="inline-gap-tight" wrap="nowrap" align="flex-start">
         <GdsIcons.Info size="1rem" aria-hidden="true" style={{ flex: 'none', marginBlockStart: 'var(--gds-space-2xs)' }} />
-        <Stack gap="xs" style={{ minWidth: 0, flex: 1 }}>
+        <Stack gap="stack-gap-xtight" style={{ minWidth: 0, flex: 1 }}>
           <Text id={titleId} size="sm" fw={700} c="inherit">{title}</Text>
           {statusText ? (
             <Badge variant="light" color={notificationColorMap[severity]} w="fit-content">
@@ -157,11 +157,11 @@ export function BannerNotice({
 
   if (variant === 'compact') {
     return (
-      <Paper withBorder radius="lg" p="xs">
+      <Paper withBorder radius="lg" p="card-padding-xtight">
         <Group
           justify="center"
           align="center"
-          gap="xs"
+          gap="inline-gap-xtight"
           wrap="nowrap"
           role={severity === 'error' ? 'alert' : 'status'}
           aria-live={livePolicy === 'off' ? undefined : livePolicy}
@@ -178,14 +178,14 @@ export function BannerNotice({
     <Paper
       withBorder
       radius="lg"
-      p="md"
+      p="card-padding"
       role={severity === 'error' ? 'alert' : 'status'}
       aria-live={livePolicy === 'off' ? undefined : livePolicy}
       aria-atomic="true"
     >
-      <Stack gap="xs">
+      <Stack gap="stack-gap-xtight">
         <Group justify="space-between" align="center">
-          <Group gap="xs">
+          <Group gap="inline-gap-xtight">
             {eyebrow ? <Badge variant="light">{eyebrow}</Badge> : null}
             <Badge variant="light" color={notificationColorMap[severity]}>
               {severityLabel(severity, t)}
@@ -232,8 +232,8 @@ export function NotificationCenterView({
   const visibleNotifications = notifications.filter((item) => item.persistence !== 'announcement-only' && !item.announcementOnly);
 
   return (
-    <Paper withBorder radius="lg" p="md" role="region" aria-label={typeof title === 'string' ? title : 'Notifications'}>
-      <Stack gap="md">
+    <Paper withBorder radius="lg" p="card-padding" role="region" aria-label={typeof title === 'string' ? title : 'Notifications'}>
+      <Stack gap="stack-gap">
         <Group justify="space-between" align="center">
           <GdsTitle order={4}>{title}</GdsTitle>
           <Button size="xs" variant="subtle" onClick={onClear} disabled={visibleNotifications.length === 0 || !onClear}>
@@ -243,7 +243,7 @@ export function NotificationCenterView({
         {visibleNotifications.length === 0 ? (
           <Text size="sm" c="dimmed">{emptyMessage}</Text>
         ) : (
-          <Stack gap="sm">
+          <Stack gap="stack-gap-tight">
             {visibleNotifications.map((item) => (
               <InlineAlert
                 key={item.id}
@@ -253,7 +253,7 @@ export function NotificationCenterView({
                 title={item.title}
                 message={item.message}
                 action={(
-                  <Group gap="xs">
+                  <Group gap="inline-gap-xtight">
                     {item.actions?.map((action) => (
                       <Button
                         key={action.id}

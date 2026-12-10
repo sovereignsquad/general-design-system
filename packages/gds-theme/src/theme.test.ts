@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { gdsDarkPublicTheme, gdsEditorialPublicTheme, gdsFlatSurfaceTheme, gdsTheme } from './theme';
+import { GDS_SPACE_ROLE_KEYS, GDS_SPACE_STEPS } from './axes';
+
+describe('gdsTheme spacing keys (#1071, #1078)', () => {
+  it('names every density step and every space role, each reading its own token', () => {
+    const keys = [...GDS_SPACE_STEPS, ...GDS_SPACE_ROLE_KEYS];
+    const aliases = GDS_SPACE_ROLE_KEYS.map((key) => key.replace('-', ''));
+    expect(Object.keys(gdsTheme.spacing).sort()).toEqual([...keys, ...aliases].sort());
+    for (const key of keys) expect(gdsTheme.spacing[key]).toBe(`var(--gds-space-${key})`);
+  });
+
+  it('resolves a role key passed to a Mantine style prop, which drops the first hyphen before lookup', () => {
+    for (const key of GDS_SPACE_ROLE_KEYS) {
+      expect((gdsTheme.spacing as Record<string, string>)[key.replace('-', '')]).toBe(`var(--gds-space-${key})`);
+    }
+  });
+});
 
 describe('gdsTheme Input.vars (#1070)', () => {
   const wrapper = (size?: string) => gdsTheme.components.Input.vars(gdsTheme, { size }).wrapper;

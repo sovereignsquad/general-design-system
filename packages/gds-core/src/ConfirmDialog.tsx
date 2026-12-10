@@ -53,7 +53,7 @@ export function ConfirmDialog({
       trapFocus
       closeButtonProps={{ 'aria-label': t('gds.overlay.close', 'Close') }}
     >
-      <Text component="div" size="sm" mb="xl">
+      <Text component="div" size="sm" mb="section-gap-xloose">
         {children}
       </Text>
       <Group justify="flex-end">

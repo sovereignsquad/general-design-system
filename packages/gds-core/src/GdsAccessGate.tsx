@@ -177,13 +177,13 @@ export function GdsAccessGate({
       aria-labelledby={headingId}
       withBorder
       radius="xl"
-      p="lg"
+      p="card-padding-loose"
       data-gds-access-gate={id}
       data-gds-access-state={state}
     >
-      <Stack gap="lg">
-        <Group justify="space-between" gap="md" align="flex-start" wrap="wrap">
-          <Stack gap={4}>
+      <Stack gap="stack-gap-loose">
+        <Group justify="space-between" gap="inline-gap" align="flex-start" wrap="wrap">
+          <Stack gap="text-gap-tight">
             <Badge variant="light">{teaserLabel}</Badge>
             <GdsTitle id={headingId} order={3}>{title}</GdsTitle>
             <Text c="dimmed">{description}</Text>
@@ -217,7 +217,7 @@ export function GdsAccessGate({
         ) : null}
 
         {!unlocked && !loading ? (
-          <Stack gap="md" data-gds-access-locked>
+          <Stack gap="stack-gap" data-gds-access-locked>
             <Box aria-hidden="true">
               {lockedPlaceholder ?? <Skeleton height={96} radius="lg" />}
             </Box>
@@ -248,7 +248,7 @@ export function GdsAccessGate({
               } : null}
             />
             {sortedActions.some((action) => action.label) ? (
-              <Group gap="xs" wrap="wrap">
+              <Group gap="inline-gap-xtight" wrap="wrap">
                 {sortedActions.filter((action) => action.label).map((action) => (
                   <Button
                     key={`${id}-${action.kind}-${action.label}`}

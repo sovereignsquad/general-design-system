@@ -32,7 +32,7 @@ export interface PublicNavProps {
 /** Horizontal primary navigation landmark for public pages; renders governed anchors by default, or a custom link per item via `renderLink`, marking the active item with `aria-current`. */
 export function PublicNav({ items, activeId, renderLink, onNavItemSelect }: PublicNavProps) {
   return (
-    <Group component="nav" aria-label="Primary" gap="lg" wrap="nowrap">
+    <Group component="nav" aria-label="Primary" gap="inline-gap-loose" wrap="nowrap">
       {items.map((item) => {
         const active = item.id === activeId;
         if (renderLink) {

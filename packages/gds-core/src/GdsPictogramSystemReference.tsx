@@ -17,8 +17,8 @@ export function GdsPictogramSystemReference() {
   const scales = Object.keys(GDS_PICTOGRAM_SCALE_PX) as GdsPictogramScale[];
 
   return (
-    <Stack gap="md" data-gds-pictogram-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-pictogram-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The activity family — {keys.length} pictograms</Text>
         <Text size="sm">
           One governed family (<Code>{gdsActivityPictograms.id}</Code>) on a{' '}
@@ -32,9 +32,9 @@ export function GdsPictogramSystemReference() {
           ship as a solid <Code>currentColor</Code> shape because that is the only real form the
           source glyph exists in.
         </Text>
-        <Group gap="lg">
+        <Group gap="inline-gap-loose">
           {keys.map((key) => (
-            <Stack key={key} gap={4} align="center" w={72}>
+            <Stack key={key} gap="text-gap-tight" align="center" w={72}>
               <GdsPictogram pictogram={key} treatment="detail" label={gdsActivityPictograms.pictograms[key].label} />
               <Text size="xs" c="dimmed" ta="center">{gdsActivityPictograms.pictograms[key].label}</Text>
             </Stack>
@@ -42,7 +42,7 @@ export function GdsPictogramSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Contextual treatments — {treatments.length} contexts, one drawing each</Text>
         <Text size="sm">
           <Code>list</Code>, <Code>detail</Code>, <Code>hero</Code>, and <Code>pin</Code> each
@@ -75,16 +75,16 @@ export function GdsPictogramSystemReference() {
 </GdsTableScrollContainer>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Scales — {scales.length} sizes, stroke tuned per size</Text>
         <Text size="sm">
           The same <Code>soccer</Code> drawing at each scale, with the grid-space stroke width
           (<Code>GDS_PICTOGRAM_STROKE_BY_SCALE</Code>) that keeps it legible at that rendered
           size — <Code>scale</Code> overrides a treatment&rsquo;s default here to isolate the axis.
         </Text>
-        <Group gap="xl" align="flex-end">
+        <Group gap="inline-gap-xloose" align="flex-end">
           {scales.map((scale) => (
-            <Stack key={scale} gap={4} align="center">
+            <Stack key={scale} gap="text-gap-tight" align="center">
               <GdsPictogram pictogram="soccer" scale={scale} label={`Soccer at ${scale}`} />
               <Text size="xs" c="dimmed">{scale} · {GDS_PICTOGRAM_SCALE_PX[scale]}px · stroke {GDS_PICTOGRAM_STROKE_BY_SCALE[scale]}</Text>
             </Stack>
@@ -92,7 +92,7 @@ export function GdsPictogramSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Interaction states — {STATES.length} states, token colour only</Text>
         <Text size="sm">
           Rendered at the <Code>detail</Code> treatment so <Code>selected</Code>&rsquo;s accent
@@ -124,7 +124,7 @@ export function GdsPictogramSystemReference() {
 </GdsTableScrollContainer>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Hero layering — {GDS_PICTOGRAM_HERO_LAYERS.length} layers, scale/opacity only</Text>
         <Text size="sm">
           The bounded recipe behind the <Code>hero</Code> treatment: the real mark plus{' '}
@@ -155,13 +155,13 @@ export function GdsPictogramSystemReference() {
           </Table.Tbody>
         </Table>
 </GdsTableScrollContainer>
-        <Group gap="xl" align="center">
+        <Group gap="inline-gap-xloose" align="center">
           <GdsPictogram pictogram="basketball" treatment="hero" label="Basketball, hero treatment" />
           <GdsPictogram pictogram="camps" treatment="hero" label="Camps, hero treatment" />
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Numeric contract — read from the exports, never retyped</Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
@@ -195,15 +195,15 @@ export function GdsPictogramSystemReference() {
 </GdsTableScrollContainer>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Usage rules — {gdsPictogramUsageRules.length} rules from the source guidelines</Text>
         <Text size="sm">
           Shipped as data (<Code>gdsPictogramUsageRules</Code>) rather than retyped prose, so
           this list can never drift from what the mechanism actually enforces or documents.
         </Text>
-        <Stack gap={4}>
+        <Stack gap="text-gap-tight">
           {gdsPictogramUsageRules.map((rule) => (
-            <Group key={rule.id} gap="xs" align="flex-start" wrap="nowrap">
+            <Group key={rule.id} gap="inline-gap-xtight" align="flex-start" wrap="nowrap">
               <Badge size="xs" variant="light" style={{ flexShrink: 0 }}>{rule.treatment}</Badge>
               <Text size="sm">{rule.rule}</Text>
             </Group>
@@ -211,7 +211,7 @@ export function GdsPictogramSystemReference() {
         </Stack>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Decorative vs informative — the accessibility contract</Text>
         <Text size="sm">
           Exact parity with <Code>GdsIcon</Code>: no <Code>label</Code> renders{' '}
@@ -219,12 +219,12 @@ export function GdsPictogramSystemReference() {
           with an <Code>aria-label</Code>. Pictograms are never mirrored for RTL locales — they
           are direction-neutral drawings, not directional glyphs.
         </Text>
-        <Group gap="xl">
-          <Group gap="xs">
+        <Group gap="inline-gap-xloose">
+          <Group gap="inline-gap-xtight">
             <GdsPictogram pictogram="tennis" />
             <Text size="sm">Decorative — no label, aria-hidden, the card&rsquo;s own title carries the name</Text>
           </Group>
-          <Group gap="xs">
+          <Group gap="inline-gap-xtight">
             <GdsPictogram pictogram="tennis" label="Tennis" />
             <Text size="sm">Informative — labelled, the pictogram alone carries the name</Text>
           </Group>

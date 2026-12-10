@@ -30,8 +30,8 @@ export function DocsCodeBlock({ code, language, title, withCopy = true }: DocsCo
   };
 
   return (
-    <Paper withBorder radius="lg" p="md">
-      <Stack gap="sm">
+    <Paper withBorder radius="lg" p="card-padding">
+      <Stack gap="stack-gap-tight">
         {(title || withCopy) ? (
           <Group justify="space-between" align="center">
             <Stack gap={0}>

@@ -201,7 +201,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
 
   return (
     <Modal opened={opened} onClose={onClose} title={t('gds.search.title', 'Search')} size="lg" closeButtonProps={{ 'aria-label': t('gds.overlay.close', 'Close') }} data-gds-site-search="">
-      <Stack gap="sm">
+      <Stack gap="stack-gap-tight">
         <TextInput
           data-autofocus
           value={query}
@@ -221,9 +221,9 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
         </Text>
         <Box id={listId} role="listbox" aria-label={t('gds.search.results', 'Search results')}>
           {groups.map((group) => (
-            <Box key={group.name} role="group" aria-label={group.name || undefined} mb="sm">
+            <Box key={group.name} role="group" aria-label={group.name || undefined} mb="section-gap-tight">
               {group.name ? (
-                <Text size="xs" fw={600} tt="uppercase" c="dimmed" mb={4} aria-hidden>
+                <Text size="xs" fw={600} tt="uppercase" c="dimmed" mb="text-gap-tight" aria-hidden>
                   {group.name}
                 </Text>
               ) : null}
@@ -238,7 +238,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
                     data-gds-search-href={item.href}
                     onMouseEnter={() => setActive(index)}
                     onClick={() => choose(item)}
-                    p="xs"
+                    p="panel-padding-xtight"
                     style={{
                       cursor: 'pointer',
                       borderRadius: 'var(--gds-radius-sm)',

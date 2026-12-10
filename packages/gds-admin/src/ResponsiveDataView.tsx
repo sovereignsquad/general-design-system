@@ -89,7 +89,7 @@ export function ResponsiveDataView<T extends Record<string, unknown>>({
   const [view, setView] = useUncontrolled<ResponsiveDataViewMode>({ value: viewProp, defaultValue: defaultView, finalValue: 'table', onChange: onViewChange });
   const showCards = isMobile || view === 'grid';
   const cards = (
-    <SimpleGrid cols={isMobile ? { base: 1, sm: 2 } : { base: 1, sm: 2, lg: 3 }} spacing="md">
+    <SimpleGrid cols={isMobile ? { base: 1, sm: 2 } : { base: 1, sm: 2, lg: 3 }} spacing="grid-gap">
       {data.map((item, index) => (
         <React.Fragment key={getRowKey ? getRowKey(item, index) : index}>
           {renderCard(item, index)}
@@ -99,13 +99,13 @@ export function ResponsiveDataView<T extends Record<string, unknown>>({
   );
 
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {toolbar}
       {showViewToggle && !isMobile ? (
         <GdsViewToggle value={view} onChange={setView} />
       ) : null}
       {activeFilters.length ? (
-        <Group gap="xs" wrap="wrap">
+        <Group gap="inline-gap-xtight" wrap="wrap">
           {activeFilters.map((filter, index) =>
             filter.onRemove ? (
               <GdsRemovableTag
@@ -123,7 +123,7 @@ export function ResponsiveDataView<T extends Record<string, unknown>>({
           )}
         </Group>
       ) : null}
-      {mobileFilters && isMobile ? <Stack gap="xs">{mobileFilters}</Stack> : null}
+      {mobileFilters && isMobile ? <Stack gap="stack-gap-xtight">{mobileFilters}</Stack> : null}
       {filterDrawer && isMobile ? filterDrawer : null}
       {error ? (
         <StateBlock variant="error" title="Unable to load data" description={error} action={errorAction} compact />

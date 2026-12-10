@@ -146,10 +146,10 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
 
 function LoadingHero({ compact }: { compact: boolean }) {
   return (
-    <Paper withBorder radius="xl" p={compact ? 'lg' : 'xl'}>
+    <Paper withBorder radius="xl" p={compact ? 'card-padding-loose' : 'card-padding-xloose'}>
       <Grid style={{ gap: compact ? 'var(--mantine-spacing-lg)' : 'var(--mantine-spacing-xl)', alignItems: 'center' }}>
         <Grid.Col span={{ base: 12, md: 6 }}>
-          <Stack gap="md">
+          <Stack gap="stack-gap">
             <Skeleton height={16} width={96} radius="xl" />
             <Skeleton height={48} width="90%" radius="md" />
             <Skeleton height={18} width="100%" radius="md" />
@@ -276,8 +276,8 @@ export function EditorialHero({
   });
 
   const textSlot = (
-    <Stack gap={compact ? 'md' : 'lg'} justify="center" h="100%" className={classNames?.content}>
-      <Stack gap="sm" align={stackAlign}>
+    <Stack gap={compact ? 'stack-gap' : 'stack-gap-loose'} justify="center" h="100%" className={classNames?.content}>
+      <Stack gap="stack-gap-tight" align={stackAlign}>
         {eyebrow ? (
           <Text size="sm" fw={700} c="dimmed" ta={textAlign}>
             {eyebrow}
@@ -304,13 +304,13 @@ export function EditorialHero({
       ) : null}
 
       {meta.length ? (
-        <Group gap="sm" wrap="wrap" aria-label="Supporting details" className={classNames?.meta}>
+        <Group gap="inline-gap-tight" wrap="wrap" aria-label="Supporting details" className={classNames?.meta}>
           {meta.map((item) => (
             <Group
               key={item.id}
-              gap={6}
-              px="sm"
-              py={6}
+              gap="text-gap"
+              px="panel-padding-tight"
+              py="pill-padding"
               style={{
                 borderRadius: 'var(--mantine-radius-xl)',
                 background: 'light-dark(var(--mantine-color-gray-0), color-mix(in srgb, var(--mantine-color-dark-7) 92%, black))',
@@ -352,7 +352,7 @@ export function EditorialHero({
       component="section"
       withBorder
       radius="xl"
-      p={compact ? 'lg' : 'xl'}
+      p={compact ? 'card-padding-loose' : 'card-padding-xloose'}
       className={classNames?.root}
       style={surfaceVariant === 'flat-public' ? { boxShadow: 'none' } : undefined}
     >

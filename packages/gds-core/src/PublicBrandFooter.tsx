@@ -66,11 +66,11 @@ export function PublicBrandFooter({
       component="footer"
       withBorder
       radius="xl"
-      p={compact ? 'lg' : 'xl'}
+      p={compact ? 'card-padding-loose' : 'card-padding-xloose'}
       className={classNames?.root}
       data-layout-variant={layoutVariant}
     >
-      <Stack gap="lg">
+      <Stack gap="stack-gap-loose">
         <Grid style={{ gap: compact ? 'var(--mantine-spacing-lg)' : 'var(--mantine-spacing-xl)', alignItems: 'flex-start' }}>
           {media ? (
             <Grid.Col span={{ base: 12, md: mediaSpan }}>
@@ -78,12 +78,12 @@ export function PublicBrandFooter({
             </Grid.Col>
           ) : null}
           <Grid.Col span={{ base: 12, md: primarySpan }}>
-            <Stack gap={compact ? 'xs' : 'sm'} className={classNames?.primary}>
+            <Stack gap={compact ? 'stack-gap-xtight' : 'stack-gap-tight'} className={classNames?.primary}>
               {brandTitle ? <GdsTitle order={4}>{brandTitle}</GdsTitle> : null}
               {description ? <Text c="dimmed">{description}</Text> : null}
               {actions ? <Box>{actions}</Box> : null}
               {links.length > 0 ? (
-                <Group component="ul" gap="md" wrap="wrap" m={0} p={0} style={{ listStyle: 'none' }} data-gds-footer-links="">
+                <Group component="ul" gap="inline-gap" wrap="wrap" m={0} p={0} style={{ listStyle: 'none' }} data-gds-footer-links="">
                   {links.map((link) => (
                     <li key={link.id}>
                       <Anchor
@@ -100,7 +100,7 @@ export function PublicBrandFooter({
           </Grid.Col>
           {secondary ? (
             <Grid.Col span={{ base: 12, md: secondarySpan }}>
-              <Stack gap={compact ? 'xs' : 'sm'} className={classNames?.secondary}>
+              <Stack gap={compact ? 'stack-gap-xtight' : 'stack-gap-tight'} className={classNames?.secondary}>
                 {secondary}
               </Stack>
             </Grid.Col>
@@ -109,7 +109,7 @@ export function PublicBrandFooter({
         {legal ? (
           <>
             <Divider />
-            <Group justify="space-between" gap="sm" wrap="wrap" className={classNames?.legal}>
+            <Group justify="space-between" gap="inline-gap-tight" wrap="wrap" className={classNames?.legal}>
               {typeof legal === 'string' ? (
                 <Text size="sm" c="dimmed">
                   {legal}

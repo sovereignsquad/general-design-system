@@ -138,8 +138,8 @@ export function ShareButtonGroup({
   }
 
   return (
-    <Stack gap="sm">
-      <Stack gap={2}>
+    <Stack gap="stack-gap-tight">
+      <Stack gap="text-gap-xtight">
         <Text fw={600}>{label}</Text>
         {description ? (
           <Text size="sm" c="dimmed">
@@ -147,7 +147,7 @@ export function ShareButtonGroup({
           </Text>
         ) : null}
       </Stack>
-      <Group gap="sm" wrap="wrap">
+      <Group gap="inline-gap-tight" wrap="wrap">
         {channels.map((channel) => {
           if (channel === 'copy') {
             return <ShareAction key={channel} channel={channel} compact={compact} onClick={() => void handleCopy()} />;

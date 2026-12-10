@@ -177,7 +177,7 @@ function renderSections(t: GdsTemplateTranslate, sections: GdsPageTemplateSectio
     return <StateBlock variant="empty" title={t('gds.gdsPageTemplates.noSections.title', "Nothing to show yet")} description={t('gds.gdsPageTemplates.noSections.description', "Sections appear here once they are available.")} compact titleOrder={2} />;
   }
   return (
-    <GdsGrid columns={{ base: 1, md: 2 }} gap="md">
+    <GdsGrid columns={{ base: 1, md: 2 }} gap="grid-gap">
       {sections.map((section) => (
         <SectionPanel titleOrder={2} key={section.id} title={section.title} description={section.description}>
           {section.content}
@@ -204,8 +204,8 @@ export function GdsAdminDashboardTemplate({
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={(
-          <GdsStack gap="lg">
-            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="md">
+          <GdsStack gap="stack-gap-loose">
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="grid-gap">
               {metrics.length ? metrics.map((metric) => <MetricCard key={String(metric.label)} {...metric} />) : <StateBlock variant="empty" title={t('gds.gdsPageTemplates.noMetrics.title', "No metrics yet")} description={t('gds.gdsPageTemplates.noMetrics.description', "Metrics appear here once they are available.")} compact titleOrder={2} />}
             </SimpleGrid>
             {renderSections(t, sections)}
@@ -232,7 +232,7 @@ export function GdsSettingsTemplate({
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={groups.length ? (
-          <GdsStack gap="md">
+          <GdsStack gap="stack-gap">
             {groups.map((group) => (
               <SectionPanel titleOrder={2} key={group.id} title={group.title} description={group.description}>
                 {group.fields}
@@ -264,7 +264,7 @@ export function GdsResourceManagerTemplate<T extends Record<string, unknown> = R
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={(
-          <GdsGrid columns={{ base: 1, lg: detail ? 2 : 1 }} gap="lg">
+          <GdsGrid columns={{ base: 1, lg: detail ? 2 : 1 }} gap="grid-gap-loose">
             <SectionPanel titleOrder={2} title={t('gds.gdsPageTemplates.resources.title', "Resources")}>
               <SimpleDataTable rows={rows} columns={columns} getRowKey={getRowKey} emptyTitle={t('gds.gdsPageTemplates.resources.emptyTitle', "No resources yet")} emptyDescription={t('gds.gdsPageTemplates.resources.emptyDescription', "Create or import a resource to get started.")} stateTitleOrder={3} />
             </SectionPanel>
@@ -294,7 +294,7 @@ export function GdsCrudEditorTemplate({
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={(
-          <GdsStack gap="lg">
+          <GdsStack gap="stack-gap-loose">
             {summary ? <SectionPanel titleOrder={2} title={t('gds.gdsPageTemplates.crud.summaryTitle', "Summary")}>{summary}</SectionPanel> : null}
             <SectionPanel titleOrder={2} title={t('gds.gdsPageTemplates.crud.editorTitle', "Editor")}>{form}</SectionPanel>
             {destructiveZone ? <SectionPanel titleOrder={2} title={t('gds.gdsPageTemplates.crud.destructiveTitle', "Destructive actions")} description={t('gds.gdsPageTemplates.crud.destructiveDescription', "These changes cannot be undone.")}>{destructiveZone}</SectionPanel> : null}
@@ -328,21 +328,21 @@ export function GdsAnalyticsTemplate<T extends Record<string, unknown> = Record<
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={(
-          <GdsStack gap="lg">
-            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="md">
+          <GdsStack gap="stack-gap-loose">
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="grid-gap">
               {metrics.map((metric) => <MetricCard key={String(metric.label)} {...metric} />)}
             </SimpleGrid>
             <SectionPanel titleOrder={2} title={t('gds.gdsPageTemplates.analytics.chartsTitle', "Charts")}>
-              <GdsStack gap="md">
+              <GdsStack gap="stack-gap">
                 {periodControl}
                 {charts?.length ? (
-                  <SimpleGrid cols={{ base: 1, lg: charts.length > 1 ? 2 : 1 }} spacing="md">
+                  <SimpleGrid cols={{ base: 1, lg: charts.length > 1 ? 2 : 1 }} spacing="grid-gap">
                     {charts.map((item, index) => <Box key={index}>{item}</Box>)}
                   </SimpleGrid>
                 ) : (chart ?? <StateBlock variant="not-enough-data" title={t('gds.gdsPageTemplates.analytics.noChartTitle', "No chart available")} description={t('gds.gdsPageTemplates.analytics.noChartDescription', "The data is in the table below.")} compact titleOrder={3} />)}
               </GdsStack>
             </SectionPanel>
-            {insight ? <Card withBorder radius="lg" padding="md">{insight}</Card> : null}
+            {insight ? <Card withBorder radius="lg" padding="card-padding">{insight}</Card> : null}
             {table ?? <SimpleDataTable rows={rows} columns={columns} emptyTitle={t('gds.gdsPageTemplates.analytics.emptyTitle', "No data for this period")} emptyDescription={t('gds.gdsPageTemplates.analytics.emptyDescription', "Choose another period or check back later.")} stateTitleOrder={3} />}
           </GdsStack>
         )}
@@ -371,11 +371,11 @@ export function GdsPublicEventTemplate({
         onRetry={onRetry}
         retryLabel={retryLabel}
         successContent={(
-          <GdsGrid columns={{ base: 1, md: media ? 2 : 1 }} gap="lg">
-            {media ? <Card withBorder radius="lg" padding="md">{media}</Card> : <StateBlock variant="empty" title={t('gds.gdsPageTemplates.event.noMediaTitle', "No image")} description={t('gds.gdsPageTemplates.event.noMediaDescription', "This event has no image.")} compact titleOrder={2} />}
-            <Card withBorder radius="lg" padding="lg">
-              <Stack gap="md">
-                <Group gap="sm" wrap="wrap">
+          <GdsGrid columns={{ base: 1, md: media ? 2 : 1 }} gap="grid-gap-loose">
+            {media ? <Card withBorder radius="lg" padding="card-padding">{media}</Card> : <StateBlock variant="empty" title={t('gds.gdsPageTemplates.event.noMediaTitle', "No image")} description={t('gds.gdsPageTemplates.event.noMediaDescription', "This event has no image.")} compact titleOrder={2} />}
+            <Card withBorder radius="lg" padding="card-padding-loose">
+              <Stack gap="stack-gap">
+                <Group gap="inline-gap-tight" wrap="wrap">
                   <Badge variant="light">{t('gds.gdsPageTemplates.event.badge', "Event")}</Badge>
                   <Text fw={700}>{when}</Text>
                   {location ? <Text c="dimmed">{location}</Text> : null}
@@ -441,8 +441,8 @@ export function GdsEmptyStateTemplate({
 }: GdsEmptyStateTemplateProps) {
   return (
     <PageTemplateFrame id="empty-state-page" state={state} title={title} description={description} {...props}>
-      <Card withBorder radius="lg" padding="xl">
-        <Stack align="center" gap="lg" ta="center">
+      <Card withBorder radius="lg" padding="card-padding-xloose">
+        <Stack align="center" gap="stack-gap-loose" ta="center">
           {illustration}
           <GdsTitle order={2}>{title}</GdsTitle>
           {description ? <Text c="dimmed" maw={560}>{description}</Text> : null}
@@ -456,11 +456,11 @@ export function GdsEmptyStateTemplate({
 /** Renders a catalog of every page template as cards summarizing their contracts, states, and telemetry. */
 export function GdsPageTemplateCatalog() {
   return (
-    <GdsStack gap="md">
+    <GdsStack gap="stack-gap">
       {templateConfigs.map((template) => (
-        <Card key={template.id} withBorder radius="lg" padding="lg">
-          <Stack gap="sm">
-            <Group justify="space-between" gap="sm" wrap="wrap">
+        <Card key={template.id} withBorder radius="lg" padding="card-padding-loose">
+          <Stack gap="stack-gap-tight">
+            <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{template.title}</GdsTitle>
               <Badge variant="light">{template.id}</Badge>
             </Group>

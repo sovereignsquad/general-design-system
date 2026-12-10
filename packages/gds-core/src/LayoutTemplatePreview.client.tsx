@@ -122,7 +122,7 @@ export function GdsLayoutTemplatePreview({
 
   return (
     <SectionPanel title={title} description={description}>
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         <NativeSelect
           label="Template preset"
           aria-label="Template preset"
@@ -145,7 +145,7 @@ export function GdsLayoutTemplatePreview({
           autosize
           onChange={(event) => setSchemaText(event.currentTarget.value)}
         />
-        <Group gap="sm">
+        <Group gap="inline-gap-tight">
           <Button type="button" onClick={applySchema}>Apply schema</Button>
           <Button type="button" variant="default" onClick={resetTemplate}>Reset to template</Button>
           <Button type="button" variant="light" onClick={() => void copySchema()}>Copy schema</Button>
@@ -164,7 +164,7 @@ export function GdsLayoutTemplatePreview({
         </SectionPanel>
         {issueCount ? (
           <SectionPanel title="Schema issues" description="Fix these payload issues before using the template in production code.">
-            <Stack component="ul" gap={4}>
+            <Stack component="ul" gap="text-gap-tight">
               {renderedTemplate.issues.map((issue, index) => (
                 <li key={`${issue.blockId ?? 'schema'}-${index}`}>{issue.blockId ? `${issue.blockId}: ` : ''}{issue.message}</li>
               ))}

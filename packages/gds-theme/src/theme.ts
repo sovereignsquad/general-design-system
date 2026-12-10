@@ -8,11 +8,43 @@ import { getGdsMotionPreset } from './motion';
 const GDS_MANTINE_SCALE_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 /** Mantine scale steps that read `--gds-<family>-<step>`. */
-function gdsAxisScale(family: 'space' | 'radius' | 'font-size'): Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string> {
+function gdsAxisScale(family: 'radius' | 'font-size'): Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string> {
   return Object.fromEntries(GDS_MANTINE_SCALE_STEPS.map((step) => [step, `var(--gds-${family}-${step})`])) as Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string>;
 }
 
 type GdsControlStep = (typeof GDS_MANTINE_SCALE_STEPS)[number];
+
+/**
+ * Mantine `spacing` keys: every density step and every space role, so `gap="stack-gap-tight"` or
+ * `p="2xs"` resolves to the theme's own token. Keep in step with `GDS_SPACE_STEPS` and
+ * `GDS_SPACE_ROLE_KEYS`; theme.test.ts checks both.
+ */
+const GDS_MANTINE_SPACING = {
+  none: 'var(--gds-space-none)', '3xs': 'var(--gds-space-3xs)', '2xs': 'var(--gds-space-2xs)', xs: 'var(--gds-space-xs)', sm: 'var(--gds-space-sm)', md: 'var(--gds-space-md)', lg: 'var(--gds-space-lg)', xl: 'var(--gds-space-xl)', '2xl': 'var(--gds-space-2xl)', '3xl': 'var(--gds-space-3xl)',
+  'card-padding-2xtight': 'var(--gds-space-card-padding-2xtight)', 'card-padding-xtight': 'var(--gds-space-card-padding-xtight)', 'card-padding-tight': 'var(--gds-space-card-padding-tight)', 'card-padding': 'var(--gds-space-card-padding)', 'card-padding-loose': 'var(--gds-space-card-padding-loose)', 'card-padding-xloose': 'var(--gds-space-card-padding-xloose)', 'card-padding-2xloose': 'var(--gds-space-card-padding-2xloose)',
+  'panel-padding-2xtight': 'var(--gds-space-panel-padding-2xtight)', 'panel-padding-xtight': 'var(--gds-space-panel-padding-xtight)', 'panel-padding-tight': 'var(--gds-space-panel-padding-tight)', 'panel-padding': 'var(--gds-space-panel-padding)', 'panel-padding-loose': 'var(--gds-space-panel-padding-loose)', 'panel-padding-xloose': 'var(--gds-space-panel-padding-xloose)', 'panel-padding-2xloose': 'var(--gds-space-panel-padding-2xloose)',
+  'pill-padding-2xtight': 'var(--gds-space-pill-padding-2xtight)', 'pill-padding-xtight': 'var(--gds-space-pill-padding-xtight)', 'pill-padding-tight': 'var(--gds-space-pill-padding-tight)', 'pill-padding': 'var(--gds-space-pill-padding)', 'pill-padding-loose': 'var(--gds-space-pill-padding-loose)', 'pill-padding-xloose': 'var(--gds-space-pill-padding-xloose)', 'pill-padding-2xloose': 'var(--gds-space-pill-padding-2xloose)',
+  'section-gap-2xtight': 'var(--gds-space-section-gap-2xtight)', 'section-gap-xtight': 'var(--gds-space-section-gap-xtight)', 'section-gap-tight': 'var(--gds-space-section-gap-tight)', 'section-gap': 'var(--gds-space-section-gap)', 'section-gap-loose': 'var(--gds-space-section-gap-loose)', 'section-gap-xloose': 'var(--gds-space-section-gap-xloose)', 'section-gap-2xloose': 'var(--gds-space-section-gap-2xloose)',
+  'stack-gap-2xtight': 'var(--gds-space-stack-gap-2xtight)', 'stack-gap-xtight': 'var(--gds-space-stack-gap-xtight)', 'stack-gap-tight': 'var(--gds-space-stack-gap-tight)', 'stack-gap': 'var(--gds-space-stack-gap)', 'stack-gap-loose': 'var(--gds-space-stack-gap-loose)', 'stack-gap-xloose': 'var(--gds-space-stack-gap-xloose)', 'stack-gap-2xloose': 'var(--gds-space-stack-gap-2xloose)',
+  'inline-gap-2xtight': 'var(--gds-space-inline-gap-2xtight)', 'inline-gap-xtight': 'var(--gds-space-inline-gap-xtight)', 'inline-gap-tight': 'var(--gds-space-inline-gap-tight)', 'inline-gap': 'var(--gds-space-inline-gap)', 'inline-gap-loose': 'var(--gds-space-inline-gap-loose)', 'inline-gap-xloose': 'var(--gds-space-inline-gap-xloose)', 'inline-gap-2xloose': 'var(--gds-space-inline-gap-2xloose)',
+  'grid-gap-2xtight': 'var(--gds-space-grid-gap-2xtight)', 'grid-gap-xtight': 'var(--gds-space-grid-gap-xtight)', 'grid-gap-tight': 'var(--gds-space-grid-gap-tight)', 'grid-gap': 'var(--gds-space-grid-gap)', 'grid-gap-loose': 'var(--gds-space-grid-gap-loose)', 'grid-gap-xloose': 'var(--gds-space-grid-gap-xloose)', 'grid-gap-2xloose': 'var(--gds-space-grid-gap-2xloose)',
+  'form-row-gap-2xtight': 'var(--gds-space-form-row-gap-2xtight)', 'form-row-gap-xtight': 'var(--gds-space-form-row-gap-xtight)', 'form-row-gap-tight': 'var(--gds-space-form-row-gap-tight)', 'form-row-gap': 'var(--gds-space-form-row-gap)', 'form-row-gap-loose': 'var(--gds-space-form-row-gap-loose)', 'form-row-gap-xloose': 'var(--gds-space-form-row-gap-xloose)', 'form-row-gap-2xloose': 'var(--gds-space-form-row-gap-2xloose)',
+  'list-item-padding-2xtight': 'var(--gds-space-list-item-padding-2xtight)', 'list-item-padding-xtight': 'var(--gds-space-list-item-padding-xtight)', 'list-item-padding-tight': 'var(--gds-space-list-item-padding-tight)', 'list-item-padding': 'var(--gds-space-list-item-padding)', 'list-item-padding-loose': 'var(--gds-space-list-item-padding-loose)', 'list-item-padding-xloose': 'var(--gds-space-list-item-padding-xloose)', 'list-item-padding-2xloose': 'var(--gds-space-list-item-padding-2xloose)',
+  'page-gutter-2xtight': 'var(--gds-space-page-gutter-2xtight)', 'page-gutter-xtight': 'var(--gds-space-page-gutter-xtight)', 'page-gutter-tight': 'var(--gds-space-page-gutter-tight)', 'page-gutter': 'var(--gds-space-page-gutter)', 'page-gutter-loose': 'var(--gds-space-page-gutter-loose)', 'page-gutter-xloose': 'var(--gds-space-page-gutter-xloose)', 'page-gutter-2xloose': 'var(--gds-space-page-gutter-2xloose)',
+  'text-gap-2xtight': 'var(--gds-space-text-gap-2xtight)', 'text-gap-xtight': 'var(--gds-space-text-gap-xtight)', 'text-gap-tight': 'var(--gds-space-text-gap-tight)', 'text-gap': 'var(--gds-space-text-gap)', 'text-gap-loose': 'var(--gds-space-text-gap-loose)', 'text-gap-xloose': 'var(--gds-space-text-gap-xloose)', 'text-gap-2xloose': 'var(--gds-space-text-gap-2xloose)',
+  // Mantine style props (p, px, m*) look keys up with their first hyphen removed.
+  'cardpadding-2xtight': 'var(--gds-space-card-padding-2xtight)', 'cardpadding-xtight': 'var(--gds-space-card-padding-xtight)', 'cardpadding-tight': 'var(--gds-space-card-padding-tight)', 'cardpadding': 'var(--gds-space-card-padding)', 'cardpadding-loose': 'var(--gds-space-card-padding-loose)', 'cardpadding-xloose': 'var(--gds-space-card-padding-xloose)', 'cardpadding-2xloose': 'var(--gds-space-card-padding-2xloose)',
+  'panelpadding-2xtight': 'var(--gds-space-panel-padding-2xtight)', 'panelpadding-xtight': 'var(--gds-space-panel-padding-xtight)', 'panelpadding-tight': 'var(--gds-space-panel-padding-tight)', 'panelpadding': 'var(--gds-space-panel-padding)', 'panelpadding-loose': 'var(--gds-space-panel-padding-loose)', 'panelpadding-xloose': 'var(--gds-space-panel-padding-xloose)', 'panelpadding-2xloose': 'var(--gds-space-panel-padding-2xloose)',
+  'pillpadding-2xtight': 'var(--gds-space-pill-padding-2xtight)', 'pillpadding-xtight': 'var(--gds-space-pill-padding-xtight)', 'pillpadding-tight': 'var(--gds-space-pill-padding-tight)', 'pillpadding': 'var(--gds-space-pill-padding)', 'pillpadding-loose': 'var(--gds-space-pill-padding-loose)', 'pillpadding-xloose': 'var(--gds-space-pill-padding-xloose)', 'pillpadding-2xloose': 'var(--gds-space-pill-padding-2xloose)',
+  'sectiongap-2xtight': 'var(--gds-space-section-gap-2xtight)', 'sectiongap-xtight': 'var(--gds-space-section-gap-xtight)', 'sectiongap-tight': 'var(--gds-space-section-gap-tight)', 'sectiongap': 'var(--gds-space-section-gap)', 'sectiongap-loose': 'var(--gds-space-section-gap-loose)', 'sectiongap-xloose': 'var(--gds-space-section-gap-xloose)', 'sectiongap-2xloose': 'var(--gds-space-section-gap-2xloose)',
+  'stackgap-2xtight': 'var(--gds-space-stack-gap-2xtight)', 'stackgap-xtight': 'var(--gds-space-stack-gap-xtight)', 'stackgap-tight': 'var(--gds-space-stack-gap-tight)', 'stackgap': 'var(--gds-space-stack-gap)', 'stackgap-loose': 'var(--gds-space-stack-gap-loose)', 'stackgap-xloose': 'var(--gds-space-stack-gap-xloose)', 'stackgap-2xloose': 'var(--gds-space-stack-gap-2xloose)',
+  'inlinegap-2xtight': 'var(--gds-space-inline-gap-2xtight)', 'inlinegap-xtight': 'var(--gds-space-inline-gap-xtight)', 'inlinegap-tight': 'var(--gds-space-inline-gap-tight)', 'inlinegap': 'var(--gds-space-inline-gap)', 'inlinegap-loose': 'var(--gds-space-inline-gap-loose)', 'inlinegap-xloose': 'var(--gds-space-inline-gap-xloose)', 'inlinegap-2xloose': 'var(--gds-space-inline-gap-2xloose)',
+  'gridgap-2xtight': 'var(--gds-space-grid-gap-2xtight)', 'gridgap-xtight': 'var(--gds-space-grid-gap-xtight)', 'gridgap-tight': 'var(--gds-space-grid-gap-tight)', 'gridgap': 'var(--gds-space-grid-gap)', 'gridgap-loose': 'var(--gds-space-grid-gap-loose)', 'gridgap-xloose': 'var(--gds-space-grid-gap-xloose)', 'gridgap-2xloose': 'var(--gds-space-grid-gap-2xloose)',
+  'formrow-gap-2xtight': 'var(--gds-space-form-row-gap-2xtight)', 'formrow-gap-xtight': 'var(--gds-space-form-row-gap-xtight)', 'formrow-gap-tight': 'var(--gds-space-form-row-gap-tight)', 'formrow-gap': 'var(--gds-space-form-row-gap)', 'formrow-gap-loose': 'var(--gds-space-form-row-gap-loose)', 'formrow-gap-xloose': 'var(--gds-space-form-row-gap-xloose)', 'formrow-gap-2xloose': 'var(--gds-space-form-row-gap-2xloose)',
+  'listitem-padding-2xtight': 'var(--gds-space-list-item-padding-2xtight)', 'listitem-padding-xtight': 'var(--gds-space-list-item-padding-xtight)', 'listitem-padding-tight': 'var(--gds-space-list-item-padding-tight)', 'listitem-padding': 'var(--gds-space-list-item-padding)', 'listitem-padding-loose': 'var(--gds-space-list-item-padding-loose)', 'listitem-padding-xloose': 'var(--gds-space-list-item-padding-xloose)', 'listitem-padding-2xloose': 'var(--gds-space-list-item-padding-2xloose)',
+  'pagegutter-2xtight': 'var(--gds-space-page-gutter-2xtight)', 'pagegutter-xtight': 'var(--gds-space-page-gutter-xtight)', 'pagegutter-tight': 'var(--gds-space-page-gutter-tight)', 'pagegutter': 'var(--gds-space-page-gutter)', 'pagegutter-loose': 'var(--gds-space-page-gutter-loose)', 'pagegutter-xloose': 'var(--gds-space-page-gutter-xloose)', 'pagegutter-2xloose': 'var(--gds-space-page-gutter-2xloose)',
+  'textgap-2xtight': 'var(--gds-space-text-gap-2xtight)', 'textgap-xtight': 'var(--gds-space-text-gap-xtight)', 'textgap-tight': 'var(--gds-space-text-gap-tight)', 'textgap': 'var(--gds-space-text-gap)', 'textgap-loose': 'var(--gds-space-text-gap-loose)', 'textgap-xloose': 'var(--gds-space-text-gap-xloose)', 'textgap-2xloose': 'var(--gds-space-text-gap-2xloose)',
+} as const;
 
 /**
  * The size step a control renders at: its `size` prop when that is a named step, the step
@@ -97,8 +129,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   // Mantine's rem() splits strings on commas, so a fallback inside var() would be mangled.
   // The defaults are declared in styles.css and re-declared by every preset's resolver.
   //
-  // Mantine's scales have no `none`, `pill` or `2xs`-`4xl` keys; those stay GDS-only.
-  spacing: gdsAxisScale('space'),
+  // Spacing also carries `none`, `3xs`, `2xs`, `2xl`, `3xl` and every space role; radius and
+  // font-size keep Mantine's five steps.
+  spacing: GDS_MANTINE_SPACING,
   radius: gdsAxisScale('radius'),
   fontSizes: gdsAxisScale('font-size'),
   black: '#111827',

@@ -114,8 +114,8 @@ function SourceBlockRow({ label, children }: { label: ReactNode; children: React
       justify="space-between"
       align="center"
       wrap="wrap"
-      gap="xs"
-      py={4}
+      gap="inline-gap-xtight"
+      py="pill-padding-tight"
       style={{ borderTop: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))' }}
     >
       <Text size="sm" fw={500} c={ROLE_META}>{label}</Text>
@@ -145,9 +145,9 @@ export function SourceBlock({ sourceType, sourceUrl, lastChecked, priceStatus, s
   }
 
   return (
-    <Paper withBorder radius="lg" p="md" data-gds-source-block="">
-      <Stack gap="xs">
-        <Group gap="xs">
+    <Paper withBorder radius="lg" p="card-padding" data-gds-source-block="">
+      <Stack gap="stack-gap-xtight">
+        <Group gap="inline-gap-xtight">
           <GdsIcon icon="SourceInfo" size="sm" />
           <Text fw={600}>{t('gds.trust.source.title', 'Information source')}</Text>
         </Group>
@@ -216,21 +216,21 @@ export function ConfirmChecklist({ items, title }: ConfirmChecklistProps) {
     <Paper
       withBorder
       radius="lg"
-      p="md"
+      p="card-padding"
       data-gds-confirm-checklist=""
       style={{ background: ROLE_WARNING_TINT_BG, borderColor: 'var(--gds-state-warning, var(--mantine-color-yellow-6))' }}
     >
       <fieldset style={{ border: 0, margin: 0, padding: 0, minInlineSize: 'auto' }}>
-        <Group component="legend" gap="xs" wrap="nowrap" style={{ padding: 0, color: ROLE_WARNING_TINT_FG }}>
+        <Group component="legend" gap="inline-gap-xtight" wrap="nowrap" style={{ padding: 0, color: ROLE_WARNING_TINT_FG }}>
           <GdsIcon icon="Checklist" size="sm" />
           <Text fw={600} c="inherit">{resolvedTitle}</Text>
         </Group>
-        <Stack gap="xs" mt="sm">
+        <Stack gap="stack-gap-xtight" mt="section-gap-tight">
           {resolvedItems.map((item, index) => {
             const key = `${index}:${item}`;
             const isChecked = Boolean(checked[key]);
             return (
-              <Group key={key} wrap="nowrap" align="center" gap="xs" style={{ minHeight: `${GDS_MIN_TARGET_PX}px` }}>
+              <Group key={key} wrap="nowrap" align="center" gap="inline-gap-xtight" style={{ minHeight: `${GDS_MIN_TARGET_PX}px` }}>
                 <Checkbox
                   checked={isChecked}
                   onChange={() => toggle(key)}

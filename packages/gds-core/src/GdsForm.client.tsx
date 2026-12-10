@@ -403,7 +403,7 @@ export function FormErrorSummary({ title: titleProp }: { title?: ReactNode }) {
 
   return (
     <Alert color="red" title={title}>
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         {blocking.map((issue) => (
           <Anchor key={`${issue.field}-${issue.message}`} href={`#${issue.field}`}>
             {issue.message}

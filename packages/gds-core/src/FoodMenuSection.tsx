@@ -67,9 +67,9 @@ export function FoodMenuSection({
 
   return (
     <Box component="section" aria-label={typeof title === 'string' ? title : 'Food menu section'}>
-      <Stack gap="xl">
-        <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
-          <Stack gap={4}>
+      <Stack gap="stack-gap-xloose">
+        <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
+          <Stack gap="text-gap-tight">
             {eyebrow ? (
               <Text size="xs" fw={700} c="dimmed" tt="uppercase">
                 {eyebrow}
@@ -90,10 +90,10 @@ export function FoodMenuSection({
           {action}
         </Group>
 
-        <Stack gap="xl">
+        <Stack gap="stack-gap-xloose">
           {visibleCategories.map((category) => (
-            <Stack key={category.id} gap="md">
-              <Stack gap={4}>
+            <Stack key={category.id} gap="stack-gap">
+              <Stack gap="text-gap-tight">
                 <GdsTitle order={3}>{category.title}</GdsTitle>
                 {category.description ? (
                   <Text size="sm" c="dimmed">
@@ -108,7 +108,7 @@ export function FoodMenuSection({
               </Stack>
 
               {category.items.length ? (
-                <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="lg">
+                <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
                   {category.items.map((item) => (
                     <PublicFoodCard key={item.id} {...item} />
                   ))}

@@ -147,10 +147,10 @@ function ThemePreviewSurface({
   copy: ExplorerCopy;
 }) {
   return (
-    <Paper withBorder radius="lg" p={{ base: 'xs', sm: 'sm', md: 'lg' }}>
-      <Stack gap="lg">
+    <Paper withBorder radius="lg" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}>
+      <Stack gap="stack-gap-loose">
         <Group justify="space-between" align="flex-start" wrap="wrap">
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             <Text fw={700}>{preset.label}</Text>
             <Text size="sm" c="dimmed">
               {preset.summary}
@@ -171,16 +171,16 @@ function ThemePreviewSurface({
           tertiary={[{ action: 'preview', size: 'sm' }]}
         />
 
-        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
-          <Paper withBorder radius="md" p={{ base: 'xs', sm: 'sm', md: 'md' }}>
-            <Stack gap="sm">
+        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="grid-gap">
+          <Paper withBorder radius="md" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+            <Stack gap="stack-gap-tight">
               <Text fw={700} size="sm">
                 {copy.tokenControls}
               </Text>
               <FormField label={copy.referenceInput} description={copy.referenceInputDescription}>
                 <TextInput aria-label={copy.referenceInput} placeholder={copy.referenceInputPlaceholder} />
               </FormField>
-              <Group gap="xs" wrap="wrap">
+              <Group gap="inline-gap-xtight" wrap="wrap">
                 <Badge color="teal" variant="light">
                   {copy.success}
                 </Badge>
@@ -242,12 +242,12 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
     <Paper
       withBorder
       radius="lg"
-      p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+      p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
       aria-label={copy.athleteGoldReferenceTitle ?? 'Gilded reference surface'}
       {...surfaceProps}
     >
-      <Stack gap="xl">
-        <Group gap="md" align="center">
+      <Stack gap="stack-gap-xloose">
+        <Group gap="inline-gap" align="center">
           <Box
             aria-hidden="true"
             style={{
@@ -278,12 +278,12 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
           </Stack>
         </Group>
 
-        <Stack gap="sm">
+        <Stack gap="stack-gap-tight">
           <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0 }}>
             Today
           </Text>
           {navItems.map((item) => (
-            <Stack key={item.id} gap="xs">
+            <Stack key={item.id} gap="stack-gap-xtight">
               {item.section ? (
                 <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0, marginTop: 'var(--gds-space-sm)' }}>
                   {item.section}
@@ -292,8 +292,8 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
               <Group
                 justify="space-between"
                 wrap="nowrap"
-                px="md"
-                py="sm"
+                px="panel-padding"
+                py="panel-padding-tight"
                 style={{
                   minHeight: 54,
                   borderRadius: 'var(--gds-radius-lg)',
@@ -305,7 +305,7 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
                   boxShadow: item.active ? `0 18px 38px ${athleteGold.glow}, inset 0 0 0 1px color-mix(in srgb, ${athleteGold.primary} 8%, transparent)` : undefined,
                 }}
               >
-                <Group gap="md" wrap="nowrap">
+                <Group gap="inline-gap" wrap="nowrap">
                   <Text aria-hidden="true" fw={700} style={{ width: 20, color: item.active ? athleteGold.accent : athleteGold.mutedDark }}>
                     {item.marker}
                   </Text>
@@ -448,18 +448,18 @@ export function ReferenceThemeExplorer({
   };
 
   return (
-    <Stack gap="xl">
+    <Stack gap="stack-gap-xloose">
       <ReferenceSection
         title={copy.themeLabTitle}
         description={copy.themeLabDescription}
       >
-        <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="lg">
+        <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="grid-gap-loose">
           <Paper
             withBorder
             radius="lg"
-            p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+            p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
           >
-            <Stack gap="md">
+            <Stack gap="stack-gap">
               <GdsTitle order={4}>{copy.themePresetTitle}</GdsTitle>
               <Badge variant="light" w="fit-content" maw="100%" data-gds-theme-lab-active>
                 {copy.selected}: {selectionSummary.label}
@@ -512,9 +512,9 @@ export function ReferenceThemeExplorer({
           <Paper
             withBorder
             radius="lg"
-            p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+            p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
           >
-            <Stack gap="md">
+            <Stack gap="stack-gap">
               <GdsTitle order={4}>{copy.brandOptionsTitle}</GdsTitle>
               <FormField label={copy.brandPrimaryColorLabel}>
                 <NativeSelect
@@ -546,14 +546,14 @@ export function ReferenceThemeExplorer({
           <Paper
             withBorder
             radius="lg"
-            p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+            p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
           >
-            <Stack gap="md" role="status" aria-live="polite">
+            <Stack gap="stack-gap" role="status" aria-live="polite">
               <GdsTitle order={4}>{copy.currentSelectionTitle}</GdsTitle>
               <Badge variant="light" w="fit-content" maw="100%" data-gds-theme-lab-active>
                 {copy.selected}: {selectionSummary.label}
               </Badge>
-              <Stack gap={6}>
+              <Stack gap="text-gap">
                 <Text fw={700}>{selectionSummary.label}</Text>
                 <Text size="sm" c="dimmed">
                   {selectionSummary.summary}
@@ -589,7 +589,7 @@ export function ReferenceThemeExplorer({
         title={copy.shippedLanesTitle}
         description={copy.shippedLanesDescription}
       >
-        <SimpleGrid cols={{ base: 1, md: 2, xl: 4 }} spacing="md">
+        <SimpleGrid cols={{ base: 1, md: 2, xl: 4 }} spacing="grid-gap">
           {vibeCatalog.map((vibe) => {
             const lane = localizedThemeCatalog[vibe.id];
             const isSelected = vibe.id === preset;
@@ -615,14 +615,14 @@ export function ReferenceThemeExplorer({
               key={lane.themeKey}
               withBorder
               radius="md"
-              p={{ base: 'xs', sm: 'sm', md: 'md' }}
+              p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}
               role="group"
               aria-label={`${lane.label} ${copy.cssVibeTheme}`}
               {...laneCardProps}
             >
-              <Stack gap={6}>
-                <Group gap="xs" justify="space-between" align="flex-start" wrap="nowrap">
-                  <Group gap={6} wrap="nowrap">
+              <Stack gap="text-gap">
+                <Group gap="inline-gap-xtight" justify="space-between" align="flex-start" wrap="nowrap">
+                  <Group gap="text-gap" wrap="nowrap">
                     <Box
                       aria-hidden="true"
                       style={{
@@ -695,7 +695,7 @@ export function ReferenceThemeExplorer({
         <Paper
           withBorder
           radius="lg"
-          p={{ base: 'xs', sm: 'sm', md: 'lg' }}
+          p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
           {...(selectedVibe ? getGdsOwnedContrastProps({
             role: 'vibe-contract',
             tokens: createGdsOwnedContrastTokens(selectedVibe, {
@@ -706,7 +706,7 @@ export function ReferenceThemeExplorer({
             }),
           }) : undefined)}
         >
-          <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
+          <SimpleGrid cols={{ base: 1, md: 3 }} spacing="grid-gap">
             {selectedVibe ? [
               [copy.tokenLabels[0], selectedVibe.primary],
               [copy.tokenLabels[1], selectedVibe.accent],
@@ -715,8 +715,8 @@ export function ReferenceThemeExplorer({
               [copy.tokenLabels[4], selectedVibe.surfaceLight],
               [copy.tokenLabels[5], selectedVibe.surfaceDark],
             ].map(([label, value]) => (
-              <Paper key={label} withBorder radius="md" p={{ base: 'xs', sm: 'sm', md: 'md' }}>
-                <Stack gap={8}>
+              <Paper key={label} withBorder radius="md" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+                <Stack gap="text-gap-loose">
                   <Box
                     aria-hidden="true"
                     style={{
@@ -746,10 +746,10 @@ export function ReferenceThemeExplorer({
         title={copy.proofTitle}
         description={copy.proofDescription}
       >
-        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="grid-gap">
           {colorSchemeProof.map((item) => (
-            <Paper key={item.id} withBorder radius="md" p={{ base: 'xs', sm: 'sm', md: 'md' }}>
-              <Stack gap={6}>
+            <Paper key={item.id} withBorder radius="md" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+              <Stack gap="text-gap">
                 <Badge variant="light" color={item.id === 'dark' ? 'violet' : item.id === 'auto' ? 'teal' : 'blue'} w="fit-content">
                   {copy.schemes[item.id]}
                 </Badge>
@@ -767,7 +767,7 @@ export function ReferenceThemeExplorer({
         title={copy.livePreviewTitle}
         description={copy.livePreviewDescription}
       >
-        <SimpleGrid cols={{ base: 1, xl: comparisonEnabled ? 2 : 1 }} spacing="lg">
+        <SimpleGrid cols={{ base: 1, xl: comparisonEnabled ? 2 : 1 }} spacing="grid-gap-loose">
           <Box id={previewRootId} data-gds-preview-root>
             <GdsProvider
               key={previewKey}
@@ -798,10 +798,10 @@ export function ReferenceThemeExplorer({
                 cssVariablesSelector={`#${comparisonPreviewRootId}`}
                 applyDocumentColorScheme={false}
               >
-                <Paper withBorder radius="lg" p={{ base: 'xs', sm: 'sm', md: 'lg' }}>
-                  <Stack gap="md">
+                <Paper withBorder radius="lg" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}>
+                  <Stack gap="stack-gap">
                     <Group justify="space-between" align="flex-start" wrap="wrap">
-                      <Stack gap={4}>
+                      <Stack gap="text-gap-tight">
                         <Text fw={700}>{copy.comparisonPreviewTitle}</Text>
                         <Text size="sm" c="dimmed">
                           {copy.comparisonPreviewDescription}
@@ -829,24 +829,24 @@ export function ReferenceThemeExplorer({
         description={copy.unsupportedDescription}
         tone="supporting"
       >
-        <Stack gap="md">
+        <Stack gap="stack-gap">
           <StateBlock
             variant="permission"
             title={copy.doNotCreateTitle}
             description={copy.doNotCreateDescription}
             compact
           />
-          <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
-            <Paper withBorder radius="md" p={{ base: 'xs', sm: 'sm', md: 'md' }}>
-              <Stack gap={6}>
+          <SimpleGrid cols={{ base: 1, md: 2 }} spacing="grid-gap">
+            <Paper withBorder radius="md" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+              <Stack gap="text-gap">
                 <Text fw={700} size="sm">
                   {copy.approvedRemediation}
                 </Text>
                 <Code block tabIndex={0} role="group" aria-label={copy.approvedRemediation}>createPublicBrandTheme({`{ flatSurfaces: true, overrides: { primaryColor: 'blue' } }`})</Code>
               </Stack>
             </Paper>
-            <Paper withBorder radius="md" p={{ base: 'xs', sm: 'sm', md: 'md' }}>
-              <Stack gap={6}>
+            <Paper withBorder radius="md" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+              <Stack gap="text-gap">
                 <Text fw={700} size="sm">
                   {copy.prohibitedOwnership}
                 </Text>

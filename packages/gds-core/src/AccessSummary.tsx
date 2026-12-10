@@ -31,15 +31,15 @@ export function AccessSummary({ title, roles, scope, blocked = false, state, own
   const meta = accessStateMeta[resolvedState];
 
   return (
-    <Card withBorder radius="lg" padding="lg">
-      <Stack gap="sm">
+    <Card withBorder radius="lg" padding="card-padding-loose">
+      <Stack gap="stack-gap-tight">
         <Group justify="space-between" align="center">
           <GdsTitle order={4}>{title}</GdsTitle>
           <Badge color={meta.color} variant="light">
             {meta.label}
           </Badge>
         </Group>
-        <Group gap="xs">
+        <Group gap="inline-gap-xtight">
           {roles.map((role) => (
             <Badge key={role} variant="outline">
               {role}

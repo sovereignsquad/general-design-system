@@ -15,8 +15,8 @@ export function GdsIconSystemReference() {
   }));
 
   return (
-    <Stack gap="md" data-gds-icon-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-icon-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The icon dictionary — {keys.length} icons across {CATEGORIES.length} categories</Text>
         <Text size="sm">
           Every icon a consumer may use, governed through <Code>GdsIcon</Code> rather than a
@@ -24,16 +24,16 @@ export function GdsIconSystemReference() {
           <Code>getGdsIconMetadata()</Code> assigns each key.
         </Text>
         {byCategory.map(({ category, icons }) => (
-          <Stack key={category} gap={4}>
-            <Group gap="xs" align="center">
+          <Stack key={category} gap="text-gap-tight">
+            <Group gap="inline-gap-xtight" align="center">
               <Text size="sm" fw={600}>{category}</Text>
               <Badge size="xs" variant="light">{icons.length}</Badge>
             </Group>
-            <Group gap="md">
+            <Group gap="inline-gap">
               {icons.map((key) => {
                 const meta = getGdsIconMetadata(key);
                 return (
-                  <Stack key={key} gap={2} align="center" w={64}>
+                  <Stack key={key} gap="text-gap-xtight" align="center" w={64}>
                     <GdsIcon icon={key} size="lg" label={meta.defaultLabel} />
                     <Text size="xs" c="dimmed" ta="center">{meta.defaultLabel}</Text>
                   </Stack>
@@ -44,15 +44,15 @@ export function GdsIconSystemReference() {
         ))}
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Tones — semantic colour, never a raw hex</Text>
         <Text size="sm">
           Seven tones; <Code>default</Code> inherits the surrounding text colour, the rest read
           from <Code>gdsIconToneColor</Code>.
         </Text>
-        <Group gap="lg">
+        <Group gap="inline-gap-loose">
           {TONES.map((tone) => (
-            <Stack key={tone} gap={2} align="center">
+            <Stack key={tone} gap="text-gap-xtight" align="center">
               <GdsIcon icon="Star" size="lg" tone={tone} label={`${tone} tone`} />
               <Text size="xs" c="dimmed">{tone}</Text>
               <Text size="xs" c="dimmed">{gdsIconToneColor[tone] ?? 'inherited'}</Text>
@@ -61,7 +61,7 @@ export function GdsIconSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Decorative vs informative — the accessibility contract</Text>
         <Text size="sm">
           An icon with no <Code>label</Code> renders <Code>aria-hidden</Code> — decorative,
@@ -69,19 +69,19 @@ export function GdsIconSystemReference() {
           makes it informative: the icon itself gets the accessible name, for the rare case
           where nothing else on the page does.
         </Text>
-        <Group gap="xl">
-          <Group gap="xs">
+        <Group gap="inline-gap-xloose">
+          <Group gap="inline-gap-xtight">
             <GdsIcon icon="Info" size="md" />
             <Text size="sm">Decorative — no label, aria-hidden, text does the work</Text>
           </Group>
-          <Group gap="xs">
+          <Group gap="inline-gap-xtight">
             <GdsIcon icon="Info" size="md" label="More information" />
             <Text size="sm">Informative — labelled, the icon alone carries the name</Text>
           </Group>
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Badge glyph mode is a separate axis</Text>
         <Text size="sm">
           Badges can additionally switch every glyph to emoji instead of a Tabler stroke icon

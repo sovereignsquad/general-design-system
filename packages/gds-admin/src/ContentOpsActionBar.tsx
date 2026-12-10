@@ -36,9 +36,9 @@ export function ContentOpsActionBar({
   tertiaryAction,
 }: ContentOpsActionBarProps) {
   return (
-    <Paper withBorder radius="xl" p="md">
-      <Group justify="space-between" align="center" gap="md" wrap="wrap">
-        <Group gap="sm" wrap="wrap">
+    <Paper withBorder radius="xl" p="card-padding">
+      <Group justify="space-between" align="center" gap="inline-gap" wrap="wrap">
+        <Group gap="inline-gap-tight" wrap="wrap">
           <Badge color={saving ? 'violet' : dirty ? 'yellow' : 'teal'} variant="light">
             {saving ? 'Saving' : dirty ? 'Unsaved changes' : 'Saved'}
           </Badge>
@@ -55,7 +55,7 @@ export function ContentOpsActionBar({
         {actions ? (
           <ActionBar {...actions} />
         ) : (
-          <Group gap="sm" wrap="wrap">
+          <Group gap="inline-gap-tight" wrap="wrap">
             {tertiaryAction}
             {secondaryAction}
             {primaryAction}

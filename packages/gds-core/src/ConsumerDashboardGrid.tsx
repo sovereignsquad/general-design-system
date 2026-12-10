@@ -17,7 +17,7 @@ export function ConsumerDashboardGrid({
   columns = 3,
 }: ConsumerDashboardGridProps) {
   return (
-    <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="lg">
+    <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
       {children}
     </SimpleGrid>
   );

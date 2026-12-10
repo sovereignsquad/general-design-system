@@ -344,7 +344,7 @@ export function AdminFormStatus({ state, title, description, action }: AdminForm
           ? 'disabled'
           : 'info';
   return (
-    <Paper withBorder radius="lg" p="md">
+    <Paper withBorder radius="lg" p="card-padding">
       <StateBlock
         variant={variant}
         title={title ?? statusTitle[state]}
@@ -401,9 +401,9 @@ export function AdminFormActions({
   const tertiary = deleteAction ? [...tertiaryActions, { color: 'red', ...deleteAction }] : tertiaryActions;
 
   return (
-    <Paper withBorder radius="xl" p="md">
-      <Group justify="space-between" gap="md" wrap="wrap">
-        <Stack gap={2}>
+    <Paper withBorder radius="xl" p="card-padding">
+      <Group justify="space-between" gap="inline-gap" wrap="wrap">
+        <Stack gap="text-gap-xtight">
           <Text size="sm" fw={600}>{submitting ? 'Saving' : dirty ? 'Unsaved changes' : 'Ready'}</Text>
           {status ? <Text size="xs" c="dimmed">{status}</Text> : null}
         </Stack>
@@ -434,7 +434,7 @@ export interface AdminCrudFormProps {
  */
 export function AdminCrudForm({ title, description, status, actions, children }: AdminCrudFormProps) {
   return (
-    <Stack gap="lg">
+    <Stack gap="form-row-gap-loose">
       {title ? (
         <AdminFormSection title={title} description={description} withDivider={false}>
           {children}

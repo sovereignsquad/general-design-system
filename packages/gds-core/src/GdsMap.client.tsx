@@ -364,12 +364,12 @@ export function GdsMap({
   }, [orderedMarkers.length, announce]);
 
   const list = (
-    <Stack gap="4xs" component="section" aria-label={`${label} — list view`}>
+    <Stack gap="text-gap-tight" component="section" aria-label={`${label} — list view`}>
       <Text size="sm" fw={600}>{label} — list view</Text>
       {orderedMarkers.length === 0 ? (
         <Text size="sm" c="dimmed">No places in view.</Text>
       ) : (
-        <Stack gap={2} component="ul" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        <Stack gap="text-gap-xtight" component="ul" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {orderedMarkers.map((marker) => (
             <li key={marker.id}>
               <UnstyledButton
@@ -391,7 +391,7 @@ export function GdsMap({
                   color: selectedMarkerId === marker.id ? 'var(--gds-badge-soft-info-fg)' : 'var(--gds-text-body)',
                 }}
               >
-                <Group gap="2xs" wrap="nowrap">
+                <Group gap="text-gap-tight" wrap="nowrap">
                   <Text size="sm">{marker.label}</Text>
                   {marker.approximate ? <Text size="xs" c="dimmed">(approximate location)</Text> : null}
                   {selectedMarkerId === marker.id ? <Text size="xs" c="dimmed">— selected</Text> : null}
@@ -405,7 +405,7 @@ export function GdsMap({
   );
 
   return (
-    <Stack gap="xs">
+    <Stack gap="stack-gap-xtight">
       {listPlacement === 'above' ? list : null}
       <Box style={{ position: 'relative' }}>
         <Box

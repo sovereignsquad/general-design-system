@@ -31,15 +31,15 @@ export function WorkspaceHeader({
   secondaryActions,
 }: WorkspaceHeaderProps) {
   return (
-    <Stack gap="sm" mb="xl">
+    <Stack gap="stack-gap-tight" mb="section-gap-xloose">
       {breadcrumbs?.length ? <Breadcrumbs>{breadcrumbs}</Breadcrumbs> : null}
       {eyebrow ? (
         <Text size="sm" fw={700} c="dimmed" tt="uppercase">
           {eyebrow}
         </Text>
       ) : null}
-      <Group justify="space-between" align="flex-start" gap="md">
-        <Stack gap={6}>
+      <Group justify="space-between" align="flex-start" gap="inline-gap">
+        <Stack gap="text-gap">
           <GdsPageTitle>{title}</GdsPageTitle>
           {description ? (
             <Text c="dimmed" maw={640}>
@@ -47,7 +47,7 @@ export function WorkspaceHeader({
             </Text>
           ) : null}
         </Stack>
-        <Group gap="sm">
+        <Group gap="inline-gap-tight">
           {secondaryActions}
           {primaryAction}
         </Group>

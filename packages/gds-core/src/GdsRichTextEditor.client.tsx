@@ -139,17 +139,17 @@ export function GdsRichTextEditor({
   return (
     <Box>
       {label ? (
-        <Text component="label" size="sm" fw={500} mb={4} display="block">
+        <Text component="label" size="sm" fw={500} mb="text-gap-tight" display="block">
           {label}
         </Text>
       ) : null}
       {description ? (
-        <Text size="xs" c="dimmed" mb="xs">
+        <Text size="xs" c="dimmed" mb="section-gap-xtight">
           {description}
         </Text>
       ) : null}
       {!readOnly ? (
-        <Group role="toolbar" aria-label="Text formatting" gap={4} mb="xs" wrap="wrap">
+        <Group role="toolbar" aria-label="Text formatting" gap="text-gap-tight" mb="section-gap-xtight" wrap="wrap">
           {actions.map((action, index) => (
             <Fragment key={action.key}>
               {(index === 3 || index === 5 || index === 8) && <Divider orientation="vertical" />}

@@ -1,3 +1,10 @@
+import type { GdsSpaceRoleKey } from '@sovereignsquad/gds-theme';
+
+/** Card padding, as a `card-padding` space-role tier. */
+export type GdsCardPadding = Extract<GdsSpaceRoleKey, 'card-padding' | `card-padding-${string}`>;
+/** Gap between card sections, as a `stack-gap` space-role tier. */
+export type GdsCardGap = Extract<GdsSpaceRoleKey, 'stack-gap' | `stack-gap-${string}`>;
+
 /** Overall card size step, scaling padding and title level. */
 export type GdsCardSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** Card content density, tuning padding, gap, and clamp lines. */
@@ -24,8 +31,8 @@ export interface GdsCardResolvedContract {
   size: GdsCardSize;
   density: GdsCardDensity;
   variant: GdsCardVariant;
-  padding: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  gap: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  padding: GdsCardPadding;
+  gap: GdsCardGap;
   titleOrder: 3 | 4 | 5 | 6;
   descriptionClamp: 2 | 3 | 4;
   mediaRatio: number;
@@ -40,21 +47,21 @@ export interface GdsCardResolvedContract {
 }
 
 /** Baseline padding token for each card size (before density adjustment). */
-export const gdsCardSizePaddingMap: Record<GdsCardSize, 'xs' | 'sm' | 'md' | 'lg' | 'xl'> = {
-  xs: 'xs',
-  sm: 'sm',
-  md: 'md',
-  lg: 'lg',
-  xl: 'xl',
+export const gdsCardSizePaddingMap: Record<GdsCardSize, GdsCardPadding> = {
+  xs: 'card-padding-xtight',
+  sm: 'card-padding-tight',
+  md: 'card-padding',
+  lg: 'card-padding-loose',
+  xl: 'card-padding-xloose',
 };
 
 /** Padding token per (size, density) pair — the resolved contract's actual padding. */
-export const gdsCardDensityPaddingMap: Record<GdsCardSize, Record<GdsCardDensity, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>> = {
-  xs: { compact: 'xs', comfortable: 'xs', spacious: 'sm' },
-  sm: { compact: 'xs', comfortable: 'sm', spacious: 'md' },
-  md: { compact: 'sm', comfortable: 'md', spacious: 'lg' },
-  lg: { compact: 'md', comfortable: 'lg', spacious: 'xl' },
-  xl: { compact: 'lg', comfortable: 'xl', spacious: 'xl' },
+export const gdsCardDensityPaddingMap: Record<GdsCardSize, Record<GdsCardDensity, GdsCardPadding>> = {
+  xs: { compact: 'card-padding-xtight', comfortable: 'card-padding-xtight', spacious: 'card-padding-tight' },
+  sm: { compact: 'card-padding-xtight', comfortable: 'card-padding-tight', spacious: 'card-padding' },
+  md: { compact: 'card-padding-tight', comfortable: 'card-padding', spacious: 'card-padding-loose' },
+  lg: { compact: 'card-padding', comfortable: 'card-padding-loose', spacious: 'card-padding-xloose' },
+  xl: { compact: 'card-padding-loose', comfortable: 'card-padding-xloose', spacious: 'card-padding-xloose' },
 };
 
 /** Heading level (`<h3>`–`<h6>`) for the card title at each size. */
@@ -67,10 +74,10 @@ export const gdsCardTitleOrderMap: Record<GdsCardSize, 3 | 4 | 5 | 6> = {
 };
 
 /** Internal gap token for each density. */
-export const gdsCardGapMap: Record<GdsCardDensity, 'xs' | 'sm' | 'md' | 'lg' | 'xl'> = {
-  compact: 'sm',
-  comfortable: 'md',
-  spacious: 'lg',
+export const gdsCardGapMap: Record<GdsCardDensity, GdsCardGap> = {
+  compact: 'stack-gap-tight',
+  comfortable: 'stack-gap',
+  spacious: 'stack-gap-loose',
 };
 
 /** Default media aspect ratio (width/height) for each variant. */

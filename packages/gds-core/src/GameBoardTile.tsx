@@ -44,7 +44,7 @@ export function GameBoardTile({
       <Paper
         withBorder
         radius="md"
-        p="md"
+        p="card-padding"
         bg={revealed ? revealBg : 'dark.6'}
         styles={{
           root: {

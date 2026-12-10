@@ -158,7 +158,7 @@ export function SearchableSelect<T extends string = string>({
     if (loadOptions && state === 'loading') {
       return (
         <Combobox.Empty>
-          <Group gap="xs" justify="center">
+          <Group gap="inline-gap-xtight" justify="center">
             <Loader size="xs" /> <Text size="sm">Loading…</Text>
           </Group>
         </Combobox.Empty>
@@ -167,7 +167,7 @@ export function SearchableSelect<T extends string = string>({
     if (loadOptions && state === 'error') {
       return (
         <Combobox.Empty>
-          <Group gap="xs" justify="space-between">
+          <Group gap="inline-gap-xtight" justify="space-between">
             <Text size="sm" c="red">
               {errorLabel}
             </Text>

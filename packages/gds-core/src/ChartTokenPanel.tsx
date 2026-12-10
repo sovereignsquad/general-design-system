@@ -76,10 +76,10 @@ export function ChartTokenPanel({
   }
 
   return (
-    <Paper withBorder radius="xl" p="lg">
-      <Stack gap="md">
-        <Group justify="space-between" align="flex-start" gap="sm">
-          <Stack gap={4}>
+    <Paper withBorder radius="xl" p="card-padding-loose">
+      <Stack gap="stack-gap">
+        <Group justify="space-between" align="flex-start" gap="inline-gap-tight">
+          <Stack gap="text-gap-tight">
             <GdsTitle order={4}>{title}</GdsTitle>
             {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
           </Stack>
@@ -99,12 +99,12 @@ export function ChartTokenPanel({
         <Text size="sm">{summary}</Text>
 
         {legend.length ? (
-          <Group component="ul" role="list" gap="md" wrap="wrap" aria-label="Chart legend" className="gds-chart-legend">
+          <Group component="ul" role="list" gap="inline-gap" wrap="wrap" aria-label="Chart legend" className="gds-chart-legend">
             {legend.map((item, index) => (
               <Group
                 component="li"
                 key={`${String(item.label)}-${index}`}
-                gap="xs"
+                gap="inline-gap-xtight"
                 wrap="nowrap"
                 data-token={item.token}
                 title={typeof item.description === 'string' ? item.description : undefined}
@@ -123,7 +123,7 @@ export function ChartTokenPanel({
 
         {children}
         {tableFallback ? (
-          <Stack gap="xs">
+          <Stack gap="stack-gap-xtight">
             <Text size="sm" fw={600}>Accessible data fallback</Text>
             {tableFallback}
           </Stack>

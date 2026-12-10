@@ -27,7 +27,7 @@ function ResultCell({ result }: { result: GdsAccentContrastResult }) {
 
   return (
     <Table.Td>
-      <Group gap="4px" wrap="nowrap" align="center">
+      <Group gap="text-gap-tight" wrap="nowrap" align="center">
         {/*
           The state is never conveyed by colour alone. A red cell and a green cell are the
           same cell to a colourblind reader, and this matrix exists precisely to be trusted
@@ -79,10 +79,10 @@ export function GdsAccentContrastMatrix({ preset, colorScheme, title }: GdsAccen
     + `${results.filter((r) => r.enforced).length} enforced combinations, ${enforcedFailures} failing.`;
 
   return (
-    <Stack gap="sm">
+    <Stack gap="stack-gap-tight">
       {title ? <Text fw={600}>{title}</Text> : null}
 
-      <Group gap="xs">
+      <Group gap="inline-gap-xtight">
         <GdsBadge tone={enforcedFailures ? 'danger' : 'success'} icon={enforcedFailures ? 'Danger' : 'Success'}
           label={enforcedFailures ? `${enforcedFailures} enforced failing` : 'All enforced combinations pass'} />
         {GDS_ACCENT_MODES.filter((m) => !GDS_ACCENT_MODE_ENFORCEMENT[m].enforced).map((m) => (

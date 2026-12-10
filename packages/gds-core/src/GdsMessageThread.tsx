@@ -71,9 +71,9 @@ export function GdsMessageThread({ messages, selfId, ariaLabel }: GdsMessageThre
     const sender = isSelf ? youLabel : message.senderName;
 
     rows.push(
-      <Stack key={message.id} gap={4} align={isSelf ? 'flex-end' : 'flex-start'} data-gds-message={isSelf ? 'self' : 'other'}>
+      <Stack key={message.id} gap="text-gap-tight" align={isSelf ? 'flex-end' : 'flex-start'} data-gds-message={isSelf ? 'self' : 'other'}>
         {showHeader ? (
-          <Group gap="xs" wrap="nowrap" aria-hidden="true">
+          <Group gap="inline-gap-xtight" wrap="nowrap" aria-hidden="true">
             {!isSelf ? <Avatar src={message.senderAvatarSrc} name={message.senderName} radius="xl" size="sm" /> : null}
             <Text size="xs" fw={600}>{sender}</Text>
           </Group>
@@ -97,7 +97,7 @@ export function GdsMessageThread({ messages, selfId, ariaLabel }: GdsMessageThre
   }
 
   return (
-    <Stack gap="sm" role="log" aria-label={ariaLabel} aria-live="polite" data-gds-message-thread="">
+    <Stack gap="stack-gap-tight" role="log" aria-label={ariaLabel} aria-live="polite" data-gds-message-thread="">
       {rows}
     </Stack>
   );

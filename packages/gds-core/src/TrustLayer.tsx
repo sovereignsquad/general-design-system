@@ -136,7 +136,7 @@ export function LastCheckedLabel({ date, stale = false }: LastCheckedLabelProps)
 
   if (stale) {
     return (
-      <Group gap={4} wrap="nowrap">
+      <Group gap="text-gap-tight" wrap="nowrap">
         <GdsIcon icon="Stale" size="xs" tone="warning" />
         <Text component="span" size="sm" c={ROLE_WARNING}>
           {t('gds.trust.lastChecked.stale', 'Details may have changed. Please confirm with provider.')}
@@ -152,7 +152,7 @@ export function LastCheckedLabel({ date, stale = false }: LastCheckedLabelProps)
       : date;
 
   return (
-    <Group gap={4} wrap="nowrap">
+    <Group gap="text-gap-tight" wrap="nowrap">
       <GdsIcon icon="Freshness" size="xs" tone="muted" />
       <Text component="span" size="sm" c={ROLE_META}>
         {t('gds.trust.lastChecked.fresh', 'Last checked {date}').replace('{date}', formattedDate)}

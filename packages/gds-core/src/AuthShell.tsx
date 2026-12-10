@@ -92,7 +92,7 @@ export interface AuthShellProps {
  *
  * <form noValidate onSubmit={(event) => { event.preventDefault(); void form.submit(); }}>
  *   <GdsFormProvider snapshot={form.snapshot}>
- *     <Stack gap="md">
+ *     <Stack gap="stack-gap">
  *       <FormErrorSummary />
  *       <TextInput
  *         id="identity"
@@ -139,18 +139,18 @@ export function AuthShell({
   const dividerLabel = dividerLabelProp ?? t('gds.authShell.dividerLabel', "Or continue with your account");
 
   return (
-    <Box py={{ base: 'xl', md: '4rem' }}>
+    <Box py={{ base: 'section-gap-xloose', md: 'section-gap-2xloose' }}>
       <Container size="xs">
-        <Stack gap="xl">
+        <Stack gap="stack-gap-xloose">
           {brand || headerActions ? (
             <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">
               {brand ? <Box>{brand}</Box> : <Box />}
-              {headerActions ? <Group gap="sm">{headerActions}</Group> : null}
+              {headerActions ? <Group gap="inline-gap-tight">{headerActions}</Group> : null}
             </Group>
           ) : null}
-          <Card withBorder radius="lg" padding="xl">
-            <Stack gap="lg">
-              <Stack gap="xs" ta="center">
+          <Card withBorder radius="lg" padding="card-padding-xloose">
+            <Stack gap="stack-gap-loose">
+              <Stack gap="stack-gap-xtight" ta="center">
                 <Group justify="center">
                   <Badge variant="light" color={intent === 'account-linking' ? 'blue' : intent === 'guest-entry' ? 'gray' : 'teal'}>
                     {intent.replace('-', ' ')}
@@ -172,7 +172,7 @@ export function AuthShell({
               {socialAuth ? <Divider label={dividerLabel} labelPosition="center" /> : null}
               {children}
               {(guestAction || supportAction) ? (
-                <Group justify="center" gap="sm">
+                <Group justify="center" gap="inline-gap-tight">
                   {guestAction}
                   {supportAction}
                 </Group>

@@ -67,9 +67,9 @@ function DocsShellSidebar({ primaryNavigation, secondaryNavigation }: DocsShellS
   const { t } = useGdsTranslation();
 
   return (
-    <Stack gap="md" h="100%">
+    <Stack gap="stack-gap" h="100%">
       {primaryNavigation ? (
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <Text size="xs" fw={700} c="dimmed">
             {t('gds.navigation.primary', 'Primary')}
           </Text>
@@ -79,7 +79,7 @@ function DocsShellSidebar({ primaryNavigation, secondaryNavigation }: DocsShellS
       {secondaryNavigation ? (
         <>
           <Divider />
-          <Stack gap="xs">
+          <Stack gap="stack-gap-xtight">
             <Text size="xs" fw={700} c="dimmed">
               {t('gds.navigation.more', 'More')}
             </Text>
@@ -181,7 +181,7 @@ export function DocsShell({
         >
           <Group
             data-gds-docs-shell-brand-row
-            gap="sm"
+            gap="inline-gap-tight"
             align="center"
             wrap="nowrap"
             miw={0}
@@ -204,8 +204,8 @@ export function DocsShell({
                     <Box style={styles}>
                       <Paper
                         id={inlineNavId}
-                        mt="xs"
-                        p="sm"
+                        mt="section-gap-xtight"
+                        p="card-padding-tight"
                         radius="sm"
                         withBorder
                         onClickCapture={(event) => {
@@ -248,7 +248,7 @@ export function DocsShell({
           </Group>
           <Group
             data-gds-docs-shell-actions
-            gap="xs"
+            gap="inline-gap-xtight"
             wrap="nowrap"
             justify="flex-end"
             miw={0}
@@ -271,12 +271,12 @@ export function DocsShell({
       headerHeight={72}
     >
       {/* The shell's main area already pads; on phones a second inset only costs width. */}
-      <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'md' }} py="lg" w="100%">
+      <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'page-gutter' }} py="section-gap-loose" w="100%">
         {documentTitleSuffix ? (
           <GdsDocumentTitleProvider suffix={documentTitleSuffix}>{children}</GdsDocumentTitleProvider>
         ) : children}
         {pageFooter ? (
-          <Box data-gds-docs-shell-page-footer mt="xl">
+          <Box data-gds-docs-shell-page-footer mt="section-gap-xloose">
             {pageFooter}
           </Box>
         ) : null}

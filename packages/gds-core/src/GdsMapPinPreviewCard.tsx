@@ -66,7 +66,7 @@ const SURFACE_SHADOW = 'var(--gds-elevation-sheet, var(--mantine-shadow-lg))';
 
 function PreviewSkeleton() {
   return (
-    <Stack gap="sm">
+    <Stack gap="stack-gap-tight">
       <Skeleton height={140} radius="md" />
       <Skeleton height={24} width="70%" radius="md" />
       <Skeleton height={14} width="45%" radius="md" />
@@ -97,12 +97,12 @@ export function GdsMapPinPreviewCard({
     <Paper
       withBorder
       radius="lg"
-      p="md"
+      p="card-padding"
       data-gds-map-pin-preview-card
       style={{ boxShadow: SURFACE_SHADOW, maxWidth: 360 }}
     >
       {loading ? <PreviewSkeleton /> : (
-        <Stack gap="sm">
+        <Stack gap="stack-gap-tight">
           {hasMedia ? (
             <Box style={{ position: 'relative' }}>
               <GdsGeneratedThumbnail
@@ -128,7 +128,7 @@ export function GdsMapPinPreviewCard({
             </Group>
           ) : null}
 
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             <GdsTitle order={3} size="h4">{title}</GdsTitle>
             {meta.length > 0 ? (
               <Text size="sm" c="dimmed" data-gds-map-pin-preview-meta>
@@ -142,15 +142,15 @@ export function GdsMapPinPreviewCard({
           {summary ? <Text size="sm">{summary}</Text> : null}
 
           {(audience || trust) ? (
-            <Group gap="xs">
+            <Group gap="inline-gap-xtight">
               {audience ? <GdsBadge tone="neutral" label={audience} /> : null}
               {trust ? <MeaningBadge variant={trust.variant} label={trust.label} /> : null}
             </Group>
           ) : null}
 
           {hasEstimate ? (
-            <Paper withBorder radius="md" p="sm" data-gds-map-pin-preview-estimate>
-              <Stack gap={2}>
+            <Paper withBorder radius="md" p="card-padding-tight" data-gds-map-pin-preview-estimate>
+              <Stack gap="text-gap-xtight">
                 {priceEstimate ? <Text size="sm" fw={600}>{priceEstimate}</Text> : null}
                 {lastChecked ? <Text size="xs" c="dimmed">{lastChecked}</Text> : null}
               </Stack>
@@ -158,7 +158,7 @@ export function GdsMapPinPreviewCard({
           ) : null}
 
           {(primaryAction || hasSave) ? (
-            <Group gap="xs" wrap="nowrap" align="stretch">
+            <Group gap="inline-gap-xtight" wrap="nowrap" align="stretch">
               {primaryAction ? <Box style={{ flex: 1 }}>{primaryAction}</Box> : null}
               {hasSave ? (
                 <GdsSavedIndicator

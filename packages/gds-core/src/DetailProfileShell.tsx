@@ -11,8 +11,8 @@ export interface DetailProfileShellProps {
   sections: ReactNode[];
   /** Optional related-content block appended after the sections. */
   related?: ReactNode;
-  /** Surface padding. Defaults to `lg`. */
-  padding?: 'sm' | 'md' | 'lg';
+  /** Surface padding, as a `card-padding` tier. Defaults to `card-padding-loose`. */
+  padding?: 'card-padding-tight' | 'card-padding' | 'card-padding-loose';
   /** Insert dividers between sections. Defaults to `true`. */
   showDividers?: boolean;
 }
@@ -24,18 +24,18 @@ export function DetailProfileShell({
   actions,
   sections,
   related,
-  padding = 'lg',
+  padding = 'card-padding-loose',
   showDividers = true,
 }: DetailProfileShellProps) {
   const content = sections.filter(Boolean);
 
   return (
     <Paper withBorder={mode === 'drawer'} radius={mode === 'drawer' ? 'xl' : 'md'} p={padding}>
-      <Stack gap="lg">
+      <Stack gap="stack-gap-loose">
         {hero}
         {actions}
         {content.map((section, index) => (
-          <Stack key={index} gap="lg">
+          <Stack key={index} gap="stack-gap-loose">
             {index > 0 && showDividers ? <Divider /> : null}
             {section}
           </Stack>

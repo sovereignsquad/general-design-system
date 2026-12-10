@@ -98,7 +98,7 @@ function LoadingCard({ compact, size, density, variant }: { compact: boolean; si
         <AspectRatio ratio={contract.mediaRatio}>
           <Skeleton radius="md" />
         </AspectRatio>
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <Skeleton height={20} radius="sm" width="70%" />
           <Skeleton height={14} radius="sm" width="100%" />
           <Skeleton height={14} radius="sm" width="85%" />
@@ -176,8 +176,8 @@ export function PublicProductCard({
       <Stack gap={contract.gap}>
         {image ?? <ImageFallback compact={compact} seed={typeof title === 'string' ? title : 'gds-product'} label={typeof title === 'string' ? title : 'Product'} />}
 
-        <Group justify="space-between" align="flex-start" wrap="nowrap" gap="sm">
-          <Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
+        <Group justify="space-between" align="flex-start" wrap="nowrap" gap="inline-gap-tight">
+          <Stack gap="text-gap-tight" style={{ minWidth: 0, flex: 1 }}>
             <GdsTitle order={contract.titleOrder} lineClamp={2}>
               {title}
             </GdsTitle>
@@ -193,8 +193,8 @@ export function PublicProductCard({
         </Group>
 
         {hasSupportingRegion ? (
-          <Group justify="space-between" align="flex-end" gap="sm" wrap="nowrap">
-            <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
+          <Group justify="space-between" align="flex-end" gap="inline-gap-tight" wrap="nowrap">
+            <Stack gap="text-gap-xtight" style={{ minWidth: 0, flex: 1 }}>
               {price ? (
                 <Text fw={700} size={contract.size === 'xs' || contract.size === 'sm' ? 'md' : 'lg'}>
                   {price}
@@ -213,9 +213,9 @@ export function PublicProductCard({
         ) : null}
 
         {(pickupHelper || inventoryHelper || metadata.length) ? (
-          <Stack gap={6}>
+          <Stack gap="text-gap">
             {pickupHelper ? (
-              <Group justify="space-between" gap="sm">
+              <Group justify="space-between" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   Pickup
                 </Text>
@@ -225,7 +225,7 @@ export function PublicProductCard({
               </Group>
             ) : null}
             {inventoryHelper ? (
-              <Group justify="space-between" gap="sm">
+              <Group justify="space-between" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   Availability
                 </Text>
@@ -235,7 +235,7 @@ export function PublicProductCard({
               </Group>
             ) : null}
             {metadata.map((item) => (
-              <Group key={item.label} justify="space-between" gap="sm">
+              <Group key={item.label} justify="space-between" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   {item.label}
                 </Text>

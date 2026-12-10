@@ -77,8 +77,8 @@ export function GdsRatingDisplay({ value, max = 5, count, label, size = '1rem', 
   );
 
   return (
-    <Group gap={4} wrap="nowrap" role="img" aria-label={accessibleLabel} className={className} style={style}>
-      <Group gap={2} wrap="nowrap" aria-hidden="true">
+    <Group gap="text-gap-tight" wrap="nowrap" role="img" aria-label={accessibleLabel} className={className} style={style}>
+      <Group gap="text-gap-xtight" wrap="nowrap" aria-hidden="true">
         {Array.from({ length: max }, (_, index) => (
           <StarGlyph key={index} fraction={Math.min(1, Math.max(0, rounded - index))} size={size} />
         ))}

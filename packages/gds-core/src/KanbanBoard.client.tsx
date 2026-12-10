@@ -181,13 +181,13 @@ export function KanbanCard<
     <Paper
       withBorder
       radius="md"
-      p="sm"
+      p="card-padding-tight"
       data-gds-kanban-card={item.id}
       ref={enableDrag ? sortable.setNodeRef : undefined}
       style={dragStyle}
     >
-      <Stack gap={6}>
-        <Group justify="space-between" align="flex-start" gap="xs" wrap="nowrap">
+      <Stack gap="text-gap">
+        <Group justify="space-between" align="flex-start" gap="inline-gap-xtight" wrap="nowrap">
           {enableDrag ? (
             <ActionIcon
               variant="subtle"
@@ -207,7 +207,7 @@ export function KanbanCard<
             {renderItem ? (
               renderItem(item, column)
             ) : (
-              <Stack gap={2}>
+              <Stack gap="text-gap-xtight">
                 {typeof item.title === 'string' ? (
                   <Text fw={600} size="sm">
                     {item.title}
@@ -332,7 +332,7 @@ export function KanbanColumn<
   const count = column.totalCount ?? column.items.length;
 
   const cards = column.items.length ? (
-    <Stack gap="xs" ref={enableDrag ? droppable.setNodeRef : undefined} data-gds-kanban-drop-zone={column.id}>
+    <Stack gap="stack-gap-xtight" ref={enableDrag ? droppable.setNodeRef : undefined} data-gds-kanban-drop-zone={column.id}>
       {column.items.map((item) => (
         <KanbanCard<TItem, TColumn>
           key={item.id}
@@ -379,14 +379,14 @@ export function KanbanColumn<
     <Paper
       withBorder
       radius="lg"
-      p="md"
+      p="card-padding"
       style={width ? { minWidth: width, flex: '0 0 auto' } : undefined}
       data-gds-kanban-column={column.id}
       data-gds-kanban-column-collapsed={collapsible && resolvedCollapsed ? 'true' : undefined}
     >
-      <Stack gap="sm">
+      <Stack gap="stack-gap-tight">
         <Group justify="space-between" align="center" wrap="nowrap" data-gds-kanban-column-header={column.id}>
-          <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
+          <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 0 }}>
             {collapsible ? (
               <ActionIcon
                 variant="subtle"
@@ -408,7 +408,7 @@ export function KanbanColumn<
         </Group>
         {collapsible ? (
           <div id={bodyId} hidden={resolvedCollapsed} data-gds-kanban-column-body={column.id}>
-            {resolvedCollapsed ? null : <Stack gap="sm">{body}</Stack>}
+            {resolvedCollapsed ? null : <Stack gap="stack-gap-tight">{body}</Stack>}
           </div>
         ) : (
           body
@@ -683,13 +683,13 @@ export function KanbanBoard<
     ));
 
   const board = (
-    <Stack gap="md" role="region" aria-label={regionLabel} data-gds-kanban-orientation={resolvedOrientation}>
+    <Stack gap="stack-gap" role="region" aria-label={regionLabel} data-gds-kanban-orientation={resolvedOrientation}>
       {title ? typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title : null}
       {resolvedOrientation === 'stacked' ? (
-        <Stack gap="lg">{columnList(undefined)}</Stack>
+        <Stack gap="stack-gap-loose">{columnList(undefined)}</Stack>
       ) : (
         <ScrollArea type="auto" scrollbarSize={8} offsetScrollbars viewportRef={viewportRef}>
-          <Group gap="md" wrap="nowrap" align="flex-start">
+          <Group gap="inline-gap" wrap="nowrap" align="flex-start">
             {columnList(columnWidth)}
           </Group>
         </ScrollArea>
@@ -713,8 +713,8 @@ export function KanbanBoard<
       {board}
       <DragOverlay>
         {activeItem ? (
-          <Paper withBorder radius="md" p="sm" shadow="md">
-            <Stack gap={2}>
+          <Paper withBorder radius="md" p="card-padding-tight" shadow="md">
+            <Stack gap="text-gap-xtight">
               {typeof activeItem.item.title === 'string' ? (
                 <Text fw={600} size="sm">
                   {activeItem.item.title}

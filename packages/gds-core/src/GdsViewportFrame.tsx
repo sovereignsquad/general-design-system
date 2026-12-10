@@ -79,7 +79,7 @@ export function GdsViewportFrame({
   children,
 }: GdsViewportFrameProps) {
   return (
-    <Stack gap="xs" align="flex-start">
+    <Stack gap="stack-gap-xtight" align="flex-start">
       <Paper
         withBorder
         radius="md"

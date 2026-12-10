@@ -2,23 +2,24 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  ActionIcon, Badge, Box, Button, Card, Checkbox, Chip, CloseButton, Code, Paper, Pill, Radio, SegmentedControl, Stack,
-  Switch, Table, Text, TextInput, Title,
+  ActionIcon, Badge, Box, Button, Card, Checkbox, Chip, CloseButton, Code, Container, Group, Paper, Pill, Radio, SegmentedControl,
+  SimpleGrid, Stack, Switch, Table, Text, TextInput, Title,
 } from '@mantine/core';
-import { resolveGdsFontLane, useGdsAmbientTheme, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GDS_SPACE_ROLES, resolveGdsFontLane, useGdsAmbientTheme, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import type { GdsSpaceRole } from '@sovereignsquad/gds-theme';
 import { GdsBadge } from './GdsBadge';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 import { GdsIcons } from './icons';
 
-type Measure = 'radius' | 'gap' | 'height' | 'width' | 'paddingX' | 'marginEnd' | 'fontSize' | 'fontFamily';
-type Group = 'radius' | 'space' | 'control' | 'type';
+type Measure = 'radius' | 'gap' | 'height' | 'width' | 'paddingX' | 'paddingY' | 'marginEnd' | 'fontSize' | 'fontFamily';
+type CheckGroup = 'radius' | 'space' | 'control' | 'type';
 
 /** One declared-versus-rendered check in {@link GdsThemeGeometryReference}. */
 export interface GdsThemeGeometryCheck {
   /** Stable check id, e.g. `control.button.md`. */
   id: string;
   /** Axis group the check belongs to. */
-  group: Group;
+  group: CheckGroup;
   /** The CSS custom property that declares the value. */
   token: string;
   /** What is compared. */
@@ -38,6 +39,22 @@ export interface GdsThemeGeometryCheck {
 
 const STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 type Step = (typeof STEPS)[number];
+const SPACE_STEPS = ['3xs', '2xs', ...STEPS, '2xl', '3xl'] as const;
+
+/** How each space role is measured: the property its sample applies and the part that is read. */
+const SPACE_ROLE_MEASURES: Record<GdsSpaceRole, { measure: Measure; target?: string }> = {
+  'card-padding': { measure: 'paddingX' },
+  'panel-padding': { measure: 'paddingX' },
+  'pill-padding': { measure: 'paddingY' },
+  'section-gap': { measure: 'gap' },
+  'stack-gap': { measure: 'gap' },
+  'inline-gap': { measure: 'gap' },
+  'grid-gap': { measure: 'gap' },
+  'form-row-gap': { measure: 'gap' },
+  'list-item-padding': { measure: 'paddingY', target: 'td' },
+  'page-gutter': { measure: 'paddingX' },
+  'text-gap': { measure: 'gap' },
+};
 
 /** Mantine controls sized by a multiple of their own per-size value: id, custom property, measured part. */
 const SCALED_CONTROLS: Array<[string, string, string | undefined]> = [
@@ -78,7 +95,8 @@ export const GDS_THEME_GEOMETRY_CHECKS: GdsThemeGeometryCheck[] = [
   { id: 'radius.role.button', group: 'radius', token: '--gds-radius-button', measure: 'radius' },
   { id: 'radius.role.input', group: 'radius', token: '--gds-radius-input', measure: 'radius' },
   { id: 'radius.role.card', group: 'radius', token: '--gds-radius-card', measure: 'radius' },
-  ...STEPS.map((step) => ({ id: `space.step.${step}`, group: 'space' as const, token: `--gds-space-${step}`, measure: 'gap' as const })),
+  ...SPACE_STEPS.map((step) => ({ id: `space.step.${step}`, group: 'space' as const, token: `--gds-space-${step}`, measure: 'gap' as const })),
+  ...GDS_SPACE_ROLES.map((role) => ({ id: `space.role.${role}`, group: 'space' as const, token: `--gds-space-${role}`, ...SPACE_ROLE_MEASURES[role] })),
   ...STEPS.flatMap((step) => controlChecks(step)),
   ...STEPS.map((step) => ({ id: `type.size.${step}`, group: 'type' as const, token: `--gds-font-size-${step}`, measure: 'fontSize' as const })),
   { id: 'type.family.body', group: 'type', token: '--gds-font-lane-body', measure: 'fontFamily', laneRole: 'body' },
@@ -129,6 +147,35 @@ function renderControl(kind: string, step: Step, label: string): ReactNode {
   }
 }
 
+function SpaceBar() {
+  return <Box h="var(--gds-space-2xs)" w="var(--gds-space-2xl)" bg="var(--mantine-color-default-border)" />;
+}
+
+function renderSpaceRole(role: GdsSpaceRole, label: string): ReactNode {
+  switch (role) {
+    case 'card-padding':
+      return <Card data-sample="" withBorder padding={role}><Text size="sm">{label}</Text></Card>;
+    case 'panel-padding':
+      return <Box data-sample="" p={role}><Text size="sm">{label}</Text></Box>;
+    case 'pill-padding':
+      return <Box data-sample="" py={role}><Text size="sm">{label}</Text></Box>;
+    case 'page-gutter':
+      return <Container data-sample="" px={role}><Text size="sm">{label}</Text></Container>;
+    case 'list-item-padding':
+      return (
+        <Table data-sample="" verticalSpacing={role}>
+          <Table.Tbody><Table.Tr><Table.Td>{label}</Table.Td></Table.Tr></Table.Tbody>
+        </Table>
+      );
+    case 'inline-gap':
+      return <Group data-sample="" gap={role}><SpaceBar /><SpaceBar /></Group>;
+    case 'grid-gap':
+      return <SimpleGrid data-sample="" cols={1} spacing={role}><SpaceBar /><SpaceBar /></SimpleGrid>;
+    default:
+      return <Stack data-sample="" gap={role}><SpaceBar /><SpaceBar /></Stack>;
+  }
+}
+
 function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
   const [, kind, step] = check.id.split('.');
   switch (check.id.split('.')[0]) {
@@ -138,10 +185,10 @@ function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
       if (step === 'input') return <TextInput aria-label={label} placeholder={label} />;
       return <Card data-sample="" w="var(--gds-space-3xl)" h="var(--gds-space-3xl)" />;
     case 'space':
-      return (
+      return kind === 'role' ? renderSpaceRole(step as GdsSpaceRole, label) : (
         <Stack data-sample="" gap={step}>
-          <Box h="var(--gds-space-2xs)" w="var(--gds-space-2xl)" bg="var(--mantine-color-default-border)" />
-          <Box h="var(--gds-space-2xs)" w="var(--gds-space-2xl)" bg="var(--mantine-color-default-border)" />
+          <SpaceBar />
+          <SpaceBar />
         </Stack>
       );
     case 'control':
@@ -181,6 +228,7 @@ function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | nu
     height: [probe.getBoundingClientRect().height, sample.getBoundingClientRect().height],
     width: [probe.getBoundingClientRect().height, sample.getBoundingClientRect().width],
     paddingX: [px(probeStyleValue.paddingInlineStart), px(style.paddingInlineStart)],
+    paddingY: [px(probeStyleValue.paddingBlockStart), px(style.paddingBlockStart)],
     marginEnd: [px(probeStyleValue.marginInlineEnd), px(style.marginInlineEnd)],
     fontSize: [px(probeStyleValue.fontSize), px(style.fontSize)],
   }[check.measure];
@@ -194,6 +242,7 @@ function probeStyle(check: GdsThemeGeometryCheck, value = check.expected ?? `var
   if (check.measure === 'gap') return { ...base, height: 1, display: 'flex', rowGap: value };
   if (check.measure === 'height' || check.measure === 'width') return { ...base, height: value };
   if (check.measure === 'paddingX') return { ...base, height: 1, paddingInlineStart: value };
+  if (check.measure === 'paddingY') return { ...base, height: 1, paddingBlockStart: value };
   if (check.measure === 'marginEnd') return { ...base, height: 1, marginInlineEnd: value };
   if (check.measure === 'fontSize') return { ...base, height: 1, fontSize: value };
   return { ...base, height: 1 };
@@ -239,7 +288,7 @@ export function GdsThemeGeometryReference() {
   }, [ambient.preset, ambient.colorScheme]);
 
   const sampleLabel = t('gds.themeGeometry.sample', 'Example');
-  const groupLabels: Record<Group, string> = {
+  const groupLabels: Record<CheckGroup, string> = {
     radius: t('gds.themeGeometry.group.radius', 'Corner radius'),
     space: t('gds.themeGeometry.group.space', 'Spacing'),
     control: t('gds.themeGeometry.group.control', 'Control size'),
@@ -248,7 +297,7 @@ export function GdsThemeGeometryReference() {
   const failing = GDS_THEME_GEOMETRY_CHECKS.filter((check) => results[check.id] && !results[check.id].match).length;
 
   return (
-    <Stack gap="md" data-gds-theme-geometry-reference="" data-measured={measured ? 'true' : 'false'}>
+    <Stack gap="stack-gap" data-gds-theme-geometry-reference="" data-measured={measured ? 'true' : 'false'}>
       <Text size="sm">
         {t('gds.themeGeometry.intro', 'Each row draws a component in the selected theme and measures it against the size that the theme specifies. A row marked as not matching shows a size that the theme specifies but the component ignores.')}
       </Text>
@@ -260,7 +309,7 @@ export function GdsThemeGeometryReference() {
         </Text>
       ) : null}
       <GdsTableScrollContainer>
-        <Table withTableBorder verticalSpacing="xs">
+        <Table withTableBorder verticalSpacing="list-item-padding">
           <Table.Thead>
             <Table.Tr>
               <Table.Th>{t('gds.themeGeometry.column.check', 'Measurement')}</Table.Th>

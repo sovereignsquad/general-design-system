@@ -9,8 +9,8 @@ export function GdsTypographySystemReference() {
   const tokens = resolveGdsTypographyTokens();
 
   return (
-    <Stack gap="md" data-gds-typography-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-typography-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Text-size steps — the whole scale</Text>
         <Text size="sm">
           Nine steps on a modular scale (base × ratio); <Code>xs</Code>–<Code>xl</Code> are
@@ -18,9 +18,9 @@ export function GdsTypographySystemReference() {
           computed from the ratio. Each line below renders at its own resolved size; sizes are in
           px at a 16px root font size.
         </Text>
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {GDS_TEXT_STEPS.map((step) => (
-            <Group key={step} gap="sm" align="baseline">
+            <Group key={step} gap="inline-gap-tight" align="baseline">
               <Text
                 span
                 style={{
@@ -38,13 +38,13 @@ export function GdsTypographySystemReference() {
         </Stack>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Weights — four steps, always ascending</Text>
         <Text size="sm">
           The axis rejects a weight scale that does not ascend at construction time, before it
           can render as broken text.
         </Text>
-        <Group gap="lg">
+        <Group gap="inline-gap-loose">
           {GDS_WEIGHT_NAMES.map((name) => (
             <Text key={name} fw={Number(tokens[`--gds-weight-${name}`])} size="lg">
               {name} · {tokens[`--gds-weight-${name}`]}
@@ -53,7 +53,7 @@ export function GdsTypographySystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Font lanes — display, body, mono</Text>
         <Text size="sm">
           Three roles a theme assigns a registered lane id to; component source asks for a

@@ -30,10 +30,10 @@ export function ProgressCard({
   action,
 }: ProgressCardProps) {
   return (
-    <Card withBorder radius="lg" padding="lg">
-      <Stack gap="md">
+    <Card withBorder radius="lg" padding="card-padding-loose">
+      <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start">
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             <Text size="sm" c="dimmed" fw={600}>
               {label}
             </Text>
@@ -48,8 +48,8 @@ export function ProgressCard({
           </Text>
         ) : null}
 
-        <Stack gap={6}>
-          <Group justify="space-between" gap="sm">
+        <Stack gap="text-gap">
+          <Group justify="space-between" gap="inline-gap-tight">
             <Text size="sm" fw={500}>
               {progressLabel ?? 'Progress'}
             </Text>

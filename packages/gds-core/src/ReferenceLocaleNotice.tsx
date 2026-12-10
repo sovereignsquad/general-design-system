@@ -27,7 +27,7 @@ export function ReferenceLocaleNotice({ localeLabel, detail, title = 'Localizati
   return (
     <AccentPanel tone="amber" variant="soft-outline" title={title} badge={localeLabel}>
       {link ? (
-        <GdsStack gap="xs">
+        <GdsStack gap="stack-gap-xtight">
           <span>{detail}</span>
           <span>
             <GdsInlineLink href={link.href} external={link.external}>{link.label}</GdsInlineLink>

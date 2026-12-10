@@ -92,7 +92,7 @@ export function GdsMapFilterRail({
 
   const check = <GdsIcon icon="Success" size="xs" tone="default" />;
   const decorated = (id: string, label: ReactNode): ReactNode =>
-    selectedValue === id ? <Group gap={4} wrap="nowrap" component="span">{check}{label}</Group> : label;
+    selectedValue === id ? <Group gap="text-gap-tight" wrap="nowrap" component="span">{check}{label}</Group> : label;
 
   const railOptions: GdsSelectionOption<string>[] = [
     // "All" always renders first, even with zero options.

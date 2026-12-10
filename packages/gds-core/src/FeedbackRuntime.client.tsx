@@ -278,9 +278,9 @@ export function GdsConfirmProvider({
     <GdsConfirmContext.Provider value={value}>
       {children}
       {undoState ? (
-        <Paper withBorder radius="md" p="sm" mb="sm" role="status" aria-live="polite" aria-label={t('gds.confirm.undoTitle', 'Action can be undone')}>
+        <Paper withBorder radius="md" p="card-padding-tight" mb="section-gap-tight" role="status" aria-live="polite" aria-label={t('gds.confirm.undoTitle', 'Action can be undone')}>
           <Group justify="space-between">
-            <Stack gap={2}>
+            <Stack gap="text-gap-xtight">
               <Text fw={700} size="sm">{t('gds.confirm.undoTitle', 'Action can be undone')}</Text>
               <Text size="sm">{t('gds.confirm.undoDescription', 'Undo is available until the recovery window expires.')}</Text>
             </Stack>
@@ -300,7 +300,7 @@ export function GdsConfirmProvider({
         isDanger={activeRequest?.danger ?? false}
         loading={activeRequest?.status === 'executing' || activeRequest?.status === 'validating'}
       >
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           {activeRequest?.targetName ? <strong>{activeRequest.targetName}</strong> : null}
           {activeRequest?.targetName ? <br /> : null}
           {activeRequest?.message}

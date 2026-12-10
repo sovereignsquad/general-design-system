@@ -13,8 +13,8 @@ export interface CtaButtonGroupProps {
 /** Call-to-action layout: primary and optional secondary actions in a row, with an optional tertiary action stacked below. */
 export function CtaButtonGroup({ primary, secondary, tertiary }: CtaButtonGroupProps) {
   return (
-    <Stack gap="sm">
-      <Group gap="sm" align="stretch">
+    <Stack gap="stack-gap-tight">
+      <Group gap="inline-gap-tight" align="stretch">
         <div>{primary}</div>
         {secondary ? <div>{secondary}</div> : null}
       </Group>

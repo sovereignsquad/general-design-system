@@ -105,9 +105,9 @@ export function AppShell({
         </Group>
       )}
       sidebar={(
-        <Stack gap="md" h="100%">
+        <Stack gap="stack-gap" h="100%">
             {primaryNav ? (
-              <Stack gap="xs">
+              <Stack gap="stack-gap-xtight">
                 <Text size="xs" fw={700} c="dimmed">
                   {primaryHeading ?? t('gds.appShell.primaryHeading', 'Primary')}
                 </Text>
@@ -117,7 +117,7 @@ export function AppShell({
             {secondaryNavigation ? (
               <>
                 <Divider />
-                <Stack gap="xs">
+                <Stack gap="stack-gap-xtight">
                   <Text size="xs" fw={700} c="dimmed">
                     {secondaryHeading ?? t('gds.appShell.secondaryHeading', 'More')}
                   </Text>
@@ -128,7 +128,7 @@ export function AppShell({
           {accountPanel ? (
               <>
                 <Divider mt="auto" />
-                <Stack gap="xs">
+                <Stack gap="stack-gap-xtight">
                   <Text size="xs" fw={700} c="dimmed">
                     {accountHeading ?? t('gds.appShell.accountHeading', 'Account')}
                   </Text>

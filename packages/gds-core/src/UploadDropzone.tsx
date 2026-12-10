@@ -123,7 +123,7 @@ export function UploadDropzone({
         setDragging(false);
         forwardFiles(event.dataTransfer.files);
       }}
-      p={mode === 'inline' ? 'md' : 'xl'}
+      p={mode === 'inline' ? 'panel-padding' : 'panel-padding-xloose'}
       style={{
         border: `1px dashed var(${effectiveState === 'drag-active' ? '--mantine-color-violet-6' : isError ? '--mantine-color-red-6' : '--mantine-color-default-border'})`,
         borderRadius: 'var(--mantine-radius-lg)',
@@ -145,7 +145,7 @@ export function UploadDropzone({
         disabled={isDisabled}
         onChange={(event) => forwardFiles(event.currentTarget.files)}
       />
-      <Stack align={mode === 'inline' ? 'flex-start' : 'center'} ta={mode === 'inline' ? 'left' : 'center'} gap="sm">
+      <Stack align={mode === 'inline' ? 'flex-start' : 'center'} ta={mode === 'inline' ? 'left' : 'center'} gap="stack-gap-tight">
         <UploadIcon size="1.5rem" />
         <Badge variant="light" color={isError ? 'red' : effectiveState === 'selected' ? 'blue' : effectiveState === 'upload-pending' ? 'violet' : 'gray'}>
           {effectiveState.replace('-', ' ')}
@@ -157,7 +157,7 @@ export function UploadDropzone({
           </Text>
         ) : null}
         {(acceptedTypesLabel || maxSizeLabel) ? (
-          <Group gap="xs" justify={mode === 'inline' ? 'flex-start' : 'center'}>
+          <Group gap="inline-gap-xtight" justify={mode === 'inline' ? 'flex-start' : 'center'}>
             {acceptedTypesLabel ? <Badge variant="outline" color="gray">{acceptedTypesLabel}</Badge> : null}
             {maxSizeLabel ? <Badge variant="outline" color="gray">{maxSizeLabel}</Badge> : null}
           </Group>
@@ -170,7 +170,7 @@ export function UploadDropzone({
         {effectiveState === 'upload-pending' && normalizedProgress !== undefined ? (
           <Box w="100%" maw={360}>
             <Progress value={normalizedProgress} aria-label={`${title} upload progress`} />
-            <Text size="xs" c="dimmed" mt={4}>
+            <Text size="xs" c="dimmed" mt="text-gap-tight">
               {Math.round(normalizedProgress)}% uploaded
             </Text>
           </Box>

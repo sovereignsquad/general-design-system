@@ -103,7 +103,7 @@ export function GdsLogoLockup({
 
   const content = (
     <Group
-      gap="xs"
+      gap="inline-gap-xtight"
       wrap="nowrap"
       align="center"
       data-gds-logo-lockup={framed ? 'framed' : onInverse ? 'inverse' : 'default'}
@@ -111,7 +111,7 @@ export function GdsLogoLockup({
     >
       {markNode}
       {wordmark ? (
-        <Stack gap={2} style={{ minWidth: 0 }}>
+        <Stack gap="text-gap-xtight" style={{ minWidth: 0 }}>
           <Text span fw={700} style={{ color: wordmarkColor, lineHeight: 1.5, ...ellipsis }}>
             {wordmark}
           </Text>

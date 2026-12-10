@@ -14,9 +14,9 @@ export function GdsAccessibilitySystemReference() {
   const holds = audit.violations.length === 0;
 
   return (
-    <Stack gap="md" data-gds-accessibility-system-reference="">
-      <Stack gap="2xs">
-        <Group gap="xs" align="center">
+    <Stack gap="stack-gap" data-gds-accessibility-system-reference="">
+      <Stack gap="text-gap-tight">
+        <Group gap="inline-gap-xtight" align="center">
           <Text fw={700}>Live audit — every preset, every scheme</Text>
           <Badge color={holds ? 'green' : 'red'} variant="light">
             {holds ? 'Holds' : `${audit.violations.length} violation(s)`}
@@ -29,7 +29,7 @@ export function GdsAccessibilitySystemReference() {
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The rules — minimums no theme may cross</Text>
         <Text size="sm">
           Every rule is checkable from resolved tokens alone, so it runs over every preset in

@@ -99,13 +99,13 @@ export function PublicCaptureFlow({
 
 /** Identity stage layout: stacks the supplied identity fields. */
 export function PublicIdentityStep({ children }: { children: ReactNode }) {
-  return <Stack gap="md">{children}</Stack>;
+  return <Stack gap="stack-gap">{children}</Stack>;
 }
 
 /** Consent stage layout: renders consent copy above its control (e.g. a checkbox). */
 export function PublicConsentStep({ consentText, control }: { consentText: ReactNode; control: ReactNode }) {
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       <Text>{consentText}</Text>
       {control}
     </Stack>
@@ -115,7 +115,7 @@ export function PublicConsentStep({ consentText, control }: { consentText: React
 /** Accept stage layout: renders the captured result preview above accept/retry actions. */
 export function PublicAcceptStep({ preview, actions }: { preview: ReactNode; actions?: ReactNode }) {
   return (
-    <Stack gap="md">
+    <Stack gap="stack-gap">
       {preview}
       {actions}
     </Stack>
@@ -124,12 +124,12 @@ export function PublicAcceptStep({ preview, actions }: { preview: ReactNode; act
 
 /** Call-to-action stage layout: stacks the supplied CTA content. */
 export function PublicCtaStep({ children }: { children: ReactNode }) {
-  return <Stack gap="md">{children}</Stack>;
+  return <Stack gap="stack-gap">{children}</Stack>;
 }
 
 /** Restart stage layout: stacks the supplied restart content. */
 export function PublicRestartStep({ children }: { children: ReactNode }) {
-  return <Stack gap="md">{children}</Stack>;
+  return <Stack gap="stack-gap">{children}</Stack>;
 }
 
 /** Share stage overlay: renders a {@link ShareButtonGroup} for the public result. */

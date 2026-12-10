@@ -49,14 +49,14 @@ export function GdsPinSystemReference({
   }, [accents, activeScheme, activePreset]);
 
   return (
-    <Stack gap="md">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Anatomy — exactly two layers</Text>
         <Text size="sm">
           A pin is the shape and the icon. Nothing else. An earlier revision added a ring capsule and it
           was removed; the component keeps two layers so a consumer cannot end up compositing a third.
         </Text>
-        <Group gap="lg" align="center">
+        <Group gap="inline-gap-loose" align="center">
           <GdsMapPinBadge accent="ocean" icon="Location" label="Outline mode" size={56} />
           <GdsMapPinBadge accent="ocean" icon="Location" label="Filled mode" size={56} filled />
           <GdsMapPinBadge accent="ocean" icon="Location" label="Emoji mode" size={56} emoji="🏊" />
@@ -68,7 +68,7 @@ export function GdsPinSystemReference({
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>States — silhouette and scale, never the hue</Text>
         <Text size="sm">
           The governing rule: the fill belongs to the activity, so state is carried by
@@ -78,7 +78,7 @@ export function GdsPinSystemReference({
           solid accent stroke for a dashed neutral one while the icon keeps the accent. No state ever
           repaints the category&rsquo;s own colour — a test enforces it.
         </Text>
-        <Group gap="lg" align="flex-end">
+        <Group gap="inline-gap-loose" align="flex-end">
           <GdsMapPinBadge accent="forest" icon="Location" label="Idle" size={56} filled />
           <GdsMapPinBadge accent="forest" icon="Location" label="Hovered" size={56} filled state="hovered" />
           <GdsMapPinBadge accent="forest" icon="Location" label="Selected" size={56} filled state="selected" />
@@ -91,7 +91,7 @@ export function GdsPinSystemReference({
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>The centre is solved, not eyeballed</Text>
         <Text size="sm">
           The icon is centred on the pin&rsquo;s own circle, whose centre sits one unit above the box
@@ -107,7 +107,7 @@ export function GdsPinSystemReference({
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Accent × shade, measured live</Text>
         <Text size="sm">
           Shades darken only. Lightening breaks the filled-mode white-on-accent guarantee — <Code>teal</Code>{' '}
@@ -154,7 +154,7 @@ export function GdsPinSystemReference({
         </Text>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Do not hand-compose a pin</Text>
         <Text size="sm">
           The centring offset, icon scale and contrast guarantee are all solved together. A hand-built

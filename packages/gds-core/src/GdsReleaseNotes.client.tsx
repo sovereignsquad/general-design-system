@@ -107,15 +107,15 @@ function renderBlocks(blocks: GdsReleaseNoteBlock[], issueHref: GdsReleaseNotesP
         return <BodyText key={blockKey}>{renderInline(block.content, issueHref, blockKey)}</BodyText>;
       case 'list':
         return (
-          <GdsStack key={blockKey} role="list" gap="xs" data-gds-release-list={block.ordered ? 'ordered' : 'unordered'}>
+          <GdsStack key={blockKey} role="list" gap="stack-gap-xtight" data-gds-release-list={block.ordered ? 'ordered' : 'unordered'}>
             {block.items.map((item, itemIndex) => (
-              <GdsStack key={`${blockKey}-${itemIndex}`} role="listitem" gap="xs">
+              <GdsStack key={`${blockKey}-${itemIndex}`} role="listitem" gap="stack-gap-xtight">
                 <BodyText>
                   <span aria-hidden="true" data-gds-release-marker="">{block.ordered ? `${itemIndex + 1}. ` : '• '}</span>
                   {renderInline(item.content, issueHref, `${blockKey}-${itemIndex}`)}
                 </BodyText>
                 {item.children?.length ? (
-                  <GdsBox padding={{ base: 'md' }} data-gds-release-nested="">
+                  <GdsBox padding={{ base: 'panel-padding' }} data-gds-release-nested="">
                     {renderBlocks(item.children, issueHref, `${blockKey}-${itemIndex}-c`)}
                   </GdsBox>
                 ) : null}
@@ -165,10 +165,10 @@ export function GdsReleaseNotes({ releases, issueHref, headingLevel = 2, indexLa
   // Changelog dates are calendar days; formatting in UTC keeps the day from shifting by time zone.
   const dateLabel = (date: string) => formatGdsDate(`${date}T00:00:00Z`, { locale, dateStyle: 'medium', timeZone: 'UTC' });
   return (
-    <GdsStack gap="lg" data-gds-release-notes="">
+    <GdsStack gap="stack-gap-loose" data-gds-release-notes="">
       {indexLabel && releases.length ? (
         <nav aria-label={indexLabel} data-gds-release-index="">
-          <Group component="ul" role="list" gap="md" wrap="wrap" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          <Group component="ul" role="list" gap="inline-gap" wrap="wrap" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {releases.map((release, index) => (
               <li key={`${release.version}-${index}`}>
                 <GdsInlineLink href={`#${releaseAnchor(releases, index)}`}>
@@ -187,10 +187,10 @@ export function GdsReleaseNotes({ releases, issueHref, headingLevel = 2, indexLa
           title={release.date ? <>{release.version} · <time dateTime={release.date}>{dateLabel(release.date)}</time></> : release.version}
           description={release.title ? <MetadataText>{release.title}</MetadataText> : undefined}
         >
-          <GdsStack gap="md">
+          <GdsStack gap="stack-gap">
             {release.intro?.length ? renderBlocks(release.intro, issueHref, `${release.version}-intro`) : null}
             {release.sections.map((section, index) => (
-              <GdsStack key={`${release.version}-${index}`} gap="sm" component="section">
+              <GdsStack key={`${release.version}-${index}`} gap="stack-gap-tight" component="section">
                 <CardTitle order={sectionLevel}>{renderInline(section.heading, issueHref, `${release.version}-${index}-h`)}</CardTitle>
                 {renderBlocks(section.blocks, issueHref, `${release.version}-${index}`)}
               </GdsStack>

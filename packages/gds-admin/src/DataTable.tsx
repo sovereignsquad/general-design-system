@@ -33,7 +33,7 @@ export function DataTable<T extends Record<string, unknown>>({ data, columns, lo
 
   if (!data.length && !loading) {
     return (
-      <Paper p="xl" withBorder>
+      <Paper p="card-padding-xloose" withBorder>
         <StateBlock
           variant="empty"
           title={t('gds.state.emptyDataTitle', 'No data available')}

@@ -58,13 +58,13 @@ export function GdsDesignRuleProfilePanel({ preset }: GdsDesignRuleProfilePanelP
     : `Measured/rendered pixel-area coverage on the GDS reference site -- no measurement recorded yet for "${preset}".`;
 
   return (
-    <Stack gap="md" data-gds-design-rule-profile-panel="">
+    <Stack gap="stack-gap" data-gds-design-rule-profile-panel="">
       <Text size="sm" c="dimmed">
         Declared intent and measured rendered reality are two
         different metrics -- token-role count versus real rendered pixel area -- and can
         legitimately diverge. Neither is presented as more "correct" than the other.
       </Text>
-      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="grid-gap">
         <GdsChart
           type="donut"
           title={`${preset}: declared role classification`}
@@ -78,7 +78,7 @@ export function GdsDesignRuleProfilePanel({ preset }: GdsDesignRuleProfilePanelP
           data={measuredData}
         />
       </GdsGrid>
-      <Group gap="sm">
+      <Group gap="inline-gap-tight">
         <GdsBadge tone="neutral" label={`Type scale: ${typeScale.ratio} (${NAMED_TYPE_SCALE_RATIO_LABELS[typeScale.ratio]})`} />
         <GdsBadge tone="neutral" label={`Color harmony: ${harmony}`} />
       </Group>

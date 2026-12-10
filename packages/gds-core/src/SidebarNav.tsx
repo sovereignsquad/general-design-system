@@ -18,7 +18,7 @@ export interface SidebarNavProps {
    * shell renders one in `primaryNavigation` and another in `secondaryNavigation`.
    */
   ariaLabel?: string;
-  /** Vertical gap between sections; defaults to `'md'`. */
+  /** Vertical gap between sections; defaults to `'stack-gap'`. */
   gap?: string | number;
 }
 
@@ -60,7 +60,7 @@ export interface SidebarNavItemProps extends Omit<NavLinkProps, 'label' | 'leftS
  * `DocsShell` and the `gds-admin` `AppShell`). Inside a shell sidebar it is a second, labelled
  * `<nav>` within the shell's unlabelled navbar `<nav>`.
  */
-export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'md' }: SidebarNavProps) {
+export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-gap' }: SidebarNavProps) {
   const { t } = useGdsTranslation();
   const ariaLabel = ariaLabelProp ?? t('gds.sidebarNav.ariaLabel', "Primary navigation");
 
@@ -74,13 +74,13 @@ export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'md' }: S
 /** Groups sidebar items under an optional heading; `pushToBottom` anchors the group to the bottom of the sidebar. */
 export function SidebarNavSection({ label, children, pushToBottom = false }: SidebarNavSectionProps) {
   return (
-    <Stack gap="xs" mt={pushToBottom ? 'auto' : undefined}>
+    <Stack gap="stack-gap-xtight" mt={pushToBottom ? 'auto' : undefined}>
       {label ? (
         <Text size="xs" fw={700} c="dimmed">
           {label}
         </Text>
       ) : null}
-      <Stack gap={4}>
+      <Stack gap="text-gap-tight">
         {children}
       </Stack>
     </Stack>

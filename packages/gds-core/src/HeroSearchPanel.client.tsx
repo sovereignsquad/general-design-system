@@ -145,9 +145,9 @@ export function HeroSearchPanel({
 
   return (
     <form role="search" aria-label={ariaLabel} onSubmit={submit} style={panelSurfaceStyle}>
-      <GdsStack gap="sm">
+      <GdsStack gap="stack-gap-tight">
         {renderedFields.length > 0 ? (
-          <GdsInline gap="sm" wrap="wrap" align="start">
+          <GdsInline gap="inline-gap-tight" wrap="wrap" align="start">
             {renderedFields.map((field) => (
               <Box
                 key={field.key}
@@ -171,7 +171,7 @@ export function HeroSearchPanel({
           </GdsInline>
         ) : null}
 
-        <GdsInline gap="sm" wrap="wrap">
+        <GdsInline gap="inline-gap-tight" wrap="wrap">
           <SemanticButton
             action={primaryActionLabel ? 'heroSearchPanel:primary' : 'search'}
             type="submit"

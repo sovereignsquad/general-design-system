@@ -36,13 +36,13 @@ export function PlaceholderPanel({
 
   return (
     <Card>
-      <Stack gap="md">
+      <Stack gap="stack-gap">
         {badge ? (
           <Badge variant="light" color="blue" w="fit-content">
             {badge}
           </Badge>
         ) : null}
-        <Stack gap="xs">
+        <Stack gap="stack-gap-xtight">
           <GdsTitle order={4}>{title}</GdsTitle>
           <Text c="dimmed">{description}</Text>
         </Stack>

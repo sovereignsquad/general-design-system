@@ -102,7 +102,7 @@ export function GdsAssetManagerTemplate({
                 </Grid.Col>
               ) : null}
               <Grid.Col span={{ base: 12, md: tree ? 9 : 12 }}>
-                <GdsStack gap="md">
+                <GdsStack gap="stack-gap">
                   {toolbar}
                   {bulkActions ? <GdsBulkActionBar {...bulkActions} /> : null}
                   {table && grid ? <GdsViewToggle value={view} onChange={setView} /> : null}
@@ -156,7 +156,7 @@ export function GdsWorkspaceInboxTemplate({
   );
   const detailRegion = (
     <Box component="section" aria-labelledby={headingId} style={scroll} data-gds-inbox-detail="">
-      <GdsStack gap="sm">
+      <GdsStack gap="stack-gap-tight">
         {narrow && hasSelection && onBack ? (
           <Button variant="subtle" size="xs" onClick={onBack} style={{ alignSelf: 'flex-start' }}>
             {t('gds.workspaceInboxTemplate.back', 'Back to conversations')}
@@ -182,7 +182,7 @@ export function GdsWorkspaceInboxTemplate({
         retryLabel={retryLabel}
         successContent={narrow ? (
           hasSelection ? detailRegion : (
-            <GdsStack gap="md">
+            <GdsStack gap="stack-gap">
               {navigation ? <Box component="nav" aria-label={t('gds.workspaceInboxTemplate.navigation', 'Workspace')}>{navigation}</Box> : null}
               {listRegion}
             </GdsStack>

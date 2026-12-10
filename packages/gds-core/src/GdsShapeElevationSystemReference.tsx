@@ -13,18 +13,18 @@ export function GdsShapeElevationSystemReference() {
   const elevationTokens = resolveGdsElevationTokens();
 
   return (
-    <Stack gap="md" data-gds-shape-elevation-system-reference="">
-      <Stack gap="2xs">
+    <Stack gap="stack-gap" data-gds-shape-elevation-system-reference="">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Radius steps — the whole scale</Text>
         <Text size="sm">
           Seven steps, none to pill; every rounded corner in the system is one of these.
         </Text>
-        <Group gap="sm" align="flex-end">
+        <Group gap="inline-gap-tight" align="flex-end">
           {GDS_RADIUS_STEPS.map((step) => (
-            <Stack key={step} gap={4} align="center">
+            <Stack key={step} gap="text-gap-tight" align="center">
               <Paper
                 withBorder
-                p="md"
+                p="card-padding"
                 style={{ borderRadius: shapeTokens[`--gds-radius-${step}`], background: 'var(--gds-bg-card)' }}
               >
                 <Text size="xs" fw={600}>{step}</Text>
@@ -35,7 +35,7 @@ export function GdsShapeElevationSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Radius roles — named surfaces, not raw steps</Text>
         <Text size="sm">
           Component source asks for a role, never a step directly — every role below resolves
@@ -70,31 +70,31 @@ export function GdsShapeElevationSystemReference() {
         })()}
       </Stack>
 
-      <Stack gap="2xs" data-gds-shape-profiles="">
+      <Stack gap="text-gap-tight" data-gds-shape-profiles="">
         <Text fw={700}>Shape profiles — the same components, three role maps</Text>
         <Text size="sm">
           Each column wraps the same Card, Paper, TextInput, Button and Chip in a{' '}
           <Code>GdsShapeScope</Code>. A scope sets only its profile&rsquo;s own roles, from{' '}
           <Code>GDS_SHAPE_PROFILES</Code>, pointing at the active theme&rsquo;s own steps; every other role, and every role under <Code>default</Code>, stays the theme&rsquo;s.
         </Text>
-        <SimpleGrid cols={{ base: 1, md: GDS_SHAPE_PROFILE_NAMES.length }} spacing="md">
+        <SimpleGrid cols={{ base: 1, md: GDS_SHAPE_PROFILE_NAMES.length }} spacing="grid-gap">
           {GDS_SHAPE_PROFILE_NAMES.map((profile) => {
             const roles: Partial<Record<string, string>> = profile === 'default' ? {} : GDS_SHAPE_PROFILES[profile];
             return (
               <GdsShapeScope key={profile} profile={profile}>
-                <Stack gap="sm">
+                <Stack gap="stack-gap-tight">
                   <Text fw={600}>{profile}</Text>
                   <Card>
-                    <Stack gap="xs">
+                    <Stack gap="stack-gap-xtight">
                       <Text size="sm" fw={600}>Card</Text>
                       <TextInput label="Input" placeholder="Search" />
-                      <Group gap="xs">
+                      <Group gap="inline-gap-xtight">
                         <Button size="xs">Button</Button>
                         <Chip size="xs" checked readOnly>Chip</Chip>
                       </Group>
                     </Stack>
                   </Card>
-                  <Paper p="xs">
+                  <Paper p="card-padding-xtight">
                     <GdsTableScrollContainer>
 <Table>
                       <Table.Tbody>
@@ -115,18 +115,18 @@ export function GdsShapeElevationSystemReference() {
         </SimpleGrid>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Elevation steps — flat to raised</Text>
         <Text size="sm">
           Five steps, none to a deep shadow. The axis itself refuses a step that comes back
           down after a raised one — a modal flatter than the card behind it is treated as a
           rendering bug, not a theme choice.
         </Text>
-        <Group gap="sm" align="flex-end">
+        <Group gap="inline-gap-tight" align="flex-end">
           {GDS_ELEVATION_STEPS.map((step) => (
-            <Stack key={step} gap={4} align="center">
+            <Stack key={step} gap="text-gap-tight" align="center">
               <Paper
-                p="md"
+                p="card-padding"
                 style={{ boxShadow: elevationTokens[`--gds-elevation-${step}`], background: 'var(--gds-bg-card)' }}
               >
                 <Text size="xs" fw={600}>{step}</Text>
@@ -136,7 +136,7 @@ export function GdsShapeElevationSystemReference() {
         </Group>
       </Stack>
 
-      <Stack gap="2xs">
+      <Stack gap="text-gap-tight">
         <Text fw={700}>Elevation roles — named surfaces, not raw steps</Text>
         <Text size="sm">
           Same role-over-step discipline as shape: a card and a tooltip never share a
@@ -150,7 +150,7 @@ export function GdsShapeElevationSystemReference() {
                 <Table.Td>{role}</Table.Td>
                 <Table.Td>
                   <Paper
-                    p="xs"
+                    p="card-padding-xtight"
                     style={{ boxShadow: elevationTokens[`--gds-elevation-${role}`], background: 'var(--gds-bg-card)', display: 'inline-block' }}
                   >
                     <Text size="xs" c="dimmed">{role}</Text>

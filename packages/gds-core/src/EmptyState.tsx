@@ -17,13 +17,13 @@ export interface EmptyStateProps {
  */
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (
-    <Stack align="center" justify="center" gap="md" py="xl" ta="center">
+    <Stack align="center" justify="center" gap="stack-gap" py="panel-padding-xloose" ta="center">
       {icon && <Box c="dimmed">{icon}</Box>}
       <GdsTitle order={3}>{title}</GdsTitle>
       <Text c="dimmed" maw={400}>
         {description}
       </Text>
-      {action && <Box mt="md">{action}</Box>}
+      {action && <Box mt="section-gap">{action}</Box>}
     </Stack>
   );
 }

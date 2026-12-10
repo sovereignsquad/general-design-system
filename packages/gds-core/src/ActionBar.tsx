@@ -80,7 +80,7 @@ export function ActionBar({
   secondary = [],
   tertiary = [],
   iconOnly = [],
-  gap = 'sm',
+  gap = 'inline-gap-tight',
   vocabularyPacks = [],
 }: ActionBarProps) {
   const { t } = useGdsTranslation();

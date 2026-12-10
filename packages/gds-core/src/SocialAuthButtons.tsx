@@ -84,9 +84,9 @@ export function SocialAuthButtons({
   }));
 
   return (
-    <Stack gap="md">
-      <Stack gap={4} ta="center">
-        <Group justify="center" gap="xs">
+    <Stack gap="stack-gap">
+      <Stack gap="text-gap-tight" ta="center">
+        <Group justify="center" gap="inline-gap-xtight">
           <GdsIcons.Login size="1rem" />
           <Text fw={600}>{title}</Text>
         </Group>

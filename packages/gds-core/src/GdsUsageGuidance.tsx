@@ -32,7 +32,7 @@ export interface GdsUsageGuidanceProps {
 
 function ItemList({ items }: { items: GdsUsageGuidanceItem[] }) {
   return (
-    <Stack gap="xs">
+    <Stack gap="stack-gap-xtight">
       {items.map((item) => (
         <Text key={item.name} size="sm">
           <Text component="span" fw={600}>{item.name}</Text>
@@ -51,44 +51,44 @@ function ItemList({ items }: { items: GdsUsageGuidanceItem[] }) {
 export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], states = [], dos = [], donts = [], headingOrder = 4 }: GdsUsageGuidanceProps) {
   const { t } = useGdsTranslation();
   return (
-    <Stack gap="md" data-gds-usage-guidance="">
-      <Stack gap={4}>
+    <Stack gap="stack-gap" data-gds-usage-guidance="">
+      <Stack gap="text-gap-tight">
         <GdsTitle order={headingOrder}>{t('gds.usageGuidance.whenToUse', 'When to use')}</GdsTitle>
         <Text size="sm">{whenToUse}</Text>
         {whenNotToUse ? <Text size="sm" c="dimmed">{whenNotToUse}</Text> : null}
       </Stack>
       {variants.length > 0 ? (
-        <Stack gap={4}>
+        <Stack gap="text-gap-tight">
           <GdsTitle order={headingOrder}>{t('gds.usageGuidance.variants', 'Variants')}</GdsTitle>
           <ItemList items={variants} />
         </Stack>
       ) : null}
       {states.length > 0 ? (
-        <Stack gap={4}>
+        <Stack gap="text-gap-tight">
           <GdsTitle order={headingOrder}>{t('gds.usageGuidance.states', 'States')}</GdsTitle>
           <ItemList items={states} />
         </Stack>
       ) : null}
       {dos.length > 0 || donts.length > 0 ? (
-        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="grid-gap">
           {dos.length > 0 ? (
-            <Stack gap={4}>
-              <Group gap="xs">
+            <Stack gap="text-gap-tight">
+              <Group gap="inline-gap-xtight">
                 <GdsIcons.Success size="1rem" aria-hidden />
                 <GdsTitle order={headingOrder}>{t('gds.usageGuidance.do', 'Do')}</GdsTitle>
               </Group>
-              <List size="sm" spacing={4}>
+              <List size="sm" spacing="text-gap-tight">
                 {dos.map((item, index) => <List.Item key={index}>{item}</List.Item>)}
               </List>
             </Stack>
           ) : null}
           {donts.length > 0 ? (
-            <Stack gap={4}>
-              <Group gap="xs">
+            <Stack gap="text-gap-tight">
+              <Group gap="inline-gap-xtight">
                 <GdsIcons.Close size="1rem" aria-hidden />
                 <GdsTitle order={headingOrder}>{t('gds.usageGuidance.dont', "Don't")}</GdsTitle>
               </Group>
-              <List size="sm" spacing={4}>
+              <List size="sm" spacing="text-gap-tight">
                 {donts.map((item, index) => <List.Item key={index}>{item}</List.Item>)}
               </List>
             </Stack>

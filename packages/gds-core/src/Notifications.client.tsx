@@ -323,7 +323,7 @@ export function GdsToastViewport({ position = 'bottom-end', maxVisible = 3 }: Gd
         pointerEvents: 'none',
       }}
     >
-      <GdsStack gap="sm" maxWidth="aside" style={{ inlineSize: '100%', pointerEvents: 'auto' }}>
+      <GdsStack gap="stack-gap-tight" maxWidth="aside" style={{ inlineSize: '100%', pointerEvents: 'auto' }}>
         {hiddenCount > 0 ? (
           <Text size="xs" c="dimmed">{t('gds.toast.more', '{count} more').replace('{count}', String(hiddenCount))}</Text>
         ) : null}
@@ -336,7 +336,7 @@ export function GdsToastViewport({ position = 'bottom-end', maxVisible = 3 }: Gd
             title={item.title}
             message={item.message}
             action={(
-              <Group gap="xs">
+              <Group gap="inline-gap-xtight">
                 {item.actions?.map((action) => (
                   <Button key={action.id} size="xs" variant="default" onClick={() => runAction(item.id, action.id)} disabled={action.disabled}>
                     {action.label}

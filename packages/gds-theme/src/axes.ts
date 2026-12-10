@@ -51,6 +51,33 @@ export type GdsControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** How tightly a theme packs its layout. */
 export type GdsDensityMode = 'compact' | 'comfortable' | 'spacious';
 
+/**
+ * Where a component spends space. Component source asks for a role, never a step, so a theme
+ * can open up card padding without moving the gap between a title and its description.
+ *
+ * - `card-padding`: inset of a Card or Paper.
+ * - `panel-padding`: inset of an unframed region, toolbar or list row container.
+ * - `pill-padding`: block inset of a pill-shaped label.
+ * - `section-gap`: space between page sections and the margin around a block.
+ * - `stack-gap`: space between stacked blocks inside one region.
+ * - `inline-gap`: space between items laid out in a row.
+ * - `grid-gap`: gutter of a card or tile grid.
+ * - `form-row-gap`: space between the rows of a form.
+ * - `list-item-padding`: inset of a table cell or list item.
+ * - `page-gutter`: inline inset of page content from the viewport edge.
+ * - `text-gap`: space between tightly related elements, such as a title and its description or an icon and its label.
+ */
+export type GdsSpaceRole =
+  | 'card-padding' | 'panel-padding' | 'pill-padding'
+  | 'section-gap' | 'stack-gap' | 'inline-gap' | 'grid-gap' | 'form-row-gap'
+  | 'list-item-padding' | 'page-gutter' | 'text-gap';
+
+/** How far a use of a space role sits from the role's `default`, tightest first. */
+export type GdsSpaceTier = '2xtight' | 'xtight' | 'tight' | 'default' | 'loose' | 'xloose' | '2xloose';
+
+/** A role and tier as one name: `stack-gap` is the `default` tier, `stack-gap-tight` the `tight` one. */
+export type GdsSpaceRoleKey = GdsSpaceRole | `${GdsSpaceRole}-${Exclude<GdsSpaceTier, 'default'>}`;
+
 /** A theme's spacing and control-sizing decisions. */
 export interface GdsDensityAxis {
   /** Base spacing scale at `comfortable`. */
@@ -74,6 +101,12 @@ export interface GdsDensityAxis {
    * sizes; must be between 0.5 and 2.
    */
   controlScale?: Partial<Record<GdsControlSize, number>>;
+  /**
+   * Per-role, per-tier overrides of {@link GDS_DEFAULT_SPACE_ROLES}. A value is a spacing step,
+   * which follows the scale and the density factor, or a CSS length, which is scaled by the
+   * density factor.
+   */
+  spaceRoles?: Partial<Record<GdsSpaceRole, Partial<Record<GdsSpaceTier, GdsSpaceStep | string>>>>;
   /** Resolved density. Defaults to `comfortable`. */
   mode?: GdsDensityMode;
   /** Multipliers applied to the scale when `mode` is not `comfortable`. */
@@ -300,6 +333,64 @@ export const GDS_DEFAULT_SHAPE_AXIS: GdsShapeAxis = {
 
 /** Every spacing step, tightest first. Fixed key set; a theme sets values, not keys. */
 export const GDS_SPACE_STEPS: GdsSpaceStep[] = ['none', '3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
+/** Every space role. Closed by design, so a typo cannot become an unspaced layout. */
+export const GDS_SPACE_ROLES: GdsSpaceRole[] = [
+  'card-padding', 'panel-padding', 'pill-padding',
+  'section-gap', 'stack-gap', 'inline-gap', 'grid-gap', 'form-row-gap',
+  'list-item-padding', 'page-gutter', 'text-gap',
+];
+/** Every space tier, tightest first. */
+export const GDS_SPACE_TIERS: GdsSpaceTier[] = ['2xtight', 'xtight', 'tight', 'default', 'loose', 'xloose', '2xloose'];
+
+/** The name a role and tier are addressed by: the role itself for `default`, else `<role>-<tier>`. */
+export function gdsSpaceRoleKey(role: GdsSpaceRole, tier: GdsSpaceTier = 'default'): GdsSpaceRoleKey {
+  return (tier === 'default' ? role : `${role}-${tier}`) as GdsSpaceRoleKey;
+}
+
+/** Every role and tier name, in role then tier order. */
+export const GDS_SPACE_ROLE_KEYS: GdsSpaceRoleKey[] = GDS_SPACE_ROLES.flatMap((role) => GDS_SPACE_TIERS.map((tier) => gdsSpaceRoleKey(role, tier)));
+
+const GDS_STEP_SPACE_LADDER: Record<GdsSpaceTier, GdsSpaceStep> = {
+  '2xtight': '2xs', xtight: 'xs', tight: 'sm', default: 'md', loose: 'lg', xloose: 'xl', '2xloose': '2xl',
+};
+const GDS_FINE_SPACE_LADDER: Record<GdsSpaceTier, GdsSpaceStep | string> = {
+  '2xtight': 'none',
+  xtight: '3xs',
+  tight: '2xs',
+  default: 'calc(0.375rem * var(--mantine-scale))',
+  loose: 'calc(0.5rem * var(--mantine-scale))',
+  xloose: 'xs',
+  '2xloose': 'sm',
+};
+
+const GDS_LIST_ITEM_SPACE_LADDER: Record<GdsSpaceTier, GdsSpaceStep | string> = {
+  '2xtight': '2xs',
+  xtight: 'calc(0.375rem * var(--mantine-scale))',
+  tight: 'calc(0.5rem * var(--mantine-scale))',
+  default: 'xs',
+  loose: 'sm',
+  xloose: 'md',
+  '2xloose': 'lg',
+};
+
+/**
+ * Each role's tiers at `comfortable`, in px at the default scale:
+ *
+ * - `text-gap` and `pill-padding`: 0, 2, 4, 6 (`default`), 8, 10, 12.
+ * - `list-item-padding`: 4, 6, 8, 10 (`default`, Mantine's table cell padding), 12, 16, 20.
+ * - `section-gap`: 4, 10, 12, 16 (`default`), 20, 32, 64.
+ * - every other role: 4, 10, 12, 16 (`default`), 20, 32, 48.
+ */
+export const GDS_DEFAULT_SPACE_ROLES: Record<GdsSpaceRole, Record<GdsSpaceTier, GdsSpaceStep | string>> = Object.fromEntries(
+  GDS_SPACE_ROLES.map((role) => [
+    role,
+    role === 'text-gap' || role === 'pill-padding' ? GDS_FINE_SPACE_LADDER
+      : role === 'list-item-padding' ? GDS_LIST_ITEM_SPACE_LADDER
+        : role === 'section-gap' ? { ...GDS_STEP_SPACE_LADDER, '2xloose': '3xl' }
+          : GDS_STEP_SPACE_LADDER,
+  ]),
+) as Record<GdsSpaceRole, Record<GdsSpaceTier, GdsSpaceStep | string>>;
+
 /** Every control size name, matching Mantine's size vocabulary so the two never disagree. */
 export const GDS_CONTROL_SIZES: GdsControlSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
@@ -600,6 +691,18 @@ export function validateGdsDensityAxis(axis: GdsDensityAxis, themeId = 'theme'):
   }
   if (axis.mode && !['compact', 'comfortable', 'spacious'].includes(axis.mode)) {
     throw new GdsAxisError(`${themeId}: density mode "${axis.mode}" is not one of compact/comfortable/spacious.`);
+  }  for (const [role, tiers] of Object.entries(axis.spaceRoles ?? {})) {
+    if (!GDS_SPACE_ROLES.includes(role as GdsSpaceRole)) {
+      throw new GdsAxisError(`${themeId}: "${role}" is not a known space role. Roles are a closed set so a typo cannot become a silently unspaced layout.`);
+    }
+    for (const [tier, value] of Object.entries(tiers ?? {})) {
+      if (!GDS_SPACE_TIERS.includes(tier as GdsSpaceTier)) {
+        throw new GdsAxisError(`${themeId}: space role "${role}" has no "${tier}" tier; tiers are ${GDS_SPACE_TIERS.join(', ')}.`);
+      }
+      if (!GDS_SPACE_STEPS.includes(value as GdsSpaceStep) && !LENGTH.test(String(value).trim())) {
+        throw new GdsAxisError(`${themeId}: space role "${role}.${tier}" is "${value}", which is neither a spacing step nor a CSS length.`);
+      }
+    }
   }
 }
 
@@ -635,6 +738,9 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
     factors: { ...GDS_DEFAULT_DENSITY_AXIS.factors!, ...(axis.factors ?? {}) },
   };
   validateGdsDensityAxis(merged, themeId);
+  const spaceRoles = Object.fromEntries(
+    GDS_SPACE_ROLES.map((role) => [role, { ...GDS_DEFAULT_SPACE_ROLES[role], ...(merged.spaceRoles?.[role] ?? {}) }]),
+  ) as Record<GdsSpaceRole, Record<GdsSpaceTier, GdsSpaceStep | string>>;
 
   const mode = merged.mode ?? 'comfortable';
   const factor = mode === 'comfortable' ? 1 : merged.factors![mode];
@@ -642,6 +748,14 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
   const tokens: Record<string, string> = { '--gds-density': mode };
   for (const step of GDS_SPACE_STEPS) {
     tokens[`--gds-space-${step}`] = scaleLength(merged.scale[step], factor);
+  }
+  for (const role of GDS_SPACE_ROLES) {
+    for (const tier of GDS_SPACE_TIERS) {
+      const value = spaceRoles[role][tier];
+      tokens[`--gds-space-${gdsSpaceRoleKey(role, tier)}`] = GDS_SPACE_STEPS.includes(value as GdsSpaceStep)
+        ? `var(--gds-space-${value})`
+        : scaleLength(String(value), factor);
+    }
   }
   for (const size of GDS_CONTROL_SIZES) {
     const declared = merged.controlHeights[size];
@@ -674,8 +788,8 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
   return tokens;
 }
 
-/** The `var()` reference for a spacing step — never a resolved literal. */
-export function gdsSpace(step: GdsSpaceStep): string {
+/** The `var()` reference for a spacing step or space role — never a resolved literal. */
+export function gdsSpace(step: GdsSpaceStep | GdsSpaceRoleKey): string {
   return `var(--gds-space-${step})`;
 }
 

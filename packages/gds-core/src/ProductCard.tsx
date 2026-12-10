@@ -72,13 +72,13 @@ export function ProductCard({
         {media}
 
         <Group justify="space-between" align="flex-start" wrap="nowrap">
-          <Group align="flex-start" gap="sm" wrap="nowrap">
+          <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap">
             {icon ? (
               <ThemeIcon variant="light" size="xl" radius="xl" aria-hidden>
                 {icon}
               </ThemeIcon>
             ) : null}
-            <Stack gap={4}>
+            <Stack gap="text-gap-tight">
               <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
               {description ? (
                 <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
@@ -88,7 +88,7 @@ export function ProductCard({
             </Stack>
           </Group>
 
-          <Group gap="xs" align="center" wrap="nowrap">
+          <Group gap="inline-gap-xtight" align="center" wrap="nowrap">
             {typeof status === 'string' ? (
               <Badge variant="light">{status}</Badge>
             ) : (
@@ -120,9 +120,9 @@ export function ProductCard({
         </Group>
 
         {metadata.length ? (
-          <Stack gap={6}>
+          <Stack gap="text-gap">
             {metadata.map((item) => (
-              <Group key={item.label} justify="space-between" gap="sm">
+              <Group key={item.label} justify="space-between" gap="inline-gap-tight">
                 <Text size="sm" c="dimmed">
                   {item.label}
                 </Text>

@@ -95,10 +95,10 @@ export function AccentPanel({
   const styles = resolveAccentPanelStyles(tone, variant);
 
   return (
-    <Paper withBorder radius="lg" p="lg" style={styles}>
-      <Stack gap="sm">
+    <Paper withBorder radius="lg" p="card-padding-loose" style={styles}>
+      <Stack gap="stack-gap-tight">
         {(title || badge) ? (
-          <Group justify="space-between" align="flex-start" gap="sm" wrap="wrap">
+          <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">
             {title ? (
               <GdsTitle order={4} c="inherit">
                 {title}

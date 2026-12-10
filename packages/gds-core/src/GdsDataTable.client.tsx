@@ -449,14 +449,14 @@ export function GdsDataTable<T extends Record<string, unknown>>({
   if (table.status === 'filtered-empty') return <StateBlock variant="empty" title="No matching rows" description="Adjust search or filters to broaden the result set." compact />;
 
   return (
-    <Stack gap="sm">
+    <Stack gap="stack-gap-tight">
       <Group justify="space-between" align="end">
-        <Stack gap={2}>
+        <Stack gap="text-gap-xtight">
           <Text size="sm" fw={700}>{caption}</Text>
           {summary ? <Text size="xs" c="dimmed">{summary}</Text> : null}
           <Text size="xs" c="dimmed">{table.total} rows{table.status === 'partial' ? ' (partial data)' : ''}</Text>
         </Stack>
-        <Group gap="xs">
+        <Group gap="inline-gap-xtight">
           <TextInput aria-label="Search rows" placeholder="Search rows" value={table.query.search} onChange={(event) => table.setSearch(event.currentTarget.value)} />
           <Button variant="light" onClick={() => { void table.exportRows(); }} loading={table.status === 'exporting'}>{exportLabel}</Button>
         </Group>
@@ -537,7 +537,7 @@ export function GdsDataTable<T extends Record<string, unknown>>({
         <Pagination total={pageCount} value={table.query.page} onChange={table.setPage} size="sm" />
       </Group>
       {mobileCards ? (
-        <Stack gap="xs" aria-label="Mobile row cards">
+        <Stack gap="stack-gap-xtight" aria-label="Mobile row cards">
           {table.visibleRows.slice(0, 6).map((row, index) => {
             const ordered = [...visibleColumns].sort((left, right) => (left.mobilePriority ?? 99) - (right.mobilePriority ?? 99));
             const id = rowId(row, index);

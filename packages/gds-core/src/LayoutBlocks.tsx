@@ -209,7 +209,7 @@ function renderStatsBlock(block: LayoutBlock) {
     <SimpleGrid cols={{ base: 1, md: 3 }}>
       {items.map((item) => (
         <Card key={`${block.id}-${asString(item.label, 'Metric')}`} withBorder>
-          <Stack gap={2}>
+          <Stack gap="text-gap-xtight">
             <Text size="sm" c="dimmed">{asString(item.label, 'Metric')}</Text>
             <GdsTitle order={4}>{asString(item.value, '-')}</GdsTitle>
           </Stack>
@@ -375,10 +375,10 @@ export function renderGdsLayout(schema: LayoutSchema) {
   }
 
   return (
-    <Stack gap="lg">
+    <Stack gap="stack-gap-loose">
       {issues.length ? (
         <Alert color="red" title="Layout diagnostics">
-          <Stack gap={4}>
+          <Stack gap="text-gap-tight">
             {issues.map((issue, index) => (
               <Text key={`${issue.blockId ?? 'schema'}-${index}`} size="sm">
                 {issue.blockId ? `${issue.blockId}: ` : null}{issue.message}

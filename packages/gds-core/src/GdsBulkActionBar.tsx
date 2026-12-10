@@ -49,15 +49,15 @@ export function GdsBulkActionBar({ selectedCount, actions, onClearSelection, voc
       {selectedCount > 0 ? (
         <Paper
           withBorder
-          p="xs"
+          p="card-padding-xtight"
           role="toolbar"
           aria-label={t('gds.bulkActions.toolbarLabel', 'Bulk actions')}
           data-gds-bulk-action-bar=""
           style={{ background: 'var(--gds-bg-raised)', ['--paper-border-color' as string]: 'var(--gds-border-strong)' }}
         >
-          <Group justify="space-between" gap="sm" wrap="wrap">
+          <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
             <Text size="sm" fw={600} aria-hidden="true">{countText}</Text>
-            <Group gap="xs" wrap="wrap">
+            <Group gap="inline-gap-xtight" wrap="wrap">
               {actions.map((item) => {
                 const Icon = resolveSemanticActionConfig(item.action, vocabularyPacks)?.icon;
                 const label = item.label ?? getSemanticActionLabel(item.action, t, vocabularyPacks);

@@ -100,7 +100,7 @@ export function GdsThreadList({
   }
 
   return (
-    <Stack gap="xs" data-gds-thread-list="">
+    <Stack gap="stack-gap-xtight" data-gds-thread-list="">
       <Box component="ul" aria-label={ariaLabel} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {threads.map((thread) => {
           const isSelected = selectedId === thread.id;
@@ -121,10 +121,10 @@ export function GdsThreadList({
                   boxShadow: isSelected ? 'inset var(--gds-focus-ring-width) 0 0 var(--gds-nav-active-indicator)' : undefined,
                 }}
               >
-                <Group gap="sm" wrap="nowrap" align="flex-start">
+                <Group gap="inline-gap-tight" wrap="nowrap" align="flex-start">
                   <Avatar src={thread.avatarSrc} name={thread.avatarName ?? thread.title} alt={thread.avatarName ?? thread.title} radius="xl" size="md" />
                   <Box style={{ minWidth: 0, flex: 1 }}>
-                    <Group gap="xs" justify="space-between" wrap="nowrap">
+                    <Group gap="inline-gap-xtight" justify="space-between" wrap="nowrap">
                       <Text size="sm" fw={thread.unread ? 700 : 500} truncate>
                         {thread.title}
                       </Text>
@@ -134,7 +134,7 @@ export function GdsThreadList({
                         </Text>
                       ) : null}
                     </Group>
-                    <Group gap="xs" wrap="nowrap">
+                    <Group gap="inline-gap-xtight" wrap="nowrap">
                       {thread.unread ? (
                         <Box
                           component="span"
