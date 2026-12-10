@@ -2,8 +2,8 @@
   "releaseChainGates": 67,
   "gatesWithMutants": 48,
   "gatesExempted": 8,
-  "mutantsRun": 78,
-  "killed": 78,
+  "mutantsRun": 81,
+  "killed": 81,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -264,6 +264,27 @@
       "gate": "verify:density-token-adoption",
       "mutantId": "density-detects-hardcoded-spacing",
       "claim": "Detects a component hardcoding spacing instead of reading the density axis",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:density-token-adoption",
+      "mutantId": "density-detects-step-in-spacing-prop",
+      "claim": "Detects a component spacing prop naming a step instead of a space role (issue 1071)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:density-token-adoption",
+      "mutantId": "density-detects-literal-length-in-spacing-prop",
+      "claim": "Detects a component spacing prop set to a literal length (issue 1071)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:density-token-adoption",
+      "mutantId": "density-detects-undeclared-spacing-key",
+      "claim": "Detects a spacing prop naming a key gdsTheme.spacing does not declare, which resolves to an undefined variable (issue 1078)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
