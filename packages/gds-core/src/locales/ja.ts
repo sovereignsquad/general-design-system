@@ -435,6 +435,7 @@ export const ja = {
   'gds.styleProfile.soft': "柔らかい",
   'gds.styleProfile.structured': "構造化された",
   'gds.themeExplorer.styleProfile': "スタイルプロファイル",
+  'gds.themeExplorer.themeFonts': 'テーマ独自のフォント',
   'gds.pending.send': "送信中…",
   'gds.pending.save': "保存中…",
   'gds.pending.copy': "コピー中…",

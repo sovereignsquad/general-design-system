@@ -22,6 +22,7 @@ import {
   applyGdsFontLane,
   computeGdsThemeIdentity,
   getGdsFontLanes,
+  getGdsThemeFontLanes,
   getGdsThemePresets,
   getGdsVibeThemes,
   resolveGdsThemePreset,
@@ -45,6 +46,8 @@ export interface ThemeExplorerSelection {
   /** Resolved Mantine theme for the selected preset and brand options. */
   theme: MantineThemeOverride;
   fontLane?: GdsFontLaneId;
+  /** `theme`: the preset's own fonts. `user`: `fontLane` overrides them. */
+  fontLaneSource?: 'theme' | 'user';
   /** Style profile applied to the preset's shape, density and elevation axes. */
   styleProfile?: GdsStyleProfile;
   /** Stable key identifying the current preview configuration. */
@@ -364,18 +367,25 @@ export function ReferenceThemeExplorer({
   const [brandPrimary, setBrandPrimary] = useState(initialSelection?.brandPrimary ?? 'blue');
   const [brandFlatSurfaces, setBrandFlatSurfaces] = useState(initialSelection?.brandFlatSurfaces ?? true);
   const [brandEditorialSerif, setBrandEditorialSerif] = useState(initialSelection?.brandEditorialSerif ?? false);
-  const [fontLane, setFontLane] = useState<GdsFontLaneId>(initialSelection?.fontLane ?? 'inter');
+  // null: the preset's own fonts.
+  const [chosenFontLane, setFontLane] = useState<GdsFontLaneId | null>(
+    initialSelection?.fontLaneSource === 'user' ? initialSelection.fontLane ?? null : null,
+  );
+  const fontLane = (chosenFontLane ?? getGdsThemeFontLanes(preset).body) as GdsFontLaneId;
+  const fontLaneSource = chosenFontLane ? 'user' : 'theme';
   const [styleProfile, setStyleProfile] = useState<GdsStyleProfile>(initialSelection?.styleProfile ?? 'default');
   const [comparisonEnabled, setComparisonEnabled] = useState(false);
   const [comparisonPreset, setComparisonPreset] = useState<ThemePresetId>('editorial');
   const availableComparisonPresets = presetCatalog.filter((item) => item.id !== preset).map((item) => item.id);
 
-  const resolveTheme = (presetId: ThemePresetId) =>
-    applyGdsFontLane(resolveGdsThemePreset(presetId, {
+  const resolveTheme = (presetId: ThemePresetId) => {
+    const presetTheme = resolveGdsThemePreset(presetId, {
       brandPrimary,
       brandFlatSurfaces,
       brandEditorialSerif,
-    }), fontLane);
+    });
+    return chosenFontLane ? applyGdsFontLane(presetTheme, chosenFontLane) : presetTheme;
+  };
 
   const localizedThemeCatalog = useMemo(() => {
     const presetLabels = copy.presetLabels as Partial<Record<ThemePresetId, string>>;
@@ -398,8 +408,8 @@ export function ReferenceThemeExplorer({
   }, [copy]);
   const selectionSummary = localizedThemeCatalog[preset];
   const comparisonSummary = localizedThemeCatalog[comparisonPreset];
-  const selectedTheme = useMemo(() => resolveTheme(preset), [preset, brandPrimary, brandFlatSurfaces, brandEditorialSerif, fontLane]);
-  const comparedTheme = useMemo(() => resolveTheme(comparisonPreset), [comparisonPreset, brandPrimary, brandFlatSurfaces, brandEditorialSerif, fontLane]);
+  const selectedTheme = useMemo(() => resolveTheme(preset), [preset, brandPrimary, brandFlatSurfaces, brandEditorialSerif, chosenFontLane]);
+  const comparedTheme = useMemo(() => resolveTheme(comparisonPreset), [comparisonPreset, brandPrimary, brandFlatSurfaces, brandEditorialSerif, chosenFontLane]);
   const effectiveColorScheme = resolvePreviewColorScheme(preset, colorScheme);
   const effectiveComparisonScheme = resolvePreviewColorScheme(comparisonPreset, colorScheme);
 
@@ -419,13 +429,14 @@ export function ReferenceThemeExplorer({
       colorScheme: effectiveColorScheme,
       theme: selectedTheme,
       fontLane,
+      fontLaneSource,
       styleProfile,
       runtimeKey: previewKey,
       brandPrimary,
       brandFlatSurfaces,
       brandEditorialSerif,
     });
-  }, [onSelectionChange, preset, effectiveColorScheme, selectedTheme, fontLane, styleProfile, previewKey, brandPrimary, brandFlatSurfaces, brandEditorialSerif]);
+  }, [onSelectionChange, preset, effectiveColorScheme, selectedTheme, fontLane, fontLaneSource, styleProfile, previewKey, brandPrimary, brandFlatSurfaces, brandEditorialSerif]);
 
   useEffect(() => {
     if (comparisonPreset !== preset) {
@@ -487,9 +498,12 @@ export function ReferenceThemeExplorer({
               <FormField label={copy.webfontLaneLabel}>
                 <NativeSelect
                   aria-label={copy.webfontLaneLabel}
-                  value={fontLane}
-                  onChange={(event) => setFontLane((event.currentTarget.value as GdsFontLaneId) || 'inter')}
-                  data={getGdsFontLanes().map((lane) => ({ value: lane.id, label: lane.label }))}
+                  value={chosenFontLane ?? ''}
+                  onChange={(event) => setFontLane((event.currentTarget.value as GdsFontLaneId) || null)}
+                  data={[
+                    { value: '', label: t('gds.themeExplorer.themeFonts', "Theme's own fonts") },
+                    ...getGdsFontLanes().map((lane) => ({ value: lane.id, label: lane.label })),
+                  ]}
                 />
               </FormField>
               <FormField label={t('gds.themeExplorer.styleProfile', 'Style profile')}>

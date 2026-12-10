@@ -5,6 +5,7 @@
 // default, a validator and an entry in `resolveAxisTokens`.
 
 import type { GdsThemePresetId } from './theme-presets';
+import { getGdsFontLanes, resolveGdsFontLane } from './font-lanes';
 import { resolveGdsAccentTokens, type GdsAccentAxis } from './accent-axis';
 
 /** Canonical radius steps. Fixed key set — a theme sets values, it never adds keys. */
@@ -203,6 +204,31 @@ export interface GdsTypographyAxis {
   tracking?: Partial<Record<GdsTextSizeStep, string>>;
   /** Per-step italic display treatment. Emitted only for steps a theme declares — a consumer reads `var(--gds-font-style-<step>, normal)`. */
   fontStyles?: Partial<Record<GdsTextSizeStep, GdsFontStyle>>;
+  /** How each text role is set: casing, tracking, weight and style. Merged over {@link GDS_DEFAULT_TEXT_TREATMENTS}. */
+  treatments?: Partial<Record<GdsTextRole, Partial<GdsTextTreatment>>>;
+}
+
+/**
+ * A text role a theme styles as a whole.
+ *
+ * - `heading`: `Title` and h1-h6.
+ * - `label`: field labels, disclosure controls and inline links that act as controls.
+ * - `button`: the label of a `Button`.
+ * - `overline`: a short caption set above a heading, such as an eyebrow or section kicker.
+ */
+export type GdsTextRole = 'heading' | 'label' | 'button' | 'overline';
+
+/** CSS `text-transform` values a treatment may use. */
+export type GdsTextTransform = 'none' | 'uppercase' | 'lowercase' | 'capitalize';
+
+/** How a text role is set. */
+export interface GdsTextTreatment {
+  transform: GdsTextTransform;
+  /** Letter spacing: `normal`, a signed px/rem/em length, or a `var()` reference. */
+  tracking: string;
+  /** A weight name from the axis's `weights`, or a CSS weight from 100 to 900. */
+  weight: GdsWeightName | number;
+  style: GdsFontStyle;
 }
 
 /** Elevation steps, flat to highest. */
@@ -600,6 +626,19 @@ export const GDS_DEFAULT_TYPOGRAPHY_AXIS: GdsTypographyAxis = {
   weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
   lineHeights: { md: 1.55, lg: 1.45, xl: 1.35, '2xl': 1.25, '3xl': 1.2, '4xl': 1.15 },
 };
+
+/** Every text role. */
+export const GDS_TEXT_ROLES: readonly GdsTextRole[] = ['heading', 'label', 'button', 'overline'];
+
+/** Text treatments the default theme renders: as typed, normal tracking, an uppercase overline. */
+export const GDS_DEFAULT_TEXT_TREATMENTS: Record<GdsTextRole, GdsTextTreatment> = {
+  heading: { transform: 'none', tracking: 'normal', weight: 'bold', style: 'normal' },
+  label: { transform: 'none', tracking: 'normal', weight: 'medium', style: 'normal' },
+  button: { transform: 'none', tracking: 'normal', weight: 'semibold', style: 'normal' },
+  overline: { transform: 'uppercase', tracking: 'normal', weight: 'bold', style: 'normal' },
+};
+
+const TEXT_TRANSFORMS: readonly GdsTextTransform[] = ['none', 'uppercase', 'lowercase', 'capitalize'];
 
 /**
  * The default elevation axis, captured from what the theme already ships.
@@ -1016,9 +1055,10 @@ export function resolveGdsTypographyTokens(
       throw new GdsAxisError(`${themeId}: font style for "${step}" is "${fs}"; it must be "normal" or "italic".`);
     }
   }
-  if (knownLaneIds) {
+  const laneIds = knownLaneIds ?? getGdsFontLanes().map((lane) => lane.id);
+  {
     for (const [role, laneId] of Object.entries(merged.lanes)) {
-      if (!knownLaneIds.includes(laneId)) {
+      if (!laneIds.includes(laneId)) {
         throw new GdsAxisError(`${themeId}: font lane "${laneId}" for role "${role}" is not registered. An unregistered lane falls back to the browser default, which reads as the theme failing to load.`);
       }
     }
@@ -1041,6 +1081,30 @@ export function resolveGdsTypographyTokens(
   });
   for (const name of GDS_WEIGHT_NAMES) tokens[`--gds-weight-${name}`] = String(merged.weights[name]);
   for (const role of ['display', 'body', 'mono'] as GdsFontLaneRole[]) tokens[`--gds-font-lane-${role}`] = merged.lanes[role];
+  tokens['--gds-font-family-body'] = resolveGdsFontLane(merged.lanes.body).body;
+  tokens['--gds-font-family-display'] = resolveGdsFontLane(merged.lanes.display).heading;
+  tokens['--gds-font-family-mono'] = resolveGdsFontLane(merged.lanes.mono).mono;
+  for (const role of GDS_TEXT_ROLES) {
+    const treatment = { ...GDS_DEFAULT_TEXT_TREATMENTS[role], ...(axis.treatments?.[role] ?? {}) };
+    if (!TEXT_TRANSFORMS.includes(treatment.transform)) {
+      throw new GdsAxisError(`${themeId}: "${role}" text transform is "${treatment.transform}"; it must be one of ${TEXT_TRANSFORMS.join(', ')}.`);
+    }
+    if (!TRACKING.test(String(treatment.tracking).trim())) {
+      throw new GdsAxisError(`${themeId}: "${role}" tracking is "${treatment.tracking}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
+    }
+    const weight = typeof treatment.weight === 'number' ? treatment.weight : merged.weights[treatment.weight];
+    if (!Number.isFinite(weight) || weight < 100 || weight > 900) {
+      throw new GdsAxisError(`${themeId}: "${role}" weight is "${treatment.weight}"; use a weight name or a CSS weight from 100 to 900.`);
+    }
+    if (treatment.style !== 'normal' && treatment.style !== 'italic') {
+      throw new GdsAxisError(`${themeId}: "${role}" font style is "${treatment.style}"; it must be "normal" or "italic".`);
+    }
+    tokens[`--gds-type-${role}-transform`] = treatment.transform;
+    tokens[`--gds-type-${role}-tracking`] = treatment.tracking;
+    // An undeclared heading weight leaves each heading level its own weight.
+    tokens[`--gds-type-${role}-weight`] = role === 'heading' && axis.treatments?.heading?.weight === undefined ? 'initial' : String(weight);
+    tokens[`--gds-type-${role}-style`] = treatment.style;
+  }
   return tokens;
 }
 

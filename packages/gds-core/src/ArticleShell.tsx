@@ -30,7 +30,7 @@ export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }:
         <Stack gap="stack-gap-loose" maw="var(--gds-layout-reading-max-width, 760px)" flex={1}>
           <Stack gap="stack-gap-tight">
             {eyebrow ? (
-              <Text size="sm" fw={700} c="dimmed" tt="uppercase">
+              <Text size="sm" c="dimmed" data-gds-text-role="overline">
                 {eyebrow}
               </Text>
             ) : null}

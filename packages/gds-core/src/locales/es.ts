@@ -435,6 +435,7 @@ export const es = {
   'gds.styleProfile.soft': "Suave",
   'gds.styleProfile.structured': "Estructurado",
   'gds.themeExplorer.styleProfile': "Perfil de estilo",
+  'gds.themeExplorer.themeFonts': 'Fuentes propias del tema',
   'gds.pending.send': "Enviando…",
   'gds.pending.save': "Guardando…",
   'gds.pending.copy': "Copiando…",

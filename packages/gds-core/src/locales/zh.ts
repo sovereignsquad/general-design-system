@@ -435,6 +435,7 @@ export const zh = {
   'gds.styleProfile.soft': "柔和",
   'gds.styleProfile.structured': "结构化",
   'gds.themeExplorer.styleProfile': "风格简介",
+  'gds.themeExplorer.themeFonts': '主题自带字体',
   'gds.pending.send': "正在发送…",
   'gds.pending.save': "正在保存…",
   'gds.pending.copy': "正在复制…",

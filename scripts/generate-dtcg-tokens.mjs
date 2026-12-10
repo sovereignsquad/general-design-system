@@ -34,6 +34,7 @@ const CSS_SHADOW_TYPE = `${GDS_EXT}.cssShadow`;
  */
 function inferDtcgType(id, value) {
   const v = String(value).trim();
+  if (/(^|\.|-)font-family-[a-z]+$/.test(id)) return 'fontFamily';
   if (/^#[0-9a-fA-F]{3,8}$/.test(v) || /^(rgba?|hsla?)\([^)]*\)$/.test(v)) return 'color';
   if (/^0$/.test(v)) return 'dimension';
   if (/^-?[\d.]+(px|rem|em)$/.test(v)) return 'dimension';

@@ -20,7 +20,7 @@ export function InfoCard({ title, value, description, icon, color = 'blue' }: In
     <Card p="card-padding-xloose">
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         <Box>
-          <Text tt="uppercase" fw={700} c="dimmed" size="xs">
+          <Text c="dimmed" size="xs" data-gds-text-role="overline">
             {title}
           </Text>
           <Text fw={700} size="xl" mt="section-gap-tight">

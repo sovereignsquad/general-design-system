@@ -223,7 +223,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
           {groups.map((group) => (
             <Box key={group.name} role="group" aria-label={group.name || undefined} mb="section-gap-tight">
               {group.name ? (
-                <Text size="xs" fw={600} tt="uppercase" c="dimmed" mb="text-gap-tight" aria-hidden>
+                <Text size="xs" c="dimmed" mb="text-gap-tight" aria-hidden data-gds-text-role="overline">
                   {group.name}
                 </Text>
               ) : null}

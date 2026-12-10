@@ -1012,6 +1012,51 @@ A built-in preset is one module, `packages/gds-theme/src/presets/<id>.ts`, whose
 
 `defineGdsThemePreset` throws when `vibe.id` differs from `id`. Registry order is the order of the Theme Lab select, the vibe picker and the token graph. `verify:theme-governance` reads the built registry: every approved colorful id must be in both the catalog and the vibe list, ids are unique, and both lists carry the same ids in the same order. `verify:token-single-source` scans the preset modules, so a literal semantic-role table in one fails it.
 
+## Fonts and text treatment belong to the theme (#1073, #1079)
+
+A theme's typography axis decides which faces render and how each text role is set.
+
+### Font families
+
+`GdsTypographyAxis.lanes` names a body lane and a display lane from the closed lane registry
+([Font lanes](#font-lanes-must-cover-every-supported-language)); an unregistered id throws. The
+axis emits:
+
+| Token | Value |
+| --- | --- |
+| `--gds-font-family-body` | the body lane's `body` stack |
+| `--gds-font-family-display` | the display lane's `heading` stack |
+| `--gds-font-family-mono` | the body lane's `mono` stack |
+
+`gdsTheme.fontFamily`, `fontFamilyMonospace` and `headings.fontFamily` read these variables, so
+switching the preset changes every face without rebuilding the Mantine theme.
+`getGdsThemeFontLanes(presetId)` returns the lanes a preset declares. `useGdsThemePresetState`
+loads the stylesheet of each declared lane other than `inter`.
+
+A visitor can still choose a lane. The runtime stores `fontLaneSource: 'user'` with it, applies
+that lane through `applyGdsFontLane` and overrides the three variables; `setFontLane(null)`
+returns to the theme's fonts. A stored value without `fontLaneSource` is read as `'theme'`.
+`GdsVibeThemeScope` maps Mantine's font variables onto the scoped ones, so a scoped preview
+renders its own faces.
+
+### Text treatment
+
+Four roles carry a treatment of `transform`, `tracking`, `weight` and `style`, merged over
+`GDS_DEFAULT_TEXT_TREATMENTS`:
+
+| Role | Default | Rendered by |
+| --- | --- | --- |
+| `heading` | none, normal, bold, normal | `Title` |
+| `label` | none, normal, medium, normal | input labels, accordion controls, `[data-gds-text-role='label']` |
+| `button` | none, normal, semibold, normal | `Button` and its label |
+| `overline` | uppercase, normal, bold, normal | `[data-gds-text-role='overline']` captions in gds-core and gds-admin |
+
+Each value is emitted as `--gds-type-<role>-transform|tracking|weight|style`. The `heading`
+weight is `initial` unless a theme declares one, so `h1`-`h3` keep their own weights from
+`gdsTheme.headings.sizes`. The rules live in `packages/gds-theme/styles.css`; components mark
+captions with `data-gds-text-role` and set no casing, tracking or weight of their own.
+`--gds-type-*` is separate from `--gds-text-*`, which holds text colours.
+
 ## Reserved sub-brand accent lanes (`ai.*`, issue #697)
 
 A preset may declare a reserved sub-brand accent lane — `GdsVibeTheme.ai` in

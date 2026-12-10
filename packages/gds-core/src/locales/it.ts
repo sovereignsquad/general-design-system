@@ -435,6 +435,7 @@ export const it = {
   'gds.styleProfile.soft': "Morbido",
   'gds.styleProfile.structured': "Strutturato",
   'gds.themeExplorer.styleProfile': "Profilo di stile",
+  'gds.themeExplorer.themeFonts': 'Caratteri propri del tema',
   'gds.pending.send': "Invio…",
   'gds.pending.save': "Salvataggio…",
   'gds.pending.copy': "Copia in corso…",

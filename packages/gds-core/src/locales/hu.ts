@@ -435,6 +435,7 @@ export const hu = {
   'gds.styleProfile.soft': "Puha",
   'gds.styleProfile.structured': "Strukturált",
   'gds.themeExplorer.styleProfile': "Stílusprofil",
+  'gds.themeExplorer.themeFonts': 'A téma saját betűtípusai',
   'gds.pending.send': "Küldés…",
   'gds.pending.save': "Mentés…",
   'gds.pending.copy': "Másolás…",

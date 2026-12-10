@@ -435,6 +435,7 @@ export const ru = {
   'gds.styleProfile.soft': "Мягкий",
   'gds.styleProfile.structured': "Структурированный",
   'gds.themeExplorer.styleProfile': "Профиль стиля",
+  'gds.themeExplorer.themeFonts': 'Собственные шрифты темы',
   'gds.pending.send': "Отправка…",
   'gds.pending.save': "Сохранение…",
   'gds.pending.copy': "Копирование…",

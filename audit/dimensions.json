@@ -32,73 +32,73 @@
     "packageParity": [
       {
         "locale": "ar",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "en",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 483,
+        "keys": 484,
         "missing": 0,
         "extra": 0
       }
@@ -252,77 +252,77 @@
       {
         "corpus": "package",
         "locale": "ar",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "de",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "es",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "fr",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "he",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "hu",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "it",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ja",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ko",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ru",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "zh",
-        "total": 483,
+        "total": 484,
         "untranslated": 0,
         "rate": 0
       }
@@ -333,9 +333,9 @@
     ]
   },
   "themeControl": {
-    "mantineVarsGdsDeclares": 5,
+    "mantineVarsGdsDeclares": 8,
     "mantineVarsGdsConsumes": 94,
-    "mantineVarsGdsConsumesButNeverDeclares": 89,
+    "mantineVarsGdsConsumesButNeverDeclares": 87,
     "mantineComponentsWithGdsDefaults": 33,
     "mantineComponentsList": [
       "sizes",
@@ -379,15 +379,15 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1512
+        "atoms": 1559
       },
       {
         "kind": "prop",
-        "atoms": 1298
+        "atoms": 1300
       },
       {
         "kind": "variant",
-        "atoms": 117
+        "atoms": 116
       },
       {
         "kind": "accent",

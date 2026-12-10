@@ -450,6 +450,7 @@ export const en = {
   'gds.themeGeometry.match': "Matches the theme setting",
   'gds.themeGeometry.differs': "Does not match",
   'gds.themeExplorer.styleProfile': "Style profile",
+  'gds.themeExplorer.themeFonts': "Theme's own fonts",
   'gds.pending.send': "Sending…",
   'gds.pending.save': "Saving…",
   'gds.pending.copy': "Copying…",

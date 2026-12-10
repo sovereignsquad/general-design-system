@@ -20,7 +20,8 @@ export interface GdsVibeThemeScopeProps {
  * Scopes its children to one vibe-theme preset/scheme by overriding the
  * `--gds-vibe-*` and `--gds-*` semantic CSS custom properties on a wrapping
  * `span`, using the same {@link getGdsVibeThemeCssVariables} values the app-wide
- * theme provider applies at the document root. Every governed component
+ * theme provider applies at the document root, and points Mantine's font-family variables at
+ * the scope's own font lanes. Every governed component
  * rendered inside (`GdsBadge`, `GdsCountBadge`, `StatusBadge`, …) re-resolves
  * its color from the override through the normal CSS cascade, so a page can
  * preview several presets side by side without switching the whole app's
@@ -36,7 +37,13 @@ export interface GdsVibeThemeScopeProps {
  */
 export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = 'default', children, className }: GdsVibeThemeScopeProps) {
   const id = normalizeGdsThemePresetId(presetId);
-  const variables = getGdsVibeThemeCssVariables(id, scheme, { styleProfile });
+  const variables = {
+    ...getGdsVibeThemeCssVariables(id, scheme, { styleProfile }),
+    // Mantine emits its font families once, at the root; point them at this scope's lanes.
+    '--mantine-font-family': 'var(--gds-font-family-body)',
+    '--mantine-font-family-headings': 'var(--gds-font-family-display)',
+    '--mantine-font-family-monospace': 'var(--gds-font-family-mono)',
+  };
   return (
     <span data-gds-vibe-theme-scope={id} data-gds-style-profile={styleProfile} className={className} style={variables as CSSProperties}>
       {children}

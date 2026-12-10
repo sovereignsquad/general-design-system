@@ -521,7 +521,7 @@ export function ListingCard({
 
       {reason ? (
         <Stack gap="text-gap-tight" role="group" aria-label={reasonLabel}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+          <Text size="xs" c="dimmed" data-gds-text-role="overline">
             {reasonLabel}
           </Text>
           {reason}

@@ -120,7 +120,7 @@ export function BrowseSurface({
           <Group justify="space-between" align="flex-start" gap="inline-gap">
             <Stack gap="stack-gap-xtight" maw={760}>
               {eyebrow ? (
-                <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: '0.18em' }}>
+                <Text size="xs" c="dimmed" data-gds-text-role="overline">
                   {eyebrow}
                 </Text>
               ) : null}

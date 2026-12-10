@@ -435,6 +435,7 @@ export const he = {
   'gds.styleProfile.soft': "רַך",
   'gds.styleProfile.structured': "מובנה",
   'gds.themeExplorer.styleProfile': "פרופיל סגנון",
+  'gds.themeExplorer.themeFonts': 'הגופנים של ערכת הנושא',
   'gds.pending.send': "שולח…",
   'gds.pending.save': "שומר…",
   'gds.pending.copy': "מעתיק…",

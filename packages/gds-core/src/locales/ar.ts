@@ -435,6 +435,7 @@ export const ar = {
   'gds.styleProfile.soft': "ناعم",
   'gds.styleProfile.structured': "منظم",
   'gds.themeExplorer.styleProfile': "ملف تعريف النمط",
+  'gds.themeExplorer.themeFonts': 'خطوط السمة نفسها',
   'gds.pending.send': "جارٍ الإرسال…",
   'gds.pending.save': "جارٍ الحفظ…",
   'gds.pending.copy': "جارٍ النسخ…",

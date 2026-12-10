@@ -1,5 +1,5 @@
 import type { GdsThemePresetId } from './theme-presets';
-import { resolveGdsAxisTokens, resolveGdsLayoutStructure, type GdsLayoutStructure, type GdsThemeAxes } from './axes';
+import { GDS_DEFAULT_TYPOGRAPHY_AXIS, resolveGdsAxisTokens, resolveGdsLayoutStructure, type GdsFontLaneRole, type GdsLayoutStructure, type GdsThemeAxes } from './axes';
 import { ensureContrast, readableForeground, resolveOpaque, toRgbString } from './color-math';
 import { emitChartCssVariables } from './chart-tokens';
 import {
@@ -140,6 +140,12 @@ export function getGdsVibeThemes() {
 /** Resolves the vibe theme for a preset id, falling back to the neutral default. */
 export function resolveGdsVibeTheme(id: GdsThemePresetId) {
   return vibeThemes[normalizeGdsThemePresetId(id) as keyof typeof vibeThemes] ?? neutralVibe;
+}
+
+/** The font lane a preset's typography axis assigns to each role, `inter` where it declares none. */
+export function getGdsThemeFontLanes(id: GdsThemePresetId | string): Record<GdsFontLaneRole, string> {
+  const presetId = normalizeGdsThemePresetId(id as GdsThemePresetId);
+  return { ...GDS_DEFAULT_TYPOGRAPHY_AXIS.lanes, ...resolveGdsVibeTheme(presetId).axes?.type?.lanes };
 }
 
 /** The page structure (navigation placement, header alignment, content width) a preset declares. */

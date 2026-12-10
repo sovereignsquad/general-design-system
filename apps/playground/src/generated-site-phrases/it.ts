@@ -2279,6 +2279,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The whole app is on GitHub": "The whole app is on GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "Esplora temi, sezioni di documenti, avvisi locali e griglie di prova utilizzate dal sito ufficiale.",
   "Theme Toggle": "Cambia tema",
+  "Theme's own fonts": "I caratteri propri del tema",
   "Themes": "Temi",
   "Theming": "Tematizzazione",
   "Theming & the Theme Lab": "Temi e laboratorio tematico",

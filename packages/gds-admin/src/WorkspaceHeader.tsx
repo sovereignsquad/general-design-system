@@ -34,7 +34,7 @@ export function WorkspaceHeader({
     <Stack gap="stack-gap-tight" mb="section-gap-xloose">
       {breadcrumbs?.length ? <Breadcrumbs>{breadcrumbs}</Breadcrumbs> : null}
       {eyebrow ? (
-        <Text size="sm" fw={700} c="dimmed" tt="uppercase">
+        <Text size="sm" c="dimmed" data-gds-text-role="overline">
           {eyebrow}
         </Text>
       ) : null}

@@ -435,6 +435,7 @@ export const fr = {
   'gds.styleProfile.soft': "Doux",
   'gds.styleProfile.structured': "Structuré",
   'gds.themeExplorer.styleProfile': "Profil de style",
+  'gds.themeExplorer.themeFonts': 'Polices propres au thème',
   'gds.pending.send': "Envoi…",
   'gds.pending.save': "Enregistrement…",
   'gds.pending.copy': "Copie…",

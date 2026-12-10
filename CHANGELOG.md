@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### A theme decides its fonts and how text is set (#1073, #1079, #1077)
+
+- The typography axis emits `--gds-font-family-body`, `--gds-font-family-display` and `--gds-font-family-mono` from the lanes a preset declares, and `gdsTheme` reads them, so each preset renders its own faces. `useGdsThemePresetState` loads every declared lane's stylesheet. New export: `getGdsThemeFontLanes`.
+- A visitor's lane choice is stored with `fontLaneSource: 'user'` and overrides the theme; `setFontLane(null)` returns to the theme's fonts. The theme explorer's font select gains "Theme's own fonts" as its first option, translated in every locale.
+- Text treatment roles `heading`, `label`, `button` and `overline` each declare casing, tracking, weight and style, emitted as `--gds-type-<role>-*`. New exports: `GDS_TEXT_ROLES`, `GDS_DEFAULT_TEXT_TREATMENTS`, and the types `GdsTextRole`, `GdsTextTreatment`, `GdsTextTransform`.
+- Overline captions in `ArticleShell`, `BrowseSurface`, `FoodMenuSection`, `ListingCard`, `PublicFlowShell`, `GdsSiteSearch` and the gds-admin `InfoCard`, `StatsStrip` and `WorkspaceHeader` carry `data-gds-text-role="overline"` in place of their own casing and weight. `BrowseSurface`'s overline no longer sets 0.18em tracking.
+- The DTCG export types font-family tokens as `fontFamily`.
+
 ### A theme decides the page structure (#1072, #1077)
 
 - `GdsLayoutAxis.structure` declares where navigation sits (`sidebar`, `sidebar-end`, `drawer`), how the header aligns its brand (`start`, `center`) and how wide content runs (`full`, `narrow`, `standard`, `wide`). `DiscoveryShell`, `DocsShell` and the gds-admin `AppShell` read it at render time, so switching the theme at runtime moves the sidebar, centres the brand or narrows the content without a reload. New exports: `useGdsLayoutStructure`, `getGdsThemeLayoutStructure`, `resolveGdsLayoutStructure`, `GDS_NAVIGATION_PLACEMENTS`, `GDS_HEADER_ALIGNS`, `GDS_CONTENT_WIDTH_MODES`, and the types `GdsLayoutStructure`, `GdsNavigationPlacement`, `GdsHeaderAlign`, `GdsContentWidthMode`.

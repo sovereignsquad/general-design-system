@@ -237,7 +237,8 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   if (/^reaction-\w+-lift$/.test(role)) return 'dimension';
   if (/^(weight|line-height)-/.test(role)) return 'number';
   if (/^reaction-\w+-scale$/.test(role) || /^control-scale-/.test(role)) return 'number';
-  if (/^(density|font-lane-|tracking-)/.test(role)) return 'keyword';
+  if (/^(density|font-lane-|font-family-|font-style-|tracking-)/.test(role)) return 'keyword';
+  if (/^type-(heading|label|button|overline)-(transform|tracking|style|weight)$/.test(role)) return 'keyword';
   if (/^focus-ring-style$/.test(role) || /^transition-scope$/.test(role)) return 'keyword';
   if (/^reaction-(hover|active|pressed)$/.test(role)) return 'keyword';
   if (/^motion-policy$/.test(role)) return 'keyword';

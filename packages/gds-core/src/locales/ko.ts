@@ -435,6 +435,7 @@ export const ko = {
   'gds.styleProfile.soft': "부드러운",
   'gds.styleProfile.structured': "구조화됨",
   'gds.themeExplorer.styleProfile': "스타일 프로필",
+  'gds.themeExplorer.themeFonts': '테마 자체 글꼴',
   'gds.pending.send': "보내는 중…",
   'gds.pending.save': "저장 중…",
   'gds.pending.copy': "복사 중…",

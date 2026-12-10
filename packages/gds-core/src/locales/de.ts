@@ -435,6 +435,7 @@ export const de = {
   'gds.styleProfile.soft': "Weich",
   'gds.styleProfile.structured': "Strukturiert",
   'gds.themeExplorer.styleProfile': "Stilprofil",
+  'gds.themeExplorer.themeFonts': 'Eigene Schriften des Themes',
   'gds.pending.send': "Wird gesendet…",
   'gds.pending.save': "Wird gespeichert…",
   'gds.pending.copy': "Wird kopiert…",

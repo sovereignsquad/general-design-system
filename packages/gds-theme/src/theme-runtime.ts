@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { MantineThemeOverride } from '@mantine/core';
 import { applyGdsFontLane, isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
-import { getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables } from './vibe-themes';
+import { getGdsThemeFontLanes, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables } from './vibe-themes';
 import type { GdsLayoutStructure } from './axes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { normalizeGdsStyleProfile, type GdsStyleProfile } from './style-profiles';
@@ -18,8 +18,10 @@ export interface GdsStoredThemePresetState {
   preset: GdsThemePresetId;
   /** Selected color scheme. */
   colorScheme: GdsThemeScheme;
-  /** Selected font lane. */
+  /** Body font lane in effect: the user's choice, or the preset's own body lane. */
   fontLane: GdsFontLaneId;
+  /** `theme` (default): the preset's typography axis decides the fonts. `user`: `fontLane` overrides them. */
+  fontLaneSource?: 'theme' | 'user';
   /** Identity/cache key derived from the whole selection. */
   runtimeKey?: string;
   /** Primary color for the `'brand'` preset lane. */
@@ -59,7 +61,8 @@ export interface UseGdsThemePresetStateResult {
   /** Updates the color scheme only. */
   setScheme: (scheme: GdsThemeScheme) => void;
   /** Updates the font lane only. */
-  setFontLane: (fontLane: GdsFontLaneId) => void;
+  /** Overrides the preset's fonts with a lane; `null` returns to the preset's own fonts. */
+  setFontLane: (fontLane: GdsFontLaneId | null) => void;
   /** Updates the style profile only. */
   setStyleProfile: (styleProfile: GdsStyleProfile) => void;
   /** Updates the brand-lane options only. */
@@ -89,23 +92,26 @@ export function createGdsThemePresetSelection(stored: Partial<GdsStoredThemePres
   const requested = typeof stored.preset === 'string' ? normalizeGdsThemePresetId(stored.preset) : stored.preset;
   const preset = isThemePresetId(requested) ? requested : 'default';
   const colorScheme = isScheme(stored.colorScheme) ? stored.colorScheme : 'light';
-  const fontLane = isGdsFontLaneId(stored.fontLane) ? stored.fontLane : 'inter';
+  const fontLaneSource = stored.fontLaneSource === 'user' && isGdsFontLaneId(stored.fontLane) ? 'user' : 'theme';
+  const fontLane = fontLaneSource === 'user' ? stored.fontLane as GdsFontLaneId : getGdsThemeFontLanes(preset).body as GdsFontLaneId;
   const brandPrimary = typeof stored.brandPrimary === 'string' ? stored.brandPrimary : 'blue';
   const brandFlatSurfaces = typeof stored.brandFlatSurfaces === 'boolean' ? stored.brandFlatSurfaces : true;
   const brandEditorialSerif = typeof stored.brandEditorialSerif === 'boolean' ? stored.brandEditorialSerif : false;
   const styleProfile = normalizeGdsStyleProfile(stored.styleProfile);
   // The default profile adds nothing, so keys stored before style profiles existed stay valid.
   const runtimeKey = `${preset}-${colorScheme}-${brandPrimary}-${brandFlatSurfaces}-${brandEditorialSerif}-${fontLane}${styleProfile === 'default' ? '' : `-${styleProfile}`}`;
+  const presetTheme = resolveGdsThemePreset(preset, {
+    brandPrimary,
+    brandFlatSurfaces,
+    brandEditorialSerif,
+  });
 
   return {
     preset,
     colorScheme,
-    theme: applyGdsFontLane(resolveGdsThemePreset(preset, {
-      brandPrimary,
-      brandFlatSurfaces,
-      brandEditorialSerif,
-    }), fontLane),
+    theme: fontLaneSource === 'user' ? applyGdsFontLane(presetTheme, fontLane) : presetTheme,
     fontLane,
+    fontLaneSource,
     runtimeKey,
     brandPrimary,
     brandFlatSurfaces,
@@ -136,6 +142,7 @@ function persistSelection(storageKey: string, selection: GdsThemePresetSelection
     preset: selection.preset,
     colorScheme: selection.colorScheme,
     fontLane: selection.fontLane,
+    fontLaneSource: selection.fontLaneSource,
     runtimeKey: selection.runtimeKey,
     brandPrimary: selection.brandPrimary,
     brandFlatSurfaces: selection.brandFlatSurfaces,
@@ -163,39 +170,29 @@ const FONT_LANE_LINK_ID = 'gds-font-lane-stylesheet';
 const STATICALLY_LOADED_LANE: GdsFontLaneId = 'inter';
 
 /**
- * Ensures exactly one non-blocking `<link rel="stylesheet">` is present for
- * the active font lane's web font, matching each lane's declared
- * `loadStrategy: 'non-blocking-stylesheet'` (see font-lanes.ts) — added,
- * swapped, or removed as the lane changes. The default `'inter'` lane is
- * already loaded statically by the package stylesheet, so no duplicate link
- * is created for it; lanes with no `cssImportUrl` (a `'system'` source) need
- * no link at all.
+ * Ensures one non-blocking `<link rel="stylesheet">` per font lane in use, matching each lane's
+ * declared `loadStrategy: 'non-blocking-stylesheet'` (see font-lanes.ts): links are added for
+ * lanes that need one and removed for lanes no longer in use. The `'inter'` lane is loaded
+ * statically by the package stylesheet, and lanes with no `cssImportUrl` need no link.
+ * The first lane keeps the id `gds-font-lane-stylesheet`; others get `-2`, `-3`.
  */
-function applyFontLaneStylesheet(fontLaneId: GdsFontLaneId) {
-  const existing = document.getElementById(FONT_LANE_LINK_ID) as HTMLLinkElement | null;
-
-  if (fontLaneId === STATICALLY_LOADED_LANE) {
-    existing?.remove();
-    return;
-  }
-
-  if (existing?.getAttribute('data-gds-font-lane') === fontLaneId) {
-    return;
-  }
-
-  const lane = resolveGdsFontLane(fontLaneId);
-  if (!lane.cssImportUrl) {
-    existing?.remove();
-    return;
-  }
-
-  existing?.remove();
-  const link = document.createElement('link');
-  link.id = FONT_LANE_LINK_ID;
-  link.rel = 'stylesheet';
-  link.href = lane.cssImportUrl;
-  link.setAttribute('data-gds-font-lane', lane.id);
-  document.head.appendChild(link);
+function applyFontLaneStylesheets(fontLaneIds: readonly string[]) {
+  const wanted = [...new Set(fontLaneIds)]
+    .filter((id) => id !== STATICALLY_LOADED_LANE)
+    .map((id) => resolveGdsFontLane(id))
+    .filter((lane) => Boolean(lane.cssImportUrl));
+  const existing = [...document.querySelectorAll<HTMLLinkElement>(`link[id^="${FONT_LANE_LINK_ID}"]`)];
+  const current = existing.map((link) => link.getAttribute('data-gds-font-lane'));
+  if (current.length === wanted.length && wanted.every((lane, i) => current[i] === lane.id)) return;
+  existing.forEach((link) => link.remove());
+  wanted.forEach((lane, i) => {
+    const link = document.createElement('link');
+    link.id = i === 0 ? FONT_LANE_LINK_ID : `${FONT_LANE_LINK_ID}-${i + 1}`;
+    link.rel = 'stylesheet';
+    link.href = lane.cssImportUrl as string;
+    link.setAttribute('data-gds-font-lane', lane.id);
+    document.head.appendChild(link);
+  });
 }
 
 /** Vibe variables a preset may omit; cleared on apply when the new preset does not emit them. */
@@ -204,13 +201,20 @@ const OPTIONAL_VIBE_VARIABLES = ['--gds-vibe-card'];
 function applyDocumentRuntime(selection: GdsThemePresetSelection) {
   const documentScheme = resolveDocumentScheme(selection);
   const vibeVariables = getGdsVibeThemeCssVariables(selection.preset, documentScheme, { styleProfile: selection.styleProfile });
+  if (selection.fontLaneSource === 'user') {
+    const lane = resolveGdsFontLane(selection.fontLane);
+    vibeVariables['--gds-font-family-body'] = lane.body;
+    vibeVariables['--gds-font-family-display'] = lane.heading;
+    vibeVariables['--gds-font-family-mono'] = lane.mono;
+  }
 
   document.documentElement.setAttribute('data-mantine-color-scheme', documentScheme);
   document.documentElement.setAttribute('data-gds-theme-preset', selection.preset);
   document.documentElement.setAttribute('data-gds-theme-runtime', selection.runtimeKey ?? `${selection.preset}-${selection.colorScheme}`);
   document.documentElement.setAttribute('data-gds-font-lane', selection.fontLane);
   document.documentElement.setAttribute('data-gds-style-profile', selection.styleProfile ?? 'default');
-  applyFontLaneStylesheet(selection.fontLane);
+  const themeLanes = getGdsThemeFontLanes(selection.preset);
+  applyFontLaneStylesheets(selection.fontLaneSource === 'user' ? [selection.fontLane] : [themeLanes.display, themeLanes.body]);
 
   Object.entries(vibeVariables).forEach(([property, value]) => {
     document.documentElement.style.setProperty(property, value);
@@ -350,8 +354,10 @@ export function useGdsThemePresetState({
     setSelection((current) => createGdsThemePresetSelection({ ...current, colorScheme }));
   }, []);
 
-  const setFontLane = useCallback((fontLane: GdsFontLaneId) => {
-    setSelection((current) => createGdsThemePresetSelection({ ...current, fontLane }));
+  const setFontLane = useCallback((fontLane: GdsFontLaneId | null) => {
+    setSelection((current) => createGdsThemePresetSelection(
+      fontLane ? { ...current, fontLane, fontLaneSource: 'user' } : { ...current, fontLaneSource: 'theme' },
+    ));
   }, []);
 
   const setStyleProfile = useCallback((styleProfile: GdsStyleProfile) => {

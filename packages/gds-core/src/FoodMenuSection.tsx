@@ -71,7 +71,7 @@ export function FoodMenuSection({
         <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
           <Stack gap="text-gap-tight">
             {eyebrow ? (
-              <Text size="xs" fw={700} c="dimmed" tt="uppercase">
+              <Text size="xs" c="dimmed" data-gds-text-role="overline">
                 {eyebrow}
               </Text>
             ) : null}

@@ -22,7 +22,7 @@ export function StatsStrip({ stats }: StatsStripProps) {
     <Paper key={index} p="card-padding-loose" withBorder radius="md">
       <Group justify="space-between" align="flex-end" gap="inline-gap-xtight">
         <Box>
-          <Text c="dimmed" tt="uppercase" fw={700} size="xs">
+          <Text c="dimmed" size="xs" data-gds-text-role="overline">
             {stat.label}
           </Text>
           <Text fw={700} size="xl" mt="section-gap-tight">

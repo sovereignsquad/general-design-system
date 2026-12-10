@@ -93,7 +93,9 @@ type SizeProps = { size?: unknown };
 
 const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   primaryColor: 'violet',
-  fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif',
+  // The active theme's font lanes, through the typography axis (#1073).
+  fontFamily: 'var(--gds-font-family-body, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
+  fontFamilyMonospace: 'var(--gds-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)',
   fontSmoothing: true,
   defaultRadius: 'md',
   /**
@@ -137,11 +139,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   black: '#111827',
   white: '#ffffff',
   headings: {
-    fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif',
+    fontFamily: 'var(--gds-font-family-display, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
+    fontWeight: 'var(--gds-type-heading-weight, 700)',
+    // A theme's heading treatment weight replaces the per-level weights; `initial` keeps them.
     sizes: {
-      h1: { fontSize: '2.5rem', fontWeight: '800' },
-      h2: { fontSize: '1.75rem', fontWeight: '700' },
-      h3: { fontSize: '1.25rem', fontWeight: '600' },
+      h1: { fontSize: '2.5rem', fontWeight: 'var(--gds-type-heading-weight, 800)' },
+      h2: { fontSize: '1.75rem', fontWeight: 'var(--gds-type-heading-weight, 700)' },
+      h3: { fontSize: '1.25rem', fontWeight: 'var(--gds-type-heading-weight, 600)' },
     },
   },
   // Overlay elevation scale. GDS's "no decorative shadow layering" policy applies to

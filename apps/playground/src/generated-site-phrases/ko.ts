@@ -2279,6 +2279,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The whole app is on GitHub": "The whole app is on GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "공식 사이트에서 사용하는 테마 탐색기, 문서 섹션, 로케일 공지 및 교정 그리드입니다.",
   "Theme Toggle": "테마 토글",
+  "Theme's own fonts": "테마 자체 글꼴",
   "Themes": "테마",
   "Theming": "테마",
   "Theming & the Theme Lab": "테마 및 테마 연구소",
