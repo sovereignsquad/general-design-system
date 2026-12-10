@@ -695,15 +695,45 @@ them. `--mantine-radius-md` is declared on the theme root, so it resolves agains
 `--gds-radius-md` in effect there; a subtree scope that redeclares `--gds-radius-md` changes the
 role tokens and `var(--gds-radius-md)` inside it, not `--mantine-radius-md`.
 
-Not yet routed through the axes: heading sizes, line heights and font families (#1073), and
-control heights, which Mantine reads from its own size tables (#1070). The
+Not yet routed through the axes: heading sizes, line heights and font families (#1073). The
 `GdsThemeGeometryReference` page measures each of these per preset.
+
+## Control sizing per size step (#1070)
+
+How large each `xs`-`xl` control renders is part of the density axis. `gdsTheme` sets each
+control's size variables through Mantine's `vars` channel, which Mantine 7 and 9 share:
+
+| Token | Default | Read by |
+|---|---|---|
+| `--gds-control-height-<size>` (`controlHeights`) | 32, 36, 44, 52, 60px | `Button`, every Input-based field (`TextInput`, `Select`, `MultiSelect`, `Autocomplete`, `NumberInput`, date inputs and the rest), `ActionIcon` at `input-<size>` |
+| `--gds-control-padding-x-<size>` (`controlPaddingX`) | Mantine's button padding | `Button` |
+| `--gds-control-font-size-<size>` (`controlFontSizes`) | `var(--gds-font-size-<size>)` | `Button`, Input-based fields, `SegmentedControl`, `Chip` |
+| `--gds-control-icon-size-<size>` (`controlIconSizes`) | `1rem` | Tabler icons in a `Button` section |
+| `--gds-control-gap-<size>` (`controlGaps`) | `var(--gds-space-xs)` | space between a `Button` label and its section |
+| `--gds-control-scale-<size>` (`controlScale`) | `1` | `ActionIcon`, `CloseButton`, `Checkbox`, `Radio`, `Switch`, `Chip`, `Badge`, `Pill`: a multiplier on Mantine's own per-size dimensions |
+
+Padding and gap scale with the density mode like spacing. Heights below 44px are clamped except
+the recorded `xs` and `sm` exceptions. Input-based fields never render their label below 16px,
+whatever `controlFontSizes` declares, so mobile browsers do not zoom on focus. A size with no
+named step (`compact-*`, a literal length) keeps Mantine's values; a compact `Button` still sizes
+its icons and gap from its base step. `Tabs` has no size prop: its tab padding and label follow
+the spacing and font-size steps.
+
+Every registered preset composes over `gdsTheme`, so a preset's own component overrides add to
+these routes rather than replacing them. A preset that wants different control sizes declares
+them on its density axis; `harbor`, `ochre`, `partner-discovery` and `linen` use
+`GDS_BRAND_LANE_DENSITY_AXIS`, whose `xs` and `sm` controls are 38px.
+
+Default-lane change: `Button` and Input-based fields at `xs`, `md` and `lg` render 2px taller
+than Mantine's 30, 42 and 50px, matching the declared 32, 44 and 52px; `md` now meets the 44px
+target floor. Tabler icons in button sections render at the theme's icon size, 1rem by default;
+pass `style` on the icon to size one differently.
 
 **Radius roles (#953).** `gdsTheme`'s Card, Paper, Button, TextInput, Badge, Chip, Modal and Drawer take their `radius` from the role tokens (`var(--gds-radius-card)` and so on). The `default` shape profile sets the roles to what the components rendered before: card and panel `lg`, badge `xl`, chip `pill`, drawer `none`, the rest `md`. A lane with its own radius scale declares it on its shape axis (`GDS_CLASS_USA_SHAPE_AXIS`); presets whose Mantine `defaultRadius` is not `md` carry it on the `modal` role (`high-contrast` `sm`, `ochre` `lg`). Components that set their own `radius` prop, and brand themes that override component defaults, are unaffected. `GdsShapeElevationSystemReference` states live how many of the 14 radius roles a theme differentiates.
 
 ## Declared versus rendered geometry (#1068)
 
-`GdsThemeGeometryReference` (Foundations, "Sizes and Shapes per Theme") renders real components in the active theme beside hidden probes that resolve the tokens the theme declares, and measures both: radius steps and the button, input and card radius roles; spacing steps; button and input heights at every size; text sizes; body and display font lanes. Each row states the declared value, the rendered value and whether they match, within 0.5px.
+`GdsThemeGeometryReference` (Foundations, "Sizes and Shapes per Theme") renders real components in the active theme beside hidden probes that resolve the tokens the theme declares, and measures both: radius steps and the button, input and card radius roles; spacing steps; at every size step, the height, padding, label size, icon size and gap of `Button`, the height and label size of inputs, and the size of `ActionIcon`, `CloseButton`, `Checkbox`, `Radio`, `Switch`, `Chip`, `Badge`, `Pill` and the `SegmentedControl` label; text sizes; body and display font lanes. Each row states the declared value, the rendered value and whether they match, within 0.5px.
 
 `npm run verify:theme-geometry-runtime` reads those rows on the built reference site for every preset, plus:
 

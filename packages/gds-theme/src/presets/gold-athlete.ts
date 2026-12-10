@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
 import { neutralVibe } from './default';
 import { GDS_GOLD_ATHLETE_SHAPE_AXIS, GDS_GOLD_ATHLETE_SHELL, emitGoldAthleteCssVariables, goldAthleteDefaultColorRamps } from '../semantic-token-source';
 
@@ -15,7 +16,7 @@ export default defineGdsThemePreset({
     ...neutralVibe,
     id: 'ochre',
     label: 'Ochre',
-    axes: { shape: GDS_GOLD_ATHLETE_SHAPE_AXIS },
+    axes: { shape: GDS_GOLD_ATHLETE_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS },
     primary: '#8a5a00',
     accent: '#f0b642',
     glow: 'rgba(240, 182, 66, 0.24)',

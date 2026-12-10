@@ -471,7 +471,7 @@ export const it = {
   'gds.themeGeometry.sample': "Esempio",
   'gds.themeGeometry.group.radius': "Raggio dell'angolo",
   'gds.themeGeometry.group.space': "Spaziatura",
-  'gds.themeGeometry.group.control': "Altezza di pulsanti e campi",
+  'gds.themeGeometry.group.control': "Dimensione dei controlli",
   'gds.themeGeometry.group.type': "Tipografia",
   'gds.themeGeometry.intro': "Ogni riga disegna un componente nel tema selezionato e lo misura rispetto alla dimensione specificata dal tema. Una riga contrassegnata come non corrispondente mostra una dimensione specificata dal tema ma ignorata dal componente.",
   'gds.themeGeometry.summary': "{n} di {m} dimensioni misurate non corrispondono alle impostazioni del tema.",

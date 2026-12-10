@@ -1,5 +1,6 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
+import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
 import { neutralVibe } from './default';
 
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */
@@ -41,11 +42,6 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
         size: 'sm',
         fw: 600,
       },
-      styles: {
-        root: {
-          minHeight: 38,
-        },
-      },
     },
     Card: {
       defaultProps: {
@@ -80,7 +76,6 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
       },
       styles: {
         input: {
-          minHeight: 38,
           color: 'light-dark(#010800, #f4f7fb)',
           background: 'light-dark(#ffffff, #0d211c)',
           borderColor: 'light-dark(#dddddd, #204a2c)',
@@ -122,6 +117,7 @@ export default defineGdsThemePreset({
   mantine: ({ extendGdsTheme }) => extendGdsTheme(partnerDiscoveryMantineOverride),
   vibe: {
     ...neutralVibe,
+    axes: { density: GDS_BRAND_LANE_DENSITY_AXIS },
     id: 'partner-discovery',
     label: 'Partner discovery theme',
     primary: '#08463b',

@@ -1,3 +1,4 @@
+import { gdsTheme } from './theme';
 import { describe, expect, it } from 'vitest';
 import {
   PADEL_AFRICA_BASE_INDEX,
@@ -16,7 +17,11 @@ import { contrastRatio } from './color-math';
 describe('meadow preset', () => {
   it('is registered in the catalog and resolvable', () => {
     expect(getGdsThemePresets().map((p) => p.id)).toContain('meadow');
-    expect(resolveGdsThemePreset('meadow')).toBe(padelAfricaThemePreset);
+    // Composed over gdsTheme, so the preset keeps the governed component defaults (#1070).
+    const resolved = resolveGdsThemePreset('meadow');
+    expect(resolved.primaryColor).toBe(padelAfricaThemePreset.primaryColor);
+    expect(resolved.components?.Input?.vars).toBe(gdsTheme.components.Input.vars);
+    expect(resolved.components?.Button?.defaultProps).toMatchObject(padelAfricaThemePreset.components!.Button!.defaultProps!);
     expect(getGdsVibeThemes().map((v) => v.id)).toContain('meadow');
   });
 

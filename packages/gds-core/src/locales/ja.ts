@@ -471,7 +471,7 @@ export const ja = {
   'gds.themeGeometry.sample': "例",
   'gds.themeGeometry.group.radius': "コーナー半径",
   'gds.themeGeometry.group.space': "間隔",
-  'gds.themeGeometry.group.control': "ボタンとフィールドの高さ",
+  'gds.themeGeometry.group.control': "コントロールのサイズ",
   'gds.themeGeometry.group.type': "タイポグラフィ",
   'gds.themeGeometry.intro': "各行は、選択したテーマのコンポーネントを描画し、テーマが指定するサイズに対してそれを測定します。一致しないとしてマークされた行は、テーマで指定されているがコンポーネントでは無視されるサイズを示します。",
   'gds.themeGeometry.summary': "{m} 個中 {n} 個の測定サイズがテーマの設定と一致しません。",

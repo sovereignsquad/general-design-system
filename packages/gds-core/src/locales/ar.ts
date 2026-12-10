@@ -471,7 +471,7 @@ export const ar = {
   'gds.themeGeometry.sample': "مثال",
   'gds.themeGeometry.group.radius': "شعاع الزاوية",
   'gds.themeGeometry.group.space': "تباعد",
-  'gds.themeGeometry.group.control': "ارتفاع الزر والحقل",
+  'gds.themeGeometry.group.control': "حجم عناصر التحكم",
   'gds.themeGeometry.group.type': "الطباعة",
   'gds.themeGeometry.intro': "يرسم كل صف مكونًا في السمة المحددة ويقيسه مقابل الحجم الذي يحدده السمة. يُظهر الصف الذي تم وضع علامة عليه على أنه غير مطابق الحجم الذي يحدده السمة ولكن يتجاهله المكون.",
   'gds.themeGeometry.summary': "{n} من {m} الأحجام المقاسة لا تتطابق مع إعدادات السمة.",

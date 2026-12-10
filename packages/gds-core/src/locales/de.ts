@@ -471,7 +471,7 @@ export const de = {
   'gds.themeGeometry.sample': "Beispiel",
   'gds.themeGeometry.group.radius': "Eckenradius",
   'gds.themeGeometry.group.space': "Abstand",
-  'gds.themeGeometry.group.control': "Schaltflächen- und Feldhöhe",
+  'gds.themeGeometry.group.control': "Größe der Bedienelemente",
   'gds.themeGeometry.group.type': "Typografie",
   'gds.themeGeometry.intro': "Jede Zeile zeichnet eine Komponente im ausgewählten Design und misst sie an der Größe, die das Design festlegt. Eine als nicht übereinstimmend markierte Zeile zeigt eine Größe, die das Design festlegt, die Komponente aber ignoriert.",
   'gds.themeGeometry.summary': "{n} von {m} gemessenen Größen stimmen nicht mit den Designeinstellungen überein.",

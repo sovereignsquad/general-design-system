@@ -1,12 +1,16 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Box, Button, Card, Code, Paper, Stack, Table, Text, TextInput, Title } from '@mantine/core';
+import {
+  ActionIcon, Badge, Box, Button, Card, Checkbox, Chip, CloseButton, Code, Paper, Pill, Radio, SegmentedControl, Stack,
+  Switch, Table, Text, TextInput, Title,
+} from '@mantine/core';
 import { resolveGdsFontLane, useGdsAmbientTheme, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsBadge } from './GdsBadge';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
+import { GdsIcons } from './icons';
 
-type Measure = 'radius' | 'gap' | 'height' | 'fontSize' | 'fontFamily';
+type Measure = 'radius' | 'gap' | 'height' | 'width' | 'paddingX' | 'marginEnd' | 'fontSize' | 'fontFamily';
 type Group = 'radius' | 'space' | 'control' | 'type';
 
 /** One declared-versus-rendered check in {@link GdsThemeGeometryReference}. */
@@ -21,9 +25,52 @@ export interface GdsThemeGeometryCheck {
   measure: Measure;
   /** Font-lane role read for `fontFamily` checks. */
   laneRole?: 'body' | 'display';
+  /**
+   * The declared value as a CSS expression, when it is not `var(token)`. `{base}` is replaced by
+   * the value of {@link base} read off the measured element.
+   */
+  expected?: string;
+  /** A component custom property, e.g. Mantine's `--checkbox-size-md`, substituted for `{base}`. */
+  base?: string;
+  /** Selector of the measured element inside the sample, when it is not the sample itself. */
+  target?: string;
 }
 
 const STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+type Step = (typeof STEPS)[number];
+
+/** Mantine controls sized by a multiple of their own per-size value: id, custom property, measured part. */
+const SCALED_CONTROLS: Array<[string, string, string | undefined]> = [
+  ['action-icon', 'ai-size', undefined],
+  ['close-button', 'cb-size', undefined],
+  ['checkbox', 'checkbox-size', 'input'],
+  ['radio', 'radio-size', 'input'],
+  ['switch', 'switch-height', '.mantine-Switch-track'],
+  ['chip', 'chip-size', '.mantine-Chip-label'],
+  ['badge', 'badge-height', undefined],
+  ['pill', 'pill-height', undefined],
+];
+
+function controlChecks(step: Step): GdsThemeGeometryCheck[] {
+  const control = (id: string, token: string, measure: Measure, extra: Partial<GdsThemeGeometryCheck> = {}): GdsThemeGeometryCheck =>
+    ({ id: `control.${id}.${step}`, group: 'control', token: `--gds-control-${token}-${step}`, measure, ...extra });
+  return [
+    control('button', 'height', 'height'),
+    control('button-padding', 'padding-x', 'paddingX'),
+    control('button-label', 'font-size', 'fontSize'),
+    control('button-icon', 'icon-size', 'width', { target: 'svg.tabler-icon' }),
+    control('button-gap', 'gap', 'marginEnd', { target: '.gds-button-section' }),
+    control('input', 'height', 'height'),
+    control('input-label', 'font-size', 'fontSize', { expected: `max(1rem, var(--gds-control-font-size-${step}))` }),
+    control('action-icon-input', 'height', 'height'),
+    control('segmented-label', 'font-size', 'fontSize', { target: '.mantine-SegmentedControl-label' }),
+    ...SCALED_CONTROLS.map(([id, base, target]) => control(id, 'scale', 'height', {
+      base: `--${base}-${step}`,
+      expected: `calc({base} * var(--gds-control-scale-${step}))`,
+      target,
+    })),
+  ];
+}
 
 /** Every check the reference renders, in display order. */
 export const GDS_THEME_GEOMETRY_CHECKS: GdsThemeGeometryCheck[] = [
@@ -32,8 +79,7 @@ export const GDS_THEME_GEOMETRY_CHECKS: GdsThemeGeometryCheck[] = [
   { id: 'radius.role.input', group: 'radius', token: '--gds-radius-input', measure: 'radius' },
   { id: 'radius.role.card', group: 'radius', token: '--gds-radius-card', measure: 'radius' },
   ...STEPS.map((step) => ({ id: `space.step.${step}`, group: 'space' as const, token: `--gds-space-${step}`, measure: 'gap' as const })),
-  ...STEPS.map((step) => ({ id: `control.button.${step}`, group: 'control' as const, token: `--gds-control-height-${step}`, measure: 'height' as const })),
-  ...STEPS.map((step) => ({ id: `control.input.${step}`, group: 'control' as const, token: `--gds-control-height-${step}`, measure: 'height' as const })),
+  ...STEPS.flatMap((step) => controlChecks(step)),
   ...STEPS.map((step) => ({ id: `type.size.${step}`, group: 'type' as const, token: `--gds-font-size-${step}`, measure: 'fontSize' as const })),
   { id: 'type.family.body', group: 'type', token: '--gds-font-lane-body', measure: 'fontFamily', laneRole: 'body' },
   { id: 'type.family.display', group: 'type', token: '--gds-font-lane-display', measure: 'fontFamily', laneRole: 'display' },
@@ -47,6 +93,41 @@ interface Result { declared: string; rendered: string; match: boolean }
 const firstFamily = (stack: string) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
 const px = (value: string) => Number.parseFloat(value);
 const format = (value: number) => `${Math.round(value * 100) / 100}px`;
+
+function renderControl(kind: string, step: Step, label: string): ReactNode {
+  switch (kind) {
+    case 'button':
+    case 'button-padding':
+    case 'button-label':
+      return <Button data-sample="" size={step}>{label}</Button>;
+    case 'button-icon':
+    case 'button-gap':
+      return <Button data-sample="" size={step} leftSection={<GdsIcons.Search aria-hidden />}>{label}</Button>;
+    case 'input':
+    case 'input-label':
+      return <TextInput aria-label={label} placeholder={label} size={step} />;
+    case 'action-icon-input':
+      return <ActionIcon data-sample="" size={`input-${step}`} aria-label={label}><GdsIcons.Search aria-hidden /></ActionIcon>;
+    case 'segmented-label':
+      return <SegmentedControl data-sample="" size={step} data={[label]} />;
+    case 'action-icon':
+      return <ActionIcon data-sample="" size={step} aria-label={label}><GdsIcons.Search aria-hidden /></ActionIcon>;
+    case 'close-button':
+      return <CloseButton data-sample="" size={step} aria-label={label} />;
+    case 'checkbox':
+      return <Checkbox data-sample="" size={step} aria-label={label} />;
+    case 'radio':
+      return <Radio data-sample="" size={step} aria-label={label} />;
+    case 'switch':
+      return <Switch data-sample="" size={step} aria-label={label} />;
+    case 'chip':
+      return <Chip data-sample="" size={step}>{label}</Chip>;
+    case 'badge':
+      return <Badge data-sample="" size={step}>{label}</Badge>;
+    default:
+      return <Pill data-sample="" size={step}>{label}</Pill>;
+  }
+}
 
 function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
   const [, kind, step] = check.id.split('.');
@@ -64,9 +145,7 @@ function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
         </Stack>
       );
     case 'control':
-      return kind === 'button'
-        ? <Button data-sample="" size={step}>{label}</Button>
-        : <TextInput aria-label={label} placeholder={label} size={step} />;
+      return renderControl(kind, step as Step, label);
     default:
       if (kind === 'size') return <Text data-sample="" size={step}>{label}</Text>;
       return step === 'display'
@@ -78,7 +157,9 @@ function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
 function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | null {
   const cell = row.querySelector<HTMLElement>('[data-gds-geometry-sample]');
   const probe = row.querySelector<HTMLElement>('[data-gds-geometry-probe]');
-  const sample = cell?.querySelector<HTMLElement>('input') ?? cell?.querySelector<HTMLElement>('[data-sample]');
+  const sample = check.target
+    ? cell?.querySelector<HTMLElement>(check.target)
+    : cell?.querySelector<HTMLElement>('input') ?? cell?.querySelector<HTMLElement>('[data-sample]');
   if (!sample || !probe) return null;
   const style = getComputedStyle(sample);
   if (check.measure === 'fontFamily') {
@@ -87,23 +168,33 @@ function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | nu
     const rendered = firstFamily(style.fontFamily);
     return { declared, rendered, match: declared === rendered };
   }
-  const probeStyle = getComputedStyle(probe);
+  if (check.expected) {
+    // An unresolved base stays a var() reference; outside the component it resolves to nothing,
+    // so the row reports a mismatch instead of passing.
+    const base = check.base ? style.getPropertyValue(check.base).trim() || `var(${check.base})` : '';
+    Object.assign(probe.style, probeStyle(check, check.expected.replace('{base}', base)));
+  }
+  const probeStyleValue = getComputedStyle(probe);
   const read = {
-    radius: [px(probeStyle.borderTopLeftRadius), px(style.borderTopLeftRadius)],
-    gap: [px(probeStyle.rowGap), px(style.rowGap)],
+    radius: [px(probeStyleValue.borderTopLeftRadius), px(style.borderTopLeftRadius)],
+    gap: [px(probeStyleValue.rowGap), px(style.rowGap)],
     height: [probe.getBoundingClientRect().height, sample.getBoundingClientRect().height],
-    fontSize: [px(probeStyle.fontSize), px(style.fontSize)],
+    width: [probe.getBoundingClientRect().height, sample.getBoundingClientRect().width],
+    paddingX: [px(probeStyleValue.paddingInlineStart), px(style.paddingInlineStart)],
+    marginEnd: [px(probeStyleValue.marginInlineEnd), px(style.marginInlineEnd)],
+    fontSize: [px(probeStyleValue.fontSize), px(style.fontSize)],
   }[check.measure];
   const [declared, rendered] = read;
   return { declared: format(declared), rendered: format(rendered), match: Math.abs(declared - rendered) <= GDS_THEME_GEOMETRY_TOLERANCE_PX };
 }
 
-function probeStyle(check: GdsThemeGeometryCheck) {
-  const value = `var(${check.token})`;
+function probeStyle(check: GdsThemeGeometryCheck, value = check.expected ?? `var(${check.token})`) {
   const base = { position: 'absolute' as const, visibility: 'hidden' as const, pointerEvents: 'none' as const, width: 1 };
   if (check.measure === 'radius') return { ...base, height: 1, borderTopLeftRadius: value };
   if (check.measure === 'gap') return { ...base, height: 1, display: 'flex', rowGap: value };
-  if (check.measure === 'height') return { ...base, height: value };
+  if (check.measure === 'height' || check.measure === 'width') return { ...base, height: value };
+  if (check.measure === 'paddingX') return { ...base, height: 1, paddingInlineStart: value };
+  if (check.measure === 'marginEnd') return { ...base, height: 1, marginInlineEnd: value };
   if (check.measure === 'fontSize') return { ...base, height: 1, fontSize: value };
   return { ...base, height: 1 };
 }
@@ -151,7 +242,7 @@ export function GdsThemeGeometryReference() {
   const groupLabels: Record<Group, string> = {
     radius: t('gds.themeGeometry.group.radius', 'Corner radius'),
     space: t('gds.themeGeometry.group.space', 'Spacing'),
-    control: t('gds.themeGeometry.group.control', 'Button and field height'),
+    control: t('gds.themeGeometry.group.control', 'Control size'),
     type: t('gds.themeGeometry.group.type', 'Typography'),
   };
   const failing = GDS_THEME_GEOMETRY_CHECKS.filter((check) => results[check.id] && !results[check.id].match).length;
@@ -197,7 +288,7 @@ export function GdsThemeGeometryReference() {
                   </Table.Td>
                   <Table.Td><Code>{check.token}</Code></Table.Td>
                   <Table.Td style={{ position: 'relative' }}>
-                    <span data-gds-geometry-probe="" aria-hidden="true" style={probeStyle(check)} />
+                    <span data-gds-geometry-probe="" aria-hidden="true" style={probeStyle(check, check.base ? "0px" : undefined)} />
                     <div data-gds-geometry-sample="">{renderSample(check, sampleLabel)}</div>
                   </Table.Td>
                   <Table.Td><Code>{result?.declared ?? '—'}</Code></Table.Td>

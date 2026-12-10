@@ -1,3 +1,4 @@
+import { gdsTheme } from './theme';
 import { describe, expect, it } from 'vitest';
 import {
   YOUR_FIELD_CORE_PALETTE,
@@ -17,7 +18,11 @@ import { contrastRatio } from './color-math';
 describe('linen preset', () => {
   it('is registered in the catalog and resolvable', () => {
     expect(getGdsThemePresets().map((p) => p.id)).toContain('linen');
-    expect(resolveGdsThemePreset('linen')).toBe(yourFieldThemePreset);
+    // Composed over gdsTheme, so the preset keeps the governed component defaults (#1070).
+    const resolved = resolveGdsThemePreset('linen');
+    expect(resolved.primaryColor).toBe(yourFieldThemePreset.primaryColor);
+    expect(resolved.components?.Input?.vars).toBe(gdsTheme.components.Input.vars);
+    expect(resolved.components?.Button?.defaultProps).toMatchObject(yourFieldThemePreset.components!.Button!.defaultProps!);
     expect(getGdsVibeThemes().map((v) => v.id)).toContain('linen');
   });
 

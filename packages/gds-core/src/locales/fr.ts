@@ -471,7 +471,7 @@ export const fr = {
   'gds.themeGeometry.sample': "Exemple",
   'gds.themeGeometry.group.radius': "Rayon d'angle",
   'gds.themeGeometry.group.space': "Espacement",
-  'gds.themeGeometry.group.control': "Hauteur du bouton et du champ",
+  'gds.themeGeometry.group.control': "Taille des contrôles",
   'gds.themeGeometry.group.type': "Typographie",
   'gds.themeGeometry.intro': "Chaque ligne dessine un composant dans le thème sélectionné et le mesure par rapport à la taille spécifiée par le thème. Une ligne marquée comme ne correspondant pas affiche une taille spécifiée par le thème mais ignorée par le composant.",
   'gds.themeGeometry.summary': "{n} tailles mesurées sur {m} ne correspondent pas aux paramètres du thème.",

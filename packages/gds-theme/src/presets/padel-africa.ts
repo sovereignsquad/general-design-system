@@ -9,7 +9,7 @@ export default defineGdsThemePreset({
     description: 'Deep green foundation with an emerald primary, lime accents and a green-and-gold pairing on a warm ivory ground.',
     runtimeLane: 'resolveGdsThemePreset(meadow)',
   },
-  mantine: padelAfricaThemePreset,
+  mantine: ({ extendGdsTheme }) => extendGdsTheme(padelAfricaThemePreset),
   vibe: {
     ...neutralVibe,
     id: 'meadow',

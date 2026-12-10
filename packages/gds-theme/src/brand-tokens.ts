@@ -688,11 +688,6 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
           radius: 'var(--gds-radius-button)',
           fw: 700,
         },
-        styles: {
-          root: {
-            minHeight: 38,
-          },
-        },
       },
       Card: {
         defaultProps: {
@@ -841,11 +836,6 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
         defaultProps: {
           radius: 'var(--gds-radius-button)',
           fw: 700,
-        },
-        styles: {
-          root: {
-            minHeight: 38,
-          },
         },
       },
       Card: {

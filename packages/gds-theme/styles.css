@@ -159,10 +159,35 @@ html[data-mantine-color-scheme='dark'] {
   --gds-space-2xl: calc(3rem * var(--mantine-scale));
   --gds-space-3xl: calc(4rem * var(--mantine-scale));
   --gds-control-height-xs: 32px;
+  --gds-control-padding-x-xs: calc(0.875rem * var(--mantine-scale));
+  --gds-control-font-size-xs: var(--gds-font-size-xs);
+  --gds-control-icon-size-xs: 1rem;
+  --gds-control-gap-xs: var(--gds-space-xs);
+  --gds-control-scale-xs: 1;
   --gds-control-height-sm: 36px;
+  --gds-control-padding-x-sm: calc(1.125rem * var(--mantine-scale));
+  --gds-control-font-size-sm: var(--gds-font-size-sm);
+  --gds-control-icon-size-sm: 1rem;
+  --gds-control-gap-sm: var(--gds-space-xs);
+  --gds-control-scale-sm: 1;
   --gds-control-height-md: 44px;
+  --gds-control-padding-x-md: calc(1.375rem * var(--mantine-scale));
+  --gds-control-font-size-md: var(--gds-font-size-md);
+  --gds-control-icon-size-md: 1rem;
+  --gds-control-gap-md: var(--gds-space-xs);
+  --gds-control-scale-md: 1;
   --gds-control-height-lg: 52px;
+  --gds-control-padding-x-lg: calc(1.625rem * var(--mantine-scale));
+  --gds-control-font-size-lg: var(--gds-font-size-lg);
+  --gds-control-icon-size-lg: 1rem;
+  --gds-control-gap-lg: var(--gds-space-xs);
+  --gds-control-scale-lg: 1;
   --gds-control-height-xl: 60px;
+  --gds-control-padding-x-xl: calc(2rem * var(--mantine-scale));
+  --gds-control-font-size-xl: var(--gds-font-size-xl);
+  --gds-control-icon-size-xl: 1rem;
+  --gds-control-gap-xl: var(--gds-space-xs);
+  --gds-control-scale-xl: 1;
   --gds-shell-height-header-compact: 64px;
   --gds-shell-height-header-default: 72px;
   --gds-shell-height-header-branded-quiet: 88px;
@@ -2339,6 +2364,22 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
     forced-color-adjust: none;
     outline: 1px solid CanvasText;
   }
+}
+
+/*
+ * Button sections (#1070): the gap to the label and the size of icon glyphs follow the density
+ * axis for the button's size step (`--gds-control-gap`, `--gds-control-icon-size`, set on the
+ * button root by the theme; a literal size falls back to `sm`). Only Tabler icons are resized, so brand marks keep their artwork.
+ */
+.gds-button-section[data-position='left'] {
+  margin-inline-end: var(--gds-control-gap, var(--gds-control-gap-sm));
+}
+.gds-button-section[data-position='right'] {
+  margin-inline-start: var(--gds-control-gap, var(--gds-control-gap-sm));
+}
+.gds-button-section svg.tabler-icon {
+  width: var(--gds-control-icon-size, var(--gds-control-icon-size-sm));
+  height: var(--gds-control-icon-size, var(--gds-control-icon-size-sm));
 }
 
 /*

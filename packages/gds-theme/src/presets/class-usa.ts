@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { GDS_BRAND_LANE_DENSITY_AXIS } from '../axes';
 import { neutralVibe } from './default';
 import { GDS_CLASS_USA_SHAPE_AXIS, GDS_CLASS_USA_SHELL, classUsaDefaultColorRamps, emitClassUsaCssVariables } from '../semantic-token-source';
 
@@ -21,7 +22,7 @@ export default defineGdsThemePreset({
     // dark-mode badge tint). `brand[5]` (#f5793b) does not (2.56:1/2.73:1 on cream/white).
     // The full light/dark accent split lives in the scheme-aware `--gds-*` semantic-role
     // tokens (this preset's `semanticOverrides`), not in this single-value field.
-    axes: { shape: GDS_CLASS_USA_SHAPE_AXIS },
+    axes: { shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS },
     primary: '#0f2c4a',
     accent: '#c24a0a',
     glow: 'rgba(194, 74, 10, 0.2)',

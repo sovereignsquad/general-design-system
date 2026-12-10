@@ -12,6 +12,29 @@ function gdsAxisScale(family: 'space' | 'radius' | 'font-size'): Record<(typeof 
   return Object.fromEntries(GDS_MANTINE_SCALE_STEPS.map((step) => [step, `var(--gds-${family}-${step})`])) as Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string>;
 }
 
+type GdsControlStep = (typeof GDS_MANTINE_SCALE_STEPS)[number];
+
+/**
+ * The size step a control renders at: its `size` prop when that is a named step, the step
+ * Mantine's stylesheet falls back to when `size` is unset, and `null` for `compact-*`, `input-*`
+ * or a literal size, which keep Mantine's own values.
+ */
+function controlStep(size: unknown, fallback: GdsControlStep): GdsControlStep | null {
+  if (size === undefined) return fallback;
+  return (GDS_MANTINE_SCALE_STEPS as readonly unknown[]).includes(size) ? size as GdsControlStep : null;
+}
+
+/** `--<prefix>-<key>` scaled from Mantine's own per-size value by `--gds-control-scale-<step>`. */
+function scaledControlVars(prefix: string, keys: string[], step: GdsControlStep | null): Record<string, string> | undefined {
+  if (!step) return undefined;
+  return Object.fromEntries(keys.map((key) => [
+    `--${prefix}-${key}`,
+    `calc(var(--${prefix}-${key}-${step}) * var(--gds-control-scale-${step}))`,
+  ]));
+}
+
+type SizeProps = { size?: unknown };
+
 const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   primaryColor: 'violet',
   fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif',
@@ -80,11 +103,73 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         shadow: 'md',
       },
     },
+    // Per-size control geometry is read from the density axis (`--gds-control-*-<step>`), set
+    // through `vars`, the same channel Mantine's own resolvers use, so it reaches every size of
+    // every control without a specificity contest. Mantine 7 and 9 share these variable names.
     Button: {
+      classNames: { section: 'gds-button-section' },
       defaultProps: {
         radius: 'var(--gds-radius-button)',
         size: 'sm',
         fw: 600,
+      },
+      vars: (_theme: unknown, props: SizeProps) => {
+        const step = controlStep(props.size, 'sm');
+        // `compact-<step>` keeps Mantine's compact height and padding; its icons and gap follow <step>.
+        const sectionStep = step ?? controlStep(typeof props.size === 'string' ? props.size.replace(/^compact-/, '') : props.size, 'sm');
+        return {
+          root: {
+            ...(step ? {
+              '--button-height': `var(--gds-control-height-${step})`,
+              '--button-padding-x': `var(--gds-control-padding-x-${step})`,
+              '--button-fz': `var(--gds-control-font-size-${step})`,
+            } : {}),
+            ...(sectionStep ? {
+              '--gds-control-icon-size': `var(--gds-control-icon-size-${sectionStep})`,
+              '--gds-control-gap': `var(--gds-control-gap-${sectionStep})`,
+            } : {}),
+          },
+        };
+      },
+    },
+    ActionIcon: {
+      vars: (_theme: unknown, props: SizeProps) => {
+        const size = typeof props.size === 'string' && props.size.startsWith('input-') ? props.size.slice(6) : null;
+        if (size && (GDS_MANTINE_SCALE_STEPS as readonly string[]).includes(size)) {
+          return { root: { '--ai-size': `var(--gds-control-height-${size})` } };
+        }
+        return { root: scaledControlVars('ai', ['size'], controlStep(props.size, 'md')) ?? {} };
+      },
+    },
+    CloseButton: {
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('cb', ['size'], controlStep(props.size, 'md')) ?? {},
+      }),
+    },
+    Checkbox: {
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('checkbox', ['size'], controlStep(props.size, 'sm')) ?? {},
+      }),
+    },
+    Radio: {
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('radio', ['size', 'icon-size'], controlStep(props.size, 'sm')) ?? {},
+      }),
+    },
+    Switch: {
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('switch', ['height', 'width', 'thumb-size', 'track-label-padding', 'label-font-size'], controlStep(props.size, 'sm')) ?? {},
+      }),
+    },
+    Pill: {
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('pill', ['height', 'fz'], controlStep(props.size, 'sm')) ?? {},
+      }),
+    },
+    SegmentedControl: {
+      vars: (_theme: unknown, props: SizeProps) => {
+        const step = controlStep(props.size, 'sm');
+        return { root: step ? { '--sc-font-size': `var(--gds-control-font-size-${step})` } : {} };
       },
     },
     Card: {
@@ -117,22 +202,21 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     Code: {
       classNames: { root: 'gds-code' },
     },
-    // Mobile input-focus auto-zoom guard: iOS Safari/Chrome force-zoom the page when a
-    // focused input's computed font-size is under 16px. Mantine's `xs`/`sm` sizes render at
-    // 12-14px. `Input.vars` is the same CSS-custom-property channel Mantine's built-in
-    // resolver uses to set `--input-fz`, so this wins with no specificity contest — a bare
-    // `input, select, textarea { font-size: 16px }` rule always loses to Mantine's generated
-    // class selector. `md`/`lg`/`xl` already render >=16px and are left untouched. Applies to
-    // every Input-based control since they all resolve `--input-fz` through this shared key.
+    // Field height and label size follow the density axis. The label never renders below
+    // 16px: iOS Safari/Chrome force-zoom the page when a focused input's font is smaller, and a
+    // theme may declare smaller control font sizes. A bare `input { font-size: 16px }` rule
+    // would lose to Mantine's generated class selector; `vars` does not. Applies to every
+    // Input-based control, since they all resolve `--input-height` and `--input-fz` here.
     Input: {
-      vars: (_theme: unknown, props: { size?: string }) => ({
-        wrapper: {
-          '--input-fz':
-            props.size === undefined || props.size === 'xs' || props.size === 'sm'
-              ? 'max(1rem, var(--mantine-font-size-sm))'
-              : undefined,
-        },
-      }),
+      vars: (_theme: unknown, props: SizeProps) => {
+        const step = controlStep(props.size, 'sm');
+        return {
+          wrapper: step ? {
+            '--input-height': `var(--gds-control-height-${step})`,
+            '--input-fz': `max(1rem, var(--gds-control-font-size-${step}))`,
+          } : {},
+        };
+      },
     },
     TextInput: {
       defaultProps: {
@@ -142,6 +226,11 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     Chip: {
       defaultProps: {
         radius: 'var(--gds-radius-chip)',
+      },
+      vars: (_theme: unknown, props: SizeProps) => {
+        const step = controlStep(props.size, 'sm');
+        const scaled = scaledControlVars('chip', ['size', 'icon-size', 'padding', 'checked-padding', 'spacing'], step);
+        return { root: scaled ? { ...scaled, '--chip-fz': `var(--gds-control-font-size-${step})` } : {} };
       },
     },
     // Dialog titles are headings: they render as <h2>, so they carry heading weight rather than
@@ -183,6 +272,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-badge)',
       },
+      vars: (_theme: unknown, props: SizeProps) => ({
+        root: scaledControlVars('badge', ['height', 'padding-x', 'fz'], controlStep(props.size, 'md')) ?? {},
+      }),
       // Opt-in type tokens; the fallbacks equal Mantine's own Badge values (700, uppercase), so nothing changes
       // until a theme sets them.
       styles: {

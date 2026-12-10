@@ -471,7 +471,7 @@ export const ko = {
   'gds.themeGeometry.sample': "예",
   'gds.themeGeometry.group.radius': "코너 반경",
   'gds.themeGeometry.group.space': "간격",
-  'gds.themeGeometry.group.control': "버튼 및 필드 높이",
+  'gds.themeGeometry.group.control': "컨트롤 크기",
   'gds.themeGeometry.group.type': "타이포그래피",
   'gds.themeGeometry.intro': "각 행은 선택한 테마의 구성 요소를 그리고 테마가 지정하는 크기에 대해 이를 측정합니다. 일치하지 않는 것으로 표시된 행은 테마에서 지정하지만 구성 요소에서 무시하는 크기를 표시합니다.",
   'gds.themeGeometry.summary': "측정된 크기 {m}개 중 {n}개가 테마 설정과 일치하지 않습니다.",

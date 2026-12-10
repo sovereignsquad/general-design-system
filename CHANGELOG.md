@@ -4,6 +4,16 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Every size of every control follows the theme (#1070, #1077)
+
+- The density axis gains `controlPaddingX`, `controlFontSizes`, `controlIconSizes`, `controlGaps` and `controlScale`, emitted per size step as `--gds-control-padding-x-*`, `--gds-control-font-size-*`, `--gds-control-icon-size-*`, `--gds-control-gap-*` and `--gds-control-scale-*`. Defaults equal Mantine's own values.
+- `gdsTheme` routes `Button`, every Input-based field, `ActionIcon`, `CloseButton`, `Checkbox`, `Radio`, `Switch`, `Chip`, `Badge`, `Pill` and `SegmentedControl` through those tokens and `--gds-control-height-*` with Mantine's `vars` channel, for every `xs`-`xl` size. Button section icons and gaps follow the button's size step.
+- Visible change in the default lane: `Button` and Input-based fields at `xs`, `md` and `lg` are 2px taller (32, 44 and 52px, the declared control heights), so `md` meets the 44px target floor. Tabler icons inside a `Button` section render at `--gds-control-icon-size-*` (1rem by default). Before, `GdsCompareButton` and the `TrustLayer` report button drew theirs at 0.875rem, and the reference site's language button at 1.1rem and 0.95rem.
+- The `meadow` and `linen` presets compose over `gdsTheme` like every other preset. They previously replaced it, so they rendered without its component defaults: radius roles, the 16px input guard and the control sizing above.
+- The 38px minimum height that `harbor`, `ochre`, `partner-discovery` and `linen` set on buttons (and `partner-discovery` on inputs) moves onto their density axis, `GDS_BRAND_LANE_DENSITY_AXIS`, as `xs` and `sm` control heights. Buttons render as before. Inputs at `xs` and `sm` in `harbor`, `ochre` and `linen` become 38px.
+- Input-based fields keep a 16px minimum label size at every size step, not only `xs` and `sm`, so a theme with smaller control text cannot trigger mobile zoom on focus.
+- The geometry reference and `verify:theme-geometry-runtime` measure every size of every listed control; the canary overrides every new token.
+
 ### Mantine's radius, spacing and font-size steps follow the theme (#1069, #1077)
 
 - `gdsTheme.radius`, `gdsTheme.spacing` and `gdsTheme.fontSizes` (`xs`-`xl`) are now `var(--gds-radius-<step>)`, `var(--gds-space-<step>)` and `var(--gds-font-size-<step>)`. A preset or brand theme that declares a shape, density or typography axis changes what `radius="md"`, `p="md"`, `fz="md"` and `var(--mantine-*-md)` render. Default values are unchanged: the default axes equal Mantine's own scales.
@@ -13,7 +23,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Theme geometry is measured: declared versus rendered, for every preset (#1068, #1077)
 
-- The geometry baseline can key a check's scopes by `@mantine/core` major version. Mantine 9 already applies the input radius role in `meadow` and `linen`; Mantine 7 does not.
+- The geometry baseline can key a check's scopes by `@mantine/core` major version, for checks that render differently between the two.
 - `GdsThemeGeometryReference` (gds-core) renders buttons, inputs, cards, stacks and text in the active theme and measures each against the token the theme declares: radius steps and roles, spacing steps, button and input heights at every size, text sizes and font lanes. It is on Foundations as "Sizes and Shapes per Theme" and re-measures when the theme changes.
 - `npm run verify:theme-geometry-runtime`, in `verify:release`, reads those rows for all 27 presets, checks the shell header and sidebar against the layout tokens, runs a canary with every token overridden, and flags presets with no geometry of their own. Today's 252 failures across 32 checks are listed in `scripts/theme-geometry.baseline.mjs` with the issues that remove them (#1069 to #1074); the list can only shrink.
 - Findings on the default preset: buttons and inputs at `xs`, `md` and `lg` render 2px below their declared control heights, and the reference site header renders 72px against a declared 60px.

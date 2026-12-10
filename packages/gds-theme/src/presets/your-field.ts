@@ -1,6 +1,6 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
-import { GDS_DEFAULT_DESIGN_RULE_PROFILE } from '../axes';
+import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_DESIGN_RULE_PROFILE } from '../axes';
 import { YOUR_FIELD_NAVY_DEEP, YOUR_FIELD_SCOUT, YOUR_FIELD_SCOUT_2, yourFieldThemePreset } from '../your-field';
 import { ensureContrast, mixCssColors } from '../color-math';
 
@@ -51,7 +51,7 @@ export default defineGdsThemePreset({
     description: 'Light and editorial: warm cream canvas, white sidebar and cards, navy ink and primary action, an outline-only peach accent, and an orange-gradient sub-lane reserved for AI surfaces.',
     runtimeLane: 'resolveGdsThemePreset(linen)',
   },
-  mantine: yourFieldThemePreset,
+  mantine: ({ extendGdsTheme }) => extendGdsTheme(yourFieldThemePreset),
   vibe: {
     ...neutralVibe,
     id: 'linen',
@@ -105,6 +105,7 @@ export default defineGdsThemePreset({
       },
     },
     axes: {
+      density: GDS_BRAND_LANE_DENSITY_AXIS,
       designRuleProfile: {
         ...GDS_DEFAULT_DESIGN_RULE_PROFILE,
         // Reserved-usage contract (issue 697, normative text in THEME_GOVERNANCE.md): the ai

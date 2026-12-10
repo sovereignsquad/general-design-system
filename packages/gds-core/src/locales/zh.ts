@@ -471,7 +471,7 @@ export const zh = {
   'gds.themeGeometry.sample': "例子",
   'gds.themeGeometry.group.radius': "圆角半径",
   'gds.themeGeometry.group.space': "间距",
-  'gds.themeGeometry.group.control': "按钮和字段高度",
+  'gds.themeGeometry.group.control': "控件尺寸",
   'gds.themeGeometry.group.type': "字体排印",
   'gds.themeGeometry.intro': "每行在所选主题中绘制一个组件，并根据主题指定的大小对其进行测量。标记为不匹配的行显示主题指定但组件忽略的大小。",
   'gds.themeGeometry.summary': "{m} 个测量尺寸中的 {n} 个与主题设置不匹配。",

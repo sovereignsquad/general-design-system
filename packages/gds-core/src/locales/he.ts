@@ -471,7 +471,7 @@ export const he = {
   'gds.themeGeometry.sample': "דוגמה",
   'gds.themeGeometry.group.radius': "רדיוס פינתי",
   'gds.themeGeometry.group.space': "מרווחים",
-  'gds.themeGeometry.group.control': "גובה כפתור ושדה",
+  'gds.themeGeometry.group.control': "גודל רכיבי הבקרה",
   'gds.themeGeometry.group.type': "טיפוגרפיה",
   'gds.themeGeometry.intro': "כל שורה מציירת רכיב בערכת הנושא שנבחרה ומודד אותו מול הגודל שהערכת נושא מציינת. שורה המסומנת כלא תואמת מציגה גודל שערכת הנושא מציינת אך הרכיב מתעלם.",
   'gds.themeGeometry.summary': "{n} מתוך {m} גדלים שנמדדו אינם תואמים להגדרות ערכת הנושא.",

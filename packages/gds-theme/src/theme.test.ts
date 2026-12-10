@@ -1,20 +1,60 @@
 import { describe, expect, it } from 'vitest';
 import { gdsDarkPublicTheme, gdsEditorialPublicTheme, gdsFlatSurfaceTheme, gdsTheme } from './theme';
 
-describe('gdsTheme Input.vars mobile input-zoom guard', () => {
-  const resolveInputFz = (size?: string) =>
-    gdsTheme.components.Input.vars(gdsTheme, { size }).wrapper['--input-fz'];
+describe('gdsTheme Input.vars (#1070)', () => {
+  const wrapper = (size?: string) => gdsTheme.components.Input.vars(gdsTheme, { size }).wrapper;
 
-  it('floors the effective font-size to at least 16px for the implicit default and xs/sm sizes', () => {
-    expect(resolveInputFz(undefined)).toBe('max(1rem, var(--mantine-font-size-sm))');
-    expect(resolveInputFz('xs')).toBe('max(1rem, var(--mantine-font-size-sm))');
-    expect(resolveInputFz('sm')).toBe('max(1rem, var(--mantine-font-size-sm))');
+  it('reads height and label size from the density axis for every named step, sm when unset', () => {
+    expect(wrapper(undefined)).toEqual({
+      '--input-height': 'var(--gds-control-height-sm)',
+      '--input-fz': 'max(1rem, var(--gds-control-font-size-sm))',
+    });
+    for (const step of ['xs', 'sm', 'md', 'lg', 'xl']) {
+      expect(wrapper(step)['--input-height']).toBe(`var(--gds-control-height-${step})`);
+    }
   });
 
-  it('leaves md/lg/xl sizes untouched (already >=16px), falling through to the Mantine default', () => {
-    expect(resolveInputFz('md')).toBeUndefined();
-    expect(resolveInputFz('lg')).toBeUndefined();
-    expect(resolveInputFz('xl')).toBeUndefined();
+  it('never lets an input label render below 16px, so mobile browsers do not zoom on focus', () => {
+    for (const step of ['xs', 'sm', 'md', 'lg', 'xl']) {
+      expect(wrapper(step)['--input-fz']).toBe(`max(1rem, var(--gds-control-font-size-${step}))`);
+    }
+  });
+
+  it('leaves literal sizes to Mantine', () => {
+    expect(wrapper('40px')).toEqual({});
+  });
+});
+
+describe('gdsTheme control sizing vars (#1070)', () => {
+  const vars = (component: string, size?: string) => gdsTheme.components[component].vars(gdsTheme, { size });
+
+  it('routes Button height, padding and label size through the density axis', () => {
+    expect(vars('Button', 'lg').root).toEqual({
+      '--button-height': 'var(--gds-control-height-lg)',
+      '--button-padding-x': 'var(--gds-control-padding-x-lg)',
+      '--button-fz': 'var(--gds-control-font-size-lg)',
+      '--gds-control-icon-size': 'var(--gds-control-icon-size-lg)',
+      '--gds-control-gap': 'var(--gds-control-gap-lg)',
+    });
+  });
+
+  it('keeps compact Button geometry but sizes its icons and gap from the base step', () => {
+    expect(vars('Button', 'compact-md').root).toEqual({
+      '--gds-control-icon-size': 'var(--gds-control-icon-size-md)',
+      '--gds-control-gap': 'var(--gds-control-gap-md)',
+    });
+  });
+
+  it('gives ActionIcon input-* sizes the field height', () => {
+    expect(vars('ActionIcon', 'input-md').root).toEqual({ '--ai-size': 'var(--gds-control-height-md)' });
+  });
+
+  it('scales controls without a shared height from Mantine\'s own per-size values', () => {
+    expect(vars('ActionIcon').root).toEqual({ '--ai-size': 'calc(var(--ai-size-md) * var(--gds-control-scale-md))' });
+    expect(vars('Checkbox', 'lg').root).toEqual({ '--checkbox-size': 'calc(var(--checkbox-size-lg) * var(--gds-control-scale-lg))' });
+    expect(Object.keys(vars('Switch').root)).toEqual(['--switch-height', '--switch-width', '--switch-thumb-size', '--switch-track-label-padding', '--switch-label-font-size']);
+    expect(vars('Badge').root['--badge-height']).toBe('calc(var(--badge-height-md) * var(--gds-control-scale-md))');
+    expect(vars('Chip', 'xs').root['--chip-fz']).toBe('var(--gds-control-font-size-xs)');
   });
 });
 

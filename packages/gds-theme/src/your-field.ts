@@ -198,11 +198,6 @@ export const yourFieldThemePreset: MantineThemeOverride = {
         radius: '20px',
         fw: 600,
       },
-      styles: {
-        root: {
-          minHeight: 38,
-        },
-      },
     },
     Card: {
       defaultProps: {

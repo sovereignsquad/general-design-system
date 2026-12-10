@@ -101,6 +101,43 @@ describe('density axis (issue 556)', () => {
     }
   });
 
+  it('emits per-size control padding, label size, icon size, gap and scale (#1070)', () => {
+    const tokens = resolveGdsDensityTokens(GDS_DEFAULT_DENSITY_AXIS, 'probe');
+    for (const size of GDS_CONTROL_SIZES) {
+      expect(tokens[`--gds-control-padding-x-${size}`]).toBe(GDS_DEFAULT_DENSITY_AXIS.controlPaddingX![size]);
+      expect(tokens[`--gds-control-font-size-${size}`]).toBe(`var(--gds-font-size-${size})`);
+      expect(tokens[`--gds-control-icon-size-${size}`]).toBe('1rem');
+      expect(tokens[`--gds-control-gap-${size}`]).toBe('var(--gds-space-xs)');
+      expect(tokens[`--gds-control-scale-${size}`]).toBe('1');
+    }
+  });
+
+  it('lets a theme override one control size field per step, keeping the rest', () => {
+    const tokens = resolveGdsDensityTokens({
+      ...GDS_DEFAULT_DENSITY_AXIS,
+      controlPaddingX: { lg: '30px' },
+      controlScale: { md: 1.25 },
+    }, 'probe');
+    expect(tokens['--gds-control-padding-x-lg']).toBe('30px');
+    expect(tokens['--gds-control-padding-x-md']).toBe(GDS_DEFAULT_DENSITY_AXIS.controlPaddingX!.md);
+    expect(tokens['--gds-control-scale-md']).toBe('1.25');
+  });
+
+  it('scales padding and gap with the density mode, not label or icon size', () => {
+    const compact = resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, controlPaddingX: { md: '20px' }, mode: 'compact' }, 'probe');
+    expect(compact['--gds-control-padding-x-md']).toBe('15px');
+    expect(compact['--gds-control-gap-md']).toBe('calc(var(--gds-space-xs) * 0.75)');
+    expect(compact['--gds-control-font-size-md']).toBe('var(--gds-font-size-md)');
+    expect(compact['--gds-control-icon-size-md']).toBe('1rem');
+  });
+
+  it('rejects a control size field that is not a length, and a scale outside 0.5-2', () => {
+    expect(() => resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, controlFontSizes: { md: 'large' } }, 'probe'))
+      .toThrow(/controlFontSizes\.md is "large"/);
+    expect(() => resolveGdsDensityTokens({ ...GDS_DEFAULT_DENSITY_AXIS, controlScale: { xl: 3 } }, 'probe'))
+      .toThrow(/controlScale\.xl is 3/);
+  });
+
   it('rejects a theme that DECLARES a control below the 44px floor', () => {
     expect(() => resolveGdsDensityTokens(
       { ...GDS_DEFAULT_DENSITY_AXIS, controlHeights: { ...GDS_DEFAULT_DENSITY_AXIS.controlHeights, md: '30px' } },

@@ -336,11 +336,18 @@
     "mantineVarsGdsDeclares": 5,
     "mantineVarsGdsConsumes": 94,
     "mantineVarsGdsConsumesButNeverDeclares": 89,
-    "mantineComponentsWithGdsDefaults": 26,
+    "mantineComponentsWithGdsDefaults": 33,
     "mantineComponentsList": [
       "sizes",
       "Popover",
       "Button",
+      "ActionIcon",
+      "CloseButton",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Pill",
+      "SegmentedControl",
       "Card",
       "Paper",
       "Alert",
@@ -372,7 +379,7 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1485
+        "atoms": 1488
       },
       {
         "kind": "prop",

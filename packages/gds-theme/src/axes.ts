@@ -55,8 +55,25 @@ export type GdsDensityMode = 'compact' | 'comfortable' | 'spacious';
 export interface GdsDensityAxis {
   /** Base spacing scale at `comfortable`. */
   scale: Record<GdsSpaceStep, string>;
-  /** Control heights at `comfortable`. */
+  /** Control heights at `comfortable`: Button, every Input-based field, and ActionIcon's `input-*` sizes. */
   controlHeights: Record<GdsControlSize, string>;
+  /** Button inline padding at `comfortable`; scaled by the density factor. */
+  controlPaddingX?: Partial<Record<GdsControlSize, string>>;
+  /**
+   * Label font size of Button, Input-based fields, SegmentedControl and Chip. Input fields never
+   * render below 16px regardless, so mobile browsers do not zoom on focus.
+   */
+  controlFontSizes?: Partial<Record<GdsControlSize, string>>;
+  /** Icon glyph size inside Button sections. */
+  controlIconSizes?: Partial<Record<GdsControlSize, string>>;
+  /** Space between a Button's label and its section icons; scaled by the density factor. */
+  controlGaps?: Partial<Record<GdsControlSize, string>>;
+  /**
+   * Unitless multiplier on Mantine's own per-size dimensions for controls with no shared height:
+   * ActionIcon, CloseButton, Checkbox, Radio, Switch, Chip, Badge and Pill. `1` keeps Mantine's
+   * sizes; must be between 0.5 and 2.
+   */
+  controlScale?: Partial<Record<GdsControlSize, number>>;
   /** Resolved density. Defaults to `comfortable`. */
   mode?: GdsDensityMode;
   /** Multipliers applied to the scale when `mode` is not `comfortable`. */
@@ -331,8 +348,41 @@ export const GDS_DEFAULT_DENSITY_AXIS: GdsDensityAxis = {
     '3xl': 'calc(4rem * var(--mantine-scale))',
   },
   controlHeights: { xs: '32px', sm: '36px', md: '44px', lg: '52px', xl: '60px' },
+  // Mantine's Button `--button-padding-x-*` steps.
+  controlPaddingX: {
+    xs: 'calc(0.875rem * var(--mantine-scale))',
+    sm: 'calc(1.125rem * var(--mantine-scale))',
+    md: 'calc(1.375rem * var(--mantine-scale))',
+    lg: 'calc(1.625rem * var(--mantine-scale))',
+    xl: 'calc(2rem * var(--mantine-scale))',
+  },
+  controlFontSizes: {
+    xs: 'var(--gds-font-size-xs)',
+    sm: 'var(--gds-font-size-sm)',
+    md: 'var(--gds-font-size-md)',
+    lg: 'var(--gds-font-size-lg)',
+    xl: 'var(--gds-font-size-xl)',
+  },
+  controlIconSizes: { xs: '1rem', sm: '1rem', md: '1rem', lg: '1rem', xl: '1rem' },
+  controlGaps: {
+    xs: 'var(--gds-space-xs)',
+    sm: 'var(--gds-space-xs)',
+    md: 'var(--gds-space-xs)',
+    lg: 'var(--gds-space-xs)',
+    xl: 'var(--gds-space-xs)',
+  },
+  controlScale: { xs: 1, sm: 1, md: 1, lg: 1, xl: 1 },
   mode: 'comfortable',
   factors: { compact: 0.75, spacious: 1.25 },
+};
+
+/**
+ * Density axis of the harbor, ochre, partner-discovery and linen lanes: `xs` and `sm` buttons and
+ * fields render at 38px, everything else at the defaults.
+ */
+export const GDS_BRAND_LANE_DENSITY_AXIS: GdsDensityAxis = {
+  ...GDS_DEFAULT_DENSITY_AXIS,
+  controlHeights: { ...GDS_DEFAULT_DENSITY_AXIS.controlHeights, xs: '38px', sm: '38px' },
 };
 
 /**
@@ -531,6 +581,16 @@ export function validateGdsDensityAxis(axis: GdsDensityAxis, themeId = 'theme'):
     if (!LENGTH.test(String(value).trim())) {
       throw new GdsAxisError(`${themeId}: control height "${size}" is "${value}", which is not a CSS length.`);
     }
+    for (const field of ['controlPaddingX', 'controlFontSizes', 'controlIconSizes', 'controlGaps'] as const) {
+      const length = axis[field]?.[size];
+      if (length !== undefined && !LENGTH.test(String(length).trim())) {
+        throw new GdsAxisError(`${themeId}: ${field}.${size} is "${length}", which is not a CSS length, calc() or var().`);
+      }
+    }
+    const scale = axis.controlScale?.[size];
+    if (scale !== undefined && (!Number.isFinite(scale) || scale < 0.5 || scale > 2)) {
+      throw new GdsAxisError(`${themeId}: controlScale.${size} is ${scale}; it must be between 0.5 and 2.`);
+    }
   }
   const factors = axis.factors ?? GDS_DEFAULT_DENSITY_AXIS.factors!;
   for (const [name, f] of Object.entries(factors)) {
@@ -555,7 +615,8 @@ function scaleLength(value: string, factor: number): string {
 }
 
 /**
- * Resolves a density axis into `--gds-space-*`, `--gds-control-height-*` and `--gds-density`.
+ * Resolves a density axis into `--gds-space-*`, `--gds-density` and the per-size control tokens
+ * `--gds-control-{height,padding-x,font-size,icon-size,gap,scale}-*`.
  *
  * The a11y floor is enforced on the resolved height; a control below it must be listed in
  * {@link GDS_CONTROL_HEIGHT_EXCEPTIONS} or it is a build error.
@@ -566,6 +627,11 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
     ...axis,
     scale: { ...GDS_DEFAULT_DENSITY_AXIS.scale, ...(axis.scale ?? {}) },
     controlHeights: { ...GDS_DEFAULT_DENSITY_AXIS.controlHeights, ...(axis.controlHeights ?? {}) },
+    controlPaddingX: { ...GDS_DEFAULT_DENSITY_AXIS.controlPaddingX, ...(axis.controlPaddingX ?? {}) },
+    controlFontSizes: { ...GDS_DEFAULT_DENSITY_AXIS.controlFontSizes, ...(axis.controlFontSizes ?? {}) },
+    controlIconSizes: { ...GDS_DEFAULT_DENSITY_AXIS.controlIconSizes, ...(axis.controlIconSizes ?? {}) },
+    controlGaps: { ...GDS_DEFAULT_DENSITY_AXIS.controlGaps, ...(axis.controlGaps ?? {}) },
+    controlScale: { ...GDS_DEFAULT_DENSITY_AXIS.controlScale, ...(axis.controlScale ?? {}) },
     factors: { ...GDS_DEFAULT_DENSITY_AXIS.factors!, ...(axis.factors ?? {}) },
   };
   validateGdsDensityAxis(merged, themeId);
@@ -599,6 +665,11 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
     tokens[`--gds-control-height-${size}`] = (!exempt && scaledPx && parseFloat(scaledPx[1]) < GDS_MIN_TARGET_PX)
       ? `${GDS_MIN_TARGET_PX}px`
       : scaled;
+    tokens[`--gds-control-padding-x-${size}`] = scaleLength(merged.controlPaddingX![size]!, factor);
+    tokens[`--gds-control-font-size-${size}`] = String(merged.controlFontSizes![size]);
+    tokens[`--gds-control-icon-size-${size}`] = String(merged.controlIconSizes![size]);
+    tokens[`--gds-control-gap-${size}`] = scaleLength(merged.controlGaps![size]!, factor);
+    tokens[`--gds-control-scale-${size}`] = String(merged.controlScale![size]);
   }
   return tokens;
 }

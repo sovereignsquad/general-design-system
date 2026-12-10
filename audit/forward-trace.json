@@ -1,11 +1,11 @@
 {
-  "tokenUniverse": 279,
+  "tokenUniverse": 306,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 1395,
+  "cellsEvaluated": 1530,
   "obligationsSatisfied": {
-    "listed": 141,
-    "demoed": 163,
-    "explained": 126,
+    "listed": 143,
+    "demoed": 171,
+    "explained": 128,
     "variationsShown": 44,
     "useCase": 31
   },
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 9,
-  "tokensWithGaps": 270,
+  "tokensWithGaps": 297,
   "gapsClassified": 9,
   "classificationsExpiredOrStale": [],
   "rows": [
@@ -194,8 +194,350 @@
       ]
     },
     {
+      "token": "--gds-control-padding-x-xs",
+      "role": "control-padding-x-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-font-size-xs",
+      "role": "control-font-size-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-icon-size-xs",
+      "role": "control-icon-size-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap-xs",
+      "role": "control-gap-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-scale-xs",
+      "role": "control-scale-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-padding-x-sm",
+      "role": "control-padding-x-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-font-size-sm",
+      "role": "control-font-size-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-scale-sm",
+      "role": "control-scale-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-padding-x-md",
+      "role": "control-padding-x-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-font-size-md",
+      "role": "control-font-size-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-icon-size-md",
+      "role": "control-icon-size-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap-md",
+      "role": "control-gap-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-scale-md",
+      "role": "control-scale-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-control-height-lg",
       "role": "control-height-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-padding-x-lg",
+      "role": "control-padding-x-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-font-size-lg",
+      "role": "control-font-size-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-icon-size-lg",
+      "role": "control-icon-size-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap-lg",
+      "role": "control-gap-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-scale-lg",
+      "role": "control-scale-lg",
       "declaredIn": [
         "styles.css"
       ],
@@ -232,8 +574,8 @@
       ]
     },
     {
-      "token": "--gds-font-size-2xs",
-      "role": "font-size-2xs",
+      "token": "--gds-control-padding-x-xl",
+      "role": "control-padding-x-xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -251,8 +593,84 @@
       ]
     },
     {
-      "token": "--gds-font-size-sm",
-      "role": "font-size-sm",
+      "token": "--gds-control-font-size-xl",
+      "role": "control-font-size-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-icon-size-xl",
+      "role": "control-icon-size-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap-xl",
+      "role": "control-gap-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-scale-xl",
+      "role": "control-scale-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "demoed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-size-2xs",
+      "role": "font-size-2xs",
       "declaredIn": [
         "styles.css"
       ],
@@ -289,46 +707,8 @@
       ]
     },
     {
-      "token": "--gds-font-size-lg",
-      "role": "font-size-lg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "demoed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-line-height-lg",
       "role": "line-height-lg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": false,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "listed",
-        "demoed",
-        "explained",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-font-size-xl",
-      "role": "font-size-xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -2020,6 +2400,42 @@
       ]
     },
     {
+      "token": "--gds-control-icon-size-sm",
+      "role": "control-icon-size-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap-sm",
+      "role": "control-gap-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-shell-height-header-compact",
       "role": "shell-height-header-compact",
       "declaredIn": [
@@ -2076,6 +2492,60 @@
     {
       "token": "--gds-font-size-xs",
       "role": "font-size-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-size-sm",
+      "role": "font-size-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-size-lg",
+      "role": "font-size-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-size-xl",
+      "role": "font-size-xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -2722,23 +3192,6 @@
       "declaredIn": [
         "styles.css",
         "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "variationsShown",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-font-size-md",
-      "role": "font-size-md",
-      "declaredIn": [
-        "styles.css"
       ],
       "listed": true,
       "demoed": false,
@@ -3417,6 +3870,22 @@
       "declaredIn": [
         "styles.css",
         "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-font-size-md",
+      "role": "font-size-md",
+      "declaredIn": [
+        "styles.css"
       ],
       "listed": true,
       "demoed": true,
@@ -4156,6 +4625,38 @@
     {
       "token": "--gds-control-disabledBg",
       "role": "control-disabledBg",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-icon-size",
+      "role": "control-icon-size",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-gap",
+      "role": "control-gap",
       "declaredIn": [
         "ts-emitter"
       ],

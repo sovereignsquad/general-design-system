@@ -1,7 +1,7 @@
 // A theme's declared geometry is what renders. Checked in a browser against the built playground.
 //
 // For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
-// components (radius, spacing, control heights, text sizes, font lanes) against the tokens the
+// components (radius, spacing, the size of every control at every size step, text sizes, font lanes) against the tokens the
 // active theme declares. This gate reads those rows and adds the shell: header height and
 // sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width.
 //
@@ -43,6 +43,11 @@ const CANARY_TOKENS = {
   '--gds-radius-button': '6px', '--gds-radius-input': '9px', '--gds-radius-card': '19px',
   '--gds-space-xs': '7px', '--gds-space-sm': '9px', '--gds-space-md': '15px', '--gds-space-lg': '21px', '--gds-space-xl': '27px',
   '--gds-control-height-xs': '34px', '--gds-control-height-sm': '40px', '--gds-control-height-md': '48px', '--gds-control-height-lg': '56px', '--gds-control-height-xl': '64px',
+  '--gds-control-padding-x-xs': '13px', '--gds-control-padding-x-sm': '17px', '--gds-control-padding-x-md': '21px', '--gds-control-padding-x-lg': '25px', '--gds-control-padding-x-xl': '31px',
+  '--gds-control-font-size-xs': '12px', '--gds-control-font-size-sm': '14px', '--gds-control-font-size-md': '18px', '--gds-control-font-size-lg': '20px', '--gds-control-font-size-xl': '24px',
+  '--gds-control-icon-size-xs': '13px', '--gds-control-icon-size-sm': '15px', '--gds-control-icon-size-md': '17px', '--gds-control-icon-size-lg': '19px', '--gds-control-icon-size-xl': '21px',
+  '--gds-control-gap-xs': '5px', '--gds-control-gap-sm': '7px', '--gds-control-gap-md': '9px', '--gds-control-gap-lg': '11px', '--gds-control-gap-xl': '13px',
+  '--gds-control-scale-xs': '1.2', '--gds-control-scale-sm': '1.2', '--gds-control-scale-md': '1.2', '--gds-control-scale-lg': '1.2', '--gds-control-scale-xl': '1.2',
   '--gds-font-size-xs': '11px', '--gds-font-size-sm': '13px', '--gds-font-size-md': '17px', '--gds-font-size-lg': '19px', '--gds-font-size-xl': '23px',
   '--gds-font-lane-body': canaryLane.id, '--gds-font-lane-display': canaryLane.id,
   '--gds-layout-header-height': '81px', '--gds-layout-sidebar-width': '301px',
