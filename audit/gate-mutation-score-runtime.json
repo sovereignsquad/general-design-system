@@ -1,13 +1,20 @@
 {
-  "releaseChainGates": 66,
-  "gatesWithMutants": 14,
+  "releaseChainGates": 67,
+  "gatesWithMutants": 15,
   "gatesExempted": 8,
-  "mutantsRun": 20,
-  "killed": 20,
+  "mutantsRun": 21,
+  "killed": 21,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
   "results": [
+    {
+      "gate": "verify:theme-geometry-runtime",
+      "mutantId": "theme-geometry-detects-card-ignoring-radius-role",
+      "claim": "Detects a Card whose radius no longer follows the theme card radius role",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
     {
       "gate": "verify:forced-colors-runtime",
       "mutantId": "forced-colors-detects-missing-focus-outline",
