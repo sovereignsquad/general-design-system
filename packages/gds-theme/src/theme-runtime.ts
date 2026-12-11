@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { MantineThemeOverride } from '@mantine/core';
-import { applyGdsFontLane, isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
+import { isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
-import { getGdsThemeFontLanes, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables } from './vibe-themes';
+import { getGdsThemeFontLanes, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsLayoutStructure } from './axes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { normalizeGdsStyleProfile, type GdsStyleProfile } from './style-profiles';
@@ -109,7 +109,7 @@ export function createGdsThemePresetSelection(stored: Partial<GdsStoredThemePres
   return {
     preset,
     colorScheme,
-    theme: fontLaneSource === 'user' ? applyGdsFontLane(presetTheme, fontLane) : presetTheme,
+    theme: fontLaneSource === 'user' ? overrideThemeFontLane(presetTheme, fontLane) : presetTheme,
     fontLane,
     fontLaneSource,
     runtimeKey,
@@ -198,6 +198,15 @@ function applyFontLaneStylesheets(fontLaneIds: readonly string[]) {
 /** Vibe variables a preset may omit; cleared on apply when the new preset does not emit them. */
 const OPTIONAL_VIBE_VARIABLES = ['--gds-vibe-card'];
 
+/**
+ * A visitor's font lane overrides the preset's body and display lanes. The preset's mono lane
+ * stays, and the families stay `var()` references so the override reaches every component
+ * through the typography axis variables.
+ */
+function overrideThemeFontLane(theme: MantineThemeOverride, laneId: GdsFontLaneId): MantineThemeOverride {
+  return { ...theme, other: { ...theme.other, gdsFontLane: laneId, gdsFontLaneSource: 'user' } };
+}
+
 function applyDocumentRuntime(selection: GdsThemePresetSelection) {
   const documentScheme = resolveDocumentScheme(selection);
   const vibeVariables = getGdsVibeThemeCssVariables(selection.preset, documentScheme, { styleProfile: selection.styleProfile });
@@ -205,7 +214,8 @@ function applyDocumentRuntime(selection: GdsThemePresetSelection) {
     const lane = resolveGdsFontLane(selection.fontLane);
     vibeVariables['--gds-font-family-body'] = lane.body;
     vibeVariables['--gds-font-family-display'] = lane.heading;
-    vibeVariables['--gds-font-family-mono'] = lane.mono;
+    vibeVariables['--gds-font-lane-body'] = lane.id;
+    vibeVariables['--gds-font-lane-display'] = lane.id;
   }
 
   document.documentElement.setAttribute('data-mantine-color-scheme', documentScheme);
@@ -213,8 +223,11 @@ function applyDocumentRuntime(selection: GdsThemePresetSelection) {
   document.documentElement.setAttribute('data-gds-theme-runtime', selection.runtimeKey ?? `${selection.preset}-${selection.colorScheme}`);
   document.documentElement.setAttribute('data-gds-font-lane', selection.fontLane);
   document.documentElement.setAttribute('data-gds-style-profile', selection.styleProfile ?? 'default');
+  document.documentElement.toggleAttribute('data-gds-sketch', isGdsThemeSketch(selection.preset));
   const themeLanes = getGdsThemeFontLanes(selection.preset);
-  applyFontLaneStylesheets(selection.fontLaneSource === 'user' ? [selection.fontLane] : [themeLanes.display, themeLanes.body]);
+  applyFontLaneStylesheets(selection.fontLaneSource === 'user'
+    ? [selection.fontLane, themeLanes.mono]
+    : [themeLanes.display, themeLanes.body, themeLanes.mono]);
 
   Object.entries(vibeVariables).forEach(([property, value]) => {
     document.documentElement.style.setProperty(property, value);

@@ -90,7 +90,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 'var(--gds-space-xs) var(--gds-space-md)',
+        padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
         borderRadius: 'var(--mantine-radius-md)',
         fontWeight: 600,
         minHeight: '2.5rem',
@@ -120,7 +120,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: 'var(--gds-space-xs) var(--gds-space-md)',
+          padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
           borderRadius: 'var(--mantine-radius-md)',
           fontWeight: 600,
           minHeight: '2.5rem',
@@ -147,7 +147,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
 function LoadingHero({ compact }: { compact: boolean }) {
   return (
     <Paper withBorder radius="xl" p={compact ? 'card-padding-loose' : 'card-padding-xloose'}>
-      <Grid style={{ gap: compact ? 'var(--mantine-spacing-lg)' : 'var(--mantine-spacing-xl)', alignItems: 'center' }}>
+      <Grid style={{ gap: compact ? 'var(--gds-space-grid-gap-loose)' : 'var(--gds-space-grid-gap-xloose)', alignItems: 'center' }}>
         <Grid.Col span={{ base: 12, md: 6 }}>
           <Stack gap="stack-gap">
             <Skeleton height={16} width={96} radius="xl" />
@@ -356,7 +356,7 @@ export function EditorialHero({
       className={classNames?.root}
       style={surfaceVariant === 'flat-public' ? { boxShadow: 'none' } : undefined}
     >
-      <Grid style={{ gap: compact ? 'var(--mantine-spacing-lg)' : 'var(--mantine-spacing-xl)', alignItems: 'center' }}>
+      <Grid style={{ gap: compact ? 'var(--gds-space-grid-gap-loose)' : 'var(--gds-space-grid-gap-xloose)', alignItems: 'center' }}>
         {textCol}
         {mediaCol}
       </Grid>

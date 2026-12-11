@@ -1,9 +1,10 @@
 // Spacing decisions come from the density axis, not from literals.
 //
-// Style objects may name a step or space role through var(--gds-space-*). JSX spacing props in
-// gds-core and gds-admin components (gap, p*, m*, spacing, gutter, padding) must name a space
-// role such as "stack-gap-tight"; a step name, a number other than 0, or a key gdsTheme.spacing
-// does not declare is a violation.
+// Style objects must name a space role through var(--gds-space-<role>); a step reference
+// (var(--gds-space-md), var(--mantine-spacing-md)) is a violation, since a step does not say
+// which role's density tier it stands for. JSX spacing props in gds-core and gds-admin components
+// (gap, p*, m*, spacing, gutter, padding) must name a space role such as "stack-gap-tight"; a step
+// name, a number other than 0, or a key gdsTheme.spacing does not declare is a violation.
 //
 // Two things are deliberately not violations:
 //   `0`  — a reset is the absence of spacing, not a spacing decision.
@@ -48,13 +49,15 @@ for (const file of walk(join(ROOT, 'packages'))) {
       const value = m[3].trim().replace(/,$/, '').trim();
       const at = `${rel}:${i + 1}`;
 
-      const ref = /var\(\s*(--gds-space-[a-z0-9-]+)/.exec(value);
-      if (ref) {
-        if (!KNOWN.has(ref[1])) violations.push({ at, value, why: `${ref[1]} is not a declared space step — it would resolve to nothing.` });
-        else adopted += 1;
+      const refs = [...value.matchAll(/var\(\s*--(gds-space|mantine-spacing)-([a-z0-9-]+)/g)];
+      if (refs.length) {
+        for (const [, , key] of refs) {
+          if (!KNOWN.has(`--gds-space-${key}`)) violations.push({ at, value, why: `--gds-space-${key} is not a declared space step or role — it would resolve to nothing.` });
+          else if (STEPS.has(key) && key !== 'none') violations.push({ at, value, why: `"${key}" is a spacing step; name the space role and tier it stands for, e.g. var(--gds-space-stack-gap-tight).` });
+          else adopted += 1;
+        }
         continue;
       }
-      if (/var\(\s*--mantine-spacing-/.test(value)) { adopted += 1; continue; }   // fed from the axis
       if (/^['"]?0['"]?$/.test(value)) continue;                                  // reset, not a decision
       if (/em\b/.test(value) && !/rem\b/.test(value)) continue;                   // font-relative by intent
       if (!/^['"]?[\d.]/.test(value)) continue;                                   // expression, not judgeable statically

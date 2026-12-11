@@ -32,73 +32,73 @@
     "packageParity": [
       {
         "locale": "ar",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "en",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 498,
+        "keys": 499,
         "missing": 0,
         "extra": 0
       }
@@ -252,77 +252,77 @@
       {
         "corpus": "package",
         "locale": "ar",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "de",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "es",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "fr",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "he",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "hu",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "it",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ja",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ko",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ru",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "zh",
-        "total": 498,
+        "total": 499,
         "untranslated": 0,
         "rate": 0
       }
@@ -334,9 +334,9 @@
   },
   "themeControl": {
     "mantineVarsGdsDeclares": 8,
-    "mantineVarsGdsConsumes": 94,
-    "mantineVarsGdsConsumesButNeverDeclares": 87,
-    "mantineComponentsWithGdsDefaults": 33,
+    "mantineVarsGdsConsumes": 95,
+    "mantineVarsGdsConsumesButNeverDeclares": 88,
+    "mantineComponentsWithGdsDefaults": 32,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -368,7 +368,6 @@
       "Table",
       "Card",
       "Paper",
-      "sizes",
       "Card",
       "Paper"
     ]
@@ -379,7 +378,7 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1592
+        "atoms": 1613
       },
       {
         "kind": "prop",

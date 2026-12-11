@@ -729,8 +729,9 @@ them. `--mantine-radius-md` is declared on the theme root, so it resolves agains
 `--gds-radius-md` in effect there; a subtree scope that redeclares `--gds-radius-md` changes the
 role tokens and `var(--gds-radius-md)` inside it, not `--mantine-radius-md`.
 
-Not yet routed through the axes: heading sizes, line heights and font families (#1073). The
-`GdsThemeGeometryReference` page measures each of these per preset.
+Heading sizes, line heights, heading weights and font families are routed through the
+typography axis ([Heading scale](#heading-scale)). `GdsThemeGeometryReference` measures each of
+them per preset, and the `verify:theme-geometry-runtime` canary overrides every one of them.
 
 ## Control sizing per size step (#1070)
 
@@ -1056,18 +1057,41 @@ axis emits:
 | --- | --- |
 | `--gds-font-family-body` | the body lane's `body` stack |
 | `--gds-font-family-display` | the display lane's `heading` stack |
-| `--gds-font-family-mono` | the body lane's `mono` stack |
+| `--gds-font-family-mono` | the `mono` stack of `lanes.mono` (defaults to the body lane) |
 
 `gdsTheme.fontFamily`, `fontFamilyMonospace` and `headings.fontFamily` read these variables, so
 switching the preset changes every face without rebuilding the Mantine theme.
 `getGdsThemeFontLanes(presetId)` returns the lanes a preset declares. `useGdsThemePresetState`
 loads the stylesheet of each declared lane other than `inter`.
 
-A visitor can still choose a lane. The runtime stores `fontLaneSource: 'user'` with it, applies
-that lane through `applyGdsFontLane` and overrides the three variables; `setFontLane(null)`
-returns to the theme's fonts. A stored value without `fontLaneSource` is read as `'theme'`.
+A visitor can still choose a lane. The runtime stores `fontLaneSource: 'user'` with it, keeps the
+preset's Mantine theme (recording the lane in `theme.other.gdsFontLane`) and overrides
+`--gds-font-family-body` and `--gds-font-family-display` with that lane's stacks; the mono face
+stays the theme's. `setFontLane(null)` returns to the theme's fonts. A stored value without `fontLaneSource` is read as `'theme'`.
 `GdsVibeThemeScope` maps Mantine's font variables onto the scoped ones, so a scoped preview
 renders its own faces.
+
+### Heading scale
+
+`GdsTypographyAxis.headings` sets `size`, `lineHeight` and `weight` per level, merged over
+`GDS_DEFAULT_HEADING_SCALE`:
+
+| Level | Size | Line height | Weight |
+| --- | --- | --- | --- |
+| `h1` | 2.5rem | 1.3 | 800 |
+| `h2` | 1.75rem | 1.35 | 700 |
+| `h3` | 1.25rem | 1.4 | 600 |
+| `h4` | 1.125rem | 1.45 | 700 |
+| `h5` | 1rem | 1.5 | 700 |
+| `h6` | 0.875rem | 1.5 | 700 |
+
+`size` is a text step of the axis scale (emitted as `var(--gds-font-size-<step>)`) or a rem/px
+length (emitted as `calc(<length> * var(--mantine-scale))`); `lineHeight` is unitless, 1.0 to 2.5;
+`weight` is 100 to 900 in steps of 100. Anything else throws `GdsAxisError`. The axis emits
+`--gds-heading-<level>-size`, `-line-height` and `-weight`, and `gdsTheme.headings.sizes` reads
+them, so `Title` and `h1`-`h6` follow the active preset without a Mantine heading override.
+`lineHeights` sets the unitless line height of each text step (`--gds-line-height-<step>`), read
+by `gdsTheme.lineHeights`.
 
 ### Text treatment
 
@@ -1082,8 +1106,8 @@ Four roles carry a treatment of `transform`, `tracking`, `weight` and `style`, m
 | `overline` | uppercase, normal, bold, normal | `[data-gds-text-role='overline']` captions in gds-core and gds-admin |
 
 Each value is emitted as `--gds-type-<role>-transform|tracking|weight|style`. The `heading`
-weight is `initial` unless a theme declares one, so `h1`-`h3` keep their own weights from
-`gdsTheme.headings.sizes`. The rules live in `packages/gds-theme/styles.css`; components mark
+weight is `initial` unless a theme declares one, so each level keeps its heading-scale weight
+(`--gds-heading-<level>-weight`); a declared heading weight replaces it on every level. The rules live in `packages/gds-theme/styles.css`; components mark
 captions with `data-gds-text-role` and set no casing, tracking or weight of their own.
 `--gds-type-*` is separate from `--gds-text-*`, which holds text colours.
 
@@ -1095,13 +1119,18 @@ reproduce Mantine's own borders.
 
 | Field | Values (default first) | Tokens | Rendered on |
 | --- | --- | --- | --- |
-| `strokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width` | bordered `Card` and `Paper`, default-variant inputs, disclosure items, the card header rule |
+| `strokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width` | bordered `Card` and `Paper`, default-variant inputs, disclosure items (default and contained `Accordion`), the card header rule |
 | `controlStrokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width-control` | `Button` |
 | `strokeStyle` | `solid`, `dashed`, `dotted` | `--gds-stroke-style` | the same surfaces as `strokeWidth` |
+| `controlStrokeStyle` | `solid`, `dashed`, `dotted` | `--gds-stroke-style-control` | `Button` |
+| `dividerStrokeWidth` | `1px`, any px from 0 to 4 | `--gds-stroke-width-divider` | `Divider` |
+| `dividerStrokeStyle` | `solid`, `dashed`, `dotted` | `--gds-stroke-style-divider` | `Divider` |
+| `sketch` | `false`, `true` (needs `strokeWidth` of at least 2px) | `data-gds-sketch` on the document root and on a `GdsVibeThemeScope` | bordered `Card` and `Paper`, default-variant inputs and ungrouped buttons get uneven corner radii offset from the declared radius |
+| `primaryAction` | `filled`, `outline`, `pill`, `block` | `--gds-primary-action-bg`, `-hover`, `-fg`, `-border-color`, `-border-width`, `-radius`, `-width` | a `Button` marked `data-gds-action-role="primary"`, or any `Button` inside an element marked `data-gds-primary-action-slot`: the preset's filled button, a transparent button with a primary stroke, a fully rounded button, or a square full-width button. Colours apply to filled buttons only, so a primary slot holding a light or subtle button keeps its variant |
 | `accentStripe` | `none`, `block-start`, `inline-start` | `--gds-surface-stripe-block-start`, `--gds-surface-stripe-inline-start` | a stripe in the preset primary (`--gds-vibe-primary`) along one edge of every `Card` |
 | `accentStripeWidth` | `4px`, any px from 2 to 12 | as above | |
-| `cardHeader` | `plain`, `rule`, `band` | `--gds-surface-header-fill`, `--gds-surface-header-rule-width` | an element marked `data-gds-card-header` inside a `Card`: no treatment, a stroke under it, or a 12% tint of the preset primary (`--gds-vibe-primary`) with the stroke |
-| `disclosure` | `rule`, `boxed`, `separated` | `--gds-disclosure-*` | items of a default-variant `Accordion`: a rule under each item, joined boxes, or separate boxes with the card radius and the `stack-gap-tight` gap |
+| `cardHeader` | `plain`, `rule`, `band` | `--gds-surface-header-fill`, `--gds-surface-header-rule-width`, `--gds-surface-header-inset`, `--gds-surface-header-bleed` | an element marked `data-gds-card-header` inside a `Card` (the theme card wall and `ProductCard` mark theirs): no treatment, a stroke under it, or a 12% tint of the preset primary (`--gds-vibe-primary`) with the stroke. A header that is not a `Card.Section` spans the card edge to edge with a `stack-gap-tight` block inset under `rule` and `band` |
+| `disclosure` | `rule`, `boxed`, `separated`, `pill` | `--gds-disclosure-*` | items of a default-variant `Accordion`: a rule under each item, joined boxes, separate boxes with the card radius and the `stack-gap-tight` gap, or separate boxes rounded to half the `md` control height |
 
 The rules are in `packages/gds-theme/styles.css`. A component that wants a card header marks
 it with `data-gds-card-header` and sets no fill or rule of its own.

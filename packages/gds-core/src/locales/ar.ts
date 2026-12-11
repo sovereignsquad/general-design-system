@@ -488,6 +488,7 @@ export const ar = {
   'gds.themeGeometry.group.space': "تباعد",
   'gds.themeGeometry.group.control': "حجم عناصر التحكم",
   'gds.themeGeometry.group.type': "الطباعة",
+  'gds.themeGeometry.group.surface': "السطح",
   'gds.themeGeometry.intro': "يرسم كل صف مكونًا في السمة المحددة ويقيسه مقابل الحجم الذي يحدده السمة. يُظهر الصف الذي تم وضع علامة عليه على أنه غير مطابق الحجم الذي يحدده السمة ولكن يتجاهله المكون.",
   'gds.themeGeometry.summary': "{n} من {m} الأحجام المقاسة لا تتطابق مع إعدادات السمة.",
   'gds.themeGeometry.column.check': "قياس",

@@ -54,7 +54,7 @@ export function resolveSurfacePresentationStyles(props: SurfacePresentationProps
     minHeight: toCssLength(minHeight),
     display: 'flex',
     flexDirection: 'column',
-    gap: 'var(--mantine-spacing-lg)',
+    gap: 'var(--gds-space-stack-gap-loose)',
   };
 
   if (presentation === 'inline') {

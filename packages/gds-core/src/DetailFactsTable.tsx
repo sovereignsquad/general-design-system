@@ -138,8 +138,8 @@ export function DetailFactsTable({ values, facts }: DetailFactsTableProps) {
           key={row.key}
           style={{
             display: 'flex',
-            gap: 'var(--mantine-spacing-sm)',
-            padding: 'var(--mantine-spacing-sm) var(--mantine-spacing-md)',
+            gap: 'var(--gds-space-inline-gap-tight)',
+            padding: 'var(--gds-space-list-item-padding-loose) var(--gds-space-panel-padding)',
             borderTop: index > 0 ? '1px solid var(--gds-border-card, var(--mantine-color-gray-3))' : undefined,
           }}
         >

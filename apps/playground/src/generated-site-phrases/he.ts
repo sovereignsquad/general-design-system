@@ -2186,7 +2186,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Support is best effort, through GitHub issues or email. There is no service-level agreement and no guaranteed response time.": "תמיכה היא המאמץ הטוב ביותר, דרך בעיות GitHub או דואר אלקטרוני. אין הסכם רמת שירות ואין זמן תגובה מובטח.",
   "Supported range": "טווח נתמך",
   "Supported versions": "גרסאות נתמכות",
-  "Surface": "מִשׁטָח",
+  "Surface": "משטח",
   "Surface Presentation": "מצגת פני השטח",
   "Surface side rails show indexes and adjacent references.": "מסילות הצד על פני השטח מציגות אינדקסים והפניות סמוכות.",
   "Switch presets, color scheme, and brand color live. What you pick here is the same token contract your app ships.": "החלף הגדרות קבועות מראש, ערכת צבעים וצבע מותג בזמן אמת. מה שאתה בוחר כאן הוא אותו חוזה סמלי שהאפליקציה שלך שולחת.",

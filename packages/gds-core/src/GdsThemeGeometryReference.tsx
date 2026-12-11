@@ -2,17 +2,19 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  ActionIcon, Badge, Box, Button, Card, Checkbox, Chip, CloseButton, Code, Container, Group, Paper, Pill, Radio, SegmentedControl,
+  Accordion, ActionIcon, Badge, Box, Button, Card, Checkbox, Chip, CloseButton, Code, Container, Divider, Group, Paper, Pill, Radio, SegmentedControl,
   SimpleGrid, Stack, Switch, Table, Text, TextInput, Title,
 } from '@mantine/core';
-import { GDS_SPACE_ROLES, resolveGdsFontLane, useGdsAmbientTheme, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GDS_SPACE_ROLES, useGdsAmbientTheme, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsSpaceRole } from '@sovereignsquad/gds-theme';
 import { GdsBadge } from './GdsBadge';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 import { GdsIcons } from './icons';
 
-type Measure = 'radius' | 'gap' | 'height' | 'width' | 'paddingX' | 'paddingY' | 'marginEnd' | 'fontSize' | 'fontFamily';
-type CheckGroup = 'radius' | 'space' | 'control' | 'type';
+type Measure = 'radius' | 'gap' | 'height' | 'width' | 'paddingX' | 'paddingY' | 'marginEnd' | 'fontSize' | 'lineHeight' | 'fontWeight' | 'fontFamily'
+  | 'borderWidth' | 'keyword';
+type CheckGroup = 'radius' | 'space' | 'control' | 'type' | 'surface';
+type KeywordProperty = 'textTransform' | 'borderTopStyle' | 'borderBottomStyle';
 
 /** One declared-versus-rendered check in {@link GdsThemeGeometryReference}. */
 export interface GdsThemeGeometryCheck {
@@ -24,8 +26,12 @@ export interface GdsThemeGeometryCheck {
   token: string;
   /** What is compared. */
   measure: Measure;
-  /** Font-lane role read for `fontFamily` checks. */
-  laneRole?: 'body' | 'display';
+  /** Font size applied to the probe of a `lineHeight` check, so both resolve the same length. */
+  probeFontSize?: string;
+  /** Property compared by a `keyword` check. */
+  property?: KeywordProperty;
+  /** Border edge read by a `borderWidth` check; defaults to the top edge. */
+  edge?: 'top' | 'bottom';
   /**
    * The declared value as a CSS expression, when it is not `var(token)`. `{base}` is replaced by
    * the value of {@link base} read off the measured element.
@@ -40,6 +46,7 @@ export interface GdsThemeGeometryCheck {
 const STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 type Step = (typeof STEPS)[number];
 const SPACE_STEPS = ['3xs', '2xs', ...STEPS, '2xl', '3xl'] as const;
+const HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4'] as const;
 
 /** How each space role is measured: the property its sample applies and the part that is read. */
 const SPACE_ROLE_MEASURES: Record<GdsSpaceRole, { measure: Measure; target?: string }> = {
@@ -89,6 +96,42 @@ function controlChecks(step: Step): GdsThemeGeometryCheck[] {
   ];
 }
 
+const treatment = (role: string, part: 'transform' | 'weight', fallback: string, target?: string): GdsThemeGeometryCheck => ({
+  id: `type.treatment.${role}-${part}`,
+  group: 'type',
+  token: `--gds-type-${role}-${part}`,
+  measure: part === 'weight' ? 'fontWeight' : 'keyword',
+  property: part === 'transform' ? 'textTransform' : undefined,
+  expected: `var(--gds-type-${role}-${part}, ${fallback})`,
+  target,
+});
+
+/** Text treatment of each role: casing and weight. */
+const TEXT_TREATMENT_CHECKS: GdsThemeGeometryCheck[] = [
+  treatment('heading', 'transform', 'none'),
+  treatment('button', 'transform', 'none', '.mantine-Button-label'),
+  treatment('button', 'weight', '600'),
+  treatment('label', 'transform', 'none', 'label'),
+  treatment('label', 'weight', '500', 'label'),
+  treatment('overline', 'transform', 'uppercase'),
+];
+
+/** Strokes, disclosure framing and the primary action's stroke. */
+const SURFACE_CHECKS: GdsThemeGeometryCheck[] = [
+  { id: 'surface.stroke.card', group: 'surface', token: '--gds-stroke-width', measure: 'borderWidth' },
+  { id: 'surface.stroke-style.card', group: 'surface', token: '--gds-stroke-style', measure: 'keyword', property: 'borderTopStyle' },
+  { id: 'surface.stroke.control', group: 'surface', token: '--gds-stroke-width-control', measure: 'borderWidth' },
+  { id: 'surface.stroke-style.control', group: 'surface', token: '--gds-stroke-style-control', measure: 'keyword', property: 'borderTopStyle' },
+  { id: 'surface.stroke.divider', group: 'surface', token: '--gds-stroke-width-divider', measure: 'borderWidth' },
+  { id: 'surface.stroke-style.divider', group: 'surface', token: '--gds-stroke-style-divider', measure: 'keyword', property: 'borderTopStyle' },
+  { id: 'surface.disclosure.rule', group: 'surface', token: '--gds-disclosure-rule-width', measure: 'borderWidth', edge: 'bottom' },
+  { id: 'surface.disclosure.radius', group: 'surface', token: '--gds-disclosure-radius', measure: 'radius' },
+  {
+    id: 'surface.primary-action.stroke', group: 'surface', token: '--gds-primary-action-border-width', measure: 'borderWidth',
+    expected: 'var(--gds-primary-action-border-width, var(--gds-stroke-width-control))',
+  },
+];
+
 /** Every check the reference renders, in display order. */
 export const GDS_THEME_GEOMETRY_CHECKS: GdsThemeGeometryCheck[] = [
   ...STEPS.map((step) => ({ id: `radius.step.${step}`, group: 'radius' as const, token: `--gds-radius-${step}`, measure: 'radius' as const })),
@@ -99,8 +142,22 @@ export const GDS_THEME_GEOMETRY_CHECKS: GdsThemeGeometryCheck[] = [
   ...GDS_SPACE_ROLES.map((role) => ({ id: `space.role.${role}`, group: 'space' as const, token: `--gds-space-${role}`, ...SPACE_ROLE_MEASURES[role] })),
   ...STEPS.flatMap((step) => controlChecks(step)),
   ...STEPS.map((step) => ({ id: `type.size.${step}`, group: 'type' as const, token: `--gds-font-size-${step}`, measure: 'fontSize' as const })),
-  { id: 'type.family.body', group: 'type', token: '--gds-font-lane-body', measure: 'fontFamily', laneRole: 'body' },
-  { id: 'type.family.display', group: 'type', token: '--gds-font-lane-display', measure: 'fontFamily', laneRole: 'display' },
+  ...HEADING_LEVELS.flatMap((level): GdsThemeGeometryCheck[] => [
+    { id: `type.heading-size.${level}`, group: 'type', token: `--gds-heading-${level}-size`, measure: 'fontSize' },
+    {
+      id: `type.heading-line-height.${level}`, group: 'type', token: `--gds-heading-${level}-line-height`, measure: 'lineHeight',
+      probeFontSize: `var(--gds-heading-${level}-size)`,
+    },
+    {
+      id: `type.heading-weight.${level}`, group: 'type', token: `--gds-heading-${level}-weight`, measure: 'fontWeight',
+      // A heading text treatment's weight replaces the level's weight.
+      expected: `var(--gds-type-heading-weight, var(--gds-heading-${level}-weight))`,
+    },
+  ]),
+  { id: 'type.family.body', group: 'type', token: '--gds-font-family-body', measure: 'fontFamily' },
+  { id: 'type.family.display', group: 'type', token: '--gds-font-family-display', measure: 'fontFamily' },
+  ...TEXT_TREATMENT_CHECKS,
+  ...SURFACE_CHECKS,
 ];
 
 /** Pixel tolerance for a length to count as rendered. */
@@ -176,6 +233,37 @@ function renderSpaceRole(role: GdsSpaceRole, label: string): ReactNode {
   }
 }
 
+function renderSurface(kind: string, step: string, label: string): ReactNode {
+  switch (`${kind}.${step}`) {
+    case 'stroke.card':
+    case 'stroke-style.card':
+      return <Card data-sample="" withBorder w="var(--gds-space-3xl)" h="var(--gds-space-xl)" />;
+    case 'stroke.control':
+    case 'stroke-style.control':
+      return <Button data-sample="">{label}</Button>;
+    case 'stroke.divider':
+    case 'stroke-style.divider':
+      return <Divider data-sample="" w="var(--gds-space-3xl)" />;
+    case 'primary-action.stroke':
+      return <Button data-sample="" data-gds-action-role="primary">{label}</Button>;
+    default:
+      return (
+        <Accordion>
+          <Accordion.Item data-sample="" value="sample">
+            <Accordion.Control>{label}</Accordion.Control>
+          </Accordion.Item>
+        </Accordion>
+      );
+  }
+}
+
+function renderTreatment(role: string, label: string): ReactNode {
+  if (role.startsWith('heading')) return <Title data-sample="" order={3}>{label}</Title>;
+  if (role.startsWith('button')) return <Button data-sample="">{label}</Button>;
+  if (role.startsWith('label')) return <TextInput label={label} placeholder={label} />;
+  return <Text data-sample="" size="xs" data-gds-text-role="overline">{label}</Text>;
+}
+
 function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
   const [, kind, step] = check.id.split('.');
   switch (check.id.split('.')[0]) {
@@ -193,8 +281,12 @@ function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
       );
     case 'control':
       return renderControl(kind, step as Step, label);
+    case 'surface':
+      return renderSurface(kind, step, label);
     default:
+      if (kind === 'treatment') return renderTreatment(step, label);
       if (kind === 'size') return <Text data-sample="" size={step}>{label}</Text>;
+      if (kind.startsWith('heading')) return <Title data-sample="" order={Number(step.slice(1)) as 1 | 2 | 3 | 4}>{label}</Title>;
       return step === 'display'
         ? <Title data-sample="" order={3}>{label}</Title>
         : <Text data-sample="">{label}</Text>;
@@ -210,8 +302,7 @@ function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | nu
   if (!sample || !probe) return null;
   const style = getComputedStyle(sample);
   if (check.measure === 'fontFamily') {
-    const lane = resolveGdsFontLane(getComputedStyle(probe).getPropertyValue(check.token).trim());
-    const declared = firstFamily(check.laneRole === 'display' ? lane.heading : lane.body);
+    const declared = firstFamily(getComputedStyle(probe).getPropertyValue(check.token).trim());
     const rendered = firstFamily(style.fontFamily);
     return { declared, rendered, match: declared === rendered };
   }
@@ -222,6 +313,15 @@ function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | nu
     Object.assign(probe.style, probeStyle(check, check.expected.replace('{base}', base)));
   }
   const probeStyleValue = getComputedStyle(probe);
+  if (check.measure === 'keyword') {
+    const property = check.property ?? 'textTransform';
+    const declared = probeStyleValue[property];
+    const rendered = style[property];
+    return { declared, rendered, match: declared === rendered };
+  }
+  if (check.measure === 'fontWeight') {
+    return { declared: probeStyleValue.fontWeight, rendered: style.fontWeight, match: probeStyleValue.fontWeight === style.fontWeight };
+  }
   const read = {
     radius: [px(probeStyleValue.borderTopLeftRadius), px(style.borderTopLeftRadius)],
     gap: [px(probeStyleValue.rowGap), px(style.rowGap)],
@@ -231,6 +331,11 @@ function measureRow(row: HTMLElement, check: GdsThemeGeometryCheck): Result | nu
     paddingY: [px(probeStyleValue.paddingBlockStart), px(style.paddingBlockStart)],
     marginEnd: [px(probeStyleValue.marginInlineEnd), px(style.marginInlineEnd)],
     fontSize: [px(probeStyleValue.fontSize), px(style.fontSize)],
+    lineHeight: [px(probeStyleValue.lineHeight), px(style.lineHeight)],
+    borderWidth: [
+      px(probeStyleValue.borderTopWidth),
+      px(check.edge === 'bottom' ? style.borderBottomWidth : style.borderTopWidth),
+    ],
   }[check.measure];
   const [declared, rendered] = read;
   return { declared: format(declared), rendered: format(rendered), match: Math.abs(declared - rendered) <= GDS_THEME_GEOMETRY_TOLERANCE_PX };
@@ -245,6 +350,10 @@ function probeStyle(check: GdsThemeGeometryCheck, value = check.expected ?? `var
   if (check.measure === 'paddingY') return { ...base, height: 1, paddingBlockStart: value };
   if (check.measure === 'marginEnd') return { ...base, height: 1, marginInlineEnd: value };
   if (check.measure === 'fontSize') return { ...base, height: 1, fontSize: value };
+  if (check.measure === 'lineHeight') return { ...base, height: 1, fontSize: check.probeFontSize, lineHeight: value };
+  if (check.measure === 'fontWeight') return { ...base, height: 1, fontWeight: value };
+  if (check.measure === 'borderWidth') return { ...base, height: 1, borderTopStyle: 'solid' as const, borderTopWidth: value };
+  if (check.measure === 'keyword') return { ...base, height: 1, [check.property ?? 'textTransform']: value };
   return { ...base, height: 1 };
 }
 
@@ -293,6 +402,7 @@ export function GdsThemeGeometryReference() {
     space: t('gds.themeGeometry.group.space', 'Spacing'),
     control: t('gds.themeGeometry.group.control', 'Control size'),
     type: t('gds.themeGeometry.group.type', 'Typography'),
+    surface: t('gds.themeGeometry.group.surface', 'Surface'),
   };
   const failing = GDS_THEME_GEOMETRY_CHECKS.filter((check) => results[check.id] && !results[check.id].match).length;
 

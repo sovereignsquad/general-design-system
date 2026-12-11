@@ -10,10 +10,7 @@
     "brand": [
       "identity"
     ],
-    "canary": [
-      "type.family.body",
-      "type.family.display"
-    ],
+    "canary": [],
     "colorblind-safe": [
       "identity"
     ],
@@ -25,6 +22,8 @@
       "identity"
     ],
     "default": [],
+    "density-compact": [],
+    "density-spacious": [],
     "editorial": [],
     "flat-surface": [
       "identity"
@@ -34,9 +33,7 @@
     ],
     "gilded": [],
     "harbor": [],
-    "high-contrast": [
-      "identity"
-    ],
+    "high-contrast": [],
     "linen": [],
     "meadow": [],
     "mint": [],

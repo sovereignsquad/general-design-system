@@ -159,7 +159,7 @@ export function GdsMapPinPreviewCard({
 
           {(primaryAction || hasSave) ? (
             <Group gap="inline-gap-xtight" wrap="nowrap" align="stretch">
-              {primaryAction ? <Box style={{ flex: 1 }}>{primaryAction}</Box> : null}
+              {primaryAction ? <Box style={{ flex: 1 }} data-gds-primary-action-slot="">{primaryAction}</Box> : null}
               {hasSave ? (
                 <GdsSavedIndicator
                   saved={Boolean(saved)}

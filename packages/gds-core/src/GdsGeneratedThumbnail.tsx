@@ -427,7 +427,7 @@ export function GdsGeneratedThumbnail({
           position: 'absolute',
           insetInline: 0,
           insetBlockEnd: 0,
-          padding: 'var(--gds-space-xs) var(--gds-space-sm)',
+          padding: 'var(--gds-space-list-item-padding) var(--gds-space-panel-padding-tight)',
           display: 'flex',
           alignItems: 'center',
           background: `linear-gradient(to top, ${darkSurface(palette.primary)} 0%, transparent 100%)`,

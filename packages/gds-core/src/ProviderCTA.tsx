@@ -30,7 +30,7 @@ const containerStyle: CSSProperties = {
   border: '1px solid var(--gds-border-card, var(--gds-vibe-border, var(--mantine-color-default-border)))',
   borderRadius: 'var(--gds-radius-card)',
   color: 'var(--gds-bg-info-tag-fg, var(--gds-text-primary, var(--mantine-color-dark-7)))',
-  padding: 'var(--mantine-spacing-md)',
+  padding: 'var(--gds-space-card-padding)',
 };
 
 /**

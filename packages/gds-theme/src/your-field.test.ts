@@ -22,7 +22,8 @@ describe('linen preset', () => {
     const resolved = resolveGdsThemePreset('linen');
     expect(resolved.primaryColor).toBe(yourFieldThemePreset.primaryColor);
     expect(resolved.components?.Input?.vars).toBe(gdsTheme.components.Input.vars);
-    expect(resolved.components?.Button?.defaultProps).toMatchObject(yourFieldThemePreset.components!.Button!.defaultProps!);
+    // Button weight comes from the typography axis through gdsTheme's Button default.
+    expect(resolved.components?.Button?.defaultProps).toEqual(gdsTheme.components.Button.defaultProps);
     expect(getGdsVibeThemes().map((v) => v.id)).toContain('linen');
   });
 

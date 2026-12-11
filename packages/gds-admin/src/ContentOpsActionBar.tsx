@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Badge, Group, Paper, Text } from '@mantine/core';
+import { Badge, Box, Group, Paper, Text } from '@mantine/core';
 import type { ActionBarProps } from '@sovereignsquad/gds-core';
 import { ActionBar } from '@sovereignsquad/gds-core';
 
@@ -58,7 +58,7 @@ export function ContentOpsActionBar({
           <Group gap="inline-gap-tight" wrap="wrap">
             {tertiaryAction}
             {secondaryAction}
-            {primaryAction}
+            {primaryAction ? <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box> : null}
           </Group>
         )}
       </Group>

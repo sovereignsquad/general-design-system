@@ -52,7 +52,12 @@ export default defineGdsThemePreset({
     description: 'Light and editorial: warm cream canvas, white sidebar and cards, navy ink and primary action, an outline-only peach accent, and an orange-gradient sub-lane reserved for AI surfaces.',
     runtimeLane: 'resolveGdsThemePreset(linen)',
   },
-  mantine: ({ extendGdsTheme }) => extendGdsTheme(yourFieldThemePreset),
+  // The faces come from the typography axis variables, so a visitor's font lane reaches them.
+  mantine: ({ extendGdsTheme }) => extendGdsTheme({
+    ...yourFieldThemePreset,
+    fontFamily: 'var(--gds-font-family-body)',
+    headings: { ...yourFieldThemePreset.headings, fontFamily: 'var(--gds-font-family-display)' },
+  }),
   vibe: {
     ...neutralVibe,
     id: 'linen',

@@ -292,7 +292,7 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
           {navItems.map((item) => (
             <Stack key={item.id} gap="stack-gap-xtight">
               {item.section ? (
-                <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0, marginTop: 'var(--gds-space-sm)' }}>
+                <Text size="xs" tt="uppercase" style={{ color: athleteGold.mutedDark, letterSpacing: 0, marginTop: 'var(--gds-space-section-gap-tight)' }}>
                   {item.section}
                 </Text>
               ) : null}

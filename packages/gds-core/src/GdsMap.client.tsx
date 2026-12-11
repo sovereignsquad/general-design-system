@@ -382,7 +382,7 @@ export function GdsMap({
                 style={{
                   display: 'block',
                   width: '100%',
-                  padding: 'var(--gds-space-2xs) var(--gds-space-xs)',
+                  padding: 'var(--gds-space-list-item-padding-2xtight) var(--gds-space-list-item-padding)',
                   borderRadius: 'var(--gds-radius-chip)',
                   // Visible border, not just background tint: under forced-colors mode a
                   // background alone would vanish.
@@ -455,7 +455,7 @@ export function GdsMap({
               data-gds-map-tile-retry
               onClick={retryTiles}
               style={{
-                padding: 'var(--gds-space-2xs) var(--gds-space-sm)',
+                padding: 'var(--gds-space-pill-padding-tight) var(--gds-space-pill-padding-2xloose)',
                 borderRadius: 'var(--gds-radius-chip)',
                 border: '1px solid var(--gds-border-card)',
                 color: 'var(--gds-text-body)',

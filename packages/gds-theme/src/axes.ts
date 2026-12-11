@@ -206,6 +206,21 @@ export interface GdsTypographyAxis {
   fontStyles?: Partial<Record<GdsTextSizeStep, GdsFontStyle>>;
   /** How each text role is set: casing, tracking, weight and style. Merged over {@link GDS_DEFAULT_TEXT_TREATMENTS}. */
   treatments?: Partial<Record<GdsTextRole, Partial<GdsTextTreatment>>>;
+  /** Size, line height and weight per heading level. Merged over {@link GDS_DEFAULT_HEADING_SCALE}. */
+  headings?: Partial<Record<GdsHeadingLevel, Partial<GdsHeadingSpec>>>;
+}
+
+/** A heading level, `h1` to `h6`. */
+export type GdsHeadingLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
+/** How a heading level is sized. */
+export interface GdsHeadingSpec {
+  /** A text step of the axis's scale, or a rem/px length. */
+  size: GdsTextSizeStep | string;
+  /** Unitless line height, 1.0 to 2.5. */
+  lineHeight: number;
+  /** Font weight, 100 to 900 in steps of 100. A heading text treatment's `weight` replaces it on every level. */
+  weight: number;
 }
 
 /**
@@ -306,7 +321,9 @@ export type GdsAccentStripe = 'none' | 'block-start' | 'inline-start';
 /** How a card header (`[data-gds-card-header]`) sets itself off from the body. */
 export type GdsCardHeaderTreatment = 'plain' | 'rule' | 'band';
 /** How the items of a default-variant Accordion are framed. */
-export type GdsDisclosureFrame = 'rule' | 'boxed' | 'separated';
+export type GdsDisclosureFrame = 'rule' | 'boxed' | 'separated' | 'pill';
+/** How a primary action (`[data-gds-action-role='primary']`) is drawn. */
+export type GdsPrimaryActionStyle = 'filled' | 'outline' | 'pill' | 'block';
 
 /** A theme's surface treatment: stroke, card accents and disclosure framing. */
 export interface GdsSurfaceAxis {
@@ -320,6 +337,19 @@ export interface GdsSurfaceAxis {
   accentStripeWidth?: string;
   cardHeader?: GdsCardHeaderTreatment;
   disclosure?: GdsDisclosureFrame;
+  /** Line style of buttons. */
+  controlStrokeStyle?: GdsStrokeStyle;
+  /** Thickness of solid-variant dividers. 0px to 4px. */
+  dividerStrokeWidth?: string;
+  /** Line style of solid-variant dividers. */
+  dividerStrokeStyle?: GdsStrokeStyle;
+  /**
+   * Hand-drawn strokes: bordered cards and papers, inputs, buttons and framed disclosure items
+   * get unequal corners. The top-left corner keeps the declared radius. Requires a stroke width
+   * of at least 2px.
+   */
+  sketch?: boolean;
+  primaryAction?: GdsPrimaryActionStyle;
 }
 
 /** Every stroke style. */
@@ -329,7 +359,9 @@ export const GDS_ACCENT_STRIPES: GdsAccentStripe[] = ['none', 'block-start', 'in
 /** Every card header treatment. */
 export const GDS_CARD_HEADER_TREATMENTS: GdsCardHeaderTreatment[] = ['plain', 'rule', 'band'];
 /** Every disclosure frame. */
-export const GDS_DISCLOSURE_FRAMES: GdsDisclosureFrame[] = ['rule', 'boxed', 'separated'];
+export const GDS_DISCLOSURE_FRAMES: GdsDisclosureFrame[] = ['rule', 'boxed', 'separated', 'pill'];
+/** Every primary action style. */
+export const GDS_PRIMARY_ACTION_STYLES: GdsPrimaryActionStyle[] = ['filled', 'outline', 'pill', 'block'];
 
 /** The surface treatment every theme starts from; it reproduces Mantine's own borders. */
 export const GDS_DEFAULT_SURFACE_AXIS: Required<GdsSurfaceAxis> = {
@@ -340,6 +372,11 @@ export const GDS_DEFAULT_SURFACE_AXIS: Required<GdsSurfaceAxis> = {
   accentStripeWidth: '4px',
   cardHeader: 'plain',
   disclosure: 'rule',
+  controlStrokeStyle: 'solid',
+  dividerStrokeWidth: '1px',
+  dividerStrokeStyle: 'solid',
+  sketch: false,
+  primaryAction: 'filled',
 };
 
 /**
@@ -668,7 +705,20 @@ export const GDS_DEFAULT_TYPOGRAPHY_AXIS: GdsTypographyAxis = {
     },
   },
   weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
-  lineHeights: { md: 1.55, lg: 1.45, xl: 1.35, '2xl': 1.25, '3xl': 1.2, '4xl': 1.15 },
+  lineHeights: { xs: 1.4, sm: 1.45, md: 1.55, lg: 1.6, xl: 1.65, '2xl': 1.25, '3xl': 1.2, '4xl': 1.15 },
+};
+
+/** Every heading level. */
+export const GDS_HEADING_LEVELS: readonly GdsHeadingLevel[] = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
+
+/** Heading sizes, line heights and weights the default theme renders. */
+export const GDS_DEFAULT_HEADING_SCALE: Record<GdsHeadingLevel, GdsHeadingSpec> = {
+  h1: { size: '2.5rem', lineHeight: 1.3, weight: 800 },
+  h2: { size: '1.75rem', lineHeight: 1.35, weight: 700 },
+  h3: { size: '1.25rem', lineHeight: 1.4, weight: 600 },
+  h4: { size: '1.125rem', lineHeight: 1.45, weight: 700 },
+  h5: { size: '1rem', lineHeight: 1.5, weight: 700 },
+  h6: { size: '0.875rem', lineHeight: 1.5, weight: 700 },
 };
 
 /** Every text role. */
@@ -681,6 +731,8 @@ export const GDS_DEFAULT_TEXT_TREATMENTS: Record<GdsTextRole, GdsTextTreatment> 
   button: { transform: 'none', tracking: 'normal', weight: 'semibold', style: 'normal' },
   overline: { transform: 'uppercase', tracking: 'normal', weight: 'bold', style: 'normal' },
 };
+
+const HEADING_LENGTH = /^\d*\.?\d+(rem|px)$/;
 
 const TEXT_TRANSFORMS: readonly GdsTextTransform[] = ['none', 'uppercase', 'lowercase', 'capitalize'];
 
@@ -1128,6 +1180,24 @@ export function resolveGdsTypographyTokens(
   tokens['--gds-font-family-body'] = resolveGdsFontLane(merged.lanes.body).body;
   tokens['--gds-font-family-display'] = resolveGdsFontLane(merged.lanes.display).heading;
   tokens['--gds-font-family-mono'] = resolveGdsFontLane(merged.lanes.mono).mono;
+  for (const level of GDS_HEADING_LEVELS) {
+    const spec = { ...GDS_DEFAULT_HEADING_SCALE[level], ...(axis.headings?.[level] ?? {}) };
+    const step = GDS_TEXT_STEPS.includes(spec.size as GdsTextSizeStep);
+    if (!step && !HEADING_LENGTH.test(String(spec.size).trim())) {
+      throw new GdsAxisError(`${themeId}: ${level} size is "${spec.size}"; use a text step (${GDS_TEXT_STEPS.join(', ')}) or a rem/px length.`);
+    }
+    if (!Number.isFinite(spec.lineHeight) || spec.lineHeight < 1 || spec.lineHeight > 2.5) {
+      throw new GdsAxisError(`${themeId}: ${level} line height is ${spec.lineHeight}; it must be between 1.0 and 2.5.`);
+    }
+    tokens[`--gds-heading-${level}-size`] = step
+      ? `var(--gds-font-size-${spec.size})`
+      : `calc(${String(spec.size).trim()} * var(--mantine-scale))`;
+    if (!Number.isInteger(spec.weight) || spec.weight < 100 || spec.weight > 900 || spec.weight % 100 !== 0) {
+      throw new GdsAxisError(`${themeId}: ${level} weight is ${spec.weight}; it must be 100 to 900 in steps of 100.`);
+    }
+    tokens[`--gds-heading-${level}-line-height`] = String(spec.lineHeight);
+    tokens[`--gds-heading-${level}-weight`] = String(spec.weight);
+  }
   for (const role of GDS_TEXT_ROLES) {
     const treatment = { ...GDS_DEFAULT_TEXT_TREATMENTS[role], ...(axis.treatments?.[role] ?? {}) };
     if (!TEXT_TRANSFORMS.includes(treatment.transform)) {
@@ -1373,20 +1443,62 @@ export function resolveGdsSurfaceTokens(axis: GdsSurfaceAxis = GDS_DEFAULT_SURFA
   const stripe = surfaceKeyword(merged.accentStripe, GDS_ACCENT_STRIPES, 'accentStripe', themeId);
   const header = surfaceKeyword(merged.cardHeader, GDS_CARD_HEADER_TREATMENTS, 'cardHeader', themeId);
   const disclosure = surfaceKeyword(merged.disclosure, GDS_DISCLOSURE_FRAMES, 'disclosure', themeId);
+  const controlStyle = surfaceKeyword(merged.controlStrokeStyle, GDS_STROKE_STYLES, 'controlStrokeStyle', themeId);
+  surfacePx(merged.dividerStrokeWidth, 0, 4, 'dividerStrokeWidth', themeId);
+  const dividerStyle = surfaceKeyword(merged.dividerStrokeStyle, GDS_STROKE_STYLES, 'dividerStrokeStyle', themeId);
+  const action = surfaceKeyword(merged.primaryAction, GDS_PRIMARY_ACTION_STYLES, 'primaryAction', themeId);
+  if (typeof merged.sketch !== 'boolean') {
+    throw new GdsAxisError(`${themeId}: surface sketch is "${String(merged.sketch)}"; it must be true or false.`);
+  }
+  if (merged.sketch && surfacePx(merged.strokeWidth, 0, 4, 'strokeWidth', themeId) < 2) {
+    throw new GdsAxisError(`${themeId}: a sketch surface needs a strokeWidth of at least 2px; a hairline does not read as drawn.`);
+  }
+  const framed = disclosure === 'separated' || disclosure === 'pill';
+  // `initial` leaves the property guaranteed-invalid, so the rule falls back to the button's own value.
+  const unset = { bg: 'initial', hover: 'initial', fg: 'initial', borderColor: 'initial', borderWidth: 'initial', radius: 'initial', width: 'initial' };
+  const actionTokens: Record<GdsPrimaryActionStyle, typeof unset> = {
+    filled: unset,
+    outline: {
+      ...unset,
+      bg: 'transparent',
+      hover: 'color-mix(in srgb, var(--gds-vibe-primary, var(--mantine-primary-color-filled)) 10%, transparent)',
+      fg: 'var(--gds-text-body)',
+      borderColor: 'var(--gds-vibe-primary, var(--mantine-primary-color-filled))',
+      borderWidth: merged.controlStrokeWidth === '0px' ? '2px' : merged.controlStrokeWidth,
+    },
+    pill: { ...unset, radius: '999px' },
+    block: { ...unset, radius: '0px', width: '100%' },
+  };
 
   return {
     '--gds-stroke-width': merged.strokeWidth,
     '--gds-stroke-width-control': merged.controlStrokeWidth,
     '--gds-stroke-style': style,
+    '--gds-stroke-style-control': controlStyle,
+    '--gds-stroke-width-divider': merged.dividerStrokeWidth,
+    '--gds-stroke-style-divider': dividerStyle,
     '--gds-surface-stripe-block-start': stripe === 'block-start' ? merged.accentStripeWidth : '0px',
     '--gds-surface-stripe-inline-start': stripe === 'inline-start' ? merged.accentStripeWidth : '0px',
     '--gds-surface-header-fill': header === 'band' ? 'color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)' : 'transparent',
     '--gds-surface-header-rule-width': header === 'plain' ? '0px' : merged.strokeWidth,
+    // A header that is not a Card.Section takes the card's inline padding and this block inset,
+    // so a band or rule spans the card edge to edge.
+    '--gds-surface-header-inset': header === 'plain' ? '0px' : 'var(--gds-space-stack-gap-tight)',
+    '--gds-surface-header-bleed': header === 'plain' ? '0' : '1',
     '--gds-disclosure-edge-width': disclosure === 'rule' ? '0px' : merged.strokeWidth,
     '--gds-disclosure-rule-width': merged.strokeWidth,
-    '--gds-disclosure-joined-edge-width': disclosure === 'separated' ? merged.strokeWidth : '0px',
-    '--gds-disclosure-gap': disclosure === 'separated' ? 'var(--gds-space-stack-gap-tight)' : '0px',
-    '--gds-disclosure-radius': disclosure === 'separated' ? 'var(--gds-radius-card)' : '0px',
+    '--gds-disclosure-joined-edge-width': framed ? merged.strokeWidth : '0px',
+    '--gds-disclosure-gap': framed ? 'var(--gds-space-stack-gap-tight)' : '0px',
+    '--gds-disclosure-radius': disclosure === 'separated'
+      ? 'var(--gds-radius-card)'
+      : disclosure === 'pill' ? 'calc(var(--gds-control-height-md) / 2)' : '0px',
+    '--gds-primary-action-bg': actionTokens[action].bg,
+    '--gds-primary-action-hover': actionTokens[action].hover,
+    '--gds-primary-action-fg': actionTokens[action].fg,
+    '--gds-primary-action-border-color': actionTokens[action].borderColor,
+    '--gds-primary-action-border-width': actionTokens[action].borderWidth,
+    '--gds-primary-action-radius': actionTokens[action].radius,
+    '--gds-primary-action-width': actionTokens[action].width,
   };
 }
 

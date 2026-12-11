@@ -76,7 +76,14 @@ if (existsSync(btPath)) {
   // shipped CSS rule or component style, which is what makes it reachable at all.
   const referenced = new Set([...css.matchAll(/var\(\s*(--gds-[a-zA-Z0-9-]+)/g)].map((m) => m[1]));
   const tsReferenced = new Set([...tsBlob.matchAll(/var\(\s*(--gds-[a-zA-Z0-9-]+)/g)].map((m) => m[1]));
-  renderedTokens = new Set([...referenced, ...tsReferenced]);
+  // `gdsAxisScale('<family>')` in theme.ts builds `var(--gds-<family>-<step>)` for each Mantine
+  // scale step, so those references exist only once the helper is expanded.
+  const themeSrc = readFileSync(join(ROOT, 'packages/gds-theme/src/theme.ts'), 'utf8');
+  const scaleSteps = [...(themeSrc.match(/GDS_MANTINE_SCALE_STEPS = \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([a-z0-9]+)'/g)].map((m) => m[1]);
+  if (scaleSteps.length === 0) throw new Error('forward-trace: GDS_MANTINE_SCALE_STEPS not found in theme.ts');
+  const scaleReferenced = [...tsBlob.matchAll(/gdsAxisScale\('([a-z-]+)'\)/g)]
+    .flatMap((m) => scaleSteps.map((step) => `--gds-${m[1]}-${step}`));
+  renderedTokens = new Set([...referenced, ...tsReferenced, ...scaleReferenced]);
 }
 
 // ── 3. Evaluate the five obligations ────────────────────────────────────────

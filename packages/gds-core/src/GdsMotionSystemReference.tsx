@@ -60,7 +60,7 @@ export function GdsMotionSystemReference() {
               data-gds-motion
               data-gds-motion-specimen={preset.id}
               style={{
-                padding: 'var(--gds-space-sm)',
+                padding: 'var(--gds-space-panel-padding-tight)',
                 borderRadius: 'var(--gds-radius-panel)',
                 border: '1px solid var(--gds-border-card)',
                 background: 'var(--gds-bg-card)',

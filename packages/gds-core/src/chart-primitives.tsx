@@ -190,7 +190,7 @@ function Heatmap({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: Gds
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(56px, 1fr))',
-        gap: 'var(--mantine-spacing-xs)',
+        gap: 'var(--gds-space-grid-gap-xtight)',
       }}
     >
       {data.map((item) => (

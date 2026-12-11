@@ -59,6 +59,17 @@ deliberately, never grows by accident.
 
 The preset runtime sets `--gds-vibe-card` on `<html>` only for a preset and scheme whose declared surface is opaque (#865). The `.gds-card`/`.gds-paper` rules, the dark `Popover` dropdown and the Mantine `Card` root read `var(--gds-vibe-card, <previous paint>)`, so a preset gets a flat card from data with no preset-id selector. It is reset inside `data-gds-owned-contrast` and `data-gds-local-contrast` surfaces and set to `Canvas` under forced colours. Switching to a preset without an opaque surface removes it.
 
+## Markers a component sets
+
+A component marks an element so the theme's treatment reaches it, and sets no paint of its own:
+
+| Marker | Effect |
+| --- | --- |
+| `data-gds-card-header` | The theme's card header treatment (`cardHeader`): no treatment, a rule or a tinted band |
+| `data-gds-text-role="label"` or `"overline"` | The theme's label or overline text treatment |
+| `data-gds-action-role="primary"` on a `Button` | The theme's primary action style (`primaryAction`) |
+| `data-gds-primary-action-slot` on any element | The same style on every `Button` inside it; composites with a primary action slot (`CtaButtonGroup`, `ProductCard`, `PublicProductCard`, `PublicFoodCard`, `ListingCard`, `FilterDrawer`, `GdsMapPinPreviewCard`, `PageHeader`, `WorkspaceHeader`, `ContentOpsActionBar`) set it |
+
 ## Identity tokens the hooks read
 
 A preset's typography, layout and surface axes emit these variables; `resolveGdsAxisTokens` is the
@@ -71,6 +82,32 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-font-family-body` | Used for body text face of every component |
 | `--gds-font-family-display` | Used for heading face read by `Title` |
 | `--gds-font-family-mono` | Used for code and numeric face read by `Code` |
+| `--gds-heading-h1-size` | Used for the font size that `Title order={1}` and `h1` render; the theme's heading scale sets it |
+| `--gds-heading-h1-line-height` | Used for the line height that `Title order={1}` and `h1` render; the theme's heading scale sets it |
+| `--gds-heading-h1-weight` | Used for the font weight that `Title order={1}` and `h1` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h2-size` | Used for the font size that `Title order={2}` and `h2` render; the theme's heading scale sets it |
+| `--gds-heading-h2-line-height` | Used for the line height that `Title order={2}` and `h2` render; the theme's heading scale sets it |
+| `--gds-heading-h2-weight` | Used for the font weight that `Title order={2}` and `h2` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h3-size` | Used for the font size that `Title order={3}` and `h3` render; the theme's heading scale sets it |
+| `--gds-heading-h3-line-height` | Used for the line height that `Title order={3}` and `h3` render; the theme's heading scale sets it |
+| `--gds-heading-h3-weight` | Used for the font weight that `Title order={3}` and `h3` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h4-size` | Used for the font size that `Title order={4}` and `h4` render; the theme's heading scale sets it |
+| `--gds-heading-h4-line-height` | Used for the line height that `Title order={4}` and `h4` render; the theme's heading scale sets it |
+| `--gds-heading-h4-weight` | Used for the font weight that `Title order={4}` and `h4` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h5-size` | Used for the font size that `Title order={5}` and `h5` render; the theme's heading scale sets it |
+| `--gds-heading-h5-line-height` | Used for the line height that `Title order={5}` and `h5` render; the theme's heading scale sets it |
+| `--gds-heading-h5-weight` | Used for the font weight that `Title order={5}` and `h5` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h6-size` | Used for the font size that `Title order={6}` and `h6` render; the theme's heading scale sets it |
+| `--gds-heading-h6-line-height` | Used for the line height that `Title order={6}` and `h6` render; the theme's heading scale sets it |
+| `--gds-heading-h6-weight` | Used for the font weight that `Title order={6}` and `h6` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-line-height-xs` | Used for the line height that text renders at the `xs` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-sm` | Used for the line height that text renders at the `sm` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-md` | Used for the line height that text renders at the `md` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-lg` | Used for the line height that text renders at the `lg` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-xl` | Used for the line height that text renders at the `xl` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-2xl` | Used for the line height that text renders at the `2xl` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-3xl` | Used for the line height that text renders at the `3xl` size step; the theme's `lineHeights` sets it |
+| `--gds-line-height-4xl` | Used for the line height that text renders at the `4xl` size step; the theme's `lineHeights` sets it |
 | `--gds-type-heading-transform` | Used for letter casing applied to `Title` |
 | `--gds-type-heading-tracking` | Used for letter spacing applied to `Title` |
 | `--gds-type-heading-weight` | Used for font weight applied to `Title` when a theme declares one |
@@ -81,7 +118,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-type-label-style` | Used for italic slant applied to input labels and accordion controls |
 | `--gds-type-button-transform` | Used for letter casing applied to the `Button` label |
 | `--gds-type-button-tracking` | Used for letter spacing applied to the `Button` label |
-| `--gds-type-button-weight` | Used for font weight applied to the `Button` label |
+| `--gds-type-button-weight` | Used for font weight applied to `Button` |
 | `--gds-type-button-style` | Used for italic slant applied to the `Button` label |
 | `--gds-type-overline-transform` | Used for letter casing applied to `data-gds-text-role="overline"` captions |
 | `--gds-type-overline-tracking` | Used for letter spacing applied to overline captions |
@@ -91,11 +128,23 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-reading-max-width` | Used for maximum line length of the `ArticleShell` reading column |
 | `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |
 | `--gds-stroke-width-control` | Used for border width of `Button` |
-| `--gds-stroke-style` | Used for border style (solid, dashed or dotted) of the same surfaces as `--gds-stroke-width` |
+| `--gds-stroke-style` | Used for border style (solid, dashed or dotted) of the same surfaces as `--gds-stroke-width`, and of a contained `Accordion` |
+| `--gds-stroke-style-control` | Used for border style of `Button` |
+| `--gds-stroke-width-divider` | Used for thickness of `Divider` |
+| `--gds-stroke-style-divider` | Used for line style of `Divider` |
 | `--gds-surface-stripe-block-start` | Used for height of the accent stripe along the top edge of a `Card` |
 | `--gds-surface-stripe-inline-start` | Used for width of the accent stripe along the start edge of a `Card` |
 | `--gds-surface-header-fill` | Used for background of a `data-gds-card-header` section |
 | `--gds-surface-header-rule-width` | Used for stroke under a `data-gds-card-header` section |
+| `--gds-surface-header-inset` | Used for block padding of a `data-gds-card-header` element that is not a `Card.Section` |
+| `--gds-surface-header-bleed` | Used for whether that element spans the card edge to edge (`1`) or not (`0`) |
+| `--gds-primary-action-bg` | Used for the fill of a filled primary action |
+| `--gds-primary-action-hover` | Used for the hover fill of a filled primary action |
+| `--gds-primary-action-fg` | Used for the label colour of a filled primary action |
+| `--gds-primary-action-border-color` | Used for the stroke colour of a filled primary action |
+| `--gds-primary-action-border-width` | Used for the stroke width of a filled primary action |
+| `--gds-primary-action-radius` | Used for the corner radius of a primary action |
+| `--gds-primary-action-width` | Used for the inline size of a primary action |
 | `--gds-disclosure-edge-width` | Used for outer border of a boxed or separated `Accordion` item |
 | `--gds-disclosure-rule-width` | Used for rule under each `Accordion` item |
 | `--gds-disclosure-joined-edge-width` | Used for top border of an `Accordion` item that follows another |

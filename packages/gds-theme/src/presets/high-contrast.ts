@@ -1,6 +1,6 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
-import { GDS_DEFAULT_SHAPE_AXIS } from '../axes';
+import { GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
 
 // Accessibility lane (#453): a maximal-contrast, flat, undecorated preset built
 // on the `high-contrast` VibeTheme tokens. `primaryColor: 'dark'` + autoContrast
@@ -23,13 +23,12 @@ const highContrastMantineOverride: MantineThemeOverride = {
     },
     Card: {
       defaultProps: { withBorder: true, shadow: undefined },
-      styles: { root: { color: 'var(--gds-vibe-text)', background: 'var(--gds-vibe-surface)', borderColor: 'var(--gds-vibe-border)', borderWidth: 2 } },
+      styles: { root: { color: 'var(--gds-vibe-text)', background: 'var(--gds-vibe-surface)', borderColor: 'var(--gds-vibe-border)' } },
     },
     Paper: {
       defaultProps: { withBorder: true, shadow: undefined },
-      styles: { root: { color: 'var(--gds-vibe-text)', background: 'var(--gds-vibe-surface)', borderColor: 'var(--gds-vibe-border)', borderWidth: 2 } },
+      styles: { root: { color: 'var(--gds-vibe-text)', background: 'var(--gds-vibe-surface)', borderColor: 'var(--gds-vibe-border)' } },
     },
-    Button: { defaultProps: { fw: 700 } },
   },
 };
 
@@ -52,7 +51,11 @@ export default defineGdsThemePreset({
     id: 'high-contrast',
     label: 'High contrast',
     // Modals on `sm`, matching the preset's Mantine `defaultRadius: 'sm'`.
-    axes: { shape: { scale: GDS_DEFAULT_SHAPE_AXIS.scale, roles: { modal: 'sm' } } },
+    axes: {
+      shape: { scale: GDS_DEFAULT_SHAPE_AXIS.scale, roles: { modal: 'sm' } },
+      type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, treatments: { button: { weight: 'bold' } } },
+      surface: { strokeWidth: '2px' },
+    },
     primary: '#0b3d91',
     accent: '#7a1fa2',
     glow: 'rgba(0, 0, 0, 0.25)',

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Breadcrumbs, Group, Stack, Text } from '@mantine/core';
+import { Box, Breadcrumbs, Group, Stack, Text } from '@mantine/core';
 import { GdsPageTitle } from '@sovereignsquad/gds-core';
 
 /** Props for {@link WorkspaceHeader}. */
@@ -49,7 +49,7 @@ export function WorkspaceHeader({
         </Stack>
         <Group gap="inline-gap-tight">
           {secondaryActions}
-          {primaryAction}
+          {primaryAction ? <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box> : null}
         </Group>
       </Group>
     </Stack>

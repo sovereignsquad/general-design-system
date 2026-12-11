@@ -2854,7 +2854,7 @@ describe('@sovereignsquad/gds-core', () => {
       minHeight: '240px',
       display: 'flex',
       flexDirection: 'column',
-      gap: 'var(--mantine-spacing-lg)',
+      gap: 'var(--gds-space-stack-gap-loose)',
     });
     expect(resolveSurfacePresentationStyles({
       presentation: 'fill',
@@ -2866,7 +2866,7 @@ describe('@sovereignsquad/gds-core', () => {
       display: 'flex',
       flex: 1,
       flexDirection: 'column',
-      gap: 'var(--mantine-spacing-lg)',
+      gap: 'var(--gds-space-stack-gap-loose)',
       alignItems: 'flex-start',
       justifyContent: 'center',
     });
@@ -2879,7 +2879,7 @@ describe('@sovereignsquad/gds-core', () => {
       minHeight: '180px',
       display: 'flex',
       flexDirection: 'column',
-      gap: 'var(--mantine-spacing-lg)',
+      gap: 'var(--gds-space-stack-gap-loose)',
       alignItems: 'center',
       justifyContent: 'center',
     });

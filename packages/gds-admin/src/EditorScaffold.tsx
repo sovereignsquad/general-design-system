@@ -37,7 +37,7 @@ export function EditorScaffold({
     <Stack gap="stack-gap-loose">
       {header}
       {context}
-      <Grid style={{ gap: 'var(--mantine-spacing-lg)', alignItems: 'start' }}>
+      <Grid style={{ gap: 'var(--gds-space-grid-gap-loose)', alignItems: 'start' }}>
         <Grid.Col span={{ base: 12, md: preview ? 7 : 8 }}>
           {form}
         </Grid.Col>

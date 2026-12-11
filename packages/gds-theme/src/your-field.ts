@@ -188,11 +188,6 @@ export const yourFieldThemePreset: MantineThemeOverride = {
     yourField: YOUR_FIELD_ROLES,
   },
   components: {
-    Button: {
-      defaultProps: {
-        fw: 600,
-      },
-    },
     Card: {
       defaultProps: {
         withBorder: true,

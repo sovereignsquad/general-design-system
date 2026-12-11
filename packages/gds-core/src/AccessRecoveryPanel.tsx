@@ -165,6 +165,7 @@ function ActionGroup({
           disabled={actionConfig.disabled}
           color={actionConfig.color}
           variant={actionConfig.variant ?? (index === 0 ? 'filled' : 'default')}
+          data-gds-action-role={index === 0 ? 'primary' : undefined}
         />
       ))}
     </Group>

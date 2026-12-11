@@ -185,7 +185,7 @@ export function GdsTreeView({
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 'var(--gds-space-xs)',
+            gap: 'var(--gds-space-inline-gap-xtight)',
             minHeight: 'var(--gds-control-height-sm)',
             paddingInlineStart: `calc(var(--gds-space-xs) + ${level - 1} * var(--gds-space-md))`,
             paddingInlineEnd: 'var(--gds-space-xs)',

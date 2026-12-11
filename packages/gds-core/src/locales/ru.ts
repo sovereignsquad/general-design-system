@@ -488,6 +488,7 @@ export const ru = {
   'gds.themeGeometry.group.space': "Интервалы",
   'gds.themeGeometry.group.control': "Размер элементов управления",
   'gds.themeGeometry.group.type': "Типография",
+  'gds.themeGeometry.group.surface': "Поверхность",
   'gds.themeGeometry.intro': "Каждая строка отображает компонент выбранной темы и измеряет его размер, указанный в теме. Строка, помеченная как несоответствующая, показывает размер, указанный темой, но игнорируемый компонентом.",
   'gds.themeGeometry.summary': "{n} из {m} измеренных размеров не соответствуют настройкам темы.",
   'gds.themeGeometry.column.check': "Измерение",

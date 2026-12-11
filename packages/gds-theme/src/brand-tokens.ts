@@ -659,11 +659,6 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
     fontFamily: `${fonts.body}, system-ui, sans-serif`,
     headings: {
       fontFamily: `${fonts.display}, Georgia, serif`,
-      sizes: {
-        h1: { fontSize: '2.375rem', fontWeight: '800', lineHeight: '1.12' },
-        h2: { fontSize: '1.75rem', fontWeight: '700', lineHeight: '1.2' },
-        h3: { fontSize: '1.25rem', fontWeight: '700', lineHeight: '1.25' },
-      },
     },
     // `primaryColor` stays navy for chrome (nav, headings, inverse surfaces);
     // `Button.defaultProps.color` below points at the action ramp instead, so CTAs read
@@ -686,7 +681,6 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
           color: 'classUsaAction',
           // The button role of the lane's shape axis (the `sm` controls tier).
           radius: 'var(--gds-radius-button)',
-          fw: 700,
         },
       },
       Card: {
@@ -814,11 +808,6 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
     fontFamily: `${fonts.body}, system-ui, sans-serif`,
     headings: {
       fontFamily: `${fonts.display}, Georgia, serif`,
-      sizes: {
-        h1: { fontSize: '2.375rem', fontWeight: '800', lineHeight: '1.12' },
-        h2: { fontSize: '1.75rem', fontWeight: '700', lineHeight: '1.2' },
-        h3: { fontSize: '1.25rem', fontWeight: '700', lineHeight: '1.25' },
-      },
     },
     primaryColor: 'goldAthleteCharcoal',
     colors: {
@@ -835,7 +824,6 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
       Button: {
         defaultProps: {
           radius: 'var(--gds-radius-button)',
-          fw: 700,
         },
       },
       Card: {

@@ -92,7 +92,7 @@ export function PageHeader({
         {(secondaryActions || primaryAction || overflowActions.length) && (
           <Group wrap="wrap" justify="flex-end">
             {secondaryActions}
-            {primaryAction}
+            {primaryAction ? <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box> : null}
             {overflowActions.length ? (
               <Menu shadow="md" width={220} withinPortal>
                 <Menu.Target>

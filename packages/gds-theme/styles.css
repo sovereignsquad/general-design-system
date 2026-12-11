@@ -281,13 +281,15 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-reading-max-width: 760px;
   --gds-font-size-2xs: calc(1rem * 0.7023);
   --gds-font-size-xs: calc(0.75rem * var(--mantine-scale));
+  --gds-line-height-xs: 1.4;
   --gds-font-size-sm: calc(0.875rem * var(--mantine-scale));
+  --gds-line-height-sm: 1.45;
   --gds-font-size-md: calc(1rem * var(--mantine-scale));
   --gds-line-height-md: 1.55;
   --gds-font-size-lg: calc(1.125rem * var(--mantine-scale));
-  --gds-line-height-lg: 1.45;
+  --gds-line-height-lg: 1.6;
   --gds-font-size-xl: calc(1.25rem * var(--mantine-scale));
-  --gds-line-height-xl: 1.35;
+  --gds-line-height-xl: 1.65;
   --gds-font-size-2xl: calc(1rem * 1.4238);
   --gds-line-height-2xl: 1.25;
   --gds-font-size-3xl: calc(1rem * 1.6018);
@@ -304,6 +306,24 @@ html[data-mantine-color-scheme='dark'] {
   --gds-font-family-body: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gds-font-family-display: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", monospace;
+  --gds-heading-h1-size: calc(2.5rem * var(--mantine-scale));
+  --gds-heading-h1-line-height: 1.3;
+  --gds-heading-h1-weight: 800;
+  --gds-heading-h2-size: calc(1.75rem * var(--mantine-scale));
+  --gds-heading-h2-line-height: 1.35;
+  --gds-heading-h2-weight: 700;
+  --gds-heading-h3-size: calc(1.25rem * var(--mantine-scale));
+  --gds-heading-h3-line-height: 1.4;
+  --gds-heading-h3-weight: 600;
+  --gds-heading-h4-size: calc(1.125rem * var(--mantine-scale));
+  --gds-heading-h4-line-height: 1.45;
+  --gds-heading-h4-weight: 700;
+  --gds-heading-h5-size: calc(1rem * var(--mantine-scale));
+  --gds-heading-h5-line-height: 1.5;
+  --gds-heading-h5-weight: 700;
+  --gds-heading-h6-size: calc(0.875rem * var(--mantine-scale));
+  --gds-heading-h6-line-height: 1.5;
+  --gds-heading-h6-weight: 700;
   --gds-type-heading-transform: none;
   --gds-type-heading-tracking: normal;
   --gds-type-heading-weight: initial;
@@ -351,15 +371,27 @@ html[data-mantine-color-scheme='dark'] {
   --gds-stroke-width: 1px;
   --gds-stroke-width-control: 1px;
   --gds-stroke-style: solid;
+  --gds-stroke-style-control: solid;
+  --gds-stroke-width-divider: 1px;
+  --gds-stroke-style-divider: solid;
   --gds-surface-stripe-block-start: 0px;
   --gds-surface-stripe-inline-start: 0px;
   --gds-surface-header-fill: transparent;
   --gds-surface-header-rule-width: 0px;
+  --gds-surface-header-inset: 0px;
+  --gds-surface-header-bleed: 0;
   --gds-disclosure-edge-width: 0px;
   --gds-disclosure-rule-width: 1px;
   --gds-disclosure-joined-edge-width: 0px;
   --gds-disclosure-gap: 0px;
   --gds-disclosure-radius: 0px;
+  --gds-primary-action-bg: initial;
+  --gds-primary-action-hover: initial;
+  --gds-primary-action-fg: initial;
+  --gds-primary-action-border-color: initial;
+  --gds-primary-action-border-width: initial;
+  --gds-primary-action-radius: initial;
+  --gds-primary-action-width: initial;
   --gds-accent-plum-base: #7c3a6e;
   --gds-accent-plum-deep: #612d56;
   --gds-accent-plum-deeper: #47213f;
@@ -452,6 +484,36 @@ html[data-mantine-color-scheme='dark'] {
 }
 .mantine-Button-root {
   border-width: var(--gds-stroke-width-control, 1px);
+  border-style: var(--gds-stroke-style-control, solid);
+}
+.mantine-Divider-root.mantine-Divider-root {
+  --divider-size: var(--gds-stroke-width-divider, 1px);
+  --divider-border-style: var(--gds-stroke-style-divider, solid);
+}
+/* Hand-drawn strokes: a sketch theme sets [data-gds-sketch]; the top-left corner keeps the declared radius. */
+[data-gds-sketch] .gds-card[data-with-border], [data-gds-sketch] .gds-paper[data-with-border] {
+  border-radius:
+    var(--paper-radius) calc(var(--paper-radius) + 9px) calc(var(--paper-radius) + 3px) calc(var(--paper-radius) + 12px)
+    / calc(var(--paper-radius) + 5px) calc(var(--paper-radius) + 2px) calc(var(--paper-radius) + 10px) calc(var(--paper-radius) + 4px);
+}
+[data-gds-sketch] .mantine-Input-input[data-variant='default'] {
+  border-radius:
+    var(--input-radius) calc(var(--input-radius) + 6px) calc(var(--input-radius) + 2px) calc(var(--input-radius) + 8px)
+    / calc(var(--input-radius) + 3px) calc(var(--input-radius) + 1px) calc(var(--input-radius) + 7px) calc(var(--input-radius) + 2px);
+}
+[data-gds-sketch] .mantine-Button-root:not([data-block]):where(:only-child, :not(.mantine-ButtonGroup-group > *)) {
+  border-radius:
+    var(--button-radius, var(--mantine-radius-default)) calc(var(--button-radius, var(--mantine-radius-default)) + 7px)
+    calc(var(--button-radius, var(--mantine-radius-default)) + 2px) calc(var(--button-radius, var(--mantine-radius-default)) + 9px)
+    / calc(var(--button-radius, var(--mantine-radius-default)) + 3px) calc(var(--button-radius, var(--mantine-radius-default)) + 1px)
+    calc(var(--button-radius, var(--mantine-radius-default)) + 6px) calc(var(--button-radius, var(--mantine-radius-default)) + 2px);
+}
+/* Primary action shape. A token left at `initial` falls back to the button's own value. */
+:is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root) {
+  border-radius: var(--gds-primary-action-radius, var(--button-radius, var(--mantine-radius-default)));
+}
+:is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):not([data-block]) {
+  inline-size: var(--gds-primary-action-width, auto);
 }
 .gds-card::before, .gds-card::after {
   content: '';
@@ -474,6 +536,11 @@ html[data-mantine-color-scheme='dark'] {
   background: var(--gds-surface-header-fill, transparent);
   border-block-end: var(--gds-surface-header-rule-width, 0px) var(--gds-stroke-style, solid) var(--gds-border-card, var(--mantine-color-default-border));
 }
+.gds-card [data-gds-card-header]:not(.mantine-Card-section) {
+  margin-inline: calc(var(--card-padding, 0px) * -1 * var(--gds-surface-header-bleed, 0));
+  padding-inline: calc(var(--card-padding, 0px) * var(--gds-surface-header-bleed, 0));
+  padding-block: var(--gds-surface-header-inset, 0px);
+}
 .mantine-Accordion-root[data-variant='default'] .mantine-Accordion-item {
   border-width: var(--gds-disclosure-edge-width, 0px) var(--gds-disclosure-edge-width, 0px) var(--gds-disclosure-rule-width, 1px);
   border-style: var(--gds-stroke-style, solid);
@@ -483,6 +550,14 @@ html[data-mantine-color-scheme='dark'] {
 .mantine-Accordion-root[data-variant='default'] .mantine-Accordion-item + .mantine-Accordion-item {
   margin-block-start: var(--gds-disclosure-gap, 0px);
   border-block-start-width: var(--gds-disclosure-joined-edge-width, 0px);
+}
+/* A contained disclosure is one box; it takes the theme's surface stroke. */
+.mantine-Accordion-root[data-variant='contained'] .mantine-Accordion-item {
+  border-width: var(--gds-stroke-width, 1px);
+  border-style: var(--gds-stroke-style, solid);
+}
+.mantine-Accordion-root[data-variant='contained'] .mantine-Accordion-item + .mantine-Accordion-item {
+  border-block-start-width: 0px;
 }
 
 /* gds:badge-defaults:start — generated by scripts/generate-axis-css.mjs, do not edit by hand */
@@ -782,6 +857,20 @@ html[data-gds-theme-preset] .mantine-Button-root[data-variant='outline']:not([st
   --button-bd: 1px solid var(--gds-action-outline);
 }
 
+/* Primary action colour, on filled primary buttons only. A token left at `initial` falls back to
+   the preset's filled button above. */
+html[data-gds-theme-preset] :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):is(:not([data-variant]), [data-variant='filled']):not([style*='--button-bg: var(--mantine-color-red']):not([data-gds-brand-button]):where(:not([data-gds-fixed-tone])) {
+  background: var(--gds-primary-action-bg, var(--gds-vibe-primary));
+  border-color: var(--gds-primary-action-border-color, var(--gds-vibe-primary));
+  border-width: var(--gds-primary-action-border-width, var(--gds-stroke-width-control, 1px));
+  color: var(--gds-primary-action-fg, var(--gds-action-fill-fg, var(--mantine-color-white)));
+}
+@media (hover: hover) {
+  html[data-gds-theme-preset] :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):is(:not([data-variant]), [data-variant='filled']):not([style*='--button-bg: var(--mantine-color-red']):not([data-gds-brand-button]):not([data-disabled], :disabled):where(:not([data-gds-fixed-tone])):hover {
+    background: var(--gds-primary-action-hover, var(--gds-vibe-primary));
+  }
+}
+
 /*
  * Filled red buttons (destructive actions) keep the red fill instead of the
  * preset primary, so a destructive action never looks like a primary one.
@@ -914,7 +1003,9 @@ html[data-mantine-color-scheme='light'][data-gds-theme-preset='harbor'] .mantine
 html[data-mantine-color-scheme='light'][data-gds-theme-preset='ochre'] .mantine-Button-root:is(:not([data-variant]), [data-variant='filled']):not([style*='--button-bg: var(--mantine-color-red']):not([data-gds-brand-button='outline-accent']):not([data-gds-brand-button='gradient']):where(:not([data-gds-fixed-tone])) {
   /* outline-accent/gradient excluded (issue 700): this decorative trim border would fight
      outline-accent's own accent stroke and gradient's borderless fill. */
-  border: 2px solid var(--gds-vibe-accent) !important;
+  border-width: var(--gds-stroke-width-control, 2px) !important;
+  border-style: var(--gds-stroke-style-control, solid) !important;
+  border-color: var(--gds-vibe-accent) !important;
 }
 
 /*
@@ -941,7 +1032,9 @@ html[data-mantine-color-scheme='light'][data-gds-theme-preset='harbor'] .mantine
 html[data-mantine-color-scheme='light'][data-gds-theme-preset='ochre'] .mantine-Button-root[data-variant='default']:where(:not([data-gds-fixed-tone])) {
   color: var(--gds-vibe-primary) !important;
   background: var(--gds-vibe-canvas) !important;
-  border: 2px solid var(--gds-vibe-primary) !important;
+  border-width: var(--gds-stroke-width-control, 2px) !important;
+  border-style: var(--gds-stroke-style-control, solid) !important;
+  border-color: var(--gds-vibe-primary) !important;
 }
 
 /*

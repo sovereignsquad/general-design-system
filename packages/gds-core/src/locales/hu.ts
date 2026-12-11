@@ -488,6 +488,7 @@ export const hu = {
   'gds.themeGeometry.group.space': "Térköz",
   'gds.themeGeometry.group.control': "Vezérlők mérete",
   'gds.themeGeometry.group.type': "Tipográfia",
+  'gds.themeGeometry.group.surface': "Felület",
   'gds.themeGeometry.intro': "Minden sor kirajzol egy összetevőt a kiválasztott témában, és összeméri azt a téma által megadott mérettel. A nem egyezőként megjelölt sor azt a méretet mutatja, amelyet a téma meghatároz, de az összetevő figyelmen kívül hagy.",
   'gds.themeGeometry.summary': "{n}/{m} mért méret nem egyezik a témabeállításokkal.",
   'gds.themeGeometry.column.check': "Mérés",

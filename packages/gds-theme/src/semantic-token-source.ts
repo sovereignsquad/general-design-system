@@ -364,7 +364,17 @@ export const GDS_OCHRE_AXES: GdsThemeAxes = {
   shape: GDS_GOLD_ATHLETE_SHAPE_AXIS,
   density: GDS_BRAND_LANE_DENSITY_AXIS,
   // Bogart and Garet are licensed faces a consumer installs; the preset renders their open fallbacks.
-  type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'archivo', body: 'inter', mono: 'inter' } },
+  type: {
+    ...GDS_DEFAULT_TYPOGRAPHY_AXIS,
+    lanes: { display: 'archivo', body: 'inter', mono: 'inter' },
+    headings: {
+      h1: { size: '2.375rem', lineHeight: 1.12, weight: 800 },
+      h2: { size: '1.75rem', lineHeight: 1.2, weight: 700 },
+      h3: { size: '1.25rem', lineHeight: 1.25, weight: 700 },
+    },
+    treatments: { button: { weight: 'bold' } },
+  },
+  surface: { controlStrokeWidth: '2px' },
 };
 
 /** Complete `--gds-*` variable set for the Harbor lane. */

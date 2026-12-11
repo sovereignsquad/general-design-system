@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement } from 'react';
-import { AspectRatio, Badge, Card, Group, Skeleton, Stack, Text } from '@mantine/core';
+import { AspectRatio, Badge, Box, Card, Group, Skeleton, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -223,7 +223,7 @@ export function PublicFoodCard({
               </Text>
             ) : null}
           </Stack>
-          {resolvedPrimaryAction}
+          <Box component="span" display="contents" data-gds-primary-action-slot="">{resolvedPrimaryAction}</Box>
         </Group>
 
         {(pickupNote || freshnessNote || metadata.length > 0) ? (

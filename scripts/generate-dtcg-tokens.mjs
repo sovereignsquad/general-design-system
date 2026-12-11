@@ -26,6 +26,8 @@ const CSS_KEYWORD_TYPE = `${GDS_EXT}.cssKeyword`;
 // GDS publishes the raw box-shadow CSS string rather than DTCG's structured shadow object,
 // since the string supports multi-layer shadows the structured form cannot express.
 const CSS_SHADOW_TYPE = `${GDS_EXT}.cssShadow`;
+// A percentage (`100%`) is relative to its containing block; DTCG dimensions are px/rem only.
+const CSS_PERCENTAGE_TYPE = `${GDS_EXT}.cssPercentage`;
 
 /**
  * DTCG type for a value, or a thrown error.
@@ -39,6 +41,7 @@ function inferDtcgType(id, value) {
   if (/^0$/.test(v)) return 'dimension';
   if (/^-?[\d.]+(px|rem|em)$/.test(v)) return 'dimension';
   if (/^-?[\d.]+m?s$/.test(v)) return 'duration';
+  if (/^-?[\d.]+%$/.test(v)) return CSS_PERCENTAGE_TYPE;
   if (/^(cubic-bezier\([^)]*\)|linear|ease|ease-in|ease-out|ease-in-out|steps\([^)]*\))$/.test(v)) return 'cubicBezier';
   if (/gradient\(/.test(v)) return CSS_GRADIENT_TYPE;
   if (/^env\(/.test(v)) return CSS_ENV_TYPE;
@@ -186,6 +189,7 @@ function buildDtcgDocument() {
         cssComputedType: CSS_COMPUTED_TYPE,
         cssKeywordType: CSS_KEYWORD_TYPE,
         cssShadowType: CSS_SHADOW_TYPE,
+        cssPercentageType: CSS_PERCENTAGE_TYPE,
         note: 'Regenerated and drift-checked in CI (verify:tokens-dtcg). The code tokens remain the single source of truth.',
       },
     },

@@ -114,7 +114,7 @@ export function GdsThreadList({
                 style={{
                   display: 'block',
                   inlineSize: '100%',
-                  padding: 'var(--gds-space-xs) var(--gds-space-sm)',
+                  padding: 'var(--gds-space-list-item-padding) var(--gds-space-panel-padding-tight)',
                   borderRadius: 'var(--gds-radius-sm)',
                   background: isSelected ? 'var(--gds-nav-active-bg)' : undefined,
                   color: isSelected ? 'var(--gds-nav-active-fg)' : undefined,

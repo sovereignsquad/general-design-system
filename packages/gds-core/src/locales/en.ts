@@ -439,6 +439,7 @@ export const en = {
   'gds.themeGeometry.group.space': "Spacing",
   'gds.themeGeometry.group.control': "Control size",
   'gds.themeGeometry.group.type': "Typography",
+  'gds.themeGeometry.group.surface': "Surface",
   'gds.themeGeometry.intro': "Each row draws a component in the selected theme and measures it against the size that the theme specifies. A row marked as not matching shows a size that the theme specifies but the component ignores.",
   'gds.themeGeometry.summary': "{n} of {m} measured sizes do not match the theme settings.",
   'gds.themeGeometry.column.check': "Measurement",

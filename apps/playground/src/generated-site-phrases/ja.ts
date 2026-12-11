@@ -2186,7 +2186,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Support is best effort, through GitHub issues or email. There is no service-level agreement and no guaranteed response time.": "サポートは、GitHub の問題または電子メールによるベストエフォート型です。サービス レベル アグリーメントはなく、応答時間の保証もありません。",
   "Supported range": "サポート範囲",
   "Supported versions": "サポートされているバージョン",
-  "Surface": "表面",
+  "Surface": "サーフェス",
   "Surface Presentation": "表面のプレゼンテーション",
   "Surface side rails show indexes and adjacent references.": "表面のサイド レールにはインデックスと隣接する参照が表示されます。",
   "Switch presets, color scheme, and brand color live. What you pick here is the same token contract your app ships.": "プリセット、配色、ブランドカラーをライブで切り替えます。ここで選択するのは、アプリが出荷するものと同じトークン コントラクトです。",

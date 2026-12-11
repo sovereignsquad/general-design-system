@@ -83,7 +83,7 @@ function InlineMobileNavigation({
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
-          gap: 'var(--gds-space-xs)',
+          gap: 'var(--gds-space-inline-gap-xtight)',
         }}
       >
         <Burger opened={false} aria-hidden />

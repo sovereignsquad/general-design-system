@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 416,
+  "tokenUniverse": 448,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2080,
+  "cellsEvaluated": 2240,
   "obligationsSatisfied": {
-    "listed": 413,
-    "demoed": 311,
-    "explained": 161,
-    "variationsShown": 408,
-    "useCase": 64
+    "listed": 445,
+    "demoed": 347,
+    "explained": 199,
+    "variationsShown": 440,
+    "useCase": 102
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 59,
-  "tokensWithGaps": 357,
+  "tokensSatisfyingAll": 94,
+  "tokensWithGaps": 354,
   "gapsClassified": 8,
   "classificationsExpiredOrStale": [
     "--gds-text-on-support"
@@ -118,23 +118,6 @@
       ]
     },
     {
-      "token": "--gds-radius-xl",
-      "role": "radius-xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-radius-surface",
       "role": "radius-surface",
       "declaredIn": [
@@ -203,76 +186,8 @@
       ]
     },
     {
-      "token": "--gds-line-height-md",
-      "role": "line-height-md",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-line-height-lg",
-      "role": "line-height-lg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-line-height-xl",
-      "role": "line-height-xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-font-size-2xl",
       "role": "font-size-2xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-line-height-2xl",
-      "role": "line-height-2xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -305,42 +220,8 @@
       ]
     },
     {
-      "token": "--gds-line-height-3xl",
-      "role": "line-height-3xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-font-size-4xl",
       "role": "font-size-4xl",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-line-height-4xl",
-      "role": "line-height-4xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -1787,6 +1668,22 @@
     {
       "token": "--gds-radius-xs",
       "role": "radius-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-radius-xl",
+      "role": "radius-xl",
       "declaredIn": [
         "styles.css"
       ],
@@ -5126,6 +5023,51 @@
       ]
     },
     {
+      "token": "--gds-line-height-2xl",
+      "role": "line-height-2xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": [
+        "demoed"
+      ]
+    },
+    {
+      "token": "--gds-line-height-3xl",
+      "role": "line-height-3xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": [
+        "demoed"
+      ]
+    },
+    {
+      "token": "--gds-line-height-4xl",
+      "role": "line-height-4xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": [
+        "demoed"
+      ]
+    },
+    {
       "token": "--gds-weight-semibold",
       "role": "weight-semibold",
       "declaredIn": [
@@ -6069,6 +6011,71 @@
       "gaps": []
     },
     {
+      "token": "--gds-line-height-xs",
+      "role": "line-height-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-line-height-sm",
+      "role": "line-height-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-line-height-md",
+      "role": "line-height-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-line-height-lg",
+      "role": "line-height-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-line-height-xl",
+      "role": "line-height-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-font-family-body",
       "role": "font-family-body",
       "declaredIn": [
@@ -6097,6 +6104,240 @@
     {
       "token": "--gds-font-family-mono",
       "role": "font-family-mono",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h1-size",
+      "role": "heading-h1-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h1-line-height",
+      "role": "heading-h1-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h1-weight",
+      "role": "heading-h1-weight",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h2-size",
+      "role": "heading-h2-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h2-line-height",
+      "role": "heading-h2-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h2-weight",
+      "role": "heading-h2-weight",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h3-size",
+      "role": "heading-h3-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h3-line-height",
+      "role": "heading-h3-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h3-weight",
+      "role": "heading-h3-weight",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h4-size",
+      "role": "heading-h4-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h4-line-height",
+      "role": "heading-h4-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h4-weight",
+      "role": "heading-h4-weight",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h5-size",
+      "role": "heading-h5-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h5-line-height",
+      "role": "heading-h5-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h5-weight",
+      "role": "heading-h5-weight",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h6-size",
+      "role": "heading-h6-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h6-line-height",
+      "role": "heading-h6-line-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-heading-h6-weight",
+      "role": "heading-h6-weight",
       "declaredIn": [
         "styles.css"
       ],
@@ -6371,6 +6612,48 @@
       "gaps": []
     },
     {
+      "token": "--gds-stroke-style-control",
+      "role": "stroke-style-control",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-stroke-width-divider",
+      "role": "stroke-width-divider",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-stroke-style-divider",
+      "role": "stroke-style-divider",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-surface-stripe-block-start",
       "role": "surface-stripe-block-start",
       "declaredIn": [
@@ -6415,6 +6698,34 @@
     {
       "token": "--gds-surface-header-rule-width",
       "role": "surface-header-rule-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-surface-header-inset",
+      "role": "surface-header-inset",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-surface-header-bleed",
+      "role": "surface-header-bleed",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -6485,6 +6796,104 @@
     {
       "token": "--gds-disclosure-radius",
       "role": "disclosure-radius",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-bg",
+      "role": "primary-action-bg",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-hover",
+      "role": "primary-action-hover",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-fg",
+      "role": "primary-action-fg",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-border-color",
+      "role": "primary-action-border-color",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-border-width",
+      "role": "primary-action-border-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-radius",
+      "role": "primary-action-radius",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-primary-action-width",
+      "role": "primary-action-width",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

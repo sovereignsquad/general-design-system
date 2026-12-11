@@ -8,7 +8,7 @@ import { getGdsMotionPreset } from './motion';
 const GDS_MANTINE_SCALE_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 /** Mantine scale steps that read `--gds-<family>-<step>`. */
-function gdsAxisScale(family: 'radius' | 'font-size'): Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string> {
+function gdsAxisScale(family: 'radius' | 'font-size' | 'line-height'): Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string> {
   return Object.fromEntries(GDS_MANTINE_SCALE_STEPS.map((step) => [step, `var(--gds-${family}-${step})`])) as Record<(typeof GDS_MANTINE_SCALE_STEPS)[number], string>;
 }
 
@@ -136,16 +136,21 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   spacing: GDS_MANTINE_SPACING,
   radius: gdsAxisScale('radius'),
   fontSizes: gdsAxisScale('font-size'),
+  lineHeights: gdsAxisScale('line-height'),
   black: '#111827',
   white: '#ffffff',
   headings: {
     fontFamily: 'var(--gds-font-family-display, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
     fontWeight: 'var(--gds-type-heading-weight, 700)',
     // A theme's heading treatment weight replaces the per-level weights; `initial` keeps them.
+    // Size, line height and weight come from the typography axis's heading scale.
     sizes: {
-      h1: { fontSize: '2.5rem', fontWeight: 'var(--gds-type-heading-weight, 800)' },
-      h2: { fontSize: '1.75rem', fontWeight: 'var(--gds-type-heading-weight, 700)' },
-      h3: { fontSize: '1.25rem', fontWeight: 'var(--gds-type-heading-weight, 600)' },
+      h1: { fontSize: 'var(--gds-heading-h1-size)', lineHeight: 'var(--gds-heading-h1-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h1-weight))' },
+      h2: { fontSize: 'var(--gds-heading-h2-size)', lineHeight: 'var(--gds-heading-h2-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h2-weight))' },
+      h3: { fontSize: 'var(--gds-heading-h3-size)', lineHeight: 'var(--gds-heading-h3-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h3-weight))' },
+      h4: { fontSize: 'var(--gds-heading-h4-size)', lineHeight: 'var(--gds-heading-h4-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h4-weight))' },
+      h5: { fontSize: 'var(--gds-heading-h5-size)', lineHeight: 'var(--gds-heading-h5-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h5-weight))' },
+      h6: { fontSize: 'var(--gds-heading-h6-size)', lineHeight: 'var(--gds-heading-h6-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h6-weight))' },
     },
   },
   // Overlay elevation scale. GDS's "no decorative shadow layering" policy applies to
@@ -172,7 +177,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-button)',
         size: 'sm',
-        fw: 600,
+        // The theme's button text treatment sets the weight.
+        fw: 'var(--gds-type-button-weight, 600)',
       },
       vars: (_theme: unknown, props: SizeProps) => {
         const step = controlStep(props.size, 'sm');
@@ -238,6 +244,8 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       classNames: { root: 'gds-card' },
       defaultProps: {
         radius: 'var(--gds-radius-card)',
+        // The density axis's card padding role; Mantine's default is the `md` step.
+        padding: 'card-padding',
         shadow: 'sm',
         withBorder: true,
       },
@@ -439,15 +447,10 @@ export const gdsFlatSurfaceTheme = extendGdsTheme({
   },
 });
 
-/** Editorial lane: `gdsTheme` with a serif heading family, larger heading sizes, and flat surfaces. */
+/** Editorial lane: `gdsTheme` with a serif heading family and flat surfaces. Heading sizes come from the editorial preset's typography axis. */
 export const gdsEditorialPublicTheme = extendGdsTheme({
   headings: {
     fontFamily: '"Instrument Serif", Georgia, "Times New Roman", serif',
-    sizes: {
-      h1: { fontSize: '2.75rem', fontWeight: '700' },
-      h2: { fontSize: '2rem', fontWeight: '700' },
-      h3: { fontSize: '1.375rem', fontWeight: '600' },
-    },
   },
   shadows: {
     xs: 'none',

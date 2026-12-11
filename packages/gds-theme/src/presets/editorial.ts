@@ -9,7 +9,11 @@ export default defineGdsThemePreset({
     description: 'Reading-first, serif headline lane.',
     runtimeLane: 'gdsEditorialPublicTheme',
   },
-  mantine: ({ gdsEditorialPublicTheme }) => gdsEditorialPublicTheme,
+  // The heading face comes from the typography axis variable, so a visitor's font lane reaches it.
+  mantine: ({ gdsEditorialPublicTheme }) => ({
+    ...gdsEditorialPublicTheme,
+    headings: { ...gdsEditorialPublicTheme.headings, fontFamily: 'var(--gds-font-family-display)' },
+  }),
   vibe: {
     ...neutralVibe,
     id: 'editorial',
@@ -24,6 +28,16 @@ export default defineGdsThemePreset({
     borderLight: 'rgba(154, 52, 18, 0.22)',
     gradient: 'radial-gradient(circle at 12% 12%, rgba(251, 146, 60, 0.22), transparent 28%), radial-gradient(circle at 84% 10%, rgba(190, 18, 60, 0.12), transparent 28%)',
     hero: 'linear-gradient(135deg, rgba(251, 146, 60, 0.18), rgba(190, 18, 60, 0.12))',
-    axes: { type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'instrument-serif', body: 'inter', mono: 'inter' } } },
+    axes: {
+      type: {
+        ...GDS_DEFAULT_TYPOGRAPHY_AXIS,
+        lanes: { display: 'instrument-serif', body: 'inter', mono: 'inter' },
+        headings: {
+          h1: { size: '2.75rem', weight: 700 },
+          h2: { size: '2rem', weight: 700 },
+          h3: { size: '1.375rem', weight: 600 },
+        },
+      },
+    },
   },
 });

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Drawer, Group, Stack, Text } from '@mantine/core';
+import { Box, Drawer, Group, Stack, Text } from '@mantine/core';
 
 /** Presentation mode: a right-side drawer or a rounded bottom sheet. */
 export type FilterDrawerMode = 'side' | 'bottom-sheet';
@@ -63,7 +63,7 @@ export function FilterDrawer({
               {closeAction}
               {resolvedSecondaryAction}
             </Group>
-            {resolvedPrimaryAction}
+            <Box component="span" display="contents" data-gds-primary-action-slot="">{resolvedPrimaryAction}</Box>
           </Group>
         ) : null}
       </Stack>

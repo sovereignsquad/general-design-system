@@ -189,7 +189,7 @@ export function DocsShell({
           miw={0}
           style={{
             alignItems: 'center',
-            columnGap: 'var(--mantine-spacing-xs)',
+            columnGap: 'var(--gds-space-inline-gap-xtight)',
             display: 'grid',
             gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
             overflow: 'hidden',

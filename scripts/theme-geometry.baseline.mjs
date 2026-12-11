@@ -6,8 +6,6 @@
 // lists keyed by @mantine/core major version when the versions render differently.
 
 export const THEME_GEOMETRY_KNOWN_FAILURES = [
-  { check: 'type.family.body', scopes: ['canary'], issue: 1073 },
-  { check: 'type.family.display', scopes: ['canary'], issue: 1073 },
   { check: 'radius.role.button', scopes: ['partner-discovery'], issue: 1074 },
   { check: 'radius.role.input', scopes: ['partner-discovery'], issue: 1074 },
   { check: 'radius.role.card', scopes: ['partner-discovery'], issue: 1074 },

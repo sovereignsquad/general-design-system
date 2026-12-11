@@ -54,8 +54,8 @@ export function QuickStartCard({ icon, label, description, onClick, disabled = f
         alignItems: 'flex-start',
         width: '100%',
         minHeight: `${GDS_MIN_TARGET_PX}px`,
-        gap: 'var(--mantine-spacing-xs)',
-        padding: 'var(--mantine-spacing-md)',
+        gap: 'var(--gds-space-stack-gap-xtight)',
+        padding: 'var(--gds-space-card-padding)',
         borderRadius: 'var(--gds-radius-card)',
         border: '1px solid var(--gds-border-card, var(--gds-vibe-border, var(--mantine-color-default-border)))',
         background: disabled

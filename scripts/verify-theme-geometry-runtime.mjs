@@ -1,7 +1,7 @@
 // A theme's declared geometry is what renders. Checked in a browser against the built playground.
 //
 // For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
-// components (radius, spacing steps and space roles, the size of every control at every size step, text sizes, font lanes) against the tokens the
+// components (radius, spacing steps and space roles, the size of every control at every size step, text sizes, h1–h4 size, line height and weight, font families, text treatments, strokes and disclosure framing) against the tokens the
 // active theme declares. This gate reads those rows and adds the shell: header height and
 // sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width, and the
 // preset's layout structure (navigation placement, header alignment, content width) against
@@ -9,6 +9,8 @@
 //
 // The `canary` scope loads the default preset with every checked token overridden to an
 // off-scale value, so a component that ignores a token fails even when no preset changes it.
+// The `density-compact` and `density-spacious` scopes load the default preset under the
+// `structured` and `soft` style profiles, so every row is also checked at the other densities.
 //
 // Each preset must also declare geometry that differs from the default preset somewhere
 // (`identity`).
@@ -55,12 +57,25 @@ const CANARY_TOKENS = {
   '--gds-control-gap-xs': '5px', '--gds-control-gap-sm': '7px', '--gds-control-gap-md': '9px', '--gds-control-gap-lg': '11px', '--gds-control-gap-xl': '13px',
   '--gds-control-scale-xs': '1.2', '--gds-control-scale-sm': '1.2', '--gds-control-scale-md': '1.2', '--gds-control-scale-lg': '1.2', '--gds-control-scale-xl': '1.2',
   '--gds-font-size-xs': '11px', '--gds-font-size-sm': '13px', '--gds-font-size-md': '17px', '--gds-font-size-lg': '19px', '--gds-font-size-xl': '23px',
-  '--gds-font-lane-body': canaryLane.id, '--gds-font-lane-display': canaryLane.id,
+  '--gds-font-family-body': canaryLane.body, '--gds-font-family-display': canaryLane.heading,
+  '--gds-heading-h1-size': '37px', '--gds-heading-h2-size': '29px', '--gds-heading-h3-size': '23px', '--gds-heading-h4-size': '19px',
+  '--gds-heading-h1-line-height': '1.07', '--gds-heading-h2-line-height': '1.13', '--gds-heading-h3-line-height': '1.27', '--gds-heading-h4-line-height': '1.33',
+  '--gds-heading-h1-weight': '300', '--gds-heading-h2-weight': '400', '--gds-heading-h3-weight': '500', '--gds-heading-h4-weight': '200',
+  '--gds-type-heading-transform': 'lowercase', '--gds-type-button-transform': 'capitalize', '--gds-type-button-weight': '300',
+  '--gds-type-label-transform': 'uppercase', '--gds-type-label-weight': '800', '--gds-type-overline-transform': 'lowercase',
+  '--gds-stroke-width': '3px', '--gds-stroke-style': 'dotted', '--gds-stroke-width-control': '3px', '--gds-stroke-style-control': 'dashed',
+  '--gds-stroke-width-divider': '4px', '--gds-stroke-style-divider': 'dotted', '--gds-disclosure-rule-width': '3px', '--gds-disclosure-radius': '13px',
+  '--gds-primary-action-border-width': '4px',
   '--gds-layout-header-height': '81px', '--gds-layout-sidebar-width': '301px',
 };
 const canaryCss = `:root, :root[data-gds-theme-preset] { ${Object.entries(CANARY_TOKENS).map(([name, value]) => `${name}: ${value} !important;`).join(' ')} }`;
 
-const selectionScript = (preset) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme: 'light' }))}); } catch {}`;
+const selectionScript = (preset, styleProfile) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme: 'light', ...(styleProfile ? { styleProfile } : {}) }))}); } catch {}`;
+// The default preset under a compact and a spacious density, through the style profiles that set them.
+const DENSITY_SCOPES = [
+  { scope: 'density-compact', styleProfile: 'structured' },
+  { scope: 'density-spacious', styleProfile: 'soft' },
+];
 const canaryScript = `(() => {
   const add = () => { const style = document.createElement('style'); style.setAttribute('data-gds-geometry-canary', ''); style.textContent = ${JSON.stringify(canaryCss)}; (document.head ?? document.documentElement).appendChild(style); };
   if (document.head) add(); else document.addEventListener('DOMContentLoaded', add, { once: true });
@@ -119,8 +134,8 @@ const MEASURE = `(() => {
   };
 })()`;
 
-async function measureScope(client, { preset, canary }) {
-  const scripts = [selectionScript(preset), ...(canary ? [canaryScript] : [])];
+async function measureScope(client, { preset, canary, styleProfile }) {
+  const scripts = [selectionScript(preset, styleProfile), ...(canary ? [canaryScript] : [])];
   const ids = [];
   for (const source of scripts) {
     const { identifier } = await client.send('Page.addScriptToEvaluateOnNewDocument', { source });
@@ -167,10 +182,14 @@ try {
   const client = await createCdpClient(session.webSocketDebuggerUrl);
   await client.send('Page.enable');
   await client.send('Runtime.enable');
-  const scopes = [...presets.map((preset) => ({ scope: preset, preset, canary: false })), { scope: 'canary', preset: 'default', canary: true }];
+  const scopes = [
+    ...presets.map((preset) => ({ scope: preset, preset, canary: false })),
+    ...DENSITY_SCOPES.map(({ scope, styleProfile }) => ({ scope, preset: 'default', canary: false, styleProfile })),
+    { scope: 'canary', preset: 'default', canary: true },
+  ];
   const signatures = {};
-  for (const { scope, preset, canary } of scopes) {
-    const result = await measureScope(client, { preset, canary });
+  for (const { scope, preset, canary, styleProfile } of scopes) {
+    const result = await measureScope(client, { preset, canary, styleProfile });
     if (!result) {
       problems.push(`${scope}: GdsThemeGeometryReference did not finish measuring on /foundations.`);
       continue;
@@ -206,6 +225,9 @@ try {
     report[scope] = result.rows.filter((row) => !row.match).map((row) => row.id)
       .concat(Object.entries(result.shell).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`))
       .concat([...failures].filter(([check, scopes]) => check.startsWith('layout.structure.') && scopes.has(scope)).map(([check]) => check));
+  }
+  for (const { scope } of DENSITY_SCOPES) {
+    if (signatures[scope] !== undefined && signatures[scope] === signatures.default) problems.push(`${scope}: the style profile left every declared size at the default density.`);
   }
   for (const preset of presets) {
     if (preset !== 'default' && signatures[preset] !== undefined && signatures[preset] === signatures.default) {
@@ -251,5 +273,5 @@ if (problems.length > 0) {
   console.error(`Theme geometry runtime verification failed:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Theme geometry runtime verification passed: ${presets.length} presets and the canary; ${total} known failures across ${failures.size} checks, all listed in scripts/theme-geometry.baseline.mjs.`);
+console.log(`Theme geometry runtime verification passed: ${presets.length} presets, ${DENSITY_SCOPES.length} density scopes and the canary; ${total} known failures across ${failures.size} checks, all listed in scripts/theme-geometry.baseline.mjs.`);
 process.exit(0);

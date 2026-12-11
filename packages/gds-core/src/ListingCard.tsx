@@ -559,7 +559,7 @@ export function ListingCard({
         <Group gap="inline-gap-xtight" wrap="nowrap" justify="flex-end" style={{ marginInlineStart: 'auto' }}>
           {resolvedSaveAction ? <ListingAffordance affordance={resolvedSaveAction} /> : null}
           {shareAction ? <ListingAffordance affordance={shareAction} /> : null}
-          {resolvedActions ? null : primaryAction}
+          {resolvedActions || !primaryAction ? null : <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box>}
           {isFlipMode ? <Text size="xs" c="dimmed">Press Enter or Space to reveal details.</Text> : null}
         </Group>
       </Group>

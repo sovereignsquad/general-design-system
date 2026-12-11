@@ -2,6 +2,32 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### A theme's heading scale and font families reach every heading (#1073)
+
+- `GdsTypographyAxis.headings` sets `size`, `lineHeight` and `weight` for `h1`-`h6`, merged over `GDS_DEFAULT_HEADING_SCALE`, and emits `--gds-heading-<level>-size`, `-line-height` and `-weight`; `lineHeights` emits `--gds-line-height-<step>`. `gdsTheme` reads them for `Title`, `h1`-`h6` and `theme.lineHeights`. The defaults render as before. New exports: `GDS_DEFAULT_HEADING_SCALE`, `GDS_HEADING_LEVELS`, and the types `GdsHeadingLevel`, `GdsHeadingSpec`.
+- Editorial, Partner Discovery, Harbor and Ochre declare their heading sizes, line heights and weights on the typography axis; their Mantine themes no longer set `headings.sizes`. Ruby, Meadow, Linen, Sunset, Cosmic, Gilded, Mint, Monochrome and Wireframe declare their own type scale and heading sizes.
+- Fixed: a visitor's font lane replaced the preset's Mantine theme, including its mono face, and did not reach the headings of Linen and Editorial. It now overrides only `--gds-font-family-body` and `--gds-font-family-display`; the preset's theme and mono lane stay. Linen and Editorial read their faces from the lane variables.
+- Ruby's step tracking is removed: `--gds-tracking-<step>` has no consumer, so it had no effect.
+- `verify:theme-geometry-runtime` measures `h1`-`h4` size, line height and weight, and compares font families against `--gds-font-family-*`, the variables components read. The canary overrides each of them, which removes the two `type.family` entries from the known-failure baseline.
+
+### Strokes, primary actions and card headers follow the theme (#1079)
+
+- The surface axis adds `controlStrokeStyle`, `dividerStrokeWidth`, `dividerStrokeStyle`, `sketch`, `primaryAction` (`filled`, `outline`, `pill`, `block`) and a `pill` disclosure frame. New exports: `GDS_PRIMARY_ACTION_STYLES`, `isGdsThemeSketch`, and the type `GdsPrimaryActionStyle`.
+- A `Button` marked `data-gds-action-role="primary"`, or any `Button` inside `data-gds-primary-action-slot`, takes the theme's primary action style. `CtaButtonGroup`, `ProductCard`, `PublicProductCard`, `PublicFoodCard`, `ListingCard`, `FilterDrawer`, `GdsMapPinPreviewCard` and the gds-admin `PageHeader`, `WorkspaceHeader` and `ContentOpsActionBar` mark their primary action slot; `HeroSearchPanel` and `AccessRecoveryPanel` mark their primary button.
+- `ProductCard` marks its header with `data-gds-card-header`. A header that is not a `Card.Section` spans the card edge to edge under the `rule` and `band` treatments (`--gds-surface-header-inset`, `--gds-surface-header-bleed`).
+- A contained `Accordion` takes the theme's surface stroke width and style.
+- The DTCG export types a percentage value (`--gds-primary-action-width: 100%`) as `com.sovereignsquad.gds.cssPercentage`, listed under `cssPercentageType` in the document's extensions.
+- Fixed: Button text weight ignored the theme's button treatment (`gdsTheme` set `fw: 600`); High contrast, Harbor, Ochre, Linen and Partner Discovery set button weight and strokes in their Mantine themes or preset CSS. They now declare them on the typography and surface axes.
+- `verify:theme-geometry-runtime` measures the card, control and divider stroke width and style, the disclosure rule and radius, the primary action stroke, and the casing and weight of each text treatment role. A new test holds body text on the `band` card header at 4.5:1 in every preset and scheme that uses it.
+
+### Components name space roles, not steps (#1071)
+
+- The remaining 29 style-object spacing values in gds-core, gds-admin and gds-theme that named a step (`var(--gds-space-md)`, `var(--mantine-spacing-md)`) name the space role and tier with the same default value. `verify:density-token-adoption` now rejects a step reference in a style object.
+- `Card` defaults to the `card-padding` role, which equals Mantine's `md` default.
+- `verify:theme-geometry-runtime` also measures the default preset under the compact (`structured`) and spacious (`soft`) densities, and fails when a profile leaves the declared sizes unchanged.
+
 ## 6.16.0 - 2026-12-10 — Ten theme identities that change fonts, page structure, strokes and surfaces, a theme card wall to choose them, and theme-owned control sizes and spacing (#1062, #1063, #1064, #1065, #1066, #1067, #1068, #1069, #1070, #1071, #1072, #1073, #1074, #1077, #1078, #1079, #1080, #1081, #1082)
 
 ### Theme card wall (#1081, #1077)

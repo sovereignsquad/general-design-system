@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { getGdsVibeThemeCssVariables } from './vibe-themes';
+import { getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsThemePresetId } from './theme-presets';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import type { GdsStyleProfile } from './style-profiles';
@@ -45,7 +45,13 @@ export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = '
     '--mantine-font-family-monospace': 'var(--gds-font-family-mono)',
   };
   return (
-    <span data-gds-vibe-theme-scope={id} data-gds-style-profile={styleProfile} className={className} style={variables as CSSProperties}>
+    <span
+      data-gds-vibe-theme-scope={id}
+      data-gds-style-profile={styleProfile}
+      data-gds-sketch={isGdsThemeSketch(id) ? '' : undefined}
+      className={className}
+      style={variables as CSSProperties}
+    >
       {children}
     </span>
   );

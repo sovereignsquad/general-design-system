@@ -71,7 +71,7 @@ export function PublicBrandFooter({
       data-layout-variant={layoutVariant}
     >
       <Stack gap="stack-gap-loose">
-        <Grid style={{ gap: compact ? 'var(--mantine-spacing-lg)' : 'var(--mantine-spacing-xl)', alignItems: 'flex-start' }}>
+        <Grid style={{ gap: compact ? 'var(--gds-space-grid-gap-loose)' : 'var(--gds-space-grid-gap-xloose)', alignItems: 'flex-start' }}>
           {media ? (
             <Grid.Col span={{ base: 12, md: mediaSpan }}>
               <Box className={classNames?.media}>{media}</Box>

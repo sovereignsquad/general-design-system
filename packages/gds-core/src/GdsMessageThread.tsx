@@ -81,7 +81,7 @@ export function GdsMessageThread({ messages, selfId, ariaLabel }: GdsMessageThre
         <Box
           style={{
             maxInlineSize: '80%',
-            padding: 'var(--gds-space-xs) var(--gds-space-sm)',
+            padding: 'var(--gds-space-card-padding-xtight) var(--gds-space-card-padding-tight)',
             borderRadius: 'var(--gds-radius-card)',
             background: isSelf ? 'var(--gds-message-self-bg)' : 'var(--gds-message-other-bg)',
             color: isSelf ? 'var(--gds-message-self-fg)' : 'var(--gds-message-other-fg)',

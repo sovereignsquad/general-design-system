@@ -5,7 +5,7 @@ import {
   GDS_DEFAULT_SHAPE_AXIS, GDS_RADIUS_ROLES, GDS_RADIUS_STEPS, GDS_SPACE_STEPS, GdsAxisError,
   GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_ELEVATION_ROLES, GDS_ELEVATION_STEPS,
   gdsElevation, gdsRadius, resolveGdsDensityTokens, resolveGdsElevationTokens, resolveGdsShapeTokens,
-  resolveGdsTypographyTokens, resolveGdsMotionTokens, resolveGdsReactionTokens, validateGdsShapeAxis,
+  resolveGdsTypographyTokens, GDS_DEFAULT_HEADING_SCALE, resolveGdsMotionTokens, resolveGdsReactionTokens, validateGdsShapeAxis,
   GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_MIN_TARGET_PX,
   resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis,
   GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, gdsSpace, gdsSpaceRoleKey, resolveGdsSurfaceTokens,
@@ -235,6 +235,32 @@ describe('typography and elevation axes (issue 557)', () => {
       expect(tokens[`--gds-font-size-${step}`]).toBe(DEFAULT_THEME.fontSizes[step]);
     }
     expect(tokens['--gds-font-size-3xl']).toMatch(/^calc\(1rem \* [\d.]+\)$/);
+  });
+
+  it('keeps Mantine\'s heading sizes and line heights by default', () => {
+    const tokens = resolveGdsTypographyTokens();
+    for (const level of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const) {
+      expect(tokens[`--gds-heading-${level}-size`]).toBe(`calc(${GDS_DEFAULT_HEADING_SCALE[level].size} * var(--mantine-scale))`);
+    }
+    expect(GDS_DEFAULT_HEADING_SCALE.h4).toEqual({ size: '1.125rem', lineHeight: 1.45, weight: 700 });
+    expect(tokens['--gds-heading-h1-weight']).toBe('800');
+    expect(tokens['--gds-heading-h3-weight']).toBe('600');
+    expect(DEFAULT_THEME.headings.sizes.h4.fontSize).toBe('calc(1.125rem * var(--mantine-scale))');
+    expect(tokens['--gds-heading-h1-line-height']).toBe('1.3');
+    for (const step of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
+      expect(tokens[`--gds-line-height-${step}`]).toBe(DEFAULT_THEME.lineHeights[step]);
+    }
+  });
+
+  it('sizes a heading from a text step or a length, and rejects anything else', () => {
+    const tokens = resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h1: { size: '4xl', lineHeight: 1.1 }, h2: { size: '30px' } } });
+    expect(tokens['--gds-heading-h1-size']).toBe('var(--gds-font-size-4xl)');
+    expect(tokens['--gds-heading-h1-line-height']).toBe('1.1');
+    expect(tokens['--gds-heading-h2-size']).toBe('calc(30px * var(--mantine-scale))');
+    expect(tokens['--gds-heading-h2-line-height']).toBe('1.35');
+    expect(() => resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h1: { size: 'huge' } } }, 'probe')).toThrow(/h1 size/);
+    expect(() => resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h3: { lineHeight: 0.9 } } }, 'probe')).toThrow(/h3 line height/);
+    expect(() => resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h2: { weight: 450 } } }, 'probe')).toThrow(/h2 weight/);
   });
 
   it('does not collide with the semantic text-COLOUR namespace', () => {
@@ -676,16 +702,60 @@ describe('resolveGdsSurfaceTokens', () => {
       '--gds-stroke-width': '1px',
       '--gds-stroke-width-control': '1px',
       '--gds-stroke-style': 'solid',
+      '--gds-stroke-style-control': 'solid',
+      '--gds-stroke-width-divider': '1px',
+      '--gds-stroke-style-divider': 'solid',
       '--gds-surface-stripe-block-start': '0px',
       '--gds-surface-stripe-inline-start': '0px',
       '--gds-surface-header-fill': 'transparent',
       '--gds-surface-header-rule-width': '0px',
+      '--gds-surface-header-inset': '0px',
+      '--gds-surface-header-bleed': '0',
       '--gds-disclosure-edge-width': '0px',
       '--gds-disclosure-rule-width': '1px',
       '--gds-disclosure-joined-edge-width': '0px',
       '--gds-disclosure-gap': '0px',
       '--gds-disclosure-radius': '0px',
+      '--gds-primary-action-bg': 'initial',
+      '--gds-primary-action-hover': 'initial',
+      '--gds-primary-action-fg': 'initial',
+      '--gds-primary-action-border-color': 'initial',
+      '--gds-primary-action-border-width': 'initial',
+      '--gds-primary-action-radius': 'initial',
+      '--gds-primary-action-width': 'initial',
     });
+  });
+
+  it('frames pill disclosures as separated rows with half-height corners', () => {
+    const pill = resolveGdsSurfaceTokens({ disclosure: 'pill' });
+    expect(pill['--gds-disclosure-edge-width']).toBe('1px');
+    expect(pill['--gds-disclosure-gap']).toBe('var(--gds-space-stack-gap-tight)');
+    expect(pill['--gds-disclosure-radius']).toBe('calc(var(--gds-control-height-md) / 2)');
+  });
+
+  it('draws each primary action style and leaves filled to the button variant', () => {
+    const outline = resolveGdsSurfaceTokens({ primaryAction: 'outline', controlStrokeWidth: '2px' });
+    expect(outline['--gds-primary-action-bg']).toBe('transparent');
+    expect(outline['--gds-primary-action-fg']).toBe('var(--gds-text-body)');
+    expect(outline['--gds-primary-action-border-color']).toBe('var(--gds-vibe-primary, var(--mantine-primary-color-filled))');
+    expect(outline['--gds-primary-action-border-width']).toBe('2px');
+    expect(resolveGdsSurfaceTokens({ primaryAction: 'pill' })['--gds-primary-action-radius']).toBe('999px');
+    const block = resolveGdsSurfaceTokens({ primaryAction: 'block' });
+    expect(block['--gds-primary-action-width']).toBe('100%');
+    expect(block['--gds-primary-action-radius']).toBe('0px');
+    expect(resolveGdsSurfaceTokens({ primaryAction: 'outline', controlStrokeWidth: '0px' })['--gds-primary-action-border-width']).toBe('2px');
+  });
+
+  it('styles dividers and buttons per role', () => {
+    const tokens = resolveGdsSurfaceTokens({ controlStrokeStyle: 'dashed', dividerStrokeWidth: '3px', dividerStrokeStyle: 'dotted' });
+    expect(tokens['--gds-stroke-style-control']).toBe('dashed');
+    expect(tokens['--gds-stroke-width-divider']).toBe('3px');
+    expect(tokens['--gds-stroke-style-divider']).toBe('dotted');
+  });
+
+  it('requires a 2px stroke for a sketch surface', () => {
+    expect(() => resolveGdsSurfaceTokens({ sketch: true }, 'x')).toThrow(/at least 2px/);
+    expect(() => resolveGdsSurfaceTokens({ sketch: true, strokeWidth: '2px' }, 'x')).not.toThrow();
   });
 
   it('maps each treatment onto its tokens', () => {
@@ -698,6 +768,8 @@ describe('resolveGdsSurfaceTokens', () => {
     expect(tokens['--gds-surface-stripe-block-start']).toBe('0px');
     expect(tokens['--gds-surface-header-fill']).toBe('color-mix(in srgb, var(--gds-vibe-primary) 12%, transparent)');
     expect(tokens['--gds-surface-header-rule-width']).toBe('2px');
+    expect(tokens['--gds-surface-header-inset']).toBe('var(--gds-space-stack-gap-tight)');
+    expect(tokens['--gds-surface-header-bleed']).toBe('1');
     expect(tokens['--gds-disclosure-edge-width']).toBe('2px');
     expect(tokens['--gds-disclosure-joined-edge-width']).toBe('2px');
     expect(tokens['--gds-disclosure-gap']).toBe('var(--gds-space-stack-gap-tight)');
@@ -714,7 +786,10 @@ describe('resolveGdsSurfaceTokens', () => {
     expect(() => resolveGdsSurfaceTokens({ strokeWidth: '1rem' }, 'x')).toThrow(GdsAxisError);
     expect(() => resolveGdsSurfaceTokens({ accentStripeWidth: '1px' }, 'x')).toThrow(GdsAxisError);
     expect(() => resolveGdsSurfaceTokens({ strokeStyle: 'groove' as never }, 'x')).toThrow(GdsAxisError);
-    expect(() => resolveGdsSurfaceTokens({ disclosure: 'pill' as never }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ disclosure: 'ribbon' as never }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ primaryAction: 'ghost' as never }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ dividerStrokeWidth: '6px' }, 'x')).toThrow(GdsAxisError);
+    expect(() => resolveGdsSurfaceTokens({ sketch: 'yes' as never, strokeWidth: '2px' }, 'x')).toThrow(GdsAxisError);
   });
 
   it('is part of every theme', () => {

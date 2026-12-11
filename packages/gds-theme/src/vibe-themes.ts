@@ -148,6 +148,12 @@ export function getGdsThemeFontLanes(id: GdsThemePresetId | string): Record<GdsF
   return { ...GDS_DEFAULT_TYPOGRAPHY_AXIS.lanes, ...resolveGdsVibeTheme(presetId).axes?.type?.lanes };
 }
 
+/** Whether a preset draws hand-drawn strokes (`axes.surface.sketch`). Set as `data-gds-sketch` on its theme root. */
+export function isGdsThemeSketch(id: GdsThemePresetId | string): boolean {
+  const presetId = normalizeGdsThemePresetId(id as GdsThemePresetId);
+  return resolveGdsVibeTheme(presetId).axes?.surface?.sketch === true;
+}
+
 /** The page structure (navigation placement, header alignment, content width) a preset declares. */
 export function getGdsThemeLayoutStructure(id: GdsThemePresetId | string): GdsLayoutStructure {
   const presetId = normalizeGdsThemePresetId(id as GdsThemePresetId);

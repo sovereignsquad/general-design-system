@@ -15,7 +15,7 @@ export function CtaButtonGroup({ primary, secondary, tertiary }: CtaButtonGroupP
   return (
     <Stack gap="stack-gap-tight">
       <Group gap="inline-gap-tight" align="stretch">
-        <div>{primary}</div>
+        <div data-gds-primary-action-slot="">{primary}</div>
         {secondary ? <div>{secondary}</div> : null}
       </Group>
       {tertiary ? <div>{tertiary}</div> : null}

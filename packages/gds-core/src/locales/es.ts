@@ -488,6 +488,7 @@ export const es = {
   'gds.themeGeometry.group.space': "Espaciado",
   'gds.themeGeometry.group.control': "Tamaño de los controles",
   'gds.themeGeometry.group.type': "Tipografía",
+  'gds.themeGeometry.group.surface': "Superficie",
   'gds.themeGeometry.intro': "Cada fila dibuja un componente en el tema seleccionado y lo mide con el tamaño que especifica el tema. Una fila marcada como no coincidente muestra un tamaño que el tema especifica pero que el componente ignora.",
   'gds.themeGeometry.summary': "{n} de {m} tamaños medidos no coinciden con la configuración del tema.",
   'gds.themeGeometry.column.check': "Medición",

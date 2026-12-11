@@ -6,13 +6,6 @@ import { neutralVibe } from './default';
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */
 const partnerDiscoveryMantineOverride: MantineThemeOverride = {
   primaryColor: 'teal',
-  headings: {
-    sizes: {
-      h1: { fontSize: '2rem', fontWeight: '500', lineHeight: '1.2' },
-      h2: { fontSize: '1.5rem', fontWeight: '500', lineHeight: '1.25' },
-      h3: { fontSize: '1.0625rem', fontWeight: '500', lineHeight: '1.2' },
-    },
-  },
   colors: {
     teal: ['#e8f5f2', '#cfe7e1', '#9bcfc3', '#67b5a5', '#3f9d8a', '#23816f', '#126858', '#08463b', '#06392f', '#03251f'],
     lime: ['#ecffe4', '#d4ffc2', '#a4f58c', '#75e653', '#4fd51f', '#2fc800', '#28a900', '#208700', '#196900', '#104500'],
@@ -38,7 +31,6 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
       defaultProps: {
         radius: 'xl',
         size: 'sm',
-        fw: 600,
       },
     },
     Card: {
@@ -117,7 +109,15 @@ export default defineGdsThemePreset({
     ...neutralVibe,
     axes: {
       density: GDS_BRAND_LANE_DENSITY_AXIS,
-      type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, lanes: { display: 'jost', body: 'inter', mono: 'inter' } },
+      type: {
+        ...GDS_DEFAULT_TYPOGRAPHY_AXIS,
+        lanes: { display: 'jost', body: 'inter', mono: 'inter' },
+        headings: {
+          h1: { size: '2rem', lineHeight: 1.2, weight: 500 },
+          h2: { size: '1.5rem', lineHeight: 1.25, weight: 500 },
+          h3: { size: '1.0625rem', lineHeight: 1.2, weight: 500 },
+        },
+      },
     },
     id: 'partner-discovery',
     label: 'Partner discovery theme',

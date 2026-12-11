@@ -82,7 +82,7 @@ const panelSurfaceStyle = {
   border: '1px solid var(--gds-border-card, var(--gds-vibe-border, var(--mantine-color-default-border)))',
   borderRadius: 'var(--gds-radius-card)',
   boxShadow: 'var(--gds-elevation-card)',
-  padding: 'var(--mantine-spacing-md)',
+  padding: 'var(--gds-space-card-padding)',
 };
 
 const fieldInputStyles = {
@@ -177,6 +177,7 @@ export function HeroSearchPanel({
             type="submit"
             disabled={disabled}
             vocabularyPacks={primaryVocabularyPacks}
+            data-gds-action-role="primary"
           />
           {showSecondaryAction ? (
             <Button type="button" variant="default" disabled={disabled} onClick={onSecondaryAction}>

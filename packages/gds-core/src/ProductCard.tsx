@@ -71,7 +71,7 @@ export function ProductCard({
       <Stack gap={contract.gap}>
         {media}
 
-        <Group justify="space-between" align="flex-start" wrap="nowrap">
+        <Group justify="space-between" align="flex-start" wrap="nowrap" data-gds-card-header="">
           <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap">
             {icon ? (
               <ThemeIcon variant="light" size="xl" radius="xl" aria-hidden>
@@ -134,7 +134,7 @@ export function ProductCard({
           </Stack>
         ) : null}
 
-        {primaryAction ? <Group justify="space-between">{primaryAction}</Group> : null}
+        {primaryAction ? <Group justify="space-between" data-gds-primary-action-slot="">{primaryAction}</Group> : null}
         {footer}
       </Stack>
     </Card>
