@@ -420,8 +420,8 @@ export const GATE_MUTANTS = [
         // Overrides a role on one consumption path only (provider vs document), with no duplicated table for a structural scan to catch.
         claim: 'Detects the two consumption paths resolving one role to different values',
         file: 'packages/gds-theme/src/brand-tokens.ts',
-        find: '  const cssVariables = emitGoldAthleteCssVariables(ramps);',
-        replace: "  const cssVariables = emitGoldAthleteCssVariables(ramps);\n  cssVariables['--gds-bg-card'] = '#ff0000';",
+        find: '  const cssVariables = emitGoldAthleteCssVariables(ramps, axes);',
+        replace: "  const cssVariables = emitGoldAthleteCssVariables(ramps, axes);\n  cssVariables['--gds-bg-card'] = '#ff0000';",
         requiresBuild: ['@sovereignsquad/gds-theme'],
       },
     ],
