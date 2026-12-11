@@ -33,7 +33,7 @@ const FIXTURE = `<!doctype html>
 </head>
 <body>
   <span id="pill" style="border-radius: var(--gds-radius-pill)">step</span>
-  <a id="hero-action" style="display: inline-flex; padding: var(--gds-space-xs) var(--gds-space-md)">action</a>
+  <a id="hero-action" style="display: inline-flex; padding: var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)">action</a>
   <a id="navlink" class="mantine-NavLink-root" style="display: flex; min-height: var(--gds-control-height-md)">nav</a>
   <div id="map-item" style="border: var(--gds-focus-ring-width) solid var(--gds-focus-ring-color)">selected</div>
   <div id="card" style="box-shadow: var(--gds-elevation-card)">card</div>
@@ -65,7 +65,7 @@ const MEASURE_FIXTURE = `(() => {
 
 const MEASURE_REFERENCE = `(() => {
   const pill = document.querySelector('[style*="--gds-radius-pill"]');
-  const hero = document.querySelector('[style*="var(--gds-space-xs) var(--gds-space-md)"]');
+  const hero = document.querySelector('[style*="var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)"]');
   const rootStyle = getComputedStyle(document.documentElement);
   return {
     presetAttr: document.documentElement.hasAttribute('data-gds-theme-preset'),
@@ -165,7 +165,7 @@ try {
   }
 
   await client.send('Page.navigate', { url: referenceUrl });
-  await untilReady(client, `Boolean(document.querySelector('[style*="--gds-radius-pill"]')) && Boolean(document.querySelector('[style*="var(--gds-space-xs) var(--gds-space-md)"]'))`);
+  await untilReady(client, `Boolean(document.querySelector('[style*="--gds-radius-pill"]')) && Boolean(document.querySelector('[style*="var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)"]'))`);
   for (const scheme of ['light', 'dark']) {
     await evaluate(client, setScheme(scheme));
     await settle(client);

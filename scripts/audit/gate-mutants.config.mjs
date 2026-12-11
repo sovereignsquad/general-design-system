@@ -514,7 +514,7 @@ export const GATE_MUTANTS = [
         id: 'density-detects-hardcoded-spacing',
         claim: 'Detects a component hardcoding spacing instead of reading the density axis',
         file: 'packages/gds-core/src/EditorialHero.tsx',
-        find: "padding: 'var(--gds-space-xs) var(--gds-space-md)'",
+        find: "padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)'",
         replace: "padding: '0.625rem 1rem'",
         once: true,
       },

@@ -136,7 +136,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   spacing: GDS_MANTINE_SPACING,
   radius: gdsAxisScale('radius'),
   fontSizes: gdsAxisScale('font-size'),
-  lineHeights: gdsAxisScale('line-height'),
+  lineHeights: {
+    xs: 'var(--gds-line-height-xs)',
+    sm: 'var(--gds-line-height-sm)',
+    md: 'var(--gds-line-height-md)',
+    lg: 'var(--gds-line-height-lg)',
+    xl: 'var(--gds-line-height-xl)',
+  },
   black: '#111827',
   white: '#ffffff',
   headings: {
@@ -237,6 +243,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         return { root: step ? { '--sc-font-size': GDS_CONTROL_TOKENS[step].fontSize } : {} };
       },
     },
+    // GDS-owned styling hooks for the card section and the button group, read by styles.css.
+    CardSection: {
+      classNames: { root: 'gds-card-section' },
+    },
+    ButtonGroup: {
+      classNames: { group: 'gds-button-group' },
+    },
     Card: {
       // GDS-owned styling hook: theme classNames land `gds-card` on every Card root, so
       // the theme CSS keys on a GDS class instead of the vendor-internal
@@ -289,6 +302,15 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-input)',
       },
+    },
+    // Divider stroke width and style follow the surface axis unless the call sets size or variant.
+    Divider: {
+      vars: (_theme: unknown, props: { size?: unknown; variant?: string }) => ({
+        root: {
+          ...(props.size === undefined ? { '--divider-size': 'var(--gds-stroke-width-divider, 1px)' } : {}),
+          ...(props.variant === undefined || props.variant === 'solid' ? { '--divider-border-style': 'var(--gds-stroke-style-divider, solid)' } : {}),
+        },
+      }),
     },
     Chip: {
       defaultProps: {

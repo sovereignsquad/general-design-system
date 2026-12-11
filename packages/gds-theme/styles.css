@@ -486,10 +486,6 @@ html[data-mantine-color-scheme='dark'] {
   border-width: var(--gds-stroke-width-control, 1px);
   border-style: var(--gds-stroke-style-control, solid);
 }
-.mantine-Divider-root.mantine-Divider-root {
-  --divider-size: var(--gds-stroke-width-divider, 1px);
-  --divider-border-style: var(--gds-stroke-style-divider, solid);
-}
 /* Hand-drawn strokes: a sketch theme sets [data-gds-sketch]; the top-left corner keeps the declared radius. */
 [data-gds-sketch] .gds-card[data-with-border], [data-gds-sketch] .gds-paper[data-with-border] {
   border-radius:
@@ -501,16 +497,16 @@ html[data-mantine-color-scheme='dark'] {
     var(--input-radius) calc(var(--input-radius) + 6px) calc(var(--input-radius) + 2px) calc(var(--input-radius) + 8px)
     / calc(var(--input-radius) + 3px) calc(var(--input-radius) + 1px) calc(var(--input-radius) + 7px) calc(var(--input-radius) + 2px);
 }
-[data-gds-sketch] .mantine-Button-root:not([data-block]):where(:only-child, :not(.mantine-ButtonGroup-group > *)) {
+[data-gds-sketch] .mantine-Button-root:not([data-block]):where(:only-child, :not(.gds-button-group > *)) {
   border-radius:
-    var(--button-radius, var(--mantine-radius-default)) calc(var(--button-radius, var(--mantine-radius-default)) + 7px)
-    calc(var(--button-radius, var(--mantine-radius-default)) + 2px) calc(var(--button-radius, var(--mantine-radius-default)) + 9px)
-    / calc(var(--button-radius, var(--mantine-radius-default)) + 3px) calc(var(--button-radius, var(--mantine-radius-default)) + 1px)
-    calc(var(--button-radius, var(--mantine-radius-default)) + 6px) calc(var(--button-radius, var(--mantine-radius-default)) + 2px);
+    var(--button-radius, var(--gds-radius-button)) calc(var(--button-radius, var(--gds-radius-button)) + 7px)
+    calc(var(--button-radius, var(--gds-radius-button)) + 2px) calc(var(--button-radius, var(--gds-radius-button)) + 9px)
+    / calc(var(--button-radius, var(--gds-radius-button)) + 3px) calc(var(--button-radius, var(--gds-radius-button)) + 1px)
+    calc(var(--button-radius, var(--gds-radius-button)) + 6px) calc(var(--button-radius, var(--gds-radius-button)) + 2px);
 }
 /* Primary action shape. A token left at `initial` falls back to the button's own value. */
 :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root) {
-  border-radius: var(--gds-primary-action-radius, var(--button-radius, var(--mantine-radius-default)));
+  border-radius: var(--gds-primary-action-radius, var(--button-radius, var(--gds-radius-button)));
 }
 :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):not([data-block]) {
   inline-size: var(--gds-primary-action-width, auto);
@@ -536,7 +532,7 @@ html[data-mantine-color-scheme='dark'] {
   background: var(--gds-surface-header-fill, transparent);
   border-block-end: var(--gds-surface-header-rule-width, 0px) var(--gds-stroke-style, solid) var(--gds-border-card, var(--mantine-color-default-border));
 }
-.gds-card [data-gds-card-header]:not(.mantine-Card-section) {
+.gds-card [data-gds-card-header]:not(.gds-card-section) {
   margin-inline: calc(var(--card-padding, 0px) * -1 * var(--gds-surface-header-bleed, 0));
   padding-inline: calc(var(--card-padding, 0px) * var(--gds-surface-header-bleed, 0));
   padding-block: var(--gds-surface-header-inset, 0px);

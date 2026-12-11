@@ -1,7 +1,7 @@
 {
-  "declared": 497,
-  "referenced": 330,
-  "extensionPoints": 103,
+  "declared": 529,
+  "referenced": 368,
+  "extensionPoints": 100,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -568,27 +568,6 @@
     },
     {
       "token": "--gds-line-height-4xl",
-      "classification": "extension-point",
-      "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-line-height-lg",
-      "classification": "extension-point",
-      "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-line-height-md",
-      "classification": "extension-point",
-      "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-line-height-xl",
       "classification": "extension-point",
       "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
       "reviewBy": "2027-08-01",

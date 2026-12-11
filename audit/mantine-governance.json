@@ -788,6 +788,7 @@
         "packages/gds-core/src/chart-colors.ts",
         "packages/gds-core/src/icons.ts",
         "packages/gds-core/src/pictograms.tsx",
+        "packages/gds-theme/src/axes.ts",
         "packages/gds-theme/styles.css"
       ]
     },
@@ -903,12 +904,8 @@
       "declaredIn": "gdsTheme.spacing.lg",
       "value": "var(--gds-space-lg)",
       "files": [
-        "packages/gds-admin/src/EditorScaffold.tsx",
-        "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
-        "packages/gds-core/src/PublicBrandFooter.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/SurfacePresentation.ts"
+        "packages/gds-core/src/SafeStyles.tsx"
       ]
     },
     {
@@ -917,11 +914,7 @@
       "declaredIn": "gdsTheme.spacing.md",
       "value": "var(--gds-space-md)",
       "files": [
-        "packages/gds-core/src/DetailFactsTable.tsx",
-        "packages/gds-core/src/HeroSearchPanel.client.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
-        "packages/gds-core/src/ProviderCTA.tsx",
-        "packages/gds-core/src/QuickStartCard.tsx",
         "packages/gds-core/src/SafeStyles.tsx"
       ]
     },
@@ -931,8 +924,6 @@
       "declaredIn": "gdsTheme.spacing.sm",
       "value": "var(--gds-space-sm)",
       "files": [
-        "packages/gds-core/src/DetailFactsTable.tsx",
-        "packages/gds-core/src/GdsRichTextEditor.client.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-theme/styles.css"
@@ -944,9 +935,7 @@
       "declaredIn": "gdsTheme.spacing.xl",
       "value": "var(--gds-space-xl)",
       "files": [
-        "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
-        "packages/gds-core/src/PublicBrandFooter.tsx",
         "packages/gds-core/src/PublicShell.tsx",
         "packages/gds-core/src/SafeStyles.tsx"
       ]
@@ -957,13 +946,10 @@
       "declaredIn": "gdsTheme.spacing.xs",
       "value": "var(--gds-space-xs)",
       "files": [
-        "packages/gds-core/src/DocsShell.tsx",
         "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
         "packages/gds-core/src/ListingCard.tsx",
-        "packages/gds-core/src/QuickStartCard.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/chart-primitives.tsx"
+        "packages/gds-core/src/SafeStyles.tsx"
       ]
     },
     {
