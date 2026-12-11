@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useSafeMantineTheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
 import { isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
@@ -293,11 +294,14 @@ export function useGdsAmbientTheme(): GdsAmbientTheme {
 /**
  * The page structure of the ambient theme preset: where navigation sits, how the header
  * aligns and how wide content runs. Shells read it so selecting a theme re-lays out the page.
- * Follows {@link useGdsAmbientTheme}, so it updates when the runtime switches presets.
+ * Follows {@link useGdsAmbientTheme}, so it updates when the runtime switches presets. A Mantine
+ * theme from `createBrandTheme` that declares geometry (`archetype` or `axes`) carries its own
+ * structure in `other.gdsLayoutStructure`, which wins over the ambient preset.
  */
 export function useGdsLayoutStructure(): GdsLayoutStructure {
   const { preset } = useGdsAmbientTheme();
-  return getGdsThemeLayoutStructure(preset);
+  const brandStructure = useSafeMantineTheme().other?.gdsLayoutStructure as GdsLayoutStructure | undefined;
+  return brandStructure ?? getGdsThemeLayoutStructure(preset);
 }
 
 /**

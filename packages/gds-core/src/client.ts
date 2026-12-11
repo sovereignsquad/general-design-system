@@ -77,6 +77,7 @@ export * from './PublicNav';
 export * from './BottomTabBar';
 export { BOTTOM_TAB_MAX_ITEMS, BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
 export * from './SidebarNav';
+export * from './NavPresentation.client';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './AuthShell';

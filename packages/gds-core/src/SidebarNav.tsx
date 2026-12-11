@@ -2,11 +2,12 @@
 
 import { forwardRef } from 'react';
 import type { ReactNode } from 'react';
-import { Box, NavLink, Stack, Text, createPolymorphicComponent } from '@mantine/core';
+import { Box, Group, NavLink, Stack, Text, VisuallyHidden, createPolymorphicComponent } from '@mantine/core';
 import { useUncontrolled } from '@mantine/hooks';
 import type { NavLinkProps } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { getSemanticActionLabel, resolveSemanticActionConfig } from './vocabulary';
+import { useGdsNavPresentation } from './NavPresentation.client';
 import type { GdsVocabularyPack, SemanticActionId } from './vocabulary';
 
 /** Props for {@link SidebarNav}, the `<nav>` container. */
@@ -62,8 +63,16 @@ export interface SidebarNavItemProps extends Omit<NavLinkProps, 'label' | 'leftS
  */
 export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-gap' }: SidebarNavProps) {
   const { t } = useGdsTranslation();
+  const { orientation } = useGdsNavPresentation();
   const ariaLabel = ariaLabelProp ?? t('gds.sidebarNav.ariaLabel', "Primary navigation");
 
+  if (orientation === 'horizontal') {
+    return (
+      <Group component="nav" aria-label={ariaLabel} gap="inline-gap" wrap="nowrap" h="100%">
+        {children}
+      </Group>
+    );
+  }
   return (
     <Stack component="nav" aria-label={ariaLabel} gap={gap} h="100%">
       {children}
@@ -73,10 +82,28 @@ export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-ga
 
 /** Groups sidebar items under an optional heading; `pushToBottom` anchors the group to the bottom of the sidebar. */
 export function SidebarNavSection({ label, children, pushToBottom = false }: SidebarNavSectionProps) {
+  const { orientation, rail } = useGdsNavPresentation();
+  // In a bar or a rail the heading has no room; it stays as text for assistive technology.
+  if (orientation === 'horizontal') {
+    return (
+      <Group gap="inline-gap-tight" wrap="nowrap" ms={pushToBottom ? 'auto' : undefined}>
+        {label ? <VisuallyHidden>{label}</VisuallyHidden> : null}
+        {children}
+      </Group>
+    );
+  }
+  if (rail) {
+    return (
+      <Stack gap="text-gap-tight" mt={pushToBottom ? 'auto' : undefined}>
+        {label ? <VisuallyHidden>{label}</VisuallyHidden> : null}
+        {children}
+      </Stack>
+    );
+  }
   return (
     <Stack gap="stack-gap-xtight" mt={pushToBottom ? 'auto' : undefined}>
       {label ? (
-        <Text size="xs" fw={700} c="dimmed">
+        <Text size="xs" fw={700} c="dimmed" data-gds-nav-heading="">
           {label}
         </Text>
       ) : null}
@@ -105,6 +132,7 @@ const _SidebarNavItem = forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
     ...props
   }, ref) => {
     const { t } = useGdsTranslation();
+    const { orientation, rail } = useGdsNavPresentation();
     const hasChildren = Boolean(children);
     const [opened, setOpened] = useUncontrolled({ value: openedProp, defaultValue: defaultOpened, finalValue: false, onChange });
     // A parent with children is a disclosure button, not a link without href.
@@ -114,14 +142,21 @@ const _SidebarNavItem = forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
     const config = action ? resolveSemanticActionConfig(action, vocabularyPacks) : null;
     const Icon = config?.icon;
     const resolvedLabel = label ?? (action ? getSemanticActionLabel(action, t, vocabularyPacks) : undefined);
+    const leftSection = icon ?? (Icon ? <Icon size="1rem" stroke={1.5} /> : undefined);
+    // An icon-only rail item keeps its label as text for assistive technology; one without an icon keeps it visible.
+    const iconOnly = rail && Boolean(leftSection);
 
     return (
       <NavLink
         ref={ref}
-        label={resolvedLabel}
-        description={description}
-        leftSection={icon ?? (Icon ? <Icon size="1rem" stroke={1.5} /> : undefined)}
-        rightSection={badge ? <Box>{badge}</Box> : props.rightSection}
+        label={iconOnly ? <VisuallyHidden>{resolvedLabel}</VisuallyHidden> : resolvedLabel}
+        description={iconOnly ? undefined : description}
+        leftSection={leftSection}
+        rightSection={iconOnly ? undefined : badge ? <Box>{badge}</Box> : props.rightSection}
+        w={orientation === 'horizontal' ? 'auto' : undefined}
+        styles={iconOnly
+          ? { root: { justifyContent: 'center' }, section: { marginInlineEnd: 0 }, body: { flex: '0 0 auto' } }
+          : orientation === 'horizontal' ? { label: { whiteSpace: 'nowrap' } } : undefined}
         aria-label={ariaLabel ?? (typeof resolvedLabel === 'string' ? resolvedLabel : undefined)}
         aria-current={props.active ? 'page' : ariaCurrent}
         childrenOffset={childrenOffset}

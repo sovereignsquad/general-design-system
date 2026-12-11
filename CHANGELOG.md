@@ -24,6 +24,41 @@ All notable policy changes to the General Design System are recorded here.
 - Fixed: Button text weight ignored the theme's button treatment (`gdsTheme` set `fw: 600`); High contrast, Harbor, Ochre, Linen and Partner Discovery set button weight and strokes in their Mantine themes or preset CSS. They now declare them on the typography and surface axes.
 - `verify:theme-geometry-runtime` measures the card, control and divider stroke width and style, the disclosure rule and radius, the primary action stroke, and the casing and weight of each text treatment role. A new test holds body text on the `band` card header at 4.5:1 in every preset and scheme that uses it.
 
+### A theme decides more of the page structure (#1072)
+
+- `GdsLayoutAxis.structure` gains `sidebarStyle` (`full`, `rail`, `hidden`), `headerStyle` (`auto`, `compact`, `tall`), `phoneNavigation` (`auto`, `drawer`, `bottom-bar`) and `gridColumns` (1–24, default 12); `navigation` gains `top` and `contentWidth` gains `auto`, now the default. Each closed set is exported (`GDS_SIDEBAR_STYLES`, `GDS_HEADER_STYLES`, `GDS_PHONE_NAVIGATIONS`).
+- `DiscoveryShell` renders a horizontal navigation band for `top`, an icon-only column at `--gds-layout-rail-width` for `rail`, a column closed until the toggle opens it for `hidden`, a header at `--gds-layout-header-height-tall` for `tall`, and at phone width a bottom bar with a safe-area inset for `bottom-bar`. Each also has a shell prop.
+- `GdsNavPresentationProvider` and `useGdsNavPresentation()` (`@sovereignsquad/gds-core`) carry the shell's navigation presentation: `SidebarNav`, the `DocsShell` sidebar and the gds-admin `AppShell` sidebar lay out as a row in a top band or bottom bar and as icons with visually hidden labels in a rail.
+- New layout tokens: `--gds-layout-header-height-tall`, `--gds-layout-rail-width`, `--gds-layout-lede-max-width` (`GdsPageTemplates` and `WorkspaceHeader` ledes), `--gds-layout-form-max-width` (`AuthShell`), `--gds-layout-grid-columns` (`GdsColumnGrid` without `columns`) and `--gds-layout-content-width` (`PublicShell` and `ArticleShell` content columns). `PublicShell` reads `headerStyle` and `phoneNavigation` for its header variant and phone navigation mode.
+- `GDS_SHELL_HEIGHTS` no longer lists `header-default`; `--gds-layout-header-height-tall` replaces it.
+- `verify:theme-geometry-runtime` checks every preset in light and dark, at phone width (bottom bar or menu toggle) and in RTL (mirrored column), and adds canary scopes for the tall header and the rail.
+
+### Geometry archetypes for every colour preset (#1074)
+
+- `GDS_GEOMETRY_ARCHETYPES`, `GDS_GEOMETRY_ARCHETYPE_IDS` and `gdsArchetypeAxes(id, deviations)` (`@sovereignsquad/gds-theme`): five complete geometries (`compact-operations`, `comfortable-product`, `spacious-editorial`, `rounded-playful`, `structured-enterprise`) that a preset declares and deviates from.
+- The fifteen colour presets now declare an archetype, each with its own deviations, so no two presets share a geometry. `high-contrast` keeps its 2px strokes, bold buttons and `sm` modals over `structured-enterprise` and no longer sets Mantine `defaultRadius`.
+- `partner-discovery` declares its radii on the shape axis (pill-like `xl` actions and inputs, `md` cards) instead of Mantine `defaultRadius` and component radius props, so its radius rows match what renders.
+- The identity presets declare more structure: Monochrome a top band and compact header, Mint a rail, Wireframe a hidden sidebar, Linen and Gilded a tall header, Meadow and Sunset a phone bottom bar, Harbor a 16-column grid.
+
+### A brand theme declares its geometry (#1076)
+
+- `createBrandTheme` accepts `archetype` (a `GDS_GEOMETRY_ARCHETYPE_IDS` id) and `axes` (per-axis deviations, `GdsBrandGeometryOptions`) for every lane. The resolved axes become the brand's `--gds-*` axis tokens; without either the Harbor and Ochre lanes keep their own axes.
+- When a brand declares geometry, its layout structure travels as `mantineTheme.other.gdsLayoutStructure`, and `useGdsLayoutStructure()` prefers it to the ambient preset's, so the shells follow the brand.
+- `mergeGdsThemeAxes(base, deviations)` (`@sovereignsquad/gds-theme`) merges partial axes one level deep, the same merge presets and brands use.
+
+### Migration
+
+- `GDS_SHELL_HEIGHTS` no longer has `header-default`, and `--gds-shell-height-header-default` is gone. `PublicShell`'s default header now reads `--gds-layout-header-height-tall` (72px by default, set per theme); reference that instead.
+- `GdsLayoutStructure.contentWidth` defaults to `auto` (it was `full`), which keeps each shell's own default width. Code that reads the structure and treated `full` as the default handles `auto` the same way, or declares `contentWidth: 'full'`.
+- `GdsLayoutStructure` has four more required fields (`sidebarStyle`, `headerStyle`, `phoneNavigation`, `gridColumns`). Objects typed as a full `GdsLayoutStructure` add them; layout axes may still declare a partial structure.
+- Every colour preset other than `default` now declares a geometry archetype, so its radii, density, header and navigation differ from 6.x. Pin a preset's 6.x geometry by building a theme with `createBrandTheme({ ..., axes })` that restates the axes you relied on.
+- `high-contrast` no longer sets Mantine `defaultRadius: 'sm'`; components read the theme's radius roles instead.
+
+### The theme card wall is a radio group (#1081)
+
+- `GdsThemeCardWall` is a `radiogroup`: each card's action is a `radio` with `aria-checked`, only the selected card is in the tab order, and the arrow keys, Home and End move to and select another card (mirrored in RTL). The selected card's action reads "Selected".
+- `verify:theme-geometry-runtime` checks the wall on `/themes`: every card renders its own preset's card radius and display typeface, not the page's.
+
 ### Components name space roles, not steps (#1071)
 
 - The remaining 29 style-object spacing values in gds-core, gds-admin and gds-theme that named a step (`var(--gds-space-md)`, `var(--mantine-spacing-md)`) name the space role and tier with the same default value. `verify:density-token-adoption` now rejects a step reference in a style object.

@@ -81,6 +81,7 @@ Start a full page from a governed page template when one matches the task, befor
 
 - `@sovereignsquad/gds` — umbrella install (theme + core + admin); root, `/client`, `/server` entrypoints. Server Components import from `/server` and may render any GDS component, passing only serializable props; function props (column `render`, `onClick`) belong in a `'use client'` file.
 - `@sovereignsquad/gds-theme` — tokens, theme presets, VibeThemes, font lanes, motion system.
+  - Geometry: every colour preset declares one of five archetypes (`GDS_GEOMETRY_ARCHETYPES`: `compact-operations`, `comfortable-product`, `spacious-editorial`, `rounded-playful`, `structured-enterprise`) with its own deviations. A brand picks one with `createBrandTheme({ ..., archetype, axes })`; the layout axis decides navigation placement (`sidebar`, `sidebar-end`, `top`, `drawer`), sidebar style, header style, phone navigation, content width and grid columns, and the shells follow it. See THEME_GOVERNANCE.md "Geometry archetypes".
 - `@sovereignsquad/gds-core` — layouts, cards, shells, forms, tables, overlays, charts, access, i18n.
 - `@sovereignsquad/gds-admin` — operator scaffolds (`AppShell`, `PageHeader`, `ContentOpsEditor`, `ResponsiveDataView`).
 - `@sovereignsquad/gds-a11y` — Playwright/axe accessibility test helpers.

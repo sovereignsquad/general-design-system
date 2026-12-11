@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'forest',
+    axes: gdsArchetypeAxes('comfortable-product', { layout: { structure: { navigation: 'sidebar-end' } } }),
     label: 'Forest signal',
     primary: '#16a34a',
     accent: '#84cc16',

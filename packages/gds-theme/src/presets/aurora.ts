@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'aurora',
+    axes: gdsArchetypeAxes('spacious-editorial'),
     label: 'Aurora teal',
     primary: '#0d9488',
     accent: '#a3e635',

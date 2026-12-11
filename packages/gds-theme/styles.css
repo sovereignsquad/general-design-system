@@ -266,7 +266,6 @@ html[data-mantine-color-scheme='dark'] {
   --gds-control-gap-xl: var(--gds-space-xs);
   --gds-control-scale-xl: 1;
   --gds-shell-height-header-compact: 64px;
-  --gds-shell-height-header-default: 72px;
   --gds-shell-height-header-branded-quiet: 88px;
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
@@ -279,6 +278,12 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-sheet-top-radius: var(--gds-radius-sheet);
   --gds-layout-side-rail-width: 240px;
   --gds-layout-reading-max-width: 760px;
+  --gds-layout-header-height-tall: 72px;
+  --gds-layout-rail-width: 72px;
+  --gds-layout-lede-max-width: 640px;
+  --gds-layout-form-max-width: 540px;
+  --gds-layout-grid-columns: 12;
+  --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
   --gds-font-size-xs: calc(0.75rem * var(--mantine-scale));
   --gds-line-height-xs: 1.4;

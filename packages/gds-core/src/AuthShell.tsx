@@ -140,7 +140,7 @@ export function AuthShell({
 
   return (
     <Box py={{ base: 'section-gap-xloose', md: 'section-gap-2xloose' }}>
-      <Container size="xs">
+      <Container size="var(--gds-layout-form-max-width, 540px)">
         <Stack gap="stack-gap-xloose">
           {brand || headerActions ? (
             <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">

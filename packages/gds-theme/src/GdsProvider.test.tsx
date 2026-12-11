@@ -329,9 +329,11 @@ describe('GdsProvider', () => {
     // the reserved ai.* sub-brand lane (issue 697) is an optional GdsVibeTheme field, not a
     // member of the semantic role union every lane fills, so it is additive and per-preset by
     // design — excluded here so it cannot mask a real, accidental role-set divergence.
+    // Motion durations and easings are emitted only where a preset overrides them
+    // (resolveGdsMotionTokens), so they are additive per preset in the same way.
     const rolesPerTheme = new Map<string, Set<string>>();
     for (const node of semantic) {
-      if (node.role.startsWith('ai-')) continue;
+      if (node.role.startsWith('ai-') || /^motion-(duration|ease)-/.test(node.role)) continue;
       const set = rolesPerTheme.get(node.themeId) ?? new Set<string>();
       set.add(node.role);
       rolesPerTheme.set(node.themeId, set);

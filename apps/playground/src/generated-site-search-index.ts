@@ -3201,6 +3201,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsNavPresentationProvider",
+    "title": "GdsNavPresentationProvider",
+    "href": "/components#component-GdsNavPresentationProvider",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsNotificationBell",
     "title": "GdsNotificationBell",
     "href": "/patterns/feedback#entry-notifications",

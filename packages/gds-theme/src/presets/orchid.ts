@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'orchid',
+    axes: gdsArchetypeAxes('rounded-playful', { layout: { structure: { headerStyle: 'tall', headerAlign: 'center' } } }),
     mutedLight: '#5f6d82',
     label: 'Orchid signal',
     primary: '#9333ea',

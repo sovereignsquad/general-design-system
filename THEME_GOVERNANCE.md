@@ -835,9 +835,13 @@ declare. `0`, `none`, `auto` and props passed through from a caller are allowed.
 
 `npm run verify:theme-geometry-runtime` reads those rows on the built reference site for every preset, plus:
 
-- the shell: header height against `--gds-layout-header-height` and sidebar width against `--gds-layout-sidebar-width`;
-- the layout structure (#1072): `layout.structure.navigation` (the sidebar is visible on the declared side, or hidden for `drawer`), `layout.structure.headerAlign` (the brand row is centred within 2px for `center`) and `layout.structure.contentWidth` (the docs content column is the declared container width);
-- a `canary` scope: the default preset with every checked token overridden to an off-scale value, which fails any component that ignores a token even when no preset changes it;
+- the shell: header height against `--gds-layout-header-height` (`--gds-layout-header-height-tall` for a `tall` header) and sidebar width against `--gds-layout-sidebar-width` (`--gds-layout-rail-width` for a `rail`);
+- the layout structure (#1072): `layout.structure.navigation` (the column is visible on the declared side; hidden for `drawer` and for a `hidden` sidebar; for `top`, a horizontal band below the header and no column), `layout.structure.headerAlign` (the brand row is centred within 2px for `center`) and `layout.structure.contentWidth` (the docs content column is the declared container width, the full width for `auto`);
+- every preset again in the dark scheme (`<preset>:dark`);
+- every preset at 390px (`<preset>:phone`): a `bottom-bar` preset renders its navigation in a bar on the bottom edge at `--gds-layout-bottom-bar-height`, with a safe-area inset and no menu toggle; any other preset shows the toggle and no bar;
+- RTL scopes (`<preset>:rtl`, the Arabic locale): the navigation column is on the mirrored side, for a start and an end placement;
+- the theme card wall on `/themes` (#1081): a radio group with the page's preset checked, and every card's radius and title typeface equal to what its own preset declares when that preset runs the page;
+- `canary` scopes: the default preset, a preset with a tall header and a preset with a rail, with every checked token overridden to an off-scale value, which fails any component that ignores a token even when no preset changes it;
 - `identity`: a preset whose declared geometry equals the default preset's.
 
 Known failures are listed in `scripts/theme-geometry.baseline.mjs`, each with the issue that removes it. An unlisted failure fails the gate, and so does a listed failure that no longer occurs, so the list only shrinks. The current result is in `audit/theme-geometry-runtime.json`. The two-scale split described in the previous section is one of the listed failures: the Mantine spacing, radius and font-size scales do not follow a theme's axes until #1069.
@@ -901,14 +905,44 @@ value outside React. Each field is a closed set, and an unknown value throws.
 
 | Field | Values (default first) | Read by |
 | --- | --- | --- |
-| `navigation` | `sidebar`, `sidebar-end`, `drawer` | `DiscoveryShell` and every shell built on it (`DocsShell`, the gds-admin `AppShell`): a column at the inline start, a column at the inline end (Mantine's `aside` region), or no column, with the header toggle shown at every width |
+| `navigation` | `sidebar`, `sidebar-end`, `drawer`, `top` | `DiscoveryShell` and every shell built on it (`DocsShell`, the gds-admin `AppShell`): a column at the inline start, a column at the inline end (Mantine's `aside` region), no column with the header toggle shown at every width, or a horizontal band at the top of the main region |
+| `sidebarStyle` | `full`, `rail`, `hidden` | `DiscoveryShell`: a labelled column at `--gds-layout-sidebar-width`; an icon-only column at `--gds-layout-rail-width` whose items keep their label as their accessible name; or a column closed until the header toggle opens it |
 | `headerAlign` | `start`, `center` | `DocsShell`: the brand row at the inline start, or centred between the toggle and the actions |
-| `contentWidth` | `full`, `narrow` (720px), `standard` (960px), `wide` (1320px) | `DocsShell`'s content column, through the Mantine container sizes `sm`, `md` and `xl` |
+| `headerStyle` | `auto`, `compact`, `tall` | `DiscoveryShell`: `tall` uses `--gds-layout-header-height-tall`. `PublicShell`: `compact` selects its compact header, and its default height is `--gds-layout-header-height-tall` |
+| `phoneNavigation` | `auto`, `drawer`, `bottom-bar` | `DiscoveryShell`: `bottom-bar` puts the navigation in a bar on the bottom edge at phone width, with a safe-area inset and no menu toggle. `PublicShell`: `bottom-bar` with `navItems` selects the bottom tab bar, `drawer` the drawer |
+| `contentWidth` | `auto`, `full`, `narrow` (720px), `standard` (960px), `wide` (1320px) | `DocsShell`'s content column, through the Mantine container sizes `sm`, `md` and `xl`; `PublicShell` and `ArticleShell` through `--gds-layout-content-width`. `auto` keeps each shell's own width: full in `DocsShell`, `lg` in `PublicShell` and `ArticleShell` |
+| `gridColumns` | `12` (an integer from 1 to 24) | `GdsColumnGrid` without a `columns` prop, through `--gds-layout-grid-columns` |
 
-A shell prop (`navigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width
-every placement opens the navigation from the header toggle. `PublicShell` keeps its own
-`maxContentWidth` and `compact` props; its footer height and the padding above a bottom tab bar
-read `--gds-layout-footer-height` and `--gds-layout-content-bottom-padding`.
+`auto` means each shell's own default. A shell prop (`navigation`, `sidebarStyle`, `headerStyle`,
+`phoneNavigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width every
+placement except a bottom bar opens the navigation from the header toggle. `SidebarNav` reads
+`useGdsNavPresentation()`, which `DiscoveryShell` provides: horizontal in a top band or bottom
+bar, a rail in a `rail` column. `PublicShell` keeps its own `maxContentWidth` and `compact`
+props; its footer height and the padding above a bottom tab bar read
+`--gds-layout-footer-height` and `--gds-layout-content-bottom-padding`.
+
+Lengths that go with the structure: `header-height-tall` (72px), `rail-width` (72px),
+`lede-max-width` (640px, the lede under a page title in `GdsPageTemplates` and the gds-admin
+`WorkspaceHeader`) and `form-max-width` (540px, the `AuthShell` form column). `header-height-tall`
+and `rail-width` keep the 44px target floor.
+
+### Geometry archetypes (#1074)
+
+`GDS_GEOMETRY_ARCHETYPES` (`@sovereignsquad/gds-theme`) holds five complete starting geometries:
+`compact-operations`, `comfortable-product`, `spacious-editorial`, `rounded-playful` and
+`structured-enterprise`. Each sets shape, density, layout (with its structure), type scale,
+elevation, motion and surface; type lanes stay on the default lane so a preset's own faces
+apply. `gdsArchetypeAxes(id, deviations)` returns a preset's axes: the archetype with the preset's
+deviations merged one level deep (`shape.roles`, `density.spaceRoles`, `type.treatments`,
+`elevation.roles` and `layout.structure` key by key). Every colour preset declares an archetype;
+the identity presets declare their own axes.
+
+A brand theme declares geometry the same way: `createBrandTheme` takes `archetype` and `axes`
+(`GdsBrandGeometryOptions`) on every lane, resolved with `mergeGdsThemeAxes`. Without either the
+Harbor and Ochre lanes keep their own axes and the custom lane uses the defaults. When either is
+set, the layout structure travels as `mantineTheme.other.gdsLayoutStructure`, and
+`useGdsLayoutStructure()` reads it in preference to the ambient preset's, so the shells follow
+the brand (#1076).
 
 Governance rules:
 

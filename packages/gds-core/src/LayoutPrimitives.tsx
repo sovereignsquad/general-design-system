@@ -87,7 +87,11 @@ export interface GdsGridProps extends GdsLayoutPrimitiveBaseProps {
 
 /** Named column-grid track container that `GdsColumnGridItem` spans against. */
 export interface GdsColumnGridProps extends GdsLayoutPrimitiveBaseProps {
-  /** Total number of tracks in the grid — the same number `GdsColumnGridItem`'s `span` counts against. Defaults to 12, matching the most common column-grid convention (Carbon's 2x Grid, Ant Design's `Grid`). */
+  /**
+   * Total number of tracks in the grid — the same number `GdsColumnGridItem`'s `span` counts
+   * against. Defaults to the active theme's grid column count (`--gds-layout-grid-columns`, 12
+   * unless the layout axis declares `structure.gridColumns`).
+   */
   columns?: GdsResponsiveValue<number>;
 }
 
@@ -477,15 +481,20 @@ export const GdsGrid = forwardRef<HTMLElement, GdsGridProps>(function GdsGrid({
  * item 6.
  */
 export const GdsColumnGrid = forwardRef<HTMLElement, GdsColumnGridProps>(function GdsColumnGrid({
-  columns = 12,
+  columns,
   gap = 'grid-gap',
   component = 'div',
   className,
   style,
   ...props
 }, ref) {
-  const generatedClassName = composeResponsiveClass({ columns, type: 'column-grid' });
-  const css = responsiveCss(generatedClassName, 'grid-template-columns', columns, (value) => `repeat(${value}, minmax(0, 1fr))`, 12);
+  const generatedClassName = composeResponsiveClass({ columns: columns ?? 'theme', type: 'column-grid' });
+  const css = columns === undefined
+    ? ''
+    : responsiveCss(generatedClassName, 'grid-template-columns', columns, (value) => `repeat(${value}, minmax(0, 1fr))`, 12);
+  const baseTemplate = columns === undefined
+    ? 'repeat(var(--gds-layout-grid-columns, 12), minmax(0, 1fr))'
+    : `repeat(${baseValue(columns, 12)}, minmax(0, 1fr))`;
   return (
     <>
       {renderResponsiveStyle(css)}
@@ -495,7 +504,7 @@ export const GdsColumnGrid = forwardRef<HTMLElement, GdsColumnGridProps>(functio
         display="grid"
         gap={gap}
         className={joinClassNames(generatedClassName, className)}
-        style={{ gridTemplateColumns: hasBreakpoints(columns) ? undefined : `repeat(${baseValue(columns, 12)}, minmax(0, 1fr))`, minWidth: 0, ...style }}
+        style={{ gridTemplateColumns: columns !== undefined && hasBreakpoints(columns) ? undefined : baseTemplate, minWidth: 0, ...style }}
         {...props}
       />
     </>

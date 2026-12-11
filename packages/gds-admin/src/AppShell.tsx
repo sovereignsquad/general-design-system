@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Divider, Group, Stack, Text } from '@mantine/core';
-import { DiscoveryShell, ThemeToggle, GdsTitle } from '@sovereignsquad/gds-core';
+import { Divider, Group, Stack, Text, VisuallyHidden } from '@mantine/core';
+import { DiscoveryShell, ThemeToggle, GdsTitle, useGdsNavPresentation } from '@sovereignsquad/gds-core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** Props for {@link AppShell}. */
@@ -83,7 +83,7 @@ export function AppShell({
 
   return (
     <DiscoveryShell
-      headerHeight={headerContext ? 72 : 60}
+      headerHeight={headerContext ? 'var(--gds-layout-header-height-tall, 72px)' : undefined}
       header={(
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">
           <Group wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
@@ -105,42 +105,77 @@ export function AppShell({
         </Group>
       )}
       sidebar={(
-        <Stack gap="stack-gap" h="100%">
-            {primaryNav ? (
-              <Stack gap="stack-gap-xtight">
-                <Text size="xs" fw={700} c="dimmed">
-                  {primaryHeading ?? t('gds.appShell.primaryHeading', 'Primary')}
-                </Text>
-                {primaryNav}
-              </Stack>
-            ) : null}
-            {secondaryNavigation ? (
-              <>
-                <Divider />
-                <Stack gap="stack-gap-xtight">
-                  <Text size="xs" fw={700} c="dimmed">
-                    {secondaryHeading ?? t('gds.appShell.secondaryHeading', 'More')}
-                  </Text>
-                  {secondaryNavigation}
-                </Stack>
-              </>
-            ) : null}
-          {accountPanel ? (
-              <>
-                <Divider mt="auto" />
-                <Stack gap="stack-gap-xtight">
-                  <Text size="xs" fw={700} c="dimmed">
-                    {accountHeading ?? t('gds.appShell.accountHeading', 'Account')}
-                  </Text>
-                  {accountPanel}
-                </Stack>
-              </>
-            ) : null}
-        </Stack>
+        <AppShellSidebar
+          primaryNav={primaryNav}
+          secondaryNavigation={secondaryNavigation}
+          accountPanel={accountPanel}
+          primaryHeading={primaryHeading ?? t('gds.appShell.primaryHeading', 'Primary')}
+          secondaryHeading={secondaryHeading ?? t('gds.appShell.secondaryHeading', 'More')}
+          accountHeading={accountHeading ?? t('gds.appShell.accountHeading', 'Account')}
+        />
       )}
       footer={mobileNavigation}
     >
       {children}
     </DiscoveryShell>
+  );
+}
+
+interface AppShellSidebarProps {
+  primaryNav?: ReactNode;
+  secondaryNavigation?: ReactNode;
+  accountPanel?: ReactNode;
+  primaryHeading: ReactNode;
+  secondaryHeading: ReactNode;
+  accountHeading: ReactNode;
+}
+
+function AppShellSidebar({
+  primaryNav,
+  secondaryNavigation,
+  accountPanel,
+  primaryHeading,
+  secondaryHeading,
+  accountHeading,
+}: AppShellSidebarProps) {
+  const { orientation, rail } = useGdsNavPresentation();
+  const horizontal = orientation === 'horizontal';
+  const Section = horizontal ? Group : Stack;
+  const wrap = horizontal ? 'nowrap' : undefined;
+  const heading = (label: ReactNode) => (horizontal || rail ? (
+    <VisuallyHidden data-gds-nav-heading="">{label}</VisuallyHidden>
+  ) : (
+    <Text size="xs" fw={700} c="dimmed" data-gds-nav-heading="">
+      {label}
+    </Text>
+  ));
+
+  return (
+    <Section gap="stack-gap" h={horizontal ? undefined : '100%'} wrap={wrap}>
+      {primaryNav ? (
+        <Section gap="stack-gap-xtight" wrap={wrap}>
+          {heading(primaryHeading)}
+          {primaryNav}
+        </Section>
+      ) : null}
+      {secondaryNavigation ? (
+        <>
+          {horizontal ? null : <Divider />}
+          <Section gap="stack-gap-xtight" wrap={wrap}>
+            {heading(secondaryHeading)}
+            {secondaryNavigation}
+          </Section>
+        </>
+      ) : null}
+      {accountPanel ? (
+        <>
+          {horizontal ? null : <Divider mt="auto" />}
+          <Section gap="stack-gap-xtight" wrap={wrap} ms={horizontal ? 'auto' : undefined}>
+            {heading(accountHeading)}
+            {accountPanel}
+          </Section>
+        </>
+      ) : null}
+    </Section>
   );
 }

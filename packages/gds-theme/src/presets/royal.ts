@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'royal',
+    axes: gdsArchetypeAxes('spacious-editorial', { layout: { structure: { navigation: 'sidebar', contentWidth: 'narrow' } } }),
     mutedLight: '#5f6d82',
     label: 'Royal violet',
     primary: '#7c3aed',

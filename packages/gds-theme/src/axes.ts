@@ -125,8 +125,10 @@ export interface GdsDensityAxis {
 export interface GdsLayoutAxis {
   /** Desktop sidebar width. */
   sidebarWidth?: string;
-  /** Shell header height. */
+  /** Compact shell header height: the app shells' default header. */
   headerHeight?: string;
+  /** Tall shell header height, used where the header style is `tall` or a header carries a second line. */
+  headerHeightTall?: string;
   /** Shell footer height, used when a footer is rendered. */
   footerHeight?: string;
   /**
@@ -153,31 +155,66 @@ export interface GdsLayoutAxis {
   sideRailWidth?: string;
   /** Max width of a reading column (article body, long-form docs). */
   readingMaxWidth?: string;
+  /** Width of the navigation column when the sidebar style is `rail` (icons only). */
+  railWidth?: string;
+  /** Max width of the supporting line under a page title. */
+  ledeMaxWidth?: string;
+  /** Max width of a single form column, such as a sign-in card. */
+  formMaxWidth?: string;
   /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
   structure?: Partial<GdsLayoutStructure>;
 }
 
 /**
  * Where a shell places its primary navigation at desktop width. On phone width every placement
- * opens the navigation from the header toggle.
+ * opens the navigation from the header toggle, or from a bottom bar (see {@link GdsPhoneNavigation}).
  *
  * - `sidebar`: a fixed column at the inline start.
  * - `sidebar-end`: a fixed column at the inline end.
+ * - `top`: a horizontal bar under the header; content takes the full width.
  * - `drawer`: hidden behind the header toggle at every width; content takes the full width.
  */
-export type GdsNavigationPlacement = 'sidebar' | 'sidebar-end' | 'drawer';
+export type GdsNavigationPlacement = 'sidebar' | 'sidebar-end' | 'top' | 'drawer';
+
+/**
+ * How a navigation column renders at desktop width: `full` with labels, `rail` with icons only
+ * at {@link GdsLayoutAxis.railWidth}, or `hidden` until the header toggle opens it.
+ */
+export type GdsSidebarStyle = 'full' | 'rail' | 'hidden';
 
 /** How a shell header lays out its brand: at the inline start, or centred between the toggle and the actions. */
 export type GdsHeaderAlign = 'start' | 'center';
 
-/** How wide a shell's content column runs: `narrow` 720px, `standard` 960px, `wide` 1320px, `full` the whole main area. */
-export type GdsContentWidthMode = 'narrow' | 'standard' | 'wide' | 'full';
+/**
+ * Shell header height: `compact` (`--gds-layout-header-height`), `tall`
+ * (`--gds-layout-header-height-tall`), or `auto`, each shell's own default (compact for
+ * `DiscoveryShell`, `DocsShell` and the admin `AppShell`, tall for `PublicShell`).
+ */
+export type GdsHeaderStyle = 'auto' | 'compact' | 'tall';
+
+/**
+ * Phone-width navigation: `drawer` from the header toggle, `bottom-bar` in a bar fixed to the
+ * bottom edge above the safe area, or `auto`, each shell's own default.
+ */
+export type GdsPhoneNavigation = 'auto' | 'drawer' | 'bottom-bar';
+
+/**
+ * How wide a shell's content column runs: `narrow` 720px, `standard` 960px, `wide` 1320px,
+ * `full` the whole main area, or `auto`, each shell's own default (`full` for `DocsShell`, 1140px
+ * for `PublicShell` and `ArticleShell`).
+ */
+export type GdsContentWidthMode = 'auto' | 'narrow' | 'standard' | 'wide' | 'full';
 
 /** A theme's page-structure decisions, read by the shells at render time. */
 export interface GdsLayoutStructure {
   navigation: GdsNavigationPlacement;
+  sidebarStyle: GdsSidebarStyle;
   headerAlign: GdsHeaderAlign;
+  headerStyle: GdsHeaderStyle;
+  phoneNavigation: GdsPhoneNavigation;
   contentWidth: GdsContentWidthMode;
+  /** Column count of the page grid that templates lay out on; an integer from 1 to 24. */
+  gridColumns: number;
 }
 
 /** Font lane roles a theme assigns. */
@@ -638,6 +675,7 @@ export const GDS_LAYOUT_DIMENSION_EXCEPTIONS: Partial<Record<keyof GdsLayoutAxis
 export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   sidebarWidth: '280px',
   headerHeight: '60px',
+  headerHeightTall: '72px',
   footerHeight: '68px',
   navItemHeight: '44px',
   contentMaxWidth: '1400px',
@@ -647,19 +685,44 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   sheetTopRadius: 'var(--gds-radius-sheet)',
   sideRailWidth: '240px',
   readingMaxWidth: '760px',
-  structure: { navigation: 'sidebar', headerAlign: 'start', contentWidth: 'full' },
+  railWidth: '72px',
+  ledeMaxWidth: '640px',
+  formMaxWidth: '540px',
+  structure: {
+    navigation: 'sidebar',
+    sidebarStyle: 'full',
+    headerAlign: 'start',
+    headerStyle: 'auto',
+    phoneNavigation: 'auto',
+    contentWidth: 'auto',
+    gridColumns: 12,
+  },
 };
 
 /** Every navigation placement. */
-export const GDS_NAVIGATION_PLACEMENTS: readonly GdsNavigationPlacement[] = ['sidebar', 'sidebar-end', 'drawer'];
+export const GDS_NAVIGATION_PLACEMENTS: readonly GdsNavigationPlacement[] = ['sidebar', 'sidebar-end', 'top', 'drawer'];
+/** Every sidebar style. */
+export const GDS_SIDEBAR_STYLES: readonly GdsSidebarStyle[] = ['full', 'rail', 'hidden'];
 /** Every header alignment. */
 export const GDS_HEADER_ALIGNS: readonly GdsHeaderAlign[] = ['start', 'center'];
+/** Every header style. */
+export const GDS_HEADER_STYLES: readonly GdsHeaderStyle[] = ['auto', 'compact', 'tall'];
+/** Every phone navigation mode. */
+export const GDS_PHONE_NAVIGATIONS: readonly GdsPhoneNavigation[] = ['auto', 'drawer', 'bottom-bar'];
+/** The `--gds-layout-content-width` value of each content width mode. */
+const GDS_CONTENT_WIDTH_VALUES: Record<GdsContentWidthMode, string> = {
+  auto: 'initial',
+  narrow: 'var(--container-size-sm)',
+  standard: 'var(--container-size-md)',
+  wide: 'var(--container-size-xl)',
+  full: '100%',
+};
 /** Every content width mode. */
-export const GDS_CONTENT_WIDTH_MODES: readonly GdsContentWidthMode[] = ['narrow', 'standard', 'wide', 'full'];
+export const GDS_CONTENT_WIDTH_MODES: readonly GdsContentWidthMode[] = ['auto', 'narrow', 'standard', 'wide', 'full'];
 
 /**
- * The structure a layout axis declares, merged over the defaults (`sidebar`, `start`, `full`).
- * Throws on a value outside the closed sets.
+ * The structure a layout axis declares, merged over {@link GDS_DEFAULT_LAYOUT_AXIS}'s structure.
+ * Throws on a value outside the closed sets, or a grid column count that is not an integer from 1 to 24.
  */
 export function resolveGdsLayoutStructure(axis: GdsLayoutAxis = {}, themeId = 'theme'): GdsLayoutStructure {
   const structure = { ...GDS_DEFAULT_LAYOUT_AXIS.structure, ...axis.structure } as GdsLayoutStructure;
@@ -669,8 +732,14 @@ export function resolveGdsLayoutStructure(axis: GdsLayoutAxis = {}, themeId = 't
     }
   };
   check('navigation', GDS_NAVIGATION_PLACEMENTS);
+  check('sidebarStyle', GDS_SIDEBAR_STYLES);
   check('headerAlign', GDS_HEADER_ALIGNS);
+  check('headerStyle', GDS_HEADER_STYLES);
+  check('phoneNavigation', GDS_PHONE_NAVIGATIONS);
   check('contentWidth', GDS_CONTENT_WIDTH_MODES);
+  if (!Number.isInteger(structure.gridColumns) || structure.gridColumns < 1 || structure.gridColumns > 24) {
+    throw new GdsAxisError(`${themeId}: layout structure "gridColumns" is ${String(structure.gridColumns)}; it must be an integer from 1 to 24.`);
+  }
   return structure;
 }
 
@@ -998,7 +1067,6 @@ export function gdsSpace(step: GdsSpaceStep | GdsSpaceRoleKey): string {
  */
 export const GDS_SHELL_HEIGHTS: Record<string, number> = {
   'header-compact': 64,
-  'header-default': 72,
   'header-branded-quiet': 88,
 };
 
@@ -1045,7 +1113,7 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
     if (px <= 0) {
       throw new GdsAxisError(`${themeId}: layout field "${key}" is "${value}", which is not a positive dimension.`);
     }
-    if ((key === 'headerHeight' || key === 'footerHeight' || key === 'bottomBarHeight') && px < GDS_MIN_TARGET_PX) {
+    if ((key === 'headerHeight' || key === 'headerHeightTall' || key === 'footerHeight' || key === 'bottomBarHeight' || key === 'railWidth') && px < GDS_MIN_TARGET_PX) {
       throw new GdsAxisError(
         `${themeId}: layout field "${key}" is ${value}, below the ${GDS_MIN_TARGET_PX}px target floor. This region hosts an `
         + 'interactive target that cannot be shorter than the target it contains.',
@@ -1072,7 +1140,7 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
 export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'theme'): Record<string, string> {
   const merged: Required<GdsLayoutAxis> = { ...GDS_DEFAULT_LAYOUT_AXIS, ...axis };
   validateGdsLayoutAxis(merged, themeId);
-  resolveGdsLayoutStructure(merged, themeId);
+  const structure = resolveGdsLayoutStructure(merged, themeId);
 
   const sheetTopRadius = isGdsRadiusStep(merged.sheetTopRadius)
     ? `var(--gds-radius-${merged.sheetTopRadius})`
@@ -1090,6 +1158,13 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-sheet-top-radius': sheetTopRadius,
     '--gds-layout-side-rail-width': merged.sideRailWidth,
     '--gds-layout-reading-max-width': merged.readingMaxWidth,
+    '--gds-layout-header-height-tall': merged.headerHeightTall,
+    '--gds-layout-rail-width': merged.railWidth,
+    '--gds-layout-lede-max-width': merged.ledeMaxWidth,
+    '--gds-layout-form-max-width': merged.formMaxWidth,
+    '--gds-layout-grid-columns': String(structure.gridColumns),
+    // `initial` leaves the property guaranteed-invalid, so each shell's own fallback width applies.
+    '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[structure.contentWidth],
   };
 }
 

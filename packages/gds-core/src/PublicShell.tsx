@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
+import { useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
@@ -47,9 +48,20 @@ export interface PublicShellProps {
   children: ReactNode;
   headerBordered?: boolean;
   compact?: boolean;
-  /** Max content width: a Mantine container size or an explicit pixel width. */
+  /**
+   * Max content width: a Mantine container size or an explicit pixel width. Defaults to the
+   * active theme's content width, or `lg` (`md` when `compact`) when the theme leaves it `auto`.
+   */
   maxContentWidth?: number | 'sm' | 'md' | 'lg';
+  /**
+   * Header variant. Defaults to `compact` when the active theme's header style is `compact`,
+   * otherwise `default`, whose height is `--gds-layout-header-height-tall`.
+   */
   headerVariant?: PublicShellHeaderVariant;
+  /**
+   * Mobile navigation mode. Defaults to `bottom-tab` when the active theme's phone navigation is
+   * `bottom-bar` and `navItems` are set, `drawer` when it is `drawer`, otherwise `sheet`.
+   */
   mobileNavigationMode?: PublicShellMobileNavigationMode;
   /** Options applied when `mobileNavigationMode` is `bottom-tab`. */
   bottomTab?: PublicShellBottomTabOptions;
@@ -132,19 +144,23 @@ export function PublicShell({
   headerBordered = true,
   compact = false,
   maxContentWidth,
-  headerVariant = 'default',
-  mobileNavigationMode = 'sheet',
+  headerVariant: headerVariantProp,
+  mobileNavigationMode: mobileNavigationModeProp,
   bottomTab,
   classNames,
 }: PublicShellProps) {
+  const structure = useGdsLayoutStructure();
+  const headerVariant = headerVariantProp ?? (structure.headerStyle === 'compact' ? 'compact' : 'default');
+  const mobileNavigationMode = mobileNavigationModeProp ?? (
+    structure.phoneNavigation === 'bottom-bar' && navItems?.length ? 'bottom-tab'
+      : structure.phoneNavigation === 'drawer' ? 'drawer'
+        : 'sheet');
   const resolvedNavigation = navigation ?? (navItems ? <PublicNav items={navItems} activeId={activeNavId} /> : null);
-  const containerSize = maxContentWidth ?? (compact ? 'md' : 'lg');
-  // The shipped values (64/72/88), formalized as governed --gds-shell-height-* tokens
-  // (issue 625) instead of bare numbers — see resolveGdsShellHeightTokens in gds-theme.
+  const containerSize = maxContentWidth ?? (compact ? 'md' : 'var(--gds-layout-content-width, var(--container-size-lg))');
   const headerHeight =
     headerVariant === 'compact' ? 'var(--gds-shell-height-header-compact, 64px)'
       : headerVariant === 'branded-quiet' ? 'var(--gds-shell-height-header-branded-quiet, 88px)'
-        : 'var(--gds-shell-height-header-default, 72px)';
+        : 'var(--gds-layout-header-height-tall, 72px)';
   const mainPadding = headerVariant === 'compact' ? 'section-gap-loose' : 'section-gap-xloose';
   const usesBottomTabNavigation = mobileNavigationMode === 'bottom-tab' && Boolean(navItems?.length);
   const usesInlineMobileNavigation =

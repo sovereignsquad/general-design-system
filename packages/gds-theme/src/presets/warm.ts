@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'warm',
+    axes: gdsArchetypeAxes('comfortable-product', { shape: { roles: { button: 'pill' } }, layout: { structure: { headerAlign: 'center' } } }),
     label: 'Warm sand',
     primary: '#b45309',
     accent: '#f97316',

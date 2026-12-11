@@ -1,6 +1,6 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
-import { GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
+import { gdsArchetypeAxes } from './archetypes';
 
 // Accessibility lane (#453): a maximal-contrast, flat, undecorated preset built
 // on the `high-contrast` VibeTheme tokens. `primaryColor: 'dark'` + autoContrast
@@ -11,7 +11,6 @@ const highContrastMantineOverride: MantineThemeOverride = {
   primaryColor: 'dark',
   autoContrast: true,
   luminanceThreshold: 0.4,
-  defaultRadius: 'sm',
   shadows: { xs: 'none', sm: 'none', md: 'none', lg: 'none', xl: 'none' },
   components: {
     AppShell: {
@@ -50,12 +49,11 @@ export default defineGdsThemePreset({
   vibe: {
     id: 'high-contrast',
     label: 'High contrast',
-    // Modals on `sm`, matching the preset's Mantine `defaultRadius: 'sm'`.
-    axes: {
-      shape: { scale: GDS_DEFAULT_SHAPE_AXIS.scale, roles: { modal: 'sm' } },
-      type: { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, treatments: { button: { weight: 'bold' } } },
+    axes: gdsArchetypeAxes('structured-enterprise', {
+      shape: { roles: { modal: 'sm' } },
+      type: { treatments: { button: { weight: 'bold' } } },
       surface: { strokeWidth: '2px' },
-    },
+    }),
     primary: '#0b3d91',
     accent: '#7a1fa2',
     glow: 'rgba(0, 0, 0, 0.25)',

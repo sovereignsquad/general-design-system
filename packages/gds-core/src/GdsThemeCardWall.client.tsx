@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { Accordion, Button, Card, Code, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import {
   GdsVibeThemeScope,
@@ -23,7 +24,7 @@ export interface GdsThemeCardWallCopy {
 export interface GdsThemeCardWallProps {
   /** Selected preset. */
   value: GdsThemePresetId;
-  /** Called with the preset whose card action was pressed. */
+  /** Called with the preset whose card was chosen, by click or by arrow key. */
   onChange: (preset: GdsThemePresetId) => void;
   /** Presets to show, in order. Defaults to every preset in registry order. */
   presets?: readonly GdsThemePresetId[];
@@ -31,7 +32,7 @@ export interface GdsThemeCardWallProps {
   copy?: Partial<Record<GdsThemePresetId, GdsThemeCardWallCopy>>;
   /** Scheme each card renders in. Defaults to `light`. */
   scheme?: 'light' | 'dark';
-  /** Accessible name of the group of cards. */
+  /** Accessible name of the radio group of cards. */
   label: string;
   /**
    * Number of cards shown before a "Show all themes" control. The selected preset is always
@@ -47,11 +48,13 @@ interface GdsThemeCardProps {
   name: string;
   description?: string;
   selected: boolean;
+  /** The one card in the tab order: the selected card, or the first when none is shown selected. */
+  tabStop: boolean;
   scheme: 'light' | 'dark';
   onSelect: (id: GdsThemePresetId) => void;
 }
 
-const GdsThemeCard = memo(function GdsThemeCard({ id, name, description, selected, scheme, onSelect }: GdsThemeCardProps) {
+const GdsThemeCard = memo(function GdsThemeCard({ id, name, description, selected, tabStop, scheme, onSelect }: GdsThemeCardProps) {
   const { t } = useGdsTranslation();
   const lanes = getGdsThemeFontLanes(id);
   const structure = getGdsThemeLayoutStructure(id);
@@ -106,7 +109,10 @@ const GdsThemeCard = memo(function GdsThemeCard({ id, name, description, selecte
             mt="auto"
             fullWidth
             variant={selected ? 'outline' : 'filled'}
-            aria-pressed={selected}
+            role="radio"
+            aria-checked={selected}
+            tabIndex={tabStop ? 0 : -1}
+            data-gds-theme-card-radio={id}
             aria-label={`${selected ? t('gds.themeCardWall.selected', 'Selected') : t('gds.themeCardWall.use', 'Use this theme')}: ${name}`}
             onClick={() => onSelect(id)}
           >
@@ -120,8 +126,10 @@ const GdsThemeCard = memo(function GdsThemeCard({ id, name, description, selecte
 
 /**
  * A wall of theme cards, each rendered inside its own preset: its colours, typefaces, text
- * treatment, radius, strokes, card header, accent stripe and disclosure frame. Pressing a card's
- * action selects that preset.
+ * treatment, radius, strokes, card header, accent stripe and disclosure frame. The wall is a radio
+ * group: each card's action is a radio, only the selected one is in the tab order, and the arrow
+ * keys, Home and End move to and select another card. The selected card says "Selected" in text,
+ * not only in colour.
  *
  * Every card loads the stylesheets of its own font lanes, so a card shows its real faces even
  * when the page runs a different preset.
@@ -173,8 +181,38 @@ export function GdsThemeCardWall({ value, onChange, presets, copy, scheme = 'lig
     return head.includes(value) || !ids.includes(value) ? head : [...head, value];
   }, [collapsible, expanded, ids, collapsedCount, value]);
 
+  const tabStopId = visibleIds.includes(value) ? value : visibleIds[0];
+  const gridRef = useRef<HTMLDivElement>(null);
+  const onKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement;
+    const current = target.getAttribute('data-gds-theme-card-radio') as GdsThemePresetId | null;
+    if (!current) return;
+    const index = visibleIds.indexOf(current);
+    const rtl = getComputedStyle(target).direction === 'rtl';
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+    let next = -1;
+    if (event.key === forward || event.key === 'ArrowDown') next = (index + 1) % visibleIds.length;
+    else if (event.key === backward || event.key === 'ArrowUp') next = (index - 1 + visibleIds.length) % visibleIds.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = visibleIds.length - 1;
+    if (next < 0) return;
+    event.preventDefault();
+    const nextId = visibleIds[next];
+    gridRef.current?.querySelector<HTMLElement>(`[data-gds-theme-card-radio="${nextId}"]`)?.focus();
+    select(nextId);
+  }, [visibleIds, select]);
+
   const grid = (
-    <SimpleGrid role="group" aria-label={label} cols={{ base: 1, sm: 2, lg: 3 }} spacing="grid-gap" data-gds-theme-card-wall>
+    <SimpleGrid
+      ref={gridRef}
+      role="radiogroup"
+      aria-label={label}
+      cols={{ base: 1, sm: 2, lg: 3 }}
+      spacing="grid-gap"
+      data-gds-theme-card-wall
+      onKeyDown={onKeyDown}
+    >
       {visibleIds.map((id) => (
         <GdsThemeCard
           key={id}
@@ -182,6 +220,7 @@ export function GdsThemeCardWall({ value, onChange, presets, copy, scheme = 'lig
           name={copy?.[id]?.label ?? catalog.find((item) => item.id === id)?.label ?? id}
           description={copy?.[id]?.description}
           selected={id === value}
+          tabStop={id === tabStopId}
           scheme={scheme}
           onSelect={select}
         />

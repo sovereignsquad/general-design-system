@@ -445,7 +445,7 @@ export function GdsEmptyStateTemplate({
         <Stack align="center" gap="stack-gap-loose" ta="center">
           {illustration}
           <GdsTitle order={2}>{title}</GdsTitle>
-          {description ? <Text c="dimmed" maw={560}>{description}</Text> : null}
+          {description ? <Text c="dimmed" maw="var(--gds-layout-lede-max-width, 640px)">{description}</Text> : null}
           {renderActions(actions)}
         </Stack>
       </Card>

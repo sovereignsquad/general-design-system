@@ -2,11 +2,13 @@
 
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { GdsDocumentTitleProvider } from './GdsDocumentTitle.client';
-import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition } from '@mantine/core';
+import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition, VisuallyHidden } from '@mantine/core';
 import type { NativeSelectProps } from '@mantine/core';
 import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsContentWidthMode, GdsHeaderAlign } from '@sovereignsquad/gds-theme';
 import { DiscoveryShell } from './DiscoveryShell';
+import { useGdsNavPresentation } from './NavPresentation.client';
+import { resolveGdsContentContainerSize } from './content-width';
 
 /** Props for {@link DocsShell}. */
 export interface DocsShellProps {
@@ -71,43 +73,36 @@ function isNavigationActivationTarget(target: EventTarget | null) {
 
 function DocsShellSidebar({ primaryNavigation, secondaryNavigation }: DocsShellSidebarProps) {
   const { t } = useGdsTranslation();
+  const { orientation, rail } = useGdsNavPresentation();
+  const horizontal = orientation === 'horizontal';
+  const Section = horizontal ? Group : Stack;
+  const heading = (label: string) => (horizontal || rail ? (
+    <VisuallyHidden data-gds-nav-heading="">{label}</VisuallyHidden>
+  ) : (
+    <Text size="xs" fw={700} c="dimmed" data-gds-nav-heading="">
+      {label}
+    </Text>
+  ));
 
   return (
-    <Stack gap="stack-gap" h="100%">
+    <Section gap="stack-gap" h={horizontal ? undefined : '100%'} wrap={horizontal ? 'nowrap' : undefined}>
       {primaryNavigation ? (
-        <Stack gap="stack-gap-xtight">
-          <Text size="xs" fw={700} c="dimmed">
-            {t('gds.navigation.primary', 'Primary')}
-          </Text>
+        <Section gap="stack-gap-xtight" wrap={horizontal ? 'nowrap' : undefined}>
+          {heading(t('gds.navigation.primary', 'Primary'))}
           {primaryNavigation}
-        </Stack>
+        </Section>
       ) : null}
       {secondaryNavigation ? (
         <>
-          <Divider />
-          <Stack gap="stack-gap-xtight">
-            <Text size="xs" fw={700} c="dimmed">
-              {t('gds.navigation.more', 'More')}
-            </Text>
+          {horizontal ? null : <Divider />}
+          <Section gap="stack-gap-xtight" wrap={horizontal ? 'nowrap' : undefined}>
+            {heading(t('gds.navigation.more', 'More'))}
             {secondaryNavigation}
-          </Stack>
+          </Section>
         </>
       ) : null}
-    </Stack>
+    </Section>
   );
-}
-
-const CONTENT_WIDTH_CONTAINER_SIZE: Record<GdsContentWidthMode, string> = {
-  narrow: 'sm',
-  standard: 'md',
-  wide: 'xl',
-  full: '100%',
-};
-
-function resolveContentContainerSize(value: NonNullable<DocsShellProps['contentWidth']>) {
-  return typeof value === 'string' && value in CONTENT_WIDTH_CONTAINER_SIZE
-    ? CONTENT_WIDTH_CONTAINER_SIZE[value as GdsContentWidthMode]
-    : value;
 }
 
 /** Compact, width-clamped native select for the docs header action row (e.g. version/language pickers). */
@@ -287,7 +282,7 @@ export function DocsShell({
       hideMobileNavigationToggle={mobileNavigationMode === 'inline-collapse' && Boolean(mobileNavigation)}
     >
       {/* The shell's main area already pads; on phones a second inset only costs width. */}
-      <Container data-gds-docs-shell-content size={resolveContentContainerSize(contentWidth)} px={{ base: 0, sm: 'page-gutter' }} py="section-gap-loose" w="100%">
+      <Container data-gds-docs-shell-content size={resolveGdsContentContainerSize(contentWidth, '100%')} px={{ base: 0, sm: 'page-gutter' }} py="section-gap-loose" w="100%">
         {documentTitleSuffix ? (
           <GdsDocumentTitleProvider suffix={documentTitleSuffix}>{children}</GdsDocumentTitleProvider>
         ) : children}

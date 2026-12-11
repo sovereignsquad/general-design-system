@@ -27,17 +27,39 @@ describe('GdsThemeCardWall', () => {
     expect(card.querySelector('[data-gds-card-header]')).not.toBeNull();
   });
 
-  it('marks the selected card and reports a new choice', () => {
+  it('is a radio group: the selected card is checked and the only tab stop, and a click reports a new choice', () => {
     const onChange = vi.fn();
     renderWithGds(<GdsThemeCardWall label="Themes" value="ruby" onChange={onChange} presets={['ruby', 'monochrome']} copy={{ monochrome: { label: 'Monochrome', description: 'Black and white.' } }} />);
-    expect(screen.getByRole('group', { name: 'Themes' })).toBeTruthy();
-    const selected = screen.getByRole('button', { pressed: true });
+    expect(screen.getByRole('radiogroup', { name: 'Themes' })).toBeTruthy();
+    const selected = screen.getByRole('radio', { checked: true });
     expect(selected.getAttribute('aria-label')).toContain('Ruby spark');
-    const other = screen.getByRole('button', { name: /Monochrome/ });
-    expect(other.getAttribute('aria-pressed')).toBe('false');
+    expect(selected.textContent).toBe('Selected');
+    expect(selected.getAttribute('tabindex')).toBe('0');
+    const other = screen.getByRole('radio', { name: /Monochrome/ });
+    expect(other.getAttribute('aria-checked')).toBe('false');
+    expect(other.getAttribute('tabindex')).toBe('-1');
     fireEvent.click(other);
     expect(onChange).toHaveBeenCalledWith('monochrome');
     expect(screen.getByText('Black and white.')).toBeTruthy();
+  });
+
+  it('moves focus and selection with the arrow keys, Home and End, wrapping at the ends', () => {
+    const onChange = vi.fn();
+    renderWithGds(<GdsThemeCardWall label="Themes" value="ruby" onChange={onChange} presets={['ruby', 'monochrome', 'mint']} />);
+    const radio = (id: string) => document.querySelector(`[data-gds-theme-card-radio="${id}"]`) as HTMLElement;
+    radio('ruby').focus();
+    fireEvent.keyDown(radio('ruby'), { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith('monochrome');
+    expect(document.activeElement).toBe(radio('monochrome'));
+    fireEvent.keyDown(radio('ruby'), { key: 'ArrowUp' });
+    expect(onChange).toHaveBeenLastCalledWith('mint');
+    fireEvent.keyDown(radio('ruby'), { key: 'End' });
+    expect(onChange).toHaveBeenLastCalledWith('mint');
+    fireEvent.keyDown(radio('mint'), { key: 'Home' });
+    expect(onChange).toHaveBeenLastCalledWith('ruby');
+    const calls = onChange.mock.calls.length;
+    fireEvent.keyDown(radio('ruby'), { key: 'a' });
+    expect(onChange.mock.calls.length).toBe(calls);
   });
 
   it('loads the stylesheet of every lane its cards use, once', () => {

@@ -374,6 +374,12 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-sheet-top-radius',
     '--gds-layout-side-rail-width',
     '--gds-layout-reading-max-width',
+    '--gds-layout-header-height-tall',
+    '--gds-layout-rail-width',
+    '--gds-layout-lede-max-width',
+    '--gds-layout-form-max-width',
+    '--gds-layout-grid-columns',
+    '--gds-layout-content-width',
   ] as const;
 
   it('emits every layout token at its documented defaults when no layout axis is declared (zero declarations)', () => {
@@ -440,17 +446,51 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-sheet-top-radius': 'var(--gds-radius-lg)',
       '--gds-layout-side-rail-width': '200px',
       '--gds-layout-reading-max-width': '680px',
+      '--gds-layout-header-height-tall': '72px',
+      '--gds-layout-rail-width': '72px',
+      '--gds-layout-lede-max-width': '640px',
+      '--gds-layout-form-max-width': '540px',
+      '--gds-layout-grid-columns': '12',
+      '--gds-layout-content-width': 'initial',
     });
   });
 
   it('resolves the layout structure over its defaults and rejects a value outside each closed set (#1072)', () => {
-    expect(resolveGdsLayoutStructure()).toEqual({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'full' });
-    expect(resolveGdsLayoutStructure({ structure: { navigation: 'drawer', contentWidth: 'narrow' } })).toEqual({ navigation: 'drawer', headerAlign: 'start', contentWidth: 'narrow' });
-    expect(() => resolveGdsLayoutStructure({ structure: { navigation: 'top' as never } }, 'x')).toThrow(/navigation" is "top"/);
+    const defaults = { navigation: 'sidebar', sidebarStyle: 'full', headerAlign: 'start', headerStyle: 'auto', phoneNavigation: 'auto', contentWidth: 'auto', gridColumns: 12 };
+    expect(resolveGdsLayoutStructure()).toEqual(defaults);
+    expect(resolveGdsLayoutStructure({ structure: { navigation: 'drawer', contentWidth: 'narrow' } })).toEqual({ ...defaults, navigation: 'drawer', contentWidth: 'narrow' });
+    expect(resolveGdsLayoutStructure({ structure: { navigation: 'top', sidebarStyle: 'rail', headerStyle: 'tall', phoneNavigation: 'bottom-bar', gridColumns: 16 } }))
+      .toEqual({ ...defaults, navigation: 'top', sidebarStyle: 'rail', headerStyle: 'tall', phoneNavigation: 'bottom-bar', gridColumns: 16 });
+    expect(() => resolveGdsLayoutStructure({ structure: { navigation: 'bottom' as never } }, 'x')).toThrow(/navigation" is "bottom"/);
     expect(() => resolveGdsLayoutTokens({ structure: { headerAlign: 'middle' as never } }, 'x')).toThrow(/headerAlign/);
+    expect(() => resolveGdsLayoutStructure({ structure: { sidebarStyle: 'mini' as never } }, 'x')).toThrow(/sidebarStyle/);
+    expect(() => resolveGdsLayoutStructure({ structure: { headerStyle: 'huge' as never } }, 'x')).toThrow(/headerStyle/);
+    expect(() => resolveGdsLayoutStructure({ structure: { phoneNavigation: 'tabs' as never } }, 'x')).toThrow(/phoneNavigation/);
+    for (const gridColumns of [0, 25, 1.5]) {
+      expect(() => resolveGdsLayoutStructure({ structure: { gridColumns } }, 'x')).toThrow(/gridColumns/);
+    }
     for (const { id } of getGdsVibeThemes()) {
       expect(() => getGdsThemeLayoutStructure(id)).not.toThrow();
     }
+  });
+
+  it('emits the structure lengths, the grid column count and the content width (#1072)', () => {
+    const tokens = resolveGdsLayoutTokens();
+    expect(tokens).toMatchObject({
+      '--gds-layout-header-height-tall': '72px',
+      '--gds-layout-rail-width': '72px',
+      '--gds-layout-lede-max-width': '640px',
+      '--gds-layout-form-max-width': '540px',
+      '--gds-layout-grid-columns': '12',
+      '--gds-layout-content-width': 'initial',
+    });
+    expect(resolveGdsLayoutTokens({ structure: { contentWidth: 'narrow', gridColumns: 8 } })).toMatchObject({
+      '--gds-layout-content-width': 'var(--container-size-sm)',
+      '--gds-layout-grid-columns': '8',
+    });
+    expect(resolveGdsLayoutTokens({ structure: { contentWidth: 'full' } })['--gds-layout-content-width']).toBe('100%');
+    expect(() => resolveGdsLayoutTokens({ railWidth: '40px' }, 'x')).toThrow(/railWidth/);
+    expect(() => resolveGdsLayoutTokens({ headerHeightTall: '40px' }, 'x')).toThrow(/headerHeightTall/);
   });
 
   it('resolves a GdsRadiusStep name for sheetTopRadius to its step token, a literal through verbatim, and the default to the sheet ROLE token', () => {

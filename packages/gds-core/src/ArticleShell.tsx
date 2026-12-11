@@ -25,7 +25,7 @@ export interface ArticleShellProps {
 /** Long-form article layout: a centered content column with eyebrow/title/lead/meta header and an optional right side rail on large screens. */
 export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }: ArticleShellProps) {
   return (
-    <Container size="lg" py="section-gap-xloose">
+    <Container size="var(--gds-layout-content-width, var(--container-size-lg))" py="section-gap-xloose">
       <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
         <Stack gap="stack-gap-loose" maw="var(--gds-layout-reading-max-width, 760px)" flex={1}>
           <Stack gap="stack-gap-tight">

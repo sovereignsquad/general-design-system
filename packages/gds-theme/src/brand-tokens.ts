@@ -2,7 +2,8 @@ import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@ma
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme } from './theme';
 import { parseCssColor, readableForeground, toRgbString } from './color-math';
-import { resolveGdsAxisTokens, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile } from './axes';
+import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
+import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
 import { ACCENT_ROLES, resolveGdsColorProportionProfile } from './color-proportion-classification';
 import { resolveGdsColorHarmonyProfile } from './color-harmony-classification';
 import { resolveGdsTypeScaleProfile } from './type-scale-profile';
@@ -16,6 +17,8 @@ import {
   emitClassUsaCssVariables,
   emitCssVariables,
   emitGoldAthleteCssVariables,
+  GDS_HARBOR_AXES,
+  GDS_OCHRE_AXES,
   classUsaDefaultColorRamps,
   goldAthleteDefaultColorRamps,
   type BrandColorRamp,
@@ -95,8 +98,33 @@ export interface BrandFonts {
   body: string;
 }
 
+/**
+ * Geometry a brand declares: an archetype to start from and deviations over it. Without an
+ * archetype the deviations apply over the brand's own axes (Harbor and Ochre lanes) or the
+ * defaults (a custom brand). The axes become the theme's `--gds-*` axis tokens. When either
+ * field is set, the layout structure is carried as `mantineTheme.other.gdsLayoutStructure`, which
+ * `useGdsLayoutStructure` reads in preference to the ambient preset's.
+ */
+export interface GdsBrandGeometryOptions {
+  /** Starting geometry from `GDS_GEOMETRY_ARCHETYPES`. */
+  archetype?: GdsGeometryArchetypeId;
+  /** Per-axis deviations, merged one level deep as `mergeGdsThemeAxes` does. */
+  axes?: GdsGeometryDeviations;
+}
+
+/** `other.gdsLayoutStructure` when the brand declares geometry; a preset built on a lane declares none and keeps the preset's structure. */
+function brandLayoutStructure(axes: GdsThemeAxes, options: GdsBrandGeometryOptions, id: string) {
+  return options.archetype || options.axes ? { gdsLayoutStructure: resolveGdsLayoutStructure(axes.layout, id) } : {};
+}
+
+/** The brand's axes: the archetype or the lane's own axes, with the declared deviations. */
+function resolveBrandAxes(laneAxes: GdsThemeAxes, options: GdsBrandGeometryOptions): GdsThemeAxes {
+  const base = options.archetype ? GDS_GEOMETRY_ARCHETYPES[options.archetype] : laneAxes;
+  return options.axes ? mergeGdsThemeAxes(base, options.axes) : base;
+}
+
 /** Options for `createBrandTheme('harbor', ...)`; every field is optional and falls back to the built-in Harbor defaults. */
-export interface CreateClassUsaBrandThemeOptions {
+export interface CreateClassUsaBrandThemeOptions extends GdsBrandGeometryOptions {
   /** Override any subset of the Harbor color ramps. */
   colorRamps?: Partial<ClassUsaColorRamps>;
   /** Override the display and/or body font. */
@@ -114,7 +142,7 @@ export interface CreateClassUsaBrandThemeOptions {
 }
 
 /** Options for `createBrandTheme('ochre', ...)`; every field is optional and falls back to the built-in Ochre defaults. */
-export interface CreateGoldAthleteBrandThemeOptions {
+export interface CreateGoldAthleteBrandThemeOptions extends GdsBrandGeometryOptions {
   /** Override any subset of the Ochre color ramps. */
   colorRamps?: Partial<GoldAthleteColorRamps>;
   /** Override the display and/or body font. */
@@ -132,7 +160,7 @@ export interface CreateGoldAthleteBrandThemeOptions {
 }
 
 /** Options for the legacy `createBrandTheme(options)` entry point (five role colours plus two fonts). */
-export interface CreateBrandThemeOptions {
+export interface CreateBrandThemeOptions extends GdsBrandGeometryOptions {
   /** Five brand role colours (required); see `BrandColorRamps` for the role of each field. */
   brandColors: BrandColorRamps;
   /** Display and body fonts (required). */
@@ -576,7 +604,8 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
 
   // Same key set as the class-usa and gold-athlete lane emitters: the default axis tokens, then
   // the semantic roles.
-  const cssVariables = { ...resolveGdsAxisTokens(undefined, 'brand'), ...emitCssVariables(tokens) };
+  const axes = resolveBrandAxes({}, opts);
+  const cssVariables = { ...resolveGdsAxisTokens(axes, 'brand'), ...emitCssVariables(tokens) };
 
   const brandOverrides: MantineThemeOverride = {
     fontFamily: `${opts.fonts.body}, system-ui, sans-serif`,
@@ -599,6 +628,7 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
     other: {
       gdsBrandThemeId: 'brand',
       gdsCssVariables: cssVariables,
+      ...brandLayoutStructure(axes, opts, 'brand'),
     },
   };
 
@@ -654,7 +684,8 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
     throw new GdsBrandThemeError('Harbor token graph failed validation.', graphReport.findings);
   }
 
-  const cssVariables = emitClassUsaCssVariables(ramps);
+  const axes = resolveBrandAxes(GDS_HARBOR_AXES, options);
+  const cssVariables = emitClassUsaCssVariables(ramps, axes);
   const brandOverrides: MantineThemeOverride = {
     fontFamily: `${fonts.body}, system-ui, sans-serif`,
     headings: {
@@ -749,6 +780,7 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
     other: {
       gdsBrandThemeId: 'harbor',
       gdsCssVariables: cssVariables,
+      ...brandLayoutStructure(axes, options, 'harbor'),
       gdsBrandRamps: ramps,
       gdsBrandSemanticTokens: tokens,
     },
@@ -803,7 +835,8 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
     throw new GdsBrandThemeError('Ochre token graph failed validation.', graphReport.findings);
   }
 
-  const cssVariables = emitGoldAthleteCssVariables(ramps);
+  const axes = resolveBrandAxes(GDS_OCHRE_AXES, options);
+  const cssVariables = emitGoldAthleteCssVariables(ramps, axes);
   const brandOverrides: MantineThemeOverride = {
     fontFamily: `${fonts.body}, system-ui, sans-serif`,
     headings: {
@@ -892,6 +925,7 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
     other: {
       gdsBrandThemeId: 'ochre',
       gdsCssVariables: cssVariables,
+      ...brandLayoutStructure(axes, options, 'ochre'),
       gdsBrandRamps: ramps,
       gdsBrandSemanticTokens: tokens,
     },

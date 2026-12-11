@@ -1430,6 +1430,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsNavPresentationProvider",
+    "status": "exempt",
+    "reason": "Provider/context (navigation presentation) — non-visual; shells set it, and the sidebar-navigation pattern is registered via SidebarNav."
+  },
+  {
     "name": "GdsNotificationBell",
     "status": "registered",
     "home": {

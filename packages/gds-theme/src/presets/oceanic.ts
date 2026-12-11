@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'oceanic',
+    axes: gdsArchetypeAxes('comfortable-product', { layout: { structure: { contentWidth: 'full', gridColumns: 16 } }, surface: { cardHeader: 'band' } }),
     label: 'Oceanic wave',
     primary: '#0891b2',
     accent: '#2563eb',

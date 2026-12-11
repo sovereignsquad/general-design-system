@@ -5,9 +5,4 @@
 // preset ids and `canary`, or '*' for every scope where the check fails, or an object of such
 // lists keyed by @mantine/core major version when the versions render differently.
 
-export const THEME_GEOMETRY_KNOWN_FAILURES = [
-  { check: 'radius.role.button', scopes: ['partner-discovery'], issue: 1074 },
-  { check: 'radius.role.input', scopes: ['partner-discovery'], issue: 1074 },
-  { check: 'radius.role.card', scopes: ['partner-discovery'], issue: 1074 },
-  { check: 'identity', scopes: '*', issue: 1074 },
-];
+export const THEME_GEOMETRY_KNOWN_FAILURES = [];

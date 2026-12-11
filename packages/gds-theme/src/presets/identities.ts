@@ -32,8 +32,8 @@ function typography(display: GdsFontLaneId, body: GdsFontLaneId, treatments: Tre
   };
 }
 
-function layout(structure: GdsLayoutStructure): GdsLayoutAxis {
-  return { ...GDS_DEFAULT_LAYOUT_AXIS, structure };
+function layout(structure: Partial<GdsLayoutStructure>): GdsLayoutAxis {
+  return { ...GDS_DEFAULT_LAYOUT_AXIS, structure: { ...GDS_DEFAULT_LAYOUT_AXIS.structure, ...structure } };
 }
 
 function shape(scale: Partial<GdsShapeAxis['scale']>, roles: GdsShapeAxis['roles'], defaultStep: GdsShapeAxis['defaultStep'] = 'md'): GdsShapeAxis {
@@ -55,7 +55,7 @@ const SHARP_SCALE = { xs: '0', sm: '0', md: '0', lg: '0', xl: '0' };
 export const MEADOW_IDENTITY: GdsThemeAxes = {
   shape: shape({ sm: '0.5rem', md: '0.875rem', lg: '1.375rem', xl: '2rem' }, { card: 'lg', panel: 'lg', button: 'pill', input: 'md', chip: 'pill', badge: 'pill' }),
   density: density({ 'card-padding': { default: 'lg' }, 'grid-gap': { default: 'lg' } }),
-  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'standard' }),
+  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'standard', phoneNavigation: 'bottom-bar' }),
   type: typography('nunito', 'nunito', {
     heading: { weight: 'bold' },
     overline: { tracking: '0.12em' },
@@ -89,7 +89,7 @@ export const RUBY_IDENTITY: GdsThemeAxes = {
 export const MINT_IDENTITY: GdsThemeAxes = {
   shape: shape({ xs: '0.125rem', sm: '0.125rem', md: '0.1875rem', lg: '0.25rem', xl: '0.375rem' }, { button: 'sm', input: 'sm', card: 'md' }),
   density: density({ 'card-padding': { default: 'sm' }, 'stack-gap': { default: 'sm' }, 'grid-gap': { default: 'sm' } }),
-  layout: layout({ navigation: 'sidebar-end', headerAlign: 'start', contentWidth: 'full' }),
+  layout: layout({ navigation: 'sidebar-end', sidebarStyle: 'rail', headerAlign: 'start', contentWidth: 'full' }),
   type: typography('jetbrains-mono', 'dm-sans', {
     heading: { weight: 'semibold', tracking: '-0.01em' },
     label: { transform: 'uppercase', tracking: '0.06em' },
@@ -110,7 +110,7 @@ export const MINT_IDENTITY: GdsThemeAxes = {
 export const GILDED_IDENTITY: GdsThemeAxes = {
   shape: shape({ xs: '0.0625rem', sm: '0.125rem', md: '0.125rem', lg: '0.25rem', xl: '0.5rem' }, { button: 'sm', card: 'sm' }),
   density: density({ 'card-padding': { default: 'xl' }, 'section-gap': { default: '2xl' } }),
-  layout: layout({ navigation: 'sidebar', headerAlign: 'center', contentWidth: 'narrow' }),
+  layout: layout({ navigation: 'sidebar', headerAlign: 'center', headerStyle: 'tall', contentWidth: 'narrow' }),
   type: typography('cinzel', 'manrope', {
     heading: { transform: 'uppercase', tracking: '0.08em', weight: 'semibold' },
     button: { transform: 'uppercase', tracking: '0.14em', weight: 'semibold' },
@@ -130,7 +130,7 @@ export const LINEN_IDENTITY: GdsThemeAxes = {
   shape: shape({ md: '1rem', lg: '1.25rem', xl: '1.5rem' }, {
     card: 'md', panel: 'md', surface: 'md', button: 'lg', modal: 'xl', drawer: 'xl', chip: 'pill', badge: 'pill',
   }),
-  layout: layout({ navigation: 'drawer', headerAlign: 'center', contentWidth: 'standard' }),
+  layout: layout({ navigation: 'drawer', headerAlign: 'center', headerStyle: 'tall', contentWidth: 'standard' }),
   // DM Serif Display ships one weight, so headings are set at regular.
   type: typography('dm-serif-display', 'plus-jakarta', {
     heading: { weight: 'regular' },
@@ -146,7 +146,7 @@ export const LINEN_IDENTITY: GdsThemeAxes = {
 
 /** Nautical and trustworthy: serif headings, a side stripe, banded card headers, boxed disclosures. */
 export const HARBOR_IDENTITY: Omit<GdsThemeAxes, 'shape' | 'density'> = {
-  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'wide' }),
+  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'wide', gridColumns: 16 }),
   type: typography('playfair-display', 'inter', {
     heading: { weight: 'bold' },
     button: { weight: 'bold' },
@@ -160,7 +160,7 @@ export const HARBOR_IDENTITY: Omit<GdsThemeAxes, 'shape' | 'density'> = {
 /** Energetic: condensed uppercase display type, pill actions, borderless lifted cards, a thick top stripe. */
 export const SUNSET_IDENTITY: GdsThemeAxes = {
   shape: shape({ md: '0.75rem', lg: '1.25rem' }, { button: 'pill', chip: 'pill', badge: 'pill', card: 'lg' }),
-  layout: layout({ navigation: 'sidebar-end', headerAlign: 'center', contentWidth: 'wide' }),
+  layout: layout({ navigation: 'sidebar-end', headerAlign: 'center', contentWidth: 'wide', phoneNavigation: 'bottom-bar' }),
   type: typography('oswald', 'work-sans', {
     heading: { transform: 'uppercase', tracking: '0.01em', weight: 'semibold' },
     button: { transform: 'uppercase', tracking: '0.06em', weight: 'bold' },
@@ -194,7 +194,7 @@ export const COSMIC_IDENTITY: GdsThemeAxes = {
 /** Black and white only: square corners, heavy strokes, uppercase labels, no shadows. */
 export const MONOCHROME_IDENTITY: GdsThemeAxes = {
   shape: shape(SHARP_SCALE, { avatar: 'pill' }),
-  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'standard' }),
+  layout: layout({ navigation: 'top', headerAlign: 'start', headerStyle: 'compact', contentWidth: 'standard' }),
   type: typography('archivo', 'archivo', {
     heading: { weight: 'bold', tracking: '-0.02em' },
     label: { transform: 'uppercase', tracking: '0.08em', weight: 'bold' },
@@ -210,7 +210,7 @@ export const MONOCHROME_IDENTITY: GdsThemeAxes = {
 /** A low-fidelity prototype: handwritten type, hand-drawn grey strokes with uneven corners, flat boxes, no decoration. */
 export const WIREFRAME_IDENTITY: GdsThemeAxes = {
   shape: shape({ xs: '0.125rem', sm: '0.25rem', md: '0.375rem', lg: '0.5rem', xl: '0.75rem' }, { button: 'sm', input: 'sm', card: 'md' }),
-  layout: layout({ navigation: 'sidebar', headerAlign: 'start', contentWidth: 'standard' }),
+  layout: layout({ navigation: 'sidebar', sidebarStyle: 'hidden', headerAlign: 'start', contentWidth: 'standard' }),
   // Patrick Hand ships one weight; every role is set at regular so nothing is synthesised bold.
   type: typography('patrick-hand', 'patrick-hand', {
     heading: { weight: 'regular' },

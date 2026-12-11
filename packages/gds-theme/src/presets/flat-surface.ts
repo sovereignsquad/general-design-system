@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'flat-surface',
+    axes: gdsArchetypeAxes('structured-enterprise', { layout: { structure: { navigation: 'sidebar', sidebarStyle: 'hidden' } } }),
     label: 'Flat surface theme',
     primary: '#2563eb',
     accent: '#14b8a6',

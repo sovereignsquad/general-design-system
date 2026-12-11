@@ -42,6 +42,7 @@
     "GdsPlural": "i18n runtime surface (GdsI18nRuntime) \u2014 pluralization helper.",
     "GdsRelativeTime": "i18n formatter surface (GdsI18nRuntime) \u2014 relative-time formatter.",
     "GdsVocabulary": "i18n/vocabulary runtime surface (vocabulary) \u2014 provider/consumer helper, not a catalog pattern.",
+    "GdsNavPresentationProvider": "Provider/context (navigation presentation) \u2014 non-visual; shells set it, and the sidebar-navigation pattern is registered via SidebarNav.",
     "GdsConfirmProvider": "Provider/context (overlay confirm) \u2014 non-visual; the confirm pattern is registered via ConfirmDialog.",
     "GdsTourProvider": "Provider/context (guided-tour runtime) \u2014 non-visual controller; renders the spotlight/step-card overlay imperatively via useGdsTour, covered as support-api.",
     "GdsGuidedTour": "Declarative controller (guided tour) \u2014 renders null and starts a tour via useGdsTour; non-visual, covered as support-api.",

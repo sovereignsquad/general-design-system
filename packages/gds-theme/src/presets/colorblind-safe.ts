@@ -1,5 +1,6 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 
 const colorblindSafeMantineOverride: MantineThemeOverride = {
   primaryColor: 'blue',
@@ -22,6 +23,7 @@ export default defineGdsThemePreset({
   mantine: ({ extendGdsTheme }) => extendGdsTheme(colorblindSafeMantineOverride),
   vibe: {
     id: 'colorblind-safe',
+    axes: gdsArchetypeAxes('structured-enterprise'),
     label: 'Colorblind safe',
     primary: '#0072b2',
     accent: '#d55e00',

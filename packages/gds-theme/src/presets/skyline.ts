@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'skyline',
+    axes: gdsArchetypeAxes('compact-operations', { layout: { structure: { navigation: 'top' } } }),
     mutedLight: '#5f6d82',
     label: 'Skyline indigo',
     primary: '#4f46e5',

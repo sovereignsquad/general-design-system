@@ -236,3 +236,31 @@ describe('brandContrastRatio', () => {
     expect(() => brandContrastRatio('0b223e', '#faf7f1')).toThrow(/hex color/);
   });
 });
+
+describe('createBrandTheme geometry (#1076)', () => {
+  const brandFonts = { display: 'Bogart', body: 'Inter' };
+
+  it('emits an archetype with deviations as the brand axis tokens and carries its structure', () => {
+    const { cssVariables, mantineTheme } = createBrandTheme({
+      brandColors: classScoutColors,
+      fonts: brandFonts,
+      archetype: 'structured-enterprise',
+      axes: { layout: { structure: { navigation: 'sidebar' } }, shape: { roles: { card: 'lg' } } },
+    });
+    expect(cssVariables['--gds-radius-card']).toBe(cssVariables['--gds-radius-lg']);
+    expect(cssVariables['--gds-radius-lg']).toBe('0.25rem');
+    expect(mantineTheme.other.gdsLayoutStructure).toMatchObject({ navigation: 'sidebar', headerStyle: 'compact', contentWidth: 'wide' });
+  });
+
+  it('applies deviations over a lane’s own axes without an archetype', () => {
+    const lane = createBrandTheme('harbor');
+    const custom = createBrandTheme('harbor', { axes: { layout: { structure: { sidebarStyle: 'rail' } } } });
+    expect(custom.mantineTheme.other.gdsLayoutStructure).toMatchObject({ sidebarStyle: 'rail' });
+    expect(custom.cssVariables['--gds-radius-card']).toBe(lane.cssVariables['--gds-radius-card']);
+    expect(lane.mantineTheme.other.gdsLayoutStructure).toBeUndefined();
+  });
+
+  it('rejects an invalid structure value', () => {
+    expect(() => createBrandTheme('ochre', { axes: { layout: { structure: { navigation: 'bottom' as never } } } })).toThrow(GdsAxisError);
+  });
+});

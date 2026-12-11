@@ -1,6 +1,6 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { defineGdsThemePreset } from './define';
-import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
+import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS } from '../axes';
 import { neutralVibe } from './default';
 
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */
@@ -10,7 +10,6 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
     teal: ['#e8f5f2', '#cfe7e1', '#9bcfc3', '#67b5a5', '#3f9d8a', '#23816f', '#126858', '#08463b', '#06392f', '#03251f'],
     lime: ['#ecffe4', '#d4ffc2', '#a4f58c', '#75e653', '#4fd51f', '#2fc800', '#28a900', '#208700', '#196900', '#104500'],
   },
-  defaultRadius: 'md',
   black: '#010800',
   white: '#ffffff',
   components: {
@@ -29,13 +28,11 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
     },
     Button: {
       defaultProps: {
-        radius: 'xl',
         size: 'sm',
       },
     },
     Card: {
       defaultProps: {
-        radius: 'md',
         withBorder: true,
         shadow: undefined,
       },
@@ -49,7 +46,6 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
     },
     Paper: {
       defaultProps: {
-        radius: 'md',
         withBorder: true,
       },
       styles: {
@@ -61,25 +57,12 @@ const partnerDiscoveryMantineOverride: MantineThemeOverride = {
       },
     },
     TextInput: {
-      defaultProps: {
-        radius: 'xl',
-      },
       styles: {
         input: {
           color: 'light-dark(#010800, #f4f7fb)',
           background: 'light-dark(#ffffff, #0d211c)',
           borderColor: 'light-dark(#dddddd, #204a2c)',
         },
-      },
-    },
-    Badge: {
-      defaultProps: {
-        radius: 'xl',
-      },
-    },
-    Modal: {
-      defaultProps: {
-        radius: 'md',
       },
     },
   },
@@ -108,6 +91,8 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     axes: {
+      // Pill-like actions, inputs and badges on 8px cards and dialogs.
+      shape: { ...GDS_DEFAULT_SHAPE_AXIS, roles: { button: 'xl', input: 'xl', badge: 'xl', chip: 'xl', card: 'md', panel: 'md', modal: 'md' } },
       density: GDS_BRAND_LANE_DENSITY_AXIS,
       type: {
         ...GDS_DEFAULT_TYPOGRAPHY_AXIS,

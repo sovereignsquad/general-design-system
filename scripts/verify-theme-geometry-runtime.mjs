@@ -2,10 +2,21 @@
 //
 // For every theme preset, /foundations renders GdsThemeGeometryReference, which measures real
 // components (radius, spacing steps and space roles, the size of every control at every size step, text sizes, h1–h4 size, line height and weight, font families, text treatments, strokes and disclosure framing) against the tokens the
-// active theme declares. This gate reads those rows and adds the shell: header height and
-// sidebar width against --gds-layout-header-height and --gds-layout-sidebar-width, and the
-// preset's layout structure (navigation placement, header alignment, content width) against
-// where the sidebar, brand and content column actually render.
+// active theme declares. This gate reads those rows and adds the shell: header height against
+// --gds-layout-header-height (or -header-height-tall for a tall header), sidebar width against
+// --gds-layout-sidebar-width (or -rail-width for an icon rail), and the preset's layout structure
+// (navigation placement and sidebar style, header alignment, content width) against where the
+// navigation, brand and content column actually render.
+//
+// Every preset is also measured in the dark scheme (`<preset>:dark`, rows and shell). Phone scopes
+// (`<preset>:phone`, 390px wide) check the phone navigation: a `bottom-bar` preset renders its
+// navigation in a bar on the bottom edge at --gds-layout-bottom-bar-height with a safe-area inset
+// and no menu toggle; any other preset keeps the toggle. RTL scopes (`<preset>:rtl`) load the
+// Arabic locale and check that the navigation column sits on the mirrored side.
+//
+// The theme card wall on /themes is checked last: every card's radius and title typeface must
+// equal what its own preset declares when that preset runs the whole page (measured in the
+// preset's light scope), not what the page's preset declares.
 //
 // The `canary` scope loads the default preset with every checked token overridden to an
 // off-scale value, so a component that ignores a token fails even when no preset changes it.
@@ -67,10 +78,11 @@ const CANARY_TOKENS = {
   '--gds-stroke-width-divider': '4px', '--gds-stroke-style-divider': 'dotted', '--gds-disclosure-rule-width': '3px', '--gds-disclosure-radius': '13px',
   '--gds-primary-action-border-width': '4px',
   '--gds-layout-header-height': '81px', '--gds-layout-sidebar-width': '301px',
+  '--gds-layout-header-height-tall': '87px', '--gds-layout-rail-width': '67px', '--gds-layout-bottom-bar-height': '59px',
 };
 const canaryCss = `:root, :root[data-gds-theme-preset] { ${Object.entries(CANARY_TOKENS).map(([name, value]) => `${name}: ${value} !important;`).join(' ')} }`;
 
-const selectionScript = (preset, styleProfile) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme: 'light', ...(styleProfile ? { styleProfile } : {}) }))}); } catch {}`;
+const selectionScript = (preset, styleProfile, colorScheme = 'light', locale = null) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme, ...(styleProfile ? { styleProfile } : {}) }))});${locale ? ` localStorage.setItem('gds-locale', ${JSON.stringify(locale)});` : ` localStorage.removeItem('gds-locale');`} } catch {}`;
 // The default preset under a compact and a spacious density, through the style profiles that set them.
 const DENSITY_SCOPES = [
   { scope: 'density-compact', styleProfile: 'structured' },
@@ -97,6 +109,11 @@ const MEASURE = `(() => {
     return property === 'height' ? box.height : box.width;
   };
   const header = document.querySelector('header');
+  const visible = (element) => { if (!element) return false; const box = element.getBoundingClientRect(); const style = getComputedStyle(element); return box.width > 0 && box.height > 0 && style.display !== 'none' && style.visibility !== 'hidden'; };
+  const topNav = document.querySelector('[data-gds-top-navigation]');
+  const topBox = topNav ? topNav.getBoundingClientRect() : null;
+  const bottomBar = document.querySelector('[data-gds-bottom-bar]');
+  const bottomBox = bottomBar ? bottomBar.getBoundingClientRect() : null;
   const nav = document.querySelector('nav');
   const shellRoot = document.querySelector('[data-gds-navigation]');
   const region = document.querySelector('.mantine-AppShell-navbar, .mantine-AppShell-aside');
@@ -114,7 +131,11 @@ const MEASURE = `(() => {
   const structure = {
     navigation: shellRoot ? shellRoot.getAttribute('data-gds-navigation') : null,
     navVisible: Boolean(regionBox && regionBox.width > 0 && regionBox.right > 0 && regionBox.left < window.innerWidth),
-    navSide: regionBox && mainBox ? (regionBox.left + regionBox.width / 2 < mainBox.left + mainBox.width / 2 ? 'start' : 'end') : null,
+    navSide: regionBox && mainBox ? (regionBox.left + regionBox.width / 2 < mainBox.left + mainBox.width / 2 ? 'left' : 'right') : null,
+    dir: document.documentElement.getAttribute('dir') || 'ltr',
+    topNav: topBox ? { visible: visible(topNav), top: topBox.top, headerBottom: header ? header.getBoundingClientRect().bottom : null, horizontal: topNav.getAttribute('data-gds-nav-orientation') === 'horizontal' } : null,
+    bottomBar: bottomBox ? { visible: visible(bottomBar), bottom: bottomBox.bottom, height: bottomBox.height, viewport: window.innerHeight, insetStyle: (bottomBar.getAttribute('style') || '').includes('safe-area-inset-bottom'), hasNav: Boolean(bottomBar.querySelector('a[href], button')) } : null,
+    menuToggle: [...(header ? header.querySelectorAll('.mantine-Burger-root') : [])].some(visible),
     headerAlign: docsHeader ? docsHeader.getAttribute('data-gds-header-align') : null,
     brandOffset: headerBox && brandBox ? Math.abs((brandBox.left + brandBox.width / 2) - (headerBox.left + headerBox.width / 2)) : null,
     contentWidth: content ? content.getBoundingClientRect().width : null,
@@ -125,17 +146,29 @@ const MEASURE = `(() => {
     structure,
     preset: document.documentElement.getAttribute('data-gds-theme-preset'),
     rows,
-    shell: {
-      header: { declared: resolve('--gds-layout-header-height', 'height'), rendered: header ? header.getBoundingClientRect().height : null },
-      sidebar: { declared: resolve('--gds-layout-sidebar-width', 'width'), rendered: regionBox ? regionBox.width : nav ? nav.getBoundingClientRect().width : null },
+    tokens: {
+      header: resolve('--gds-layout-header-height', 'height'),
+      headerTall: resolve('--gds-layout-header-height-tall', 'height'),
+      sidebar: resolve('--gds-layout-sidebar-width', 'width'),
+      rail: resolve('--gds-layout-rail-width', 'width'),
+      bottomBar: resolve('--gds-layout-bottom-bar-height', 'height'),
+    },
+    rendered: {
+      header: header ? header.getBoundingClientRect().height : null,
+      sidebar: regionBox ? regionBox.width : nav ? nav.getBoundingClientRect().width : null,
     },
     canary: Boolean(document.querySelector('[data-gds-geometry-canary]')),
-    declaredSignature: rows.map((row) => row.declared).join('|') + '|' + rootStyle.getPropertyValue('--gds-layout-header-height').trim() + '|' + rootStyle.getPropertyValue('--gds-layout-sidebar-width').trim(),
+    fingerprint: {
+      radiusCard: resolve('--gds-radius-card', 'width'),
+      display: rootStyle.getPropertyValue('--gds-font-family-display').split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase(),
+    },
+    declaredSignature: rows.map((row) => row.declared).join('|') + '|' + ['header-height', 'header-height-tall', 'sidebar-width', 'rail-width', 'grid-columns'].map((name) => rootStyle.getPropertyValue('--gds-layout-' + name).trim()).join('|'),
   };
 })()`;
 
-async function measureScope(client, { preset, canary, styleProfile }) {
-  const scripts = [selectionScript(preset, styleProfile), ...(canary ? [canaryScript] : [])];
+async function measureScope(client, { preset, canary, styleProfile, colorScheme, locale, phone }) {
+  const scripts = [selectionScript(preset, styleProfile, colorScheme, locale), ...(canary ? [canaryScript] : [])];
+  if (phone) await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   const ids = [];
   for (const source of scripts) {
     const { identifier } = await client.send('Page.addScriptToEvaluateOnNewDocument', { source });
@@ -157,7 +190,67 @@ async function measureScope(client, { preset, canary, styleProfile }) {
     result = await evaluate(client, MEASURE);
   }
   for (const identifier of ids) await client.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  if (phone) await client.send('Emulation.clearDeviceMetricsOverride');
   return result;
+}
+
+const CARD_WALL = `(() => {
+  const wall = document.querySelector('[data-gds-theme-card-wall]');
+  if (!wall) return null;
+  const more = wall.parentElement ? [...wall.parentElement.querySelectorAll('button[aria-expanded="false"]')].find((button) => !wall.contains(button)) : null;
+  if (more) { more.click(); return { expanding: true }; }
+  const firstFamily = (stack) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+  return {
+    role: wall.getAttribute('role'),
+    page: document.documentElement.getAttribute('data-gds-theme-preset'),
+    cards: [...wall.querySelectorAll('[data-gds-theme-card]')].map((card) => {
+      const title = card.querySelector('h3');
+      const radio = card.querySelector('[role="radio"]');
+      return {
+        id: card.getAttribute('data-gds-theme-card'),
+        radius: parseFloat(getComputedStyle(card).borderTopLeftRadius),
+        display: title ? firstFamily(getComputedStyle(title).fontFamily) : null,
+        checked: radio ? radio.getAttribute('aria-checked') : null,
+      };
+    }),
+  };
+})()`;
+
+async function checkCardWall(client, fingerprints) {
+  const { identifier } = await client.send('Page.addScriptToEvaluateOnNewDocument', { source: selectionScript('default') });
+  await client.send('Page.navigate', { url: `${baseUrl}/themes` });
+  let result = null;
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline && !(result && result.cards)) {
+    await wait(250);
+    try {
+      result = await evaluate(client, CARD_WALL);
+    } catch {
+      result = null;
+    }
+  }
+  await client.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  if (!result || !result.cards) {
+    problems.push('card wall: the theme card wall did not render on /themes.');
+    return;
+  }
+  await evaluate(client, 'document.fonts.ready.then(() => new Promise((resolve) => setTimeout(resolve, 300)))');
+  result = await evaluate(client, CARD_WALL);
+  if (result.role !== 'radiogroup') problems.push(`card wall: role is "${result.role}", expected radiogroup.`);
+  if (result.cards.length !== presets.length) problems.push(`card wall: ${result.cards.length} cards for ${presets.length} presets.`);
+  const checked = result.cards.filter((card) => card.checked === 'true').map((card) => card.id);
+  if (checked.length !== 1 || checked[0] !== result.page) problems.push(`card wall: checked ${checked.join(', ') || 'nothing'}, the page runs ${result.page}.`);
+  for (const card of result.cards) {
+    const own = fingerprints[card.id];
+    if (!own) {
+      problems.push(`card wall: no light-scope measurement for ${card.id}.`);
+      continue;
+    }
+    if (Math.abs(card.radius - own.radiusCard) > TOLERANCE_PX || card.display !== own.display) {
+      addFailure(`card:${card.id}`, 'cardWall.ownTokens', `rendered radius ${card.radius}px and ${card.display}, its preset declares ${own.radiusCard}px and ${own.display}`);
+    }
+  }
+  report['card-wall'] = [...(failures.get('cardWall.ownTokens') ?? new Map()).keys()];
 }
 
 const server = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'theme-geometry' });
@@ -182,48 +275,87 @@ try {
   const client = await createCdpClient(session.webSocketDebuggerUrl);
   await client.send('Page.enable');
   await client.send('Runtime.enable');
+  const structures = Object.fromEntries(presets.map((preset) => [preset, getGdsThemeLayoutStructure(preset)]));
+  // The first preset that declares a navigation value, so the canary also renders the tall header and the rail.
+  const presetWith = (test) => presets.find((preset) => test(structures[preset]));
+  const canaryStructures = [
+    ['canary-tall', presetWith((structure) => structure.headerStyle === 'tall')],
+    ['canary-rail', presetWith((structure) => structure.sidebarStyle === 'rail' && structure.navigation !== 'drawer' && structure.navigation !== 'top')],
+  ];
+  // RTL: one preset per side the column can render on.
+  const rtlPresets = [...new Set(['default', presetWith((structure) => structure.navigation === 'sidebar-end' && structure.sidebarStyle === 'full')].filter(Boolean))];
   const scopes = [
     ...presets.map((preset) => ({ scope: preset, preset, canary: false })),
+    ...presets.map((preset) => ({ scope: `${preset}:dark`, preset, canary: false, colorScheme: 'dark', kind: 'scheme' })),
+    ...presets.map((preset) => ({ scope: `${preset}:phone`, preset, canary: false, phone: true, kind: 'phone' })),
+    ...rtlPresets.map((preset) => ({ scope: `${preset}:rtl`, preset, canary: false, locale: 'ar', kind: 'rtl' })),
     ...DENSITY_SCOPES.map(({ scope, styleProfile }) => ({ scope, preset: 'default', canary: false, styleProfile })),
     { scope: 'canary', preset: 'default', canary: true },
+    ...canaryStructures.filter(([, preset]) => preset).map(([scope, preset]) => ({ scope, preset, canary: true })),
   ];
+  for (const [scope, preset] of canaryStructures) if (!preset) problems.push(`${scope}: no preset declares the structure this canary needs.`);
+  if (!presets.some((preset) => structures[preset].phoneNavigation === 'bottom-bar')) problems.push('phone: no preset declares a bottom bar, so the bottom bar is unchecked.');
   const signatures = {};
-  for (const { scope, preset, canary, styleProfile } of scopes) {
-    const result = await measureScope(client, { preset, canary, styleProfile });
+  const fingerprints = {};
+  for (const { scope, preset, canary, styleProfile, colorScheme, locale, phone, kind } of scopes) {
+    const result = await measureScope(client, { preset, canary, styleProfile, colorScheme, locale, phone });
     if (!result) {
       problems.push(`${scope}: GdsThemeGeometryReference did not finish measuring on /foundations.`);
       continue;
     }
     if (result.preset !== preset) problems.push(`${scope}: the page applied preset "${result.preset}", expected "${preset}".`);
-    if (canary && !result.canary) problems.push('canary: the token override stylesheet was not applied.');
-    if (result.rows.length === 0) problems.push(`${scope}: no geometry rows rendered.`);
-    for (const row of result.rows) {
-      if (row.declared === null) problems.push(`${scope}: ${row.id} was not measured.`);
-      else if (!row.match) addFailure(scope, row.id, `declared ${row.declared}, rendered ${row.rendered}`);
-    }
-    for (const [name, { declared, rendered }] of Object.entries(result.shell)) {
-      if (rendered === null) problems.push(`${scope}: shell ${name} not found.`);
-      else if (Math.abs(declared - rendered) > TOLERANCE_PX) addFailure(scope, `layout.${name}`, `declared ${declared}px, rendered ${rendered}px`);
-    }
-    if (!canary) {
-      const declared = getGdsThemeLayoutStructure(preset);
-      const rendered = result.structure;
-      const checkStructure = (check, ok, detail) => { if (!ok) addFailure(scope, `layout.structure.${check}`, detail); };
-      checkStructure('navigation', rendered.navigation === declared.navigation && (declared.navigation === 'drawer'
-        ? !rendered.navVisible
-        : rendered.navVisible && rendered.navSide === (declared.navigation === 'sidebar-end' ? 'end' : 'start')),
-      `declared ${declared.navigation}, rendered ${rendered.navigation} (visible ${rendered.navVisible}, side ${rendered.navSide})`);
+    if (canary && !result.canary) problems.push(`${scope}: the token override stylesheet was not applied.`);
+    const declared = structures[preset] ?? getGdsThemeLayoutStructure(preset);
+    const rendered = result.structure;
+    const checkStructure = (check, ok, detail) => { if (!ok) addFailure(scope, `layout.structure.${check}`, detail); };
+    if (kind === 'phone') {
+      if (declared.phoneNavigation === 'bottom-bar') {
+        const bar = rendered.bottomBar;
+        checkStructure('phoneNavigation', Boolean(bar && bar.visible && bar.hasNav && bar.insetStyle && Math.abs(bar.bottom - bar.viewport) <= 1
+          && Math.abs(bar.height - result.tokens.bottomBar) <= TOLERANCE_PX && !rendered.menuToggle),
+        `declared bottom-bar, rendered ${bar ? `bar ${bar.height}px (token ${result.tokens.bottomBar}px) ending ${bar.viewport - bar.bottom}px above the bottom edge, nav ${bar.hasNav}, safe-area inset ${bar.insetStyle}` : 'no bottom bar'}, menu toggle ${rendered.menuToggle}`);
+      } else {
+        checkStructure('phoneNavigation', !rendered.bottomBar && rendered.menuToggle,
+          `declared ${declared.phoneNavigation}, rendered ${rendered.bottomBar ? 'a bottom bar' : 'no bottom bar'}, menu toggle ${rendered.menuToggle}`);
+      }
+    } else {
+      if (result.rows.length === 0) problems.push(`${scope}: no geometry rows rendered.`);
+      if (kind !== 'rtl') {
+        for (const row of result.rows) {
+          if (row.declared === null) problems.push(`${scope}: ${row.id} was not measured.`);
+          else if (!row.match) addFailure(scope, row.id, `declared ${row.declared}, rendered ${row.rendered}`);
+        }
+      }
+      const atTop = declared.navigation === 'top';
+      const shell = {
+        header: { declared: declared.headerStyle === 'tall' ? result.tokens.headerTall : result.tokens.header, rendered: result.rendered.header },
+        ...(atTop ? {} : { sidebar: { declared: declared.sidebarStyle === 'rail' ? result.tokens.rail : result.tokens.sidebar, rendered: result.rendered.sidebar } }),
+      };
+      result.shell = shell;
+      for (const [name, { declared: size, rendered: box }] of Object.entries(shell)) {
+        if (box === null) problems.push(`${scope}: shell ${name} not found.`);
+        else if (Math.abs(size - box) > TOLERANCE_PX) addFailure(scope, `layout.${name}`, `declared ${size}px, rendered ${box}px`);
+      }
+      const rtl = rendered.dir === 'rtl';
+      if (kind === 'rtl' && !rtl) problems.push(`${scope}: the Arabic locale did not set dir="rtl".`);
+      const expectedSide = (declared.navigation === 'sidebar-end') !== rtl ? 'right' : 'left';
+      const collapsed = declared.navigation === 'drawer' || declared.sidebarStyle === 'hidden';
+      checkStructure('navigation', rendered.navigation === declared.navigation && (atTop
+        ? Boolean(rendered.topNav && rendered.topNav.visible && rendered.topNav.horizontal && rendered.topNav.top >= (rendered.topNav.headerBottom ?? 0) - 1) && !rendered.navVisible
+        : collapsed ? !rendered.navVisible : rendered.navVisible && rendered.navSide === expectedSide),
+      `declared ${declared.navigation} (${declared.sidebarStyle}, ${rtl ? 'rtl' : 'ltr'}), rendered ${rendered.navigation} (column visible ${rendered.navVisible}, side ${rendered.navSide}, top band ${rendered.topNav ? rendered.topNav.visible : 'none'})`);
       checkStructure('headerAlign', rendered.headerAlign === declared.headerAlign && (declared.headerAlign !== 'center' || (rendered.brandOffset ?? Infinity) <= 2),
         `declared ${declared.headerAlign}, rendered ${rendered.headerAlign} (brand ${rendered.brandOffset}px off centre)`);
-      const expectedWidth = declared.contentWidth === 'full'
+      const expectedWidth = declared.contentWidth === 'full' || declared.contentWidth === 'auto'
         ? rendered.contentAvailable
         : Math.min(rendered.contentAvailable ?? Infinity, rendered.contentWidths[{ narrow: 'sm', standard: 'md', wide: 'xl' }[declared.contentWidth]]);
       checkStructure('contentWidth', rendered.contentWidth !== null && Math.abs(rendered.contentWidth - expectedWidth) <= 1,
         `declared ${declared.contentWidth} (${expectedWidth}px), rendered ${rendered.contentWidth}px`);
-      signatures[scope] = result.declaredSignature + '|' + JSON.stringify(declared);
+      if (!canary && !kind) signatures[scope] = result.declaredSignature + '|' + JSON.stringify(declared);
+      if (!canary && !kind && !styleProfile) fingerprints[preset] = result.fingerprint;
     }
-    report[scope] = result.rows.filter((row) => !row.match).map((row) => row.id)
-      .concat(Object.entries(result.shell).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`))
+    report[scope] = (kind === 'phone' || kind === 'rtl' ? [] : result.rows.filter((row) => !row.match).map((row) => row.id))
+      .concat(Object.entries(result.shell ?? {}).filter(([, v]) => v.rendered !== null && Math.abs(v.declared - v.rendered) > TOLERANCE_PX).map(([name]) => `layout.${name}`))
       .concat([...failures].filter(([check, scopes]) => check.startsWith('layout.structure.') && scopes.has(scope)).map(([check]) => check));
   }
   for (const { scope } of DENSITY_SCOPES) {
@@ -235,6 +367,7 @@ try {
       report[preset].push('identity');
     }
   }
+  await checkCardWall(client, fingerprints);
   await client.close();
 } finally {
   await session.close();
@@ -273,5 +406,5 @@ if (problems.length > 0) {
   console.error(`Theme geometry runtime verification failed:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Theme geometry runtime verification passed: ${presets.length} presets, ${DENSITY_SCOPES.length} density scopes and the canary; ${total} known failures across ${failures.size} checks, all listed in scripts/theme-geometry.baseline.mjs.`);
+console.log(`Theme geometry runtime verification passed: ${presets.length} presets in light, dark and at phone width, ${Object.keys(report).filter((scope) => scope.endsWith(':rtl')).length} RTL scopes, ${DENSITY_SCOPES.length} density scopes and ${Object.keys(report).filter((scope) => scope.startsWith('canary')).length} canary scopes; ${total} known failures across ${failures.size} checks, all listed in scripts/theme-geometry.baseline.mjs.`);
 process.exit(0);

@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 448,
+  "tokenUniverse": 453,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2240,
+  "cellsEvaluated": 2265,
   "obligationsSatisfied": {
-    "listed": 445,
-    "demoed": 347,
-    "explained": 199,
-    "variationsShown": 440,
-    "useCase": 102
+    "listed": 450,
+    "demoed": 352,
+    "explained": 205,
+    "variationsShown": 445,
+    "useCase": 109
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 94,
-  "tokensWithGaps": 354,
+  "tokensSatisfyingAll": 101,
+  "tokensWithGaps": 352,
   "gapsClassified": 8,
   "classificationsExpiredOrStale": [
     "--gds-text-on-support"
@@ -3591,22 +3591,6 @@
       ]
     },
     {
-      "token": "--gds-shell-height-header-default",
-      "role": "shell-height-header-default",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-shell-height-header-branded-quiet",
       "role": "shell-height-header-branded-quiet",
       "declaredIn": [
@@ -4928,22 +4912,6 @@
       ]
     },
     {
-      "token": "--gds-layout-header-height",
-      "role": "layout-header-height",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-layout-footer-height",
       "role": "layout-footer-height",
       "declaredIn": [
@@ -5983,6 +5951,20 @@
       "gaps": []
     },
     {
+      "token": "--gds-layout-header-height",
+      "role": "layout-header-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-layout-side-rail-width",
       "role": "layout-side-rail-width",
       "declaredIn": [
@@ -5999,6 +5981,90 @@
     {
       "token": "--gds-layout-reading-max-width",
       "role": "layout-reading-max-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-header-height-tall",
+      "role": "layout-header-height-tall",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-rail-width",
+      "role": "layout-rail-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-lede-max-width",
+      "role": "layout-lede-max-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-form-max-width",
+      "role": "layout-form-max-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-grid-columns",
+      "role": "layout-grid-columns",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-content-width",
+      "role": "layout-content-width",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

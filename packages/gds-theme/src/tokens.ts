@@ -22,13 +22,14 @@ export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightNam
 export { gdsSpace, resolveGdsDensityTokens, resolveGdsShellHeightTokens, GDS_SHELL_HEIGHTS, validateGdsDensityAxis, GDS_DEFAULT_DENSITY_AXIS, GDS_BRAND_LANE_DENSITY_AXIS, GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, GDS_DEFAULT_SPACE_ROLES, gdsSpaceRoleKey, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS } from './axes';
 export type { GdsThemeAxes, GdsShapeAxis, GdsRadiusStep, GdsRadiusRole, GdsResolvedShapeTokens, GdsShapeProfile } from './axes';
 export type { GdsDensityAxis, GdsSpaceStep, GdsSpaceRole, GdsSpaceTier, GdsSpaceRoleKey, GdsControlSize, GdsDensityMode } from './axes';
-export { resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis, GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_NAVIGATION_PLACEMENTS, GDS_HEADER_ALIGNS, GDS_CONTENT_WIDTH_MODES } from './axes';
-export type { GdsNavigationPlacement, GdsHeaderAlign, GdsContentWidthMode, GdsLayoutStructure } from './axes';
+export { resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis, GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_NAVIGATION_PLACEMENTS, GDS_SIDEBAR_STYLES, GDS_HEADER_ALIGNS, GDS_HEADER_STYLES, GDS_PHONE_NAVIGATIONS, GDS_CONTENT_WIDTH_MODES } from './axes';
+export type { GdsNavigationPlacement, GdsSidebarStyle, GdsHeaderAlign, GdsHeaderStyle, GdsPhoneNavigation, GdsContentWidthMode, GdsLayoutStructure } from './axes';
 export type { GdsLayoutAxis } from './axes';
 export { getGdsVibeThemes, resolveGdsVibeTheme, getGdsThemeLayoutStructure, getGdsThemeFontLanes, getGdsVibeThemeCssVariables, getGdsDefaultLaneCssVariables, getGdsVibeCardSurface, GdsCardSurfaceError, deriveVibeSemanticCssVariables, getGdsAiAccentLane } from './vibe-themes';
 export { applyGdsStyleProfile, getGdsStyleProfileCssVariables, normalizeGdsStyleProfile, GDS_STYLE_PROFILES, GDS_STYLE_PROFILE_IDS, GDS_UTILITY_RADIUS_CAP, GDS_UTILITY_RADIUS_ROLES, type GdsStyleProfile, type GdsStyleProfileDefinition } from './style-profiles';
 export type { GdsVibeTheme, GdsAiAccentLane } from './vibe-themes';
 export { GDS_THEME_PRESET_ALIASES, normalizeGdsThemePresetId, type GdsDeprecatedThemePresetId } from './presets/aliases';
+export { GDS_GEOMETRY_ARCHETYPES, GDS_GEOMETRY_ARCHETYPE_IDS, gdsArchetypeAxes, mergeGdsThemeAxes, type GdsGeometryArchetype, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
 export { createGdsThemeAccessibilityReport, validateGdsThemeAccessibility } from './accessibility-report';
 export type { GdsAccessibilityFindingSeverity, GdsContrastCheck, GdsContrastFinding, GdsContrastMode, GdsContrastRole, GdsForcedColorRole, GdsThemeAccessibilityReport } from './accessibility-report';
 export { getGdsContrastRatio, checkGdsContrast, pickGdsAutoForeground } from './contrast';

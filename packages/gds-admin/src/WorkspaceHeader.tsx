@@ -42,7 +42,7 @@ export function WorkspaceHeader({
         <Stack gap="text-gap">
           <GdsPageTitle>{title}</GdsPageTitle>
           {description ? (
-            <Text c="dimmed" maw={640}>
+            <Text c="dimmed" maw="var(--gds-layout-lede-max-width, 640px)">
               {description}
             </Text>
           ) : null}

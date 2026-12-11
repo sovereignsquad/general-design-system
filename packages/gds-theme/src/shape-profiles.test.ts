@@ -75,7 +75,8 @@ describe('shape profiles (#953)', () => {
   });
 
   it('presets with a non-md default radius carry it on the modal role', () => {
-    expect(getGdsVibeThemeCssVariables('high-contrast', 'light')['--gds-radius-modal']).toBe(GDS_DEFAULT_SHAPE_AXIS.scale.sm);
+    const highContrast = getGdsVibeThemeCssVariables('high-contrast', 'light');
+    expect(highContrast['--gds-radius-modal']).toBe(highContrast['--gds-radius-sm']);
     expect(getGdsVibeThemeCssVariables('ochre', 'light')['--gds-radius-modal']).toBe(GDS_DEFAULT_SHAPE_AXIS.scale.lg);
     expect(createBrandTheme('ochre').cssVariables['--gds-radius-modal']).toBe(GDS_DEFAULT_SHAPE_AXIS.scale.lg);
   });

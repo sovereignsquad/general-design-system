@@ -378,10 +378,10 @@ export const GDS_OCHRE_AXES: GdsThemeAxes = {
 };
 
 /** Complete `--gds-*` variable set for the Harbor lane. */
-export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps): Record<string, string> {
+export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps, axes: GdsThemeAxes = GDS_HARBOR_AXES): Record<string, string> {
   // Axis tokens are part of a lane's complete variable set. Emitting them only on the
   // document path would leave the two consumption paths with different key sets.
-  const vars = { ...resolveGdsAxisTokens(GDS_HARBOR_AXES, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
+  const vars = { ...resolveGdsAxisTokens(axes, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.action[6];
   vars['--gds-brand-accent-action-dark'] = ramps.brand[5];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so
@@ -393,8 +393,8 @@ export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps): Record<stri
 }
 
 /** Complete `--gds-*` variable set for the Ochre lane. */
-export function emitGoldAthleteCssVariables(ramps: GoldAthleteColorRamps): Record<string, string> {
-  const vars = { ...resolveGdsAxisTokens(GDS_OCHRE_AXES, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
+export function emitGoldAthleteCssVariables(ramps: GoldAthleteColorRamps, axes: GdsThemeAxes = GDS_OCHRE_AXES): Record<string, string> {
+  const vars = { ...resolveGdsAxisTokens(axes, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.gold[6];
   vars['--gds-brand-accent-action-dark'] = ramps.gold[3];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so

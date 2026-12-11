@@ -1,4 +1,5 @@
 import { defineGdsThemePreset } from './define';
+import { gdsArchetypeAxes } from './archetypes';
 import { neutralVibe } from './default';
 
 export default defineGdsThemePreset({
@@ -12,6 +13,7 @@ export default defineGdsThemePreset({
   vibe: {
     ...neutralVibe,
     id: 'coral',
+    axes: gdsArchetypeAxes('rounded-playful', { layout: { structure: { navigation: 'drawer' } } }),
     mutedLight: '#5f6d82',
     label: 'Coral bloom',
     primary: '#db2777',

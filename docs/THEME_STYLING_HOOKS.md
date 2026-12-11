@@ -126,6 +126,12 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-type-overline-style` | Used for italic slant applied to overline captions |
 | `--gds-layout-side-rail-width` | Used for width of the contents rail in `ArticleShell` and `DocsPageShell` |
 | `--gds-layout-reading-max-width` | Used for maximum line length of the `ArticleShell` reading column |
+| `--gds-layout-header-height-tall` | Used for the header height of a `tall` header style in `DiscoveryShell` and the default header height of `PublicShell` |
+| `--gds-layout-rail-width` | Used for width of an icon-only `rail` sidebar in `DiscoveryShell` |
+| `--gds-layout-lede-max-width` | Used for maximum width of the lede under a page title in `GdsPageTemplates` and the gds-admin `WorkspaceHeader` |
+| `--gds-layout-form-max-width` | Used for width of the `AuthShell` form column |
+| `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
+| `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |
 | `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |
 | `--gds-stroke-width-control` | Used for border width of `Button` |
 | `--gds-stroke-style` | Used for border style (solid, dashed or dotted) of the same surfaces as `--gds-stroke-width`, and of a contained `Accordion` |
