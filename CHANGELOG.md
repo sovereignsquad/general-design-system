@@ -11,6 +11,7 @@ All notable policy changes to the General Design System are recorded here.
 - Fixed: a visitor's font lane replaced the preset's Mantine theme, including its mono face, and did not reach the headings of Linen and Editorial. It now overrides only `--gds-font-family-body` and `--gds-font-family-display`; the preset's theme and mono lane stay. Linen and Editorial read their faces from the lane variables.
 - Ruby's step tracking is removed: `--gds-tracking-<step>` has no consumer, so it had no effect.
 - `verify:theme-geometry-runtime` measures `h1`-`h4` size, line height and weight, and compares font families against `--gds-font-family-*`, the variables components read. The canary overrides each of them, which removes the two `type.family` entries from the known-failure baseline.
+- `GdsThemeGeometryReference` renders its heading samples as `Title` on a `div` root, so a page that shows it keeps one `h1`.
 
 ### Strokes, primary actions and card headers follow the theme (#1079)
 

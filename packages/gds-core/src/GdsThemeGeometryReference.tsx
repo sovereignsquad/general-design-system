@@ -286,7 +286,8 @@ function renderSample(check: GdsThemeGeometryCheck, label: string): ReactNode {
     default:
       if (kind === 'treatment') return renderTreatment(step, label);
       if (kind === 'size') return <Text data-sample="" size={step}>{label}</Text>;
-      if (kind.startsWith('heading')) return <Title data-sample="" order={Number(step.slice(1)) as 1 | 2 | 3 | 4}>{label}</Title>;
+      // A div root keeps the page's single h1 and heading outline; Title still sets the size, line height and weight of its order.
+      if (kind.startsWith('heading')) return <Title data-sample="" order={Number(step.slice(1)) as 1 | 2 | 3 | 4} renderRoot={(props) => <div {...props} />}>{label}</Title>;
       return step === 'display'
         ? <Title data-sample="" order={3}>{label}</Title>
         : <Text data-sample="">{label}</Text>;

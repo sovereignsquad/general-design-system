@@ -240,7 +240,7 @@ const requiredThemeRuntimeHookContract = [
   'setBrandOptions',
   'reset',
   'resolveGdsThemePreset',
-  'applyGdsFontLane',
+  'overrideThemeFontLane',
   'data-gds-theme-runtime',
   'data-gds-font-lane',
   'localStorage.setItem',
