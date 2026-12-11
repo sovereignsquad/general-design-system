@@ -2,8 +2,8 @@
   "releaseChainGates": 67,
   "gatesWithMutants": 15,
   "gatesExempted": 8,
-  "mutantsRun": 21,
-  "killed": 21,
+  "mutantsRun": 23,
+  "killed": 23,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -12,6 +12,20 @@
       "gate": "verify:theme-geometry-runtime",
       "mutantId": "theme-geometry-detects-card-ignoring-radius-role",
       "claim": "Detects a Card whose radius no longer follows the theme card radius role",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:theme-geometry-runtime",
+      "mutantId": "theme-geometry-detects-style-prop-role-unresolved",
+      "claim": "Detects a space role that a Mantine style prop (p, px, m*) can no longer resolve",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:theme-geometry-runtime",
+      "mutantId": "theme-geometry-detects-navigation-placement-ignored",
+      "claim": "Detects a shell that renders sidebar-end navigation at the start edge",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
