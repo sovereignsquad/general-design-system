@@ -1,7 +1,7 @@
 # Templates
 
 Status: Reference
-Version: 6.16.0
+Version: 7.0.0
 Last updated: 2026-10-01
 
 These starter templates are reference implementations for adopting projects.

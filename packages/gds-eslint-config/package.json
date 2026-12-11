@@ -1,6 +1,6 @@
 {
   "name": "@sovereignsquad/gds-eslint-config",
-  "version": "6.16.0",
+  "version": "7.0.0",
   "description": "ESLint flat-config rules for apps built on GDS.",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",

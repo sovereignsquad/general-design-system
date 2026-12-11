@@ -1,7 +1,7 @@
 # Contributing
 
 Status: Active
-Version: 6.16.0
+Version: 7.0.0
 Last updated: 2026-08-09
 
 This repository is shared design-system infrastructure.

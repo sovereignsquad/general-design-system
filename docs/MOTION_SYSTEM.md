@@ -1,7 +1,7 @@
 # Motion System
 
 Status: Active SSOT
-Version: 6.16.0
+Version: 7.0.0
 Last updated: 2026-11-26
 
 GDS motion is a governed token and preset system. Consumers must use `@sovereignsquad/gds-theme` motion exports instead of route-local transition durations, custom easing curves, animation-only loading states, or unbounded overlay motion.

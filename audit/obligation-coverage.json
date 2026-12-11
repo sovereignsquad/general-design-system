@@ -1,11 +1,11 @@
 {
-  "evaluated": 1351,
-  "gapCount": 342,
+  "evaluated": 1354,
+  "gapCount": 340,
   "excludedCount": 84,
   "byKind": {
     "prop": {
-      "evaluated": 1227,
-      "gaps": 304
+      "evaluated": 1230,
+      "gaps": 302
     },
     "variant": {
       "evaluated": 114,
@@ -892,7 +892,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -906,7 +906,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -920,7 +920,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -934,7 +934,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -948,7 +948,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -962,7 +962,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 81
+        "line": 83
       },
       "unmet": [
         {
@@ -1018,7 +1018,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 12
+        "line": 14
       },
       "unmet": [
         {
@@ -1032,7 +1032,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 12
+        "line": 14
       },
       "unmet": [
         {
@@ -4154,7 +4154,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4168,7 +4168,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4182,7 +4182,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4196,7 +4196,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4210,7 +4210,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4224,7 +4224,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4238,35 +4238,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "PublicShellProps.headerVariant",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "PublicShellProps.mobileNavigationMode",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {
@@ -4280,7 +4252,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 37
+        "line": 38
       },
       "unmet": [
         {

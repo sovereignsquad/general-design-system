@@ -997,7 +997,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
-        gdsVersion: '6.16.0',
+        gdsVersion: '7.0.0',
         productArchetype: 'admin',
         requiredContracts: [],
         localAdapters: [],

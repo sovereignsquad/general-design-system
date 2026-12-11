@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.0.0 - 2026-12-11 — BREAKING: every colour preset has its own geometry, themes decide more of the page structure, brand themes declare geometry, and headings, strokes and primary actions follow the theme (#1071, #1072, #1073, #1074, #1076, #1079, #1081)
 
 ### A theme's heading scale and font families reach every heading (#1073)
 

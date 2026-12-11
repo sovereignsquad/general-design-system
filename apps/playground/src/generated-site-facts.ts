@@ -3,8 +3,8 @@
 // the release policy and the @deprecated notes in packages/*/src. Do not edit; regenerate via artifacts:refresh.
 
 export const siteFacts = {
-  "version": "6.16.0",
-  "releaseDate": "2026-12-10",
+  "version": "7.0.0",
+  "releaseDate": "2026-12-11",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",
   "repositoryUrl": "https://github.com/sovereignsquad/general-design-system",
@@ -144,6 +144,11 @@ export const siteFacts = {
       "version": "6.0.0",
       "date": "2026-08-09",
       "hasMigrationSection": false
+    },
+    {
+      "version": "7.0.0",
+      "date": "2026-12-11",
+      "hasMigrationSection": true
     }
   ],
   "deprecations": [
