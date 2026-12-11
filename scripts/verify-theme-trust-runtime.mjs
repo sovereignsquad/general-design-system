@@ -50,19 +50,20 @@ async function setViewport(client, viewport) {
   });
 }
 
-async function verifyRouteCase(client, route, testCase, viewport) {
-  await setViewport(client, viewport);
+// Longer than the shared 12s default: this gate runs late in verify:release, under the
+// accumulated load of two workspace builds, lint and the test suite.
+const READY_TIMEOUT_MS = 25000;
+
+// Every route is on the preview origin, so the selection is written from the page already
+// open; only the first case loads one first.
+async function openOrigin(client) {
   await client.send('Page.navigate', { url: absoluteUrl('/') });
   await wait(300);
-  // This script runs last among five Chrome-launching verify:*-runtime steps
-  // in the full verify:release chain, after two full workspace builds, lint,
-  // and the test suite — a longer timeout here (vs. the shared 12s default)
-  // gives real margin for cumulative CPU/memory pressure at that point in the
-  // chain. Confirmed via direct testing: this script passes reliably in
-  // isolation, and fails only intermittently (1-2 of 22 cases) at the tail of
-  // the full chain — consistent with transient load, not a rendering bug.
-  await waitForReady(client, { timeout: 25000 });
+  await waitForReady(client, { timeout: READY_TIMEOUT_MS });
+}
 
+async function verifyRouteCase(client, route, testCase, viewport) {
+  await setViewport(client, viewport);
   await evaluate(client, `
     localStorage.setItem('gds-reference-theme-selection', JSON.stringify({
       preset: '${testCase.preset}',
@@ -76,14 +77,7 @@ async function verifyRouteCase(client, route, testCase, viewport) {
   await wait(200);
   await client.send('Page.navigate', { url: absoluteUrl(route) });
   await wait(300);
-  // This script runs last among five Chrome-launching verify:*-runtime steps
-  // in the full verify:release chain, after two full workspace builds, lint,
-  // and the test suite — a longer timeout here (vs. the shared 12s default)
-  // gives real margin for cumulative CPU/memory pressure at that point in the
-  // chain. Confirmed via direct testing: this script passes reliably in
-  // isolation, and fails only intermittently (1-2 of 22 cases) at the tail of
-  // the full chain — consistent with transient load, not a rendering bug.
-  await waitForReady(client, { timeout: 25000 });
+  await waitForReady(client, { timeout: READY_TIMEOUT_MS });
 
   return evaluate(client, `(() => {
     const failures = [];
@@ -181,6 +175,7 @@ try {
   const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
   await client.send('Page.enable');
   await client.send('Runtime.enable');
+  await openOrigin(client);
 
   for (const route of themeRoutes) {
     for (const testCase of themeCases) {

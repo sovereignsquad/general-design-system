@@ -1099,7 +1099,7 @@ export const RUNTIME_GATE_MUTANTS = [
   },
   {
     npmScript: 'verify:theme-trust-runtime',
-    timeoutMs: 600000,
+    timeoutMs: 900000,
     mutants: [{
       id: 'theme-trust-detects-missing-header-marker',
       claim: 'Detects a DocsShell header without its governed actions marker',

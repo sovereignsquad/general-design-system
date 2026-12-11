@@ -8,6 +8,7 @@ All notable policy changes to the General Design System are recorded here.
 
 - New `GdsThemeCardWall` (gds-core): one card per preset, each rendered inside `GdsVibeThemeScope` for that preset, so every card shows the preset's own typefaces, casing, header treatment, accent stripe, disclosure frame, button shape and colours. Each card lists its display and body lanes and its navigation placement, header alignment and content width, and its button selects the preset (`aria-pressed` marks the current one). `collapsedCount` shows that many cards plus the selected one, and puts the rest behind a "Show all themes" control (`aria-expanded`). The Theme Lab opens with it: the ten identity presets, then the rest on request.
 - The accent stripe and the `band` card header take the preset primary (`--gds-vibe-primary`), so a scoped card shows its own preset's colour.
+- `verify:theme-trust-runtime` compares the Theme Lab control card with a plain page paper, skipping `SectionPanel` and vibe theme scopes, and fails when either card is missing. It opens the site once and writes each case's theme selection from the open page, which cuts a clean run from about 6 to about 4.5 minutes; its mutant timeout is 900 seconds.
 
 ### Forward trace reads semantic roles published per theme (#1082)
 
