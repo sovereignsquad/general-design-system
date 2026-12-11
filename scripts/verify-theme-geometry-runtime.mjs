@@ -82,7 +82,7 @@ const CANARY_TOKENS = {
 };
 const canaryCss = `:root, :root[data-gds-theme-preset] { ${Object.entries(CANARY_TOKENS).map(([name, value]) => `${name}: ${value} !important;`).join(' ')} }`;
 
-const selectionScript = (preset, styleProfile, colorScheme = 'light', locale = null) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme, ...(styleProfile ? { styleProfile } : {}) }))});${locale ? ` localStorage.setItem('gds-locale', ${JSON.stringify(locale)});` : ` localStorage.removeItem('gds-locale');`} } catch {}`;
+const selectionScript = (preset, styleProfile, colorScheme = 'light', locale = null) => `try { localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify({ preset, colorScheme, ...(styleProfile ? { styleProfile } : {}) }))});${locale ? ` localStorage.setItem('gds-reference-locale', ${JSON.stringify(locale)});` : ` localStorage.removeItem('gds-reference-locale');`} } catch {}`;
 // The default preset under a compact and a spacious density, through the style profiles that set them.
 const DENSITY_SCOPES = [
   { scope: 'density-compact', styleProfile: 'structured' },

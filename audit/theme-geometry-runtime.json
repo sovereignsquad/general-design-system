@@ -1,69 +1,100 @@
 {
   "tolerancePx": 0.5,
   "failing": {
-    "amber": [
-      "identity"
-    ],
-    "aurora": [
-      "identity"
-    ],
-    "brand": [
-      "identity"
-    ],
+    "amber": [],
+    "amber:dark": [],
+    "amber:phone": [],
+    "aurora": [],
+    "aurora:dark": [],
+    "aurora:phone": [],
+    "brand": [],
+    "brand:dark": [],
+    "brand:phone": [],
     "canary": [],
-    "colorblind-safe": [
-      "identity"
-    ],
-    "coral": [
-      "identity"
-    ],
+    "canary-rail": [],
+    "canary-tall": [],
+    "card-wall": [],
+    "colorblind-safe": [],
+    "colorblind-safe:dark": [],
+    "colorblind-safe:phone": [],
+    "coral": [],
+    "coral:dark": [],
+    "coral:phone": [],
     "cosmic": [],
-    "dark-public": [
-      "identity"
-    ],
+    "cosmic:dark": [],
+    "cosmic:phone": [],
+    "dark-public": [],
+    "dark-public:dark": [],
+    "dark-public:phone": [],
     "default": [],
+    "default:dark": [],
+    "default:phone": [],
+    "default:rtl": [],
     "density-compact": [],
     "density-spacious": [],
     "editorial": [],
-    "flat-surface": [
-      "identity"
-    ],
-    "forest": [
-      "identity"
-    ],
+    "editorial:dark": [],
+    "editorial:phone": [],
+    "flat-surface": [],
+    "flat-surface:dark": [],
+    "flat-surface:phone": [],
+    "forest": [],
+    "forest:dark": [],
+    "forest:phone": [],
     "gilded": [],
+    "gilded:dark": [],
+    "gilded:phone": [],
     "harbor": [],
+    "harbor:dark": [],
+    "harbor:phone": [],
     "high-contrast": [],
+    "high-contrast:dark": [],
+    "high-contrast:phone": [],
     "linen": [],
+    "linen:dark": [],
+    "linen:phone": [],
     "meadow": [],
+    "meadow:dark": [],
+    "meadow:phone": [],
     "mint": [],
+    "mint:dark": [],
+    "mint:phone": [],
     "monochrome": [],
-    "neon-night": [
-      "identity"
-    ],
-    "oceanic": [
-      "identity"
-    ],
+    "monochrome:dark": [],
+    "monochrome:phone": [],
+    "neon-night": [],
+    "neon-night:dark": [],
+    "neon-night:phone": [],
+    "oceanic": [],
+    "oceanic:dark": [],
+    "oceanic:phone": [],
     "ochre": [],
-    "orchid": [
-      "identity"
-    ],
-    "partner-discovery": [
-      "radius.role.button",
-      "radius.role.card",
-      "radius.role.input"
-    ],
-    "royal": [
-      "identity"
-    ],
+    "ochre:dark": [],
+    "ochre:phone": [],
+    "orchid": [],
+    "orchid:dark": [],
+    "orchid:phone": [],
+    "partner-discovery": [],
+    "partner-discovery:dark": [],
+    "partner-discovery:phone": [],
+    "royal": [],
+    "royal:dark": [],
+    "royal:phone": [],
     "ruby": [],
-    "skyline": [
-      "identity"
-    ],
+    "ruby:dark": [],
+    "ruby:phone": [],
+    "skyline": [],
+    "skyline:dark": [],
+    "skyline:phone": [],
     "sunset": [],
-    "warm": [
-      "identity"
-    ],
-    "wireframe": []
+    "sunset:dark": [],
+    "sunset:phone": [],
+    "sunset:rtl": [],
+    "warm": [],
+    "warm:dark": [],
+    "warm:phone": [],
+    "wireframe": [],
+    "wireframe:dark": [],
+    "wireframe:phone": []
   }
 }
