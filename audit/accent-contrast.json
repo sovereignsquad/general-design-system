@@ -1,8 +1,8 @@
 {
-  "presets": 29,
+  "presets": 30,
   "presetsWithOwnAccents": 0,
-  "evaluated": 6960,
-  "enforced": 2320,
+  "evaluated": 7200,
+  "enforced": 2400,
   "violationCount": 0,
   "modeEnforcement": {
     "filled": {

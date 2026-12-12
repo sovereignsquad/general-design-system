@@ -1,8 +1,8 @@
 {
-  "presetsChecked": 58,
+  "presetsChecked": 60,
   "rulesEvaluated": 20,
   "violationCount": 0,
-  "reportCount": 9,
+  "reportCount": 10,
   "rules": [
     {
       "id": "focus-ring-min-width",
