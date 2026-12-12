@@ -2,6 +2,16 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### A shared missing-logo mark and sport identity (#1089)
+
+- `GdsLogoFallback` stands in for a logo that is missing or cannot be loaded: a solid `circle` (default), `squircle` or `shield` with the first letter or digit of the name, in an accent colour. With no `accent` it picks a non-slate accent in `base` or `deep` from the name, so the same name is the same colour on every render; the darker shades are left out because they vanish on a dark surface. An explicit `accent` and `shade` win. Colours come from the accent tokens, not literals. It is drawn on screen and never stored.
+- `buildGdsLogoFallbackSvg` and `buildGdsLogoFallbackDataUri` draw the same mark as a string for an image tag, an email or a server route. They need no `react-dom/server`, so every entry exports them; a test holds them equal to the React rendering. `gdsLogoInitial` is exported.
+- `GDS_BADGE_SHAPE_PATHS` exports the six badge silhouettes' path data from the nodes the `GdsBadgeShape*` components render, so a filled renderer draws the same outline.
+- `GDS_SPORT_IDENTITIES`, `resolveGdsSportIdentity` and `GdsSportBadge` give each sport one accent, one shade and one Tabler glyph, plus an emoji for plain text only. Where ClassScout has the sport it carries the same accent, shade and glyph. `resolveGdsSportIdentity` reads English and Hungarian words in free text, returns a generic row with `known: false` when it does not recognise one, and reads `american football` as unknown. A test fails if two sports share a glyph.
+- The reference site shows both on the Generated Imagery and Badges patterns.
+
 ## 7.2.0 - 2026-12-12 — Cobalt theme preset (#846)
 
 ### Cobalt theme preset (#846)

@@ -54,6 +54,23 @@ const pinNode: IconNode = [
   ['path', { d: GDS_PIN_SILHOUETTE_PATH, key: 'svg-0' }],
 ];
 
+/** `d` of a silhouette's single path. Every node above holds exactly one path; the cast records that. */
+const pathOf = (node: IconNode): string => String(node[0][1].d);
+
+/**
+ * The six silhouettes' path data, read from the same nodes the `GdsBadgeShape*` components render, so a
+ * renderer that cannot compose the React component (a filled logo fallback, a server-built SVG string)
+ * draws exactly the same outline. 24-unit canvas; `pin` is {@link GDS_PIN_SILHOUETTE_PATH}.
+ */
+export const GDS_BADGE_SHAPE_PATHS: Readonly<Record<'circle' | 'squircle' | 'hexagon' | 'shield' | 'rosette' | 'pin', string>> = {
+  circle: pathOf(circleNode),
+  squircle: pathOf(squircleNode),
+  hexagon: pathOf(hexagonNode),
+  shield: pathOf(shieldNode),
+  rosette: pathOf(rosetteNode),
+  pin: GDS_PIN_SILHOUETTE_PATH,
+};
+
 /** Circle badge silhouette (Tabler `IconCircle` geometry). The neutral member of the set — suggested default for count badges and generic interests. */
 export const GdsBadgeShapeCircle = createReactComponent('outline', 'gds-badge-shape-circle', 'GdsBadgeShapeCircle', circleNode);
 

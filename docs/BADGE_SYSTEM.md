@@ -2,7 +2,7 @@
 
 Status: Active SSOT
 Version: 7.2.0
-Last updated: 2026-11-13
+Last updated: 2026-12-13
 
 The unified, always-theme-aware GDS badge system (epic #484): one governed
 family for status labels, category tags, counts, removable filter tokens, and
@@ -20,6 +20,7 @@ per-preset escape hatches.
 | `GdsBadgeShapes` (`GdsBadgeShape*`) | Six silhouettes from Tabler's own geometry | Hand-drawn SVG |
 | `GdsMapPinBadge` | Category-colored map-pin marker, pin + icon only, correct by construction (issue #501) | A build-it-yourself pin composition, a ring/capsule layer |
 | `GdsIconBadge` | Icon-only categorical-accent disc, no text — decorative by default, a named image when `label` is given | Carries meaning through color alone with no adjacent label anywhere |
+| `GdsSportBadge` | A sport as an accent disc with its own glyph, read from `GDS_SPORT_IDENTITIES` — `GdsIconBadge` fed from the sport table | A free-text colour or icon per call site; an unknown sport gets the generic row, not a guess |
 | `GdsRatingDisplay` | Read-only value/scale indicator, filled/half/empty glyphs, one accessible name for the whole rating | Accept input — that's `GdsRatingScale` |
 
 Legacy `StatusBadge`/`LabelTag`/`CountBadge`/`MeaningBadge`/`FitScoreChip`
@@ -57,7 +58,7 @@ exclusive at the type level, no free color strings. Guidance: 8 or fewer
 accent categories per surface.
 
 ```tsx
-import { GdsBadge, GdsCountBadge, GdsRemovableTag, GdsIconBadge, GdsRatingDisplay } from '@sovereignsquad/gds-core';
+import { GdsBadge, GdsCountBadge, GdsRemovableTag, GdsIconBadge, GdsSportBadge, GdsRatingDisplay } from '@sovereignsquad/gds-core';
 
 <GdsBadge tone="success" icon="Success" label="Published" />
 <GdsBadge accent="teal" shape="hexagon" icon="Habit" label="Swimming" />
@@ -65,8 +66,24 @@ import { GdsBadge, GdsCountBadge, GdsRemovableTag, GdsIconBadge, GdsRatingDispla
 <GdsCountBadge dot label="new activity" anchor={<GdsIcon icon="Notifications" size="lg" />} />
 <GdsRemovableTag label="Music" removeLabel="Remove filter: Music" onRemove={clear} />
 <GdsIconBadge accent="teal" icon="Habit" label="Fitness" />
+<GdsSportBadge sport="basketball" label="Basketball" />
 <GdsRatingDisplay value={4.5} count={128} />
 ```
+
+## Sport marks
+
+`GDS_SPORT_IDENTITIES` is the one table of what a sport looks like: an accent, a shade, a Tabler glyph and an
+emoji for plain-text contexts (a CSV, a title attribute, an email subject) — never the primary mark. Every sport
+has its own glyph and a test fails if two share one. Where ClassScout has the same sport the row carries the same
+accent, shade and glyph, so a map pin in one product and a list row in another read alike; the other rows take
+the least-used accent and shade pair there. `Sport` is the generic default and `Multi-Sport` the collective.
+
+`resolveGdsSportIdentity(text)` turns a sport name, or any text that mentions one, into a row. English and
+Hungarian words are recognised (accents are ignored), the narrower sport is tried first, and text it does not
+recognise returns the generic row with `known: false` so a caller that must not show a guess can test the flag.
+`football` means soccer, and `american football` is not in the table. The table is small on purpose; to add a
+sport, add a row with a glyph nobody else owns, and the aliases that mean it. Because the rows are data, a map pin
+(`GdsMapPinBadge` accepts an externally-sourced icon) and a chart legend draw the same mark as `GdsSportBadge`.
 
 ## Hard rules
 

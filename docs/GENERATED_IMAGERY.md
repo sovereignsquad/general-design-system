@@ -2,7 +2,7 @@
 
 Status: Active SSOT
 Version: 7.2.0
-Last updated: 2026-08-08
+Last updated: 2026-12-13
 
 A turnkey, theme-managed generated-imagery system (epic #503):
 deterministic, zero-network SVG+HTML card thumbnails and hero backdrops
@@ -24,6 +24,7 @@ produces the same result, on the server and the client alike.
 | `GdsGeneratedHero` | Banner-scale: accent wash + one of four background strategies + up to 6 ranked badges at a fixed size ladder | A full hero-with-copy component — eyebrow/title/CTAs stay whatever the consumer already renders |
 | `gdsGeneratedPaletteCssRefs` / `resolveGdsGeneratedPaletteHex` | The shared palette resolver both components (and any headless renderer) draw from | A new color system — it resolves the *existing* theme-token and curated-accent systems |
 | `gdsSeededRandom` | The shared deterministic PRNG both components use for placement | `Math.random()` — never used anywhere in this system, on purpose (SSR/hydration correctness) |
+| `GdsLogoFallback` / `buildGdsLogoFallbackSvg` | The stand-in for a missing or unloadable logo: a solid shape with the first letter of the name, as a component and as a string | A stored logo, a photo, a gradient; it is drawn where the logo would be and the record stays without one |
 
 ## Use cases
 
@@ -493,13 +494,31 @@ icons: [
 ]
 ```
 
+## Logo fallback
+
+A record without a logo, or one whose file cannot be loaded, shows `GdsLogoFallback`: a solid shape with the
+first letter or digit of the name (a question mark when the name has none). The mark is **drawn, never stored**:
+a consumer renders it where the logo would be and keeps the record without a logo, so a real one can still be
+collected and replaces it.
+
+```tsx
+<GdsLogoFallback name="Atlas Cycling" />                                      {/* circle, colour picked from the name */}
+<GdsLogoFallback name="Atlas Cycling" shape="shield" accent="forest" shade="deep" />  {/* a club, in its sport's accent */}
+```
+
+- **Shape.** `circle` (default) is neutral; `squircle` suits brands and `shield` suits clubs. The outlines come from `GDS_BADGE_SHAPE_PATHS`, the same data the `GdsBadgeShape*` components render.
+- **Colour.** Fill and initial read `--gds-accent-<name>-<shade>` and `--gds-accent-<name>-on`, so the mark follows the theme. With no `accent`, a non-slate accent in `base` or `deep` is picked from the name (case and surrounding spaces do not matter), so the same name is the same colour on every render, on the server and in the browser. The darker shades are not picked because they measure as near-invisible against the default dark page; an explicit `shade` is honoured as given. A club passes its sport's accent from `resolveGdsSportIdentity`.
+- **Accessible name.** Decorative by default, because the name is normally written next to the mark; pass `label` when it stands alone.
+- **As a string.** `buildGdsLogoFallbackSvg` and `buildGdsLogoFallbackDataUri` take the same options plus `colorScheme` and `size`, resolve tokens to hex, and need no `react-dom/server`, so they work in an `<img src>`, an email or a route that answers with an image. A test holds their geometry, initial and colour equal to the component's.
+
 ## Where to see it live
 
 The `generated-imagery` pattern on the playground (`/patterns/public`)
 renders `GdsGeneratedThumbnail` with both palette sources side by side,
 `GdsGeneratedHero` across all four background strategies, and
 `GdsGeneratedThumbnail` composed as the `image` placeholder on real
-`ListingCard`, `PublicProductCard`, and `PublicFoodCard` instances.
+`ListingCard`, `PublicProductCard`, and `PublicFoodCard` instances, and the
+logo fallback in its three shapes.
 
 The Theme Lab (`/` and `/themes`) shows every preset's brand badge live:
 each card in the shipped-lanes vibe gallery carries a `GdsGeneratedMark`

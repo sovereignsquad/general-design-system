@@ -1318,6 +1318,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "i18n runtime surface (GdsI18nRuntime) — message resolver, not a catalog pattern."
   },
   {
+    "name": "GdsLogoFallback",
+    "status": "registered",
+    "home": {
+      "id": "generated-imagery",
+      "family": "systems",
+      "section": "Generated Imagery"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsLogoLockup",
     "status": "registered",
     "home": {
@@ -1748,6 +1758,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsSplit",
     "status": "exempt",
     "reason": "Layout primitive (split) — composed into registered patterns."
+  },
+  {
+    "name": "GdsSportBadge",
+    "status": "registered",
+    "home": {
+      "id": "badges",
+      "family": "systems",
+      "section": "Badges & Indicators"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsStack",

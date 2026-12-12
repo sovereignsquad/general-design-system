@@ -742,7 +742,8 @@
       "declaredIn": "gdsTheme.fontFamily",
       "value": "var(--gds-font-family-body, Inter, system-ui, Avenir, Helvet",
       "files": [
-        "packages/gds-core/src/GdsGeneratedAvatar.tsx"
+        "packages/gds-core/src/GdsGeneratedAvatar.tsx",
+        "packages/gds-core/src/GdsLogoFallback.tsx"
       ]
     },
     {

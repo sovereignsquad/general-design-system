@@ -704,7 +704,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Generated Imagery',
     summary: 'Card thumbnails and hero backdrops composed as deterministic, zero-network SVG+HTML from a listing\'s own category data — theme-managed by default, so any consumer gets on-brand generated art with no image hosting.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsGeneratedThumbnail / GdsGeneratedHero / GdsGeneratedAvatar / GdsGeneratedMark',
+    sourceComponent: 'GdsGeneratedThumbnail / GdsGeneratedHero / GdsGeneratedAvatar / GdsGeneratedMark / GdsLogoFallback',
   },
   {
     id: 'logo-lockup',
@@ -1222,7 +1222,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Badges & Indicators',
     summary: 'Badges are compact state cues and must not rely on color only. The shape vocabulary renders Tabler-geometry silhouettes for composed badge marks.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'StatusBadge / CountBadge / LabelTag / GdsBadgeShapeCircle / GdsBadgeShapeSquircle / GdsBadgeShapeHexagon / GdsBadgeShapeShield / GdsBadgeShapeRosette / GdsBadgeShapePin / GdsBadge / GdsBadgeStack / GdsBadgeStackLayer / GdsCountBadge / GdsRemovableTag / GdsIconBadge / GdsVibeThemeScope / GdsMapPinBadge / GdsIconStyleContext (SportsEmojiModeDemo scopes the badge glyph mode directly; useGdsBadgeIconStyle is exercised internally by GdsBadge/GdsMapPinBadge whenever that demo renders) / GdsSavedIndicator / GdsCompareButton / GdsRatingDisplay',
+    sourceComponent: 'StatusBadge / CountBadge / LabelTag / GdsBadgeShapeCircle / GdsBadgeShapeSquircle / GdsBadgeShapeHexagon / GdsBadgeShapeShield / GdsBadgeShapeRosette / GdsBadgeShapePin / GdsBadge / GdsBadgeStack / GdsBadgeStackLayer / GdsCountBadge / GdsRemovableTag / GdsIconBadge / GdsSportBadge / GdsVibeThemeScope / GdsMapPinBadge / GdsIconStyleContext (SportsEmojiModeDemo scopes the badge glyph mode directly; useGdsBadgeIconStyle is exercised internally by GdsBadge/GdsMapPinBadge whenever that demo renders) / GdsSavedIndicator / GdsCompareButton / GdsRatingDisplay',
   },
   {
     id: 'modals',

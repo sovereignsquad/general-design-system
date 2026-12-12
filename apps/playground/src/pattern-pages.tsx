@@ -177,9 +177,11 @@ import {
   GdsCountBadge,
   GdsRemovableTag,
   GdsIconBadge,
+  GdsSportBadge,
   GdsRatingDisplay,
   GdsGeneratedAvatar,
   GdsGeneratedMark,
+  GdsLogoFallback,
   GdsLogoLockup,
   GdsMapBasemapWash,
   GdsMapFilterRail,
@@ -1301,6 +1303,29 @@ function GeneratedIdentityDemo() {
   );
 }
 
+function LogoFallbackDemo() {
+  return (
+    <SectionPanel
+      title="Logo fallback"
+      description="GdsLogoFallback stands in where a logo is missing or cannot load: a solid shape with the first letter of the name. The circle is the default, the squircle suits brands and the shield suits clubs. With no accent given, the colour is picked from the name, so the same name always gets the same mark; a club can pass its sport's accent. It is drawn on screen and never stored, so the record stays without a logo until a real one is collected."
+    >
+      <GdsInline gap="md" align="center">
+        <GdsLogoFallback name="atlas" size={56} />
+        <GdsLogoFallback name="birch" size={56} />
+        <GdsLogoFallback name="cedar" size={56} />
+        <GdsLogoFallback name="delta" shape="squircle" size={56} />
+        <GdsLogoFallback name="fjord" shape="squircle" size={56} />
+        <GdsLogoFallback name="granite" shape="shield" accent="forest" shade="deep" size={56} />
+        <GdsLogoFallback name="harbor" shape="shield" accent="plum" shade="base" size={56} />
+        <GdsLogoFallback name="🙂" size={56} />
+      </GdsInline>
+      <BodyText>
+        The same mark is available as a string, for an image tag, an email or a server route that answers with an image.
+      </BodyText>
+    </SectionPanel>
+  );
+}
+
 function LogoLockupDemo() {
   return (
     <SectionPanel
@@ -2259,6 +2284,22 @@ function BadgeVocabularyDemo() {
           <GdsIconBadge accent="teal" icon="Habit" label="Wellness" />
           <GdsIconBadge accent="ocean" shade="deep" icon="Location" label="Nearby" />
           <GdsIconBadge accent="terracotta" icon="Calendar" label="Scheduled" />
+        </GdsInline>
+      </BadgeSection>
+
+      <BadgeSection
+        title="Sport marks"
+        description="One accent and one glyph per sport, read from GDS_SPORT_IDENTITIES, so a list row, a map pin and a report header show the same mark for the same sport. A sport the table does not know gets the generic mark."
+      >
+        <GdsInline gap="sm" align="center">
+          <GdsSportBadge sport="soccer" size="2.5em" />
+          <GdsSportBadge sport="basketball" size="2.5em" />
+          <GdsSportBadge sport="volleyball" size="2.5em" />
+          <GdsSportBadge sport="handball" size="2.5em" />
+          <GdsSportBadge sport="swimming" size="2.5em" />
+          <GdsSportBadge sport="darts" size="2.5em" />
+          <GdsSportBadge sport="motorsport" size="2.5em" />
+          <GdsSportBadge sport="curling" size="2.5em" />
         </GdsInline>
       </BadgeSection>
 
@@ -3421,6 +3462,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           <GeneratedThumbnailDemo />
           <br />
           <GeneratedIdentityDemo />
+          <br />
+          <LogoFallbackDemo />
           <br />
           <GeneratedHeroDemo />
           <br />

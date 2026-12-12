@@ -3102,6 +3102,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsLogoFallback",
+    "title": "GdsLogoFallback",
+    "href": "/systems#entry-generated-imagery",
+    "group": "Components",
+    "description": "Generated Imagery · Generated Imagery",
+    "keywords": []
+  },
+  {
     "id": "component:GdsLogoLockup",
     "title": "GdsLogoLockup",
     "href": "/systems#entry-logo-lockup",
@@ -3520,6 +3528,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsSplit",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSportBadge",
+    "title": "GdsSportBadge",
+    "href": "/systems#entry-badges",
+    "group": "Components",
+    "description": "Badges · Badges & Indicators",
     "keywords": []
   },
   {
