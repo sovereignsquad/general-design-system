@@ -4,12 +4,7 @@
 // budget being lowered.
 
 export const LEAKAGE_BUDGETS = {
-  site: {
-    // 3 remaining: German technical prose built from English loanwords ("Overlay-Stack-Governance",
-    // "Product Owner, Design Lead, Frontend Lead", "Layout schema JSON"). The detector compares
-    // letters only, so German capitalisation/hyphenation of the same words does not clear the flag.
-    de: 3,
-  },
+  site: {},
   package: {},
 };
 
