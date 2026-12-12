@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Cobalt theme preset (#846)
+
+- New preset `cobalt` ("Cobalt"): a light, utilitarian lane with one action blue (`#2563eb`), white bordered cards on a soft shadow, 12px controls and 16px cards, Inter body and headings and JetBrains Mono code, and a designed dark scheme.
+- Its `--gds-brand-primary` is the action blue in both schemes, so `SemanticButton` primary renders blue under this preset. Every other derived preset paints that role with its readable grey.
+
 ## 7.1.0 - 2026-12-12 — A scoped preview takes the preset's page structure (#1075, #1083)
 
 ### A scoped preview takes the preset's page structure (#1075)

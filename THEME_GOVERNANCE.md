@@ -656,6 +656,24 @@ its lanes and layout structure. Its button calls `onChange` with the preset id. 
 `collapsedCount`, it shows that many cards and the selected one until the reader asks for all of
 them. The Theme Lab opens with it, showing these ten presets first.
 
+## Cobalt (#846)
+
+Cobalt (`cobalt`) is a light, utilitarian lane for sign-in, account and admin surfaces: one
+action blue (`#2563eb`), white bordered cards on a soft shadow, Inter for
+body and headings and JetBrains Mono for code. Its Mantine theme extends `gdsTheme` with a
+ten-step `cobalt` ramp, the blue at index 6 pinned as the primary shade in both schemes; it
+redefines no Mantine radius step. Corners and shadows come from `COBALT_IDENTITY`: 12px
+buttons, inputs and chips, 16px cards, panels and modals, and a resting card shadow.
+
+- **Brand primary.** `--gds-brand-primary` is the action blue in both schemes, set by
+  `emitCobaltCssVariables()` in `semantic-token-source.ts`. Every other derived preset paints
+  this role with its readable grey. White on the blue measures 5.17:1.
+- **Accent.** Blue-700 (`#1d4ed8`), so the derived focus ring stays in the action family.
+- **Dark scheme.** Designed for the lane, not inverted from light: a `#0b1220` canvas, a
+  `#1a2540` card at 1.23:1 from the canvas, and meta text `#9fadc2` at 4.5:1 or more on the
+  card, the page and the raised surface. The accessibility floor checks every pair in both
+  schemes.
+
 ## Style profiles
 
 A style profile is a visual personality built from the shape, density and elevation axes. It is independent of the colour preset, so any profile combines with any preset (#987).

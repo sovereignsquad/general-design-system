@@ -286,6 +286,17 @@ export const GDS_CLASS_USA_SHELL = { light: 'rgba(255, 255, 255, 0.9)', dark: 'r
 /** Ochre's translucent app-shell colours; the preset and the brand lane both read them. */
 export const GDS_GOLD_ATHLETE_SHELL = { light: 'rgba(255, 255, 255, 0.92)', dark: 'rgba(18, 21, 27, 0.92)' } as const;
 
+/** Cobalt's action blue: the governed Button fill and the brand primary role in both schemes. */
+export const GDS_COBALT_PRIMARY = '#2563eb';
+
+/**
+ * Cobalt's hand-authored roles: the brand primary is the action blue in both schemes, not the
+ * readable grey the derivation gives every other preset. White on it measures 5.17:1.
+ */
+export function emitCobaltCssVariables(): Record<string, string> {
+  return { '--gds-brand-primary': GDS_COBALT_PRIMARY, '--gds-brand-primary-dark': GDS_COBALT_PRIMARY };
+}
+
 /** Minimum luminance contrast between the card and a raised surface above it (dark scheme). */
 export const GDS_SURFACE_STEP_MIN = 1.05;
 

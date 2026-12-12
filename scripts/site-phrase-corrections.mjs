@@ -157,6 +157,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '웹',
   },
   ar: {
+    "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "هادئ وعملي: لون أزرق مشبع واحد للإجراءات، وأسطح بيضاء ذات حدود وظل ناعم، وخط Inter. مناسب لصفحات تسجيل الدخول والحساب والإدارة.",
     Themes: "السمات",
     "Themes side by side": "السمات جنبًا إلى جنب",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "تُعرض كل بطاقة بسمتها الخاصة. يؤدي اختيار إحداها إلى تغيير الألوان والخطوط والتخطيط والحدود والأسطح في الصفحة بأكملها.",
@@ -218,6 +219,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     'The active theme\'s sizes and shapes, measured: corner radius, spacing, button and field heights, text sizes and typefaces. Each row shows a real component next to the value that the theme sets for it. When you choose another theme, the rows are measured again. A row that does not match shows a theme value that no component uses yet.': 'הגדלים והצורות של ערכת הנושא הפעילה, כפי שנמדדו: רדיוס פינות, מרווח, גובה כפתורים ושדות, גדלי טקסט וגופנים. כל שורה מציגה רכיב אמיתי ליד הערך שערכת הנושא מגדירה עבורו. כשבוחרים ערכת נושא אחרת, השורות נמדדות מחדש. שורה שאינה תואמת מציגה ערך של ערכת הנושא שאף רכיב עדיין לא משתמש בו.',
   },
   hu: {
+    "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "Nyugodt és praktikus: egy telített kék a műveletekhez, fehér felületek szegéllyel és lágy árnyékkal, valamint az Inter betűtípus. Bejelentkezési, fiók- és adminisztrációs oldalakhoz alkalmas.",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Minden kártya a saját témájában jelenik meg. A kiválasztás az egész oldal színeit, betűtípusait, elrendezését, vonalait és felületeit megváltoztatja.",
     "Monochrome": "Monokróm",
     "Wireframe sketch": "Drótváz-vázlat",
@@ -229,6 +231,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     'Governance rules': 'Irányítási szabályok',
   },
   it: {
+    "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "Calmo e pratico: un blu saturo per le azioni, superfici bianche con un bordo e un'ombra morbida, e il carattere tipografico Inter. Adatto a pagine di accesso, account e amministrazione.",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Ogni scheda è mostrata nel proprio tema. Selezionarne uno cambia colori, caratteri, layout, tratti e superfici dell’intera pagina.",
     "Monochrome": "Monocromatico",
     "Wireframe sketch": "Bozza wireframe",

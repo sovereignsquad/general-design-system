@@ -42,7 +42,7 @@ describe('theme preset registry (#961)', () => {
 
   it('carries hand-authored semantic roles only for the branded lanes that declare them', () => {
     const withOverrides = gdsThemePresetRegistry.filter((preset) => preset.semanticOverrides).map((preset) => preset.id);
-    expect(withOverrides).toEqual(['harbor', 'ochre']);
+    expect(withOverrides).toEqual(['harbor', 'ochre', 'cobalt']);
   });
 
   it('rejects a definition whose vibe id differs from the preset id', () => {

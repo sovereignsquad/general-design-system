@@ -227,3 +227,26 @@ export const WIREFRAME_IDENTITY: GdsThemeAxes = {
     cardHeader: 'rule', disclosure: 'boxed', sketch: true, primaryAction: 'outline',
   },
 };
+
+/** Utilitarian and trust-first: one sans face, 12px controls, 16px bordered cards on a soft shadow. */
+export const COBALT_IDENTITY: GdsThemeAxes = {
+  shape: shape({ md: '0.75rem', lg: '1rem', xl: '1.5rem' }, {
+    button: 'md', input: 'md', chip: 'md', card: 'lg', panel: 'lg', surface: 'lg', modal: 'lg',
+  }),
+  layout: layout({ headerAlign: 'start', contentWidth: 'standard' }),
+  type: typography('inter', 'inter', {
+    heading: { weight: 'bold' },
+  }, {}, 'jetbrains-mono'),
+  elevation: {
+    ...GDS_DEFAULT_ELEVATION_AXIS,
+    steps: {
+      ...GDS_DEFAULT_ELEVATION_AXIS.steps,
+      1: { kind: 'shadow', value: '0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06)' },
+      2: { kind: 'shadow', value: '0 4px 12px rgba(37, 99, 235, 0.12)' },
+      3: { kind: 'shadow', value: '0 10px 24px rgba(15, 23, 42, 0.12)' },
+      4: { kind: 'shadow', value: '0 24px 48px rgba(15, 23, 42, 0.18)' },
+    },
+    roles: { ...GDS_DEFAULT_ELEVATION_AXIS.roles, card: 1, panel: 1, modal: 4 },
+  },
+  surface: { cardHeader: 'plain', primaryAction: 'filled' },
+};

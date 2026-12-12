@@ -27,6 +27,7 @@ import athleteGoldPreset from './athlete-gold';
 import cosmicPreset from './cosmic';
 import monochromePreset from './monochrome';
 import wireframePreset from './wireframe';
+import cobaltPreset from './cobalt';
 
 /**
  * Every built-in theme preset, in catalog order. The preset id union, the catalog, the
@@ -62,4 +63,5 @@ export const gdsThemePresetRegistry = [
   cosmicPreset,
   monochromePreset,
   wireframePreset,
+  cobaltPreset,
 ] as const;
