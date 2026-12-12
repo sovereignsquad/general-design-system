@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.2.0 - 2026-12-12 — Cobalt theme preset (#846)
 
 ### Cobalt theme preset (#846)
 
