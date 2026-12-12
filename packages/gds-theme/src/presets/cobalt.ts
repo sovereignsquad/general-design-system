@@ -1,11 +1,11 @@
 import { defineGdsThemePreset } from './define';
 import { neutralVibe } from './default';
 import { COBALT_IDENTITY } from './identities';
-import { GDS_COBALT_PRIMARY, emitCobaltCssVariables } from '../semantic-token-source';
+import { GDS_COBALT_PRIMARY, GDS_COBALT_PRIMARY_DARK, emitCobaltCssVariables } from '../semantic-token-source';
 
 // Tailwind-family blue ramp; index 6 is the action blue.
 const COBALT_RAMP = [
-  '#eff6ff', '#dbeafe', '#bfdbfe', '#93c5fd', '#60a5fa', '#3b82f6', GDS_COBALT_PRIMARY, '#1d4ed8', '#1e40af', '#1e3a8a',
+  '#eff6ff', '#dbeafe', '#bfdbfe', '#93c5fd', GDS_COBALT_PRIMARY_DARK, '#3b82f6', GDS_COBALT_PRIMARY, '#1d4ed8', '#1e40af', '#1e3a8a',
 ] as const;
 
 export default defineGdsThemePreset({

@@ -665,9 +665,11 @@ ten-step `cobalt` ramp, the blue at index 6 pinned as the primary shade in both 
 redefines no Mantine radius step. Corners and shadows come from `COBALT_IDENTITY`: 12px
 buttons, inputs and chips, 16px cards, panels and modals, and a resting card shadow.
 
-- **Brand primary.** `--gds-brand-primary` is the action blue in both schemes, set by
-  `emitCobaltCssVariables()` in `semantic-token-source.ts`. Every other derived preset paints
-  this role with its readable grey. White on the blue measures 5.17:1.
+- **Brand primary.** `--gds-brand-primary` is blue in both schemes, set by
+  `emitCobaltCssVariables()` in `semantic-token-source.ts`: the action blue `#2563eb` in light
+  and ramp step 4 (`#60a5fa`) in dark, where components also set the role as text on the card
+  and canvas and the action blue measures 2.94:1. Every other derived preset paints this role
+  with its readable grey. Its label colour is derived against each value.
 - **Accent.** Blue-700 (`#1d4ed8`), so the derived focus ring stays in the action family.
 - **Dark scheme.** Designed for the lane, not inverted from light: a `#0b1220` canvas, a
   `#1a2540` card at 1.23:1 from the canvas, and meta text `#9fadc2` at 4.5:1 or more on the

@@ -286,15 +286,20 @@ export const GDS_CLASS_USA_SHELL = { light: 'rgba(255, 255, 255, 0.9)', dark: 'r
 /** Ochre's translucent app-shell colours; the preset and the brand lane both read them. */
 export const GDS_GOLD_ATHLETE_SHELL = { light: 'rgba(255, 255, 255, 0.92)', dark: 'rgba(18, 21, 27, 0.92)' } as const;
 
-/** Cobalt's action blue: the governed Button fill and the brand primary role in both schemes. */
+/** Cobalt's action blue: the governed Button fill and the light-scheme brand primary role. */
 export const GDS_COBALT_PRIMARY = '#2563eb';
+/**
+ * Cobalt's dark-scheme brand primary: step 4 of the same ramp. Components also set the brand
+ * primary as text on the card and canvas, where the action blue measures 2.94:1 in dark.
+ */
+export const GDS_COBALT_PRIMARY_DARK = '#60a5fa';
 
 /**
- * Cobalt's hand-authored roles: the brand primary is the action blue in both schemes, not the
- * readable grey the derivation gives every other preset. White on it measures 5.17:1.
+ * Cobalt's hand-authored roles: the brand primary is blue in both schemes, not the readable grey
+ * the derivation gives every other preset. Its label colour is derived against each value.
  */
 export function emitCobaltCssVariables(): Record<string, string> {
-  return { '--gds-brand-primary': GDS_COBALT_PRIMARY, '--gds-brand-primary-dark': GDS_COBALT_PRIMARY };
+  return { '--gds-brand-primary': GDS_COBALT_PRIMARY, '--gds-brand-primary-dark': GDS_COBALT_PRIMARY_DARK };
 }
 
 /** Minimum luminance contrast between the card and a raised surface above it (dark scheme). */

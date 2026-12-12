@@ -184821,7 +184821,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#2563eb",
-                "dark": "#2563eb"
+                "dark": "#60a5fa"
               }
             }
           }
@@ -184836,7 +184836,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "#ffffff"
+                "dark": "#000000"
               }
             }
           }

@@ -4,7 +4,7 @@ import { getGdsThemePresets, resolveGdsThemePreset } from './theme-presets';
 import { getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
 import { contrastRatio } from './color-math';
 import { resolveGdsAxisTokens } from './axes';
-import { GDS_COBALT_PRIMARY } from './semantic-token-source';
+import { GDS_COBALT_PRIMARY, GDS_COBALT_PRIMARY_DARK } from './semantic-token-source';
 
 const vibe = () => getGdsVibeThemes().find((v) => v.id === 'cobalt')!;
 
@@ -41,9 +41,17 @@ describe('cobalt preset', () => {
     expect(contrastRatio('#ffffff', GDS_COBALT_PRIMARY, GDS_COBALT_PRIMARY)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('uses the action blue as the brand primary role in both schemes', () => {
+  it('uses a blue brand primary that reads as a fill and as text in both schemes', () => {
     expect(getGdsVibeThemeCssVariables('cobalt', 'light')['--gds-brand-primary']).toBe(GDS_COBALT_PRIMARY);
-    expect(getGdsVibeThemeCssVariables('cobalt', 'dark')['--gds-brand-primary']).toBe(GDS_COBALT_PRIMARY);
+    expect(getGdsVibeThemeCssVariables('cobalt', 'dark')['--gds-brand-primary']).toBe(GDS_COBALT_PRIMARY_DARK);
+    for (const scheme of ['light', 'dark'] as const) {
+      const vars = getGdsVibeThemeCssVariables('cobalt', scheme);
+      const primary = vars['--gds-brand-primary'];
+      expect(contrastRatio(vars['--gds-brand-primary-fg'], primary, primary), `${scheme} label on fill`).toBeGreaterThanOrEqual(4.5);
+      for (const surface of ['--gds-bg-card', '--gds-bg-canvas']) {
+        expect(contrastRatio(primary, vars[surface], vars[surface]), `${scheme} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 
   it('keeps the accent and focus ring in the blue family at 3:1 or more', () => {
