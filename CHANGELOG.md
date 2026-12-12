@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.1.0 - 2026-12-12 — A scoped preview takes the preset's page structure (#1075, #1083)
 
 ### A scoped preview takes the preset's page structure (#1075)
 

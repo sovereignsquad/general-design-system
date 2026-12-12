@@ -1,7 +1,7 @@
 # Deprecations & Migrations
 
 Status: Active SSOT
-Version: 7.0.0
+Version: 7.1.0
 Last updated: 2026-12-04
 
 This document defines how `@sovereignsquad/gds-*` contracts are deprecated, replaced, and removed.
