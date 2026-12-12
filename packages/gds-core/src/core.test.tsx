@@ -190,6 +190,8 @@ describe('@sovereignsquad/gds-core', () => {
   });
 
   it('indexes and validates structured accessibility evidence', () => {
+    // Within the 180-day freshness window on any run date.
+    const recent = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
     const entries = [
       {
         id: 'demo',
@@ -199,7 +201,7 @@ describe('@sovereignsquad/gds-core', () => {
         packageName: '@sovereignsquad/gds-core',
         owner: 'GDS foundations',
         status: 'verified' as const,
-        updatedAt: '2026-06-14',
+        updatedAt: recent,
         evidenceSource: 'Official docs route',
         summary: 'Structured accessibility evidence for a stable pattern.',
         keyboard: {
@@ -225,7 +227,7 @@ describe('@sovereignsquad/gds-core', () => {
             browser: 'Safari 18',
             os: 'iOS 18',
             status: 'verified' as const,
-            verifiedAt: '2026-06-14',
+            verifiedAt: recent,
             note: 'Reviewed on the official route.',
           },
         ],
