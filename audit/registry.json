@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "c8fdb4c1f5f3ffdf8c29f4eb81502908f447960b",
+  "commit": "7390844d4354fc79cadf8fce950a8f41383ab2bb",
   "counts": {
     "token-published": 555,
     "token-declared": 444,
@@ -12892,7 +12892,7 @@
       "name": "--gds-vibe-primary",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.test.tsx",
-        "line": 16
+        "line": 17
       }
     },
     {
@@ -12901,7 +12901,7 @@
       "name": "--gds-vibe-primary",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.test.tsx",
-        "line": 16
+        "line": 17
       }
     },
     {
@@ -12910,7 +12910,7 @@
       "name": "--gds-state-warning-dark",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.test.tsx",
-        "line": 36
+        "line": 37
       }
     },
     {
@@ -12919,7 +12919,7 @@
       "name": "--gds-state-danger-dark",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.test.tsx",
-        "line": 37
+        "line": 38
       }
     },
     {
@@ -12928,7 +12928,7 @@
       "name": "--gds-state-success",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.test.tsx",
-        "line": 38
+        "line": 39
       }
     },
     {
@@ -19480,7 +19480,7 @@
       "name": "--gds-vibe-card",
       "source": {
         "file": "packages/gds-theme/src/theme-runtime.ts",
-        "line": 200
+        "line": 201
       }
     },
     {
@@ -19489,7 +19489,7 @@
       "name": "--gds-font-family-body",
       "source": {
         "file": "packages/gds-theme/src/theme-runtime.ts",
-        "line": 216
+        "line": 217
       }
     },
     {
@@ -19498,7 +19498,7 @@
       "name": "--gds-font-family-display",
       "source": {
         "file": "packages/gds-theme/src/theme-runtime.ts",
-        "line": 217
+        "line": 218
       }
     },
     {
@@ -19507,7 +19507,7 @@
       "name": "--gds-font-lane-body",
       "source": {
         "file": "packages/gds-theme/src/theme-runtime.ts",
-        "line": 218
+        "line": 219
       }
     },
     {
@@ -19516,7 +19516,7 @@
       "name": "--gds-font-lane-display",
       "source": {
         "file": "packages/gds-theme/src/theme-runtime.ts",
-        "line": 219
+        "line": 220
       }
     },
     {
@@ -52967,7 +52967,7 @@
       "name": "GdsVibeThemeScopeProps.presetId",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "GdsThemePresetId"
     },
@@ -52977,7 +52977,7 @@
       "name": "GdsVibeThemeScopeProps.scheme",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "'light' | 'dark'"
     },
@@ -52987,7 +52987,7 @@
       "name": "GdsVibeThemeScopeProps.scheme=light",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -52996,7 +52996,7 @@
       "name": "GdsVibeThemeScopeProps.scheme=dark",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       }
     },
     {
@@ -53005,7 +53005,7 @@
       "name": "GdsVibeThemeScopeProps.styleProfile",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "GdsStyleProfile"
     },
@@ -53015,7 +53015,7 @@
       "name": "GdsVibeThemeScopeProps.children",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "ReactNode"
     },
@@ -53025,7 +53025,7 @@
       "name": "GdsVibeThemeScopeProps.className",
       "source": {
         "file": "packages/gds-theme/src/VibeThemeScope.tsx",
-        "line": 8
+        "line": 9
       },
       "type": "string"
     },
@@ -54966,7 +54966,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:de#5467",
@@ -54976,7 +54976,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:es#5468",
@@ -54986,7 +54986,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:fr#5469",
@@ -54996,7 +54996,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:he#5470",
@@ -55006,7 +55006,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:hu#5471",
@@ -55016,7 +55016,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:it#5472",
@@ -55026,7 +55026,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:ja#5473",
@@ -55036,7 +55036,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:ko#5474",
@@ -55046,7 +55046,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:ru#5475",
@@ -55056,7 +55056,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "locale-pack-site:zh#5476",
@@ -55066,7 +55066,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2498
+      "keyCount": 2500
     },
     {
       "id": "route:/#5477",

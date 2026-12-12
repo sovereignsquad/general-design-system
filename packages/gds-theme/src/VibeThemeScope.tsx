@@ -3,6 +3,7 @@ import { getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsThemePresetId } from './theme-presets';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import type { GdsStyleProfile } from './style-profiles';
+import { GdsThemeScopeProvider } from './theme-scope.client';
 
 /** Props for `GdsVibeThemeScope`. */
 export interface GdsVibeThemeScopeProps {
@@ -25,7 +26,8 @@ export interface GdsVibeThemeScopeProps {
  * rendered inside (`GdsBadge`, `GdsCountBadge`, `StatusBadge`, …) re-resolves
  * its color from the override through the normal CSS cascade, so a page can
  * preview several presets side by side without switching the whole app's
- * active theme. Product surfaces should read the app-wide theme instead of
+ * active theme. Shells inside the scope take the preset's page structure from
+ * `useGdsLayoutStructure`. Product surfaces should read the app-wide theme instead of
  * scoping locally — this is for side-by-side preset comparison only.
  *
  * @example
@@ -52,7 +54,7 @@ export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = '
       className={className}
       style={variables as CSSProperties}
     >
-      {children}
+      <GdsThemeScopeProvider preset={id} colorScheme={scheme}>{children}</GdsThemeScopeProvider>
     </span>
   );
 }

@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### A scoped preview takes the preset's page structure (#1075)
+
+- `useGdsLayoutStructure()` returns the scoped preset's structure inside a `GdsVibeThemeScope`, ahead of a brand theme's `other.gdsLayoutStructure` and the ambient preset. A shell in a nested preview is laid out by the preset it previews.
+- The reference site's "Themes side by side" page (`/style-profiles`) compares a shipped template under style profiles or under four colour presets, each picked per cell.
+
 ## 7.0.0 - 2026-12-11 — BREAKING: every colour preset has its own geometry, themes decide more of the page structure, brand themes declare geometry, and headings, strokes and primary actions follow the theme (#1071, #1072, #1073, #1074, #1076, #1079, #1081)
 
 ### A theme's heading scale and font families reach every heading (#1073)

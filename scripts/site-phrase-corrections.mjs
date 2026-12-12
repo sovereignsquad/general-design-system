@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Every cell renders the template from the package under the preset picked above it, with that preset's geometry, fonts and page structure applied to its own subtree. The cells start on four presets with different page structures.": "每个单元格都会在其上方选取的预设下呈现包中的模板，并将该预设的几何形状、字体和页面结构应用于其自己的子树。这些单元格从具有不同页面结构的四个预设开始。",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "每张卡片都以其自身的主题呈现。选择后，整个页面的颜色、字体、布局、线条和表面都会随之改变。",
     "Monochrome": "单色",
     "Wireframe sketch": "线框草图",
@@ -156,6 +157,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     Web: '웹',
   },
   ar: {
+    Themes: "السمات",
+    "Themes side by side": "السمات جنبًا إلى جنب",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "تُعرض كل بطاقة بسمتها الخاصة. يؤدي اختيار إحداها إلى تغيير الألوان والخطوط والتخطيط والحدود والأسطح في الصفحة بأكملها.",
     "Monochrome": "أحادي اللون",
     "Wireframe sketch": "رسم تخطيطي أولي",
@@ -166,6 +169,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'الحوكمة',
   },
   de: {
+    Themes: "Themes",
+    "Themes side by side": "Themes nebeneinander",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Jede Karte wird in ihrem eigenen Theme dargestellt. Die Auswahl ändert Farben, Schriften, Layout, Linien und Flächen der ganzen Seite.",
     "Monochrome": "Monochrom",
     "Wireframe sketch": "Wireframe-Skizze",
@@ -199,6 +204,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Foundations: 'Fondements',
   },
   he: {
+    "Themes side by side": "ערכות נושא זו לצד זו",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "כל כרטיס מוצג בערכת הנושא שלו. בחירה באחד משנה את הצבעים, הגופנים, הפריסה, הקווים והמשטחים של העמוד כולו.",
     "Monochrome": "מונוכרום",
     "Wireframe sketch": "סקיצת שלד",
@@ -230,6 +236,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'Governance',
   },
   ja: {
+    "Colour presets": "カラープリセット",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "各カードはそれぞれのテーマで表示されます。選択すると、ページ全体の色、書体、レイアウト、線、サーフェスが変わります。",
     "Monochrome": "モノクローム",
     "Wireframe sketch": "ワイヤーフレームスケッチ",

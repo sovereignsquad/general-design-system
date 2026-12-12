@@ -230,7 +230,7 @@ import {
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
-import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, useGdsAmbientTheme, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
+import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
   AdminSelect,
@@ -4250,6 +4250,19 @@ const styleProfileTemplates: Record<StyleProfileTemplateId, { label: string; ren
   analytics: { label: 'Analytics', render: () => <AnalyticsTemplateDemo /> },
 };
 
+type SideBySideAxis = 'profiles' | 'presets';
+
+/** One preset per distinct page structure, in catalog order, read from the theme package. */
+const structurePresets = (() => {
+  const seen = new Set<string>();
+  return getGdsThemePresets().filter((preset) => {
+    const key = JSON.stringify(getGdsThemeLayoutStructure(preset.id));
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+})();
+
 const styleProfileLabels: Record<GdsStyleProfile, string> = {
   default: 'Preset default',
   minimal: 'Minimal',
@@ -4259,14 +4272,16 @@ const styleProfileLabels: Record<GdsStyleProfile, string> = {
 
 export function StyleProfilesPage() {
   const [template, setTemplate] = useState<StyleProfileTemplateId>('inbox');
+  const [axis, setAxis] = useState<SideBySideAxis>('profiles');
+  const [comparedPresets, setComparedPresets] = useState<GdsThemePresetId[]>(() => structurePresets.slice(0, 4).map((preset) => preset.id as GdsThemePresetId));
   const ambient = useGdsAmbientTheme();
   // Validates the ambient preset id and maps deprecated ids, falling back to `default`.
   const presetId = createGdsThemePresetSelection({ preset: ambient.preset as GdsThemePresetId }).preset;
   return (
     <DocsPageShell
       eyebrow="Theming"
-      title="Style profiles side by side"
-      lead="The same shipped template under every style profile, in the current colour preset and scheme. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; the colours come from the preset."
+      title="Themes side by side"
+      lead="The same shipped template under every style profile in the current colour preset, or under several colour presets. Switch the scheme to compare light and dark. A profile changes corner radius, density, resting elevation and the area-chart gradient; a colour preset also brings its own geometry, fonts and page structure."
     >
       <GdsStack gap="lg">
         <PillBar<StyleProfileTemplateId>
@@ -4275,16 +4290,40 @@ export function StyleProfilesPage() {
           onChange={setTemplate}
           options={(Object.keys(styleProfileTemplates) as StyleProfileTemplateId[]).map((id) => ({ value: id, label: styleProfileTemplates[id].label }))}
         />
-        <MetadataText>Every cell renders the template from the package with that profile applied to its own subtree.</MetadataText>
-        <GdsGrid columns="auto-fit" minColumnWidth="content" gap="lg">
-          {GDS_STYLE_PROFILE_IDS.map((profile) => (
-            <SectionPanel key={profile} title={styleProfileLabels[profile]}>
-              <GdsVibeThemeScope presetId={presetId} scheme={ambient.colorScheme} styleProfile={profile}>
-                <BoundedPreviewSurface minHeight="32rem">{styleProfileTemplates[template].render()}</BoundedPreviewSurface>
-              </GdsVibeThemeScope>
-            </SectionPanel>
-          ))}
-        </GdsGrid>
+        <PillBar<SideBySideAxis>
+          ariaLabel="Compare"
+          value={axis}
+          onChange={setAxis}
+          options={[{ value: 'profiles', label: 'Style profiles' }, { value: 'presets', label: 'Colour presets' }]}
+        />
+        {axis === 'profiles' ? (
+          <>
+            <MetadataText>Every cell renders the template from the package with that profile applied to its own subtree.</MetadataText>
+            <GdsGrid columns="auto-fit" minColumnWidth="content" gap="lg">
+              {GDS_STYLE_PROFILE_IDS.map((profile) => (
+                <SectionPanel key={profile} title={styleProfileLabels[profile]}>
+                  <GdsVibeThemeScope presetId={presetId} scheme={ambient.colorScheme} styleProfile={profile}>
+                    <BoundedPreviewSurface minHeight="32rem">{styleProfileTemplates[template].render()}</BoundedPreviewSurface>
+                  </GdsVibeThemeScope>
+                </SectionPanel>
+              ))}
+            </GdsGrid>
+          </>
+        ) : (
+          <>
+            <MetadataText>Every cell renders the template from the package under the preset picked above it, with that preset's geometry, fonts and page structure applied to its own subtree. The cells start on four presets with different page structures.</MetadataText>
+            <GdsGrid columns="auto-fit" minColumnWidth="content" gap="lg">
+              {comparedPresets.map((preset, index) => (
+                <SectionPanel key={index} title={getGdsThemePresets().find((entry) => entry.id === preset)?.label ?? preset}>
+                  <VibeThemePicker value={preset} onChange={(next) => setComparedPresets((current) => current.map((value, at) => (at === index ? next : value)))} label={`Preset ${index + 1}`} />
+                  <GdsVibeThemeScope presetId={preset} scheme={ambient.colorScheme}>
+                    <BoundedPreviewSurface minHeight="32rem">{styleProfileTemplates[template].render()}</BoundedPreviewSurface>
+                  </GdsVibeThemeScope>
+                </SectionPanel>
+              ))}
+            </GdsGrid>
+          </>
+        )}
       </GdsStack>
     </DocsPageShell>
   );

@@ -900,6 +900,8 @@ step, so repointing that role repaints bottom sheets without a second declaratio
 `GdsLayoutAxis.structure` decides the page structure. It holds keywords, not lengths, so it is
 not emitted as CSS: the shells read it at render time through `useGdsLayoutStructure()`, which
 follows the preset the theme runtime has applied to `<html>`, and re-render when it changes.
+Inside a `GdsVibeThemeScope`, it returns the scoped preset's structure instead, so a shell in a
+nested preview is laid out by that preset.
 `getGdsThemeLayoutStructure(presetId)` and `resolveGdsLayoutStructure(axis)` return the same
 value outside React. Each field is a closed set, and an unknown value throws.
 
