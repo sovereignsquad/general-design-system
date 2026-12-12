@@ -169,6 +169,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     Governance: 'الحوكمة',
   },
   de: {
+    "Layout schema JSON": "Layoutschema als JSON",
+    "Overlay stack governance": "Steuerung des Overlay-Stapels",
+    "Product owner, design lead, frontend lead": "Product Owner, Designleitung, Frontend-Leitung",
     Themes: "Themes",
     "Themes side by side": "Themes nebeneinander",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Jede Karte wird in ihrem eigenen Theme dargestellt. Die Auswahl ändert Farben, Schriften, Layout, Linien und Flächen der ganzen Seite.",
