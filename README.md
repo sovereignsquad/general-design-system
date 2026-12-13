@@ -291,7 +291,10 @@ and regenerated. Two known limits, both measured rather than assumed:
   disagree with the API.
 
 `npm run verify:i18n-leakage` fails when a pack ships English where a translation belongs, using
-peer evidence (another locale translated the same phrase) and the locale's script.
+peer evidence (another locale translated the same phrase) and the locale's script. A phrase no
+locale translated is still caught when it is prose, or, in a non-Latin-script locale, when it
+carries a lower-case English word. The phrase generator fails rather than write English for a
+phrase whose translation call failed with nothing committed to keep.
 
 ## Public Site Contract
 

@@ -4,7 +4,7 @@ import { parse } from '@babel/parser';
 import traverseModule from '@babel/traverse';
 import { measureCorpusLeakage } from './lib/i18n-leakage.mjs';
 import { TARGET_FILES, extractPhrases } from './lib/site-phrases.mjs';
-import { chooseTranslationValue, translate, TRANSLATION_LOCALES } from './lib/translate.mjs';
+import { chooseTranslationValue, translate, translationRunFailure, TRANSLATION_LOCALES } from './lib/translate.mjs';
 import { readLabelIndexes } from './lib/package-label-precedence.mjs';
 import { SITE_PHRASE_CORRECTIONS } from './site-phrase-corrections.mjs';
 
@@ -61,6 +61,7 @@ const labelIndexes = readLabelIndexes(root, localeIds);
 let retried = 0;
 let failedCalls = 0;
 let preservedOnFailure = 0;
+const englishFallbacks = [];
 let fromPackage = 0;
 let replacedByPackage = 0;
 let corrected = 0;
@@ -101,6 +102,7 @@ for (const en of sortedPhrases) {
       generated[locale][en] = choice.value;
       if (choice.failed) failedCalls += 1;
       if (choice.preserved) preservedOnFailure += 1;
+      if (choice.failed && !choice.preserved) englishFallbacks.push(`${locale}: ${en}`);
     });
   }
 }
@@ -147,15 +149,8 @@ if (attempted > 0) {
   console.log(`  translation calls    ${attempted} attempted, ${attempted - failedCalls} succeeded, ${failedCalls} failed (${preservedOnFailure} committed value(s) preserved).`);
 }
 
-// A run where the endpoint is broadly unreachable produces packs that look generated and are
-// not. Preserving stored values keeps it from being destructive; this keeps it from being
-// mistaken for a real refresh.
-const FAILURE_RATE_LIMIT = 0.1;
-if (attempted > 0 && failedCalls / attempted > FAILURE_RATE_LIMIT) {
-  console.error(
-    `\nFAIL ${failedCalls} of ${attempted} translation calls failed `
-    + `(${((failedCalls / attempted) * 100).toFixed(1)}%, limit ${FAILURE_RATE_LIMIT * 100}%). `
-    + `The endpoint is unhealthy — committed translations were preserved, but this run did not refresh them.`,
-  );
+const runFailure = translationRunFailure({ attempted, failedCalls, englishFallbacks });
+if (runFailure) {
+  console.error(`\n${runFailure}`);
   process.exit(1);
 }

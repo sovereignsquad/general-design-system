@@ -3,7 +3,8 @@
 //
 // Detection is by peer evidence, not a hand-maintained allowlist: if another locale
 // translated a phrase, the phrase is translatable, and a locale that left it in English
-// missed it. A phrase no locale translated is invisible to this rule.
+// missed it. A phrase no locale translated is still caught when it is prose, or, in a
+// non-Latin-script locale, when it carries a lower-case English word.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,6 +34,7 @@ export function isUntranslatableToken(value) {
   if (/^(Cmd|Ctrl|Alt|Shift|Option)\s?\+/.test(text)) return true;                // shortcut
   if (/^\d+(\.\d+)?\s?(B|KB|MB|GB|TB)\b/.test(text)) return true;                 // byte size
   if (/^[A-Za-z_$][\w$]*(\s*[,/]\s*[A-Za-z_$][\w$]*)+$/.test(text)) return true;  // identifier list
+  if (/^[A-Za-z_$][\w$]*(\s*[,/]\s*[A-Za-z_$][\w$]*)+$/.test(text.replace(/\s*\([^)]*\)/g, ''))) return true; // identifier list with a parenthetical note
   if (/^[A-Za-z_$][\w$]*$/.test(text)) return true;                               // single identifier
   if (/^[A-Z]{2,}(,\s*[A-Z]{2,})*$/.test(text)) return true;                      // acronym list, e.g. JPEG, PNG, WebP
   return false;
@@ -114,8 +116,9 @@ export function measureCorpusLeakage(dir, { referenceIsKey }) {
         if (isUntranslatableToken(english)) return false;
         // Peer evidence: some other locale rendered this phrase differently, so it can be
         // translated and this pack has not been.
-        if ((translatedBy[key] ?? 0) === 0) return false;
-        return latinScript ? isProse(english) : true;
+        if ((translatedBy[key] ?? 0) > 0) return latinScript ? isProse(english) : true;
+        // No locale translated it: the generator fell back to English everywhere.
+        return isProse(english) || (!latinScript && /\b[a-z]{2,}\b/.test(english.replace(/\{[^}]*\}/g, '')));
       })
       .map(([key]) => key);
 

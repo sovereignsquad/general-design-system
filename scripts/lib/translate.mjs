@@ -65,3 +65,27 @@ export function chooseTranslationValue(result, storedValue) {
   if (stored) return { value: storedValue, preserved: true, failed: true };
   return { value: result.text, preserved: false, failed: true };
 }
+
+/** Share of failed calls above which a run is reported as an unhealthy endpoint. */
+export const TRANSLATION_FAILURE_RATE_LIMIT = 0.1;
+
+/**
+ * The failure message for a generator run, or null when the run may be written.
+ *
+ * A run over the rate limit produced packs that look generated and are not. Below it, any
+ * failed call with nothing committed to preserve (`englishFallbacks`, entries `locale: phrase`)
+ * still wrote English into a shipped pack (issue 1094).
+ */
+export function translationRunFailure({ attempted, failedCalls, englishFallbacks }) {
+  if (attempted > 0 && failedCalls / attempted > TRANSLATION_FAILURE_RATE_LIMIT) {
+    return `FAIL ${failedCalls} of ${attempted} translation calls failed `
+      + `(${((failedCalls / attempted) * 100).toFixed(1)}%, limit ${TRANSLATION_FAILURE_RATE_LIMIT * 100}%). `
+      + 'The endpoint is unhealthy — committed translations were preserved, but this run did not refresh them.';
+  }
+  if (englishFallbacks.length > 0) {
+    return `FAIL ${englishFallbacks.length} phrase(s) have no translation: the endpoint failed and nothing was committed to keep.\n`
+      + [...englishFallbacks].sort().map((entry) => `  ${entry}`).join('\n')
+      + '\nRe-run when the endpoint is reachable, or add the values to scripts/site-phrase-corrections.mjs.';
+  }
+  return null;
+}

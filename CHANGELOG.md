@@ -12,6 +12,12 @@ All notable policy changes to the General Design System are recorded here.
 - `GDS_SPORT_IDENTITIES`, `resolveGdsSportIdentity` and `GdsSportBadge` give each sport one accent, one shade and one Tabler glyph, plus an emoji for plain text only. Where ClassScout has the sport it carries the same accent, shade and glyph. `resolveGdsSportIdentity` reads English and Hungarian words in free text, returns a generic row with `known: false` when it does not recognise one, and reads `american football` as unknown. A test fails if two sports share a glyph.
 - The reference site shows both on the Generated Imagery and Badges patterns.
 
+### Site phrases left in English are translated and caught (#1094)
+
+- The five phrases added with the logo fallback and sport identity, and 19 earlier phrases, shipped in English in every locale. All 24 now have a value in each of the 11 locales.
+- `verify:i18n-leakage` caught untranslated English only when another locale had translated the same phrase. It now also fails on a phrase every locale left in English when the phrase is prose, or, in Arabic, Hebrew, Japanese, Korean, Russian and Chinese, when it carries a lower-case English word. Identifier lists with a parenthetical note and placeholder-only templates are exempt.
+- `scripts/generate-site-phrase-translations.mjs` failed only when more than 10% of translation calls failed. It now also fails, naming each phrase, when any failed call had no committed translation to keep and would have written English.
+
 ## 7.2.0 - 2026-12-12 — Cobalt theme preset (#846)
 
 ### Cobalt theme preset (#846)
