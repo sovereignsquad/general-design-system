@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-13T14:38:52.619Z",
+  "base": "https://sovereignsquad.github.io/general-design-system",
+  "npm": {
+    "gds": "7.3.0",
+    "gds-theme": "7.3.0",
+    "gds-core": "7.3.0",
+    "gds-admin": "7.3.0",
+    "gds-a11y": "7.3.0",
+    "gds-compliance": "7.3.0",
+    "gds-eslint-config": "7.3.0"
+  },
+  "exports": {
+    "getGdsThemePresetDocument": "function",
+    "GDS_STATIC_FONT_LANE": "inter",
+    "cobaltDarkHtmlAttributes": {
+      "data-gds-theme-preset": "cobalt",
+      "data-mantine-color-scheme": "dark",
+      "data-gds-font-lane": "inter",
+      "data-gds-style-profile": "default"
+    },
+    "cobaltDarkCssLength": 44112,
+    "GdsLogoFallback": "function",
+    "buildGdsLogoFallbackSvg": "function",
+    "buildGdsLogoFallbackDataUri": "function",
+    "gdsLogoInitial": "function",
+    "GDS_SPORT_IDENTITIES": "object",
+    "resolveGdsSportIdentity": "function",
+    "GdsSportBadge": "function",
+    "GDS_BADGE_SHAPE_PATHS": "object",
+    "tenisz": {
+      "key": "Tennis",
+      "accent": "forest",
+      "shade": "deepest",
+      "icon": {},
+      "emoji": "🎾",
+      "known": true
+    }
+  },
+  "live": {
+    "siteVersion": "7.3.0",
+    "logoFallbackMarks": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "F",
+      "G",
+      "H",
+      "?"
+    ]
+  },
+  "failures": []
+}
