@@ -1,7 +1,7 @@
 {
   "name": "reference-next",
   "private": true,
-  "version": "7.2.0",
+  "version": "7.3.0",
   "scripts": {
     "build": "tsc --noEmit",
     "build:app-router": "next build",
@@ -10,8 +10,8 @@
   "dependencies": {
     "@mantine/core": "^7.9.0",
     "@mantine/hooks": "^7.9.0",
-    "@sovereignsquad/gds-core": "7.2.0",
-    "@sovereignsquad/gds-theme": "7.2.0",
+    "@sovereignsquad/gds-core": "7.3.0",
+    "@sovereignsquad/gds-theme": "7.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

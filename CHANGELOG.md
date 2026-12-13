@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.3.0 - 2026-12-13 — Logo fallback and sport identity, server-rendered fixed presets, translated site phrases (#1089, #1093, #1094)
 
 ### A shared missing-logo mark and sport identity (#1089)
 

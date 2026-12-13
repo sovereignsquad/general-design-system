@@ -1,7 +1,7 @@
 # Theme Governance
 
 Status: Active SSOT
-Version: 7.2.0
+Version: 7.3.0
 Last updated: 2026-11-13
 
 This document defines the approved adopter-facing theme lanes for products that need branding without creating a second design authority.
