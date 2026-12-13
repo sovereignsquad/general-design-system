@@ -12,6 +12,13 @@ All notable policy changes to the General Design System are recorded here.
 - `GDS_SPORT_IDENTITIES`, `resolveGdsSportIdentity` and `GdsSportBadge` give each sport one accent, one shade and one Tabler glyph, plus an emoji for plain text only. Where ClassScout has the sport it carries the same accent, shade and glyph. `resolveGdsSportIdentity` reads English and Hungarian words in free text, returns a generic row with `known: false` when it does not recognise one, and reads `american football` as unknown. A test fails if two sports share a glyph.
 - The reference site shows both on the Generated Imagery and Badges patterns.
 
+### A theme preset as a product's fixed theme, rendered on the server (#1093)
+
+- `getGdsThemePresetDocument(id, { colorScheme })`, exported from every `@sovereignsquad/gds-theme` entry including `/server`, returns what a document needs to render one preset as its fixed theme: `htmlAttributes` for `<html>` (`data-gds-theme-preset`, `data-mantine-color-scheme`, `data-gds-font-lane`, `data-gds-style-profile`, and `data-gds-sketch` for a sketch preset), `css` with the preset's `--gds-*` variables for both schemes, `fontStylesheetUrls` for its font lanes other than Inter, and `theme` for `GdsProvider`. It needs no DOM, so the first server-rendered paint carries the preset with no client effect. Before, only `useGdsThemePresetState` applied a whole preset, from an effect after hydration.
+- `GDS_STATIC_FONT_LANE` (`'inter'`) names the lane `styles.css` loads.
+- `npm run verify:theme-preset-ssr-runtime` server-renders the document for every preset in both schemes, loads it in Chrome with script execution disabled, and fails when `data-gds-theme-preset` is missing from `<html>` or any variable inside `GdsProvider` computes differently from `getGdsVibeThemeCssVariables`.
+- Recipe: THEME_GOVERNANCE.md, "A preset as a product's fixed theme".
+
 ### Site phrases left in English are translated and caught (#1094)
 
 - The five phrases added with the logo fallback and sport identity, and 19 earlier phrases, shipped in English in every locale. All 24 now have a value in each of the 11 locales.

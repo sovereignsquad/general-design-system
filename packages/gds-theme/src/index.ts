@@ -72,7 +72,8 @@ export { createGdsTokenDiff, createGdsTokenGraph, createGdsThemeCompatibilityRep
 export type { GdsThemeCompatibilityReport, GdsThemeCompatibilityResult, GdsThemeCompatibilitySurface, GdsTokenDiffChangeType, GdsTokenDiffEntry, GdsTokenDiffReport, GdsTokenGraph, GdsTokenNode, GdsTokenSeverity, GdsTokenValidationFinding, GdsTokenValidationReport } from './token-operations';
 
 // ── Font lanes ──
-export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId } from './font-lanes';
+export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId, GDS_STATIC_FONT_LANE } from './font-lanes';
+export { getGdsThemePresetDocument, type GdsThemePresetDocument } from './theme-preset-document';
 export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource } from './font-lanes';
 
 // ── Theme-preset runtime state ──

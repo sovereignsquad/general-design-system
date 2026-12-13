@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useGdsThemeScope } from './theme-scope.client';
 import { useSafeMantineTheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
-import { isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
+import { GDS_STATIC_FONT_LANE, isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
 import { getGdsThemeFontLanes, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsLayoutStructure } from './axes';
@@ -168,8 +168,6 @@ function resolveDocumentScheme(selection: GdsThemePresetSelection) {
 }
 
 const FONT_LANE_LINK_ID = 'gds-font-lane-stylesheet';
-/** The only lane whose font is loaded statically by `packages/gds-theme/styles.css`. */
-const STATICALLY_LOADED_LANE: GdsFontLaneId = 'inter';
 
 /**
  * Ensures one non-blocking `<link rel="stylesheet">` per font lane in use, matching each lane's
@@ -180,7 +178,7 @@ const STATICALLY_LOADED_LANE: GdsFontLaneId = 'inter';
  */
 function applyFontLaneStylesheets(fontLaneIds: readonly string[]) {
   const wanted = [...new Set(fontLaneIds)]
-    .filter((id) => id !== STATICALLY_LOADED_LANE)
+    .filter((id) => id !== GDS_STATIC_FONT_LANE)
     .map((id) => resolveGdsFontLane(id))
     .filter((lane) => Boolean(lane.cssImportUrl));
   const existing = [...document.querySelectorAll<HTMLLinkElement>(`link[id^="${FONT_LANE_LINK_ID}"]`)];

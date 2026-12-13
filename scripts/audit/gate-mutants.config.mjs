@@ -1054,6 +1054,27 @@ export const GATE_MUTANTS = [
  */
 export const RUNTIME_GATE_MUTANTS = [
   {
+    npmScript: 'verify:theme-preset-ssr-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'theme-preset-ssr-detects-missing-dark-scheme-block',
+      claim: 'Detects a preset document whose dark-scheme variables never apply on the first paint',
+      file: 'packages/gds-theme/src/theme-preset-document.ts',
+      find: "[data-mantine-color-scheme='dark'] {",
+      replace: "[data-mantine-color-scheme='dim'] {",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme'],
+    }, {
+      id: 'theme-preset-ssr-detects-missing-preset-attribute',
+      claim: 'Detects a preset document that leaves data-gds-theme-preset off <html>',
+      file: 'packages/gds-theme/src/theme-preset-document.ts',
+      find: "    'data-gds-theme-preset': preset,\n",
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme'],
+    }],
+  },
+  {
     npmScript: 'verify:theme-geometry-runtime',
     timeoutMs: 900000,
     mutants: [{

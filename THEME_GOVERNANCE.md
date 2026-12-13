@@ -243,7 +243,7 @@ Consent, legal and recovery controls therefore render outside the canvas (requir
 
 Styling authored at runtime by a creator, tenant or admin never writes to `:root`, `html`, `body` or `document.documentElement`, whether through `style.setProperty`, an injected `<style>` rule, or a stylesheet loaded at runtime. It is scoped to a canvas root element the product renders, such as the `CreatorThemeBoundary` wrapper or a report root, so GDS shell chrome is never restyled by it. `!important` against GDS chrome is never valid.
 
-- Root attributes and root custom properties belong to the theme runtime: `GdsProvider`, `useGdsThemePresetState`, and the Mantine provider they wrap.
+- Root attributes and root custom properties belong to the theme runtime: `GdsProvider`, `useGdsThemePresetState`, `getGdsThemePresetDocument` (a fixed preset rendered on the server), and the Mantine provider they wrap.
 - Admin- or tenant-configured shell styling is a theme-lane change, not a runtime root write.
 - Report styling that also feeds a print or PDF path scopes its variables to the report root element.
 - `<meta name="theme-color">` is browser chrome outside any canvas. GDS ships no API for it; it is product-owned.
@@ -1074,6 +1074,48 @@ Runtime rule:
 - The official site must use the selected VibeTheme across the whole shell, not only inside the Theme Lab card.
 - VibeTheme visuals must be CSS-only: gradients, color-mix, surface variables, and component tokens are allowed; pixel/image backgrounds are not the default theme mechanism.
 - `cosmic` is the sanctioned high-saturation reference lane. If teams need a dramatic multicolour app vibe, start from `cosmic` instead of building route-local image or gradient systems.
+
+### A preset as a product's fixed theme
+
+A product that uses one preset as its theme, with no user switching, takes it from
+`getGdsThemePresetDocument(id, { colorScheme })`. Every entry exports it (`/server` included) and it
+needs no DOM, so the server renders all of it on the first paint:
+
+| Field | Where it goes |
+|---|---|
+| `htmlAttributes` | on `<html>`: `data-gds-theme-preset`, `data-mantine-color-scheme`, `data-gds-font-lane`, `data-gds-style-profile`, and `data-gds-sketch` for a sketch preset. The preset rules in `styles.css` are keyed on `html[data-gds-theme-preset]`, so they must be on `<html>` itself. |
+| `css` | in a `<style>` element in `<head>`: the `getGdsVibeThemeCssVariables` values for both schemes, under `:root[data-gds-theme-preset='<id>']` and its `[data-mantine-color-scheme='dark']` variant. |
+| `fontStylesheetUrls` | one `<link rel="stylesheet">` each: the preset's font lanes other than Inter, which `styles.css` loads. |
+| `theme` | `GdsProvider`'s `theme`: `resolveGdsThemePreset(id)` with `other.gdsPresetId` set. |
+
+```tsx
+// app/layout.tsx (Next.js App Router)
+import '@sovereignsquad/gds-theme/styles.css';
+import { getGdsThemePresetDocument } from '@sovereignsquad/gds-theme/server';
+import { GdsProvider } from '@sovereignsquad/gds-theme/client';
+
+const preset = getGdsThemePresetDocument('cobalt', { colorScheme: 'light' });
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" {...preset.htmlAttributes}>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: preset.css }} />
+        {preset.fontStylesheetUrls.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+      </head>
+      <body>
+        <GdsProvider theme={preset.theme} defaultColorScheme="light">{children}</GdsProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+Pass the same scheme to `GdsProvider` as to `getGdsThemePresetDocument`. Do not also mount
+`useGdsThemePresetState`: it writes the stored selection inline on `<html>`, over these values.
+`verify:theme-preset-ssr-runtime` server-renders this document for every preset in both schemes,
+loads it with script execution disabled, and fails when a variable inside `GdsProvider` computes
+differently from `getGdsVibeThemeCssVariables`.
 
 Do not create a product-local theme catalog to achieve colorful branding. If a color lane is missing, add it to the GDS preset registry (see "Preset registry"), document the intended product use, add live Theme Lab coverage, and verify the lane through package tests.
 
