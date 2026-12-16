@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Accent fills stay visible on the dark page (#1095)
+
+- In the dark scheme every `--gds-accent-<name>-<shade>` is lifted toward white, keeping its hue, until it stands 3:1 off the lightest dark page any registered preset declares (`#04211f`). Sport and icon badge discs no longer read as near-black on the dark page: Motorsport (indigo/deepest) was 1.06:1 on the default dark page and Volleyball (grape/deepest) 1.00:1. The white glyph keeps at least 4.5:1. The light scheme is unchanged.
+- The deep shades of one accent lift to similar greyish values, so in dark mode sports that share an accent are told apart by their glyphs. `GDS_SPORT_IDENTITIES` is unchanged, so apps that copy the table need no row change.
+- New exports: `GDS_ACCENT_DARK_PAGE_REFERENCE`, `GDS_ACCENT_DARK_FILL_SEPARATION` and `liftGdsAccentForDarkPage`. The Harbor, Ochre and `createBrandTheme` variable sets now carry `--gds-accent-<name>-<shade>-dark`, so their dark scheme takes the lifted values too. The `styles.css` default axis block (lanes without a preset runtime) declares each shade as `light-dark(<light>, <lifted dark>)`.
+- `verify:accent-contrast` fails when any preset's dark accent shade is below 3:1 on that preset's dark page.
+
 ## 7.3.0 - 2026-12-13 — Logo fallback and sport identity, server-rendered fixed presets, translated site phrases (#1089, #1093, #1094)
 
 ### A shared missing-logo mark and sport identity (#1089)

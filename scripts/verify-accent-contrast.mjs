@@ -9,7 +9,9 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const {
   evaluateGdsAccentContrast, getGdsVibeThemes, getGdsVibeThemeCssVariables,
   GDS_ACCENT_NAMES, GDS_ACCENT_SHADES, GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT,
+  GDS_ACCENT_DARK_FILL_SEPARATION,
 } = await import(join(ROOT, 'packages/gds-theme/dist/index.js'));
+const { contrastRatio } = await import(join(ROOT, 'packages/gds-theme/dist/color-math.js'));
 
 if (!evaluateGdsAccentContrast) {
   console.error('FAIL could not load the accent axis from packages/gds-theme/dist — run `npm run build` first.');
@@ -63,6 +65,27 @@ if (results.length !== expected) {
   process.exit(1);
 }
 
+// Dark fills (#1095): a dark-scheme accent shade owes GDS_ACCENT_DARK_FILL_SEPARATION:1 against
+// its own preset's dark page, or a badge disc reads as a near-black circle.
+const darkFills = [];
+for (const preset of presets) {
+  const dark = getGdsVibeThemeCssVariables(preset.id, 'dark');
+  const page = dark['--gds-bg-page'];
+  for (const accent of GDS_ACCENT_NAMES) {
+    for (const shade of GDS_ACCENT_SHADES) {
+      const fill = dark[`--gds-accent-${accent}-${shade}`];
+      const ratio = contrastRatio(fill, page, page) ?? 0;
+      darkFills.push({ presetId: preset.id, accent, shade, fill, page, ratio, passes: ratio >= GDS_ACCENT_DARK_FILL_SEPARATION });
+    }
+  }
+}
+const darkFillViolations = darkFills.filter((r) => !r.passes);
+const expectedDarkFills = presets.length * CONTRACT.accents * CONTRACT.shades;
+if (darkFills.length !== expectedDarkFills) {
+  console.error(`FAIL checked ${darkFills.length} dark fills, expected ${expectedDarkFills}.`);
+  process.exit(1);
+}
+
 const enforced = results.filter((r) => r.enforced);
 const violations = enforced.filter((r) => !r.passes);
 
@@ -75,6 +98,7 @@ writeFileSync(join(ROOT, 'audit/accent-contrast.json'), `${JSON.stringify({
   violationCount: violations.length,
   modeEnforcement: GDS_ACCENT_MODE_ENFORCEMENT,
   violations,
+  darkFills: { checked: darkFills.length, required: GDS_ACCENT_DARK_FILL_SEPARATION, violations: darkFillViolations },
 }, null, 2)}\n`);
 
 console.log('Accent contrast (issue 593)\n');
@@ -84,6 +108,15 @@ console.log(`  canary                  proven live (${canary.length} deliberate 
 console.log(`  violations              ${String(violations.length).padStart(5)}`);
 for (const [mode, { enforced: on, reason }] of Object.entries(GDS_ACCENT_MODE_ENFORCEMENT)) {
   if (!on) console.log(`      ${mode}: measured, not enforced — ${reason.slice(0, 96)}`);
+}
+
+console.log(`  dark fills off the page  ${darkFills.length} checked, ${darkFillViolations.length} below ${GDS_ACCENT_DARK_FILL_SEPARATION}:1`);
+if (darkFillViolations.length) {
+  console.error('');
+  for (const v of darkFillViolations.slice(0, 30)) console.error(`FAIL ${v.presetId}/dark ${v.accent}-${v.shade}: ${v.fill} on ${v.page} is ${v.ratio}:1, required ${GDS_ACCENT_DARK_FILL_SEPARATION}:1`);
+  if (darkFillViolations.length > 30) console.error(`  … and ${darkFillViolations.length - 30} more.`);
+  console.error(`\n${darkFillViolations.length} dark accent fill(s) disappear on the dark page.`);
+  process.exit(1);
 }
 
 if (violations.length) {

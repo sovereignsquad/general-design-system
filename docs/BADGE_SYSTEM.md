@@ -85,6 +85,12 @@ recognise returns the generic row with `known: false` so a caller that must not 
 sport, add a row with a glyph nobody else owns, and the aliases that mean it. Because the rows are data, a map pin
 (`GdsMapPinBadge` accepts an externally-sourced icon) and a chart legend draw the same mark as `GdsSportBadge`.
 
+In the dark scheme every accent shade is lifted toward white, keeping its hue, until it stands
+`GDS_ACCENT_DARK_FILL_SEPARATION` (3:1) off `GDS_ACCENT_DARK_PAGE_REFERENCE`, the lightest dark page any registered
+preset declares; the white glyph keeps at least 4.5:1. A sport disc therefore stays visible on every dark page. The
+deep shades of one accent lift to similar greyish values, so in dark mode sports that share an accent are told apart
+by their glyphs. `verify:accent-contrast` fails when a dark shade falls below 3:1 on its preset's dark page (#1095).
+
 ## Hard rules
 
 - **Meaning never lives in color alone.** `GdsBadge`/`GdsRemovableTag`
@@ -169,6 +175,8 @@ import { GdsMapPinBadge } from '@sovereignsquad/gds-core';
   accent family (e.g. several sports under one `accent`) without spending a
   second accent slot on each one — see "Within-accent differentiation: `shade`,
   not transparency" below.
+  In the dark scheme the deeper shades are lifted off the dark page (see "Sport marks"), so
+  they sit closer together there than in light.
 
 **Exactly two layers — the pin, and the icon. No ring/capsule, ever.** An
 earlier revision tried a ring capsule behind the icon to guarantee contrast

@@ -3,6 +3,8 @@
 // written from the built package's resolveGdsAxisTokens(undefined) (the GDS_DEFAULT_* axes).
 // `--gds-focus-ring` is added from the `default` preset's emitted light/dark values, because the
 // reaction axis's `--gds-focus-ring-color` resolves through it.
+// Accent shade tokens (--gds-accent-<name>-<shade>) are written as light-dark() pairs, the dark
+// value lifted to stand off the dark page.
 // A second block (gds:badge-defaults) declares the `default` preset's badge roles, each a
 // contrast-checked background/foreground pair (#968).
 // The badge, brand/state (gds:brand-defaults) and chart blocks come from getGdsDefaultLaneCssVariables():
@@ -40,7 +42,14 @@ const light = theme.resolveGdsAxisTokens(undefined, 'theme', 'light');
 const dark = theme.resolveGdsAxisTokens(undefined, 'theme', 'dark');
 
 const failures = [];
+// Accent shades are lifted off the dark page in dark and are written as light-dark() pairs;
+// every other axis token must be scheme-independent.
+const isAccentShade = (name) => /^--gds-accent-[a-z]+-(base|deep|deeper|deepest)$/.test(name);
 for (const name of new Set([...Object.keys(light), ...Object.keys(dark)])) {
+  if (isAccentShade(name)) {
+    if (!light[name] || !dark[name]) failures.push(`${name} has no light or dark value.`);
+    continue;
+  }
   if (light[name] !== dark[name]) failures.push(`${name} differs between light and dark; the :root block cannot express it.`);
 }
 // Lanes without a preset get the default-lane roles: the `default` preset's values with brand
@@ -74,7 +83,7 @@ if (failures.length > 0) {
 }
 
 const declarations = {
-  ...light,
+  ...Object.fromEntries(Object.entries(light).map(([name, value]) => [name, isAccentShade(name) ? schemePair(value, dark[name]) : value])),
   '--gds-focus-ring': schemePair(focusLight, focusDark),
 };
 const badgeDeclarations = Object.fromEntries(badgeNames.map((name) => [name, schemePair(defaultLight[name], defaultDark[name])]));

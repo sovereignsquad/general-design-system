@@ -18,5 +18,10 @@
       "reason": "The disc is aria-hidden decoration and the label carries the meaning; WCAG 1.4.11 does not cover it. The pair that would matter (glyph vs disc) is uncomputable for OS-rendered emoji."
     }
   },
-  "violations": []
+  "violations": [],
+  "darkFills": {
+    "checked": 1200,
+    "required": 3,
+    "violations": []
+  }
 }

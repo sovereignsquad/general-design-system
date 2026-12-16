@@ -460,6 +460,15 @@ export const GATE_MUTANTS = [
     script: null,
     mutants: [
       {
+        id: 'accent-detects-dark-fill-on-dark-page',
+        claim: 'Detects a dark-scheme accent shade that no longer separates from the dark page',
+        file: 'packages/gds-theme/src/accent-axis.ts',
+        find: "scheme === 'dark' ? liftGdsAccentForDarkPage(shades[shade]) : shades[shade];",
+        replace: 'shades[shade];',
+        once: true,
+        requiresBuild: ['@sovereignsquad/gds-theme'],
+      },
+      {
         id: 'accent-detects-illegible-base',
         claim: 'Detects an accent whose filled mode cannot carry its white foreground',
         file: 'packages/gds-theme/src/accent-axis.ts',

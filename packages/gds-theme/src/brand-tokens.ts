@@ -1,3 +1,4 @@
+import { resolveGdsAccentDarkVariables } from './accent-axis';
 import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme } from './theme';
@@ -605,7 +606,7 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
   // Same key set as the class-usa and gold-athlete lane emitters: the default axis tokens, then
   // the semantic roles.
   const axes = resolveBrandAxes({}, opts);
-  const cssVariables = { ...resolveGdsAxisTokens(axes, 'brand'), ...emitCssVariables(tokens) };
+  const cssVariables = { ...resolveGdsAxisTokens(axes, 'brand'), ...resolveGdsAccentDarkVariables(axes?.accent, 'brand'), ...emitCssVariables(tokens) };
 
   const brandOverrides: MantineThemeOverride = {
     fontFamily: `${opts.fonts.body}, system-ui, sans-serif`,

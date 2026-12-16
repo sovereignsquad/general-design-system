@@ -20,6 +20,7 @@ function declarationsIn(css: string): Record<string, string> {
 const block = stylesCss.slice(stylesCss.indexOf(START), stylesCss.indexOf(END));
 const declared = declarationsIn(block);
 const axisDefaults = resolveGdsAxisTokens(undefined);
+const axisDefaultsDark = resolveGdsAxisTokens(undefined, 'theme', 'dark');
 
 const brandOptions = {
   brandColors: { navy: '#0b223e', terracotta: '#ca8570', sage: '#90a287', cream: '#faf7f1', slate: '#434c59' },
@@ -27,11 +28,18 @@ const brandOptions = {
 };
 
 describe('default axis tokens in styles.css (#765)', () => {
-  it('declares every resolveGdsAxisTokens(undefined) key with the identical value', () => {
+  it('declares every resolveGdsAxisTokens(undefined) key with its light value, paired with the dark one where they differ', () => {
     expect(block.length).toBeGreaterThan(0);
     for (const [name, value] of Object.entries(axisDefaults)) {
-      expect(declared[name], name).toBe(value);
+      const dark = axisDefaultsDark[name];
+      expect(declared[name], name).toBe(dark === value ? value : `light-dark(${value}, ${dark})`);
     }
+  });
+
+  it('pairs only the accent shade tokens with a separate dark value', () => {
+    const paired = Object.keys(axisDefaults).filter((name) => axisDefaults[name] !== axisDefaultsDark[name]);
+    expect(paired.length).toBeGreaterThan(0);
+    for (const name of paired) expect(name).toMatch(/^--gds-accent-[a-z]+-(base|deep|deeper|deepest)$/);
   });
 
   it('uses the default preset focus ring, which --gds-focus-ring-color resolves through', () => {

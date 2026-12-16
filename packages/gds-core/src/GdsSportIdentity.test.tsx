@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { GDS_ACCENT_DARK_FILL_SEPARATION, getGdsVibeThemeCssVariables, getGdsVibeThemes } from '@sovereignsquad/gds-theme';
+import { contrastRatio } from '../../gds-theme/src/color-math';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsSportBadge } from './GdsSportBadge';
 import { GDS_SPORT_IDENTITIES, resolveGdsSportIdentity } from './GdsSportIdentity';
@@ -29,6 +31,21 @@ describe('GDS_SPORT_IDENTITIES (#1089)', () => {
 
   it('never uses slate, which reads as "no category"', () => {
     expect(KEYS.every((key) => GDS_SPORT_IDENTITIES[key].accent !== 'slate')).toBe(true);
+  });
+
+  it('stands off the page in both schemes in every preset, with a legible white glyph', () => {
+    for (const { id } of getGdsVibeThemes()) {
+      for (const scheme of ['light', 'dark'] as const) {
+        const vars = getGdsVibeThemeCssVariables(id, scheme);
+        const page = vars['--gds-bg-page'];
+        for (const key of KEYS) {
+          const { accent, shade } = GDS_SPORT_IDENTITIES[key];
+          const fill = vars[`--gds-accent-${accent}-${shade}`];
+          expect(contrastRatio(fill, page, page), `${id}/${scheme} ${key} ${fill} on ${page}`).toBeGreaterThanOrEqual(GDS_ACCENT_DARK_FILL_SEPARATION);
+          expect(contrastRatio('#ffffff', fill, page), `${id}/${scheme} ${key} glyph on ${fill}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
   });
 
   it('keeps an emoji for plain text on every row', () => {
