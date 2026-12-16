@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### semver advisory fixed in the lockfile (#1097)
+
+- `semver` moves from 7.8.5 to 7.8.6 and from 6.3.1 to 6.3.2 in `package-lock.json`, closing GHSA-rfgr-cjwv-66j6 (ReDoS in range parsing, moderate). It comes in through the build and test tooling (`@babel/core`, `@typescript-eslint/typescript-estree`, and `sharp` through `next`); no published package depends on it. `npm audit` reports 0 vulnerabilities.
+
 ### Accent fills stay visible on the dark page (#1095)
 
 - In the dark scheme every `--gds-accent-<name>-<shade>` is lifted toward white, keeping its hue, until it stands 3:1 off the lightest dark page any registered preset declares (`#04211f`). Sport and icon badge discs no longer read as near-black on the dark page: Motorsport (indigo/deepest) was 1.06:1 on the default dark page and Volleyball (grape/deepest) 1.00:1. The white glyph keeps at least 4.5:1. The light scheme is unchanged.
