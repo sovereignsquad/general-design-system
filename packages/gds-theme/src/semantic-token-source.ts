@@ -7,6 +7,7 @@
 // directly — that path runs brand-tokens -> token-operations -> vibe-themes and closes a
 // cycle. The dependency-free extraction is what makes single-sourcing possible.
 
+import { resolveGdsAccentDarkVariables } from './accent-axis';
 import { blend, ensureContrast, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS, resolveGdsAxisTokens, type GdsShapeAxis, type GdsThemeAxes } from './axes';
 import { HARBOR_IDENTITY } from './presets/identities';
@@ -397,7 +398,7 @@ export const GDS_OCHRE_AXES: GdsThemeAxes = {
 export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps, axes: GdsThemeAxes = GDS_HARBOR_AXES): Record<string, string> {
   // Axis tokens are part of a lane's complete variable set. Emitting them only on the
   // document path would leave the two consumption paths with different key sets.
-  const vars = { ...resolveGdsAxisTokens(axes, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
+  const vars = { ...resolveGdsAxisTokens(axes, 'harbor'), ...resolveGdsAccentDarkVariables(axes?.accent, 'harbor'), ...emitCssVariables(deriveClassUsaSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.action[6];
   vars['--gds-brand-accent-action-dark'] = ramps.brand[5];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so
@@ -410,7 +411,7 @@ export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps, axes: GdsThe
 
 /** Complete `--gds-*` variable set for the Ochre lane. */
 export function emitGoldAthleteCssVariables(ramps: GoldAthleteColorRamps, axes: GdsThemeAxes = GDS_OCHRE_AXES): Record<string, string> {
-  const vars = { ...resolveGdsAxisTokens(axes, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
+  const vars = { ...resolveGdsAxisTokens(axes, 'ochre'), ...resolveGdsAccentDarkVariables(axes?.accent, 'ochre'), ...emitCssVariables(deriveGoldAthleteSemanticTokens(ramps)) };
   vars['--gds-brand-accent-action'] = ramps.gold[6];
   vars['--gds-brand-accent-action-dark'] = ramps.gold[3];
   // These overrides land after `emitCssVariables` already derived the badge foregrounds, so

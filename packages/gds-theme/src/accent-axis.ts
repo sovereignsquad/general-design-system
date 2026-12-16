@@ -6,7 +6,7 @@
 // factor misses by up to 14/255 on some shades. The default ramp ships explicit per-accent
 // shade values; derivation governs only accents a theme declares itself.
 
-import { contrastRatio, parseCssColor } from './color-math';
+import { contrastRatio, luminance, parseCssColor } from './color-math';
 import type { GdsThemePresetId } from './theme-presets';
 
 /** The ten category accent slots. Closed set; slot count is a separate design decision. */
@@ -177,6 +177,55 @@ export function deriveGdsAccentShades(ramp: GdsAccentRamp, scheme: 'light' | 'da
   return derived;
 }
 
+/**
+ * The lightest dark-scheme `--gds-bg-page` any registered preset declares (aurora). A dark accent
+ * fill that clears {@link GDS_ACCENT_DARK_FILL_SEPARATION} against it clears it against every
+ * registered dark page. A test holds this equal to the registry.
+ */
+export const GDS_ACCENT_DARK_PAGE_REFERENCE = '#04211f';
+
+/** Minimum contrast of a dark-scheme accent fill against the dark page (WCAG 1.4.11). */
+export const GDS_ACCENT_DARK_FILL_SEPARATION = 3;
+
+const WHITE = { r: 255, g: 255, b: 255 };
+
+/**
+ * Mixes `color` toward white, keeping its hue, by the smallest amount that brings it to
+ * {@link GDS_ACCENT_DARK_FILL_SEPARATION}:1 against {@link GDS_ACCENT_DARK_PAGE_REFERENCE}.
+ * A colour that already clears it is returned unchanged.
+ */
+export function liftGdsAccentForDarkPage(color: string): string {
+  const source = parseCssColor(color);
+  const page = parseCssColor(GDS_ACCENT_DARK_PAGE_REFERENCE)!;
+  if (!source) throw new GdsAccentError(`"${color}" is not a resolvable colour.`);
+  const pageLuminance = luminance(page);
+  const separation = (rgb: { r: number; g: number; b: number }) => {
+    const l = luminance({ ...rgb, a: 1 });
+    return (Math.max(l, pageLuminance) + 0.05) / (Math.min(l, pageLuminance) + 0.05);
+  };
+  const mix = (weight: number) => ({
+    r: source.r + (WHITE.r - source.r) * weight,
+    g: source.g + (WHITE.g - source.g) * weight,
+    b: source.b + (WHITE.b - source.b) * weight,
+  });
+  if (separation(source) >= GDS_ACCENT_DARK_FILL_SEPARATION) return color;
+  let low = 0;
+  let high = 1;
+  for (let i = 0; i < 30; i += 1) {
+    const mid = (low + high) / 2;
+    if (separation(mix(mid)) >= GDS_ACCENT_DARK_FILL_SEPARATION) high = mid;
+    else low = mid;
+  }
+  // Rounding to hex can land just under the threshold; step up until the rounded value clears it.
+  let weight = high;
+  let hex = toHex(mix(weight));
+  while (separation(parseCssColor(hex)!) < GDS_ACCENT_DARK_FILL_SEPARATION && weight < 1) {
+    weight = Math.min(1, weight + 1 / 512);
+    hex = toHex(mix(weight));
+  }
+  return hex;
+}
+
 /** Merges a theme's accent declarations over the default ramp. */
 function mergeAccentAxis(axis: GdsAccentAxis | undefined): Required<GdsAccentAxis>['ramps'] {
   const out: Required<GdsAccentAxis>['ramps'] = {};
@@ -196,10 +245,21 @@ export function resolveGdsAccentTokens(axis: GdsAccentAxis | undefined, scheme: 
   const tokens: Record<string, string> = {};
   for (const name of GDS_ACCENT_NAMES) {
     const shades = deriveGdsAccentShades(ramps[name]!, scheme, `${themeId}.${name}`);
-    for (const shade of GDS_ACCENT_SHADES) tokens[`--gds-accent-${name}-${shade}`] = shades[shade];
+    for (const shade of GDS_ACCENT_SHADES) {
+      tokens[`--gds-accent-${name}-${shade}`] = scheme === 'dark' ? liftGdsAccentForDarkPage(shades[shade]) : shades[shade];
+    }
     tokens[`--gds-accent-${name}-on`] = ramps[name]!.on ?? '#ffffff';
   }
   return tokens;
+}
+
+/**
+ * The dark-scheme shade tokens keyed `<token>-dark`, for variable sets that carry the dark
+ * scheme under the `-dark` suffix (brand themes built from the light axis tokens).
+ */
+export function resolveGdsAccentDarkVariables(axis: GdsAccentAxis | undefined, themeId: GdsThemePresetId | string = 'theme'): Record<string, string> {
+  const dark = resolveGdsAccentTokens(axis, 'dark', themeId);
+  return Object.fromEntries(Object.entries(dark).filter(([name]) => !name.endsWith('-on')).map(([name, value]) => [`${name}-dark`, value]));
 }
 
 /**

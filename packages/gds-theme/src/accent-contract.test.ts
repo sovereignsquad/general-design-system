@@ -7,20 +7,20 @@ import {
 // across every theme. A preset may override them, in which case the contrast gate verifies
 // the override rather than trusting it. Both halves are asserted here.
 describe('accent contract', () => {
-  it('is a fixed vocabulary: every preset and scheme resolves identical accents', () => {
-    const palettes = new Map<string, string[]>();
-    for (const { id } of getGdsVibeThemes()) {
-      for (const scheme of ['light', 'dark'] as const) {
+  it('is a fixed vocabulary: within each scheme, every preset resolves identical accents', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const palettes = new Map<string, string[]>();
+      for (const { id } of getGdsVibeThemes()) {
         const tokens = resolveGdsAccentTokens(undefined, scheme, id);
         const key = Object.keys(tokens).sort().map((k) => `${k}=${tokens[k]}`).join(';');
         if (!palettes.has(key)) palettes.set(key, []);
-        palettes.get(key)!.push(`${id}/${scheme}`);
+        palettes.get(key)!.push(id);
       }
+      expect([...palettes.values()].flat().length).toBe(getGdsVibeThemes().length);
+      // One palette per scheme across every preset — measured, not assumed. The dark palette
+      // differs from the light one because its shades are lifted off the dark page.
+      expect(palettes.size, scheme).toBe(1);
     }
-    const combos = [...palettes.values()].flat();
-    expect(combos.length).toBe(getGdsVibeThemes().length * 2);
-    // One palette across every combination — measured, not assumed.
-    expect(palettes.size).toBe(1);
   });
 
   it('no preset overrides today, so the vocabulary is shared in practice as well as in theory', () => {

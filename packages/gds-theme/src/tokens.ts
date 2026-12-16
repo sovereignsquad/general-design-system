@@ -5,7 +5,7 @@ export type { YourFieldColorRampName, YourFieldRamp } from './your-field';
 export { gdsRadius, resolveGdsShapeTokens, validateGdsShapeAxis, GdsAxisError, GDS_DEFAULT_SHAPE_AXIS, GDS_RADIUS_STEPS, GDS_RADIUS_ROLES, GDS_SHAPE_PROFILES, GDS_SHAPE_PROFILE_NAMES, resolveGdsShapeProfileRoles } from './axes';
 export { computeGdsThemeIdentity, gdsThemeIdentityChanged } from './theme-identity';
 export type { GdsThemeIdentity, GdsThemeApplicationMode, GdsThemeIdentityInput } from './theme-identity';
-export { resolveGdsAccentTokens, evaluateGdsAccentContrast, deriveGdsAccentShades, GdsAccentError, GDS_DEFAULT_ACCENT_AXIS, GDS_ACCENT_NAMES, GDS_ACCENT_SHADES, GDS_ACCENT_MODES, GDS_DEFAULT_SHADE_FACTORS, GDS_ACCENT_EMOJI_DISC, GDS_ACCENT_MODE_ENFORCEMENT } from './accent-axis';
+export { resolveGdsAccentTokens, evaluateGdsAccentContrast, deriveGdsAccentShades, GdsAccentError, GDS_DEFAULT_ACCENT_AXIS, GDS_ACCENT_NAMES, GDS_ACCENT_SHADES, GDS_ACCENT_MODES, GDS_DEFAULT_SHADE_FACTORS, GDS_ACCENT_EMOJI_DISC, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_DARK_PAGE_REFERENCE, GDS_ACCENT_DARK_FILL_SEPARATION, liftGdsAccentForDarkPage } from './accent-axis';
 export { deriveGdsReadableGrey, applyGdsGreyWhenText, GDS_GREY_WHEN_TEXT_ROLES, emitSurfaceHierarchyCssVariables, GDS_SURFACE_STEP_MIN, GDS_DARK_CARD_SEPARATION_MIN } from './semantic-token-source';
 export { deltaE76 } from './color-math';
 export { emitChartCssVariables, evaluateGdsChartContrast, GDS_CHART_SERIES_COUNT, GDS_CHART_SERIES_MIN_CONTRAST, GDS_CHART_AXIS_TEXT_MIN_CONTRAST, GDS_CHART_AREA_OPACITY } from './chart-tokens';
