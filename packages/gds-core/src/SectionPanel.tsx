@@ -25,11 +25,15 @@ export interface SectionPanelProps extends SurfacePresentationProps {
   titleOrder?: 2 | 3 | 4 | 5 | 6;
 }
 
-const toneBackgrounds: Record<SectionPanelTone, string> = {
-  default: 'var(--mantine-color-body)',
+/**
+ * `default` sets no background, so the preset `.gds-paper` rule paints the panel with the
+ * preset card surface. Tinted tones mix from that same card surface.
+ */
+const toneBackgrounds: Record<SectionPanelTone, string | undefined> = {
+  default: undefined,
   supporting: 'light-dark(var(--mantine-color-gray-0), color-mix(in srgb, var(--mantine-color-dark-7) 92%, black))',
-  warning: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 18%, var(--mantine-color-body)))',
-  critical: 'light-dark(var(--mantine-color-red-0), color-mix(in srgb, var(--mantine-color-red-9) 18%, var(--mantine-color-body)))',
+  warning: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 18%, var(--gds-bg-card, var(--mantine-color-body))))',
+  critical: 'light-dark(var(--mantine-color-red-0), color-mix(in srgb, var(--mantine-color-red-9) 18%, var(--gds-bg-card, var(--mantine-color-body))))',
 };
 
 /**

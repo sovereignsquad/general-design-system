@@ -49,27 +49,28 @@ export interface EditorialCardProps {
   };
 }
 
-const tonePalette = {
+/** `background: undefined` leaves the preset `.gds-card` surface in place; tints mix from the card surface. */
+const tonePalette: Record<'default' | 'warm' | 'cool' | 'muted', { accent: string; background: string | undefined }> = {
   default: {
     accent: 'violet',
-    background: 'var(--mantine-color-body)',
+    background: undefined,
   },
   warm: {
     accent: 'orange',
     background:
-      'light-dark(var(--mantine-color-orange-0), color-mix(in srgb, var(--mantine-color-orange-9) 16%, var(--mantine-color-body)))',
+      'light-dark(var(--mantine-color-orange-0), color-mix(in srgb, var(--mantine-color-orange-9) 16%, var(--gds-bg-card, var(--mantine-color-body))))',
   },
   cool: {
     accent: 'blue',
     background:
-      'light-dark(var(--mantine-color-blue-0), color-mix(in srgb, var(--mantine-color-blue-9) 16%, var(--mantine-color-body)))',
+      'light-dark(var(--mantine-color-blue-0), color-mix(in srgb, var(--mantine-color-blue-9) 16%, var(--gds-bg-card, var(--mantine-color-body))))',
   },
   muted: {
     accent: 'gray',
     background:
       'light-dark(var(--mantine-color-gray-0), color-mix(in srgb, var(--mantine-color-dark-7) 92%, black))',
   },
-} as const;
+};
 
 /**
  * Fallback media: deterministic generated thumbnail, seeded from the card's identity.
@@ -133,7 +134,7 @@ export function EditorialCard({
       style={{
         overflow: 'hidden',
         textAlign: 'left',
-        background: featured ? palette.background : 'var(--mantine-color-body)',
+        background: featured ? palette.background : undefined,
         cursor: href || onClick ? 'pointer' : 'default',
       }}
     >

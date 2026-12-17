@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Section panels and editorial cards take the preset card surface (#1101)
+
+`SectionPanel` (default tone) and `EditorialCard` (standard, and featured with the default tone) no longer paint `var(--mantine-color-body)` inline. That inline style outranked the preset `.gds-paper` / `.gds-card` rule, so these panels showed a neutral grey slab on every preset in dark mode (`rgb(36, 36, 36)` on the default preset, which declares `--gds-bg-card: rgb(44, 51, 68)`). They now take the preset card surface like every other `Paper` and `Card`. The `warning` and `critical` panel tones and the `warm` and `cool` featured card tones mix from `--gds-bg-card`.
+
 ### `area: components` board label (#1099)
 
 - `area: components` groups issues about shared gds-core UI components. `PROJECT_BOARD.md` now lists all sixteen `area:` labels; it had fallen behind the config by four. A test fails when the page and `AREA_LABELS` differ.
