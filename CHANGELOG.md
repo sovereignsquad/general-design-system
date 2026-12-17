@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `gds-compliance` provider-control warning reads the control, not the file (#1100)
+
+`identity.provider.custom-controls.warn` used to fire on any file that imported Mantine `Button` and mentioned a provider word, `email` included, anywhere in its text, so account and profile pages were flagged. It now fires only for a Mantine `Button`, `UnstyledButton` or `ActionIcon` (imported from `@mantine/core`) whose own label or `aria-label` names a provider, whose child is a brand icon, whose label is an email sign-in, or whose `href`/`onClick` starts a provider sign-in (`/api/auth/<provider>`, `signIn('<provider>')`).
+
 ### Section panels and editorial cards take the preset card surface (#1101)
 
 `SectionPanel` (default tone) and `EditorialCard` (standard, and featured with the default tone) no longer paint `var(--mantine-color-body)` inline. That inline style outranked the preset `.gds-paper` / `.gds-card` rule, so these panels showed a neutral grey slab on every preset in dark mode (`rgb(36, 36, 36)` on the default preset, which declares `--gds-bg-card: rgb(44, 51, 68)`). They now take the preset card surface like every other `Paper` and `Card`. The `warning` and `critical` panel tones and the `warm` and `cool` featured card tones mix from `--gds-bg-card`.

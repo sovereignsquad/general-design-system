@@ -312,7 +312,7 @@ For identity-provider branding governance, declare a dedicated policy block:
 - rejects providers not listed in `approvedProviders`
 - errors when a provider usage sets `variant` outside `allowedVariants`
 - errors on forbidden prop customizations defined in `forbiddenCustomizations`
-- flags heuristic cases where social auth appears implemented with direct Mantine `Button` controls
+- warns on a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label, `aria-label`, brand icon or sign-in action names a provider; a provider word elsewhere in the file does not count
 
 For repositories targeting true GDS-only enforcement, enable strict mode:
 

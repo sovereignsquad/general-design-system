@@ -1180,6 +1180,73 @@ function hasForbiddenCustomization(usageChunk, forbiddenCustomizations = []) {
     .filter((customization) => new RegExp(`\\b${escapeRegex(customization)}\\s*[:=]`, 'i').test(usageChunk));
 }
 
+const BRAND_PROVIDERS = ['google', 'apple', 'facebook', 'github', 'microsoft', 'linkedin', 'discord', 'x'];
+const MANTINE_CONTROL_NAMES = ['Button', 'UnstyledButton', 'ActionIcon'];
+
+function mantineControlImports(content) {
+  const names = new Set();
+  for (const match of content.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@mantine\/core['"]/g)) {
+    for (const specifier of match[1].split(',')) {
+      const [imported, local] = specifier.trim().split(/\s+as\s+/);
+      if (MANTINE_CONTROL_NAMES.includes(imported)) names.add((local ?? imported).trim());
+    }
+  }
+  return names;
+}
+
+/** Reads each `<Name ...>children</Name>` or `<Name ... />` element, skipping `>` inside braces and quotes. */
+function readJsxElements(content, name) {
+  const elements = [];
+  const opener = new RegExp(`<${name}(?=[\\s/>])`, 'g');
+  for (const match of content.matchAll(opener)) {
+    let index = match.index + match[0].length;
+    let depth = 0;
+    let quote = null;
+    for (; index < content.length; index += 1) {
+      const char = content[index];
+      if (quote) {
+        if (char === quote) quote = null;
+      } else if (char === '"' || char === "'" || char === '`') {
+        quote = char;
+      } else if (char === '{') {
+        depth += 1;
+      } else if (char === '}') {
+        depth -= 1;
+      } else if (char === '>' && depth === 0) {
+        break;
+      }
+    }
+    const attributes = content.slice(match.index + match[0].length, index);
+    if (attributes.trimEnd().endsWith('/')) {
+      elements.push({ attributes, children: '' });
+      continue;
+    }
+    const close = content.indexOf(`</${name}>`, index);
+    elements.push({ attributes, children: close === -1 ? '' : content.slice(index + 1, close) });
+  }
+  return elements;
+}
+
+/**
+ * True when a Mantine button-like control names a sign-in provider in its own label,
+ * `aria-label` or brand icon, or starts a provider sign-in from `href`/`onClick`. A provider
+ * word elsewhere in the file (a form field, a linked-accounts list) does not count.
+ */
+function hasHandBuiltProviderControl(content) {
+  const brand = BRAND_PROVIDERS.join('|');
+  const brandLabel = new RegExp(`\\b(?:${brand})\\b|IconBrand(?:${brand})`, 'i');
+  const emailSignIn = /\b(?:sign|log)\s*(?:in|up)\b[^<{]*\bemail\b|\bcontinue\s+with\s+email\b/i;
+  const signInAction = new RegExp(`/api/auth/(?:signin/)?(?:${brand}|email)\\b|signIn\\(\\s*['"\`](?:${brand}|email)['"\`]`, 'i');
+  for (const name of mantineControlImports(content)) {
+    for (const { attributes, children } of readJsxElements(content, name)) {
+      const ariaLabel = attributes.match(/aria-label\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*['"`]([^'"`]*)['"`]\s*\})/);
+      const label = `${children} ${ariaLabel ? (ariaLabel[1] ?? ariaLabel[2] ?? ariaLabel[3]) : ''}`;
+      if (brandLabel.test(label) || emailSignIn.test(label) || signInAction.test(attributes)) return true;
+    }
+  }
+  return false;
+}
+
 function scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }) {
   const findings = [];
   const policy = manifest.compliance?.identityProviderBranding;
@@ -1196,15 +1263,14 @@ function scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }) {
     : null;
   const socialAuthUsages = /<(?:SocialAuthButtons|ProviderIdentityButton|ProviderIdentityButtonGroup)[\s\S]*?(?:\/\s*>|>[\s\S]*?<\/(?:SocialAuthButtons|ProviderIdentityButton|ProviderIdentityButtonGroup)>)/g;
   const providerTextRegex = /\b(google|apple|facebook|github|microsoft|linkedin|discord|\bx\b|email)\b/i;
-  const mantineButtonImportRegex = /from\s+['"]@mantine\/core['"][\s\S]{0,240}\bButton\b/;
   const sourceRoot = normalizePath(manifestRoot).replace(/\/$/, '');
 
   for (const filePath of sourceFiles) {
     const content = stripComments(readFileSync(filePath, 'utf8'));
     const relativePath = normalizePath(filePath).replace(`${sourceRoot}/`, '');
 
-    if (!/(?:SocialAuthButtons|ProviderIdentityButton|ProviderIdentityButtonGroup)/.test(content) && (/\bSocialAuth\b/i.test(content) || providerTextRegex.test(content))) {
-      if (mantineButtonImportRegex.test(content) && providerTextRegex.test(content)) {
+    if (!/(?:SocialAuthButtons|ProviderIdentityButton|ProviderIdentityButtonGroup)/.test(content)) {
+      if (hasHandBuiltProviderControl(content)) {
         findings.push({
           rule: 'identity.provider.custom-controls.warn',
           severity: 'warn',

@@ -32,6 +32,6 @@ This policy file documents how social authentication controls are governed by GD
 
 - If unknown providers are found in `SocialAuthButtons`, `gds-compliance` returns an `identity.provider.unapproved-id` error.
 - If forbidden customization props are used, `gds-compliance` returns an `identity.provider.forbidden-customization` error.
-- If social login controls appear to be hand-built with Mantine `Button` and provider strings, `gds-compliance` emits a warning to move to policy-conformant primitives (`ProviderIdentityButton`, `ProviderIdentityButtonGroup`, or `SocialAuthButtons` as shim).
+- `gds-compliance` emits `identity.provider.custom-controls.warn` for a hand-built provider control: a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label or `aria-label` names a provider, whose child is a brand icon (`IconBrandGoogle`), whose label is an email sign-in ("Sign in with email"), or whose `href`/`onClick` starts a provider sign-in (`/api/auth/<provider>`, `signIn('<provider>')`). A provider word elsewhere in the file, such as an email field or a linked-accounts list, does not trigger it. Move a flagged control to `ProviderIdentityButton`, `ProviderIdentityButtonGroup`, or `SocialAuthButtons` as a shim.
 
 This document should be linked from adopters whose authentication surfaces are externally visible.

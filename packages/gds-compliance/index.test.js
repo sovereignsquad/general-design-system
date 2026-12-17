@@ -841,6 +841,70 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(report.findings.map((finding) => finding.rule)).toContain('identity.provider.custom-controls.warn');
   });
 
+  describe('custom provider controls match the control, not the file (#1100)', () => {
+    const scan = (source) => {
+      const fixture = createFixture({
+        'gds-adoption.json': JSON.stringify({
+          schemaVersion: 1,
+          gdsVersion: '2.6.7',
+          productArchetype: 'public',
+          requiredContracts: ['SocialAuthButtons'],
+          localAdapters: [],
+          approvedExceptions: [],
+          migrationStatus: 'governed',
+          owner: 'platform-ui',
+          lastReviewedAt: '2026-05-29',
+          compliance: { identityProviderBranding: { approvedProviders: ['google', 'github'] } },
+        }, null, 2),
+        'src/pages/Page.tsx': source,
+      });
+      return runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') })
+        .findings.map((finding) => finding.rule);
+    };
+
+    it('passes an account page with an email field and Unlink buttons', () => {
+      expect(scan(`
+        import { Button, Badge, TextInput } from '@mantine/core';
+        const methods = ['google', 'github', 'email'];
+        export function Account({ unlink }) {
+          return (
+            <>
+              <TextInput label="Email" type="email" />
+              <Button type="submit">Save profile</Button>
+              {methods.map((method) => (
+                <div key={method}>
+                  <Badge>{method === 'google' ? 'Google' : 'Linked'}</Badge>
+                  <Button color="red" onClick={() => unlink(method)} variant="light">Unlink</Button>
+                </div>
+              ))}
+            </>
+          );
+        }
+      `)).not.toContain('identity.provider.custom-controls.warn');
+    });
+
+    it.each([
+      ['a provider name in the label', `<Button onClick={() => go()}>Continue with Google</Button>`],
+      ['an email sign-in label', `<Button>Sign in with email</Button>`],
+      ['a provider sign-in href', `<Button component="a" href="/api/auth/github">Continue</Button>`],
+      ['a provider signIn() call', `<Button onClick={() => signIn('google')}>Continue</Button>`],
+      ['an aria-label on an icon button', `<ActionIcon aria-label="Sign in with GitHub"><svg /></ActionIcon>`],
+      ['a brand icon child', `<ActionIcon onClick={go}><IconBrandGoogle /></ActionIcon>`],
+    ])('warns on a hand-built Mantine control with %s', (_name, jsx) => {
+      expect(scan(`
+        import { ActionIcon, Button } from '@mantine/core';
+        export function SignIn({ go, signIn }) { return <div>${jsx}</div>; }
+      `)).toContain('identity.provider.custom-controls.warn');
+    });
+
+    it('does not warn when the provider control is not a Mantine import', () => {
+      expect(scan(`
+        import { Button } from './local-button';
+        export function SignIn() { return <Button>Continue with Google</Button>; }
+      `)).not.toContain('identity.provider.custom-controls.warn');
+    });
+  });
+
   it('fails invalid identity provider branding variant values', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
