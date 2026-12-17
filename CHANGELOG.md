@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `area: components` board label (#1099)
+
+- `area: components` groups issues about shared gds-core UI components. `PROJECT_BOARD.md` now lists all sixteen `area:` labels; it had fallen behind the config by four. A test fails when the page and `AREA_LABELS` differ.
+
 ### semver advisory fixed in the lockfile (#1097)
 
 - `semver` moves from 7.8.5 to 7.8.6 and from 6.3.1 to 6.3.2 in `package-lock.json`, closing GHSA-rfgr-cjwv-66j6 (ReDoS in range parsing, moderate). It comes in through the build and test tooling (`@babel/core`, `@typescript-eslint/typescript-estree`, and `sharp` through `next`); no published package depends on it. `npm audit` reports 0 vulnerabilities.

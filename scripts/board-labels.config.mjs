@@ -48,6 +48,7 @@ export const AREA_LABELS = [
   { name: 'area: i18n', color: 'd4c5f9', description: 'Localization, translation coverage, and message contracts' },
   { name: 'area: playground', color: '1d76db', description: 'Reference site routes, demos, and pattern catalog surfaces' },
   { name: 'area: build', color: '5b3374', description: 'Bundling, code splitting, chunk budgets, and build output' },
+  { name: 'area: components', color: '0b7285', description: 'Shared gds-core UI components and their props' },
 ];
 
 /** Every governed board label, in a stable order. */
