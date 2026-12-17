@@ -178,48 +178,78 @@ export function deriveGdsAccentShades(ramp: GdsAccentRamp, scheme: 'light' | 'da
 }
 
 /**
- * The lightest dark-scheme `--gds-bg-page` any registered preset declares (aurora). A dark accent
- * fill that clears {@link GDS_ACCENT_DARK_FILL_SEPARATION} against it clears it against every
- * registered dark page. A test holds this equal to the registry.
+ * The lightest dark-scheme `--gds-bg-page`, `--gds-bg-card` or `--gds-bg-surface` any registered
+ * preset declares (aurora's card). A dark accent fill that clears
+ * {@link GDS_ACCENT_DARK_FILL_SEPARATION} against it clears it on every registered dark page and
+ * card. A test holds this equal to the registry.
  */
-export const GDS_ACCENT_DARK_PAGE_REFERENCE = '#04211f';
+export const GDS_ACCENT_DARK_SURFACE_REFERENCE = '#223c3a';
 
-/** Minimum contrast of a dark-scheme accent fill against the dark page (WCAG 1.4.11). */
+/** Minimum contrast of a dark-scheme accent fill against the dark surface (WCAG 1.4.11). */
 export const GDS_ACCENT_DARK_FILL_SEPARATION = 3;
+
+/** Minimum contrast of the glyph or text on an accent fill (WCAG 1.4.3). */
+export const GDS_ACCENT_GLYPH_CONTRAST = 4.5;
+
+/**
+ * Glyph colour on a fill too light for the ramp's `on` colour: the theme's `black`. A test
+ * holds this equal to `gdsTheme.black`.
+ */
+export const GDS_ACCENT_DARK_GLYPH = '#111827';
 
 const WHITE = { r: 255, g: 255, b: 255 };
 
+type Rgb = { r: number; g: number; b: number };
+const ratioOf = (a: Rgb, b: Rgb) => {
+  const la = luminance({ ...a, a: 1 });
+  const lb = luminance({ ...b, a: 1 });
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+};
+
+/**
+ * The glyph colour for an accent fill: `on` when it reaches {@link GDS_ACCENT_GLYPH_CONTRAST}
+ * on `fill`, otherwise {@link GDS_ACCENT_DARK_GLYPH}. Throws when neither does.
+ */
+export function resolveGdsAccentGlyph(fill: string, on = '#ffffff'): string {
+  const background = parseCssColor(fill);
+  const preferred = parseCssColor(on);
+  if (!background) throw new GdsAccentError(`"${fill}" is not a resolvable colour.`);
+  if (!preferred) throw new GdsAccentError(`"${on}" is not a resolvable colour.`);
+  if (ratioOf(preferred, background) >= GDS_ACCENT_GLYPH_CONTRAST) return on;
+  if (ratioOf(parseCssColor(GDS_ACCENT_DARK_GLYPH)!, background) >= GDS_ACCENT_GLYPH_CONTRAST) return GDS_ACCENT_DARK_GLYPH;
+  throw new GdsAccentError(`No glyph colour reaches ${GDS_ACCENT_GLYPH_CONTRAST}:1 on "${fill}".`);
+}
+
 /**
  * Mixes `color` toward white, keeping its hue, by the smallest amount that brings it to
- * {@link GDS_ACCENT_DARK_FILL_SEPARATION}:1 against {@link GDS_ACCENT_DARK_PAGE_REFERENCE}.
- * A colour that already clears it is returned unchanged.
+ * {@link GDS_ACCENT_DARK_FILL_SEPARATION}:1 against {@link GDS_ACCENT_DARK_SURFACE_REFERENCE}
+ * while {@link GDS_ACCENT_DARK_GLYPH} still reaches {@link GDS_ACCENT_GLYPH_CONTRAST}:1 on it.
+ * A colour that already clears the surface is returned unchanged.
  */
-export function liftGdsAccentForDarkPage(color: string): string {
+export function liftGdsAccentForDarkSurface(color: string): string {
   const source = parseCssColor(color);
-  const page = parseCssColor(GDS_ACCENT_DARK_PAGE_REFERENCE)!;
   if (!source) throw new GdsAccentError(`"${color}" is not a resolvable colour.`);
-  const pageLuminance = luminance(page);
-  const separation = (rgb: { r: number; g: number; b: number }) => {
-    const l = luminance({ ...rgb, a: 1 });
-    return (Math.max(l, pageLuminance) + 0.05) / (Math.min(l, pageLuminance) + 0.05);
-  };
+  const surface = parseCssColor(GDS_ACCENT_DARK_SURFACE_REFERENCE)!;
+  const glyph = parseCssColor(GDS_ACCENT_DARK_GLYPH)!;
+  const clears = (rgb: Rgb) => ratioOf(rgb, surface) >= GDS_ACCENT_DARK_FILL_SEPARATION
+    && ratioOf(rgb, glyph) >= GDS_ACCENT_GLYPH_CONTRAST;
+  if (ratioOf(source, surface) >= GDS_ACCENT_DARK_FILL_SEPARATION) return color;
   const mix = (weight: number) => ({
     r: source.r + (WHITE.r - source.r) * weight,
     g: source.g + (WHITE.g - source.g) * weight,
     b: source.b + (WHITE.b - source.b) * weight,
   });
-  if (separation(source) >= GDS_ACCENT_DARK_FILL_SEPARATION) return color;
   let low = 0;
   let high = 1;
   for (let i = 0; i < 30; i += 1) {
     const mid = (low + high) / 2;
-    if (separation(mix(mid)) >= GDS_ACCENT_DARK_FILL_SEPARATION) high = mid;
+    if (clears(mix(mid))) high = mid;
     else low = mid;
   }
-  // Rounding to hex can land just under the threshold; step up until the rounded value clears it.
+  // Rounding to hex can land just under a threshold; step up until the rounded value clears both.
   let weight = high;
   let hex = toHex(mix(weight));
-  while (separation(parseCssColor(hex)!) < GDS_ACCENT_DARK_FILL_SEPARATION && weight < 1) {
+  while (!clears(parseCssColor(hex)!) && weight < 1) {
     weight = Math.min(1, weight + 1 / 512);
     hex = toHex(mix(weight));
   }
@@ -239,14 +269,20 @@ function mergeAccentAxis(axis: GdsAccentAxis | undefined): Required<GdsAccentAxi
   return out;
 }
 
-/** Resolves accent tokens for a preset and scheme: `--gds-accent-<name>-<shade>`. */
+/**
+ * Resolves accent tokens for a preset and scheme: `--gds-accent-<name>-<shade>`, the glyph
+ * colour on each shade `--gds-accent-<name>-<shade>-on`, and the ramp's `--gds-accent-<name>-on`.
+ */
 export function resolveGdsAccentTokens(axis: GdsAccentAxis | undefined, scheme: 'light' | 'dark', themeId: GdsThemePresetId | string = 'theme'): Record<string, string> {
   const ramps = mergeAccentAxis(axis);
   const tokens: Record<string, string> = {};
   for (const name of GDS_ACCENT_NAMES) {
     const shades = deriveGdsAccentShades(ramps[name]!, scheme, `${themeId}.${name}`);
     for (const shade of GDS_ACCENT_SHADES) {
-      tokens[`--gds-accent-${name}-${shade}`] = scheme === 'dark' ? liftGdsAccentForDarkPage(shades[shade]) : shades[shade];
+      const on = ramps[name]!.on ?? '#ffffff';
+      const fill = scheme === 'dark' ? liftGdsAccentForDarkSurface(shades[shade]) : shades[shade];
+      tokens[`--gds-accent-${name}-${shade}`] = fill;
+      tokens[`--gds-accent-${name}-${shade}-on`] = scheme === 'dark' ? resolveGdsAccentGlyph(fill, on) : on;
     }
     tokens[`--gds-accent-${name}-on`] = ramps[name]!.on ?? '#ffffff';
   }
@@ -259,7 +295,7 @@ export function resolveGdsAccentTokens(axis: GdsAccentAxis | undefined, scheme: 
  */
 export function resolveGdsAccentDarkVariables(axis: GdsAccentAxis | undefined, themeId: GdsThemePresetId | string = 'theme'): Record<string, string> {
   const dark = resolveGdsAccentTokens(axis, 'dark', themeId);
-  return Object.fromEntries(Object.entries(dark).filter(([name]) => !name.endsWith('-on')).map(([name, value]) => [`${name}-dark`, value]));
+  return Object.fromEntries(Object.entries(dark).filter(([name]) => !/^--gds-accent-[a-z]+-on$/.test(name)).map(([name, value]) => [`${name}-dark`, value]));
 }
 
 /**
@@ -301,9 +337,9 @@ export function evaluateGdsAccentContrast(
     const tokens = resolveGdsAccentTokens(axis, scheme, themeId);
     const surface = surfaces[scheme];
     for (const accent of GDS_ACCENT_NAMES) {
-      const on = tokens[`--gds-accent-${accent}-on`];
       for (const shade of GDS_ACCENT_SHADES) {
         const value = tokens[`--gds-accent-${accent}-${shade}`];
+        const on = tokens[`--gds-accent-${accent}-${shade}-on`];
         for (const mode of GDS_ACCENT_MODES) {
           const [foreground, background] = mode === 'filled'
             ? [on, value]                       // text on the accent

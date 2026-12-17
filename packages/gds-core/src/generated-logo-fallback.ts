@@ -60,7 +60,7 @@ export function buildGdsLogoFallbackSvg(options: GdsLogoFallbackSvgOptions): str
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${GDS_LOGO_FALLBACK_VIEWBOX}" width="${size}" height="${size}" ${a11y}>`
     + (label ? `<title>${escapeXml(label)}</title>` : '')
     + `<path d="${geometry.path}" fill="${tokens[`--gds-accent-${colors.accent}-${colors.shade}`]}"/>`
-    + `<text x="12" y="${geometry.textY}" text-anchor="middle" dominant-baseline="central" font-family="${FONT_FAMILY}" font-weight="700" font-size="${geometry.fontSize}" fill="${tokens[`--gds-accent-${colors.accent}-on`]}">${escapeXml(gdsLogoInitial(name))}</text>`
+    + `<text x="12" y="${geometry.textY}" text-anchor="middle" dominant-baseline="central" font-family="${FONT_FAMILY}" font-weight="700" font-size="${geometry.fontSize}" fill="${tokens[`--gds-accent-${colors.accent}-${colors.shade}-on`]}">${escapeXml(gdsLogoInitial(name))}</text>`
     + '</svg>';
 }
 

@@ -56,7 +56,7 @@ describe('resolveGdsLogoFallbackColors (#1089)', () => {
       const tokens = resolveGdsAccentTokens(undefined, scheme);
       for (const accent of GDS_ACCENT_NAMES.filter((a) => a !== 'slate')) {
         for (const shade of GDS_ACCENT_SHADES) {
-          const ratio = getGdsContrastRatio(tokens[`--gds-accent-${accent}-on`], tokens[`--gds-accent-${accent}-${shade}`]);
+          const ratio = getGdsContrastRatio(tokens[`--gds-accent-${accent}-${shade}-on`], tokens[`--gds-accent-${accent}-${shade}`]);
           expect(ratio, `${accent}-${shade} ${scheme}`).toBeGreaterThanOrEqual(4.5);
         }
       }
@@ -93,7 +93,7 @@ describe('GdsLogoFallback (#1089)', () => {
     const fill = container.querySelector('svg path')?.getAttribute('fill') ?? '';
     const ink = container.querySelector('svg text')?.getAttribute('fill') ?? '';
     expect(fill).toMatch(/^var\(--gds-accent-forest-deep, /);
-    expect(ink).toMatch(/^var\(--gds-accent-forest-on, /);
+    expect(ink).toMatch(/^var\(--gds-accent-forest-deep-on, /);
   });
 });
 

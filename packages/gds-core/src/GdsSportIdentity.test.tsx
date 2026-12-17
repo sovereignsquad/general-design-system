@@ -33,16 +33,19 @@ describe('GDS_SPORT_IDENTITIES (#1089)', () => {
     expect(KEYS.every((key) => GDS_SPORT_IDENTITIES[key].accent !== 'slate')).toBe(true);
   });
 
-  it('stands off the page in both schemes in every preset, with a legible white glyph', () => {
+  it('stands off every page, card and surface in both schemes in every preset, with a legible glyph', () => {
     for (const { id } of getGdsVibeThemes()) {
       for (const scheme of ['light', 'dark'] as const) {
         const vars = getGdsVibeThemeCssVariables(id, scheme);
-        const page = vars['--gds-bg-page'];
+        const surfaces = (['--gds-bg-page', '--gds-bg-card', '--gds-bg-surface'] as const).map((name) => vars[name]).filter(Boolean);
         for (const key of KEYS) {
           const { accent, shade } = GDS_SPORT_IDENTITIES[key];
           const fill = vars[`--gds-accent-${accent}-${shade}`];
-          expect(contrastRatio(fill, page, page), `${id}/${scheme} ${key} ${fill} on ${page}`).toBeGreaterThanOrEqual(GDS_ACCENT_DARK_FILL_SEPARATION);
-          expect(contrastRatio('#ffffff', fill, page), `${id}/${scheme} ${key} glyph on ${fill}`).toBeGreaterThanOrEqual(4.5);
+          const on = vars[`--gds-accent-${accent}-${shade}-on`];
+          for (const bg of surfaces) {
+            expect(contrastRatio(fill, bg, bg), `${id}/${scheme} ${key} ${fill} on ${bg}`).toBeGreaterThanOrEqual(GDS_ACCENT_DARK_FILL_SEPARATION);
+          }
+          expect(contrastRatio(on, fill, fill), `${id}/${scheme} ${key} glyph ${on} on ${fill}`).toBeGreaterThanOrEqual(4.5);
         }
       }
     }

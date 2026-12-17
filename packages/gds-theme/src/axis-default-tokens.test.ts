@@ -36,10 +36,10 @@ describe('default axis tokens in styles.css (#765)', () => {
     }
   });
 
-  it('pairs only the accent shade tokens with a separate dark value', () => {
+  it('pairs only the accent shade and shade glyph tokens with a separate dark value', () => {
     const paired = Object.keys(axisDefaults).filter((name) => axisDefaults[name] !== axisDefaultsDark[name]);
     expect(paired.length).toBeGreaterThan(0);
-    for (const name of paired) expect(name).toMatch(/^--gds-accent-[a-z]+-(base|deep|deeper|deepest)$/);
+    for (const name of paired) expect(name).toMatch(/^--gds-accent-[a-z]+-(base|deep|deeper|deepest)(-on)?$/);
   });
 
   it('uses the default preset focus ring, which --gds-focus-ring-color resolves through', () => {

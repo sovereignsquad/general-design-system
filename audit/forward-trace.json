@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 453,
+  "tokenUniverse": 493,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2265,
+  "cellsEvaluated": 2465,
   "obligationsSatisfied": {
-    "listed": 450,
+    "listed": 490,
     "demoed": 352,
     "explained": 205,
-    "variationsShown": 445,
-    "useCase": 109
+    "variationsShown": 485,
+    "useCase": 110
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 101,
-  "tokensWithGaps": 352,
+  "tokensSatisfyingAll": 102,
+  "tokensWithGaps": 391,
   "gapsClassified": 8,
   "classificationsExpiredOrStale": [
     "--gds-text-on-support"
@@ -565,8 +565,42 @@
       ]
     },
     {
+      "token": "--gds-accent-plum-base-on",
+      "role": "accent-plum-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-plum-deep",
       "role": "accent-plum-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-plum-deep-on",
+      "role": "accent-plum-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -599,8 +633,42 @@
       ]
     },
     {
+      "token": "--gds-accent-plum-deeper-on",
+      "role": "accent-plum-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-plum-deepest",
       "role": "accent-plum-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-plum-deepest-on",
+      "role": "accent-plum-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -650,8 +718,42 @@
       ]
     },
     {
+      "token": "--gds-accent-indigo-base-on",
+      "role": "accent-indigo-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-indigo-deep",
       "role": "accent-indigo-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-indigo-deep-on",
+      "role": "accent-indigo-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -684,8 +786,42 @@
       ]
     },
     {
+      "token": "--gds-accent-indigo-deeper-on",
+      "role": "accent-indigo-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-indigo-deepest",
       "role": "accent-indigo-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-indigo-deepest-on",
+      "role": "accent-indigo-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -735,8 +871,42 @@
       ]
     },
     {
+      "token": "--gds-accent-ocean-base-on",
+      "role": "accent-ocean-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-ocean-deep",
       "role": "accent-ocean-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-ocean-deep-on",
+      "role": "accent-ocean-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -769,8 +939,42 @@
       ]
     },
     {
+      "token": "--gds-accent-ocean-deeper-on",
+      "role": "accent-ocean-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-ocean-deepest",
       "role": "accent-ocean-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-ocean-deepest-on",
+      "role": "accent-ocean-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -820,8 +1024,42 @@
       ]
     },
     {
+      "token": "--gds-accent-teal-base-on",
+      "role": "accent-teal-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-teal-deep",
       "role": "accent-teal-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-teal-deep-on",
+      "role": "accent-teal-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -854,8 +1092,42 @@
       ]
     },
     {
+      "token": "--gds-accent-teal-deeper-on",
+      "role": "accent-teal-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-teal-deepest",
       "role": "accent-teal-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-teal-deepest-on",
+      "role": "accent-teal-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -905,8 +1177,42 @@
       ]
     },
     {
+      "token": "--gds-accent-forest-base-on",
+      "role": "accent-forest-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-forest-deep",
       "role": "accent-forest-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-forest-deep-on",
+      "role": "accent-forest-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -939,8 +1245,42 @@
       ]
     },
     {
+      "token": "--gds-accent-forest-deeper-on",
+      "role": "accent-forest-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-forest-deepest",
       "role": "accent-forest-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-forest-deepest-on",
+      "role": "accent-forest-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -990,8 +1330,42 @@
       ]
     },
     {
+      "token": "--gds-accent-bronze-base-on",
+      "role": "accent-bronze-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-bronze-deep",
       "role": "accent-bronze-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-bronze-deep-on",
+      "role": "accent-bronze-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1024,8 +1398,42 @@
       ]
     },
     {
+      "token": "--gds-accent-bronze-deeper-on",
+      "role": "accent-bronze-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-bronze-deepest",
       "role": "accent-bronze-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-bronze-deepest-on",
+      "role": "accent-bronze-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1075,8 +1483,42 @@
       ]
     },
     {
+      "token": "--gds-accent-terracotta-base-on",
+      "role": "accent-terracotta-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-terracotta-deep",
       "role": "accent-terracotta-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-terracotta-deep-on",
+      "role": "accent-terracotta-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1109,8 +1551,42 @@
       ]
     },
     {
+      "token": "--gds-accent-terracotta-deeper-on",
+      "role": "accent-terracotta-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-terracotta-deepest",
       "role": "accent-terracotta-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-terracotta-deepest-on",
+      "role": "accent-terracotta-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1160,8 +1636,42 @@
       ]
     },
     {
+      "token": "--gds-accent-magenta-base-on",
+      "role": "accent-magenta-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-magenta-deep",
       "role": "accent-magenta-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-magenta-deep-on",
+      "role": "accent-magenta-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1194,8 +1704,42 @@
       ]
     },
     {
+      "token": "--gds-accent-magenta-deeper-on",
+      "role": "accent-magenta-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-magenta-deepest",
       "role": "accent-magenta-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-magenta-deepest-on",
+      "role": "accent-magenta-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1245,8 +1789,42 @@
       ]
     },
     {
+      "token": "--gds-accent-slate-base-on",
+      "role": "accent-slate-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-slate-deep",
       "role": "accent-slate-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-slate-deep-on",
+      "role": "accent-slate-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1279,8 +1857,42 @@
       ]
     },
     {
+      "token": "--gds-accent-slate-deeper-on",
+      "role": "accent-slate-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-slate-deepest",
       "role": "accent-slate-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-slate-deepest-on",
+      "role": "accent-slate-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1330,8 +1942,42 @@
       ]
     },
     {
+      "token": "--gds-accent-grape-base-on",
+      "role": "accent-grape-base-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-grape-deep",
       "role": "accent-grape-deep",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-grape-deep-on",
+      "role": "accent-grape-deep-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -1364,8 +2010,42 @@
       ]
     },
     {
+      "token": "--gds-accent-grape-deeper-on",
+      "role": "accent-grape-deeper-on",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-accent-grape-deepest",
       "role": "accent-grape-deepest",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-grape-deepest-on",
+      "role": "accent-grape-deepest-on",
       "declaredIn": [
         "styles.css"
       ],
@@ -4639,22 +5319,6 @@
       ]
     },
     {
-      "token": "--gds-bg-card",
-      "role": "bg-card",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-text-body",
       "role": "text-body",
       "declaredIn": [
@@ -5803,6 +6467,20 @@
     {
       "token": "--gds-bg-surface",
       "role": "bg-surface",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-bg-card",
+      "role": "bg-card",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

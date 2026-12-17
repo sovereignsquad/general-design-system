@@ -1,7 +1,7 @@
 {
-  "declared": 574,
+  "declared": 654,
   "referenced": 373,
-  "extensionPoints": 100,
+  "extensionPoints": 140,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -14,9 +14,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-bronze-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-bronze-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-bronze-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -28,9 +42,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-bronze-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-bronze-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-bronze-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -49,9 +77,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-forest-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-forest-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-forest-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -63,9 +105,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-forest-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-forest-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-forest-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -84,9 +140,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-grape-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-grape-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-grape-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -98,9 +168,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-grape-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-grape-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-grape-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -119,9 +203,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-indigo-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-indigo-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-indigo-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -133,9 +231,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-indigo-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-indigo-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-indigo-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -154,9 +266,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-magenta-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-magenta-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-magenta-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -168,9 +294,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-magenta-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-magenta-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-magenta-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -189,9 +329,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-ocean-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-ocean-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-ocean-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -203,9 +357,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-ocean-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-ocean-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-ocean-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -224,9 +392,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-plum-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-plum-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-plum-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -238,9 +420,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-plum-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-plum-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-plum-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -259,9 +455,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-slate-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-slate-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-slate-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -273,9 +483,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-slate-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-slate-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-slate-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -294,9 +518,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-teal-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-teal-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-teal-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -308,9 +546,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-teal-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-teal-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-teal-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -329,9 +581,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-terracotta-base-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-terracotta-deep",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-terracotta-deep-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
@@ -343,9 +609,23 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
+      "token": "--gds-accent-terracotta-deeper-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
       "token": "--gds-accent-terracotta-deepest",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-accent-terracotta-deepest-on",
+      "classification": "extension-point",
+      "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },

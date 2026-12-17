@@ -10,6 +10,7 @@ const {
   evaluateGdsAccentContrast, getGdsVibeThemes, getGdsVibeThemeCssVariables,
   GDS_ACCENT_NAMES, GDS_ACCENT_SHADES, GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT,
   GDS_ACCENT_DARK_FILL_SEPARATION,
+  GDS_ACCENT_GLYPH_CONTRAST,
 } = await import(join(ROOT, 'packages/gds-theme/dist/index.js'));
 const { contrastRatio } = await import(join(ROOT, 'packages/gds-theme/dist/color-math.js'));
 
@@ -66,16 +67,25 @@ if (results.length !== expected) {
 }
 
 // Dark fills (#1095): a dark-scheme accent shade owes GDS_ACCENT_DARK_FILL_SEPARATION:1 against
-// its own preset's dark page, or a badge disc reads as a near-black circle.
+// each dark page, card and surface of its preset, or a badge disc reads as a near-black circle;
+// the glyph colour on it (--gds-accent-<name>-<shade>-on) owes GDS_ACCENT_GLYPH_CONTRAST:1.
+const DARK_SURFACES = ['--gds-bg-page', '--gds-bg-card', '--gds-bg-surface'];
 const darkFills = [];
 for (const preset of presets) {
   const dark = getGdsVibeThemeCssVariables(preset.id, 'dark');
-  const page = dark['--gds-bg-page'];
+  const surfaces = DARK_SURFACES.map((name) => [name, dark[name]]).filter(([, value]) => value);
   for (const accent of GDS_ACCENT_NAMES) {
     for (const shade of GDS_ACCENT_SHADES) {
       const fill = dark[`--gds-accent-${accent}-${shade}`];
-      const ratio = contrastRatio(fill, page, page) ?? 0;
-      darkFills.push({ presetId: preset.id, accent, shade, fill, page, ratio, passes: ratio >= GDS_ACCENT_DARK_FILL_SEPARATION });
+      const on = dark[`--gds-accent-${accent}-${shade}-on`];
+      const [surfaceName, page, ratio] = surfaces
+        .map(([name, value]) => [name, value, contrastRatio(fill, value, value) ?? 0])
+        .reduce((a, b) => (b[2] < a[2] ? b : a));
+      const glyph = on ? contrastRatio(on, fill, fill) ?? 0 : 0;
+      darkFills.push({
+        presetId: preset.id, accent, shade, fill, page: `${surfaceName} ${page}`, ratio: Number(ratio.toFixed(2)), on, glyph: Number(glyph.toFixed(2)),
+        passes: ratio >= GDS_ACCENT_DARK_FILL_SEPARATION && glyph >= GDS_ACCENT_GLYPH_CONTRAST,
+      });
     }
   }
 }
@@ -110,12 +120,12 @@ for (const [mode, { enforced: on, reason }] of Object.entries(GDS_ACCENT_MODE_EN
   if (!on) console.log(`      ${mode}: measured, not enforced — ${reason.slice(0, 96)}`);
 }
 
-console.log(`  dark fills off the page  ${darkFills.length} checked, ${darkFillViolations.length} below ${GDS_ACCENT_DARK_FILL_SEPARATION}:1`);
+console.log(`  dark fills off the surface  ${darkFills.length} checked, ${darkFillViolations.length} below ${GDS_ACCENT_DARK_FILL_SEPARATION}:1 or with a glyph below ${GDS_ACCENT_GLYPH_CONTRAST}:1`);
 if (darkFillViolations.length) {
   console.error('');
-  for (const v of darkFillViolations.slice(0, 30)) console.error(`FAIL ${v.presetId}/dark ${v.accent}-${v.shade}: ${v.fill} on ${v.page} is ${v.ratio}:1, required ${GDS_ACCENT_DARK_FILL_SEPARATION}:1`);
+  for (const v of darkFillViolations.slice(0, 30)) console.error(`FAIL ${v.presetId}/dark ${v.accent}-${v.shade}: ${v.fill} on ${v.page} is ${v.ratio}:1 (required ${GDS_ACCENT_DARK_FILL_SEPARATION}:1); glyph ${v.on} is ${v.glyph}:1 (required ${GDS_ACCENT_GLYPH_CONTRAST}:1)`);
   if (darkFillViolations.length > 30) console.error(`  … and ${darkFillViolations.length - 30} more.`);
-  console.error(`\n${darkFillViolations.length} dark accent fill(s) disappear on the dark page.`);
+  console.error(`\n${darkFillViolations.length} dark accent fill(s) disappear on a dark surface or carry an illegible glyph.`);
   process.exit(1);
 }
 

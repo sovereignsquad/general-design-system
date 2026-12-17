@@ -86,10 +86,16 @@ sport, add a row with a glyph nobody else owns, and the aliases that mean it. Be
 (`GdsMapPinBadge` accepts an externally-sourced icon) and a chart legend draw the same mark as `GdsSportBadge`.
 
 In the dark scheme every accent shade is lifted toward white, keeping its hue, until it stands
-`GDS_ACCENT_DARK_FILL_SEPARATION` (3:1) off `GDS_ACCENT_DARK_PAGE_REFERENCE`, the lightest dark page any registered
-preset declares; the white glyph keeps at least 4.5:1. A sport disc therefore stays visible on every dark page. The
-deep shades of one accent lift to similar greyish values, so in dark mode sports that share an accent are told apart
-by their glyphs. `verify:accent-contrast` fails when a dark shade falls below 3:1 on its preset's dark page (#1095).
+`GDS_ACCENT_DARK_FILL_SEPARATION` (3:1) off `GDS_ACCENT_DARK_SURFACE_REFERENCE`, the lightest dark page, card or
+surface (`--gds-bg-page`, `--gds-bg-card`, `--gds-bg-surface`) any registered preset declares. A disc light enough for
+that cannot carry a white glyph at 4.5:1, so each shade has its own glyph colour, `--gds-accent-<name>-<shade>-on`:
+the ramp's `on` colour where it reaches `GDS_ACCENT_GLYPH_CONTRAST` (4.5:1), otherwise `GDS_ACCENT_DARK_GLYPH` (the
+theme's `black`). Use `--gds-accent-<name>-<shade>-on` for the glyph or text on an accent fill, never
+`--gds-accent-<name>-on`, which ignores the shade and scheme. With the registered presets every dark shade takes the dark glyph, so in dark mode accent discs are
+lighter and their glyphs dark; the light scheme keeps white glyphs. `GdsIconBadge`, `GdsSportBadge`, accent `GdsBadge`
+and `GdsLogoFallback` read the per-shade glyph token. The deep shades of one accent lift to similar values, so in dark
+mode sports that share an accent are told apart by their glyphs. `verify:accent-contrast` fails when a dark shade falls
+below 3:1 on any dark page, card or surface of its preset, or its glyph below 4.5:1 (#1095).
 
 ## Hard rules
 
@@ -175,7 +181,7 @@ import { GdsMapPinBadge } from '@sovereignsquad/gds-core';
   accent family (e.g. several sports under one `accent`) without spending a
   second accent slot on each one — see "Within-accent differentiation: `shade`,
   not transparency" below.
-  In the dark scheme the deeper shades are lifted off the dark page (see "Sport marks"), so
+  In the dark scheme the deeper shades are lifted off the dark surface (see "Sport marks"), so
   they sit closer together there than in light.
 
 **Exactly two layers — the pin, and the icon. No ring/capsule, ever.** An

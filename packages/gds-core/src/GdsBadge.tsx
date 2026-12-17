@@ -164,7 +164,7 @@ export function GdsBadge(props: GdsBadgeProps) {
   }
 
   const colors: BadgeColors = accent
-    ? { bg: accentToken(accent), fg: `var(--gds-accent-${accent}-on, #ffffff)` }
+    ? { bg: accentToken(accent), fg: `var(--gds-accent-${accent}-base-on, var(--gds-accent-${accent}-on, #ffffff))` }
     : toneColors[tone ?? 'neutral'];
 
   // The failsafe (issue 525): a badge with no `emoji` keeps its Tabler

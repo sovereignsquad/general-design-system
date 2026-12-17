@@ -461,10 +461,19 @@ export const GATE_MUTANTS = [
     mutants: [
       {
         id: 'accent-detects-dark-fill-on-dark-page',
-        claim: 'Detects a dark-scheme accent shade that no longer separates from the dark page',
+        claim: 'Detects a dark-scheme accent shade that no longer separates from the dark surface',
         file: 'packages/gds-theme/src/accent-axis.ts',
-        find: "scheme === 'dark' ? liftGdsAccentForDarkPage(shades[shade]) : shades[shade];",
+        find: "scheme === 'dark' ? liftGdsAccentForDarkSurface(shades[shade]) : shades[shade];",
         replace: 'shades[shade];',
+        once: true,
+        requiresBuild: ['@sovereignsquad/gds-theme'],
+      },
+      {
+        id: 'accent-detects-white-glyph-on-lifted-fill',
+        claim: 'Detects a white glyph kept on a dark-scheme accent shade lifted too light to carry it',
+        file: 'packages/gds-theme/src/accent-axis.ts',
+        find: "scheme === 'dark' ? resolveGdsAccentGlyph(fill, on) : on;",
+        replace: 'on;',
         once: true,
         requiresBuild: ['@sovereignsquad/gds-theme'],
       },

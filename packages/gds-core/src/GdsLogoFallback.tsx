@@ -48,7 +48,7 @@ export function GdsLogoFallback({ name, shape = 'circle', accent, shade, size = 
   const colors = resolveGdsLogoFallbackColors({ name, accent, shade });
   const geometry = GDS_LOGO_FALLBACK_GEOMETRY[shape];
   const fillKey = `--gds-accent-${colors.accent}-${colors.shade}`;
-  const onKey = `--gds-accent-${colors.accent}-on`;
+  const onKey = `--gds-accent-${colors.accent}-${colors.shade}-on`;
   return (
     <span
       data-gds-logo-fallback=""

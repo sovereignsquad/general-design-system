@@ -18,8 +18,8 @@ const resolvedAccentTokens = resolveGdsAccentTokens(undefined, 'light');
 const accentBackground = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade) =>
   `var(--gds-accent-${accent}-${shade}, ${resolvedAccentTokens[`--gds-accent-${accent}-${shade}`]})`;
 
-const accentForeground = (accent: GdsBadgeAccentName) =>
-  `var(--gds-accent-${accent}-on, #ffffff)`;
+const accentForeground = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade) =>
+  `var(--gds-accent-${accent}-${shade}-on, var(--gds-accent-${accent}-on, #ffffff))`;
 
 /** Props for {@link GdsIconBadge}. */
 export interface GdsIconBadgeProps {
@@ -51,7 +51,7 @@ const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof i
  * ```
  */
 export function GdsIconBadge({ accent, shade = 'base', icon, label, size = '1.5em', className, style }: GdsIconBadgeProps) {
-  const fg = accentForeground(accent);
+  const fg = accentForeground(accent, shade);
   return (
     <span
       data-gds-icon-badge=""
