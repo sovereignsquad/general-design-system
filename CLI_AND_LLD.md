@@ -16,6 +16,7 @@ npm run verify:accessibility-evidence
 npm run verify:a11y-package
 npm run verify:theme-tokens
 npm run verify:forced-colors-runtime
+npm run verify:link-color-runtime
 gds-compliance adoption-report --manifest ./gds-adoption.json --format md
 gds-compliance expire-check --manifest ./gds-adoption.json
 gds-theme-tokens validate --format text
@@ -168,6 +169,7 @@ Source:
 - `packages/gds-theme/styles.css`
 - `packages/gds-theme/src/accessibility-report.ts`
 - `scripts/verify-forced-colors-runtime.mjs`
+- `scripts/verify-link-color-runtime.mjs`
 
 Flow:
 

@@ -187,6 +187,7 @@ export function EditorialCard({
             <Anchor
               component="span"
               underline="never"
+              data-gds-link-tone="text"
               c="inherit"
               aria-label={typeof mediaAlt === 'string' ? mediaAlt : undefined}
             >

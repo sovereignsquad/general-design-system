@@ -145,6 +145,7 @@ export function BottomTabBar({
           'aria-current': active ? ('page' as const) : undefined,
           'aria-disabled': item.disabled || undefined,
           underline: 'never' as const,
+          'data-gds-link-tone': 'text',
           onClick: () => {
             if (!item.disabled) {
               onNavItemSelect?.(item.id);

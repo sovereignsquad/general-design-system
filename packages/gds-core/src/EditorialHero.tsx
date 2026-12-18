@@ -85,6 +85,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
       onClick={action.onClick}
       aria-disabled={action.disabled || action.loading || undefined}
       underline="never"
+      data-gds-link-tone="text"
       c={variant === 'filled' ? 'white' : undefined}
       style={{
         display: 'inline-flex',

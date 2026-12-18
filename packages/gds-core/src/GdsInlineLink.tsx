@@ -19,6 +19,7 @@ export function GdsInlineLink({ href, children, external, ariaLabel }: GdsInline
     <Anchor
       href={href}
       data-gds-inline-link=""
+      underline="always"
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer noopener' : undefined}
       aria-label={ariaLabel}

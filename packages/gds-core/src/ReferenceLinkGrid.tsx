@@ -39,6 +39,7 @@ export function ReferenceLinkGrid({
                   <Anchor
                     href={item.href}
                     underline="never"
+                    data-gds-link-tone="text"
                     className="gds-touch-target-pad-link"
                     data-gds-target-exception="reference-link-grid-card"
                   >

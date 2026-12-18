@@ -45,6 +45,7 @@ export function PublicNav({ items, activeId, renderLink, onNavItemSelect }: Publ
           c: active ? 'var(--mantine-color-text)' : 'dimmed',
           fw: active ? 700 : 500,
           underline: 'never' as const,
+          'data-gds-link-tone': 'text',
         };
         return item.href ? (
           <Anchor

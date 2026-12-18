@@ -4,6 +4,15 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Links take the preset link colour and are underlined in running text (#1098)
+
+Under every theme preset, a Mantine `Anchor` rendered in the body text colour. Mantine renders it as `.mantine-Text-root`, so the Text-root `color: inherit` rule outranked the link rule (`rgb(17, 24, 39)` on the reference site in place of `--gds-vibe-link`). The owned/local-contrast and cosmic dark text rules had the same effect.
+
+- `Anchor` now takes `--gds-vibe-link` in both schemes, including inside owned and local contrast regions.
+- Navigation that reads as text on purpose carries `data-gds-link-tone="text"`: `ReferenceLinkGrid` card titles, `EditorialHero` actions, the `EditorialCard` arrow, `PublicNav` and `BottomTabBar`.
+- A link inside running text (a `p` or a Mantine `Text`) is underlined at rest, and `GdsInlineLink` is always underlined.
+- The new release gate `verify:link-color-runtime` renders `/systems` and `/install` under all 30 presets in light and dark. It checks each link's computed colour against `--gds-vibe-link`, its contrast (4.5:1) on the surface behind it, and the underline, with a registered mutant.
+
 ### `gds-compliance` provider-control warning reads the control, not the file (#1100)
 
 `identity.provider.custom-controls.warn` used to fire on any file that imported Mantine `Button` and mentioned a provider word, `email` included, anywhere in its text, so account and profile pages were flagged. It now fires only for a Mantine `Button`, `UnstyledButton` or `ActionIcon` (imported from `@mantine/core`) whose own label or `aria-label` names a provider, whose child is a brand icon, whose label is an email sign-in, or whose `href`/`onClick` starts a provider sign-in (`/api/auth/<provider>`, `signIn('<provider>')`).

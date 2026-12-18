@@ -1137,6 +1137,19 @@ export const RUNTIME_GATE_MUTANTS = [
     }],
   },
   {
+    npmScript: 'verify:link-color-runtime',
+    timeoutMs: 1200000,
+    mutants: [{
+      id: 'link-color-detects-anchor-inheriting-text',
+      claim: 'Detects an Anchor under a preset that renders in the inherited text colour, not the link role',
+      file: 'packages/gds-theme/styles.css',
+      find: "html[data-gds-theme-preset] .mantine-Anchor-root.mantine-Text-root:not([data-gds-link-tone='text']):not([style*='color']):where(:not([data-gds-fixed-tone])) {",
+      replace: "html[data-gds-theme-preset] .mantine-Anchor-root.mantine-Text-root[data-gds-link-role-off]:not([data-gds-link-tone='text']):not([style*='color']):where(:not([data-gds-fixed-tone])) {",
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
     npmScript: 'verify:theme-trust-runtime',
     timeoutMs: 900000,
     mutants: [{

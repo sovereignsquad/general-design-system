@@ -5,7 +5,7 @@
   "obligationsSatisfied": {
     "listed": 490,
     "demoed": 352,
-    "explained": 205,
+    "explained": 206,
     "variationsShown": 485,
     "useCase": 110
   },
@@ -2214,23 +2214,6 @@
     {
       "token": "--gds-vibe-focus",
       "role": "vibe-focus",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-vibe-link",
-      "role": "vibe-link",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -5195,6 +5178,22 @@
     {
       "token": "--gds-vibe-muted",
       "role": "vibe-muted",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-vibe-link",
+      "role": "vibe-link",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

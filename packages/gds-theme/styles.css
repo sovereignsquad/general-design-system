@@ -1259,6 +1259,13 @@ textarea:focus-visible,
   outline-offset: 2px !important;
 }
 
+/* A link inside running text is underlined at rest, so it is told apart from the sentence
+   without colour (WCAG 1.4.1). Ungated, like the focus ring above. An explicit
+   `underline="never"` and text-tone navigation are left alone. */
+:where(p, .mantine-Text-root:not(.mantine-Anchor-root)) .mantine-Anchor-root:not([data-underline='never']):not([data-gds-link-tone='text']) {
+  text-decoration-line: underline;
+}
+
 html[data-gds-theme-preset] .mantine-AppShell-main h1:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-AppShell-main h2:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-AppShell-main h3:where(:not([data-gds-fixed-tone])) {
@@ -1688,6 +1695,21 @@ html[data-gds-theme-preset] [data-gds-local-contrast] .gds-code:where(:not([data
   color: var(--gds-vibe-link) !important;
   background: color-mix(in srgb, var(--gds-vibe-primary) 12%, var(--gds-vibe-surface)) !important;
   border-color: var(--gds-vibe-border) !important;
+}
+
+/*
+ * Link role. Mantine renders `Anchor` as `.mantine-Text-root.mantine-Anchor-root`, so the
+ * Text-root `color: inherit` rule, the owned/local-contrast text rules and the cosmic dark text
+ * rule all match it. This rule outranks them; `--gds-vibe-link` resolves to the owned or local
+ * value inside those regions. Skipped: `data-gds-link-tone="text"` (navigation that reads in the
+ * text colour on purpose) and an anchor with an inline colour (Mantine `c`, `style.color`).
+ */
+html[data-gds-theme-preset] .mantine-Anchor-root.mantine-Text-root:not([data-gds-link-tone='text']):not([style*='color']):where(:not([data-gds-fixed-tone])) {
+  color: var(--gds-vibe-link) !important;
+}
+
+html[data-gds-theme-preset] .mantine-Anchor-root.mantine-Text-root[data-gds-link-tone='text']:not([style*='color']):where(:not([data-gds-fixed-tone])) {
+  color: inherit !important;
 }
 
 /*

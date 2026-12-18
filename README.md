@@ -414,6 +414,7 @@ Required repository behavior:
 - `npm run verify:built-entries` — loads the built `gds-core` lazy locale entries as ESM, as CommonJS and through an esbuild consumer bundle (which honours `sideEffects`) and checks each registers its dictionary, and bundles `map.css` as a consumer would
 - `npm run verify:theme-tokens` — validates the shipped theme token graph, light/dark pair ownership, and per-surface compatibility coverage
 - `npm run verify:forced-colors-runtime` — emulates `forced-colors: active` in a headless browser and checks governed routes for platform-backed surfaces, visible focus, and readable control states
+- `npm run verify:link-color-runtime` — renders `/systems` and `/install` under every preset in light and dark and checks that each link takes `--gds-vibe-link`, reaches 4.5:1 on its surface, and is underlined in running text.
 - `gds-compliance adoption-report --manifest ./gds-adoption.json --format md` — emits the governed adoption score and remediation summary for a consumer repository
 - `gds-compliance expire-check --manifest ./gds-adoption.json` — fails when dependency-boundary exceptions are past `removeBy` with `enforcementMode: "error"`
 - `gds-compliance check-design-rules --manifest ./gds-adoption.json` — flags accent-classed tokens used as a background fill and `createBrandTheme(...)` calls with no `designRuleProfile`; fails only when `compliance.designRuleProfile.enforced: true`

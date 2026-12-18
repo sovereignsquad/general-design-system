@@ -466,6 +466,23 @@ Forced-colors contract:
 - this contract binds **every** theme lane, including the expressive vibe/brand presets (`cosmic`, `neon-night`, …) whose `!important` gradients must not out-specify the forced-colors reset; a specificity backstop in `styles.css` guarantees this
 - runtime acceptance requires the browser-level `verify:forced-colors-runtime` gate, not only static CSS review — which now sweeps the new-component pattern routes across 8 presets (including the vibe lanes) so a gradient-leak regression in any lane is caught
 
+## Links (#1098)
+
+Under a theme preset, a Mantine `Anchor` takes the link colour `--gds-vibe-link`, in both schemes. Inside a `data-gds-owned-contrast` or `data-gds-local-contrast` region, the token resolves to that region's value. `Text` and `Title` keep inheriting their parent's colour.
+
+Links that read in the text colour on purpose carry `data-gds-link-tone="text"`:
+- the card-title link in `ReferenceLinkGrid`;
+- `EditorialHero` actions, which are drawn as buttons;
+- the `EditorialCard` arrow;
+- `PublicNav` items;
+- `BottomTabBar` items.
+
+An `Anchor` with its own colour (Mantine `c`, or `style.color`) keeps it. Use `data-gds-link-tone="text"` for navigation that must read as text; never set `c="inherit"` to get the same effect.
+
+A link inside running text (inside a `p` or a Mantine `Text`) is underlined at rest, so it is told apart from the sentence without colour. That rule is not gated on a preset. `GdsInlineLink` is always underlined. An explicit `underline="never"` is left alone. Standalone links, such as "Open section" or footer links, rely on colour and position.
+
+`verify:link-color-runtime` renders `/systems` and `/install` under every preset in light and dark. It checks that each link-tone anchor computes the colour `--gds-vibe-link` resolves to at that element, that the colour reaches 4.5:1 on the surface behind it, and that each link in running text is underlined. A layer painted with the preset surface gradient is measured as the preset card colour (`--gds-bg-card`).
+
 ## Opting one element out of the preset repaint (`data-gds-fixed-tone`, issue #724)
 
 The active theme preset repaints surfaces through `html[data-gds-theme-preset] …` rules in
