@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Known issues have one home (#1091)
+
+`INSTALLATION_GUIDE.md` no longer lists the `var(--token, #fallback)` raw-colour false positive, which #670 fixed. README links the open issues labelled `bug` as the list of known issues.
+
 ### Panel and card tints show on every preset (#1102)
 
 On most presets (harbor, ochre, high-contrast, sunset, oceanic, forest, ruby, amber, neon-night, skyline, aurora, coral, mint, orchid, royal and others), the theme painted `.gds-paper` and `.gds-card` with an `!important` background. That beat the inline tint of a `warning` or `critical` `SectionPanel`, a featured `EditorialCard` and an `AccentPanel`, so a warning panel looked like a default one.

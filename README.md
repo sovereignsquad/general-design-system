@@ -58,6 +58,7 @@ Next.js App Router, the server/client split and peer dependencies are covered in
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose and land a change.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant 2.1.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
+- Known issues: the [open issues labelled `bug`](https://github.com/sovereignsquad/general-design-system/issues?q=is%3Aissue+is%3Aopen+label%3Abug). No document keeps a separate list.
 
 ## Use with AI coding agents
 

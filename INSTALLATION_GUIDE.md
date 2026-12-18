@@ -542,13 +542,6 @@ If the check currently fails on adoption day, that is not a reason to skip wirin
 [Required verification before adoption](#6-required-verification-before-adoption)'s "compliance
 failure" guidance below for how to land the CI gate before the repo is fully clean.
 
-**Known issue:** a `var(--token, #fallback)` CSS-variable-with-literal-fallback pattern could
-false-positive on the raw-color check before issue #670 shipped (fixed: the check now excludes a
-hex/rgb literal used solely as a `var()` fallback). If `gds-compliance check` reports a
-`forbidden-color`/`strict.raw-color` finding on a line that already reads a token via `var()` and
-you are on a version predating that fix, upgrade rather than stripping the fallback — the
-fallback is correct, defensive code, not a violation.
-
 For repos targeting true GDS-only enforcement:
 
 ```json
