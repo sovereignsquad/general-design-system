@@ -34,7 +34,7 @@ Team, we completed the GDS upgrade to the 7.3.0 adoption platform release.
   - `npm run test:run`
   - `gds-compliance check --manifest ./gds-adoption.json`
 
-Do not start this migration until the GDS release owner confirms `npm run verify:published` passed for all six packages.
+Do not start this migration until the GDS release owner confirms `npm run verify:published` passed for all <!-- gds:count:packages-word -->seven<!-- /gds:count --> packages.
 
 ### References
 

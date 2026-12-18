@@ -130,6 +130,6 @@ npm run verify:references
 npm run verify:published
 ```
 
-`npm run verify:published` uses bounded registry polling. Operators may increase the retry window for registry propagation with `GDS_REGISTRY_RETRIES` and `GDS_REGISTRY_DELAY_MS`, but release communication must wait until all seven packages resolve to the same `VERSION`.
+`npm run verify:published` uses bounded registry polling. Operators may increase the retry window for registry propagation with `GDS_REGISTRY_RETRIES` and `GDS_REGISTRY_DELAY_MS`, but release communication must wait until all <!-- gds:count:packages-word -->seven<!-- /gds:count --> packages resolve to the same `VERSION`.
 
 After registry polling, the command installs from npm into a clean temporary consumer. A passing publish is not considered communicable until that smoke also passes.

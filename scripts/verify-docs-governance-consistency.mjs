@@ -130,25 +130,6 @@ for (const file of docsWithAbsoluteLocalLinks) {
   failures.push(`${file.replace(`${root}/`, '')} contains a local filesystem Markdown link target instead of a repository-relative link.`);
 }
 
-// The AI Agent Guide states the live component count in prose (Rule 14: a checkable claim
-// must be computed, not typed) rather than importing the generated constant, since it isn't a
-// TypeScript module. Checked against the same source every other surface quotes, so a stale
-// hand-typed number (this doc sat at "250+" against a real, gated 306 — deep-audit F4) fails
-// the build instead of drifting silently.
-const componentCensusSource = readFileSync(
-  resolve(root, 'apps/playground/src/generated-component-census.ts'), 'utf8',
-);
-const componentCountMatch = componentCensusSource.match(/GDS_PUBLIC_COMPONENT_COUNT = (\d+);/);
-if (!componentCountMatch) {
-  failures.push('Could not read GDS_PUBLIC_COMPONENT_COUNT from generated-component-census.ts — extraction is broken, not the constant missing.');
-} else {
-  const componentCount = componentCountMatch[1];
-  const aiAgentGuide = readFileSync(resolve(root, 'docs/AI_AGENT_GUIDE.md'), 'utf8');
-  if (!aiAgentGuide.includes(`ships ${componentCount} components`)) {
-    failures.push(`docs/AI_AGENT_GUIDE.md does not state the current component count (${componentCount}) — check it wasn't left stale after a regeneration.`);
-  }
-}
-
 const installGuide = readFileSync(resolve(root, 'INSTALLATION_GUIDE.md'), 'utf8');
 const themeGovernance = readFileSync(resolve(root, 'THEME_GOVERNANCE.md'), 'utf8');
 const implementationPlan = readFileSync(resolve(root, 'GDS_3_0_IMPLEMENTATION_PLAN.md'), 'utf8');

@@ -6,7 +6,7 @@ Last updated: 2026-12-13
 
 The unified, always-theme-aware GDS badge system (epic #484): one governed
 family for status labels, category tags, counts, removable filter tokens, and
-composed shape+icon marks, working on **all 25 theme presets** without
+composed shape+icon marks, working on **all <!-- gds:count:presets -->30<!-- /gds:count --> theme presets** without
 per-preset escape hatches.
 
 ## The pieces
@@ -29,7 +29,7 @@ remain supported; new work should prefer the components above. Migrating the
 
 ## Foundations it stands on
 
-- **Semantic role tokens on every preset** (#485): all 25 presets define the
+- **Semantic role tokens on every preset** (#485): all <!-- gds:count:presets -->30<!-- /gds:count --> presets define the
   full `--gds-state-*`/`--gds-badge-*`/`--gds-brand-*` role set —
   hand-authored on 2, WCAG-validated derivation
   (`deriveVibeSemanticCssVariables`) on the other 23. See

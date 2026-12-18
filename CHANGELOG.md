@@ -15,6 +15,14 @@ All notable policy changes to the General Design System are recorded here.
 
 `verify:release` now runs `lint`, `test:run`, `verify:references`, `verify:site-claims`, `verify:component-census` and `audit:dependencies` right after `build`, before the mutation suite (`verify:gates`) and the browser gates. A failure that these checks find in seconds no longer waits behind the long stages. `npm run preflight` runs the chain step by step. It prints each step's position, the elapsed run time and the step's own time, and names the failing step.
 
+### Documentation counts are generated from the source (#1090)
+
+Counts typed by hand had drifted: `llms.txt` said 333 components (the census has 353), README said 391 tokens across 23 presets, and several docs said 25 presets (the registry has 30). Some docs said six packages; there are seven.
+
+- Each count now sits between `<!-- gds:count:<name> -->` markers. `scripts/generate-doc-counts.mjs` writes them from `GDS_PUBLIC_COMPONENT_COUNT`, the token export's theme and token counts, and the published packages under `packages/`. `npm run artifacts:refresh` runs it.
+- `verify:doc-counts`, in the release chain with a registered mutant, fails when a marked count is stale or when a governed document states one of these counts outside a marker.
+- The DTCG doc's per-role breakdown is replaced by the semantic, atmosphere and global token counts the export records.
+
 ### Links take the preset link colour and are underlined in running text (#1098)
 
 Under every theme preset, a Mantine `Anchor` rendered in the body text colour. Mantine renders it as `.mantine-Text-root`, so the Text-root `color: inherit` rule outranked the link rule (`rgb(17, 24, 39)` on the reference site in place of `--gds-vibe-link`). The owned/local-contrast and cosmic dark text rules had the same effect.

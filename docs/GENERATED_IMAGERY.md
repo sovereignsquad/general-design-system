@@ -261,7 +261,7 @@ import { buildGdsThumbnailSvg, buildGdsHeroSvg } from '@sovereignsquad/gds-core/
 
 Both take literal hex colors, not CSS variable references — there is no
 live theme to read from in this context. `paletteSource: 'theme'` therefore
-requires either `themePresetId` (one of the 25 built-in presets, resolved
+requires either `themePresetId` (one of the <!-- gds:count:presets -->30<!-- /gds:count --> built-in presets, resolved
 via the same `getGdsVibeThemeCssVariables` the runtime theme switcher uses)
 or an explicit `colors` override for a custom brand theme; `paletteSource:
 'category'` needs neither, same as the React components. The `30%`

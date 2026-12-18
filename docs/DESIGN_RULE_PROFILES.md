@@ -84,7 +84,7 @@ contract and the `scripts/verify-ai-reserved-usage.mjs` gate that enforces it.
 ### Color proportion (#644)
 
 Every `BrandSemanticRole` (`packages/gds-theme/src/semantic-token-source.ts`) — the same role
-names every preset emits, shared identically across all 25 presets since role *meaning* is
+names every preset emits, shared identically across all <!-- gds:count:presets -->30<!-- /gds:count --> presets since role *meaning* is
 preset-independent — is classified into exactly one of three arrays in
 `packages/gds-theme/src/color-proportion-classification.ts`:
 
@@ -181,7 +181,7 @@ numbers — this document does not restate them as static prose that could drift
 committed measurement.
 
 `audit/budgets.json`'s `designRuleUnclassifiedRate` entry tracks the worst-case (highest)
-`unclassified` percentage across all 25 presets via `npm run verify:budgets`'s standard
+`unclassified` percentage across all <!-- gds:count:presets -->30<!-- /gds:count --> presets via `npm run verify:budgets`'s standard
 ratchet mechanism. It is `advisory: true` — reported in the console table and PR summary, not
 yet blocking `verify:release` — since this is a brand-new, single-release-old measurement
 mechanism; graduating it to blocking is an explicit future decision, not automatic.

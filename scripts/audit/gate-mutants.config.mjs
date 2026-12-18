@@ -657,6 +657,19 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:doc-counts',
+    mutants: [
+      {
+        id: 'doc-counts-detects-stale-component-count',
+        claim: 'Detects a documented component count that no longer matches the census',
+        file: 'scripts/generate-doc-counts.mjs',
+        find: '    components: Number(components),',
+        replace: '    components: Number(components) + 1,',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:ai-reserved-usage',
     script: null,
     mutants: [

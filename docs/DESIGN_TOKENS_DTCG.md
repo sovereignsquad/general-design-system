@@ -6,7 +6,7 @@ Last updated: 2026-10-01
 
 GDS publishes its design tokens in the **W3C Design Tokens Community Group (DTCG)** format so they can be consumed by Figma variables, [Style Dictionary](https://styledictionary.com/) v4, Tokens Studio, and other platform tooling — not only by the Mantine-native runtime (issue #452). Some values still reference Mantine's CSS variables and resolve only where those variables are declared; see [Values that need Mantine's CSS variables](#values-that-need-mantines-css-variables).
 
-**Artifact:** [`tokens/gds.tokens.json`](../tokens/gds.tokens.json) — 425 tokens across 25 theme presets (17 roles per preset; 375 `$type: "color"` + 50 `$type: "com.sovereignsquad.gds.cssGradient"` effect tokens).
+**Artifact:** [`tokens/gds.tokens.json`](../tokens/gds.tokens.json) — <!-- gds:count:tokens -->13854<!-- /gds:count --> tokens across <!-- gds:count:presets -->30<!-- /gds:count --> theme presets: <!-- gds:count:semantic-tokens -->13344<!-- /gds:count --> semantic tokens, <!-- gds:count:atmosphere-tokens -->510<!-- /gds:count --> atmosphere tokens and <!-- gds:count:global-tokens -->33<!-- /gds:count --> global tokens.
 
 ## The code tokens stay authoritative
 
