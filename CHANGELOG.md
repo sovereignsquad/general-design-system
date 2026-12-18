@@ -11,6 +11,10 @@ All notable policy changes to the General Design System are recorded here.
 - `ActionBarAction` takes `type`, which defaults to `'button'`, so no other action button submits a surrounding form.
 - `AdminFormActions` reads its "Saving", "Unsaved changes" and "Ready" text from the message pack (`gds.adminForm.saving`, `gds.adminForm.unsavedChanges`, `gds.adminForm.ready`) in all 12 locales.
 
+### Preflight runs the fast checks first and reports where it is (#1061)
+
+`verify:release` now runs `lint`, `test:run`, `verify:references`, `verify:site-claims`, `verify:component-census` and `audit:dependencies` right after `build`, before the mutation suite (`verify:gates`) and the browser gates. A failure that these checks find in seconds no longer waits behind the long stages. `npm run preflight` runs the chain step by step. It prints each step's position, the elapsed run time and the step's own time, and names the failing step.
+
 ### Links take the preset link colour and are underlined in running text (#1098)
 
 Under every theme preset, a Mantine `Anchor` rendered in the body text colour. Mantine renders it as `.mantine-Text-root`, so the Text-root `color: inherit` rule outranked the link rule (`rgb(17, 24, 39)` on the reference site in place of `--gds-vibe-link`). The owned/local-contrast and cosmic dark text rules had the same effect.

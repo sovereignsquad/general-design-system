@@ -69,12 +69,23 @@ if (CLEAN_DIST) {
 }
 
 // ── 3. The full chain ────────────────────────────────────────────────────────
-console.log('preflight: running verify:release\n');
-try {
-  execFileSync('npm', ['run', 'verify:release'], { cwd: ROOT, stdio: 'inherit' });
-} catch {
-  die('verify:release did not exit 0.');
+// Runs the `verify:release` steps one at a time, as CI's `npm run verify:release` runs them,
+// printing each step's elapsed time and the run total.
+const started = Date.now();
+const clock = (ms) => `${Math.floor(ms / 60000)}m${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}s`;
+const chain = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts['verify:release'].split(' && ');
+console.log(`preflight: running verify:release (${chain.length} steps)\n`);
+for (const [index, step] of chain.entries()) {
+  const stepStarted = Date.now();
+  console.log(`\npreflight [${index + 1}/${chain.length}, ${clock(stepStarted - started)} in]: ${step}`);
+  try {
+    execFileSync('bash', ['-eo', 'pipefail', '-c', step], { cwd: ROOT, stdio: 'inherit' });
+  } catch {
+    die(`verify:release failed at step ${index + 1}/${chain.length}: ${step} (after ${clock(Date.now() - started)}).`);
+  }
+  console.log(`preflight [${index + 1}/${chain.length}]: ${step} passed in ${clock(Date.now() - stepStarted)}`);
 }
+console.log(`\npreflight: verify:release green in ${clock(Date.now() - started)}`);
 
 // ── 4. Clean after ───────────────────────────────────────────────────────────
 const after = git('status', '--porcelain');

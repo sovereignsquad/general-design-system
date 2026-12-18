@@ -49,6 +49,8 @@ npm run verify:release             # the chain alone; preflight wraps it with th
 npm run artifacts:refresh          # regenerates every generated artifact, in dependency order
 ```
 
+**Chain order.** `verify:release` runs the release-alignment and recorded-output checks, then `build`. Next come the fast checks that fail most often: `lint`, `test:run`, `verify:references` (which includes the docs-governance check), `verify:site-claims`, `verify:component-census` and `audit:dependencies`. Only then does it run the mutation suite (`verify:gates`), the static gates, the browser gates, and `audit:board`, `verify:mantine` and `verify:component-catalog-parity` last. Preflight runs these steps one at a time. It prints `preflight [n/N, <elapsed> in]: <step>` before each step and the step's time after it, and on a failure it names the step.
+
 CI (`.github/workflows/quality.yml`) runs `verify:release` on Mantine 7 and on Mantine 9 with React 19, on pushes to `main` and on pull requests. It installs with `npm ci --omit=optional`, then the Linux native build bindings. `preflight -- --mantine-9` reads those steps from the workflow file, so the local leg matches CI.
 
 ## 2. Conventions and gotchas
