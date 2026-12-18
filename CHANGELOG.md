@@ -8,6 +8,8 @@ All notable policy changes to the General Design System are recorded here.
 
 `INSTALLATION_GUIDE.md` no longer lists the `var(--token, #fallback)` raw-colour false positive, which #670 fixed. README links the open issues labelled `bug` as the list of known issues.
 
+Comments and documents state rules as rules: owner/session narration is removed from source comments, older CHANGELOG entries (and the release notes generated from them), `docs/DEEP_AUDIT_PLAN.md`, `docs/SITE_ARCHITECTURE.md`, `HOUSEKEEPING_2026_07.md` and `DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md`.
+
 ### Panel and card tints show on every preset (#1102)
 
 On most presets (harbor, ochre, high-contrast, sunset, oceanic, forest, ruby, amber, neon-night, skyline, aurora, coral, mint, orchid, royal and others), the theme painted `.gds-paper` and `.gds-card` with an `!important` background. That beat the inline tint of a `warning` or `critical` `SectionPanel`, a featured `EditorialCard` and an `AccentPanel`, so a warning panel looked like a default one.
@@ -2350,7 +2352,7 @@ full obligations: locale coverage declarations, static routes, nav entry.
 
 ### The site's structure starts its rebuild: one home per capability, and motion is no longer hidden (#626 Phase 1)
 
-Owner directive: the structure grew by accretion — the badge system filed under "Messaging
+The structure grew by accretion: the badge system filed under "Messaging
 Primitives" with its own vocabulary split across three families, generated imagery buried in
 "Editorial & Brand Storytelling", the map system under "Public Shells & Docs", and a shipped
 motion vocabulary (six durations, five easings, seven presets, the reaction axis) appearing on
@@ -2405,8 +2407,7 @@ the plan, not omitted.
 
 ### Rule 16: everything visible on the site is a GDS capability — the overlay engine moves in (#624)
 
-Owner directive, recorded as CLAUDE.md Rule 16: no visible behavior on the reference site may
-be produced by page-local implementation — the page composes what the packages export and
+No visible behavior on the reference site may be produced by page-local implementation — the page composes what the packages export and
 supplies only data. First application: the DOM phrase-translation engine (visible on every
 localized page) moves from the playground into gds-core as `translateGdsDom` +
 `useGdsDomPhraseTranslation`, carrying everything the site's defects taught it — per-node
@@ -2859,7 +2860,7 @@ write a file missing the tile rules. **100% coverage, tiles absolutely positione
 also calls `invalidateSize()` on init and on resize, which is independently right for containers
 that settle late.
 
-**Generated thumbnails everywhere** (owner directive). Five card families — `ListingCard`,
+**Generated thumbnails everywhere.** Five card families — `ListingCard`,
 `EditorialCard`, `EditorialHero`, `PublicProductCard`, `PublicFoodCard` — rendered a grey box
 with a generic photo glyph when no image was supplied. That glyph is the universal *broken
 image* picture: it tells a reader something **failed**, when in fact nothing was ever supplied.
@@ -3074,7 +3075,7 @@ declares `demo → proof` with the legitimate derived forms, and any word beginn
 that is not one of them is flagged — which is precisely what `proofnstrations` was. Both defects
 are now mutants, so the gate is verified against the exact artifacts that shipped.
 
-### A font lane must render every language GDS ships (owner directive, 2026-08-13)
+### A font lane must render every language GDS ships
 
 **Only a font stack that supports 100% of the supported languages may be a font lane.** Eleven
 of twelve lanes declared coverage of latin, or latin plus cyrillic. That meant **choosing a
@@ -3266,7 +3267,7 @@ Owner correction, and the language was the smaller half of it. Describing the re
 "my demo" is wrong twice: nothing on it belongs to whoever built it, and calling it a demo
 invites treating it as a sandbox where a shortcut is acceptable.
 
-That is not a style point — it drives behaviour, and it did in this session. Proving the
+That is not a style point; it drives behaviour. Proving the
 saved-indicator's corner form needed a positioned wrapper, the reflex was an inline `style` on
 the page. `verify-playground-gds-only` refused it. **The wrapper was not missing from the page;
 it was missing from the primitive**, which had been pushing layout onto every consumer. The
@@ -3346,8 +3347,7 @@ zero is what a broken gate reports.
 
 ### Approved or non-existent: every claim on the reference site now carries its evidence (#605)
 
-Owner directive, 2026-08-13: *"We can have either Approved or Non-existing cases, especially on
-visible surfaces."* A guarantee on the reference site is a promise GDS makes to a client, and
+A claim on a visible surface is either approved or absent. A guarantee on the reference site is a promise GDS makes to a client, and
 there is no third state where a promise is merely plausible.
 
 New gate `npm run verify:site-claims`, chained into `verify:release`. It scans the six
@@ -3382,7 +3382,7 @@ version; it stops existing. The derived counts live on /api and /coverage.
 
 ### Documentation is now derived, not described (CLAUDE.md Rule 14)
 
-Owner directive after finding the badge panel wrong on the live site: **documentation must be
+**Documentation must be
 a single source of truth with the system, and the reference site is the product.** GDS cannot
 ask a client to trust a design system whose own site misstates its behaviour.
 
@@ -3828,7 +3828,7 @@ and documentation only.
   re-application is opt-in per subtree via the new **`GdsThemeBoundary`**, placed around the
   surfaces that actually hold theme-derived state outside the cascade.
 
-  **The reload escape hatch is deliberate**, and it is the owner's own requirement: for a
+  **The reload escape hatch is deliberate**: for a
   surface that cannot be made to re-read a theme, a reload is the only honest way to guarantee
   full application. Better an explicit reload than a page silently rendering half the previous
   theme.
@@ -4441,9 +4441,8 @@ Issue: #536 (closed by this commit). Related: #533, #534 (the exact
 independently-authored-dark-mode-value discipline this re-base follows),
 #537 (filed, not fixed, confirmed not a regression).
 
-Owner asked for GDS to be able to import externally-produced designs (Figma
-files, screenshots, AI design-tool output including Claude Design) under
-GDS's own limitations, discoverable from the repo. This ships the governed
+GDS can import externally-produced designs (Figma files, screenshots, AI design-tool output
+including Claude Design) under GDS's own limitations, discoverable from the repo. This ships the governed
 pathway as documentation and process, not new runtime code — no source or
 component behavior changed.
 
@@ -4493,8 +4492,7 @@ governed-second-color pattern already used for buttons (#531).
 Also ran a systematic, programmatic (WCAG contrast-ratio, not visual
 impression) audit across 8 routes (`/`, `/patterns`, `/patterns/operations`,
 `/patterns/data`, `/patterns/foundations`, `/themes`, `/live-demos`, `/api`)
-in Class USA dark mode per the owner's explicit demand for a real audit,
-not a spot check. Found and fixed the badge issue above; found and filed
+in Class USA dark mode, as a full audit rather than a spot check. Found and fixed the badge issue above; found and filed
 (did not fix here) a separate, pre-existing, universal issue affecting
 `[data-gds-badge-fixed-tone]` badges in dark mode across every theme,
 including default — see #534.
@@ -4533,9 +4531,8 @@ schemes) and with two new unit tests in `GdsProvider.test.tsx`.
 
 ## 5.0.0 - 2026-08-09 — BREAKING: `ReferenceThemeExplorer` moved behind a dedicated subpath (#532)
 
-Owner asked to actually fix the `vendor-gds` bundle-size overage from #532
-rather than just re-baseline the ceiling — this is the real fix for the
-larger of the two root causes.
+Fixes the `vendor-gds` bundle-size overage from #532 at the larger of its two root causes,
+without re-baselining the ceiling.
 
 `ReferenceThemeExplorer` was gds-core's single largest client-bundle module
 (`ReferenceThemeExplorer.tsx` + `.copy.ts`, ~112.7KB, bigger than the
@@ -4567,12 +4564,10 @@ which is a larger, separate piece of work, not folded into this release.
 
 ## 4.1.15 - 2026-08-09 — Audited the vendor-gds bundle-size warning; re-baselined ceiling, filed real fixes (#532)
 
-Owner asked for the `vendor-gds` chunk-size warning to be genuinely fixed —
-"clean out the trash, the dead ends" — not silenced. Investigated before
-touching anything: built the last committed commit (`d627f83`) in an
+The `vendor-gds` chunk-size warning is fixed at the source, not silenced. Built the last committed commit (`d627f83`) in an
 isolated worktree and confirmed the 954KB chunk was already 953.55KB there,
-over the `chunkSizeWarningLimit: 940` ceiling, *before* this session's work
-(this session's own ~85-file diff added 545 bytes total). Scanned every
+over the `chunkSizeWarningLimit: 940` ceiling before this release's changes
+(which added 545 bytes in total). Scanned every
 non-test source file in `gds-core`, `gds-theme`, `gds-admin` (200 files) for
 dead code: found none — every export is either imported in-repo or
 re-exported from a public barrel. The size is legitimately-earned showcase
@@ -4594,12 +4589,10 @@ message-lookup API — also not a one-line fix.
 
 ## 4.1.14 - 2026-08-09 — Bolder navy/orange brand presence on flatSurfaces buttons in light mode (#531)
 
-Owner directive: after confirming Class USA's navy-filled buttons are
-intentional, governed brand behavior (`createBrandTheme('class-usa')` sets
-`primaryColor: 'classUsaNavy'`), the owner asked for both of a flatSurfaces
-brand's colors (primary + accent) to read as more dominant on buttons in
-light mode — the prior treatment was "too faded... that was never the
-intention." `packages/gds-theme/styles.css`, scoped to
+Class USA's navy-filled buttons are intentional, governed brand behavior
+(`createBrandTheme('class-usa')` sets `primaryColor: 'classUsaNavy'`). Both of a
+flatSurfaces brand's colors (primary + accent) now read on buttons in light mode, where the
+earlier treatment was too faded. `packages/gds-theme/styles.css`, scoped to
 `html[data-mantine-color-scheme='light']` + `[data-gds-theme-preset='class-usa']`/
 `='gold-athlete']`: filled/primary buttons gain a solid 2px accent-colored
 border (Class USA's terracotta, Gold Athlete's metallic gold) alongside

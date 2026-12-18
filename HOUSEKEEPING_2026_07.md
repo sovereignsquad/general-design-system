@@ -61,7 +61,7 @@ SWOT analysis (O2) as its terminal section below.
 - **Dependency sweep** (#426 E19, #427 E20, #428 E21): extended
   `generate-dependency-risk-report.mjs` with a warn-and-record staleness/
   deprecation section, swept all compat/smoke scripts for the missing-
-  peer-pin class already fixed twice this session (found no more
+  peer-pin class already fixed twice (found no more
   instances), and recorded the first sweep's disposition in
   `DEPENDENCY_AUDIT.md`.
 
@@ -115,7 +115,7 @@ SWOT analysis (O2) as its terminal section below.
   to newly-touched files, not as a mass retrofit (a deliberate scope
   cutline, not an oversight).
 - **Home-grown compliance/lint tooling has real brittleness**, demonstrated
-  concretely this session: a regex-based raw-color-literal check produced
+  concretely: a regex-based raw-color-literal check produced
   a false positive on ordinary issue-number references. The tooling is
   valuable but not infallible — any future rule addition needs the same
   "does this false-positive on realistic content" scrutiny applied here.

@@ -4,7 +4,7 @@ Status: Active SSOT
 Version: 7.3.0
 Last updated: 2026-08-24
 
-The owner's directive, verbatim core: **rebuild the structure — what goes where, why, and
+The structure's requirements: **rebuild the structure — what goes where, why, and
 how; professional UX-first; a complete element list with all examples and use cases; nothing
 the system can do may be hidden.** This document is where every placement decision lives with
 its reason. A section whose content cannot say why it is there is misfiled by definition —
@@ -28,7 +28,7 @@ vocabulary appeared on no page at all.
 | Area | Holds | Why |
 | --- | --- | --- |
 | **Foundations** | Colour/theming, typography, density & spacing, shape & elevation, **motion & micro-interactions**, icons, accessibility | The axes readers must understand before any component makes sense |
-| **Components** | The complete element list, grouped by function, each with one canonical page: what it is, when to use it, every variant/state, use cases | The owner's "complete element list with all examples and use cases", held by a gate |
+| **Components** | The complete element list, grouped by function, each with one canonical page: what it is, when to use it, every variant/state, use cases | A complete element list with all examples and use cases, held by a gate |
 | **Patterns** | Multi-component compositions: discovery/browse, forms & workflows, auth & access, dashboards & ops, editorial, conversation & AI, maps | Compositions answer "how do I build the page", components answer "what is this piece" |
 | **Systems** | The doc-with-proof deep dives: badge system, generated imagery, map system, theming, i18n | GDS's differentiators deserve narrative homes, not just catalog rows |
 

@@ -28,8 +28,7 @@ issues" rule), don't work directly off this list.
   (`carbondesignsystem.com`), Ant Design 5's token architecture docs, and
   Shopify Polaris's component list; and (b) established, stable knowledge of
   Adobe Spectrum, Atlassian Design System, and Chakra UI that was not
-  independently re-verified live this session (a research-agent session
-  limit was hit mid-task). Where a claim rests only on (b), treat it as
+  independently re-verified live. Where a claim rests only on (b), treat it as
   "believed accurate, not freshly re-verified" rather than source-confirmed —
   worth a spot-check before it drives a specific implementation decision.
 - Scope is deliberately narrow: theme foundations, layout/screen-alignment

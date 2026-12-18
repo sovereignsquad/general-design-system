@@ -207,7 +207,6 @@ if (failures.length) {
 }
 
 console.log(`GDS accessibility runtime verification passed for ${(routes.length * cases.length) + localizedHeaderRoutes.length} route/theme and localized header cases at ${baseUrl}.`);
-// Force a clean exit: spawned preview-server/browser children can keep the Node
-// event loop alive under CI (orphaned child handles), which previously hung the
-// verify:release chain for the full 6-hour job timeout. The OS reaps the orphans.
+// Exit explicitly: orphaned preview-server/browser child handles keep the event loop alive
+// under CI and would hang verify:release until the job timeout. The OS reaps the orphans.
 process.exit(0);

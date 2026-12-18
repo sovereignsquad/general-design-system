@@ -1027,9 +1027,8 @@ html[data-gds-theme-preset] .mantine-Button-root[data-variant='default']:where(:
  * unused anywhere near a button, and the default/secondary button's border
  * (`--gds-vibe-border`, a flat neutral like Harbor's `#eee7dd`) and
  * background (`--gds-vibe-control`, only 7% primary blended into the
- * surface) are both too faint to read as "on brand" (owner directive,
- * 2026-08-09). Both colors are real, governed tokens already defined on the
- * vibe (`--gds-vibe-primary`/`--gds-vibe-accent`) — this makes them visible:
+ * surface) are both too faint to read as the brand. Both colors are governed
+ * tokens on the vibe (`--gds-vibe-primary`/`--gds-vibe-accent`):
  * primary buttons get a solid accent-colored trim so both brand colors show
  * together, and default/secondary buttons get a full-strength primary
  * border instead of the faint neutral one, so they read as clearly on-brand

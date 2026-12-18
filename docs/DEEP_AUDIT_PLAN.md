@@ -12,7 +12,7 @@ produce.
 
 ## 0. The two governing rules
 
-Both come from the owner and are absolute.
+Both are absolute.
 
 1. **Nothing but GDS tokens may render on the reference site.** Any value that
    cannot be traced back to a governed token is a finding — regardless of whether
@@ -412,8 +412,7 @@ distinguishes them.
 
 # Phase 4 — Named and underived dimensions
 
-**Purpose.** Cover the dimensions the owner named, plus the ones they deliberately
-did not — the latter derived from Phase 0, never invented.
+**Purpose.** Cover the named dimensions, plus the ones derived from Phase 0, never invented.
 
 ### 4a. Micro-animation and interaction motion
 

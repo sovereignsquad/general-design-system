@@ -8,11 +8,9 @@
  *
  * ## A new lane, not a rename of class-usa
  *
- * The handoff spec's own "Decisions taken" section instructs re-basing `class-usa` into this
- * brand and renaming the lane. That instruction is overruled by owner decision (2026-08-31):
- * `class-usa` remains a supported lane, unchanged — its colours, Playfair Display typography, and
- * every token stay exactly as shipped. Linen registers as an independent preset instead,
- * following the same pattern as {@link padelAfricaThemePreset}.
+ * `class-usa` remains a supported lane, unchanged: its colours, Playfair Display typography and
+ * tokens stay as shipped. Linen is an independent preset, registered like
+ * {@link padelAfricaThemePreset}.
  *
  * ## Why the ramps are copied verbatim, not regenerated
  *
@@ -34,7 +32,7 @@
  *
  * Playground Peach (`#CA8570`) is an *outline-only* accent throughout the source material — it
  * never appears as a fill behind white or navy text, and never as running body text. Measured
- * this session: white text on peach is 2.96:1 (fails even the 3:1 large-text floor); peach text
+ * contrast: white text on peach is 2.96:1 (fails even the 3:1 large-text floor); peach text
  * on the Warm Cream canvas is 2.77:1 (fails the 3:1 non-text floor a functional accent needs).
  * Peach-deep (`#C9684A`, the handoff's own "stronger peach text" shade) clears 3.53:1 on cream and
  * carries the functional accent role instead — see {@link YOUR_FIELD_ROLES.accentText}. Neither

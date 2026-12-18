@@ -1,7 +1,6 @@
 // issue 564 — every image the site renders comes from the generated-imagery system.
 //
-// The owner's requirement is "all images visible on the page created by our thumbnail system,
-// no exceptions". A hosted photo breaks three properties the rest of the system guarantees at
+// Every image on the site comes from the thumbnail system, with no exceptions. A hosted photo breaks three properties the rest of the system guarantees at
 // once: it needs the network, it does not follow the theme, and it is not deterministic — so a
 // page that renders one is a page whose appearance GDS does not control.
 //
