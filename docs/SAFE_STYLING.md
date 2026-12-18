@@ -50,7 +50,7 @@ The helpers do not perform I/O, do not retry, do not use timers, and do not add 
 Supported groups, one per field of `GdsSafeStyleProps` in `packages/gds-core/src/SafeStyles.tsx`. The type is authoritative; TypeScript rejects any other value.
 
 - `background`: `canvas`, `surface`, `subtle`, `accent`, `danger`, `success`, `warning`, `info`, `transparent`
-- `border`: `none`, `default`, `subtle`, `accent`, `danger`, `success`, `focus`
+- `border`: `none`, `default`, `subtle`, `accent`, `danger`, `success`, `focus` (`focus` paints the canonical focus role: `--gds-focus-ring-color` with the ring's width, style and offset)
 - `radius`: `none`, `sm`, `md`, `lg`, `xl`, `round`
 - `shadow`: `none`, `subtle`, `raised`
 - `overflow`: `visible`, `clip`, `scroll-x`, `scroll-y`, `auto`, `contained`
@@ -58,7 +58,7 @@ Supported groups, one per field of `GdsSafeStyleProps` in `packages/gds-core/src
 - `aspectRatio`: `square`, `video`, `photo`, `wide`, `portrait`
 - `inset`: a `GdsLayoutToken` spacing step (see [Spacing, size and type steps by prop](#spacing-size-and-type-steps-by-prop))
 - `visibility`: `visible`, `hidden`, `screen-reader-only`, including responsive breakpoint objects
-- `focusRing`: `default`, `inset`
+- `focusRing`: `default`, `inset` (`inset` sets the outline offset to minus `--gds-focus-ring-width`)
 - `forcedColors`: `auto` (default), `preserve`
 
 ## Helpers

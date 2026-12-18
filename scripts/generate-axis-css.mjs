@@ -1,8 +1,8 @@
 // Default axis tokens for lanes without a preset runtime (gdsTheme, gdsDarkPublicTheme,
 // createPublicBrandTheme): the styles.css `:root` block between the gds:axis-defaults markers,
 // written from the built package's resolveGdsAxisTokens(undefined) (the GDS_DEFAULT_* axes).
-// `--gds-focus-ring` is added from the `default` preset's emitted light/dark values, because the
-// reaction axis's `--gds-focus-ring-color` resolves through it.
+// `--gds-focus-ring` is added from the `default` preset's emitted light/dark values, so a theme that
+// points the focus ring's colorRole at `focus-ring` resolves without a preset runtime.
 // Accent shade tokens (--gds-accent-<name>-<shade>) and their glyph colours (-<shade>-on) are
 // written as light-dark() pairs, the dark shade lifted to stand off the dark surface.
 // A second block (gds:badge-defaults) declares the `default` preset's badge roles, each a

@@ -17,6 +17,21 @@ function declarationsIn(css: string): Record<string, string> {
   return Object.fromEntries([...css.matchAll(/(--gds-[\w-]+)\s*:\s*([^;]+);/g)].map((match) => [match[1], match[2].trim()]));
 }
 
+/** Removes every `@media (forced-colors: active) { … }` block, matching nested braces. */
+function withoutForcedColors(css: string): string {
+  let out = css;
+  for (let at = out.indexOf('@media (forced-colors: active)'); at !== -1; at = out.indexOf('@media (forced-colors: active)')) {
+    let depth = 0;
+    let end = out.indexOf('{', at);
+    for (; end < out.length; end += 1) {
+      if (out[end] === '{') depth += 1;
+      else if (out[end] === '}' && (depth -= 1) === 0) break;
+    }
+    out = out.slice(0, at) + out.slice(end + 1);
+  }
+  return out;
+}
+
 const block = stylesCss.slice(stylesCss.indexOf(START), stylesCss.indexOf(END));
 const declared = declarationsIn(block);
 const axisDefaults = resolveGdsAxisTokens(undefined);
@@ -42,15 +57,16 @@ describe('default axis tokens in styles.css (#765)', () => {
     for (const name of paired) expect(name).toMatch(/^--gds-accent-[a-z]+-(base|deep|deeper|deepest)(-on)?$/);
   });
 
-  it('uses the default preset focus ring, which --gds-focus-ring-color resolves through', () => {
-    expect(axisDefaults['--gds-focus-ring-color']).toBe('var(--gds-focus-ring)');
+  it('resolves the canonical focus role to --gds-vibe-focus, and declares the accent --gds-focus-ring role (#769)', () => {
+    expect(axisDefaults['--gds-focus-ring-color']).toBe('var(--gds-vibe-focus)');
+    expect(declared['--gds-focus-ring-color']).toBe('var(--gds-vibe-focus)');
     const light = getGdsVibeThemeCssVariables('default', 'light')['--gds-focus-ring'];
     const dark = getGdsVibeThemeCssVariables('default', 'dark')['--gds-focus-ring'];
     expect(declared['--gds-focus-ring']).toBe(`light-dark(${light}, ${dark})`);
   });
 
-  it('declares no axis key a second time outside the generated block', () => {
-    const outside = declarationsIn(stylesCss.replace(block, ''));
+  it('declares no axis key a second time outside the generated block, except the forced-colours mapping', () => {
+    const outside = declarationsIn(withoutForcedColors(stylesCss.replace(block, '')));
     for (const name of Object.keys(axisDefaults)) {
       expect(outside[name], name).toBeUndefined();
     }

@@ -512,6 +512,9 @@ export function deriveVibeSemanticCssVariables(vibe: GdsVibeTheme): Record<strin
   // Brand primary and state info are controls and status fills, not text: the body text
   // colour would read as text, so both take the preset's readable grey.
   const grey = deriveGdsReadableGrey(vibe.mutedLight, bgCardLight, bgCardDark);
+  // The accent focus role clears the 3:1 non-text minimum on the card as well as the page.
+  const focusRingLight = ensureContrast(accentAction, bgCardLight, 3, false, vibe.canvasLight);
+  const focusRingDark = ensureContrast(accentDark, bgCardDark, 3, true, vibe.canvasDark);
   const navInactiveOnInverse = toRgba(vibe.textDark, 0.72);
 
   const badgeInfoLight = mixCssColors(vibe.canvasLight, vibe.textLight, 0.92, vibe.canvasLight);
@@ -592,8 +595,8 @@ export function deriveVibeSemanticCssVariables(vibe: GdsVibeTheme): Record<strin
     '--gds-bg-info-tag-dark': badgeInfoDark,
     '--gds-brand-accent-tint': badgeUrgencyBgLight,
     '--gds-brand-accent-tint-dark': badgeUrgencyBgDark,
-    '--gds-focus-ring': accentAction,
-    '--gds-focus-ring-dark': accentDark,
+    '--gds-focus-ring': focusRingLight,
+    '--gds-focus-ring-dark': focusRingDark,
     '--gds-control-disabledBg': controlDisabledBgLight,
     '--gds-control-disabledBg-dark': controlDisabledBgDark,
     '--gds-control-disabledText': vibe.mutedLight,

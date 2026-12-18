@@ -60,6 +60,7 @@ Never add a second provider or a second Mantine `MantineProvider`. `GdsProvider`
 - Every interactive surface designs loading / empty / error / disabled / success states — use `StateBlock`, `EmptyState`, and the `loading`/`error` props components expose.
 - Access-gated content uses `GdsAccessGate` with `protectedContentPolicy="never-render-while-locked"` so private/paid content is never mounted while locked.
 - Accessibility (visible focus, AA contrast, semantic labels, focus traps) and responsive/localized layout are acceptance criteria, not cleanup.
+- The focus colour is `--gds-focus-ring-color` (with `--gds-focus-ring-width`, `-offset`, `-style`). Read those tokens for any custom focus indicator.
 - One element that must keep its own explicit styling under a theme preset (a brand-coloured `Paper`, an outline `Button`, a `Popover.Dropdown`, an `AppShell` navbar) carries `data-gds-fixed-tone` — never a `!important` counter-rule against the preset stylesheet. Element-level, not inherited; see THEME_GOVERNANCE.md "Opting one element out of the preset repaint".
 
 <!-- gds:page-templates:start -->

@@ -1393,12 +1393,16 @@ const PRESSED_REACTION_VALUES: Record<GdsReactionIntensity, { lift: string; scal
   pronounced: { lift: '0', scale: '0.95' },
 };
 
-/** The default focus ring: 2px is the floor, not a preference. */
+/**
+ * The default focus ring: 2px is the floor, not a preference. `--gds-focus-ring-color` is the
+ * canonical focus role; by default it resolves to `--gds-vibe-focus`. A theme may point
+ * `colorRole` at another role, such as `focus-ring` (the accent action colour).
+ */
 export const GDS_DEFAULT_FOCUS_RING: GdsFocusRingSpec = {
   width: '2px',
   offset: '2px',
   style: 'solid',
-  colorRole: 'focus-ring',
+  colorRole: 'vibe-focus',
 };
 
 /** The default reaction axis, matching what components render today. */

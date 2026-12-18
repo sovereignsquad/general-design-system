@@ -2,8 +2,10 @@
 // data-gds-theme-preset client-side.
 //
 // Fixture: plain HTML linking only the published stylesheet, no data-gds-theme-preset, no JS.
-// Tabs through a native a/button/input and the two Mantine classes in the coverage contract
-// (.mantine-NavLink-root, .mantine-Tabs-tab), asserting each computes the governed 2px solid outline.
+// Tabs through a native a/button/input, the two Mantine classes in the coverage contract
+// (.mantine-NavLink-root, .mantine-Tabs-tab) and a guided-tour button. Each must compute the width,
+// offset and style of GDS_DEFAULT_FOCUS_RING, in the colour `var(--gds-focus-ring-color)` resolves
+// to, which with no preset is the body text colour (`--gds-vibe-focus` -> `--gds-vibe-text`).
 //
 // Keyboard focus via CDP Input events, not element.focus() — :focus-visible only matches keyboard interaction.
 
@@ -18,6 +20,11 @@ import {
 } from './lib/browser-runtime.mjs';
 
 const ROOT = process.cwd();
+const { GDS_DEFAULT_FOCUS_RING } = await import(join(ROOT, 'packages/gds-theme/dist/index.mjs'));
+if (!GDS_DEFAULT_FOCUS_RING) {
+  console.error('GDS_DEFAULT_FOCUS_RING is not exported by the built gds-theme — refusing to pass vacuously.');
+  process.exit(1);
+}
 const stylesheet = join(ROOT, 'packages/gds-theme/styles.css');
 
 const FIXTURE = `<!doctype html>
@@ -29,10 +36,11 @@ const FIXTURE = `<!doctype html>
   <input id="plain-input" value="input">
   <a id="navlink" class="mantine-NavLink-root" href="#y">nav link</a>
   <button id="tab" class="mantine-Tabs-tab">tab</button>
+  <button id="tour" class="gds-tour-btn">tour</button>
 </body>
 </html>`;
 
-const EXPECTED_IDS = ['plain-a', 'plain-button', 'plain-input', 'navlink', 'tab'];
+const EXPECTED_IDS = ['plain-a', 'plain-button', 'plain-input', 'navlink', 'tab', 'tour'];
 
 const dir = mkdtempSync(join(tmpdir(), 'gds-focus-fixture-'));
 const fixturePath = join(dir, 'fixture.html');
@@ -63,14 +71,26 @@ try {
     const state = await evaluate(client, `(() => {
       const el = document.activeElement;
       const cs = getComputedStyle(el);
-      return { id: el.id, width: cs.outlineWidth, style: cs.outlineStyle, color: cs.outlineColor, offset: cs.outlineOffset };
+      const resolve = (value) => {
+        const probe = document.createElement('span');
+        probe.style.color = value;
+        document.body.appendChild(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+      };
+      return { id: el.id, width: cs.outlineWidth, style: cs.outlineStyle, color: cs.outlineColor, offset: cs.outlineOffset, ring: resolve('var(--gds-focus-ring-color)'), text: resolve('var(--gds-vibe-text)') };
     })()`);
     seen.push(state.id);
-    if (state.style !== 'solid' || state.width !== '2px') {
-      failures.push(`#${state.id}: computed outline is ${state.width} ${state.style} — the governed 2px solid ring is not applying pre-hydration.`);
+    const { width, offset, style } = GDS_DEFAULT_FOCUS_RING;
+    if (state.style !== style || state.width !== width) {
+      failures.push(`#${state.id}: computed outline is ${state.width} ${state.style}; the default ring is ${width} ${style}.`);
     }
-    if (state.offset !== '2px') {
-      failures.push(`#${state.id}: outline-offset is ${state.offset}, expected 2px.`);
+    if (state.offset !== offset) {
+      failures.push(`#${state.id}: outline-offset is ${state.offset}, expected ${offset}.`);
+    }
+    if (state.color !== state.ring || state.ring !== state.text) {
+      failures.push(`#${state.id}: outline colour ${state.color}, focus role ${state.ring}, body text ${state.text}; all three must match before hydration.`);
     }
   }
 
@@ -92,7 +112,7 @@ if (failures.length > 0) {
 
 console.log(
   `Pre-hydration focus-ring verification passed: ${EXPECTED_IDS.length} elements `
-  + '(native a/button/input + NavLink/Tabs.Tab classes) all carry the governed 2px solid ring '
-  + 'with no theme attribute and no JS.',
+  + `(native a/button/input, NavLink/Tabs.Tab classes and a tour button) all carry the default `
+  + `${GDS_DEFAULT_FOCUS_RING.width} ${GDS_DEFAULT_FOCUS_RING.style} ring in the canonical focus role with no theme attribute and no JS.`,
 );
 process.exit(0);

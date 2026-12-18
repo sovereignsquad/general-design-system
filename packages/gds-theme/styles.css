@@ -362,7 +362,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-focus-ring-width: 2px;
   --gds-focus-ring-offset: 2px;
   --gds-focus-ring-style: solid;
-  --gds-focus-ring-color: var(--gds-focus-ring);
+  --gds-focus-ring-color: var(--gds-vibe-focus);
   --gds-transition-scope: color, background, border, shadow, transform;
   --gds-reaction-hover: standard;
   --gds-reaction-hover-lift: -2px;
@@ -1159,8 +1159,8 @@ html[data-gds-theme-preset] .mantine-Textarea-input:where(:not([data-gds-fixed-t
 html[data-gds-theme-preset] .mantine-Input-input:focus:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-NativeSelect-input:focus:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Textarea-input:focus:where(:not([data-gds-fixed-tone])) {
-  border-color: var(--gds-vibe-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gds-vibe-focus) 24%, transparent);
+  border-color: var(--gds-focus-ring-color);
+  box-shadow: 0 0 0 calc(var(--gds-focus-ring-width) * 1.5) color-mix(in srgb, var(--gds-focus-ring-color) 24%, transparent);
 }
 
 /*
@@ -1254,8 +1254,8 @@ textarea:focus-visible,
 .mantine-NavLink-root:focus-visible,
 .mantine-Tabs-tab:focus,
 .mantine-Tabs-tab:focus-visible {
-  outline: 2px solid var(--gds-vibe-focus) !important;
-  outline-offset: 2px !important;
+  outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color) !important;
+  outline-offset: var(--gds-focus-ring-offset) !important;
 }
 
 /* A link inside running text is underlined at rest, so it is told apart from the sentence
@@ -1766,6 +1766,7 @@ html[data-gds-theme-preset] [data-gds-local-contrast] .mantine-Badge-root:where(
     --gds-vibe-text: CanvasText !important;
     --gds-vibe-muted: GrayText !important;
     --gds-vibe-focus: Highlight !important;
+    --gds-focus-ring-color: Highlight !important;
     --gds-vibe-link: LinkText !important;
     --gds-vibe-control: ButtonFace !important;
     --gds-vibe-control-text: ButtonText !important;
@@ -1820,8 +1821,8 @@ html[data-gds-theme-preset] [data-gds-local-contrast] .mantine-Badge-root:where(
   .mantine-Tabs-tab:focus-visible {
     outline-color: Highlight !important;
     outline-style: solid !important;
-    outline-width: 2px !important;
-    outline-offset: 2px !important;
+    outline-width: var(--gds-focus-ring-width) !important;
+    outline-offset: var(--gds-focus-ring-offset) !important;
   }
 
   html[data-gds-theme-preset] .mantine-AppShell-header,
@@ -2366,8 +2367,8 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   color: var(--gds-text-body, var(--mantine-color-text, #111827));
 }
 .gds-tour-btn:focus-visible {
-  outline: 2px solid var(--gds-focus-ring, var(--mantine-primary-color-filled, #1d4ed8));
-  outline-offset: 2px;
+  outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color);
+  outline-offset: var(--gds-focus-ring-offset);
 }
 .gds-tour-btn--ghost {
   color: var(--gds-text-meta, var(--mantine-color-dimmed, #64748b));
@@ -2479,8 +2480,8 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   border-color: var(--mantine-primary-color-filled, #1d4ed8);
 }
 .gds-tour-launch:focus-visible {
-  outline: 2px solid var(--gds-focus-ring, var(--mantine-primary-color-filled, #1d4ed8));
-  outline-offset: 2px;
+  outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color);
+  outline-offset: var(--gds-focus-ring-offset);
 }
 
 /*

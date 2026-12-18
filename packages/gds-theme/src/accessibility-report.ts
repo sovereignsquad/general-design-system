@@ -2,6 +2,23 @@ import type { GdsThemePresetId } from './theme-presets';
 import { getGdsVibeThemes, getGdsVibeThemeCssVariables, type GdsVibeTheme } from './vibe-themes';
 import { contrastRatio, mixCssColors } from './color-math';
 
+/**
+ * Follows a `var(--name[, fallback])` chain through a resolved token map to a concrete value.
+ * Returns `undefined` when a link is missing with no fallback, or when the chain loops.
+ */
+export function resolveGdsCssVariable(vars: Record<string, string>, name: string): string | undefined {
+  const seen = new Set([name]);
+  let value: string | undefined = vars[name];
+  while (value !== undefined) {
+    const reference = /^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$/.exec(value.trim());
+    if (!reference) return value;
+    if (seen.has(reference[1])) return undefined;
+    seen.add(reference[1]);
+    value = vars[reference[1]] ?? reference[2];
+  }
+  return undefined;
+}
+
 /** Color scheme a contrast check is evaluated in. */
 export type GdsContrastMode = 'light' | 'dark';
 /** UI text or focus-indicator role whose foreground/background pair is contrast-checked. */
@@ -205,6 +222,10 @@ const SEMANTIC_CONTRAST_PAIRS: { role: string; foreground: string; background: s
   { role: 'semantic text on support', foreground: '--gds-text-on-support', background: '--gds-support' },
   { role: 'semantic inactive nav on inverse', foreground: '--gds-nav-inactiveOnInverse', background: '--gds-bg-inverse' },
   { role: 'semantic focus ring on page', foreground: '--gds-focus-ring', background: '--gds-bg-page', minimumRatio: MINIMUM_NON_TEXT_RATIO },
+  { role: 'semantic focus ring on card', foreground: '--gds-focus-ring', background: '--gds-bg-card', minimumRatio: MINIMUM_NON_TEXT_RATIO },
+  // The canonical focus role, followed through its var() chain to the colour that renders.
+  { role: 'focus ring on page', foreground: '--gds-focus-ring-color', background: '--gds-bg-page', minimumRatio: MINIMUM_NON_TEXT_RATIO },
+  { role: 'focus ring on card', foreground: '--gds-focus-ring-color', background: '--gds-bg-card', minimumRatio: MINIMUM_NON_TEXT_RATIO },
 ];
 
 export function createGdsThemeAccessibilityReport(): GdsThemeAccessibilityReport {
@@ -236,8 +257,8 @@ export function createGdsThemeAccessibilityReport(): GdsThemeAccessibilityReport
       // they were derived from.
       const resolved = getGdsVibeThemeCssVariables(vibe.id, mode);
       for (const pair of SEMANTIC_CONTRAST_PAIRS) {
-        const foreground = resolved[pair.foreground];
-        const background = resolved[pair.background];
+        const foreground = resolveGdsCssVariable(resolved, pair.foreground);
+        const background = resolveGdsCssVariable(resolved, pair.background);
         // A missing role means the pair this gate claims to cover isn't covered at all.
         if (!foreground || !background) {
           findings.push({

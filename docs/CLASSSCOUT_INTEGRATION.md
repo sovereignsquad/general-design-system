@@ -59,7 +59,7 @@ const { mantineTheme, cssVariables, tokenGraph } = createBrandTheme('class-usa',
 // Pass to GdsProvider: <GdsProvider theme={mantineTheme}>
 ```
 
-The theme emits semantic variables including `--gds-brand-primary`, `--gds-brand-primary-pressed`, `--gds-brand-accent`, `--gds-brand-accent-action`, `--gds-support`, `--gds-bg-canvas`, `--gds-bg-card`, `--gds-border-card`, `--gds-text-body`, `--gds-text-meta`, `--gds-price`, `--gds-star`, `--gds-state-*`, `--gds-badge-*`, and `--gds-focus-ring`. The accent token remains the locked brand accent; filled accent actions use `--gds-brand-accent-action` for AA contrast.
+The theme emits semantic variables including `--gds-brand-primary`, `--gds-brand-primary-pressed`, `--gds-brand-accent`, `--gds-brand-accent-action`, `--gds-support`, `--gds-bg-canvas`, `--gds-bg-card`, `--gds-border-card`, `--gds-text-body`, `--gds-text-meta`, `--gds-price`, `--gds-star`, `--gds-state-*`, `--gds-badge-*`, and `--gds-focus-ring`. For focus indicators, read the canonical focus role `--gds-focus-ring-color` (with `--gds-focus-ring-width`, `-offset` and `-style`), not `--gds-focus-ring`. The accent token remains the locked brand accent; filled accent actions use `--gds-brand-accent-action` for AA contrast.
 
 To override the locked ramps, pass 10-step tuples under `colorRamps`. The composer validates ramp length, hex format, token graph shape, and AA text/surface contrast.
 

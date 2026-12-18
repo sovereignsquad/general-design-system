@@ -26,6 +26,15 @@ No provider or shell paints these page roles onto the page: neither `GdsProvider
 
 The [Amanoba appendix in `THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md#appendix-amanoba-dark-shell--yellow-cta) is the worked example of a dark-only product measuring brand text against these values.
 
+### Focus role (#769)
+
+`--gds-focus-ring-color`, with `--gds-focus-ring-width`, `--gds-focus-ring-offset` and `--gds-focus-ring-style`, is the canonical focus role. Every GDS focus indicator renders it: the global keyboard ring, the preset input focus border and halo, the guided-tour buttons, the `GdsDataTable` focused cell, the `GdsMap` selected marker and the safe-style `focus` border. A consumer that styles its own focus indicator reads these four tokens.
+
+- The tokens come from the reaction axis (`axes.reaction.focusRing`). By default `colorRole` is `vibe-focus`, so `--gds-focus-ring-color` is `var(--gds-vibe-focus)`, the body text colour. A theme can point `colorRole` at another role; `focus-ring` selects `--gds-focus-ring`, the accent action colour.
+- `styles.css` declares the defaults at `:root` (the `gds:axis-defaults` block, generated from `GDS_DEFAULT_FOCUS_RING`), so the ring exists before hydration and with no preset.
+- The contrast report holds the resolved role, and the accent `--gds-focus-ring`, to 3:1 on `--gds-bg-page` and `--gds-bg-card` for every preset in both schemes. The accessibility floor fails a role that resolves to `transparent` or to a token that does not exist.
+- Under forced colours the role maps to `Highlight`.
+
 ### The default layer follows the CSS `color-scheme` property
 
 The values above are `light-dark()` declarations. `light-dark()` resolves against the CSS `color-scheme` of the element that reads the variable, and Mantine binds `color-scheme` on `:root` to `data-mantine-color-scheme`, which `GdsProvider` writes. A consumer `color-scheme` declaration therefore flips every `light-dark()` value inside its scope regardless of the provider's scheme, while Mantine's own `--mantine-color-*` variables keep following the attribute; the page renders half in each scheme. GDS declares no `color-scheme` of its own, and consumers declare none: use the [`THEME_GOVERNANCE.md`, Colour scheme](../THEME_GOVERNANCE.md#colour-scheme) recipes for the scheme a product needs.

@@ -5,7 +5,7 @@
 // Does not reimplement contrast. `createGdsThemeAccessibilityReport()` already scores colour
 // pairs across every preset and scheme; the floor calls it and adopts its findings.
 
-import { createGdsThemeAccessibilityReport } from './accessibility-report';
+import { createGdsThemeAccessibilityReport, resolveGdsCssVariable } from './accessibility-report';
 import { contrastRatio, deltaE76 } from './color-math';
 import { evaluateGdsChartContrast, GDS_CHART_SERIES_COUNT } from './chart-tokens';
 import {
@@ -107,15 +107,18 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     id: 'focus-ring-is-not-removed',
     axis: 'reaction',
     wcag: '2.4.7 Focus Visible (AA)',
-    rationale: 'A theme must not be able to erase focus indication by setting the ring to none or transparent.',
+    rationale: 'A theme must not be able to erase focus indication by setting the ring to none or transparent, directly or through a var() reference, or by pointing it at a role that does not exist. `--gds-focus-ring-color`, with `--gds-focus-ring-width`, `-offset` and `-style`, is the canonical focus role that every GDS focus indicator renders; its colour is held to 3:1 on the page and on the card by the contrast report.',
     evaluate(ctx) {
       const style = String(ctx.tokens['--gds-focus-ring-style'] ?? '').trim();
-      const colour = String(ctx.tokens['--gds-focus-ring-color'] ?? '').trim();
+      const declared = String(ctx.tokens['--gds-focus-ring-color'] ?? '').trim();
+      const colour = declared ? resolveGdsCssVariable(ctx.tokens, '--gds-focus-ring-color') : undefined;
       const out: GdsFloorViolation[] = [];
       if (style === 'none' || style === 'hidden') {
         out.push(violation(ctx, this, style, 'solid | dashed | double', 'Set `axes.reaction.focusRing.style` to a visible style.'));
       }
-      if (/transparent/i.test(colour)) {
+      if (declared && colour === undefined) {
+        out.push(violation(ctx, this, `${declared} (unresolved)`, 'a colour role that exists', 'Point `axes.reaction.focusRing.colorRole` at a semantic role the theme emits.'));
+      } else if (colour !== undefined && /transparent/i.test(colour)) {
         out.push(violation(ctx, this, colour, 'a visible colour role', 'Point `axes.reaction.focusRing.colorRole` at a visible semantic role.'));
       }
       return out;

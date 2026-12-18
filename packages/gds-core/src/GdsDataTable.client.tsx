@@ -497,7 +497,7 @@ export function GdsDataTable<T extends Record<string, unknown>>({
                     tabIndex={focusedCell?.rowIndex === rowIndex && focusedCell.columnIndex === 0 ? 0 : -1}
                     aria-colindex={1}
                     onFocus={() => setFocusedCell({ rowIndex, columnIndex: 0 })}
-                    style={focusedCell?.rowIndex === rowIndex && focusedCell.columnIndex === 0 ? { outline: '2px solid var(--mantine-color-blue-5)', outlineOffset: '-2px' } : undefined}
+                    style={focusedCell?.rowIndex === rowIndex && focusedCell.columnIndex === 0 ? { outline: 'var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color)', outlineOffset: 'calc(-1 * var(--gds-focus-ring-width))' } : undefined}
                   >
                     <Checkbox aria-label={`Select row ${id}`} checked={table.selectedRowIds.includes(id)} onChange={() => table.toggleRow(id)} tabIndex={-1} />
                   </Table.Td>
@@ -516,7 +516,7 @@ export function GdsDataTable<T extends Record<string, unknown>>({
                         tabIndex={isCellFocused ? 0 : -1}
                         aria-colindex={gridColumnIndex + 1}
                         onFocus={() => setFocusedCell({ rowIndex, columnIndex: gridColumnIndex })}
-                        style={isCellFocused ? { outline: '2px solid var(--mantine-color-blue-5)', outlineOffset: '-2px' } : undefined}
+                        style={isCellFocused ? { outline: 'var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color)', outlineOffset: 'calc(-1 * var(--gds-focus-ring-width))' } : undefined}
                       >
                         {column.render ? column.render(row) : String(getCellValue(row, column) ?? '')}
                       </Table.Td>

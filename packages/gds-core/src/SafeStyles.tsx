@@ -111,7 +111,7 @@ const borderMap: Record<GdsBorderRole, CSSProperties> = {
   accent: { border: '1px solid var(--mantine-primary-color-filled)' },
   danger: { border: '1px solid var(--mantine-color-red-6)' },
   success: { border: '1px solid var(--mantine-color-green-6)' },
-  focus: { border: '1px solid var(--mantine-primary-color-filled)', outline: '2px solid var(--mantine-primary-color-filled)', outlineOffset: 2 },
+  focus: { border: '1px solid var(--gds-focus-ring-color)', outline: 'var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color)', outlineOffset: 'var(--gds-focus-ring-offset)' },
 };
 
 const radiusMap: Record<GdsRadiusToken, CSSProperties['borderRadius']> = {
@@ -269,7 +269,7 @@ export function gdsStyle(props: GdsSafeStyleProps = {}): Omit<GdsStyleContract, 
   }
 
   if (focusRing === 'inset') {
-    style.outlineOffset = -2;
+    style.outlineOffset = 'calc(-1 * var(--gds-focus-ring-width))';
   }
 
   return {
