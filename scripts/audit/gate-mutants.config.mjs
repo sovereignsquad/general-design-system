@@ -670,6 +670,19 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:architecture-doc',
+    mutants: [
+      {
+        id: 'architecture-doc-detects-dropped-entry-point',
+        claim: 'Detects a package entry point missing from the generated architecture table',
+        file: 'scripts/generate-architecture-doc.mjs',
+        find: "      entries: Object.keys(manifest.exports ?? { '.': true }),",
+        replace: "      entries: Object.keys(manifest.exports ?? { '.': true }).slice(1),",
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:ai-reserved-usage',
     script: null,
     mutants: [

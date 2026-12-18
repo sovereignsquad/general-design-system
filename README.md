@@ -111,6 +111,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 - **GDS 3.0.0 Implementation Plan**: [GDS_3_0_IMPLEMENTATION_PLAN.md](GDS_3_0_IMPLEMENTATION_PLAN.md) — The next major-release plan for the adoption platform, reference site, feature intake, compliance, and release process.
 - **Governance & Migration**: [GOVERNANCE_AND_ADOPTION.md](GOVERNANCE_AND_ADOPTION.md) — Strict rules on how projects must adopt the system, review PRs, and deprecate old code.
 - **Adoption & Migration Playbook**: [ADOPTION_AND_MIGRATION_PLAYBOOK.md](ADOPTION_AND_MIGRATION_PLAYBOOK.md) — The canonical step-by-step path from local mirrors or legacy UI systems to direct `@sovereignsquad/gds` or granular `@sovereignsquad/gds-*` package consumption.
+- **Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the packages, their entry points and dependencies, and the theme preset model, with the package and preset tables generated from the manifests and the preset registry.
 - **Compatibility & Releases**: [COMPATIBILITY_AND_RELEASES.md](COMPATIBILITY_AND_RELEASES.md) — Supported Mantine/React/Next ranges and browsers, subpath exports, version alignment, the versioning and deprecation policy, support, and upgrade expectations.
 - **Documentation Versioning**: [docs/DOCUMENTATION_VERSIONING.md](docs/DOCUMENTATION_VERSIONING.md) — How to read docs for a specific version: current major on `main`/the live site, and every released version (including the previous major `2.x` at `gds-v2.6.5`) immutably addressable at its `gds-v*` release tag, plus the support policy.
 - **Case Study — ClassScout**: [docs/CASE_STUDY_CLASSSCOUT.md](docs/CASE_STUDY_CLASSSCOUT.md) — How a real consumer integration's 10 blocking gaps became 10 governed, reusable GDS components instead of app-local one-offs.
@@ -341,6 +342,8 @@ Required repository behavior:
   - CI note: if `gh`/the API is unavailable, the audit emits a warning and continues unless `GDS_BOARD_AUDIT_STRICT=1` is set
 - `npm run audit:board:strict` — runs the same issue-board audit in fail-hard mode for local release sign-off and board normalization work
 - `npm run audit:dependencies` — enforces zero production dependency advisories and verifies any dev/reference-tooling advisories are explicitly documented in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
+- `npm run verify:doc-counts` — fails when a governed document states a component, preset, token or package count that differs from its source, or states one outside a `gds:count` marker
+- `npm run verify:architecture-doc` — fails when the package and preset tables in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) differ from the package manifests and the preset registry
 - `npm run verify:mantine` — packs the packages and validates a clean consumer install smoke for every matrix in `MANTINE_CONSUMER_MATRICES` (`scripts/lib/tested-versions.mjs`)
 - `npm run publish:dry-run` — validates the authenticated package publish sequence without uploading artifacts
 - `npm run publish:npm` — publishes the <!-- gds:count:packages-word -->seven<!-- /gds:count --> public GDS packages from an authenticated npm environment
