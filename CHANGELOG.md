@@ -10,6 +10,8 @@ All notable policy changes to the General Design System are recorded here.
 
 Comments and documents state rules as rules: owner/session narration is removed from source comments, older CHANGELOG entries (and the release notes generated from them), `docs/DEEP_AUDIT_PLAN.md`, `docs/SITE_ARCHITECTURE.md`, `HOUSEKEEPING_2026_07.md` and `DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md`.
 
+README keeps the table of translation sources and links the rest: how each source is generated, how to fix a wrong translation and the gates now live in `docs/I18N_RUNTIME.md`, "Where translations come from".
+
 ### Panel and card tints show on every preset (#1102)
 
 On most presets (harbor, ochre, high-contrast, sunset, oceanic, forest, ruby, amber, neon-night, skyline, aurora, coral, mint, orchid, royal and others), the theme painted `.gds-paper` and `.gds-card` with an `!important` background. That beat the inline tint of a `warning` or `critical` `SectionPanel`, a featured `EditorialCard` and an `AccentPanel`, so a warning panel looked like a default one.

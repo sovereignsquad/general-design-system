@@ -144,6 +144,105 @@ const { locale, setLocale } = useGdsLocalePreference({ supported: ['en', 'de', '
 return <GdsProvider locale={locale}>{/* … */}</GdsProvider>;
 ```
 
+## Where translations come from
+
+The three sources of visible strings (package messages, site phrase packs, structured page copy) are listed in README, "Where the language files are".
+
+### Fixing a wrong translation
+
+**Package messages** and **structured page copy** are ordinary source. Edit the value for the
+locale and commit — nothing rewrites a value that is already there.
+
+### Where the package messages come from
+
+A component's user-visible default is written once, at the call site, and the packs are derived
+from it:
+
+```tsx
+export function AsyncSurface({ emptyTitle: emptyTitleProp, … }) {
+  const { t } = useGdsTranslation();
+  const emptyTitle = emptyTitleProp ?? t('gds.asyncSurface.emptyTitle', 'No results');
+```
+
+`node scripts/generate-component-message-packs.mjs` reads every `t('id', 'English')` call in
+`packages/gds-core/src` and appends whatever is missing to all 12 packs, machine-translating the
+non-English ones. It **never overwrites an existing value**, so a corrected translation survives
+every later run — which is what makes "edit directly" safe.
+
+`npm run verify:i18n-message-parity` then holds three properties: the packs cover the same keys as
+each other, every `t()` id in the components exists in the packs, and each pack's English matches
+the fallback at its call site. The middle one is the load-bearing addition. A pack-vs-pack check
+passes happily when an id is missing from *all* twelve packs, and that component then renders its
+English fallback in every language, permanently and silently — four ids were in exactly that state
+when the check was added (`gds.navigation.openMobile` and three `gds.featureBand.*`).
+
+As with the site phrases, **the wording is machine translation and ships without a human review
+step.** A wrong translation is fixed at its source when it is reported. The same single-word
+limits below apply, and for the same reason.
+
+The reference site says so on every page. In every locale other than English, a
+`ReferenceLocaleNotice` states that the page is machine-translated and links to a new GitHub issue
+prefilled with the locale and the page.
+
+**Site phrase packs are regenerated**, so an edit there is overwritten on the next
+`npm run artifacts:refresh`. The generator keeps any existing non-empty value, with **three
+exceptions**:
+
+- **Short labels follow the package packs** (issue 996). A site phrase that is a short label
+  (capitalised, at most three words, no punctuation) and equals the English text of package
+  messages takes that locale's package value, as long as every message with that English text
+  agrees in the locale. To correct a wrong-sense short label on the site, correct it in
+  `packages/gds-core/src/locales/<locale>.ts` and run `npm run artifacts:refresh`; one edit fixes
+  the component and the site. Labels whose package messages disagree (zh `Back`: 上一步 in the
+  tour, 后退 elsewhere) keep their site value. `verify-site-phrase-translations.mjs` fails when a
+  site pack disagrees with the package value. Lower-case fragments the package composes with a
+  field name (`is required.`) are excluded, because their word order is the component's, not
+  the site's.
+- **Reviewed corrections** (issue 999). A site phrase with no package message whose machine
+  translation took the wrong sense ("Slug" as the animal, "Lists" as a slope) is corrected in
+  `scripts/site-phrase-corrections.mjs`. `verify-site-phrase-translations.mjs` fails when a site
+  pack does not carry a correction, or when a correction names a phrase the site no longer uses;
+  a unit test rejects a correction for a label a package message translates, which belongs in the
+  package pack instead.
+- **Untranslated values are retried**: a value identical to its English source is retried when
+  another locale translated the same phrase (issue 588), because that is the signature of a
+  missed translation. So a deliberate "this term stays in English" needs to be recorded, not
+  just typed.
+
+### Where the phrase packs come from
+
+`scripts/generate-site-phrase-translations.mjs` extracts every string literal from a fixed list
+of source files at the top of that script — the playground's pages plus the GDS files that own
+user-visible copy (theme presets, component defaults, the Theme Lab) — and translates each one.
+**If a string renders in English on a translated page, the usual cause is that its source file
+is not in that list.**
+
+A failed translation call never overwrites a committed translation. The endpoint is reachable
+over the network, so a rate-limited, sandboxed or offline run would otherwise write the English
+source over good copy — and the retry path targets exactly the values that already look
+English-ish, so a failed retry is what turns "looks like leakage" into leakage. The generator
+preserves what is committed, reports how many calls succeeded, and exits non-zero when more
+than 10% of them failed, because a run against a dead endpoint must not be mistaken for a
+refresh.
+
+Machine translation is the source and **there is no human review step**: a reported error is
+corrected in `scripts/site-phrase-corrections.mjs` (or the package pack, for a package message)
+and regenerated. Two known limits, both measured rather than assumed:
+
+- **Single words are unreliable**, because one word carries no context. Measured on Korean:
+  `Browse` → 먹다 ("to eat"), `About` → the preposition, `Adoption` → adopting a child. Ordinary
+  capitalised words are still included; bare lowercase tokens, acronyms and identifier shapes
+  (`GdsBadge`, `partner-discovery`) are deliberately excluded.
+- **API value names stay in English on purpose.** A contrast matrix listing `plum`, `outline` or
+  `deepest` is naming values a consumer types in code; translating them would make the page
+  disagree with the API.
+
+`npm run verify:i18n-leakage` fails when a pack ships English where a translation belongs, using
+peer evidence (another locale translated the same phrase) and the locale's script. A phrase no
+locale translated is still caught when it is prose, or, in a non-Latin-script locale, when it
+carries a lower-case English word. The phrase generator fails rather than write English for a
+phrase whose translation call failed with nothing committed to keep.
+
 ## Sorting
 
 Use locale-aware sorting for labels, menus, filters, and exported rows:
