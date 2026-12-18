@@ -1,11 +1,11 @@
 {
-  "consumed": 95,
+  "consumed": 94,
   "governed": 16,
   "delegated": 7,
   "dynamic": 1,
   "laneGoverned": 8,
-  "ungovernedCount": 71,
-  "budget": 71,
+  "ungovernedCount": 70,
+  "budget": 70,
   "rows": [
     {
       "variable": "--mantine-",
@@ -58,14 +58,6 @@
       "why": "GDS does not change gdsTheme.colors.blue.4 from Mantine's default",
       "files": [
         "packages/gds-core/src/AccentPanel.tsx"
-      ]
-    },
-    {
-      "variable": "--mantine-color-blue-5",
-      "classification": "ungoverned",
-      "why": "GDS does not change gdsTheme.colors.blue.5 from Mantine's default",
-      "files": [
-        "packages/gds-core/src/GdsDataTable.client.tsx"
       ]
     },
     {

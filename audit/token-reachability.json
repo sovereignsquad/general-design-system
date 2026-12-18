@@ -1,6 +1,6 @@
 {
   "declared": 654,
-  "referenced": 373,
+  "referenced": 374,
   "extensionPoints": 140,
   "pendingWireUp": 0,
   "unreachableCount": 0,
@@ -756,9 +756,9 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
-      "token": "--gds-focus-ring-style",
+      "token": "--gds-focus-ring",
       "classification": "extension-point",
-      "reason": "Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.",
+      "reason": "Selectable focus-ring colour role (#769). resolveGdsReactionTokens in packages/gds-theme/src/axes.ts emits --gds-focus-ring-color as var(--gds-${colorRole}), so a theme with axes.reaction.focusRing.colorRole \"focus-ring\" reads it; the contrast report and the accessibility floor hold it to 3:1 on --gds-bg-page and --gds-bg-card for every preset and scheme.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },

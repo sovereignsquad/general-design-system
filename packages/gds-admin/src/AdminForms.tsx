@@ -19,7 +19,7 @@ import type {
   TextInputProps,
 } from '@mantine/core';
 import { ActionBar, type ActionBarProps, FormField, StateBlock } from '@sovereignsquad/gds-core';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { AdminFormStateLabel } from './AdminFormStateLabel';
 import { FormSection } from './FormSection';
 
 /** Governed per-field lifecycle state; drives disabled/read-only derivation. */
@@ -396,7 +396,6 @@ export function AdminFormActions({
   tertiaryActions = [],
   status,
 }: AdminFormActionsProps) {
-  const { t } = useGdsTranslation();
   const primary = submitAction
     ? { ...submitAction, loading: submitting || submitAction.loading, disabled: disabled || submitAction.disabled }
     : undefined;
@@ -407,13 +406,7 @@ export function AdminFormActions({
     <Paper withBorder radius="xl" p="card-padding">
       <Group justify="space-between" gap="inline-gap" wrap="wrap">
         <Stack gap="text-gap-xtight">
-          <Text size="sm" fw={600}>
-            {submitting
-              ? t('gds.adminForm.saving', 'Saving')
-              : dirty
-                ? t('gds.adminForm.unsavedChanges', 'Unsaved changes')
-                : t('gds.adminForm.ready', 'Ready')}
-          </Text>
+          <AdminFormStateLabel submitting={submitting} dirty={dirty} />
           {status ? <Text size="xs" c="dimmed">{status}</Text> : null}
         </Stack>
         <ActionBar primary={primary} secondary={secondary} tertiary={tertiary} />

@@ -17,6 +17,7 @@ All notable policy changes to the General Design System are recorded here.
 - `--gds-focus-ring` (the accent action colour) is derived to clear 3:1 on the card as well as the page, so a theme can select it as the ring colour.
 - The contrast report scores the resolved canonical role and `--gds-focus-ring` on `--gds-bg-page` and `--gds-bg-card` at 3:1 for every preset and scheme, and the floor blocks on them. `focus-ring-is-not-removed` follows the `var()` chain and fails a role that resolves to `transparent` or does not exist.
 - Forced colours map the role to `Highlight`.
+- The `GdsDataTable` focused cell no longer reads `--mantine-color-blue-5`, so the ungoverned Mantine variable budget drops from 71 to 70.
 - The preset input focus border is `!important` at a specificity above every preset resting input border. Before, cosmic dark's `!important` resting border hid the focus border.
 - `verify:focus-ring-runtime` reads its expectations from `GDS_DEFAULT_FOCUS_RING` and checks the colour. It and the new `verify:focus-ring-preset-runtime` (every preset, light and dark, keyboard focus in a browser) run in `verify:release`, each with a mutant.
 
@@ -46,7 +47,7 @@ On most presets (harbor, ochre, high-contrast, sunset, oceanic, forest, ruby, am
 `AdminCrudForm` takes `onSubmit`. With it, the component renders a `<form>`, named by `title` or `ariaLabel`, and `actions.submitAction` becomes its `type="submit"` button, so Enter in a field submits and the browser's `required` / `type="url"` validation runs first. Before, it rendered no form element. A consumer moving a native form onto it (moldovancsaba/sso#191) lost Enter-to-submit and constraint validation.
 
 - `ActionBarAction` takes `type`, which defaults to `'button'`, so no other action button submits a surrounding form.
-- `AdminFormActions` reads its "Saving", "Unsaved changes" and "Ready" text from the message pack (`gds.adminForm.saving`, `gds.adminForm.unsavedChanges`, `gds.adminForm.ready`) in all 12 locales.
+- `AdminFormActions` reads its "Saving", "Unsaved changes" and "Ready" text from the message pack (`gds.adminForm.saving`, `gds.adminForm.unsavedChanges`, `gds.adminForm.ready`) in all 12 locales. The label renders from a `'use client'` module, so `AdminForms` still loads from `@sovereignsquad/gds-admin/server`.
 
 ### Preflight runs the fast checks first and reports where it is (#1061)
 

@@ -125,6 +125,7 @@ export const EXTENSION_POINTS = {
   '--gds-accent-grape-deepest-on': { reason: 'Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.', reviewBy: '2027-08-01' },
 
   // ── Motion and reaction axes ──
+  '--gds-focus-ring': { reason: 'Selectable focus-ring colour role (#769). resolveGdsReactionTokens in packages/gds-theme/src/axes.ts emits --gds-focus-ring-color as var(--gds-${colorRole}), so a theme with axes.reaction.focusRing.colorRole "focus-ring" reads it; the contrast report and the accessibility floor hold it to 3:1 on --gds-bg-page and --gds-bg-card for every preset and scheme.', reviewBy: '2027-08-01' },
   '--gds-focus-ring-width': { reason: 'Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.', reviewBy: '2027-08-01' },
   '--gds-focus-ring-offset': { reason: 'Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.', reviewBy: '2027-08-01' },
   '--gds-focus-ring-style': { reason: 'Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.', reviewBy: '2027-08-01' },

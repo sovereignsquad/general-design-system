@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "7b9e415714328f6cf56ecf7fbcee4c938e5cfdce",
+  "commit": "2b2e408a9edef5e9854b178bcf2f464fb7f92f59",
   "counts": {
     "token-published": 573,
     "token-declared": 484,
@@ -40630,7 +40630,7 @@
       "name": "AdminCrudFormProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "string"
     },
@@ -40640,7 +40640,7 @@
       "name": "AdminCrudFormProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "string"
     },
@@ -40650,7 +40650,7 @@
       "name": "AdminCrudFormProps.status",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "AdminFormStatusProps"
     },
@@ -40660,7 +40660,7 @@
       "name": "AdminCrudFormProps.actions",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "AdminFormActionsProps"
     },
@@ -40670,7 +40670,7 @@
       "name": "AdminCrudFormProps.children",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "ReactNode"
     },
@@ -40680,7 +40680,7 @@
       "name": "AdminCrudFormProps.onSubmit",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "(event: FormEvent<HTMLFormElement>) => void"
     },
@@ -40690,7 +40690,7 @@
       "name": "AdminCrudFormProps.ariaLabel",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 426
+        "line": 419
       },
       "type": "string"
     },
