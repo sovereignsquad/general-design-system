@@ -1156,10 +1156,11 @@ html[data-gds-theme-preset] .mantine-Textarea-input:where(:not([data-gds-fixed-t
   color: color-mix(in srgb, var(--gds-vibe-muted) 76%, transparent);
 }
 
-html[data-gds-theme-preset] .mantine-Input-input:focus:where(:not([data-gds-fixed-tone])),
-html[data-gds-theme-preset] .mantine-NativeSelect-input:focus:where(:not([data-gds-fixed-tone])),
-html[data-gds-theme-preset] .mantine-Textarea-input:focus:where(:not([data-gds-fixed-tone])) {
-  border-color: var(--gds-focus-ring-color);
+/* !important and the scheme attribute: preset resting borders (cosmic dark) are !important at the same specificity and must not hide focus. */
+html[data-gds-theme-preset][data-mantine-color-scheme] .mantine-Input-input:focus:where(:not([data-gds-fixed-tone])),
+html[data-gds-theme-preset][data-mantine-color-scheme] .mantine-NativeSelect-input:focus:where(:not([data-gds-fixed-tone])),
+html[data-gds-theme-preset][data-mantine-color-scheme] .mantine-Textarea-input:focus:where(:not([data-gds-fixed-tone])) {
+  border-color: var(--gds-focus-ring-color) !important;
   box-shadow: 0 0 0 calc(var(--gds-focus-ring-width) * 1.5) color-mix(in srgb, var(--gds-focus-ring-color) 24%, transparent);
 }
 

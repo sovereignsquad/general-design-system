@@ -17,6 +17,7 @@ All notable policy changes to the General Design System are recorded here.
 - `--gds-focus-ring` (the accent action colour) is derived to clear 3:1 on the card as well as the page, so a theme can select it as the ring colour.
 - The contrast report scores the resolved canonical role and `--gds-focus-ring` on `--gds-bg-page` and `--gds-bg-card` at 3:1 for every preset and scheme, and the floor blocks on them. `focus-ring-is-not-removed` follows the `var()` chain and fails a role that resolves to `transparent` or does not exist.
 - Forced colours map the role to `Highlight`.
+- The preset input focus border is `!important` at a specificity above every preset resting input border. Before, cosmic dark's `!important` resting border hid the focus border.
 - `verify:focus-ring-runtime` reads its expectations from `GDS_DEFAULT_FOCUS_RING` and checks the colour. It and the new `verify:focus-ring-preset-runtime` (every preset, light and dark, keyboard focus in a browser) run in `verify:release`, each with a mutant.
 
 ### Architecture page (#1091)

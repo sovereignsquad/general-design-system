@@ -34,6 +34,7 @@ The [Amanoba appendix in `THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md#appendix-
 - `styles.css` declares the defaults at `:root` (the `gds:axis-defaults` block, generated from `GDS_DEFAULT_FOCUS_RING`), so the ring exists before hydration and with no preset.
 - The contrast report holds the resolved role, and the accent `--gds-focus-ring`, to 3:1 on `--gds-bg-page` and `--gds-bg-card` for every preset in both schemes. The accessibility floor fails a role that resolves to `transparent` or to a token that does not exist.
 - Under forced colours the role maps to `Highlight`.
+- The preset input focus border is `!important` and outranks every preset resting input border, so a preset that forces its own input border (cosmic dark) still shows the focus role.
 
 ### The default layer follows the CSS `color-scheme` property
 
