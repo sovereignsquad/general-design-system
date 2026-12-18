@@ -3662,15 +3662,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "default semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -10551,15 +10551,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "high-contrast semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -17455,15 +17455,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "colorblind-safe semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -24359,15 +24359,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "dark-public semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -31278,15 +31278,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "flat-surface semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -38175,22 +38175,22 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(143, 14, 45)",
-                "dark": "rgb(206, 77, 109)"
+                "dark": "rgb(211, 95, 124)"
               }
             }
           }
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "editorial semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -45071,15 +45071,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "brand semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -51960,15 +51960,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "partner-discovery semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -58849,15 +58849,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "harbor semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -65738,15 +65738,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "ochre semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -72620,22 +72620,22 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(2, 60, 38)",
-                "dark": "rgb(66, 124, 102)"
+                "dark": "rgb(85, 137, 117)"
               }
             }
           }
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "meadow semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -79561,15 +79561,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "linen semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -86450,15 +86450,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "sunset semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -93339,15 +93339,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "oceanic semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -100228,15 +100228,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "forest semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -107117,15 +107117,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "ruby semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -114006,15 +114006,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "amber semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -120925,15 +120925,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "neon-night semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -127859,15 +127859,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "skyline semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -134793,15 +134793,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "aurora semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -141712,15 +141712,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "coral semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -148631,15 +148631,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "mint semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -155520,15 +155520,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "orchid semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -162439,15 +162439,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "royal semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -169358,15 +169358,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "warm semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -176247,15 +176247,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "gilded semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -183136,15 +183136,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "cosmic semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -190025,15 +190025,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "monochrome semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -196914,15 +196914,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "wireframe semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }
@@ -203803,15 +203803,15 @@
         },
         "focus-ring-color": {
           "$type": "com.sovereignsquad.gds.cssComputed",
-          "$value": "var(--gds-focus-ring)",
+          "$value": "var(--gds-vibe-focus)",
           "$description": "cobalt semantic role \"focus-ring-color\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "focus-ring-color",
               "lane": "semantic",
               "scheme": {
-                "light": "var(--gds-focus-ring)",
-                "dark": "var(--gds-focus-ring)"
+                "light": "var(--gds-vibe-focus)",
+                "dark": "var(--gds-vibe-focus)"
               }
             }
           }

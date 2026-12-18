@@ -32,73 +32,73 @@
     "packageParity": [
       {
         "locale": "ar",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "en",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 499,
+        "keys": 502,
         "missing": 0,
         "extra": 0
       }
@@ -252,77 +252,77 @@
       {
         "corpus": "package",
         "locale": "ar",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "de",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "es",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "fr",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "he",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "hu",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "it",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ja",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ko",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ru",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "zh",
-        "total": 499,
+        "total": 502,
         "untranslated": 0,
         "rate": 0
       }
@@ -334,8 +334,8 @@
   },
   "themeControl": {
     "mantineVarsGdsDeclares": 8,
-    "mantineVarsGdsConsumes": 94,
-    "mantineVarsGdsConsumesButNeverDeclares": 87,
+    "mantineVarsGdsConsumes": 93,
+    "mantineVarsGdsConsumesButNeverDeclares": 86,
     "mantineComponentsWithGdsDefaults": 35,
     "mantineComponentsList": [
       "sizes",
@@ -385,7 +385,7 @@
       },
       {
         "kind": "prop",
-        "atoms": 1323
+        "atoms": 1325
       },
       {
         "kind": "variant",

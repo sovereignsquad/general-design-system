@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 493,
+  "tokenUniverse": 494,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2465,
+  "cellsEvaluated": 2470,
   "obligationsSatisfied": {
-    "listed": 490,
-    "demoed": 352,
-    "explained": 206,
+    "listed": 491,
+    "demoed": 353,
+    "explained": 211,
     "variationsShown": 485,
-    "useCase": 110
+    "useCase": 112
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,10 +17,12 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 102,
-  "tokensWithGaps": 391,
-  "gapsClassified": 8,
+  "tokensSatisfyingAll": 104,
+  "tokensWithGaps": 390,
+  "gapsClassified": 6,
   "classificationsExpiredOrStale": [
+    "--gds-focus-ring-offset",
+    "--gds-focus-ring-style",
     "--gds-text-on-support"
   ],
   "rows": [
@@ -456,28 +458,6 @@
         "explained",
         "useCase"
       ]
-    },
-    {
-      "token": "--gds-focus-ring-style",
-      "role": "focus-ring-style",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ],
-      "classification": {
-        "reason": "Same axis and same plan as --gds-focus-ring-offset (issue 965).",
-        "reviewBy": "2027-02-01"
-      }
     },
     {
       "token": "--gds-reaction-hover-scale",
@@ -2197,23 +2177,6 @@
     {
       "token": "--gds-vibe-border",
       "role": "vibe-border",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-vibe-focus",
-      "role": "vibe-focus",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -4449,48 +4412,6 @@
       ]
     },
     {
-      "token": "--gds-focus-ring-width",
-      "role": "focus-ring-width",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ],
-      "classification": {
-        "reason": "Same axis and same plan as --gds-focus-ring-offset (issue 965). Its floor is already enforced in accessibility-floor.ts; what is missing is the reference-page story.",
-        "reviewBy": "2027-02-01"
-      }
-    },
-    {
-      "token": "--gds-focus-ring-offset",
-      "role": "focus-ring-offset",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ],
-      "classification": {
-        "reason": "Focus-ring axis token (axes.ts emits it; accessibility-floor.ts polices the axis at runtime). Issue 552 closed on governance without the reference-site docs; the docs are issue 965.",
-        "reviewBy": "2027-02-01"
-      }
-    },
-    {
       "token": "--gds-reaction-hover",
       "role": "reaction-hover",
       "declaredIn": [
@@ -4535,6 +4456,23 @@
       "useCase": false,
       "gaps": [
         "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-focus-ring",
+      "role": "focus-ring",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
         "useCase"
       ]
     },
@@ -4908,6 +4846,22 @@
       ]
     },
     {
+      "token": "--gds-surface-tint",
+      "role": "surface-tint",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-local-background",
       "role": "local-background",
       "declaredIn": [
@@ -5178,6 +5132,22 @@
     {
       "token": "--gds-vibe-muted",
       "role": "vibe-muted",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-vibe-focus",
+      "role": "vibe-focus",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -5744,6 +5714,26 @@
       ]
     },
     {
+      "token": "--gds-focus-ring-width",
+      "role": "focus-ring-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ],
+      "classification": {
+        "reason": "Same axis and same plan as --gds-focus-ring-offset (issue 965). Its floor is already enforced in accessibility-floor.ts; what is missing is the reference-page story.",
+        "reviewBy": "2027-02-01"
+      }
+    },
+    {
       "token": "--gds-focus-ring-color",
       "role": "focus-ring-color",
       "declaredIn": [
@@ -5803,22 +5793,6 @@
       "role": "reaction-pressed-scale",
       "declaredIn": [
         "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-focus-ring",
-      "role": "focus-ring",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -7304,6 +7278,34 @@
       "role": "elevation-panel",
       "declaredIn": [
         "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-focus-ring-offset",
+      "role": "focus-ring-offset",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-focus-ring-style",
+      "role": "focus-ring-style",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
