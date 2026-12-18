@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Gate-mutant failures show their cause (#1105)
+
+`scripts/verify-gates.mjs` no longer cuts a mutant's failure detail to 160 characters, so a `BASELINE BROKEN` report includes the gate's last stderr lines.
+
 ### One canonical focus role (#769)
 
 `--gds-focus-ring-color`, with `--gds-focus-ring-width`, `-offset` and `-style`, is the canonical focus role, and every GDS focus indicator renders it. Before, the global ring painted `--gds-vibe-focus` with literal 2px values while the accessibility floor and the contrast report checked `--gds-focus-ring`, a different colour on every preset.
