@@ -135,7 +135,7 @@ for (const entry of SUITE) {
         detail = exit !== 0 ? `gate exited ${exit}` : 'gate exited 0 — the claim below is UNSUPPORTED';
       }
     } catch (error) {
-      detail = String(error.message ?? error).slice(0, 160);
+      detail = String(error.message ?? error);
     } finally {
       writeFileSync(path, original);
       if (mutant.requiresBuild) {
