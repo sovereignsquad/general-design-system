@@ -14,7 +14,7 @@
       "id": "focus-ring-is-not-removed",
       "axis": "reaction",
       "wcag": "2.4.7 Focus Visible (AA)",
-      "rationale": "A theme must not be able to erase focus indication by setting the ring to none or transparent."
+      "rationale": "A theme must not be able to erase focus indication by setting the ring to none or transparent, directly or through a var() reference, or by pointing it at a role that does not exist. `--gds-focus-ring-color`, with `--gds-focus-ring-width`, `-offset` and `-style`, is the canonical focus role that every GDS focus indicator renders; its colour is held to 3:1 on the page and on the card by the contrast report."
     },
     {
       "id": "control-height-min-target",

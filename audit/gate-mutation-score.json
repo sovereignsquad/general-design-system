@@ -1,9 +1,9 @@
 {
-  "releaseChainGates": 69,
-  "gatesWithMutants": 48,
+  "releaseChainGates": 73,
+  "gatesWithMutants": 50,
   "gatesExempted": 8,
-  "mutantsRun": 83,
-  "killed": 83,
+  "mutantsRun": 85,
+  "killed": 85,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -40,13 +40,6 @@
       "gate": "verify:docs-governance-consistency",
       "mutantId": "docs-governance-detects-active-ssot-doc-with-no-version-header",
       "claim": "Detects an Active SSOT document that has no Version header at all, not just a stale one",
-      "status": "KILLED",
-      "detail": "gate exited 1"
-    },
-    {
-      "gate": "verify:docs-governance-consistency",
-      "mutantId": "docs-governance-detects-stale-component-count",
-      "claim": "Detects docs/AI_AGENT_GUIDE.md stating a component count that no longer matches the generated census (deep-audit F4)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
@@ -348,6 +341,27 @@
       "gate": "verify:component-census",
       "mutantId": "census-detects-stale-published-count",
       "claim": "Detects a published component count that no longer matches the packages",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:doc-counts",
+      "mutantId": "doc-counts-detects-stale-component-count",
+      "claim": "Detects a documented component count that no longer matches the census",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:doc-counts",
+      "mutantId": "doc-counts-detects-stale-component-count-in-ai-guide",
+      "claim": "Detects docs/AI_AGENT_GUIDE.md stating a component count that no longer matches the generated census (deep-audit F4)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:architecture-doc",
+      "mutantId": "architecture-doc-detects-dropped-entry-point",
+      "claim": "Detects a package entry point missing from the generated architecture table",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
