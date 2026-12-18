@@ -60,8 +60,8 @@ const M1 = {
     if (!planted) throw new Error('could not resolve default --gds-support');
     return {
       planted,
-      find: "style={{ background: toneBackgrounds[tone] }}",
-      replace: `style={{ background: toneBackgrounds[tone], borderTopColor: '${planted}', borderTopWidth: 1, borderTopStyle: 'solid' }}`,
+      find: "style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone] } as CSSProperties}",
+      replace: `style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone], borderTopColor: '${planted}', borderTopWidth: 1, borderTopStyle: 'solid' } as CSSProperties}`,
     };
   },
   verdict(base, mut, planted) {
@@ -88,8 +88,8 @@ const M2 = {
   async build() {
     return {
       planted: 'rgb(255, 0, 255)',
-      find: "style={{ background: toneBackgrounds[tone] }}",
-      replace: "style={{ background: toneBackgrounds[tone], borderTopColor: '#ff00ff', borderTopWidth: 1, borderTopStyle: 'solid' }}",
+      find: "style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone] } as CSSProperties}",
+      replace: "style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone], borderTopColor: '#ff00ff', borderTopWidth: 1, borderTopStyle: 'solid' } as CSSProperties}",
     };
   },
   verdict(base, mut, planted) {

@@ -1203,7 +1203,7 @@ export const RUNTIME_GATE_MUTANTS = [
   },
   {
     npmScript: 'verify:card-surface-runtime',
-    timeoutMs: 600000,
+    timeoutMs: 900000,
     mutants: [{
       id: 'card-surface-detects-ignored-declared-surface',
       claim: 'Detects Card painting the body colour over a preset\'s declared opaque surface (#865)',
@@ -1212,6 +1212,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: "          background: 'var(--mantine-color-body)',",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }, {
+      id: 'card-surface-detects-dropped-surface-tint',
+      claim: 'Detects a component surface tint overridden by a preset !important paper/card rule (#1102)',
+      file: 'packages/gds-theme/styles.css',
+      find: 'html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {',
+      replace: 'html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint-off]:where(:not([data-gds-fixed-tone])) {',
+      once: true,
+      requiresBuild: ['playground'],
     }],
   },
   {

@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Panel and card tints show on every preset (#1102)
+
+On most presets (harbor, ochre, high-contrast, sunset, oceanic, forest, ruby, amber, neon-night, skyline, aurora, coral, mint, orchid, royal and others), the theme painted `.gds-paper` and `.gds-card` with an `!important` background. That beat the inline tint of a `warning` or `critical` `SectionPanel`, a featured `EditorialCard` and an `AccentPanel`, so a warning panel looked like a default one.
+
+- These components now also pass their tint as `--gds-surface-tint` with `data-gds-surface-tint`. A rule in `@sovereignsquad/gds-theme/styles.css` paints it above every preset surface rule.
+- `verify:card-surface-runtime` checks tinted and untinted Paper and Card on harbor and sunset in light and dark, with a mutant.
+
 ### `AdminCrudForm` can be a native form (#1103)
 
 `AdminCrudForm` takes `onSubmit`. With it, the component renders a `<form>`, named by `title` or `ariaLabel`, and `actions.submitAction` becomes its `type="submit"` button, so Enter in a field submits and the browser's `required` / `type="url"` validation runs first. Before, it rendered no form element. A consumer moving a native form onto it (moldovancsaba/sso#191) lost Enter-to-submit and constraint validation.

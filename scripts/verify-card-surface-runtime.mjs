@@ -6,6 +6,8 @@
 // - An injected --gds-vibe-card on <html> wins over the gradient in both scheme rules.
 // - A card inside an owned-contrast surface ignores the root's --gds-vibe-card.
 // - Under forced colours the card paints Canvas.
+// - A component tint (data-gds-surface-tint with --gds-surface-tint) reaches Paper and Card on
+//   presets whose surface rule is !important, in both schemes (#1102).
 import {
   createCdpClient, launchBrowser, startPreviewServer,
   wait, waitForReady, evaluate,
@@ -105,6 +107,31 @@ try {
       return out;
     })()`);
     if (owned.color === 'rgb(22, 22, 30)' && owned.image === 'none') failures.push(`default ${scheme}: a card inside an owned-contrast surface painted the root --gds-vibe-card.`);
+  }
+
+  // harbor and sunset paint .gds-paper/.gds-card with !important; default does not.
+  const TINT = 'rgb(1, 2, 3)';
+  for (const [preset, scheme, important] of [['harbor', 'light', true], ['harbor', 'dark', true], ['sunset', 'light', true], ['sunset', 'dark', true], ['default', 'light', false]]) {
+    await open(client, preset, scheme);
+    const tint = await evaluate(client, `(() => {
+      const host = document.createElement('div');
+      host.innerHTML = ['gds-paper', 'gds-card'].map((cls) =>
+        '<div class="' + cls + '" style="padding: 8px; background: ${TINT}">plain</div>' +
+        '<div class="' + cls + '" data-gds-surface-tint="" style="padding: 8px; background: ${TINT}; --gds-surface-tint: ${TINT}">tinted</div>').join('');
+      document.querySelector('main, body').appendChild(host);
+      const out = [...host.children].map((el) => ({ cls: el.className, tinted: el.hasAttribute('data-gds-surface-tint'), color: getComputedStyle(el).backgroundColor, image: getComputedStyle(el).backgroundImage }));
+      host.remove();
+      return out;
+    })()`);
+    for (const el of tint) {
+      const label = `${preset} ${scheme} ${el.cls}`;
+      if (el.tinted) {
+        if (el.color !== TINT || el.image !== 'none') failures.push(`${label}: a tinted surface paints ${el.color} ${el.image.slice(0, 40)}, expected its tint ${TINT}.`);
+      } else if (important && el.color === TINT) {
+        failures.push(`${label}: an untinted inline background survived, so this preset no longer exercises an !important surface rule.`);
+      }
+    }
+    measured.push(`${preset} ${scheme}: tinted ${tint.filter((el) => el.tinted).map((el) => el.color).join(', ')}`);
   }
 
   await open(client, 'colorblind-safe', 'dark', true);

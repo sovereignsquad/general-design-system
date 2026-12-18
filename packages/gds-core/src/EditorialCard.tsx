@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Anchor, Badge, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
@@ -117,6 +117,7 @@ export function EditorialCard({
   const contractVariant: GdsCardVariant = variant === 'standard' || variant === 'featured' ? 'default' : variant;
   const contract = resolveGdsCardContract({ compact, size, density, variant: contractVariant });
   const palette = tonePalette[tone];
+  const surfaceTint = featured ? palette.background : undefined;
   const interactiveProps = href
     ? { component: 'a' as const, href }
     : onClick
@@ -131,12 +132,14 @@ export function EditorialCard({
       padding={0}
       {...contract.dataAttributes}
       {...interactiveProps}
+      data-gds-surface-tint={surfaceTint ? '' : undefined}
       style={{
         overflow: 'hidden',
         textAlign: 'left',
-        background: featured ? palette.background : undefined,
+        background: surfaceTint,
+        '--gds-surface-tint': surfaceTint,
         cursor: href || onClick ? 'pointer' : 'default',
-      }}
+      } as CSSProperties}
     >
       <Card.Section className={classNames?.media}>{media ?? <EditorialMediaFallback compact={compact} seed={mediaAlt ?? (typeof title === 'string' ? title : 'gds-editorial')} label={typeof title === 'string' ? title : (mediaAlt ?? 'Editorial')} />}</Card.Section>
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Box, Divider, Group, Paper, Stack, Text } from '@mantine/core';
 import type { SurfacePresentationProps } from './SurfacePresentation';
 import { resolveSurfacePresentationStyles } from './SurfacePresentation';
@@ -82,7 +82,8 @@ export function SectionPanel({
       withBorder
       radius="lg"
       p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
-      style={{ background: toneBackgrounds[tone] }}
+      data-gds-surface-tint={toneBackgrounds[tone] ? '' : undefined}
+      style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone] } as CSSProperties}
     >
       <Stack gap="stack-gap">
         {(eyebrow || title || description || action) ? (

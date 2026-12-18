@@ -483,6 +483,15 @@ A link inside running text (inside a `p` or a Mantine `Text`) is underlined at r
 
 `verify:link-color-runtime` renders `/systems` and `/install` under every preset in light and dark. It checks that each link-tone anchor computes the colour `--gds-vibe-link` resolves to at that element, that the colour reaches 4.5:1 on the surface behind it, and that each link in running text is underlined. A layer painted with the preset surface gradient is measured as the preset card colour (`--gds-bg-card`).
 
+## Component surface tints (#1102)
+
+Many presets paint `.gds-paper` and `.gds-card` with an `!important` background, which beats an inline `background`. A component that sets its own surface colour passes it as the custom property `--gds-surface-tint` and marks the element with `data-gds-surface-tint`. One rule in `packages/gds-theme/styles.css` paints `var(--gds-surface-tint)` with a selector more specific than every preset surface rule, so the tint reaches the rendered surface on every preset. Components that do this:
+- `SectionPanel` with `tone` `supporting`, `warning` or `critical`;
+- a featured `EditorialCard` with `tone` `warm`, `cool` or `muted`;
+- `AccentPanel`.
+
+A consumer component that tints a `Paper` or `Card` uses the same pair. `verify:card-surface-runtime` checks it on harbor and sunset in light and dark, and checks that the untinted control on those presets still loses its inline background, so the case stays real.
+
 ## Opting one element out of the preset repaint (`data-gds-fixed-tone`, issue #724)
 
 The active theme preset repaints surfaces through `html[data-gds-theme-preset] …` rules in
