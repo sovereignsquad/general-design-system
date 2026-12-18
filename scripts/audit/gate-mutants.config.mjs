@@ -1156,7 +1156,7 @@ export const RUNTIME_GATE_MUTANTS = [
       id: 'forced-colors-detects-missing-focus-outline',
       claim: 'Detects a focused control with no visible focus outline in forced-colors mode',
       file: 'packages/gds-theme/styles.css',
-      find: '    outline-color: Highlight !important;\n    outline-style: solid !important;\n    outline-width: 2px !important;',
+      find: '    outline-color: Highlight !important;\n    outline-style: solid !important;\n    outline-width: var(--gds-focus-ring-width) !important;',
       replace: '    outline-color: Highlight !important;\n    outline-style: none !important;\n    outline-width: 0 !important;',
       once: true,
       requiresBuild: ['playground'],
