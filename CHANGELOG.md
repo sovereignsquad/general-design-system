@@ -14,6 +14,8 @@ New `docs/ARCHITECTURE.md` lists the packages, their entry points and internal d
 
 Comments and documents state rules as rules: owner/session narration is removed from source comments, older CHANGELOG entries (and the release notes generated from them), `docs/DEEP_AUDIT_PLAN.md`, `docs/SITE_ARCHITECTURE.md`, `HOUSEKEEPING_2026_07.md` and `DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md`.
 
+The overlapping gap-analysis, dependency, accessibility and ClassScout documents each open with a scope line that links the others.
+
 README keeps the table of translation sources and links the rest: how each source is generated, how to fix a wrong translation and the gates now live in `docs/I18N_RUNTIME.md`, "Where translations come from".
 
 ### Panel and card tints show on every preset (#1102)

@@ -6,6 +6,8 @@ Last updated: 2026-11-25
 
 This repository treats published runtime package dependencies and local reference/tooling dependencies differently.
 
+Scope: the security-advisory policy that `npm run audit:dependencies` enforces. Which dependencies GDS accepts, and under which contracts, is in [DEPENDENCY_GOVERNANCE.md](DEPENDENCY_GOVERNANCE.md).
+
 ## Release Gate
 
 `npm run audit:dependencies` enforces:

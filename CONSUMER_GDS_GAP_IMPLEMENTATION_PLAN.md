@@ -5,6 +5,8 @@ Owner: GDS
 Date: 2026-06-06
 Source: consumer migration audit for a repo currently in `partial` GDS adoption state
 
+Scope: gaps found by a consumer migration audit. Comparison with other design systems is in [DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md](DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md); documentation and i18n gaps are in [DOCS_I18N_GAP_IMPLEMENTATION_PLAN.md](DOCS_I18N_GAP_IMPLEMENTATION_PLAN.md).
+
 ## Purpose
 
 This plan maps the consumer migration request list against the current GDS repository. The goal is to separate:

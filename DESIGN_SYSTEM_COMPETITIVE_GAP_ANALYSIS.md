@@ -14,6 +14,8 @@ from. When a gap here is picked up for actual work, open a dedicated GitHub
 issue referencing this doc (per the standing "always work from GitHub
 issues" rule), don't work directly off this list.
 
+Scope: how GDS compares with other design systems, as roadmap input. Gaps found in consumer migrations are in [CONSUMER_GDS_GAP_IMPLEMENTATION_PLAN.md](CONSUMER_GDS_GAP_IMPLEMENTATION_PLAN.md); documentation and i18n gaps are in [DOCS_I18N_GAP_IMPLEMENTATION_PLAN.md](DOCS_I18N_GAP_IMPLEMENTATION_PLAN.md).
+
 ## Methodology
 
 - **GDS-side findings** were produced by directly reading source

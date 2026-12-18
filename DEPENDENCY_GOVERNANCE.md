@@ -6,6 +6,8 @@ Last updated: 2026-10-01
 
 GDS is dependency-governed, not dependency-free. React, Mantine, and Tabler are accepted only behind GDS-owned contracts, release gates, and exception lifecycle rules.
 
+Scope: which dependencies GDS accepts and the contracts and exception rules around them. The advisory policy that `npm run audit:dependencies` enforces is in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md).
+
 ## Dependency Classes
 
 | Class | Packages | Public authority | Consumer rule |

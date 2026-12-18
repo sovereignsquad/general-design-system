@@ -5,6 +5,8 @@ Owner: GDS
 Date: 2026-06-06
 Source: package export audit, GitHub Pages/reference-site audit, and locale coverage review
 
+Scope: gaps between the package surface and the reference-site documentation, and locale coverage. Component gaps are in [DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md](DESIGN_SYSTEM_COMPETITIVE_GAP_ANALYSIS.md) and [CONSUMER_GDS_GAP_IMPLEMENTATION_PLAN.md](CONSUMER_GDS_GAP_IMPLEMENTATION_PLAN.md).
+
 ## Executive Summary
 
 The published GDS package surface is materially broader than the public GitHub Pages documentation. The reference site has strong pattern coverage and release/install guidance, but it does not yet give developers and product owners enough direct information about every exported function, component, hook, registry, and governance API.

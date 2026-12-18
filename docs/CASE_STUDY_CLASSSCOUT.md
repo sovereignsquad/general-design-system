@@ -3,6 +3,8 @@
 Status: Active reference
 Last updated: 2026-07-25
 
+Scope: the story of ClassScout's gaps and the primitives that closed them. How to install and wire GDS in ClassScout is in [CLASSSCOUT_INTEGRATION.md](CLASSSCOUT_INTEGRATION.md).
+
 ## The problem
 
 In mid-2026, ClassScout — a real consumer product — set out to become a

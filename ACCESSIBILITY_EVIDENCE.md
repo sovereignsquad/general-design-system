@@ -2,6 +2,8 @@
 
 GDS ships accessibility evidence as a release contract, not as optional prose.
 
+Scope: the accessibility evidence each stable pattern record publishes. Per-component keyboard and screen-reader behaviour is in [docs/ACCESSIBILITY_PER_COMPONENT.md](docs/ACCESSIBILITY_PER_COMPONENT.md); the theme-level floor is in [docs/ACCESSIBILITY_FLOOR.md](docs/ACCESSIBILITY_FLOOR.md).
+
 ## What Every Stable Pattern Must Publish
 
 Each stable pattern record must include:

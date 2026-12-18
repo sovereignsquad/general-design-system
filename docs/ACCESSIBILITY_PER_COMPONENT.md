@@ -8,6 +8,8 @@ Every leading design system (Carbon, Primer, Fluent, Adobe React Aria) ships a p
 
 For the formal conformance mapping, see the [Accessibility Conformance Report (VPAT / WCAG 2.2 AA)](../VPAT_CONFORMANCE.md). For the reusable CI helpers your own app can adopt, see [`A11Y_CI_PACKAGE.md`](../A11Y_CI_PACKAGE.md).
 
+Scope: per-component keyboard, focus and screen-reader behaviour. The evidence each pattern record publishes is in [ACCESSIBILITY_EVIDENCE.md](../ACCESSIBILITY_EVIDENCE.md); the theme-level floor is in [ACCESSIBILITY_FLOOR.md](ACCESSIBILITY_FLOOR.md).
+
 ## How to read this — the provider / consumer split
 
 GDS is a component library, so accessibility is a shared contract:
