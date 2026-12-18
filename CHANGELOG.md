@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `AdminCrudForm` can be a native form (#1103)
+
+`AdminCrudForm` takes `onSubmit`. With it, the component renders a `<form>`, named by `title` or `ariaLabel`, and `actions.submitAction` becomes its `type="submit"` button, so Enter in a field submits and the browser's `required` / `type="url"` validation runs first. Before, it rendered no form element. A consumer moving a native form onto it (moldovancsaba/sso#191) lost Enter-to-submit and constraint validation.
+
+- `ActionBarAction` takes `type`, which defaults to `'button'`, so no other action button submits a surrounding form.
+- `AdminFormActions` reads its "Saving", "Unsaved changes" and "Ready" text from the message pack (`gds.adminForm.saving`, `gds.adminForm.unsavedChanges`, `gds.adminForm.ready`) in all 12 locales.
+
 ### Links take the preset link colour and are underlined in running text (#1098)
 
 Under every theme preset, a Mantine `Anchor` rendered in the body text colour. Mantine renders it as `.mantine-Text-root`, so the Text-root `color: inherit` rule outranked the link rule (`rgb(17, 24, 39)` on the reference site in place of `--gds-vibe-link`). The owned/local-contrast and cosmic dark text rules had the same effect.

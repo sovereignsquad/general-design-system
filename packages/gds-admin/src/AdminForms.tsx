@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import {
+  Box,
   Checkbox,
   FileInput,
   Group,
@@ -18,6 +19,7 @@ import type {
   TextInputProps,
 } from '@mantine/core';
 import { ActionBar, type ActionBarProps, FormField, StateBlock } from '@sovereignsquad/gds-core';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { FormSection } from './FormSection';
 
 /** Governed per-field lifecycle state; drives disabled/read-only derivation. */
@@ -394,6 +396,7 @@ export function AdminFormActions({
   tertiaryActions = [],
   status,
 }: AdminFormActionsProps) {
+  const { t } = useGdsTranslation();
   const primary = submitAction
     ? { ...submitAction, loading: submitting || submitAction.loading, disabled: disabled || submitAction.disabled }
     : undefined;
@@ -404,7 +407,13 @@ export function AdminFormActions({
     <Paper withBorder radius="xl" p="card-padding">
       <Group justify="space-between" gap="inline-gap" wrap="wrap">
         <Stack gap="text-gap-xtight">
-          <Text size="sm" fw={600}>{submitting ? 'Saving' : dirty ? 'Unsaved changes' : 'Ready'}</Text>
+          <Text size="sm" fw={600}>
+            {submitting
+              ? t('gds.adminForm.saving', 'Saving')
+              : dirty
+                ? t('gds.adminForm.unsavedChanges', 'Unsaved changes')
+                : t('gds.adminForm.ready', 'Ready')}
+          </Text>
           {status ? <Text size="xs" c="dimmed">{status}</Text> : null}
         </Stack>
         <ActionBar primary={primary} secondary={secondary} tertiary={tertiary} />
@@ -425,15 +434,26 @@ export interface AdminCrudFormProps {
   actions?: AdminFormActionsProps;
   /** Form fields. */
   children: ReactNode;
+  /**
+   * Submit handler. When set, the form renders as a `<form>` and `actions.submitAction` becomes
+   * its `type="submit"` button, so Enter in a field and the browser's constraint validation
+   * (`required`, `type="url"`) both apply before the handler runs.
+   */
+  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
+  /** Accessible name of the `<form>`; defaults to `title`. Used only with `onSubmit`. */
+  ariaLabel?: string;
 }
 
 /**
  * Governed CRUD form scaffold: stacks an optional titled section, the
  * {@link AdminFormStatus} banner, and the {@link AdminFormActions} bar around the
- * supplied fields.
+ * supplied fields. With `onSubmit` it is a native `<form>`.
  */
-export function AdminCrudForm({ title, description, status, actions, children }: AdminCrudFormProps) {
-  return (
+export function AdminCrudForm({ title, description, status, actions, children, onSubmit, ariaLabel }: AdminCrudFormProps) {
+  const resolvedActions = onSubmit && actions?.submitAction
+    ? { ...actions, submitAction: { ...actions.submitAction, type: 'submit' as const } }
+    : actions;
+  const content = (
     <Stack gap="form-row-gap-loose">
       {title ? (
         <AdminFormSection title={title} description={description} withDivider={false}>
@@ -441,7 +461,12 @@ export function AdminCrudForm({ title, description, status, actions, children }:
         </AdminFormSection>
       ) : children}
       {status ? <AdminFormStatus {...status} /> : null}
-      {actions ? <AdminFormActions {...actions} /> : null}
+      {resolvedActions ? <AdminFormActions {...resolvedActions} /> : null}
     </Stack>
   );
+  return onSubmit ? (
+    <Box component="form" onSubmit={onSubmit} aria-label={ariaLabel ?? title}>
+      {content}
+    </Box>
+  ) : content;
 }

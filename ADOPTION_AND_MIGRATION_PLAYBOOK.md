@@ -277,6 +277,7 @@ async function renderAdminCreateOrEditRoute(params) {
   return (
     <AdminCrudForm
       title="Edit record"
+      onSubmit={handleSave}
       status={mapProductStatusToAdminFormStatus(initialValues.status)}
       actions={mapProductActionsToAdminFormActions(permissions)}
     >
@@ -288,6 +289,8 @@ async function renderAdminCreateOrEditRoute(params) {
   );
 }
 ```
+
+With `onSubmit`, `AdminCrudForm` renders a native `<form>` named by `title` (or `ariaLabel`) and makes `actions.submitAction` its `type="submit"` button. Enter in a field submits it, and the browser blocks submit until `required` and `type="url"` fields are valid. Call `event.preventDefault()` in the handler when saving through a request. Without `onSubmit` it renders no `<form>`, and every action button is `type="button"`.
 
 Accessibility and UX requirements:
 

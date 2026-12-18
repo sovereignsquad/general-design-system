@@ -18,6 +18,8 @@ export interface ActionBarAction extends Omit<ButtonProps, 'leftSection' | 'chil
   ariaLabel?: string;
   /** Click handler. */
   onClick?: () => void;
+  /** Native button type. Defaults to `'button'`; set `'submit'` for the action that submits its form. */
+  type?: 'button' | 'submit' | 'reset';
 }
 
 /** An icon-only action in an {@link ActionBar}, resolved from the GDS action vocabulary. */
@@ -49,7 +51,7 @@ export interface ActionBarProps {
 }
 
 function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'secondary' | 'tertiary', vocabularyPacks: GdsVocabularyPack[], t: ReturnType<typeof useGdsTranslation>['t']) {
-  const { action: actionId, variant, ariaLabel, ...props } = action;
+  const { action: actionId, variant, ariaLabel, type = 'button', ...props } = action;
   const fallbackVariant = slot === 'primary' ? 'filled' : slot === 'secondary' ? 'default' : 'subtle';
   const config = resolveSemanticActionConfig(actionId, vocabularyPacks);
   const Icon = config.icon;
@@ -61,6 +63,7 @@ function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'second
       leftSection={<Icon size="1rem" stroke={1.75} />}
       aria-label={ariaLabel ?? label}
       variant={variant ?? fallbackVariant}
+      type={type}
       {...props}
     >
       {label}
