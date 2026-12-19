@@ -96,7 +96,7 @@ const facts = {
   nextFixtureConfig: readFileSync(resolve(root, 'scripts/fixtures/next-rsc-consumer/next.config.mjs'), 'utf8').trim(),
   discussionsUrl: `${repositoryUrl}/discussions`,
   // The browsers the browser-driven gates launch (scripts/lib/browser-runtime.mjs).
-  testedBrowsers: RUNTIME_GATE_BROWSERS.map(({ name, engine }) => ({ name, engine })),
+  testedBrowsers: RUNTIME_GATE_BROWSERS.map(({ name, engine, gates }) => ({ name, engine, gates })),
   releasePolicy: RELEASE_POLICY,
   majorReleases: majorReleases.map(({ version, date, hasMigrationSection }) => ({ version, date, hasMigrationSection })),
   deprecations,

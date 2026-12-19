@@ -205,6 +205,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "다른 문제가 있나요?",
   },
   ar: {
+    'Release checks': 'فحوصات الإصدار',
     "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "هادئ وعملي: لون أزرق مشبع واحد للإجراءات، وأسطح بيضاء ذات حدود وظل ناعم، وخط Inter. مناسب لصفحات تسجيل الدخول والحساب والإدارة.",
     Themes: "السمات",
     "Themes side by side": "السمات جنبًا إلى جنب",
@@ -285,6 +286,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "Etwas anderes?",
   },
   es: {
+    'Release checks': 'Verificaciones de versión',
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Cada tarjeta se muestra con su propio tema. Al seleccionar uno cambian los colores, las tipografías, el diseño, los trazos y las superficies de toda la página.",
     "Monochrome": "Monocromo",
     "Wireframe sketch": "Boceto de wireframe",
@@ -319,6 +321,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "¿Otra cosa?",
   },
   fr: {
+    'Release checks': 'Vérifications de version',
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Chaque carte s’affiche dans son propre thème. En choisir un change les couleurs, les polices, la mise en page, les traits et les surfaces de toute la page.",
     "Monochrome": "Monochrome",
     "Wireframe sketch": "Croquis filaire",
@@ -352,6 +355,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "Autre chose ?",
   },
   he: {
+    'Release checks': 'בדיקות שחרור',
     "Themes side by side": "ערכות נושא זו לצד זו",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "כל כרטיס מוצג בערכת הנושא שלו. בחירה באחד משנה את הצבעים, הגופנים, הפריסה, הקווים והמשטחים של העמוד כולו.",
     "Monochrome": "מונוכרום",
@@ -387,6 +391,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "משהו אחר?",
   },
   hu: {
+    'Release checks': 'Kiadás-ellenőrzések',
     "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "Nyugodt és praktikus: egy telített kék a műveletekhez, fehér felületek szegéllyel és lágy árnyékkal, valamint az Inter betűtípus. Bejelentkezési, fiók- és adminisztrációs oldalakhoz alkalmas.",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Minden kártya a saját témájában jelenik meg. A kiválasztás az egész oldal színeit, betűtípusait, elrendezését, vonalait és felületeit megváltoztatja.",
     "Monochrome": "Monokróm",
@@ -491,6 +496,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "ほかに問題がありますか？",
   },
   ru: {
+    'Release checks': 'Проверки выпуска',
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Каждая карточка отображается в своей теме. Выбор темы меняет цвета, шрифты, макет, линии и поверхности всей страницы.",
     "Monochrome": "Монохром",
     "Wireframe sketch": "Эскиз-вайрфрейм",

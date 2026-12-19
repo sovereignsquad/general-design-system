@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ENGINE_URL_PREFIX, createEngineClient, launchEngineSession, selectedRuntimeEngine } from './playwright-engine.mjs';
+import { ENGINE_URL_PREFIX, RUNTIME_ENGINE_GATES, createEngineClient, launchEngineSession, selectedRuntimeEngine } from './playwright-engine.mjs';
 
 // WHATWG Fetch "bad ports": Node's fetch() rejects them ("bad port") before any request is
 // made, so a DevTools endpoint on one of them is unreachable however long Chrome runs.
@@ -34,9 +34,14 @@ export function pickDevToolsPort(portBase, portRange, random = Math.random) {
 
 // The browsers the runtime gates launch, in lookup order after CHROME_PATH. The reference site's
 // browser support statement is generated from this list.
+// `gates` is 'all' for a browser that runs every browser-driven gate, or the gates it runs. Firefox
+// and WebKit are Playwright builds that the `runtime gates` CI jobs start through
+// playwright-engine.mjs, so they have no executable paths.
 export const RUNTIME_GATE_BROWSERS = [
-  { name: 'Google Chrome', engine: 'Blink', paths: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'] },
-  { name: 'Chromium', engine: 'Blink', paths: ['/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser'] },
+  { name: 'Google Chrome', engine: 'Blink', gates: 'all', paths: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'] },
+  { name: 'Chromium', engine: 'Blink', gates: 'all', paths: ['/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser'] },
+  { name: 'Firefox (Playwright build)', engine: 'Gecko', gates: RUNTIME_ENGINE_GATES, paths: [] },
+  { name: 'WebKit (Playwright build)', engine: 'WebKit', gates: RUNTIME_ENGINE_GATES, paths: [] },
 ];
 
 export function resolveChromePath() {

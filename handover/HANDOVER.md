@@ -1,33 +1,24 @@
 # Maintainer Notes
 
 Status: Active reference
-Last updated: 2026-12-13
+Last updated: 2026-12-19
 
 Working notes for anyone changing this repository: the current state and open work, the commands, the conventions that are easy to get wrong, and how to read gate output. Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md); release history is in [CHANGELOG.md](../CHANGELOG.md) and the GitHub issues. Earlier revisions of this file were session logs; they remain in git history.
 
 ## 0. Current state and open work
 
-**Released:** 7.3.0 (2026-12-13, tag `gds-v7.3.0`, commit `9d7bee51`). All seven packages show `latest` 7.3.0 on npmjs.com and are published to GitHub Packages. The reference site is deployed from the same commit. 7.3.0 carries #1089 (`GdsLogoFallback`, the sport identity table and `GdsSportBadge`), #1093 (`getGdsThemePresetDocument`, a preset rendered on the server) and #1094 (site phrases translated, with a leakage gate). Changes on `main` after a release are listed under `## Unreleased` in the CHANGELOG.
+**Released:** 7.4.1 (2026-12-19, tag `gds-v7.4.1`). All <!-- gds:count:packages-word -->seven<!-- /gds:count --> packages show `latest` 7.4.1 on npmjs.com and are published to GitHub Packages. 7.4.1 carries #1110 (`ConfirmDialog` above an open modal or drawer, on the `nestedModal` z-index tier), #1109 (`InlineAlert` and `BannerNotice` messages accept block content) and #1060 (the runtime gates in Firefox and WebKit). Changes on `main` after a release are listed under `## Unreleased` in the CHANGELOG.
 
-**Open work.** Every item is a GitHub issue in the milestone [Handover after 7.3.0](https://github.com/sovereignsquad/general-design-system/milestone/43), grouped by the tracking issue [#1096](https://github.com/sovereignsquad/general-design-system/issues/1096) and mirrored on the project board [{GDS} - From IDEA to LIVE](https://github.com/orgs/sovereignsquad/projects/11). Each issue holds its deliverables checklist and its `HVB:` (order) and `Depends on:` (blocker) lines. Work them in HVB order:
+**Open work.** Each item is a GitHub issue with its deliverables checklist and its `HVB:` (order) and `Depends on:` (blocker) lines, mirrored on the project board [{GDS} - From IDEA to LIVE](https://github.com/orgs/sovereignsquad/projects/11). The handover milestone [Handover after 7.3.0](https://github.com/sovereignsquad/general-design-system/milestone/43) and its tracking issue [#1096](https://github.com/sovereignsquad/general-design-system/issues/1096) are delivered apart from #1060, which closes once CI is green with Firefox and WebKit in the published browser list.
 
-| HVB | Issue | Status | Done when |
-| --- | --- | --- | --- |
-| 1 | [#1095 Sport badge fills disappear on the dark page](https://github.com/sovereignsquad/general-design-system/issues/1095) | ready | every dark accent shade is lifted to 3:1 off the dark page as the issue specifies, with a gate, a mutant and a live check in both schemes |
-| 2 | [#1088 Client audit](https://github.com/sovereignsquad/general-design-system/issues/1088), wave 1: [moldovancsaba/sso#191](https://github.com/moldovancsaba/sso/issues/191) | in progress | sso runs GDS 7.3.0 with the `cobalt` preset applied on the server, no raw design values, and `gds-compliance check` in CI |
-| 3 | [#1090 Derive documentation counts from the source](https://github.com/sovereignsquad/general-design-system/issues/1090) | ready | component, preset, package and token counts in the docs are generated or removed, and a gate with a mutant holds them |
-| 4 | [#1091 Documentation cleanup](https://github.com/sovereignsquad/general-design-system/issues/1091) | backlog | stale known issue removed, architecture page added, narration removed, README duplicates replaced by links |
-| 5 | [#1092 Board triage](https://github.com/sovereignsquad/general-design-system/issues/1092) | ready | empty and past-due milestones resolved, every open issue has one priority and one area, overlaps merged or linked, board sync green |
-| 6 | [#1061 Preflight order](https://github.com/sovereignsquad/general-design-system/issues/1061) | ready | the fast, commonly failing checks run before the browser gates and the Mantine 9 leg, and each stage prints its elapsed time |
-| 7 | [#748 `createGdsA11yTest` passes when axe never ran](https://github.com/sovereignsquad/general-design-system/issues/748) | ready | the test fails when axe did not run, with a regression test |
-| 8 | [#769 One canonical focus-ring role](https://github.com/sovereignsquad/general-design-system/issues/769) | backlog | one focus role feeds the global ring, the input focus border and the accessibility floor, checked live in every preset |
-| 9 | [#1060 Firefox and WebKit in the runtime gates](https://github.com/sovereignsquad/general-design-system/issues/1060) | ready | a CI job runs the chosen runtime gates in both engines, and `RUNTIME_GATE_BROWSERS` lists them only once it is green |
+| Issue | Status | Done when |
+| --- | --- | --- |
+| [#1088 Client audit](https://github.com/sovereignsquad/general-design-system/issues/1088), wave 1: [moldovancsaba/sso#191](https://github.com/moldovancsaba/sso/issues/191) | in progress | sso runs the current GDS with the `cobalt` preset applied on the server, its pages on GDS components, no raw design values, and `gds-compliance check` in CI |
+| [#1107 Typed-name confirmation](https://github.com/sovereignsquad/general-design-system/issues/1107) | ready | `useGdsConfirm` can require the user to type a value before an irreversible action; sso replaces its `prompt()` before deleting a user |
+| [#1108 `InlineAlert` ref and `onClose`](https://github.com/sovereignsquad/general-design-system/issues/1108) | ready | `InlineAlert` forwards a ref for focus and takes `onClose`; sso replaces its last Mantine `Alert`s |
+| [#1104 Generated README command list](https://github.com/sovereignsquad/general-design-system/issues/1104) | ready | the README command list is generated from `package.json` scripts and a gate holds it |
 
-**#1095 has no code on any branch.** An implementation passed the Mantine 9 preflight apart from recorded audit outputs, but it was never pushed and was lost with its working environment. The issue body holds the full specification, the values it produced and the recorded outputs to commit before preflight.
-
-**sso#191 (client audit wave 1).** Steps 1–3 are done on `feature/gds-7-upgrade` (commit `4a92d9d`, GDS 7.1.0 from npm). Step 4 was blocked on #1093 and is unblocked by 7.3.0: upgrade the branch to 7.3.0, then in the Pages Router `pages/_document.js` spread `getGdsThemePresetDocument('cobalt', { colorScheme }).htmlAttributes` onto `<Html>`, inline its `css` in a `<style>` element, add its `fontStylesheetUrls` as stylesheet links, and pass its `theme` to `GdsProvider` in `pages/_app.js` (recipe: THEME_GOVERNANCE.md, "A preset as a product's fixed theme"). The sso repository's rules apply there: `feature/*` branches, `npm run verify`, Node 24, squash merge, and `docs/CHANGELOG.md`, `docs/RELEASE_NOTES.md` and `docs/DESIGN_SYSTEM.md` updated with each change. Waves 2–4 (classscout, sportolok, compare, management, messmass, fanmass, camera) are listed in #1088 and have not started.
-
-Superseded: [#1064](https://github.com/sovereignsquad/general-design-system/issues/1064), the handover after 6.15.0; its open items are in the table above.
+**sso#191 (client audit wave 1).** Branch `feature/gds-7-upgrade`. Steps 1–6 are on the branch: baseline, inventory, the upgrade to GDS from npm, the `cobalt` preset as the theme lane, and the token and style-in-code sweeps. Step 7 (the component sweep: feedback, confirmation and status on GDS components) is in the working tree on GDS 7.4.1 and is pushed with step 8, the rendered check of every route in light and dark at phone and desktop widths. Step 9 remains: `gds/no-raw-design-values` with zero errors, and the `identity.provider.custom-controls` warning on `/admin/users`, whose Link Facebook and Link Google buttons hardcode provider colours. The sso repository's rules apply there: `feature/*` branches, `npm run verify` on Node 24, squash merge, and `docs/CHANGELOG.md`, `docs/RELEASE_NOTES.md` and `docs/DESIGN_SYSTEM.md` updated with each change. Waves 2–4 (classscout, sportolok, compare, management, messmass, fanmass, camera) are listed in #1088 and have not started.
 
 Translations are machine-produced and ship without a human review step. A wrong translation is corrected at its source when reported: a site-only phrase in `scripts/site-phrase-corrections.mjs`, a short label that a package message translates in `packages/gds-core/src/locales/<locale>.ts` (see section 2), then `npm run artifacts:refresh`.
 

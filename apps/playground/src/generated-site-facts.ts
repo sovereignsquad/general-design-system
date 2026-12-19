@@ -101,11 +101,39 @@ export const siteFacts = {
   "testedBrowsers": [
     {
       "name": "Google Chrome",
-      "engine": "Blink"
+      "engine": "Blink",
+      "gates": "all"
     },
     {
       "name": "Chromium",
-      "engine": "Blink"
+      "engine": "Blink",
+      "gates": "all"
+    },
+    {
+      "name": "Firefox (Playwright build)",
+      "engine": "Gecko",
+      "gates": [
+        "verify:link-color-runtime",
+        "verify:focus-ring-preset-runtime",
+        "verify:card-surface-runtime",
+        "verify:overlay-opacity-runtime",
+        "verify:word-wrap-runtime",
+        "verify:input-zoom-guard-runtime",
+        "verify:button-variants-runtime"
+      ]
+    },
+    {
+      "name": "WebKit (Playwright build)",
+      "engine": "WebKit",
+      "gates": [
+        "verify:link-color-runtime",
+        "verify:focus-ring-preset-runtime",
+        "verify:card-surface-runtime",
+        "verify:overlay-opacity-runtime",
+        "verify:word-wrap-runtime",
+        "verify:input-zoom-guard-runtime",
+        "verify:button-variants-runtime"
+      ]
     }
   ],
   "releasePolicy": {

@@ -63,7 +63,10 @@ describe('playground overview page', () => {
     for (const release of siteFacts.majorReleases) expect(screen.getByRole('cell', { name: release.version })).toBeTruthy();
     for (const item of siteFacts.deprecations) expect(screen.getAllByRole('cell', { name: item.name }).length).toBeGreaterThan(0);
     for (const browser of siteFacts.testedBrowsers) expect(screen.getByRole('cell', { name: browser.name })).toBeTruthy();
-    expect(screen.getByText(/support for Firefox and Safari is not verified/)).toBeTruthy();
+    const partial = (siteFacts.testedBrowsers as ReadonlyArray<{ engine: string; gates: 'all' | readonly string[] }>).filter((browser) => browser.gates !== 'all');
+    expect(partial.map((browser) => browser.engine)).toEqual(['Gecko', 'WebKit']);
+    for (const browser of partial) expect(screen.getAllByRole('cell', { name: `${browser.gates.length} runtime checks` }).length).toBe(partial.length);
+    expect(screen.getByText(/run \d+ of the runtime checks in CI: link-color-runtime/)).toBeTruthy();
     expect(screen.getByText(/No adopters are listed/)).toBeTruthy();
   });
 

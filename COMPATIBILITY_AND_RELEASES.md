@@ -18,7 +18,7 @@ The machine-readable authority for the supported lines lives in [compatibility.m
 | Next.js | App Router consumers | `apps/reference-next` builds on Next `^15.5.29`; `verify:next-server-components` builds a Next 16.4.6 App Router consumer with Server Components from the packed packages on every release. Use the `/server` entries in Server Components and the `/client` entries in client components. No Pages Router recipe or install proof exists (see INSTALLATION_GUIDE.md) |
 | Vite | Supported | Playground and static/Multi-Page App consumers remain valid |
 | TypeScript | `5.9.x` (packages build), `6.0.x` (reference apps) | Published packages are typechecked and their `.d.ts` emitted under TS 5.9.x (peer floor `5.4.5`); the private reference apps run TS 6.0.x — an intentional cross-major lane. A package-build TS major bump gets its own dedicated verification pass, not a routine bump. |
-| Browsers | Google Chrome, Chromium (Blink) | The only browsers the browser-driven release gates launch (`RUNTIME_GATE_BROWSERS` in `scripts/lib/browser-runtime.mjs`). Firefox and Safari are not tested |
+| Browsers | Google Chrome, Chromium (Blink); Firefox (Gecko) and WebKit, Playwright builds | The browsers the browser-driven release gates launch (`RUNTIME_GATE_BROWSERS` in `scripts/lib/browser-runtime.mjs`). Chrome and Chromium run every gate. The Firefox and WebKit builds run the runtime gates in `RUNTIME_ENGINE_GATES` (`scripts/lib/playwright-engine.mjs`) in the `runtime gates (firefox)` and `runtime gates (webkit)` CI jobs. Safari and other branded browsers are not run themselves |
 
 ## Install contract
 

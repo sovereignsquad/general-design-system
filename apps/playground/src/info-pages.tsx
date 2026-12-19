@@ -1350,8 +1350,11 @@ function VersioningPolicySection() {
 }
 
 function BrowserSupportSection() {
-  const browsers = siteFacts.testedBrowsers;
-  const engines = [...new Set(browsers.map((browser) => browser.engine))];
+  const browsers: ReadonlyArray<{ name: string; engine: string; gates: 'all' | readonly string[] }> = siteFacts.testedBrowsers;
+  const full = browsers.filter((browser) => browser.gates === 'all');
+  const partial = browsers.filter((browser) => browser.gates !== 'all');
+  const partialGates = [...new Set(partial.flatMap((browser) => (browser.gates === 'all' ? [] : browser.gates)))];
+  const describeBrowsers = (list: typeof browsers) => list.map((browser) => `${browser.name} (${browser.engine})`).join(', ');
   return (
     <ReferenceSection
       id="browser-support"
@@ -1362,12 +1365,21 @@ function BrowserSupportSection() {
         columns={[
           { key: 'name', header: 'Tested browser' },
           { key: 'engine', header: 'Browser engine' },
+          { key: 'gates', header: 'Release checks' },
         ]}
-        rows={browsers.map((browser) => ({ id: browser.name, name: browser.name, engine: browser.engine }))}
+        rows={browsers.map((browser) => ({
+          id: browser.name,
+          name: browser.name,
+          engine: browser.engine,
+          gates: browser.gates === 'all' ? 'Every browser-driven release check' : `${browser.gates.length} runtime checks`,
+        }))}
         getRowKey={(row) => row.id}
       />
       <BodyText>
-        {`The release gates that render the site run headless ${browsers.map((browser) => browser.name).join(' or ')}, on the ${engines.join(' and ')} engine. No other browser is tested, so support for Firefox and Safari is not verified.`}
+        {`Every browser-driven release check runs in headless ${describeBrowsers(full)}.`}
+        {partial.length > 0
+          ? ` ${describeBrowsers(partial)} run ${partialGates.length} of the runtime checks in CI: ${partialGates.map((gate) => gate.replace(/^verify:/, '')).join(', ')}. Branded desktop and mobile browsers built on these engines, such as Safari, are not run themselves.`
+          : ' No other browser is tested.'}
       </BodyText>
     </ReferenceSection>
   );

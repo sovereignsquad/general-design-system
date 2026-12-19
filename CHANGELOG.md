@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Firefox and WebKit join the tested browsers (#1060)
+
+- `RUNTIME_GATE_BROWSERS` lists the Firefox and WebKit Playwright builds next to Chrome and Chromium, each with the gates it runs: every browser-driven gate for Chrome and Chromium, the `RUNTIME_ENGINE_GATES` runtime gates for Firefox and WebKit. Both CI jobs passed on `e8223641`. The Browser support section of the install page renders the list, the gates each browser runs and the summary sentence from the site facts; it no longer states that Firefox and Safari are untested.
+
 ### Firefox and WebKit runs wait for page-started navigations (#1060)
 
 - In WebKit, an expression that calls `location.reload()` returned before the reload started, so the gate's next reads measured the previous case's document: the first CI run failed link colour, focus ring and overlay opacity on stale presets. The engine client now returns from an expression that calls `location.reload()`, `assign()`, `replace()` or sets `location.href` once the new document has loaded.
