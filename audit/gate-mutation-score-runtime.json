@@ -1,13 +1,27 @@
 {
-  "releaseChainGates": 67,
-  "gatesWithMutants": 15,
+  "releaseChainGates": 73,
+  "gatesWithMutants": 19,
   "gatesExempted": 8,
-  "mutantsRun": 23,
-  "killed": 23,
+  "mutantsRun": 29,
+  "killed": 29,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
   "results": [
+    {
+      "gate": "verify:theme-preset-ssr-runtime",
+      "mutantId": "theme-preset-ssr-detects-missing-dark-scheme-block",
+      "claim": "Detects a preset document whose dark-scheme variables never apply on the first paint",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:theme-preset-ssr-runtime",
+      "mutantId": "theme-preset-ssr-detects-missing-preset-attribute",
+      "claim": "Detects a preset document that leaves data-gds-theme-preset off <html>",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
     {
       "gate": "verify:theme-geometry-runtime",
       "mutantId": "theme-geometry-detects-card-ignoring-radius-role",
@@ -37,6 +51,27 @@
       "detail": "gate exited 1"
     },
     {
+      "gate": "verify:link-color-runtime",
+      "mutantId": "link-color-detects-anchor-inheriting-text",
+      "claim": "Detects an Anchor under a preset that renders in the inherited text colour, not the link role",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:focus-ring-runtime",
+      "mutantId": "focus-ring-detects-ring-off-role",
+      "claim": "Detects the global focus ring painting a colour other than the canonical focus role before hydration (#769)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:focus-ring-preset-runtime",
+      "mutantId": "focus-ring-preset-detects-input-border-off-role",
+      "claim": "Detects a preset input focus border painted outside the canonical focus role (#769)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
       "gate": "verify:theme-trust-runtime",
       "mutantId": "theme-trust-detects-missing-header-marker",
       "claim": "Detects a DocsShell header without its governed actions marker",
@@ -61,6 +96,13 @@
       "gate": "verify:card-surface-runtime",
       "mutantId": "card-surface-detects-ignored-declared-surface",
       "claim": "Detects Card painting the body colour over a preset's declared opaque surface (#865)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:card-surface-runtime",
+      "mutantId": "card-surface-detects-dropped-surface-tint",
+      "claim": "Detects a component surface tint overridden by a preset !important paper/card rule (#1102)",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
