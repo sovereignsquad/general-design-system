@@ -2,6 +2,14 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Firefox and WebKit runs wait for page-started navigations (#1060)
+
+- In WebKit, an expression that calls `location.reload()` returned before the reload started, so the gate's next reads measured the previous case's document: the first CI run failed link colour, focus ring and overlay opacity on stale presets. The engine client now returns from an expression that calls `location.reload()`, `assign()`, `replace()` or sets `location.href` once the new document has loaded.
+- `verify:button-variants-runtime` takes a button's background from the pixels inside its rounded corners. Firefox renders the cosmic dark filled gradient without banding, so the surface showing in the corners outnumbered every gradient colour and the filled button read as sharing the light, outline, subtle and default backgrounds.
+- The engine-session tests run in every installed Playwright engine; the reload test fails in Firefox and WebKit without the navigation wait.
+
 ## 7.4.1 - 2026-12-19 — Confirm dialog above open modals, block content in alert messages, runtime gates in Firefox and WebKit (#1110, #1109, #1060)
 
 ### Confirm dialog stacks above an open modal (#1110)

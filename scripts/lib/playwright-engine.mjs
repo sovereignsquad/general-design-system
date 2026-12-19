@@ -25,6 +25,10 @@ export const RUNTIME_ENGINE_GATES = [
 ];
 
 const sessions = new Map();
+const NAVIGATION_TIMEOUT_MS = 15000;
+// WebKit can start the navigation such an expression requests after the gate's next expression has
+// already read the old document, so the expression returns once the new document has loaded.
+const NAVIGATING_EXPRESSION = /\blocation\.(?:reload|assign|replace)\s*\(|\blocation\.href\s*=(?!=)/;
 
 /** The engine named by GDS_RUNTIME_ENGINE; unset means the CDP-driven Chrome path. */
 export function selectedRuntimeEngine(env = process.env) {
@@ -110,11 +114,18 @@ export function createEngineClient(url) {
       return { frameId: 'main' };
     },
     'Runtime.evaluate': async ({ expression }) => {
+      const navigates = NAVIGATING_EXPRESSION.test(expression);
+      const loaded = navigates ? page.waitForEvent('load', { timeout: NAVIGATION_TIMEOUT_MS }).catch(() => {}) : null;
       try {
-        return { result: { value: await page.evaluate(expression) } };
+        const value = await page.evaluate(expression);
+        await loaded;
+        return { result: { value } };
       } catch (error) {
-        // CDP returns before a navigation started by the expression (location.reload()) lands.
-        if (isNavigationTeardown(error)) return { result: { value: undefined } };
+        // CDP reports an expression torn down by the navigation it started as an undefined result.
+        if (isNavigationTeardown(error)) {
+          await loaded;
+          return { result: { value: undefined } };
+        }
         return { exceptionDetails: { text: error.message } };
       }
     },

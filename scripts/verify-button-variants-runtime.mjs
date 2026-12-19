@@ -2,8 +2,9 @@
 // browser on the button reference (/patterns/feedback).
 //
 // For each preset x scheme, each probe button in [data-gds-button-variant-reference] is
-// screenshotted; its background is the most frequent pixel colour (text is a minority of the
-// pixels, and the screenshot includes whatever surface a transparent variant sits on).
+// screenshotted; its background is the most frequent pixel colour inside its rounded corners (text
+// is a minority of the pixels, and the screenshot includes whatever surface a transparent variant
+// sits on).
 //
 // - The filled button differs from light, outline, subtle and default.
 // - Filled red differs from light red.
@@ -45,10 +46,23 @@ function parseColor(value) {
   return { rgb: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 };
 }
 
-async function modeColour(png) {
+// Pixels outside the button's rounded corners show the surface behind it. On a smoothly rendered
+// gradient fill (Firefox) they outnumber any single gradient colour, so they are not counted.
+function outsideCorners(x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  const cx = x + 0.5;
+  const cy = y + 0.5;
+  const dx = cx < r ? r - cx : cx > width - r ? cx - (width - r) : 0;
+  const dy = cy < r ? r - cy : cy > height - r ? cy - (height - r) : 0;
+  return dx * dx + dy * dy > r * r;
+}
+
+async function modeColour(png, radius) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const counts = new Map();
   for (let i = 0; i < data.length; i += info.channels) {
+    const pixel = i / info.channels;
+    if (outsideCorners(pixel % info.width, Math.floor(pixel / info.width), info.width, info.height, radius)) continue;
     // Quantise to 4-bit steps so anti-aliasing and gradient banding do not split the mode.
     const key = ((data[i] >> 2) << 16) | ((data[i + 1] >> 2) << 8) | (data[i + 2] >> 2);
     counts.set(key, (counts.get(key) ?? 0) + 1);
@@ -88,12 +102,12 @@ try {
       await wait(250);
       const probes = await evaluate(client, `[...document.querySelectorAll('[data-gds-button-variant-probe]')].map((el) => {
         const r = el.getBoundingClientRect();
-        return { id: el.getAttribute('data-gds-button-variant-probe'), color: getComputedStyle(el).color, x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
+        return { id: el.getAttribute('data-gds-button-variant-probe'), color: getComputedStyle(el).color, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
       })`);
       const results = {};
       for (const probe of probes) {
         const shot = await client.send('Page.captureScreenshot', { format: 'png', clip: { x: probe.x, y: probe.y, width: probe.w, height: probe.h, scale: 1 } });
-        const background = await modeColour(Buffer.from(shot.data, 'base64'));
+        const background = await modeColour(Buffer.from(shot.data, 'base64'), probe.radius);
         const text = parseColor(probe.color);
         if (!text) { failures.push(`${preset} ${scheme} ${probe.id}: unparseable text colour ${probe.color}.`); continue; }
         const fg = text.rgb.map((c, i) => c * text.a + background[i] * (1 - text.a));
