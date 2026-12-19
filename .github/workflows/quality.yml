@@ -89,6 +89,45 @@ jobs:
       - name: Mutate the runtime gates
         run: npm run verify:gates:runtime
 
+  # The runtime gates in RUNTIME_ENGINE_GATES, run in Firefox (Gecko) and WebKit through
+  # Playwright (#1060). verify:release runs them in Chrome.
+  runtime-engines:
+    name: runtime gates (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --omit=optional
+
+      - name: Install Linux native build bindings
+        run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
+
+      - name: Install Playwright and the browser
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Build
+        run: npm run build
+
+      - name: Run the runtime gates
+        env:
+          GDS_RUNTIME_ENGINE: ${{ matrix.engine }}
+        run: npm run verify:runtime-engines
+
   # Issue 582 — surface budget deltas at review time, where the decision is made.
   #
   # Deliberately a SEPARATE job that never fails the build. #578's gate is what enforces

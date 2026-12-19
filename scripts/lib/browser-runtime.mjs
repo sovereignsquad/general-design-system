@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { ENGINE_URL_PREFIX, createEngineClient, launchEngineSession, selectedRuntimeEngine } from './playwright-engine.mjs';
 
 // WHATWG Fetch "bad ports": Node's fetch() rejects them ("bad port") before any request is
 // made, so a DevTools endpoint on one of them is unreachable however long Chrome runs.
@@ -90,6 +91,9 @@ export async function launchBrowser({
   unrefBrowser = false,
   extraArgs = [],
 }) {
+  const engine = selectedRuntimeEngine();
+  if (engine) return launchEngineSession({ engine, windowSize });
+
   const chromePath = resolveChromePath();
   if (!chromePath) {
     throw new Error(`No Chrome/Chromium executable found. Set CHROME_PATH to run ${verificationLabel} runtime verification.`);
@@ -150,6 +154,7 @@ export async function launchBrowser({
 }
 
 export function createCdpClient(webSocketDebuggerUrl) {
+  if (webSocketDebuggerUrl.startsWith(ENGINE_URL_PREFIX)) return createEngineClient(webSocketDebuggerUrl);
   const socket = new WebSocket(webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();

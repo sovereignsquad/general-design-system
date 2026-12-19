@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Runtime gates run in Firefox and WebKit (#1060)
+
+- `scripts/lib/playwright-engine.mjs` runs a runtime gate in Firefox, WebKit or Chromium through Playwright. With `GDS_RUNTIME_ENGINE` set, `launchBrowser` starts that engine and `createCdpClient` returns a client that maps the CDP methods the gates send (navigation, evaluation, media and viewport emulation, keyboard, mouse, screenshots) onto Playwright's page API. A method with no mapping throws. With the variable unset the gates drive Chrome over CDP as before.
+- `RUNTIME_ENGINE_GATES` lists the seven gates that run in every engine: link colour, focus ring on every preset, card surface, overlay opacity, word wrap, input zoom guard and button variants. Rendering, theme trust and site navigation stay Chrome-only: the first two measure phone layouts through CDP device emulation, which Firefox does not have, and site navigation's fragment-link checks depend on when CDP navigation returns. Forced colours, server-rendered presets and theme geometry use CDP-only emulation.
+- `npm run verify:runtime-engines` runs that list in the engine `GDS_RUNTIME_ENGINE` names. The `runtime gates (firefox)` and `runtime gates (webkit)` CI jobs run it. A test fails when the list names a script that `package.json` does not define or `verify:release` does not run.
+- The published browser list (`RUNTIME_GATE_BROWSERS`) is unchanged until both jobs are green.
+
 ## 7.4.0 - 2026-12-19 — Canonical focus role, native AdminCrudForm, link colour, surface tints, generated doc counts (#769, #1103, #1098, #1102, #1090)
 
 ### Gate-mutant failures show their cause (#1105)

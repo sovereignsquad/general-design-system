@@ -95,6 +95,11 @@ mutants live in `RUNTIME_GATE_MUTANTS` and run as `npm run verify:gates:runtime`
 `audit/gate-mutation-score-runtime.json`. `GDS_GATES_ONLY=<npm script>[,...]` limits either suite
 to the named gates and writes no score.
 
+`verify:release` runs the runtime gates in Chrome. The gates in `RUNTIME_ENGINE_GATES`
+(`scripts/lib/playwright-engine.mjs`) also run in Firefox and WebKit in the `runtime gates
+(firefox)` and `runtime gates (webkit)` CI jobs, through `npm run verify:runtime-engines` with
+`GDS_RUNTIME_ENGINE` set.
+
 The audit already demonstrated why this is not theoretical: **six defects were
 found in the audit's own tooling**, and two of them (F20) were mutants that
 failed in the direction that *flattered* the audit. Without mutation, a gate
