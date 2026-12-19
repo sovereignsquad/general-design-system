@@ -74,6 +74,14 @@ async function modeColour(png, radius) {
 const previewServer = await startPreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'button-variants' });
 const session = await launchBrowser({ tmpPrefix: 'gds-button-variants-', portBase: 9700, portRange: 100, verificationLabel: 'button-variants', unrefBrowser: true });
 
+function measureProbe(id) {
+  return `(() => {
+    const el = document.querySelector('[data-gds-button-variant-probe="${id}"]');
+    const r = el.getBoundingClientRect();
+    return { id: ${JSON.stringify(id)}, color: getComputedStyle(el).color, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
+  })()`;
+}
+
 async function open(client, preset, scheme) {
   await client.send('Emulation.setEmulatedMedia', { media: '', features: [{ name: 'prefers-color-scheme', value: scheme }] });
   await client.send('Page.navigate', { url: `${baseUrl.replace(/\/$/, '')}${route}` });
@@ -100,13 +108,21 @@ try {
       if (!(await open(client, preset, scheme))) continue;
       await evaluate(client, `document.querySelector('[data-gds-button-variant-reference]').scrollIntoView({ block: 'center' })`);
       await wait(250);
-      const probes = await evaluate(client, `[...document.querySelectorAll('[data-gds-button-variant-probe]')].map((el) => {
-        const r = el.getBoundingClientRect();
-        return { id: el.getAttribute('data-gds-button-variant-probe'), color: getComputedStyle(el).color, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
-      })`);
+      const ids = await evaluate(client, `[...document.querySelectorAll('[data-gds-button-variant-probe]')].map((el) => el.getAttribute('data-gds-button-variant-probe'))`);
       const results = {};
-      for (const probe of probes) {
-        const shot = await client.send('Page.captureScreenshot', { format: 'png', clip: { x: probe.x, y: probe.y, width: probe.w, height: probe.h, scale: 1 } });
+      for (const id of ids) {
+        // The position is read right before each capture and again after it; a capture taken while
+        // the layout moved is repeated, so a late layout shift cannot put the clip on the page.
+        let probe = null;
+        let shot = null;
+        for (let attempt = 1; attempt <= 3 && !shot; attempt += 1) {
+          probe = await evaluate(client, measureProbe(id));
+          const captured = await client.send('Page.captureScreenshot', { format: 'png', clip: { x: probe.x, y: probe.y, width: probe.w, height: probe.h, scale: 1 } });
+          const after = await evaluate(client, measureProbe(id));
+          if (after.x === probe.x && after.y === probe.y && after.w === probe.w && after.h === probe.h) shot = captured;
+          else await wait(250);
+        }
+        if (!shot) { failures.push(`${preset} ${scheme} ${id}: the button kept moving during three captures.`); continue; }
         const background = await modeColour(Buffer.from(shot.data, 'base64'), probe.radius);
         const text = parseColor(probe.color);
         if (!text) { failures.push(`${preset} ${scheme} ${probe.id}: unparseable text colour ${probe.color}.`); continue; }
