@@ -13,6 +13,12 @@ export const gdsZIndexToken = {
   app: 'var(--mantine-z-index-app)',
   /** Modals and drawers. */
   modal: 'var(--mantine-z-index-modal)',
+  /**
+   * A modal opened over an already-open modal or drawer, such as `ConfirmDialog`. Mantine
+   * portals mount in render order at equal z-index, so a provider-level modal mounted at app
+   * start would otherwise paint under any page modal. Stays below `popover`.
+   */
+  nestedModal: 'calc(var(--mantine-z-index-modal) + 1)',
   /** Popovers, dropdowns, menus, comboboxes. */
   popover: 'var(--mantine-z-index-popover)',
   /** Overlays (backdrop layers behind modals/drawers). */

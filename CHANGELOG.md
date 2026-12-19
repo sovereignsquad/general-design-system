@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Confirm dialog stacks above an open modal (#1110)
+
+- A confirmation requested with `useGdsConfirm` from inside an open `Modal` or `Drawer` rendered behind it, so the user could not see or answer it. `ConfirmDialog` now sits on a new `gdsZIndexToken.nestedModal` tier, `calc(var(--mantine-z-index-modal) + 1)`, below `popover`.
+
+### Alert messages accept block content (#1109)
+
+- `InlineAlert` and `BannerNotice` rendered `message` inside a `<p>` whatever it held, so a list or code block produced invalid HTML and a hydration error. A string or number message stays in a `<p>`; any other node renders in a `<div>` with the same type.
+
 ### Runtime gates run in Firefox and WebKit (#1060)
 
 - `scripts/lib/playwright-engine.mjs` runs a runtime gate in Firefox, WebKit or Chromium through Playwright. With `GDS_RUNTIME_ENGINE` set, `launchBrowser` starts that engine and `createCdpClient` returns a client that maps the CDP methods the gates send (navigation, evaluation, media and viewport emulation, keyboard, mouse, screenshots) onto Playwright's page API. A method with no mapping throws. With the variable unset the gates drive Chrome over CDP as before.

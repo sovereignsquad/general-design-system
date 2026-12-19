@@ -91,6 +91,11 @@ const inlineAlertTone: Record<GdsNotificationSeverity, { bg: string; fg: string 
   loading: { bg: 'var(--gds-badge-soft-info)', fg: 'var(--gds-badge-soft-info-fg)' },
 };
 
+/** Text content renders in a `<p>`; any other node may hold block content, so it gets a `<div>`. */
+function messageElement(message: ReactNode): 'p' | 'div' {
+  return typeof message === 'string' || typeof message === 'number' ? 'p' : 'div';
+}
+
 /**
  * Inline, in-flow alert painted from the severity's soft badge pair, which is contrast-checked
  * per preset and scheme. As a live region (`live`, the default) it uses `role="alert"` for
@@ -130,7 +135,7 @@ export function InlineAlert({
               {statusText}
             </Badge>
           ) : null}
-          {message ? <Text size="sm" c="inherit">{message}</Text> : null}
+          {message ? <Text component={messageElement(message)} size="sm" c="inherit">{message}</Text> : null}
           {action}
         </Stack>
       </Group>
@@ -167,7 +172,7 @@ export function BannerNotice({
           aria-live={livePolicy === 'off' ? undefined : livePolicy}
           aria-atomic="true"
         >
-          <Text size="sm" fw={500} c={notificationColorMap[severity]} ta="center">{message}</Text>
+          <Text component={messageElement(message)} size="sm" fw={500} c={notificationColorMap[severity]} ta="center">{message}</Text>
           {action}
         </Group>
       </Paper>
@@ -194,7 +199,7 @@ export function BannerNotice({
           {action}
         </Group>
         <GdsTitle order={4}>{title}</GdsTitle>
-        {message ? <Text size="sm" c="dimmed">{message}</Text> : null}
+        {message ? <Text component={messageElement(message)} size="sm" c="dimmed">{message}</Text> : null}
       </Stack>
     </Paper>
   );

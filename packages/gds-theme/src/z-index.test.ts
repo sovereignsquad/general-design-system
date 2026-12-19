@@ -6,6 +6,7 @@ describe('gdsZIndexToken', () => {
     expect(gdsZIndexToken).toEqual({
       app: 'var(--mantine-z-index-app)',
       modal: 'var(--mantine-z-index-modal)',
+      nestedModal: 'calc(var(--mantine-z-index-modal) + 1)',
       popover: 'var(--mantine-z-index-popover)',
       overlay: 'var(--mantine-z-index-overlay)',
       max: 'var(--mantine-z-index-max)',

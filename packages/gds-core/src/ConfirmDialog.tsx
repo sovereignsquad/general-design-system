@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Modal, Group, Text } from '@mantine/core';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { gdsZIndexToken, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { SemanticButton } from './SemanticButton';
 import type { SemanticAction } from './vocabulary';
 
@@ -51,6 +51,7 @@ export function ConfirmDialog({
       title={title}
       centered
       trapFocus
+      zIndex={gdsZIndexToken.nestedModal}
       closeButtonProps={{ 'aria-label': t('gds.overlay.close', 'Close') }}
     >
       <Text component="div" size="sm" mb="section-gap-xloose">

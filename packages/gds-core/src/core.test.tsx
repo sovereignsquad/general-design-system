@@ -2,7 +2,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { MantineProvider, Text, Title } from '@mantine/core';
+import { MantineProvider, Modal, Text, Title } from '@mantine/core';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
@@ -59,7 +59,7 @@ import { MapPanel } from './MapPanel';
 import { MediaField } from './MediaField';
 import { MediaCard } from './MediaCard';
 import { MetricCard } from './MetricCard';
-import { BannerNotice } from './Notifications';
+import { BannerNotice, InlineAlert } from './Notifications';
 import { GdsNotificationProvider, NotificationCenter, useGdsNotifications } from './Notifications.client';
 import { PageHeader } from './PageHeader';
 import { PeriodSelector } from './PeriodSelector';
@@ -1219,6 +1219,52 @@ describe('@sovereignsquad/gds-core', () => {
 
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it('stacks a provider confirmation above an already-open page modal', async () => {
+    const user = userEvent.setup();
+
+    function PageModal() {
+      const { confirmDestructive } = useGdsConfirm();
+      return (
+        <Modal opened onClose={() => {}} title="User details">
+          <button type="button" onClick={() => { void confirmDestructive({ title: 'Delete user', message: 'Gone for good.' }); }}>
+            Delete user
+          </button>
+        </Modal>
+      );
+    }
+
+    renderWithGds(
+      <GdsConfirmProvider>
+        <PageModal />
+      </GdsConfirmProvider>,
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'Delete user' }));
+    const confirmDialog = await screen.findByRole('dialog', { name: 'Delete user' });
+    const pageDialog = screen.getByRole('dialog', { name: 'User details' });
+    const stackOf = (dialog: HTMLElement) => dialog.closest<HTMLElement>('[style*="--mb-z-index"]')?.style.getPropertyValue('--mb-z-index');
+    expect(stackOf(confirmDialog)).toBe('calc(var(--mantine-z-index-modal) + 1)');
+    expect(stackOf(pageDialog)).toBe('200');
+  });
+
+  it('renders block content in an alert message outside a paragraph', () => {
+    renderWithGds(
+      <>
+        <InlineAlert title="Next steps" message={<ul><li>Check your inbox</li></ul>} />
+        <InlineAlert title="Result" message={<pre>ok</pre>} />
+        <InlineAlert title="Saved" message="Changes saved." />
+        <BannerNotice title="Banner steps" message={<ul><li>Read the notes</li></ul>} />
+        <BannerNotice variant="compact" message={<pre>compact</pre>} />
+      </>,
+    );
+
+    expect(screen.getByText('Check your inbox').closest('p')).toBeNull();
+    expect(screen.getByText('ok').closest('p')).toBeNull();
+    expect(screen.getByText('Read the notes').closest('p')).toBeNull();
+    expect(screen.getByText('compact').closest('p')).toBeNull();
+    expect(screen.getByText('Changes saved.').tagName).toBe('P');
   });
 
   it('supports provider-based confirmations and toast helpers', async () => {
