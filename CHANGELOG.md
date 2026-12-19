@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Browser support sentence names the browsers in plain prose (#1060)
+
+- The install page's Browser support summary joins the browser names with "or" and "and" and names the Blink engine once, instead of listing `name (engine)` pairs, which read as "Firefox (Playwright build) (Gecko)". The table keeps the engine column.
+
 ### Firefox and WebKit join the tested browsers (#1060)
 
 - `RUNTIME_GATE_BROWSERS` lists the Firefox and WebKit Playwright builds next to Chrome and Chromium, each with the gates it runs: every browser-driven gate for Chrome and Chromium, the `RUNTIME_ENGINE_GATES` runtime gates for Firefox and WebKit. Both CI jobs passed on `e8223641`. The Browser support section of the install page renders the list, the gates each browser runs and the summary sentence from the site facts; it no longer states that Firefox and Safari are untested.

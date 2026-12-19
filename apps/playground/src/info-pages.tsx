@@ -1354,7 +1354,8 @@ function BrowserSupportSection() {
   const full = browsers.filter((browser) => browser.gates === 'all');
   const partial = browsers.filter((browser) => browser.gates !== 'all');
   const partialGates = [...new Set(partial.flatMap((browser) => (browser.gates === 'all' ? [] : browser.gates)))];
-  const describeBrowsers = (list: typeof browsers) => list.map((browser) => `${browser.name} (${browser.engine})`).join(', ');
+  const join = (names: readonly string[], word: 'and' | 'or') => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${word} ${names[names.length - 1]}`);
+  const fullEngines = [...new Set(full.map((browser) => browser.engine))];
   return (
     <ReferenceSection
       id="browser-support"
@@ -1376,9 +1377,9 @@ function BrowserSupportSection() {
         getRowKey={(row) => row.id}
       />
       <BodyText>
-        {`Every browser-driven release check runs in headless ${describeBrowsers(full)}.`}
+        {`Every browser-driven release check runs in headless ${join(full.map((browser) => browser.name), 'or')}, on the ${join(fullEngines, 'and')} engine.`}
         {partial.length > 0
-          ? ` ${describeBrowsers(partial)} run ${partialGates.length} of the runtime checks in CI: ${partialGates.map((gate) => gate.replace(/^verify:/, '')).join(', ')}. Branded desktop and mobile browsers built on these engines, such as Safari, are not run themselves.`
+          ? ` ${join(partial.map((browser) => browser.name), 'and')} run ${partialGates.length} of the runtime checks in CI: ${partialGates.map((gate) => gate.replace(/^verify:/, '')).join(', ')}. Branded desktop and mobile browsers built on these engines, such as Safari, are not run themselves.`
           : ' No other browser is tested.'}
       </BodyText>
     </ReferenceSection>
