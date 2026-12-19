@@ -1,7 +1,7 @@
 # Generated Imagery
 
 Status: Active SSOT
-Version: 7.4.0
+Version: 7.4.1
 Last updated: 2026-12-13
 
 A turnkey, theme-managed generated-imagery system (epic #503):

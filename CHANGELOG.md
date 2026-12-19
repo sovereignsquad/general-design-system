@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.4.1 - 2026-12-19 — Confirm dialog above open modals, block content in alert messages, runtime gates in Firefox and WebKit (#1110, #1109, #1060)
 
 ### Confirm dialog stacks above an open modal (#1110)
 

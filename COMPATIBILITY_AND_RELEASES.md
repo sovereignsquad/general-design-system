@@ -1,7 +1,7 @@
 # Compatibility & Releases
 
 Status: Active SSOT
-Version: 7.4.0
+Version: 7.4.1
 Last updated: 2026-12-04
 
 This document defines the supported package/runtime contract for the umbrella package `@sovereignsquad/gds` and the granular runtime packages `@sovereignsquad/gds-theme`, `@sovereignsquad/gds-core`, and `@sovereignsquad/gds-admin`.
@@ -42,29 +42,29 @@ GDS publishes every release from `6.8.0` on to npmjs.com, where installs are ano
 
 Current live status:
 
-- published baseline (npmjs.com and the GitHub Packages mirror): `7.4.0`
-- current repository line: `7.4.0`
+- published baseline (npmjs.com and the GitHub Packages mirror): `7.4.1`
+- current repository line: `7.4.1`
 - current major line: `6.x`
 
 Consumer repos should install the latest published version unless they are explicitly validating an unpublished release candidate or an internal pre-release cut.
 
 Authenticated release operators should use [RELEASE_PUBLISH.md](RELEASE_PUBLISH.md); publishing itself runs only in CI, through `.github/workflows/publish-github-packages.yml` (mirror) and `.github/workflows/publish-npmjs.yml` (npmjs.com), not from a maintainer's machine.
 
-For the current `7.4.0` line, the install contract is:
+For the current `7.4.1` line, the install contract is:
 
 ```bash
-npm install @sovereignsquad/gds@7.4.0
-npm install -D @sovereignsquad/gds-eslint-config@7.4.0 @sovereignsquad/gds-compliance@7.4.0
+npm install @sovereignsquad/gds@7.4.1
+npm install -D @sovereignsquad/gds-eslint-config@7.4.1 @sovereignsquad/gds-compliance@7.4.1
 ```
 
 Granular consumers should use the same version across every package:
 
 ```bash
-npm install @sovereignsquad/gds-theme@7.4.0 @sovereignsquad/gds-core@7.4.0 @sovereignsquad/gds-admin@7.4.0
-npm install -D @sovereignsquad/gds-eslint-config@7.4.0 @sovereignsquad/gds-compliance@7.4.0
+npm install @sovereignsquad/gds-theme@7.4.1 @sovereignsquad/gds-core@7.4.1 @sovereignsquad/gds-admin@7.4.1
+npm install -D @sovereignsquad/gds-eslint-config@7.4.1 @sovereignsquad/gds-compliance@7.4.1
 ```
 
-Do not mix pre-3.0 package lines with `7.4.0` packages in the same consumer dependency graph.
+Do not mix pre-3.0 package lines with `7.4.1` packages in the same consumer dependency graph.
 
 ### Release-visibility artifacts (not an install path)
 

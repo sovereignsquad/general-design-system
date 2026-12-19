@@ -1,7 +1,7 @@
 # Consumer Contrast Checker
 
 Status: Active SSOT
-Version: 7.4.0
+Version: 7.4.1
 Last updated: 2026-10-01
 
 GDS hard-gates the contrast of its **own** readable-text token pairs in CI
