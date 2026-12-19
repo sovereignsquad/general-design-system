@@ -1,7 +1,7 @@
 # Reference-Site Architecture
 
 Status: Active SSOT
-Version: 7.3.0
+Version: 7.4.0
 Last updated: 2026-08-24
 
 The structure's requirements: **rebuild the structure — what goes where, why, and

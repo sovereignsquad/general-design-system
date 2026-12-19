@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.4.0 - 2026-12-19 — Canonical focus role, native AdminCrudForm, link colour, surface tints, generated doc counts (#769, #1103, #1098, #1102, #1090)
 
 ### Gate-mutant failures show their cause (#1105)
 
