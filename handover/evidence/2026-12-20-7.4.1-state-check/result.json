@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-20T07:45:25.645Z",
+  "version": "7.4.1",
+  "tag": "gds-v7.4.1",
+  "tagCommit": "e822364195d554148c7ccbe43f610c925fbbab0f",
+  "npmLatest": {
+    "@sovereignsquad/gds": "7.4.1",
+    "@sovereignsquad/gds-a11y": "7.4.1",
+    "@sovereignsquad/gds-admin": "7.4.1",
+    "@sovereignsquad/gds-compliance": "7.4.1",
+    "@sovereignsquad/gds-core": "7.4.1",
+    "@sovereignsquad/gds-eslint-config": "7.4.1",
+    "@sovereignsquad/gds-theme": "7.4.1"
+  },
+  "allLatestMatchVersion": true,
+  "browserSupport": "Browser support\n\nOnly the browsers the release gates run are listed.\n\nTested browser\tBrowser engine\tRelease checks\nGoogle Chrome\tBlink\tEvery browser-driven release check\nChromium\tBlink\tEvery browser-driven release check\nFirefox (Playwright build)\tGecko\t7 runtime checks\nWebKit (Playwright build)\tWebKit\t7 runtime checks\n\nEvery browser-driven release check runs in headless Google Chrome or Chromium, on the Blink engine. Firefox (Playwright build) and WebKit (Playwright build) run 7 of the runtime checks in CI: link-color-runtime, focus-ring-preset-runtime, card-surface-runtime, overlay-opacity-runtime, word-wrap-runtime, input-zoom-guard-runtime, button-variants-runtime. Branded desktop and mobile browsers built on these engines, such as Safari, are not run themselves."
+}

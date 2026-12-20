@@ -19,6 +19,7 @@ export const GOVERNED_DOCS = [
   'RELEASE_PUBLISH.md',
   'VERIFIED_CONSUMER_INSTALL_PROOF.md',
   'handover/README.md',
+  'handover/HANDOVER.md',
   'docs/AI_AGENT_GUIDE.md',
   'docs/BADGE_SYSTEM.md',
   'docs/DESIGN_RULE_PROFILES.md',

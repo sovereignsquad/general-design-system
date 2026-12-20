@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { findUnmarked, readCounts, renderDoc } from './generate-doc-counts.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { GOVERNED_DOCS, findUnmarked, readCounts, renderDoc } from './generate-doc-counts.mjs';
 
 const counts = { components: 353, presets: 30, tokens: 13854, packages: 7, 'packages-word': 'seven' };
 
@@ -30,5 +32,14 @@ describe('documentation counts (#1090)', () => {
       expect(live[key], key).toBeGreaterThan(0);
     }
     expect(typeof live['packages-word']).toBe('string');
+  });
+
+  it('governs the handover documents, and every governed document exists (#1113)', () => {
+    expect(GOVERNED_DOCS).toEqual(expect.arrayContaining(['handover/README.md', 'handover/HANDOVER.md']));
+    for (const doc of GOVERNED_DOCS) {
+      const file = resolve(import.meta.dirname, '..', doc);
+      expect(existsSync(file), doc).toBe(true);
+      expect(findUnmarked(readFileSync(file, 'utf8')), doc).toEqual([]);
+    }
   });
 });

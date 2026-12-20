@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Developer handover after 7.4.1 (#1113)
+
+- `handover/HANDOVER.md` is a developer handover: the released and deployed state, the open work in order (milestone 44, tracking issue #1113), the sso client audit and how to run sso locally for a rendered check, getting started, a repository map, every workflow with its trigger, the change and release procedures, commands, conventions, Firefox and WebKit gate runs, troubleshooting, the remote branches and the secrets each workflow uses.
+- `generate-doc-counts.mjs` governs `handover/HANDOVER.md`, so its package count is generated and a typed count fails `verify:doc-counts`.
+- `handover/evidence/2026-12-20-7.4.1-state-check/` records npm `latest` for every package, the `gds-v7.4.1` tag's commit (`e8223641`; no file under `packages/` differs from the release commit `900a5a54`) and the deployed Browser support section.
+- `CONTRIBUTING.md` and `TEMPLATES/GDS_THEME_CREATION_PROMPT.md` point at the handover's Live verification section by its new number.
+
 ### Browser support sentence names the browsers in plain prose (#1060)
 
 - The install page's Browser support summary joins the browser names with "or" and "and" and names the Blink engine once, instead of listing `name (engine)` pairs, which read as "Firefox (Playwright build) (Gecko)". The table keeps the engine column.
