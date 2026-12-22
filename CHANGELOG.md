@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### parse5 advisory GHSA-wp8c-jm64-5g84 fixed in the lockfile (#1114)
+
+- parse5 moves from 8.0.1 to 8.1.1 (with `entities` 9.0.0). It is installed only through jsdom for the tests; published packages do not depend on it.
+
 ### `KanbanBoard` can fill its container (#946)
 
 - A sparse board was only as tall as its tallest column, so the horizontal scrollbar sat part way up the page. The new `fillHeight` prop (off by default) stretches the board and its columns to the container's height, keeps the scrollbar at the bottom and scrolls taller columns inside the board. It has no effect in stacked orientation.
