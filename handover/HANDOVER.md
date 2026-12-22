@@ -1,7 +1,7 @@
 # Developer Handover
 
 Status: Active reference
-Last updated: 2026-12-20
+Last updated: 2026-12-22
 
 This file covers what a developer needs to pick up work on the General Design System: the released state, the open work in order, setting up a machine, where things live, how a change reaches `main`, how a release ships, and the conventions and failure modes that cost time. Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md), the operating rules for automated sessions in [AGENTS.md](../AGENTS.md), and release history in [CHANGELOG.md](../CHANGELOG.md). Earlier revisions of this file are in git history.
 
@@ -260,6 +260,8 @@ To check a fix by hand, build, start a preview (`npx vite preview` in `apps/play
 | `claude/1095-dark-accent-fills` | 2026-12-16 | one commit; its change landed on `main` as `081a6f8e` and `62ddcb1a` under different hashes |
 | `claude/handover-7-3-0-1797172833` | 2026-12-13 | one commit; landed on `main` as `6cdec4fc` |
 | `claude/gracious-ramanujan-eatilj`, `ci/npmjs-first-release-followup`, `ci/npmjs-trusted-publishing`, `docs/npmjs-primary-registry-policy`, `docs/proof-6.8.0-baseline`, `feat/kanban-board-fill-height`, `fix/sharp-advisory`, `release/6.8.0`, `dev`, `preview` | 2026-10-06 to 2026-12-09 | hundreds of commits not on `main` by hash, from before the history rewrite; do not merge |
+
+`feat/kanban-board-fill-height` was the head of PR #947. The `fillHeight` prop it proposed for #946 was rebuilt on `main`, and the PR is closed as superseded.
 
 `branch-delete.yml` refuses any branch with a commit whose tree is not on `main`, so the branches in the last two rows need a reviewed decision before deletion. Deleting a branch needs the owner's confirmation each time.
 

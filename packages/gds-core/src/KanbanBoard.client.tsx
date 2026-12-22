@@ -490,6 +490,13 @@ export interface KanbanBoardProps<
   collapsedColumnIds?: string[];
   /** Notified with the column id and its new collapsed state whenever a column's toggle changes. */
   onCollapsedChange?: (columnId: string, collapsed: boolean) => void;
+  /**
+   * Fills the height of the surrounding container: columns stretch to the same height and the
+   * horizontal scrollbar sits at the bottom of the board, however few cards there are. The
+   * container needs a definite height (or be a flex column). Columns taller than the board
+   * scroll inside it. No effect in `'stacked'` orientation. Off by default.
+   */
+  fillHeight?: boolean;
 }
 
 function findColumnByItemId<TColumn extends KanbanColumnData>(
@@ -533,6 +540,7 @@ export function KanbanBoard<
   collapsible = false,
   collapsedColumnIds,
   onCollapsedChange,
+  fillHeight = false,
 }: KanbanBoardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const autoOrientation = useGdsKanbanOrientation();
@@ -682,14 +690,33 @@ export function KanbanBoard<
       />
     ));
 
+  const fills = fillHeight && resolvedOrientation !== 'stacked';
   const board = (
-    <Stack gap="stack-gap" role="region" aria-label={regionLabel} data-gds-kanban-orientation={resolvedOrientation}>
+    <Stack
+      gap="stack-gap"
+      role="region"
+      aria-label={regionLabel}
+      data-gds-kanban-orientation={resolvedOrientation}
+      data-gds-kanban-fill-height={fills ? 'true' : undefined}
+      h={fills ? '100%' : undefined}
+      flex={fills ? 1 : undefined}
+      mih={fills ? 0 : undefined}
+    >
       {title ? typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title : null}
       {resolvedOrientation === 'stacked' ? (
         <Stack gap="stack-gap-loose">{columnList(undefined)}</Stack>
       ) : (
-        <ScrollArea type="auto" scrollbarSize={8} offsetScrollbars viewportRef={viewportRef}>
-          <Group gap="inline-gap" wrap="nowrap" align="flex-start">
+        <ScrollArea
+          type="auto"
+          scrollbarSize={8}
+          offsetScrollbars
+          viewportRef={viewportRef}
+          flex={fills ? 1 : undefined}
+          mih={fills ? 0 : undefined}
+          // Mantine wraps the content in an unnamed div; a one-cell grid viewport stretches it.
+          styles={fills ? { viewport: { display: 'grid' } } : undefined}
+        >
+          <Group gap="inline-gap" wrap="nowrap" align={fills ? 'stretch' : 'flex-start'} mih={fills ? '100%' : undefined}>
             {columnList(columnWidth)}
           </Group>
         </ScrollArea>

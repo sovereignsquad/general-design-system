@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `KanbanBoard` can fill its container (#946)
+
+- A sparse board was only as tall as its tallest column, so the horizontal scrollbar sat part way up the page. The new `fillHeight` prop (off by default) stretches the board and its columns to the container's height, keeps the scrollbar at the bottom and scrolls taller columns inside the board. It has no effect in stacked orientation.
+- Layout measured in Chromium, Firefox and WebKit with one card and with 80 cards, left to right, right to left and with collapsible columns: the scrollbar's bottom edge meets the container's in every case.
+
 ### Developer handover after 7.4.1 (#1113)
 
 - `handover/HANDOVER.md` is a developer handover: the released and deployed state, the open work in order (milestone 44, tracking issue #1113), the sso client audit and how to run sso locally for a rendered check, getting started, a repository map, every workflow with its trigger, the change and release procedures, commands, conventions, Firefox and WebKit gate runs, troubleshooting, the remote branches and the secrets each workflow uses.

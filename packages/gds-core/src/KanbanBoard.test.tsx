@@ -343,3 +343,25 @@ describe('KanbanBoard column-pan wheel routing (#464)', () => {
     expect(wheelOver(header).defaultPrevented).toBe(false);
   });
 });
+
+describe('KanbanBoard fillHeight (#946)', () => {
+  const root = (container: HTMLElement) => container.querySelector('[data-gds-kanban-orientation]')!;
+  const viewport = (container: HTMLElement) => container.querySelector<HTMLElement>('.mantine-ScrollArea-viewport')!;
+
+  it('is off by default', () => {
+    const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" />);
+    expect(root(container).getAttribute('data-gds-kanban-fill-height')).toBeNull();
+    expect(viewport(container).style.display).toBe('');
+  });
+
+  it('stretches the viewport content so the columns reach the bottom of the board', () => {
+    const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" fillHeight />);
+    expect(root(container).getAttribute('data-gds-kanban-fill-height')).toBe('true');
+    expect(viewport(container).style.display).toBe('grid');
+  });
+
+  it('has no effect on a stacked board', () => {
+    const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="stacked" fillHeight />);
+    expect(root(container).getAttribute('data-gds-kanban-fill-height')).toBeNull();
+  });
+});
