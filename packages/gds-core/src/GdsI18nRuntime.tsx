@@ -4,7 +4,7 @@ import { useContext, type ReactNode } from 'react';
 import { GdsI18nContext, getGdsLocaleMetadata } from '@sovereignsquad/gds-theme';
 import { Text } from '@mantine/core';
 
-import { resolveGdsMessage, type GdsFormatOptions, type GdsLocaleTextProps, formatGdsPlural, type GdsPluralMessage, formatGdsRelativeTime, formatGdsDate, formatGdsCurrency, formatGdsNumber } from './GdsI18nRuntime.shared';
+import { resolveGdsMessage, type GdsFormatOptions, type GdsLocaleTextProps, formatGdsPlural, type GdsPluralMessage, formatGdsRelativeTime, formatGdsDate, formatGdsCurrency, formatGdsNumber, isGdsDateOnly } from './GdsI18nRuntime.shared';
 
 /** Props for {@link GdsFormattedNumber}: the numeric `value` plus any `Intl.NumberFormatOptions`. */
 export interface GdsFormattedNumberProps extends GdsFormatOptions, Intl.NumberFormatOptions {
@@ -67,9 +67,9 @@ export function GdsFormattedCurrency({ value, currency, currencyDisplay, locale,
   return <span data-gds-formatted="currency">{formatGdsCurrency(value, currency, { currencyDisplay, locale, fallbackLocale, onEvent })}</span>;
 }
 
-/** Renders a locale-formatted date inside a `<time>` element carrying the ISO `dateTime`. */
+/** Renders a locale-formatted date inside a `<time>` element carrying the ISO `dateTime`. A date-only string stays date-only in both. */
 export function GdsFormattedDate({ value, locale, fallbackLocale, onEvent, ...options }: GdsFormattedDateProps) {
-  return <time dateTime={new Date(value).toISOString()}>{formatGdsDate(value, { ...options, locale, fallbackLocale, onEvent })}</time>;
+  return <time dateTime={isGdsDateOnly(value) ? value : new Date(value).toISOString()}>{formatGdsDate(value, { ...options, locale, fallbackLocale, onEvent })}</time>;
 }
 
 /** Renders a locale-formatted relative time inside a `<span>`. */

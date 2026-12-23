@@ -69,6 +69,8 @@ formatGdsRelativeTime(-1, 'day', { locale: 'en' });
 formatGdsPlural(0, { zero: 'No files', one: 'One file', other: 'Files' }, { locale: 'en' });
 ```
 
+`formatGdsDate` and `GdsFormattedDate` read a date-only `yyyy-mm-dd` string as a calendar day: it shows as that day in every time zone, and a `timeZone` option has no effect on it. `GdsFormattedDate` writes the string unchanged as the `<time>` element's `dateTime`. A string with `Z` or an offset, a number and a `Date` are instants and show in the `timeZone` option or the runtime's time zone.
+
 React components render the same contract:
 
 ```tsx
