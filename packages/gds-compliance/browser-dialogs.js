@@ -78,16 +78,39 @@ function statementEnd(parsed, start) {
     }
     return end;
   }
-  let end = expressionEnd(parsed, value === 'return' || value === 'throw' ? start + 1 : start);
+  if (value === 'do') {
+    const end = statementEnd(parsed, start + 1);
+    if (tokens[end + 1]?.value !== 'while') return end;
+    const close = partners.get(end + 2) ?? tokens.length;
+    return tokens[close + 1]?.value === ';' ? close + 1 : close;
+  }
+  // A labelled statement.
+  if (tokens[start].type === 'id' && tokens[start + 1]?.value === ':') return statementEnd(parsed, start + 2);
+  let at = start;
+  while (['return', 'throw', 'yield', 'delete', '*', '++', '--'].includes(tokens[at]?.value)) at += 1;
+  let end = expressionEnd(parsed, at);
   while (ASSIGNMENTS.has(tokens[end]?.value)) end = expressionEnd(parsed, end + 1);
   return tokens[end]?.value === ';' ? end : end - 1;
 }
 
 /** Index of the `}` that closes the body of the named function or class expression at `start`. */
-function expressionBodyEnd({ tokens, partners }, start) {
+function expressionBodyEnd(parsed, start) {
+  const { tokens, partners } = parsed;
+  const isClass = tokens[start].value === 'class';
+  let generics = 0;
   for (let i = start + 2; i < tokens.length; i += 1) {
-    if (tokens[i].value === '{') return partners.get(i) ?? tokens.length;
-    if (tokens[i].value === '(') i = partners.get(i) ?? i;
+    const { value } = tokens[i];
+    if (value === '<') generics += 1;
+    else if (value === '>') generics -= 1;
+    else if (value === '(') {
+      const close = partners.get(i) ?? tokens.length;
+      // The body follows the parameter list and any return type.
+      if (!isClass && generics <= 0) return partners.get(functionBodyStart(parsed, close)) ?? tokens.length;
+      i = close;
+    } else if (value === '{') {
+      if (generics <= 0) return partners.get(i) ?? tokens.length;
+      i = partners.get(i) ?? i;
+    }
   }
   return tokens.length;
 }

@@ -78,3 +78,31 @@ describe('quotes that are escaped, or are not string delimiters (#779)', () => {
     expect(hasBrowserDialog('const a = <p title="one\ntwo" />; alert(1);')).toBe(true);
   });
 });
+
+describe('function expressions and loop bodies (#779)', () => {
+  it.each([
+    'const fn = function confirm(): {ok:boolean} { confirm(); return {ok:true}; };',
+    'const fn = function confirm<T>(value: T): { value: T } { return confirm(value); };',
+    'const fn = async function confirm(a = {}): Promise<{ok:boolean}> { return confirm(a); };',
+    'const C = class confirm extends Base<{ a: string }> { run() { confirm(); } };',
+    'for (const confirm of callbacks) do { confirm(); } while (ready);',
+    'for (const confirm of callbacks) do confirm(); while (ready);',
+    'for (const confirm of callbacks) outer: { confirm(); }',
+    'for (const confirm of callbacks) outer: for (;;) { confirm(); break outer; }',
+    'for (const confirm of callbacks) if (a) do { confirm(); } while (b); else confirm();',
+    'function* f() { for (const confirm of callbacks) yield confirm(); }',
+    'for (const confirm of callbacks) ++count, confirm();',
+  ])('allows %s', (source) => {
+    expect(hasBrowserDialog(source)).toBe(false);
+  });
+
+  it.each([
+    "const fn = function confirm(): {ok:boolean} { return {ok:true}; }; confirm('g');",
+    "for (const confirm of callbacks) do { confirm(); } while (ready); confirm('g');",
+    "for (const confirm of callbacks) do confirm(); while (ready)\nconfirm('g');",
+    "for (const confirm of callbacks) outer: { confirm(); } confirm('g');",
+    "for (const confirm of callbacks) do { confirm(); } while (confirm('g')); confirm('g');",
+  ])('reports %s', (source) => {
+    expect(hasBrowserDialog(source)).toBe(true);
+  });
+});
