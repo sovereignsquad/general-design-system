@@ -38,7 +38,27 @@ gds-compliance validate-manifest --manifest ./gds-adoption.json
 gds-compliance check --manifest ./gds-adoption.json
 ```
 
-`validate-manifest` and `check` run the same `runComplianceCheck` and exit the same way (`packages/gds-compliance/bin/gds-compliance.js`). Neither validates the manifest against `schemas/gds-adoption.schema.json`.
+`validate-manifest` reads the manifest only. `check` includes every `validate-manifest` finding and adds the repository rules.
+
+| Command | Manifest and schema | Repository scan and declared paths | Output | Exits non-zero on |
+|---|---|---|---|---|
+| `validate-manifest` | Yes | No | Findings and skipped adapters | A manifest error |
+| `check` | Yes | Yes | Findings, skipped adapters, notices, scan scope | Any error |
+| `adoption-report` | Yes | Yes | Score from the same findings | Any error |
+| `exceptions` | Yes | Yes | `dependency-boundary` exceptions | Any error |
+| `expire-check` | Yes | Yes | `dependency-boundary` exceptions | Any error, or one past `removeBy` with `enforcementMode: "error"` |
+| `check-design-rules` | Only an unreadable manifest | Yes | `design-rule.*` findings | A `design-rule.*` error, or an unreadable manifest |
+
+The schema ships in the package as `@sovereignsquad/gds-compliance/gds-adoption.schema.json` (a copy of `schemas/gds-adoption.schema.json`). A manifest may name it in `$schema`. `--current-date` is accepted and ignored by `validate-manifest`, which runs no date rule. Malformed JSON is reported as `manifest.parse` with line and column.
+
+Adapters whose `status` is not `active` or `exception` are not checked for path existence, strict local-adapter rules or exception coverage. Reports list them under `skippedAdapters` (`Skipped adapters:` in text); this is not a finding.
+
+No command checks:
+
+- `requiredContracts` or `supportedEntryPoints` against imports, or that `identityProviderBranding.policyDocument` exists ([#830](https://github.com/sovereignsquad/general-design-system/issues/830))
+- `reviewDate` expiry. It is advisory for every exception; only `dependency-boundary` `removeBy` is date-checked ([#832](https://github.com/sovereignsquad/general-design-system/issues/832))
+- `lastReviewedAt` staleness ([#832](https://github.com/sovereignsquad/general-design-system/issues/832))
+- `gdsVersion` against installed packages ([#836](https://github.com/sovereignsquad/general-design-system/issues/836))
 
 Supported output modes:
 
@@ -52,16 +72,17 @@ gds-compliance expire-check --manifest ./gds-adoption.json --current-date 2026-0
 
 Exit behavior:
 
-- `0` when the manifest is valid and no compliance errors are found
-- non-zero when configuration is invalid or drift is detected
+- `0` when the command finds no error
+- non-zero when the manifest is invalid or, for the commands that scan, drift is detected
 - `expire-check` also exits non-zero when a dependency-boundary exception is past `removeBy` and its `enforcementMode` is `error`
 
 ## Covered rule classes
 
-Every rule lives in `packages/gds-compliance/index.js`. `runComplianceCheck` decides which families run.
+Manifest rules live in `packages/gds-compliance/manifest-validation.js`, repository rules in `packages/gds-compliance/index.js`. `runComplianceCheck` decides which families run.
 
 | Rule family | Findings | Source | Runs |
 |---|---|---|---|
+| Manifest schema | `manifest.schema.<keyword>` (with a JSON-pointer `path`), `manifest.parse` | `validateManifest`, `readManifest` | Always |
 | Manifest fields and compliance config types | `manifest.missingField`, `manifest.invalidException`, `manifest.invalidComplianceConfig` | `validateManifest` | Always |
 | Declared paths exist | `missing-adapter`, `missing-documentation-path`, `missing-protected-surface` | `runComplianceCheck` | Always, for each declared path |
 | Stale SSOT references in docs, including legacy paths to superseded local SSOT directories | `stale-documentation-reference` | `scanDocumentationFile` | Only on files listed in `compliance.documentationPaths` |
@@ -146,7 +167,7 @@ Each item differs from the rule's stated purpose and affects what a finding mean
 A run with no findings shows that, within the scope above, none of the rule families that ran matched. It does not show:
 
 - anything about stylesheets, markup, templates or non-JavaScript code
-- that the manifest validates against `schemas/gds-adoption.schema.json`
+- that `requiredContracts`, `supportedEntryPoints`, review dates or `gdsVersion` match reality (see [Canonical command contract](#canonical-command-contract))
 - anything only the strict rules check, when `compliance.strictMode` is not `true`: direct `@mantine/core` and `@tabler/icons-react` imports, raw controls, browser dialogs, raw tables, inline styles and colours, numeric radius, and local GDS adapters and wrappers
 - that `@sovereignsquad/gds-theme/styles.css` is loaded: no rule checks for it. No default rule flags a direct `import '@mantine/core/styles.css'`; listing `@mantine/core/styles.css` and `@mantine/notifications/styles.css` in `compliance.bannedImports` reports such imports as `forbidden-import` in JavaScript and TypeScript files, but an `@import` in a stylesheet is never read
 - that spacing, size and type values come from tokens: no compliance rule checks them, and the lint rule covers only the forms in [Lint scope](#lint-scope)
@@ -272,7 +293,7 @@ Dependency-boundary status contract:
 
 Under `compliance.strictMode`, an exception in status `active` or `removing` does not suppress `strict.*` findings; only `approved` and `temporary` do (see [Scanner scope](#scanner-scope)).
 
-`gds-compliance` will fail broad scopes such as `src/**` and will flag missing canonical fields as manifest drift. Use [EXCEPTION_SURFACES.md](EXCEPTION_SURFACES.md) and [TEMPLATES/gds-adoption.json.template](TEMPLATES/gds-adoption.json.template) as the normative examples.
+`gds-compliance` fails broad scopes such as `src/**` (`exception-broad-scope`). It reports fields the schema does not declare, values outside an enum or pattern and missing schema-required fields (`manifest.schema.*`), and missing exception fields (`exception-required-fields`, `exception-product-authored-metadata`, `dependency-boundary.missing-metadata`). Use [EXCEPTION_SURFACES.md](EXCEPTION_SURFACES.md) and [TEMPLATES/gds-adoption.json.template](TEMPLATES/gds-adoption.json.template) as the normative examples.
 
 Additional enforcement now applies for creator-authored experience exceptions:
 

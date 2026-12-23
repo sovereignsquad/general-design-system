@@ -73,6 +73,19 @@ If a deprecation is introduced too early:
 - keep deprecation history intact
 - update the removal target rather than silently deleting the record
 
+## Adoption manifest
+
+### Schema enforcement in `validate-manifest` and `check`
+
+`validate-manifest` no longer scans the repository; run `check` for that. Both now fail a manifest that does not match the packaged `gds-adoption.schema.json`. There is no opt-out. Fix by finding:
+
+| Finding | Fix |
+|---|---|
+| `manifest.schema.enum` on `productArchetype`, `migrationStatus`, adapter `status` or `supportedEntryPoints` | Use one of the values the message lists |
+| `manifest.schema.pattern` on `lastReviewedAt`, `reviewDate`, `removeBy` or `gdsVersion` | Write dates as `YYYY-MM-DD` and the version as `MAJOR.MINOR.PATCH` |
+| `manifest.schema.additionalProperties` | Remove the field. `exitCondition` belongs on an `approvedExceptions` entry, not a local adapter. `scopedBannedImports` and `plannedBannedImports` are not supported ([#833](https://github.com/sovereignsquad/general-design-system/issues/833)). `strictViolationFamilies` was never read |
+| `manifest.schema.type`, `required`, `minLength`, `minItems`, `uniqueItems` | Correct the value at the reported `path` |
+
 ## Root setup
 
 ### `GdsProvider` without the GDS stylesheet (3.8.0)

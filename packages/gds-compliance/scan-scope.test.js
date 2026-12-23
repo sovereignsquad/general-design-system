@@ -220,7 +220,7 @@ describe('compliance.ignorePaths', () => {
   ])('rejects %s', (_label, ignorePaths) => {
     const report = check(fixture({ 'src/a.ts': '' }, { compliance: { ignorePaths } }));
 
-    expect(report.findings.map((finding) => finding.rule)).toEqual(['manifest.invalidComplianceConfig']);
+    expect(report.findings.map((finding) => finding.rule).filter((rule) => !rule.startsWith('manifest.schema.'))).toEqual(['manifest.invalidComplianceConfig']);
   });
 
   it('is declared in the schema', () => {

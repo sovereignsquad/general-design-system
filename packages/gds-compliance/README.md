@@ -13,6 +13,7 @@ Installs from npmjs.com need no `.npmrc` entry and no token.
 ## Entry points
 
 - `@sovereignsquad/gds-compliance`: the programmatic API.
+- `@sovereignsquad/gds-compliance/gds-adoption.schema.json`: the manifest schema.
 - `gds-compliance` command:
 
 ```bash
@@ -21,6 +22,8 @@ gds-compliance check --manifest ./gds-adoption.json
 ```
 
 The scan skips git-ignored files, nested repositories, Python virtualenvs and `compliance.ignorePaths`.
+
+`validate-manifest` checks the manifest against the packaged `gds-adoption.schema.json`; `check` also scans the repository.
 
 Commands, output formats, strict mode and the manifest contract: https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md
 

@@ -7,6 +7,7 @@ import {
   formatExceptionLifecycleReport,
   formatReport,
   runComplianceCheck,
+  runManifestValidation,
 } from '../index.js';
 
 const [, , command, ...rest] = process.argv;
@@ -35,8 +36,16 @@ if (!['check', 'validate-manifest', 'adoption-report', 'exceptions', 'expire-che
   process.exit(1);
 }
 
-const report = runComplianceCheck({ manifestPath, currentDate });
+const report = command === 'validate-manifest'
+  ? runManifestValidation({ manifestPath })
+  : runComplianceCheck({ manifestPath, currentDate });
 let output = '';
+
+// An unreadable manifest has nothing for the other views to report.
+if (command !== 'validate-manifest' && !report.scanScope) {
+  console.log(formatReport(report, format));
+  process.exit(1);
+}
 
 if (command === 'adoption-report') {
   output = formatAdoptionReport(createAdoptionReport(report, { currentDate }), format);

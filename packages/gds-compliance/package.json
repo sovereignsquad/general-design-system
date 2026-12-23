@@ -14,7 +14,8 @@
     "gds-compliance": "bin/gds-compliance.js"
   },
   "exports": {
-    ".": "./index.js"
+    ".": "./index.js",
+    "./gds-adoption.schema.json": "./gds-adoption.schema.json"
   },
   "files": [
     "bin",
@@ -25,6 +26,9 @@
     "declarations.js",
     "import-parser.js",
     "scan-scope.js",
+    "manifest-validation.js",
+    "json-position.js",
+    "gds-adoption.schema.json",
     "source-tokens.js",
     "standalone-html.js",
     "generated-accent-background-vars.js"
@@ -37,5 +41,8 @@
     "type": "git",
     "url": "git+https://github.com/sovereignsquad/general-design-system.git",
     "directory": "packages/gds-compliance"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
   }
 }

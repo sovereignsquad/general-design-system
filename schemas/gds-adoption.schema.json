@@ -16,12 +16,17 @@
     "lastReviewedAt"
   ],
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Schema reference for editor tooling."
+    },
     "schemaVersion": {
       "type": "integer",
       "minimum": 1
     },
     "gdsVersion": {
       "type": "string",
+      "description": "Version as MAJOR.MINOR.PATCH.",
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "productArchetype": {
@@ -33,6 +38,9 @@
       "items": {
         "type": "string",
         "enum": [
+          "@sovereignsquad/gds",
+          "@sovereignsquad/gds/client",
+          "@sovereignsquad/gds/server",
           "@sovereignsquad/gds-theme",
           "@sovereignsquad/gds-theme/client",
           "@sovereignsquad/gds-theme/server",
@@ -144,6 +152,7 @@
           "owner": { "type": "string", "minLength": 1 },
           "reviewDate": {
             "type": "string",
+            "description": "Date as YYYY-MM-DD.",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
           "exitCondition": { "type": "string", "minLength": 1 },
@@ -153,12 +162,14 @@
           },
           "removeBy": {
             "type": "string",
+            "description": "Date as YYYY-MM-DD.",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         },
         "allOf": [
           {
             "if": {
+              "required": ["category"],
               "properties": {
                 "category": {
                   "const": "product-authored-experience"
@@ -175,6 +186,7 @@
           },
           {
             "if": {
+              "required": ["category"],
               "properties": {
                 "category": {
                   "const": "dependency-boundary"
@@ -261,6 +273,48 @@
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
+        "approvedMediaPrimitives": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Media contracts accepted as local adapters. Read only when strictMode is true."
+        },
+        "approvedReportingPrimitives": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Reporting contracts accepted as local adapters. Read only when strictMode is true."
+        },
+        "approvedAccessPrimitives": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Access contracts accepted as local adapters. Read only when strictMode is true."
+        },
+        "approvedAdminPrimitives": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Admin contracts accepted as local adapters. Read only when strictMode is true."
+        },
+        "localizedRouteCoverage": {
+          "type": "array",
+          "description": "Routes whose copy must be translated in full, and the locales that cover them.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["routePrefix", "fullCopyLocales"],
+            "properties": {
+              "routePrefix": { "type": "string", "minLength": 1 },
+              "fullCopyLocales": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
         "approvedTemporaryExceptions": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
@@ -325,6 +379,7 @@
     },
     "lastReviewedAt": {
       "type": "string",
+      "description": "Date as YYYY-MM-DD.",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
   }
