@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
+import { findAccentBackgrounds } from './accent-background.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
@@ -1334,19 +1335,12 @@ function scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }) {
   return findings;
 }
 
-const DESIGN_RULE_BACKGROUND_KEY_PATTERN = /\b(?:background|backgroundColor|background-color|bg)\s*[:=]/;
 // No `\s*` before the paren: real call syntax never has a space here in this codebase's
 // style, and allowing one matched English prose mentioning the function name before an
 // unrelated parenthetical (e.g. "...supporting createBrandTheme (GH-316).") as if it were
 // a call site -- a real false positive caught by this scan's own first live run against
 // this repository's reference site (issue #652).
 const CREATE_BRAND_THEME_CALL_PATTERN = /\bcreateBrandTheme\(/;
-
-/** True if `token` (a `--gds-*` variable name) appears in `text` at a name boundary -- not as a prefix of a longer, unrelated variable name (e.g. `--gds-brand-accent-tint`). Mirrors gds-eslint-config's no-accent-as-background rule (issue #647) -- reimplemented here, not imported, since gds-compliance ships with zero runtime dependencies and importing a devDependency-only package across the publish boundary would add one just for this helper. */
-function containsAccentToken(text, token) {
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\w-])${escaped}(?![\\w-])`).test(text);
-}
 
 /**
  * Scans a consumer's own source for the same accent-as-background misuse issue #647's
@@ -1366,24 +1360,16 @@ function scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }) {
 
   for (const filePath of sourceFiles) {
     const raw = readFileSync(filePath, 'utf8');
-    const content = stripComments(raw);
     const codeOnly = stripComments(raw, { blankStrings: true });
     const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
-    const lines = content.split('\n');
-
-    lines.forEach((lineText, index) => {
-      if (!DESIGN_RULE_BACKGROUND_KEY_PATTERN.test(lineText)) return;
-      for (const token of ACCENT_BACKGROUND_VARIABLES) {
-        if (containsAccentToken(lineText, token)) {
-          findings.push({
-            rule: 'design-rule.accent-as-background',
-            severity: enforced ? 'error' : 'warn',
-            file: `${relativePath}:${index + 1}`,
-            message: `Token "${token}" is classified accent (issue #644) -- meant to be scarce, never a background fill.`,
-          });
-        }
-      }
-    });
+    for (const { token, line, column } of findAccentBackgrounds(raw, ACCENT_BACKGROUND_VARIABLES)) {
+      findings.push({
+        rule: 'design-rule.accent-as-background',
+        severity: enforced ? 'error' : 'warn',
+        file: `${relativePath}:${line}:${column}`,
+        message: `Token "${token}" is classified accent (issue #644) -- meant to be scarce, never a background fill.`,
+      });
+    }
 
     // A call in code, not the name quoted in a string (documentation copy that names the API).
     if (CREATE_BRAND_THEME_CALL_PATTERN.test(codeOnly) && !/\bdesignRuleProfile\b/.test(codeOnly)) {

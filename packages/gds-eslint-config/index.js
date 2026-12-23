@@ -22,7 +22,50 @@ function isForbiddenImport(source, allowedImports) {
   });
 }
 
-const BACKGROUND_PROP_PATTERN = /\b(?:background|backgroundColor|background-color|bg)\s*[:=]/;
+const BACKGROUND_KEYS = new Set(['background', 'backgroundColor', 'background-color', 'bg']);
+const CSS_BACKGROUND_DECLARATION = /(?<![^\s;{"'`])(?:background-color|background)\s*:/g;
+const COMPARISON_OPERATORS = new Set(['==', '===', '!=', '!==']);
+
+/** The value of each CSS background declaration in `text`: up to `;`, `}` or a closing quote outside `(...)` and `${...}`. */
+function cssBackgroundValues(text) {
+  const values = [];
+  for (const match of text.matchAll(CSS_BACKGROUND_DECLARATION)) {
+    let start = match.index + match[0].length;
+    while (/\s/.test(text[start] ?? '')) start += 1;
+    let parens = 0;
+    let braces = 0;
+    let end = start;
+    for (; end < text.length; end += 1) {
+      const ch = text[end];
+      if (ch === '(') parens += 1;
+      else if (ch === ')') parens -= 1;
+      else if (ch === '$' && text[end + 1] === '{') { braces += 1; end += 1; } else if (ch === '{' && braces > 0) braces += 1;
+      else if (ch === '}' && braces > 0) braces -= 1;
+      else if (parens <= 0 && braces === 0 && ';{}"\'<'.includes(ch)) break;
+    }
+    values.push(text.slice(start, end));
+  }
+  return values;
+}
+
+/** The string and template nodes that can become the value of `node`; object keys and comparison operands are not values. */
+function valueStrings(node, sourceCode, found = []) {
+  if (!node || typeof node.type !== 'string') return found;
+  if (node.type === 'Literal') {
+    if (typeof node.value === 'string') found.push({ node, text: node.value });
+    return found;
+  }
+  if (node.type === 'TemplateElement') {
+    found.push({ node, text: node.value.raw });
+    return found;
+  }
+  if (node.type === 'BinaryExpression' && COMPARISON_OPERATORS.has(node.operator)) return found;
+  for (const key of sourceCode.visitorKeys[node.type] ?? []) {
+    if (node.type === 'Property' && key === 'key') continue;
+    for (const child of [node[key]].flat()) valueStrings(child, sourceCode, found);
+  }
+  return found;
+}
 
 /** True if `token` (a `--gds-*` variable name) appears in `text` at a name boundary -- not as a prefix of a longer, unrelated variable name (e.g. `--gds-brand-accent-tint`). */
 function containsAccentToken(text, token) {
@@ -62,30 +105,45 @@ function createNoAccentAsBackgroundRule(options) {
         return {};
       }
 
+      const sourceCode = context.sourceCode;
+      const reported = new Set();
+
       const checkText = (node, text) => {
-        if (!BACKGROUND_PROP_PATTERN.test(text)) return;
         for (const token of accentVars) {
-          if (allowedAccentBackgrounds.includes(token)) continue;
-          if (containsAccentToken(text, token)) {
-            context.report({ node, messageId: 'accentAsBackground', data: { token } });
-          }
+          if (allowedAccentBackgrounds.includes(token) || !containsAccentToken(text, token)) continue;
+          const key = `${node.range[0]}:${token}`;
+          if (reported.has(key)) continue;
+          reported.add(key);
+          context.report({ node, messageId: 'accentAsBackground', data: { token } });
         }
+      };
+
+      const checkValue = (name, value) => {
+        if (!BACKGROUND_KEYS.has(name)) return;
+        for (const { node, text } of valueStrings(value, sourceCode)) checkText(node, text);
+      };
+
+      const checkCss = (node, text) => {
+        for (const value of cssBackgroundValues(text)) checkText(node, value);
       };
 
       return {
         Property(node) {
-          const keyText = node.key.type === 'Identifier' ? node.key.name : node.key.value;
-          if (typeof keyText !== 'string' || !/^(?:background|backgroundColor|background-color|bg)$/.test(keyText)) {
-            return;
-          }
-          if (node.value.type === 'Literal' && typeof node.value.value === 'string') {
-            checkText(node, `${keyText}: ${node.value.value}`);
-          } else if (node.value.type === 'TemplateLiteral') {
-            checkText(node, `${keyText}: ${context.sourceCode.getText(node.value)}`);
-          }
+          if (node.parent.type !== 'ObjectExpression' || node.computed) return;
+          checkValue(node.key.type === 'Identifier' ? node.key.name : node.key.value, node.value);
         },
-        TemplateElement(node) {
-          checkText(node, node.value.raw);
+        JSXAttribute(node) {
+          checkValue(node.name.name, node.value);
+        },
+        AssignmentExpression(node) {
+          if (node.left.type !== 'MemberExpression' || node.left.computed) return;
+          checkValue(node.left.property.name, node.right);
+        },
+        Literal(node) {
+          if (typeof node.value === 'string') checkCss(node, node.value);
+        },
+        TemplateLiteral(node) {
+          checkCss(node, sourceCode.getText(node).slice(1, -1));
         },
       };
     },

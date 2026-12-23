@@ -89,6 +89,14 @@ Strict consumer drift rules (remediation text: `STRICT_RULE_METADATA`):
 - `strict.inline-style` for inline `style={{ ... }}` drift outside approved scopes
 - `strict.local-gds-adapter` for undeclared local `components/gds/*` adapters
 
+`design-rule.accent-as-background` reports an accent-classed token only when it is part of a background value:
+
+- the value of a `background`, `backgroundColor`, `'background-color'` or `bg` object property
+- the value of a `bg` or `background` JSX attribute, or of a `.background` / `.backgroundColor` assignment
+- the value of a `background:` or `background-color:` declaration inside a string or template literal
+
+A custom-property definition key (`'--gds-brand-accent': x`) is a definition, not a use. The value may wrap over several lines, and nested functions such as `linear-gradient(...)` belong to it. The finding's location is `path:line:column` of the token.
+
 ### Scanner scope
 
 The source rules scan only the directory that contains the manifest.
@@ -109,7 +117,7 @@ Each item differs from the rule's stated purpose and affects what a finding mean
 
 - `strict.browser-dialog` matches the text `alert(` and `confirm(` (with or without `window.`). The `confirm(...)` call returned by `useGdsConfirm()` is reported. `window.prompt(` is not matched.
 - `forbidden-color` and `strict.raw-color` match `#` followed by 3 to 8 hexadecimal characters. A hashtag such as `#b2b` in a string is reported as a colour. `hsl()`, `hsla()` and `oklch()` values are not matched.
-- `design-rule.accent-as-background` matches when an accent token name and a background property appear on the same line, whichever property holds the token.
+- `design-rule.accent-as-background` reads values written in the source. It does not follow indirection (`'--card-bg': 'var(--gds-brand-accent)'` used as `background: var(--card-bg)`, or a variable passed as `bg={fill}`).
 - A repository path in `protectedSurfacePaths` passes manifest validation whatever its extension, but only files with an extension in `SOURCE_EXTENSIONS` are ever scanned.
 
 ### What a zero-finding run proves

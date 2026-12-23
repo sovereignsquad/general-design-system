@@ -149,14 +149,15 @@ enforcement points, source-level only — neither has visibility into rendered p
   time.
 - **Lint-time, across any source file**: `@sovereignsquad/gds-eslint-config`'s
   `no-accent-as-background` rule flags any accent-classed `--gds-*` custom property used as a
-  `background`/`backgroundColor`/`bg` value. It's opt-in (`accentBackgroundVariables`, backed
+  `background`/`backgroundColor`/`bg` value: an object property, a `bg`/`background` JSX attribute,
+  a `.background` assignment, or a `background:` declaration inside a string or template. It's opt-in (`accentBackgroundVariables`, backed
   by the generated `ACCENT_BACKGROUND_VARIABLES` list) since the rule has no built-in default
   list — see `packages/gds-eslint-config/README.md` for the option shape and
   `allowedAccentBackgrounds` (the reviewed exceptions this repo's own source already needs: a
   CTA fill, a badge fill, an active-tab indicator — the intended small-surface use of an
   accent token, not a scarcity violation).
 - **CI-time, without running the app**: `gds-compliance check-design-rules` (below) scans
-  committed source for the same misuse, plus any `createBrandTheme(...)` call with no
+  committed source for the same misuse (a custom-property definition key is not a use), plus any `createBrandTheme(...)` call with no
   `designRuleProfile` at all.
 
 ## Measurement: declared vs. measured (#649, #650)
@@ -218,7 +219,7 @@ npx gds-compliance check-design-rules --manifest ./gds-adoption.json --format te
 
 ```text
 GDS compliance check found 2 issue(s):
-- [warn] design-rule.accent-as-background (src/components/Hero.tsx:42): Token "--gds-brand-accent" is classified accent (issue #644) -- meant to be scarce, never a background fill.
+- [warn] design-rule.accent-as-background (src/components/Hero.tsx:42:28): Token "--gds-brand-accent" is classified accent (issue #644) -- meant to be scarce, never a background fill.
 - [warn] design-rule.missing-profile (src/theme.ts:10): createBrandTheme(...) call has no designRuleProfile (issue #648) -- adoption-visibility signal, not a hard requirement.
 ```
 

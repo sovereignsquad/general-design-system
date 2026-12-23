@@ -19,6 +19,9 @@
   "files": [
     "bin",
     "index.js",
+    "accent-background.js",
+    "declarations.js",
+    "source-tokens.js",
     "generated-accent-background-vars.js"
   ],
   "publishConfig": {

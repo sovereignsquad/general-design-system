@@ -100,7 +100,7 @@ npx gds-compliance check-design-rules --manifest ./gds-adoption.json --format te
 
 ```text
 GDS compliance check found 2 issue(s):
-- [warn] design-rule.accent-as-background (src/components/Hero.tsx:42): Token "--gds-brand-accent" is classified accent (issue #644) -- meant to be scarce, never a background fill.
+- [warn] design-rule.accent-as-background (src/components/Hero.tsx:42:28): Token "--gds-brand-accent" is classified accent (issue #644) -- meant to be scarce, never a background fill.
 - [warn] design-rule.missing-profile (src/theme.ts:10): createBrandTheme(...) call has no designRuleProfile (issue #648) -- adoption-visibility signal, not a hard requirement.
 ```
 
