@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
+import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
@@ -827,9 +828,14 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
   }
 
   for (const filePath of sourceFiles) {
-    const content = stripComments(readFileSync(filePath, 'utf8'));
+    const raw = readFileSync(filePath, 'utf8');
+    const content = stripComments(raw);
+    const imports = parseImports(raw);
+    const usesMantine = (name) => importsAny(imports, content, '@mantine/core', [name]);
+    const usesGds = (...names) => importsAny(imports, content, GDS_ENTRY_SPECIFIER, names);
 
-    if (/AppShell\s+as\s+MantineAppShell|<MantineAppShell\b|from\s+['"]@mantine\/core['"][\s\S]{0,120}AppShell/.test(content)) {
+    if (usesMantine('AppShell')
+      || (/<MantineAppShell\b/.test(content) && !localNames(imports, GDS_ENTRY_SPECIFIER, 'AppShell').includes('MantineAppShell'))) {
       findings.push({
         rule: 'strict.shell.mantine-app-shell',
         severity: 'error',
@@ -839,8 +845,8 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
     }
 
     if (/(interface|type)\s+\w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*\s*[\{=]|export function \w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*/.test(content)
-      && /from\s+['"]@mantine\/core['"][\s\S]{0,200}\bButton\b/.test(content)
-      && !/from\s+['"]@sovereignsquad\/gds-core['"][\s\S]{0,200}\bActionBar\b/.test(content)) {
+      && usesMantine('Button')
+      && !usesGds('ActionBar')) {
       findings.push({
         rule: 'strict.action.legacy-wrapper',
         severity: 'error',
@@ -850,8 +856,8 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
     }
 
     if (/export function \w*(Listing|Venue|Event|Community|Product|Card)\w*\s*\(/.test(content)
-      && /from\s+['"]@mantine\/core['"][\s\S]{0,240}\bCard\b/.test(content)
-      && !/from\s+['"]@sovereignsquad\/gds-core['"][\s\S]{0,260}\b(ListingCard|PublicProductCard|PublicFoodCard|MediaCard)\b/.test(content)) {
+      && usesMantine('Card')
+      && !usesGds('ListingCard', 'PublicProductCard', 'PublicFoodCard', 'MediaCard')) {
       findings.push({
         rule: 'strict.listing.local-card-wrapper',
         severity: 'error',
@@ -862,7 +868,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
 
     if (/export function \w*(Upload|Media|Asset|ImagePicker|Dropzone)\w*\s*\(/.test(content)
       && (/<input[^>]+type=["']file["']/.test(content) || /\bDropzone\b/.test(content))
-      && !/from\s+['"]@sovereignsquad\/gds-core['"][\s\S]{0,260}\b(MediaField|UploadDropzone)\b/.test(content)) {
+      && !usesGds('MediaField', 'UploadDropzone')) {
       findings.push({
         rule: 'strict.media.local-upload-wrapper',
         severity: 'error',
@@ -873,7 +879,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
 
     if (/export function \w*(Report|Chart|Evidence|Analytics|Metric)\w*\s*\(/.test(content)
       && (/\bChart\b|recharts|chart\.js|<canvas\b|svg\s+role=["']img["']/.test(content))
-      && !/from\s+['"]@sovereignsquad\/gds-core['"][\s\S]{0,320}\b(ReportingSection|PeriodSelector|EvidencePanel|ChartTokenPanel|StatsSection|MetricCard)\b/.test(content)) {
+      && !usesGds('ReportingSection', 'PeriodSelector', 'EvidencePanel', 'ChartTokenPanel', 'StatsSection', 'MetricCard')) {
       findings.push({
         rule: 'strict.reporting.local-chart-wrapper',
         severity: 'error',
@@ -884,7 +890,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
 
     if (/export function \w*(Auth|Login|Social|AccessDenied|Protected|Recovery)\w*\s*\(/.test(content)
       && (/\b(google|apple|github|microsoft|facebook)\b/i.test(content) || /Access denied|Sign in required|Session expired/i.test(content))
-      && !/from\s+['"]@sovereignsquad\/gds-core['"][\s\S]{0,360}\b(AuthShell|ProviderIdentityButton|ProviderIdentityButtonGroup|SocialAuthButtons|AccessSummary|AccessRecoveryPanel)\b/.test(content)) {
+      && !usesGds('AuthShell', 'ProviderIdentityButton', 'ProviderIdentityButtonGroup', 'SocialAuthButtons', 'AccessSummary', 'AccessRecoveryPanel')) {
       findings.push({
         rule: 'strict.access.local-auth-wrapper',
         severity: 'error',
@@ -1185,20 +1191,14 @@ const BRAND_PROVIDERS = ['google', 'apple', 'facebook', 'github', 'microsoft', '
 const MANTINE_CONTROL_NAMES = ['Button', 'UnstyledButton', 'ActionIcon'];
 
 function mantineControlImports(content) {
-  const names = new Set();
-  for (const match of content.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@mantine\/core['"]/g)) {
-    for (const specifier of match[1].split(',')) {
-      const [imported, local] = specifier.trim().split(/\s+as\s+/);
-      if (MANTINE_CONTROL_NAMES.includes(imported)) names.add((local ?? imported).trim());
-    }
-  }
-  return names;
+  const imports = parseImports(content);
+  return MANTINE_CONTROL_NAMES.flatMap((name) => localNames(imports, '@mantine/core', name));
 }
 
 /** Reads each `<Name ...>children</Name>` or `<Name ... />` element, skipping `>` inside braces and quotes. */
 function readJsxElements(content, name) {
   const elements = [];
-  const opener = new RegExp(`<${name}(?=[\\s/>])`, 'g');
+  const opener = new RegExp(`<${escapeRegex(name)}(?=[\\s/>])`, 'g');
   for (const match of content.matchAll(opener)) {
     let index = match.index + match[0].length;
     let depth = 0;
@@ -1219,33 +1219,40 @@ function readJsxElements(content, name) {
     }
     const attributes = content.slice(match.index + match[0].length, index);
     if (attributes.trimEnd().endsWith('/')) {
-      elements.push({ attributes, children: '' });
+      elements.push({ attributes, children: '', offset: match.index });
       continue;
     }
     const close = content.indexOf(`</${name}>`, index);
-    elements.push({ attributes, children: close === -1 ? '' : content.slice(index + 1, close) });
+    elements.push({ attributes, children: close === -1 ? '' : content.slice(index + 1, close), offset: match.index });
   }
   return elements;
 }
 
 /**
- * True when a Mantine button-like control names a sign-in provider in its own label,
- * `aria-label` or brand icon, or starts a provider sign-in from `href`/`onClick`. A provider
- * word elsewhere in the file (a form field, a linked-accounts list) does not count.
+ * Offsets of Mantine button-like controls that name a sign-in provider in their own label,
+ * `aria-label`, `label` or brand icon, or start a provider sign-in from `href`/`onClick`. A
+ * provider word elsewhere in the file (a form field, a linked-accounts list) does not count.
  */
-function hasHandBuiltProviderControl(content) {
+function handBuiltProviderControls(content, approvedProviders) {
   const brand = BRAND_PROVIDERS.join('|');
-  const brandLabel = new RegExp(`\\b(?:${brand})\\b|IconBrand(?:${brand})`, 'i');
+  // `email` is matched by its sign-in phrase only, so "Resend email" is not a provider control.
+  const named = [...new Set([...BRAND_PROVIDERS, ...approvedProviders])]
+    .filter((provider) => provider !== 'email')
+    .map(escapeRegex)
+    .join('|');
+  const brandLabel = new RegExp(`\\b(?:${named})\\b|IconBrand(?:${brand})`, 'i');
   const emailSignIn = /\b(?:sign|log)\s*(?:in|up)\b[^<{]*\bemail\b|\bcontinue\s+with\s+email\b/i;
   const signInAction = new RegExp(`/api/auth/(?:signin/)?(?:${brand}|email)\\b|signIn\\(\\s*['"\`](?:${brand}|email)['"\`]`, 'i');
+  const offsets = [];
   for (const name of mantineControlImports(content)) {
-    for (const { attributes, children } of readJsxElements(content, name)) {
-      const ariaLabel = attributes.match(/aria-label\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*['"`]([^'"`]*)['"`]\s*\})/);
-      const label = `${children} ${ariaLabel ? (ariaLabel[1] ?? ariaLabel[2] ?? ariaLabel[3]) : ''}`;
-      if (brandLabel.test(label) || emailSignIn.test(label) || signInAction.test(attributes)) return true;
+    for (const { attributes, children, offset } of readJsxElements(content, name)) {
+      const labels = [...attributes.matchAll(/(?<![\w-])(?:aria-label|label)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*['"`]([^'"`]*)['"`]\s*\})/g)]
+        .map((match) => match[1] ?? match[2] ?? match[3]);
+      const label = [children, ...labels].join(' ');
+      if (brandLabel.test(label) || emailSignIn.test(label) || signInAction.test(attributes)) offsets.push(offset);
     }
   }
-  return false;
+  return offsets.sort((a, b) => a - b);
 }
 
 function scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }) {
@@ -1271,11 +1278,11 @@ function scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }) {
     const relativePath = normalizePath(filePath).replace(`${sourceRoot}/`, '');
 
     if (!/(?:SocialAuthButtons|ProviderIdentityButton|ProviderIdentityButtonGroup)/.test(content)) {
-      if (hasHandBuiltProviderControl(content)) {
+      for (const offset of handBuiltProviderControls(content, approvedProviders)) {
         findings.push({
           rule: 'identity.provider.custom-controls.warn',
           severity: 'warn',
-          file: relativePath,
+          file: `${relativePath}:${content.slice(0, offset).split('\n').length}`,
           message: 'Social identity controls appear to use Mantine primitives directly. Consider using SocialAuthButtons or ProviderIdentityButton/ProviderIdentityButtonGroup and policy-conformant provider rendering.',
         });
       }
@@ -1413,7 +1420,10 @@ function scanThemeGovernance({ manifestRoot, manifest, sourceFiles }) {
       continue;
     }
 
-    if (/import\s*\{[^}]*\bextendGdsTheme\b[^}]*\}\s*from\s*['"]@sovereignsquad\/gds(?:-theme)?(?:\/(?:client|server))?['"]/.test(content)) {
+    const importsExtendHelper = parseImports(content).some((entry) => !entry.typeOnly && !entry.reExport
+      && /^@sovereignsquad\/gds(?:-theme)?(?:\/(?:client|server))?$/.test(entry.specifier)
+      && entry.named.some((binding) => binding.imported === 'extendGdsTheme'));
+    if (importsExtendHelper) {
       findings.push({
         rule: 'theme.noncanonical-extend-helper',
         severity: 'error',

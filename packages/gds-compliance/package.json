@@ -21,6 +21,7 @@
     "index.js",
     "accent-background.js",
     "declarations.js",
+    "import-parser.js",
     "source-tokens.js",
     "generated-accent-background-vars.js"
   ],

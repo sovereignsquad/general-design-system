@@ -320,7 +320,7 @@ For identity-provider branding governance, declare a dedicated policy block:
 - rejects providers not listed in `approvedProviders`
 - errors when a provider usage sets `variant` outside `allowedVariants`
 - errors on forbidden prop customizations defined in `forbiddenCustomizations`
-- warns on a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label, `aria-label`, brand icon or sign-in action names a provider; a provider word elsewhere in the file does not count
+- warns at `path:line` on a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label, `aria-label`, `label`, brand icon or sign-in action names a provider; a provider word elsewhere in the file does not count, and a translated label such as `{t('linkGoogle')}` is not statically known
 
 For repositories targeting true GDS-only enforcement, enable strict mode:
 
@@ -349,6 +349,8 @@ Strict mode adds hard failures for:
 - local media/upload wrappers that should use `MediaField` or `UploadDropzone`
 - local reporting/chart wrappers that should use `ReportingSection`, `EvidencePanel`, `PeriodSelector`, or `ChartTokenPanel`
 - local auth/access wrappers that should use `AuthShell`, provider identity controls, `AccessSummary`, or `AccessRecoveryPanel`
+
+A wrapper rule reads the file's `import` and `export ... from` declarations. A file is exempt when it imports one of the rule's GDS names from `@sovereignsquad/gds` or `@sovereignsquad/gds-core`, each optionally with `/client` or `/server`. Names match by imported name, so aliases count, and so does `<Ns.Name>` through a namespace import. `import type` never counts. A Mantine component counts when it is imported from `@mantine/core` under any alias. Dynamic `import()` and `require()` are not read.
 
 For the official reference site, strict mode should also be treated as the baseline expectation, not an optional maturity step. `apps/playground` is the canonical proof that docs, demos, and theme exploration can be delivered through GDS-owned contracts.
 
