@@ -7,7 +7,7 @@
     "demoed": 354,
     "explained": 212,
     "variationsShown": 486,
-    "useCase": 113
+    "useCase": 115
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 105,
-  "tokensWithGaps": 390,
+  "tokensSatisfyingAll": 107,
+  "tokensWithGaps": 388,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -5130,38 +5130,6 @@
       ]
     },
     {
-      "token": "--gds-vibe-muted",
-      "role": "vibe-muted",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-vibe-focus",
-      "role": "vibe-focus",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-vibe-link",
       "role": "vibe-link",
       "declaredIn": [
@@ -6399,6 +6367,34 @@
     {
       "token": "--gds-vibe-text",
       "role": "vibe-text",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-vibe-muted",
+      "role": "vibe-muted",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-vibe-focus",
+      "role": "vibe-focus",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

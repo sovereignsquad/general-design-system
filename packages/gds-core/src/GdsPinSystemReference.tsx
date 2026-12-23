@@ -3,13 +3,18 @@
 import { useMemo } from 'react';
 import { Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
-  GDS_ACCENT_SHADES, getGdsContrastRatio, getGdsVibeThemeCssVariables,
+  GDS_ACCENT_SHADES, getGdsExactContrastRatio, getGdsVibeThemeCssVariables,
   resolveGdsAccentTokens, type GdsAccentName, type GdsThemePresetId,
   useGdsAmbientTheme, useGdsTranslation,
 } from '@sovereignsquad/gds-theme';
 import { GdsBadge } from './GdsBadge';
 import { GdsMapPinBadge } from './GdsMapPinBadge';
 import { GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_SELECTED_SCALE } from './GdsMapPinBadge.shared';
+
+/** Two decimals; a ratio under 4.5:1 is rounded down so it never prints as 4.50. */
+function formatFilledRatio(ratio: number): string {
+  return (ratio < 4.5 ? Math.floor(ratio * 100) / 100 : ratio).toFixed(2);
+}
 
 /** Props for {@link GdsPinSystemReference}. */
 export interface GdsPinSystemReferenceProps {
@@ -42,8 +47,8 @@ export function GdsPinSystemReference({
     return accents.flatMap((accent) => GDS_ACCENT_SHADES.map((shade) => {
       const value = tokens[`--gds-accent-${accent}-${shade}`];
       // Filled mode: white icon on accent, measured with the release-gate resolver.
-      const filled = getGdsContrastRatio('#ffffff', value);
-      const outline = getGdsContrastRatio(value, surface);
+      const filled = getGdsExactContrastRatio('#ffffff', value);
+      const outline = getGdsExactContrastRatio(value, surface);
       return { accent, shade, value, filled, outline };
     }));
   }, [accents, activeScheme, activePreset]);
@@ -139,7 +144,7 @@ export function GdsPinSystemReference({
                     <GdsBadge
                       tone={(row.filled ?? 0) >= 4.5 ? 'success' : 'danger'}
                       icon={(row.filled ?? 0) >= 4.5 ? 'Success' : 'Danger'}
-                      label={`${row.filled?.toFixed(2) ?? '—'}:1 / 4.5`}
+                      label={`${formatFilledRatio(row.filled)}:1 / 4.5`}
                     />
                   </Table.Td>
                   <Table.Td><Text size="sm">{row.outline?.toFixed(2) ?? '—'}:1</Text></Table.Td>

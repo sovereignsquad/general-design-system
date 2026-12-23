@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { gdsDarkPublicTheme, gdsEditorialPublicTheme, gdsFlatSurfaceTheme, gdsTheme } from './theme';
+import { getGdsExactContrastRatio } from './contrast';
+import { createPublicBrandTheme, gdsDarkPublicTheme, gdsEditorialPublicTheme, gdsFlatSurfaceTheme, gdsTheme } from './theme';
 import { GDS_SPACE_ROLE_KEYS, GDS_SPACE_STEPS } from './axes';
 
 describe('gdsTheme spacing keys (#1071, #1078)', () => {
@@ -116,5 +117,35 @@ describe('Badge type tokens (#952)', () => {
     const root = (gdsTheme.components.Badge.styles as { root: Record<string, string> }).root;
     expect(root.fontWeight).toBe('var(--gds-badge-font-weight, var(--gds-weight-bold))');
     expect(root.textTransform).toBe('var(--gds-badge-text-transform, uppercase)');
+  });
+});
+
+describe('createPublicBrandTheme canvas (#768)', () => {
+  const variables = (theme: { other?: Record<string, unknown> }) => theme.other?.gdsCssVariables as Record<string, string>;
+
+  it('derives text roles that reach 4.5:1 on the supplied page colour, in both schemes', () => {
+    const vars = variables(createPublicBrandTheme({ canvas: '#f7f5ef' }));
+    // The default meta role is below 4.5:1 on this canvas.
+    expect(getGdsExactContrastRatio('#64748b', '#f7f5ef')).toBeLessThan(4.5);
+    expect(vars['--gds-bg-page']).toBe('#f7f5ef');
+    for (const role of ['--gds-text-body', '--gds-text-primary', '--gds-text-meta', '--gds-text-secondary']) {
+      expect(getGdsExactContrastRatio(vars[role], vars['--gds-bg-page'])).toBeGreaterThanOrEqual(4.5);
+      expect(getGdsExactContrastRatio(vars[`${role}-dark`], vars['--gds-bg-page-dark'])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('accepts a dark page colour for the dark scheme and keeps other theme variables', () => {
+    const vars = variables(createPublicBrandTheme({
+      canvas: { dark: '#3a3a3a' },
+      overrides: { other: { gdsCssVariables: { '--gds-price': '#111111' } } },
+    }));
+    expect(vars['--gds-price']).toBe('#111111');
+    expect(getGdsExactContrastRatio(vars['--gds-text-secondary-dark'], '#3a3a3a')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('rejects a canvas of the wrong polarity or form', () => {
+    expect(() => createPublicBrandTheme({ canvas: '#101010' })).toThrow(/canvas\.light/);
+    expect(() => createPublicBrandTheme({ canvas: { dark: '#ffffff' } })).toThrow(/canvas\.dark/);
+    expect(() => createPublicBrandTheme({ canvas: 'var(--page)' })).toThrow(/canvas\.light/);
   });
 });

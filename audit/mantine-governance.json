@@ -442,6 +442,7 @@
       "why": "GDS does not change gdsTheme.colors.red.2 from Mantine's default",
       "files": [
         "packages/gds-core/src/AccentPanel.tsx",
+        "packages/gds-core/src/error-text.ts",
         "packages/gds-theme/styles.css"
       ]
     },
@@ -478,7 +479,9 @@
       "files": [
         "packages/gds-core/src/AccentPanel.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/SectionPanel.tsx"
+        "packages/gds-core/src/SectionPanel.tsx",
+        "packages/gds-core/src/error-text.ts",
+        "packages/gds-theme/styles.css"
       ]
     },
     {

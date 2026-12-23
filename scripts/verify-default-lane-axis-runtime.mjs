@@ -4,13 +4,18 @@
 //    preset attribute and no injected variables (the gdsTheme / createPublicBrandTheme lane),
 //    measuring the reads components make (axis tokens, badge pairs and the brand-primary fill),
 //    in light and dark.
-// 2. apps/reference-vite (gdsDarkPublicTheme), served from its built dist/: the FeatureBand
+// 2. Each theme lane (scripts/lib/theme-lanes.mjs) server-rendered through GdsProvider with real
+//    GDS components: the computed contrast of their secondary text, the text-role bindings and
+//    the forced-colors mapping, in light and dark at 390px and 1440px.
+// 3. apps/reference-vite (gdsDarkPublicTheme), served from its built dist/: the FeatureBand
 //    process step pill and the EditorialHero action, in light and dark.
 import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { createCdpClient, evaluate, launchBrowser, wait } from './lib/browser-runtime.mjs';
+import { CUSTOM_CANVAS, renderLane, themeLanes } from './lib/theme-lanes.mjs';
 
 const ROOT = process.cwd();
 const gdsStyles = join(ROOT, 'packages/gds-theme/styles.css');
@@ -76,6 +81,74 @@ const MEASURE_REFERENCE = `(() => {
     heroPadding: hero ? [getComputedStyle(hero).paddingTop, getComputedStyle(hero).paddingLeft] : null,
   };
 })()`;
+
+// Every visible text element inside a probe, with the first opaque background behind it, and the
+// computed colour of each text-role variable where the probes render.
+const MEASURE_LANE = `(() => {
+  const opaque = (c) => c !== 'transparent' && !/^rgba\\([^)]*,\\s*0(\\.\\d+)?\\)$/.test(c);
+  const behind = (el) => {
+    for (let node = el; node; node = node.parentElement) {
+      const bg = getComputedStyle(node).backgroundColor;
+      if (opaque(bg)) return bg;
+    }
+    return 'rgb(255, 255, 255)';
+  };
+  const texts = [];
+  for (const probe of document.querySelectorAll('[data-probe]')) {
+    for (const el of probe.querySelectorAll('*')) {
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      const box = el.getBoundingClientRect();
+      if (!own || box.width <= 1 || box.height <= 1) continue;
+      texts.push({ probe: probe.dataset.probe, text: el.textContent.trim().slice(0, 30), fg: getComputedStyle(el).color, bg: behind(el) });
+    }
+  }
+  const host = document.querySelector('[data-probe]');
+  const colorOf = (value) => {
+    const el = document.createElement('span');
+    el.style.color = value;
+    host.appendChild(el);
+    const color = getComputedStyle(el).color;
+    el.remove();
+    return color;
+  };
+  const page = document.querySelector('[data-probe]').parentElement;
+  return {
+    texts,
+    page: behind(page),
+    dimmed: colorOf('var(--mantine-color-dimmed)'),
+    secondary: colorOf('var(--gds-text-secondary)'),
+    text: colorOf('var(--mantine-color-text)'),
+    primary: colorOf('var(--gds-text-primary)'),
+    dimmedValue: getComputedStyle(host).getPropertyValue('--mantine-color-dimmed').trim(),
+  };
+})()`;
+
+// The app's own dimmed text, in the scope GdsProvider renders.
+const MEASURE_ROOT = `(() => {
+  const host = document.querySelector('#root [style*="--mantine-color-body"]') ?? document.getElementById('root');
+  const colorOf = (value) => {
+    const el = document.createElement('span');
+    el.style.color = value;
+    host.appendChild(el);
+    const color = getComputedStyle(el).color;
+    el.remove();
+    return color;
+  };
+  const behind = (el) => {
+    for (let node = el; node; node = node.parentElement) {
+      const bg = getComputedStyle(node).backgroundColor;
+      if (bg !== 'transparent' && !/^rgba\\([^)]*,\\s*0(\\.\\d+)?\\)$/.test(bg)) return bg;
+    }
+    return 'rgb(255, 255, 255)';
+  };
+  const texts = [...document.querySelectorAll('#root [style*="--mantine-color-dimmed"], #root [data-dimmed]')]
+    .filter((el) => el.getBoundingClientRect().width > 1 && el.textContent.trim())
+    .map((el) => ({ text: el.textContent.trim().slice(0, 30), fg: getComputedStyle(el).color, bg: behind(el) }));
+  return { texts, dimmed: colorOf('var(--mantine-color-dimmed)'), secondary: colorOf('var(--gds-text-secondary)') };
+})()`;
+
+const CUSTOM_CANVAS_RGB = `rgb(${CUSTOM_CANVAS.match(/[0-9a-f]{2}/gi).map((hex) => parseInt(hex, 16)).join(', ')})`;
+const LANE_PROBES = ['FormField', 'MetadataText', 'SidebarNavSection', 'ReportingSection', 'PublicNav', 'Text', 'Card', 'Paper'];
 
 function luminance(rgb) {
   const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map((v) => {
@@ -164,6 +237,39 @@ try {
     measured.push(`${label}: dimmed ${contrast(m.dimmed, m.bodyBg).toFixed(2)}:1, pill ${m.pillRadius}, padding ${m.heroPadding.join('/')}, NavLink ${m.navHeight}px, map border ${m.mapBorder.join(' ')}, badges ${m.badges.map((b) => (opaque(b.bg) ? contrast(b.bg, b.fg).toFixed(2) : 'transparent')).join('/')}:1`);
   }
 
+  const theme = createRequire(import.meta.url)('@sovereignsquad/gds-theme/client');
+  for (const lane of themeLanes(theme)) {
+    for (const scheme of ['light', 'dark']) {
+      const lanePath = join(fixtureDir, 'lane.html');
+      writeFileSync(lanePath, `<!doctype html><html data-mantine-color-scheme="${scheme}"><head><meta charset="utf-8"><link rel="stylesheet" href="file://${mantineStyles}"><link rel="stylesheet" href="file://${gdsStyles}"></head><body>${renderLane(lane, scheme)}</body></html>`);
+      await client.send('Page.navigate', { url: `file://${lanePath}` });
+      await untilReady(client, `Boolean(document.querySelector('[data-probe="Paper"]'))`);
+      for (const width of [390, 1440]) {
+        await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        await settle(client);
+        const m = await evaluate(client, MEASURE_LANE);
+        const label = `${lane.id} ${scheme} ${width}px`;
+        if (m.dimmed !== m.secondary) failures.push(`${label}: --mantine-color-dimmed computes to ${m.dimmed}, not --gds-text-secondary ${m.secondary}.`);
+        if (m.text !== m.primary) failures.push(`${label}: --mantine-color-text computes to ${m.text}, not --gds-text-primary ${m.primary}.`);
+        if (lane.id === 'createPublicBrandTheme canvas' && scheme === 'light' && m.page !== CUSTOM_CANVAS_RGB) failures.push(`${label}: page is ${m.page}, not the supplied canvas ${CUSTOM_CANVAS_RGB}.`);
+        for (const probe of LANE_PROBES) {
+          if (!m.texts.some((t) => t.probe === probe)) failures.push(`${label}: ${probe} rendered no measurable text.`);
+        }
+        for (const t of m.texts) {
+          const ratio = contrast(t.fg, t.bg);
+          if (ratio < 4.5) failures.push(`${label}: ${t.probe} "${t.text}" is ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 (${t.fg} on ${t.bg}), below 4.5:1.`);
+        }
+        if (width === 1440) measured.push(`${label}: lowest text ${Math.min(...m.texts.map((t) => contrast(t.fg, t.bg))).toFixed(2)}:1 over ${m.texts.length} elements`);
+      }
+      await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+      await settle(client);
+      const forced = await evaluate(client, MEASURE_LANE);
+      if (forced.dimmedValue.toLowerCase() !== 'graytext') failures.push(`${lane.id} ${scheme} forced-colors: --mantine-color-dimmed is "${forced.dimmedValue}", expected GrayText.`);
+      await client.send('Emulation.setEmulatedMedia', { features: [] });
+      await client.send('Emulation.clearDeviceMetricsOverride');
+    }
+  }
+
   await client.send('Page.navigate', { url: referenceUrl });
   await untilReady(client, `Boolean(document.querySelector('[style*="--gds-radius-pill"]')) && Boolean(document.querySelector('[style*="var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)"]'))`);
   for (const scheme of ['light', 'dark']) {
@@ -176,6 +282,17 @@ try {
       continue;
     }
     checkCommon(label, m);
+    for (const width of [390, 1440]) {
+      await client.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      await settle(client);
+      const roles = await evaluate(client, MEASURE_ROOT);
+      if (roles.dimmed !== roles.secondary) failures.push(`${label} ${width}px: --mantine-color-dimmed computes to ${roles.dimmed}, not --gds-text-secondary ${roles.secondary}.`);
+      for (const t of roles.texts) {
+        if (contrast(t.fg, t.bg) < 4.5) failures.push(`${label} ${width}px: dimmed "${t.text}" is ${contrast(t.fg, t.bg).toFixed(2)}:1 (${t.fg} on ${t.bg}), below 4.5:1.`);
+      }
+      measured.push(`${label} ${width}px: ${roles.texts.length} dimmed elements measured`);
+    }
+    await client.send('Emulation.clearDeviceMetricsOverride');
     measured.push(`${label}: pill ${m.pillRadius}, padding ${m.heroPadding.join('/')}`);
   }
   await client.close();

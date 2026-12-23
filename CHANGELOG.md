@@ -4,6 +4,20 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Contrast verdicts use the unrounded ratio (#767)
+
+- `checkGdsContrast`, `pickGdsAutoForeground`, `createBrandTheme`, the accessibility report and floor, and the chart and accent matrices compare the unrounded ratio. A pair within 0.005 below a threshold now fails (for example `#0078d7` on white, 4.4989:1).
+- `GdsContrastResult` adds `exactRatio`; `ratio` stays rounded to 2 decimals.
+- New exports: `getGdsExactContrastRatio`, `getGdsRelativeLuminance`.
+- Preset colours changed: Harbor dark card and surface `#23272d` to `#24282e`, with the tints derived from it; Royal strong border and Harbor dark outline-button border move one step further from their surfaces.
+
+### Dimmed and body text read the text roles in every theme lane (#768)
+
+- Without a theme preset, `--mantine-color-dimmed` resolves to `--gds-text-secondary` and `--mantine-color-text` to `--gds-text-primary`, including a theme's own role values. Body text changes from `#000` / `#c9c9c9` to the role colour, and `createBrandTheme` secondary text to the brand's meta colour. Forced colours map them to `GrayText` / `CanvasText`.
+- `createPublicBrandTheme` accepts `canvas`, the product's page colour, and derives text roles that reach 4.5:1 on it.
+- `GdsProvider` writes a theme's `--gds-*` values for the active colour scheme on the root element, so portalled content reads dark values in dark mode.
+- The token contrast gate scores the theme lanes, and the default-lane runtime gate measures their secondary text.
+
 - **Form fields are linked, valid HTML and readable** (#751, #753, #763):
   - `FormField` no longer wraps its control in `<label>`. The label element holds only the label text and is bound by `htmlFor`/`id`; composite children, several children and controls without a labelable `id` become a `role="group"` named by the label. DOM structure changes; props do not. `FormField` is now a client component.
   - `FormField` links description and error to the control with `aria-describedby` (keeping consumer ids) and sets `aria-invalid` while there is an error. `GdsSchemaForm` uses it, without duplicate error ids, and repeatable rows have unique control ids. Both attributes are removed from a control `FormField` stops describing; values the control already had stay.

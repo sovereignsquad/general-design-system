@@ -1,6 +1,7 @@
 import type { GdsThemePresetId } from './theme-presets';
 import { getGdsVibeThemes, getGdsVibeThemeCssVariables, type GdsVibeTheme } from './vibe-themes';
 import { contrastRatio, mixCssColors } from './color-math';
+import { displayContrastRatio } from './wcag';
 
 /**
  * Follows a `var(--name[, fallback])` chain through a resolved token map to a concrete value.
@@ -72,11 +73,11 @@ export interface GdsContrastCheck {
   role: GdsContrastRole;
   foreground: string;
   background: string;
-  /** Measured WCAG contrast ratio. */
+  /** Measured WCAG contrast ratio, two decimals for display (rounded down on a failing pair). */
   ratio: number;
   /** Required minimum ratio for this role. */
   minimumRatio: number;
-  /** `true` when `ratio >= minimumRatio`. */
+  /** `true` when the unrounded ratio is at least `minimumRatio`. */
   passes: boolean;
 }
 
@@ -144,9 +145,9 @@ function checkRole(
   minimumRatio = MINIMUM_NORMAL_TEXT_RATIO,
 ) {
   const fallbackBackground = mode === 'dark' ? vibe.canvasDark : vibe.canvasLight;
-  const ratio = contrastRatio(foreground, background, fallbackBackground);
+  const exactRatio = contrastRatio(foreground, background, fallbackBackground);
 
-  if (ratio === null) {
+  if (exactRatio === null) {
     const finding: GdsContrastFinding = {
       themeId: vibe.id,
       mode,
@@ -164,6 +165,7 @@ function checkRole(
     };
   }
 
+  const ratio = displayContrastRatio(exactRatio, minimumRatio);
   const check: GdsContrastCheck = {
     themeId: vibe.id,
     mode,
@@ -172,7 +174,7 @@ function checkRole(
     background,
     ratio,
     minimumRatio,
-    passes: ratio >= minimumRatio,
+    passes: exactRatio >= minimumRatio,
   };
 
   return {

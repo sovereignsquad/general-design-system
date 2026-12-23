@@ -27,9 +27,36 @@ No provider or shell paints these page roles onto the page: neither `GdsProvider
 
 The [Amanoba appendix in `THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md#appendix-amanoba-dark-shell--yellow-cta) is the worked example of a dark-only product measuring brand text against these values.
 
+### Mantine text variables
+
+`c="dimmed"`, `MetadataText`, Mantine input descriptions and input sections read `--mantine-color-dimmed`; body text reads `--mantine-color-text`. `styles.css` binds both:
+
+| Lane | `--mantine-color-dimmed` | `--mantine-color-text` |
+|---|---|---|
+| No theme preset (`gdsTheme`, `gdsDarkPublicTheme`, `gdsFlatSurfaceTheme`, `gdsEditorialPublicTheme`, `createPublicBrandTheme`, `createBrandTheme`) | `--gds-text-secondary` | `--gds-text-primary` |
+| Theme preset (`data-gds-theme-preset`) | `--gds-vibe-muted` | `--gds-vibe-text` |
+| Forced colours, no preset | `GrayText` | `CanvasText` |
+
+The binding is declared on `body` and on the `GdsProvider` scope, so a theme's `--gds-text-*` values apply inside the provider. Content portalled to `body` (modals, drawers, dropdowns) reads the values the provider writes on the root element. Do not redefine `--mantine-*` variables: change the role, or pass the page colour.
+
+`verify:token-contrast-scoring` scores primary and secondary text on the surfaces each lane paints, and `verify:default-lane-axis-runtime` measures the rendered text. Both fail below 4.5:1 and print the ratios.
+
+### A page colour outside the roles
+
+The default roles are contrast-checked against the default surfaces, not against a page colour a product paints itself. Plain `gdsTheme` on such a page is not covered. Pass the colour to `createPublicBrandTheme`:
+
+```ts
+import { createPublicBrandTheme } from '@sovereignsquad/gds-theme/client';
+
+// A string is the light page; { light, dark } sets both.
+export const theme = createPublicBrandTheme({ canvas: '#f7f5ef' });
+```
+
+The factory darkens the light-scheme text roles (lightens the dark-scheme ones) until each reaches 4.5:1 on the colour, emits them with `--gds-bg-page` and `--gds-bg-canvas`, and throws when the colour has the wrong polarity or cannot be met. It does not paint the page. `createBrandTheme` checks `text.secondary` against its own page colour, `brandColors.cream`.
+
 ### Focus role (#769)
 
-`--gds-focus-ring-color`, with `--gds-focus-ring-width`, `--gds-focus-ring-offset` and `--gds-focus-ring-style`, is the canonical focus role. Every GDS focus indicator renders it: the global keyboard ring, the preset input focus border and halo, the guided-tour buttons, the `GdsDataTable` focused cell, the `GdsMap` selected marker and the safe-style `focus` border. A consumer that styles its own focus indicator reads these four tokens.
+`--gds-focus-ring-color`, with `--gds-focus-ring-width`, `--gds-focus-ring-offset` and `--gds-focus-ring-style`, is the canonical focus role. Every GDS focus indicator renders it: the global keyboard ring, the preset input focus border and halo, the guided-tour buttons, the `GdsDataTable` focused cell, the `GdsMap` selected marker and the safe-style `focus` border. The same four are used for a focus indicator a product styles itself.
 
 - The tokens come from the reaction axis (`axes.reaction.focusRing`). By default `colorRole` is `vibe-focus`, so `--gds-focus-ring-color` is `var(--gds-vibe-focus)`, the body text colour. A theme can point `colorRole` at another role; `focus-ring` selects `--gds-focus-ring`, the accent action colour.
 - `styles.css` declares the defaults at `:root` (the `gds:axis-defaults` block, generated from `GDS_DEFAULT_FOCUS_RING`), so the ring exists before hydration and with no preset.

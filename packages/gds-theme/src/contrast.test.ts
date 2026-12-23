@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { getGdsContrastRatio, checkGdsContrast, pickGdsAutoForeground } from './contrast';
+import {
+  getGdsContrastRatio,
+  getGdsExactContrastRatio,
+  getGdsRelativeLuminance,
+  checkGdsContrast,
+  pickGdsAutoForeground,
+} from './contrast';
+import * as root from './index';
+import * as server from './server';
+import * as client from './client';
+import * as tokens from './tokens';
 
 describe('getGdsContrastRatio', () => {
   it('returns 21 for black on white and 1 for identical colors', () => {
@@ -39,6 +49,7 @@ describe('checkGdsContrast', () => {
   it('defaults to AA / normal (4.5:1)', () => {
     expect(checkGdsContrast('#767676', '#ffffff')).toEqual({
       ratio: 4.54,
+      exactRatio: getGdsExactContrastRatio('#767676', '#ffffff'),
       required: 4.5,
       passes: true,
       level: 'AA',
@@ -98,5 +109,35 @@ describe('pickGdsAutoForeground', () => {
   it('never throws — an unparseable background falls back to the first candidate', () => {
     expect(pickGdsAutoForeground('not-a-color')).toBe('#ffffff');
     expect(pickGdsAutoForeground('not-a-color', { candidates: ['#000000', '#ffffff'] })).toBe('#000000');
+  });
+});
+
+// 2.9953:1 and 4.4989:1 both round up to their threshold.
+const BELOW_LARGE = '#009dea';
+const BELOW_NORMAL = '#0078d7';
+
+describe('verdicts at a threshold boundary', () => {
+  it('fails a pair whose ratio only reaches the threshold once rounded', () => {
+    expect(checkGdsContrast(BELOW_LARGE, '#ffffff', { size: 'large' })).toMatchObject({ ratio: 3, passes: false });
+    expect(checkGdsContrast(BELOW_NORMAL, '#ffffff')).toMatchObject({ ratio: 4.5, passes: false });
+    expect(checkGdsContrast(BELOW_NORMAL, '#ffffff').exactRatio).toBeCloseTo(4.4989, 4);
+  });
+
+  it('skips an auto-foreground candidate inside the rounding band', () => {
+    expect(pickGdsAutoForeground('#ffffff', { candidates: [BELOW_NORMAL, '#000000'] })).toBe('#000000');
+    expect(pickGdsAutoForeground('#ffffff', { size: 'large', candidates: [BELOW_LARGE, '#000000'] })).toBe('#000000');
+  });
+
+  it('exports the unrounded ratio and luminance', () => {
+    expect(getGdsExactContrastRatio(BELOW_LARGE, '#ffffff')).toBeCloseTo(2.9953, 4);
+    expect(getGdsContrastRatio(BELOW_LARGE, '#ffffff')).toBe(3);
+    expect(getGdsRelativeLuminance('#ffffff')).toBe(1);
+    expect(getGdsRelativeLuminance('#000')).toBe(0);
+    expect(getGdsRelativeLuminance('rgba(0, 0, 0, 0)')).toBe(1);
+    expect(() => getGdsRelativeLuminance('nope')).toThrow(/color/);
+    for (const entry of [root, server, client, tokens]) {
+      expect(entry.getGdsExactContrastRatio).toBe(getGdsExactContrastRatio);
+      expect(entry.getGdsRelativeLuminance).toBe(getGdsRelativeLuminance);
+    }
   });
 });
