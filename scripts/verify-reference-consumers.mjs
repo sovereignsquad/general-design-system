@@ -22,7 +22,7 @@ const reports = manifests.map((manifestPath) => runComplianceCheck({
 }));
 
 const outputFailures = expectedOutputs.filter((path) => !existsSync(resolve(root, path)));
-const findingCount = reports.reduce((total, report) => total + report.findings.length, 0);
+const findingCount = reports.reduce((total, report) => total + report.findings.length + report.notices.length, 0);
 
 for (const report of reports) {
   console.log(formatReport(report, 'text'));

@@ -89,6 +89,7 @@
             ]
           },
           "scope": {
+            "description": "Globs relative to the manifest directory, matched against every repository file outside the skipped paths: `*` within one segment, `**` across segments. The file types the rules read are listed under Scanner scope in COMPLIANCE_TOOLKIT.md.",
             "type": "array",
             "items": { "type": "string", "minLength": 1 },
             "uniqueItems": true
@@ -211,6 +212,7 @@
           "uniqueItems": true
         },
         "protectedSurfacePaths": {
+          "description": "Files or directories (not globs), relative to the manifest directory. Skipped paths are not read. The file types the rules read are listed under Scanner scope in COMPLIANCE_TOOLKIT.md; other entries are reported as not scanned.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true

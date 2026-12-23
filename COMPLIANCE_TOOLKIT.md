@@ -114,7 +114,7 @@ A custom-property definition key (`'--gds-brand-accent': x`) is a definition, no
 
 The source rules scan only the directory that contains the manifest.
 
-- **File types.** The source rules read only files whose extension is in `SOURCE_EXTENSIONS`, the JavaScript and TypeScript module extensions. No source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
+- **File types.** The source rules read only files with an extension in the exported `scannedExtensions`: `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs` and `.cjs`, compared case-insensitively. No source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
 - **Skipped paths.** `walkRepository` (`packages/gds-compliance/scan-scope.js`) does not follow symbolic links to directories, and skips:
   - directories named `node_modules`, `.git`, `.next`, `dist` or `coverage`, at any depth
   - directories named `site-packages` or `__pycache__`
@@ -125,6 +125,7 @@ The source rules scan only the directory that contains the manifest.
 
   Anything else is scanned like source, including committed or unignored build output.
 - **Scope report.** JSON output of every command has a `scanScope` object: `defaultIgnoredDirectories`, `structuralSkips` (`path` and `reason`), `gitIgnoreApplied`, `ignorePaths` and `scannedFileCount`. The text output of `check`, `validate-manifest` and `check-design-rules` ends with the file count and whether git ignore rules were applied.
+- **Declared paths no rule reads.** An exception scope is matched against every repository file, and a protected surface against the filesystem, whatever the file type. A scoped file of another type, or a protected entry with no scanned file, is listed in `report.notices` as `path-not-scanned` (`field`, `path`, `extension`, plus `surface` or `reason`). Text output lists notices under `Not scanned:`. They are not findings: exit code and adoption score ignore them.
 - **Comments.** `stripComments` blanks JavaScript comments before the content rules run, so text inside a comment never matches.
 - **Path exemptions.**
   - `isThemeOwnedPath`: a path with a `theme/` or `tokens/` directory segment, or one matching `compliance.themeOwnershipPaths`, is exempt from `forbidden-color`, `strict.raw-color`, `strict.inline-color` and `strict.non-token-radius`.
@@ -138,7 +139,7 @@ The source rules scan only the directory that contains the manifest.
 Each item differs from the rule's stated purpose and affects what a finding means.
 
 - `design-rule.accent-as-background` reads values written in the source. It does not follow indirection (`'--card-bg': 'var(--gds-brand-accent)'` used as `background: var(--card-bg)`, or a variable passed as `bg={fill}`).
-- A repository path in `protectedSurfacePaths` passes manifest validation whatever its extension, but only files with an extension in `SOURCE_EXTENSIONS` are ever scanned.
+- A stylesheet or template in `protectedSurfacePaths` or an exception scope is accepted, but no rule reads it.
 
 ### What a zero-finding run proves
 
@@ -240,6 +241,8 @@ Optional compliance extensions live in `gds-adoption.json`:
 }
 ```
 
+`protectedSurfacePaths` lists files or directories. `protected-surface-utility-drift` reads the scanned files among them; an entry with none is reported as not scanned ([Scanner scope](#scanner-scope)).
+
 `ignorePaths` lists globs, relative to the manifest directory, for files that are not first-party source, such as committed build output. Globs follow exception `scope` syntax: `*` matches within one segment and `**` across segments, so a directory needs `dir/**`. See [Scanner scope](#scanner-scope) for what is already skipped. Use `ignorePaths` for code the app does not own; use `approvedExceptions` for code it does.
 
 `approvedExceptions` entries must now use the canonical exception contract, not a free-form note. Each exception should declare:
@@ -274,7 +277,7 @@ Under `compliance.strictMode`, an exception in status `active` or `removing` doe
 Additional enforcement now applies for creator-authored experience exceptions:
 
 - `category: "product-authored-experience"` must also define `a11yRequirements`, `testingRequirements`, and `observabilityRequirements`
-- approved exception scopes must match at least one file the scanner reads (an extension in `SOURCE_EXTENSIONS`), so a scope that lists only stylesheets or templates fails `exception-scope-no-matches`
+- an exception scope must match at least one repository file outside the skipped paths. Scopes are globs; a scope over a file type no rule reads produces a `path-not-scanned` notice, not an error
 - local adapters with `status: "exception"` must be covered by an approved exception scope
 
 ### Consumers that cannot import the packages

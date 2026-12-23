@@ -8,7 +8,8 @@ import { findUnresolvedHtmlVars } from './standalone-html.js';
 import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkippedFiles, walkRepository } from './scan-scope.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
-const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
+/** File extensions the source rules read, compared case-insensitively. */
+export const scannedExtensions = Object.freeze(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
 // Matches `var(--token, <fallback>)` where <fallback> is a plain value or one hsl()/oklch()
 // function without nested parens. A literal used only as a var() fallback is not a styling authority --
@@ -569,6 +570,8 @@ export function createAdoptionReport(report, options = {}) {
   };
 }
 
+const isScanned = (path) => scannedExtensions.includes(extname(path).toLowerCase());
+
 function normalizePath(value) {
   return value.replace(/\\/g, '/');
 }
@@ -931,6 +934,42 @@ function isWithin(path, directory) {
   return directory === '' || path === directory || path.startsWith(`${directory}/`);
 }
 
+/** Declared paths that exist but that no source rule reads. */
+function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored }) {
+  const notices = [];
+  const extensionOf = (path) => extname(path).toLowerCase();
+
+  for (const exception of manifest.approvedExceptions ?? []) {
+    for (const path of repositoryFiles) {
+      if (!isScanned(path) && matchesScope(path, exception.scope ?? [])) {
+        notices.push({
+          rule: 'path-not-scanned', field: 'approvedExceptions[].scope', surface: exception.surface, path, extension: extensionOf(path),
+        });
+      }
+    }
+  }
+
+  for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
+    const surface = manifestPathForm(surfacePath);
+    const absolutePath = resolve(manifestRoot, surface);
+    if (!existsSync(absolutePath)) continue;
+    if (repositoryFiles.some((path) => isWithin(path, surface) && isScanned(path))) continue;
+
+    const skipped = findSkippedFiles(manifestRoot, surface, gitIgnored)
+      .find((file) => isWithin(file.path, surface) && isScanned(file.path));
+    const extension = statSync(absolutePath).isFile() ? extensionOf(surface) : null;
+    notices.push({
+      rule: 'path-not-scanned',
+      field: 'compliance.protectedSurfacePaths',
+      path: surfacePath,
+      extension,
+      ...(skipped ? { reason: describeSkip(skipped.reason) } : {}),
+    });
+  }
+
+  return notices;
+}
+
 function validateIgnorePaths({ ignorePaths, manifest, repositoryFiles }) {
   const findings = [];
   const report = (message) => findings.push({ rule: 'ignore-path-hides-governed-surface', severity: 'error', message });
@@ -974,7 +1013,7 @@ function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, walkedF
       file: exception.surface,
       message: reasons.size
         ? `Approved exception "${exception.surface}" matches only files that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
-        : `Approved exception "${exception.surface}" does not match any files in the repository. Remove the stale exception or narrow it to the real implementation path.`,
+        : `Approved exception "${exception.surface}" does not match any files in the repository (${scopes.join(', ')}). Remove the stale exception or narrow it to the real implementation path.`,
     });
   }
 
@@ -1560,7 +1599,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   }
 
   for (const protectedSurfacePath of protectedSurfacePaths) {
-    const absoluteProtectedSurfacePath = resolve(manifestRoot, protectedSurfacePath);
+    const absoluteProtectedSurfacePath = resolve(manifestRoot, manifestPathForm(protectedSurfacePath));
     if (!existsSync(absoluteProtectedSurfacePath)) {
       findings.push({
         rule: 'missing-protected-surface',
@@ -1578,7 +1617,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     : [];
   const repositoryFiles = walked.files.filter((path) => !matchesScope(path, ignorePaths));
   const sourceFiles = repositoryFiles
-    .filter((path) => SOURCE_EXTENSIONS.has(extname(path)))
+    .filter(isScanned)
     .map((path) => join(manifestRoot, path));
   findings.push(...validateIgnorePaths({ ignorePaths, manifest, repositoryFiles: walked.files }));
   for (const filePath of sourceFiles) {
@@ -1589,7 +1628,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   findings.push(...validateApprovedExceptionsAgainstRepo({
     manifestRoot,
     manifest,
-    walkedFiles: walked.files.filter((path) => SOURCE_EXTENSIONS.has(extname(path))),
+    walkedFiles: walked.files,
     gitIgnored: walked.ignored,
   }));
   findings.push(...scanThemeGovernance({ manifestRoot, manifest, sourceFiles }));
@@ -1597,7 +1636,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   findings.push(...scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }));
 
   if (protectedSurfacePaths.length) {
-    const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, value)));
+    const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, manifestPathForm(value))));
 
     for (const filePath of sourceFiles) {
       const normalizedFilePath = normalizePath(filePath);
@@ -1628,6 +1667,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   return {
     manifest,
     findings,
+    notices: collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored: walked.ignored }),
     scanScope: {
       defaultIgnoredDirectories: [...DEFAULT_IGNORED_DIRECTORIES],
       structuralSkips: walked.structuralSkips,
@@ -1652,6 +1692,12 @@ export function formatReport(report, format = 'text') {
       }),
     ]
     : [`GDS compliance check passed for ${report.manifest.owner}.`];
+  if (report.notices?.length) {
+    lines.push('Not scanned:', ...report.notices.map((notice) => {
+      const type = notice.extension === null ? 'no scanned files' : notice.extension || 'no extension';
+      return `- ${notice.field}: ${notice.path} (${notice.reason ?? type})`;
+    }));
+  }
   if (report.scanScope) {
     const { scannedFileCount, gitIgnoreApplied } = report.scanScope;
     lines.push(`Scanned ${scannedFileCount} source file(s); git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
