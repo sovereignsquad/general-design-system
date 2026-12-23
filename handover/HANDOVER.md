@@ -1,7 +1,7 @@
 # Developer Handover
 
 Status: Active reference
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 This file covers what a developer needs to pick up work on the General Design System: the released state, the open work in order, setting up a machine, where things live, how a change reaches `main`, how a release ships, and the conventions and failure modes that cost time. Contribution rules are in [CONTRIBUTING.md](../CONTRIBUTING.md), the operating rules for automated sessions in [AGENTS.md](../AGENTS.md), and release history in [CHANGELOG.md](../CHANGELOG.md). Earlier revisions of this file are in git history.
 
@@ -47,17 +47,14 @@ Milestone [Handover after 7.4.1](https://github.com/sovereignsquad/general-desig
 | HVB | Issue | Status | Done when |
 | --- | --- | --- | --- |
 | 1 | [#1088 Client audit](https://github.com/sovereignsquad/general-design-system/issues/1088), wave 1: [moldovancsaba/sso#191](https://github.com/moldovancsaba/sso/issues/191) | in progress | the sso owner merges and deploys `feature/gds-7-upgrade` and the "Done when" list on sso#191 holds in production; then waves 2–4 (section 3) |
-| 2 | [#1107 Typed-name confirmation](https://github.com/sovereignsquad/general-design-system/issues/1107) | ready | `useGdsConfirm` can require a typed value before an irreversible action; sso drops its `prompt()` and the matching `gds-adoption.json` exception |
-| 3 | [#1108 `InlineAlert` ref and `onClose`](https://github.com/sovereignsquad/general-design-system/issues/1108) | ready | `InlineAlert` forwards a ref for focus and takes `onClose`; sso replaces its last Mantine `Alert`s and drops that exception |
-| 4 | [#1112 Provider button label alignment](https://github.com/sovereignsquad/general-design-system/issues/1112) | backlog | `ProviderIdentityButton` renders its label next to the provider mark in stack and grid layouts, LTR and RTL |
-| 5 | [#1104 Generated README command list](https://github.com/sovereignsquad/general-design-system/issues/1104) | ready | the README command list is generated from `package.json` scripts and a gate holds it |
+| 2 | [#1116 Provider button default label](https://github.com/sovereignsquad/general-design-system/issues/1116) | backlog | the default label is a translated package message |
+| 3 | [#1117 Demo dialog translation](https://github.com/sovereignsquad/general-design-system/issues/1117) | backlog | the confirmation demos translate their title and body |
 
 Notes per item:
 
-- **#1107.** The confirm service is `packages/gds-core/src/ConfirmDialog.tsx`, opened through `useGdsConfirm` in `packages/gds-core/src/FeedbackRuntime.client.tsx`; the contract is in [docs/CONFIRMATION_SERVICE.md](../docs/CONFIRMATION_SERVICE.md). The consumer to update afterwards is `pages/admin/users.js` in sso (`handleDeleteUser`).
-- **#1108.** `InlineAlert` is in `packages/gds-core/src/Notifications.tsx`. sso keeps Mantine `Alert` on `/login` (server error), `/register` (existing account), `/admin/privacy-erasure` and in `lib/RedirectNotice.js`.
-- **#1112.** `packages/gds-core/src/ProviderIdentityButtons.tsx`: the `Button` sets `justify="space-between"` with only a `leftSection`. Consumer manifests forbid `variant` and `size` on provider buttons, so consumers cannot work around it.
-- **#1104.** #1090, its former blocker, is closed. The doc-count generator (`scripts/generate-doc-counts.mjs`) is the pattern for a generated, gated section of `README.md`.
+- **#1116.** `resolveProviderLabel` in `packages/gds-core/src/ProviderIdentityButtons.tsx`; `getProviderIdentityLabel` is also exported and is not a hook.
+- **#1117.** The site translation is in `apps/playground/src/site-phrase-translation.ts`.
+- #1107, #1108, #1112 and #1104 are on `main`. sso can drop its `prompt()` and remaining Mantine `Alert`s, and the matching `gds-adoption.json` exceptions, once a release after 7.4.1 is published.
 
 ### 2.2 The wider backlog
 

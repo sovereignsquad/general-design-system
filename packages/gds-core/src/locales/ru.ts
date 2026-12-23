@@ -502,4 +502,6 @@ export const ru = {
   'gds.themeGeometry.column.result': "Результат",
   'gds.themeGeometry.match': "Соответствует настройке темы",
   'gds.themeGeometry.differs': "Не соответствует",
+  'gds.confirm.typeToConfirm': "Введите {name} для подтверждения.",
+  'gds.confirm.typedMismatch': "Текст пока не совпадает.",
 };

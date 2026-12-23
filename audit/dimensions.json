@@ -32,73 +32,73 @@
     "packageParity": [
       {
         "locale": "ar",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "en",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 502,
+        "keys": 504,
         "missing": 0,
         "extra": 0
       }
@@ -106,67 +106,67 @@
     "siteParity": [
       {
         "locale": "ar",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 2509,
+        "keys": 2513,
         "missing": 0,
         "extra": 0
       }
@@ -175,154 +175,154 @@
       {
         "corpus": "site",
         "locale": "ar",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "de",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "es",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "fr",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "he",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "hu",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "it",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ja",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ko",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ru",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "zh",
-        "total": 2509,
+        "total": 2513,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ar",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "de",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "es",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "fr",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "he",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "hu",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "it",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ja",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ko",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ru",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "zh",
-        "total": 502,
+        "total": 504,
         "untranslated": 0,
         "rate": 0
       }
@@ -385,7 +385,7 @@
       },
       {
         "kind": "prop",
-        "atoms": 1325
+        "atoms": 1328
       },
       {
         "kind": "variant",

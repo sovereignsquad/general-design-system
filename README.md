@@ -310,6 +310,9 @@ Required repository behavior:
 
 ## Validation Commands
 
+The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts/script-descriptions.mjs) by `node scripts/generate-command-list.mjs`.
+
+<!-- gds:commands:start -->
 - `npm run verify:release` — checks release alignment, builds all packages/apps, verifies export boundaries, then runs lint, tests, and reference validation
 - `npm run verify:references` — validates reference consumers, adoption manifests, official `DocsShell` usage, strict playground GDS-only source rules (no `@mantine/core` imports and no inline `style={{...}}` on core Pages routes), SSOT pattern-catalog coverage, package export-to-pattern coverage, website trust/clarity checks, surface-presentation migration evidence, route-level locale coverage declarations, canonical theme-governance lanes, media/upload contracts, reporting/access contracts, and reference codemods
 - `npm run verify:accessibility-evidence` — validates that every stable pattern publishes structured accessibility evidence with required WCAG mappings, AT/browser rows, freshness, owners, limitations, and recovery metadata
@@ -324,9 +327,6 @@ Required repository behavior:
 - `npm run verify:theme-tokens` — validates the shipped theme token graph, light/dark pair ownership, and per-surface compatibility coverage
 - `npm run verify:forced-colors-runtime` — emulates `forced-colors: active` in a headless browser and checks governed routes for platform-backed surfaces, visible focus, and readable control states
 - `npm run verify:link-color-runtime` — renders `/systems` and `/install` under every preset in light and dark and checks that each link takes `--gds-vibe-link`, reaches 4.5:1 on its surface, and is underlined in running text.
-- `gds-compliance adoption-report --manifest ./gds-adoption.json --format md` — emits the governed adoption score and remediation summary for a consumer repository
-- `gds-compliance expire-check --manifest ./gds-adoption.json` — fails when dependency-boundary exceptions are past `removeBy` with `enforcementMode: "error"`
-- `gds-compliance check-design-rules --manifest ./gds-adoption.json` — flags accent-classed tokens used as a background fill and `createBrandTheme(...)` calls with no `designRuleProfile`; fails only when `compliance.designRuleProfile.enforced: true`
 - `npm run verify:api-docs-coverage` — fails on a runtime name a public package entry exports with no API coverage entry, or an entry for a name no public entry exports
 - `npm run verify:access-gate` — validates the access-gate docs, exports, live proof registry, privacy policy, and non-rendering tests for paywall/protected-content boundaries
 - `npm run verify:i18n-route-coverage` — validates localized route declarations and route-copy implementation markers
@@ -339,8 +339,7 @@ Required repository behavior:
 - `npm run verify:i18n-message-parity` — validates package locale pack key parity, that every `t()` id in `gds-core` source is defined in the packs, and that each pack's English matches the fallback at its call site
 - `npm run verify:i18n-package-copy` — blocks native dialog prompt copy in packages
 - `npm run board:labels` — idempotently provisions the issue-board label taxonomy (colors + descriptions) from `scripts/board-labels.config.mjs`; uses the default `GITHUB_TOKEN` (no PAT)
-- `npm run audit:board` — audits the label-based issue board ([PROJECT_BOARD.md](PROJECT_BOARD.md)): reports each open issue's `status:` column and any open issue missing/duplicating one
-  - CI note: if `gh`/the API is unavailable, the audit emits a warning and continues unless `GDS_BOARD_AUDIT_STRICT=1` is set
+- `npm run audit:board` — audits the label-based issue board ([PROJECT_BOARD.md](PROJECT_BOARD.md)): reports each open issue's `status:` column and any open issue missing/duplicating one. CI note: if `gh`/the API is unavailable, the audit emits a warning and continues unless `GDS_BOARD_AUDIT_STRICT=1` is set
 - `npm run audit:board:strict` — runs the same issue-board audit in fail-hard mode for local release sign-off and board normalization work
 - `npm run audit:dependencies` — enforces zero production dependency advisories and verifies any dev/reference-tooling advisories are explicitly documented in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
 - `npm run verify:doc-counts` — fails when a governed document states a component, preset, token or package count that differs from its source, or states one outside a `gds:count` marker
@@ -354,10 +353,70 @@ Required repository behavior:
 - `npm run board:sync-release` — closes explicitly delivered release issues from `GDS_RELEASE_DELIVERED_ISSUES` (closing is the "move to Done") and strips their `status:` labels
 - `npm run pack:release` — creates public tarballs, checksums, and install instructions for the fallback GitHub release-bundle distribution path
 - `npm run build` — builds `@sovereignsquad/gds-theme`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-admin`, `@sovereignsquad/gds-a11y`, `@sovereignsquad/gds`, the playground, and the `reference-vite` and `reference-next` apps in dependency order
-- `node scripts/codemods/run-codemod.mjs <transform> <path>` — runs the reference migration codemods in dry-run mode by default and emits `GdsCodemodResult` with changed files, manual follow-ups, failed transforms, and governed exception stubs
-- `npm install` — on supported macOS and Linux x64 environments, the root optional native bindings now bootstrap the local Vite/tsup build layer without extra manual install steps
 - `npm run lint` — runs the playground lint target
 - `npm run test:run` — runs the shared jsdom component test suite for the workspace packages
+- `npm run verify:commit-authors` — fails when a commit reachable from HEAD has an AI tool as author or committer, or carries AI attribution in its message
+- `npm run verify:budgets` — fails when a measured value in `audit/*.json` is worse than its budget in `audit/budgets.json`, or better while the budget was not lowered
+- `npm run verify:registry-drift` — fails when `audit/registry.json` differs from the registry derived from the codebase
+- `npm run verify:obligation-coverage` — fails when a registry atom gains a gap in the obligations of its kind
+- `npm run verify:release-notes` — fails when the reference site release notes differ from `CHANGELOG.md`
+- `npm run verify:pattern-usage` — fails when the usage code shown under a pattern demo differs from the demo source
+- `npm run verify:site-claims` — fails when an absolute claim on the reference site has no registered evidence
+- `npm run verify:component-census` — fails when the published component count differs from the exported components
+- `npm run verify:command-list` — fails when this list is stale, when the README names a script `package.json` does not define, or when a `verify:release` script has no description
+- `npm run verify:gates` — plants a defect for each gate and fails when a gate still passes
+- `npm run verify:server-entry-boundaries` — checks that everything a package `/server` entry loads is safe for React Server Components
+- `npm run verify:next-server-components` — installs the packed packages into a Next.js App Router fixture and builds it
+- `npm run verify:smoke-import-surface` — checks, before publishing, the imports used by the published-consumer smoke test
+- `npm run verify:tokens-entry` — checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine
+- `npm run verify:boundary` — runs the boundary suite that keeps the public type and install surface owned by GDS
+- `npm run verify:token-single-source` — fails when a semantic-role token value has more than one definition
+- `npm run verify:mantine-governance` — fails when the number of ungoverned `--mantine-*` properties GDS consumes exceeds its budget
+- `npm run verify:token-reachability` — fails when a `--gds-*` token is declared without a rendering path
+- `npm run verify:motion-css` — fails when the motion values in `styles.css` differ from `motion.ts`
+- `npm run verify:axis-css` — fails when the default axis tokens in `styles.css` differ from their source
+- `npm run verify:default-lane-axis-tokens` — checks that each axis token read without a fallback resolves in lanes without the preset runtime
+- `npm run verify:motion-scale` — fails when a shipped transition or animation bypasses the motion scale
+- `npm run verify:shape-token-adoption` — fails when a component hardcodes a corner radius
+- `npm run verify:density-token-adoption` — fails when component spacing does not come from a density space role
+- `npm run verify:a11y-floor` — checks accessibility minimums across every preset and colour scheme
+- `npm run verify:accent-contrast` — computes the contrast guarantee of the accent axis
+- `npm run verify:theme-identity` — fails when two shipped themes share an identity
+- `npm run verify:generated-imagery-only` — fails when the site renders an image that is not from the generated-imagery system
+- `npm run verify:vendor-pin` — fails when a package peer range differs from `vendor-governance.json`
+- `npm run verify:theme-accessibility` — fails on blocking theme accessibility findings
+- `npm run verify:tokens-dtcg` — fails when the DTCG token export differs from the token graph
+- `npm run verify:token-contrast-scoring` — scores WCAG contrast for the readable-text token pairs of every theme
+- `npm run verify:ai-reserved-usage` — fails when a reserved `--gds-ai-*` token is used outside its surfaces
+- `npm run verify:pattern-coverage` — fails when the derived pattern coverage status is stale
+- `npm run verify:i18n-leakage` — fails when a locale pack ships English where a translation belongs
+- `npm run verify:font-lane-coverage` — checks that every font lane declares a family for every supported language
+- `npm run verify:accent-background-vars` — fails when the generated accent custom-property list differs from the accent roles
+- `npm run verify:design-rule-coverage-module` — fails when the generated design-rule coverage module differs from its audit file
+- `npm run verify:component-color-pairs` — measures the background and text pairs components set, against every preset
+- `npm run verify:badge-contrast` — fails when a rendered badge pair has no computable contrast or is below 4.5:1
+- `npm run verify:card-surface-runtime` — checks in a browser that opaque preset surfaces paint cards flat
+- `npm run verify:button-variants-runtime` — checks in a browser that button variants stay distinct and legible in every preset and scheme
+- `npm run verify:word-wrap-runtime` — fails when a route breaks a word that would fit its line, at 390px and 320px
+- `npm run verify:site-navigation-runtime` — checks in a browser that internal links resolve and every route is reachable
+- `npm run verify:rendering-runtime` — checks rendering-quality rules on every reference-site route, in light and dark
+- `npm run verify:button-motion-runtime` — checks `SemanticButton` micro-interactions in a browser
+- `npm run verify:theme-trust-runtime` — checks in a browser that each preset and scheme applies and renders without overflow
+- `npm run verify:input-zoom-guard-runtime` — fails when a focused input renders below 16px on mobile
+- `npm run verify:kanban-drag-accessibility-runtime` — checks the keyboard path and drag-handle accessibility of `KanbanBoard`
+- `npm run verify:default-lane-axis-runtime` — checks computed styles for axis tokens without the preset runtime
+- `npm run verify:theme-preset-ssr-runtime` — checks that a fixed preset is complete on the server-rendered first paint
+- `npm run verify:theme-geometry-runtime` — checks that each preset renders the geometry it declares
+- `npm run verify:component-catalog-parity` — fails when a public component is neither in the pattern registry nor exempted
+<!-- gds:commands:end -->
+
+Other commands:
+
+- `gds-compliance adoption-report --manifest ./gds-adoption.json --format md` — emits the governed adoption score and remediation summary for a consumer repository
+- `gds-compliance expire-check --manifest ./gds-adoption.json` — fails when dependency-boundary exceptions are past `removeBy` with `enforcementMode: "error"`
+- `gds-compliance check-design-rules --manifest ./gds-adoption.json` — flags accent-classed tokens used as a background fill and `createBrandTheme(...)` calls with no `designRuleProfile`; fails only when `compliance.designRuleProfile.enforced: true`
+- `node scripts/codemods/run-codemod.mjs <transform> <path>` — runs the reference migration codemods in dry-run mode by default and emits `GdsCodemodResult` with changed files, manual follow-ups, failed transforms, and governed exception stubs
+- `npm install` — on supported macOS and Linux x64 environments, the root optional native bindings now bootstrap the local Vite/tsup build layer without extra manual install steps
 
 The shared package validation path is now expected to cover:
 - provider composition in `@sovereignsquad/gds-theme` and `@sovereignsquad/gds`

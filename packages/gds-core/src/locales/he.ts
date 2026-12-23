@@ -502,4 +502,6 @@ export const he = {
   'gds.themeGeometry.column.result': "תוצאה",
   'gds.themeGeometry.match': "מתאים להגדרת ערכת הנושא",
   'gds.themeGeometry.differs': "לא תואם",
+  'gds.confirm.typeToConfirm': "הקלד {name} כדי לאשר",
+  'gds.confirm.typedMismatch': "הטקסט עדיין לא תואם.",
 };

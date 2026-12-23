@@ -8,7 +8,7 @@ const at = (step) => {
   expect(index, `${step} is in verify:release`).toBeGreaterThan(-1);
   return index;
 };
-const FAST = ['npm run lint', 'npm run test:run', 'npm run verify:references', 'npm run verify:site-claims', 'npm run verify:component-census', 'npm run verify:doc-counts', 'npm run audit:dependencies'];
+const FAST = ['npm run lint', 'npm run test:run', 'npm run verify:references', 'npm run verify:site-claims', 'npm run verify:component-census', 'npm run verify:doc-counts', 'npm run verify:command-list', 'npm run audit:dependencies'];
 
 describe('verify:release order (#1061)', () => {
   it('runs the fast checks after build and before the mutation suite', () => {

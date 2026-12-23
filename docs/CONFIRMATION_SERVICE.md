@@ -48,6 +48,19 @@ const result = await confirm.confirmAction({
 });
 ```
 
+## Typed Confirmation
+
+For irreversible deletes, set `requireTypedTarget` with a `targetName`. The confirm button stays disabled until the typed text equals `targetName` exactly, Enter submits once it does, and a mismatch is announced in a status region. It works with `confirm`, `confirmDestructive` and `confirmAction`. `ConfirmDialog` takes the same text as `requireText`.
+
+```tsx
+await confirm.confirmDestructive({
+  title: 'Delete user',
+  message: 'This permanently deletes the account.',
+  targetName: user.email,
+  requireTypedTarget: true,
+});
+```
+
 ## Contracts
 
 - `GdsConfirmationRequest<TPayload>`: typed payload, risk copy, validation, executor, timeout, retry, and undo policy.

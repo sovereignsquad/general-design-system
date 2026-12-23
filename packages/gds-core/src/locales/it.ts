@@ -414,7 +414,7 @@ export const it = {
   'gds.confirm.failedTitle': "Azione fallita",
   'gds.confirm.failedDescription': "L'azione non è stata completata.",
   'gds.confirm.retryHint': "Utilizza l'azione primaria per riprovare.",
-  'gds.toast.more': "{contare} in più",
+  'gds.toast.more': "{count} in più",
   'gds.notifications.status.retrying': "Nuovo tentativo",
   'gds.notifications.retry': "Riprova",
   'gds.notifications.dismiss': "Congedare",
@@ -502,4 +502,6 @@ export const it = {
   'gds.themeGeometry.column.result': "Risultato",
   'gds.themeGeometry.match': "Corrisponde all'impostazione del tema",
   'gds.themeGeometry.differs': "Non corrisponde",
+  'gds.confirm.typeToConfirm': "Digita {name} per confermare",
+  'gds.confirm.typedMismatch': "Il testo non corrisponde ancora.",
 };

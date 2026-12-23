@@ -502,4 +502,6 @@ export const hu = {
   'gds.themeGeometry.column.result': "Eredmény",
   'gds.themeGeometry.match': "Megfelel a téma beállításának",
   'gds.themeGeometry.differs': "Nem egyezik",
+  'gds.confirm.typeToConfirm': "A megerősítéshez írja be a következőt: {name}",
+  'gds.confirm.typedMismatch': "A szöveg még nem egyezik.",
 };

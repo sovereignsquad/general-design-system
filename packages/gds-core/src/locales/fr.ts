@@ -502,4 +502,6 @@ export const fr = {
   'gds.themeGeometry.column.result': "Résultat",
   'gds.themeGeometry.match': "Correspond au paramètre du thème",
   'gds.themeGeometry.differs': "Ne correspond pas",
+  'gds.confirm.typeToConfirm': "Tapez {name} pour confirmer",
+  'gds.confirm.typedMismatch': "Le texte ne correspond pas encore.",
 };

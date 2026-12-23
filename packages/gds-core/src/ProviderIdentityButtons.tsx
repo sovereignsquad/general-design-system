@@ -226,7 +226,7 @@ export function ProviderIdentityButton({
     <Button
       variant={mapVariant(variant)}
       color={variant === 'solid' ? meta.brandColor : undefined}
-      justify="space-between"
+      justify="flex-start"
       fullWidth={fullWidth}
       size={size}
       aria-label={ariaLabel ?? (typeof buttonLabel === 'string' ? buttonLabel : undefined)}

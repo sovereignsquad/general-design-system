@@ -9,6 +9,8 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    'Delete with typed name': '输入名称后删除',
+    'Launch plan': '发布计划',
     "Every cell renders the template from the package under the preset picked above it, with that preset's geometry, fonts and page structure applied to its own subtree. The cells start on four presets with different page structures.": "每个单元格都会在其上方选取的预设下呈现包中的模板，并将该预设的几何形状、字体和页面结构应用于其自己的子树。这些单元格从具有不同页面结构的四个预设开始。",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "每张卡片都以其自身的主题呈现。选择后，整个页面的颜色、字体、布局、线条和表面都会随之改变。",
     "Monochrome": "单色",
@@ -243,6 +245,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "شيء آخر؟",
   },
   de: {
+    'Delete project': 'Projekt löschen',
     "Layout schema JSON": "Layoutschema als JSON",
     "Overlay stack governance": "Steuerung des Overlay-Stapels",
     "Product owner, design lead, frontend lead": "Product Owner, Designleitung, Frontend-Leitung",

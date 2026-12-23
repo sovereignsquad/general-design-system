@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { forwardRef, useId, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { Badge, Button, CloseButton, Group, Paper, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { type GdsNotificationStatus, type GdsNotificationSeverity, type GdsNotificationMessage, type GdsNotificationAction, type GdsNotificationLivePolicy, type GdsNotificationPersistence, getGdsNotificationLivePolicy } from './Notifications.shared';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -33,10 +33,14 @@ export interface InlineAlertProps {
    * Set false where a provider already announces the message, so it is announced once.
    */
   live?: boolean;
+  /** Makes the alert focusable from script, so a form can move focus to it after a failed submit. */
+  focusable?: boolean;
+  /** Renders a close button; the caller removes the alert. */
+  onClose?: () => void;
 }
 
 /** Props for the `BannerNotice` component. */
-export interface BannerNoticeProps extends Omit<InlineAlertProps, 'title'> {
+export interface BannerNoticeProps extends Omit<InlineAlertProps, 'title' | 'focusable' | 'onClose'> {
   /** Optional leading badge label shown before the severity badge. Ignored in the `compact` variant. */
   eyebrow?: ReactNode;
   /** Panel title. Required in the default `panel` variant; omit for `compact`. */
@@ -101,14 +105,16 @@ function messageElement(message: ReactNode): 'p' | 'div' {
  * per preset and scheme. As a live region (`live`, the default) it uses `role="alert"` for
  * errors and `role="status"` otherwise; with `live={false}` it is a labelled group.
  */
-export function InlineAlert({
+export const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(function InlineAlert({
   title,
   message,
   severity = 'info',
   status,
   action,
   live = true,
-}: InlineAlertProps) {
+  focusable = false,
+  onClose,
+}, ref) {
   const { t } = useGdsTranslation();
   const titleId = useId();
   const livePolicy = getGdsNotificationLivePolicy({ severity });
@@ -116,6 +122,8 @@ export function InlineAlert({
   const tone = inlineAlertTone[severity];
   return (
     <Paper
+      ref={ref}
+      tabIndex={focusable ? -1 : undefined}
       withBorder
       radius="md"
       p="card-padding-tight"
@@ -138,10 +146,13 @@ export function InlineAlert({
           {message ? <Text component={messageElement(message)} size="sm" c="inherit">{message}</Text> : null}
           {action}
         </Stack>
+        {onClose ? (
+          <CloseButton size="sm" c="inherit" onClick={onClose} aria-label={t('gds.action.close', 'Close')} />
+        ) : null}
       </Group>
     </Paper>
   );
-}
+});
 
 /**
  * Bordered banner notice, `panel` (default) or `compact`. `panel` shows an optional

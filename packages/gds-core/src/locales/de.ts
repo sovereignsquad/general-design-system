@@ -502,4 +502,6 @@ export const de = {
   'gds.themeGeometry.column.result': "Ergebnis",
   'gds.themeGeometry.match': "Entspricht der Design-Einstellung",
   'gds.themeGeometry.differs': "Stimmt nicht überein",
+  'gds.confirm.typeToConfirm': "Geben Sie zur Bestätigung {name} ein",
+  'gds.confirm.typedMismatch': "Der Text stimmt noch nicht überein.",
 };

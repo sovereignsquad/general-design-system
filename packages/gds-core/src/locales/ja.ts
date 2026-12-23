@@ -502,4 +502,6 @@ export const ja = {
   'gds.themeGeometry.column.result': "結果",
   'gds.themeGeometry.match': "テーマ設定と一致する",
   'gds.themeGeometry.differs': "一致しません",
+  'gds.confirm.typeToConfirm': "確認するには「{name}」と入力してください",
+  'gds.confirm.typedMismatch': "テキストがまだ一致していません。",
 };

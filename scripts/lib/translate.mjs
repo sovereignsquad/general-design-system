@@ -27,8 +27,11 @@ export const TRANSLATION_LOCALES = ['de', 'fr', 'it', 'es', 'ru', 'he', 'ar', 'h
  * otherwise identical strings.
  */
 export function translate(text, locale) {
+  const names = [];
+  const masked = text.replace(/\{\w+\}/g, (name) => `{${names.push(name) - 1}}`);
+  const unmask = (value) => value.replace(/\{\s*(\d+)\s*\}/g, (whole, index) => names[index] ?? whole);
   return new Promise((resolveTranslation) => {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${locale}&dt=t&q=${encodeURIComponent(text)}`;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${locale}&dt=t&q=${encodeURIComponent(masked)}`;
     const req = request(url, (response) => {
       let body = '';
       response.setEncoding('utf8');
@@ -37,7 +40,7 @@ export function translate(text, locale) {
         try {
           const parsed = JSON.parse(body);
           const translated = parsed?.[0]?.map((entry) => entry?.[0] ?? '').join('');
-          resolveTranslation(translated ? { text: translated, ok: true } : { text, ok: false });
+          resolveTranslation(translated ? { text: unmask(translated), ok: true } : { text, ok: false });
         } catch {
           resolveTranslation({ text, ok: false });
         }

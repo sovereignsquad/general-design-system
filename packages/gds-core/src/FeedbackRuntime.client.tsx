@@ -16,6 +16,8 @@ export interface ConfirmRequest {
   message: ReactNode;
   /** Name of the target being acted on, shown in bold above the message. */
   targetName?: string;
+  /** Requires the user to type `targetName` exactly before the confirm button is enabled. */
+  requireTypedTarget?: boolean;
   /** Consequence text rendered beneath the message. */
   consequence?: ReactNode;
   /** Semantic action id for the confirm button; defaults to `confirm` (or `delete` when `danger`). */
@@ -299,6 +301,7 @@ export function GdsConfirmProvider({
         cancelAction={activeRequest?.cancelAction ?? 'cancel'}
         isDanger={activeRequest?.danger ?? false}
         loading={activeRequest?.status === 'executing' || activeRequest?.status === 'validating'}
+        requireText={activeRequest?.requireTypedTarget ? activeRequest.targetName : undefined}
       >
         <Stack gap="stack-gap-xtight">
           {activeRequest?.targetName ? <strong>{activeRequest.targetName}</strong> : null}

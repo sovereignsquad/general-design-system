@@ -670,6 +670,19 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:command-list',
+    mutants: [
+      {
+        id: 'command-list-detects-undescribed-release-script',
+        claim: 'Detects a verify:release script with no description',
+        file: 'scripts/script-descriptions.mjs',
+        find: "  'verify:budgets': ",
+        replace: "  'verify:budgets-renamed': ",
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:architecture-doc',
     mutants: [
       {

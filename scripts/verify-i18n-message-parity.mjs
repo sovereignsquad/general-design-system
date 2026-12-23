@@ -44,6 +44,18 @@ if (!baseline) {
   }
 }
 
+const placeholders = (text) => (text.match(/\{[^{}]*\}/g) ?? []).sort().join(' ');
+for (const file of localeFiles) {
+  const source = readFileSync(resolve(localeDir, file), 'utf8');
+  const pack = Function(`return (${/export const \w+ = (\{[\s\S]*\n\});/.exec(source)[1]});`)();
+  for (const [key, value] of Object.entries(pack)) {
+    const expected = baselineText.get(key);
+    if (expected !== undefined && placeholders(value) !== placeholders(expected)) {
+      failures.push(`${file} ${key} has placeholders "${placeholders(value)}", English has "${placeholders(expected)}".`);
+    }
+  }
+}
+
 // SOURCE -> PACK. The checks above compare the packs to EACH OTHER, which says nothing about
 // whether they cover the components. A `t('gds.x.y', 'Default')` whose id is in no pack renders
 // its English fallback in every locale, forever, and passes a pack-vs-pack check silently. That

@@ -502,4 +502,6 @@ export const ko = {
   'gds.themeGeometry.column.result': "결과",
   'gds.themeGeometry.match': "테마 설정과 일치",
   'gds.themeGeometry.differs': "일치하지 않음",
+  'gds.confirm.typeToConfirm': "확인하려면 {name}을 입력하세요.",
+  'gds.confirm.typedMismatch': "텍스트가 아직 일치하지 않습니다.",
 };

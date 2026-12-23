@@ -502,4 +502,6 @@ export const zh = {
   'gds.themeGeometry.column.result': "结果",
   'gds.themeGeometry.match': "符合主题设定",
   'gds.themeGeometry.differs': "不匹配",
+  'gds.confirm.typeToConfirm': "输入 {name} 进行确认",
+  'gds.confirm.typedMismatch': "文本尚不匹配。",
 };

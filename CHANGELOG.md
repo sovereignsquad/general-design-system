@@ -4,6 +4,26 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Arabic, Spanish and Italian placeholders restored (#1115)
+
+- `gds.toast.more`, `gds.search.count` and `gds.ratingDisplay.label` had translated placeholder names, so the number never appeared. The translator now protects placeholders, and the message parity gate fails on a placeholder mismatch.
+
+### Typed-name confirmation for irreversible actions (#1107)
+
+- `ConfirmRequest` takes `requireTypedTarget`, and `ConfirmDialog` takes `requireText`: the confirm button stays disabled until the typed text matches exactly. Enter submits, and a mismatch is announced. New message ids `gds.confirm.typeToConfirm` and `gds.confirm.typedMismatch`.
+
+### InlineAlert can be focused and dismissed (#1108)
+
+- `InlineAlert` forwards a `ref` and takes `focusable` and `onClose`.
+
+### ProviderIdentityButton keeps its label beside the provider mark (#1112)
+
+- The label starts next to the mark instead of being pushed to the far edge.
+
+### README command list is generated (#1104)
+
+- Script descriptions live in `scripts/script-descriptions.mjs`; `verify:command-list` fails on a stale list, an unknown script name or an undescribed release step.
+
 ### parse5 advisory GHSA-wp8c-jm64-5g84 fixed in the lockfile (#1114)
 
 - parse5 moves from 8.0.1 to 8.1.1 (with `entities` 9.0.0). It is installed only through jsdom for the tests; published packages do not depend on it.

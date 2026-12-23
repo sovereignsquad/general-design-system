@@ -502,4 +502,6 @@ export const en = {
   'gds.simpleDataTable.loadingDescription': "Please wait while the shared dataset is prepared.",
   'gds.pageContents.label': "On this page",
   'gds.backToTop.label': "Back to top",
+  'gds.confirm.typeToConfirm': "Type {name} to confirm",
+  'gds.confirm.typedMismatch': "The text does not match yet.",
 };

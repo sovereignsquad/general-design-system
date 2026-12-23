@@ -1,7 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { Modal, Group, Text } from '@mantine/core';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Modal, Group, Text, TextInput } from '@mantine/core';
 import { gdsZIndexToken, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { SemanticButton } from './SemanticButton';
 import type { SemanticAction } from './vocabulary';
@@ -25,6 +25,11 @@ export interface ConfirmDialogProps {
   confirmLabel?: ReactNode;
   /** Visible label of the cancel button; defaults to the `cancelAction` vocabulary label. */
   cancelLabel?: ReactNode;
+  /**
+   * Text the user must type, exactly, before the confirm button is enabled.
+   * Use the target's name for irreversible deletes.
+   */
+  requireText?: string;
 }
 
 /**
@@ -42,8 +47,16 @@ export function ConfirmDialog({
   loading = false,
   confirmLabel,
   cancelLabel,
+  requireText,
 }: ConfirmDialogProps) {
   const { t } = useGdsTranslation();
+  const [typed, setTyped] = useState('');
+  useEffect(() => setTyped(''), [opened, requireText]);
+  const matches = !requireText || typed === requireText;
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (matches && !loading) onConfirm();
+  };
   return (
     <Modal
       opened={opened}
@@ -57,9 +70,27 @@ export function ConfirmDialog({
       <Text component="div" size="sm" mb="section-gap-xloose">
         {children}
       </Text>
+      {requireText ? (
+        <form onSubmit={submit}>
+          <TextInput
+            label={t('gds.confirm.typeToConfirm', 'Type {name} to confirm').replace('{name}', () => requireText)}
+            value={typed}
+            onChange={(event) => setTyped(event.currentTarget.value)}
+            disabled={loading}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            data-autofocus
+            mb="stack-gap-xtight"
+          />
+          <Text role="status" size="xs" mb="section-gap-tight">
+            {typed && !matches ? t('gds.confirm.typedMismatch', 'The text does not match yet.') : ''}
+          </Text>
+        </form>
+      ) : null}
       <Group justify="flex-end">
         <SemanticButton action={cancelAction} label={cancelLabel} variant="default" onClick={onClose} disabled={loading} />
-        <SemanticButton action={confirmAction} label={confirmLabel} destructive={isDanger} onClick={onConfirm} loading={loading} />
+        <SemanticButton action={confirmAction} label={confirmLabel} destructive={isDanger} onClick={onConfirm} loading={loading} disabled={!matches} />
       </Group>
     </Modal>
   );

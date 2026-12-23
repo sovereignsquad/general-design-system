@@ -908,6 +908,7 @@ function OverlayAliasDemo() {
 
 function DestructiveActionDemo() {
   const [open, setOpen] = useState(false);
+  const [typedOpen, setTypedOpen] = useState(false);
   return (
     <SectionPanel title="Destructive confirmation" description="Irreversible actions require an explicit, dismissible confirmation — never a permanently-open dialog.">
       <SemanticButton action="delete" onClick={() => setOpen(true)} />
@@ -920,6 +921,18 @@ function DestructiveActionDemo() {
         isDanger
       >
         Destructive actions must remain explicit and reversible only with confirmation.
+      </ConfirmDialog>
+      <SemanticButton action="delete" label="Delete with typed name" variant="default" onClick={() => setTypedOpen(true)} />
+      <ConfirmDialog
+        opened={typedOpen}
+        onClose={() => setTypedOpen(false)}
+        onConfirm={() => setTypedOpen(false)}
+        title="Delete project"
+        confirmAction="delete"
+        requireText="Launch plan"
+        isDanger
+      >
+        Type the project name to delete it permanently.
       </ConfirmDialog>
     </SectionPanel>
   );
