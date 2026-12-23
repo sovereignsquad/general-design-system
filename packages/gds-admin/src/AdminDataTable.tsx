@@ -1,5 +1,5 @@
 import type { Key, ReactNode } from 'react';
-import { Box, Group, Paper, ScrollArea, Table, Text, UnstyledButton } from '@mantine/core';
+import { Box, Group, Paper, ScrollArea, Table, Text, UnstyledButton, TableCaption, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import { StateBlock, type StateBlockProps } from '@sovereignsquad/gds-core';
 import { GdsIcons } from '@sovereignsquad/gds-core';
 
@@ -150,14 +150,14 @@ export function AdminDataTable<T extends Record<string, unknown>>({
           ) : null}
           <ScrollArea type="auto" visibleFrom={renderMobileCard ? 'sm' : undefined}>
             <Table striped highlightOnHover withTableBorder={false}>
-              {caption ? <Table.Caption>{caption}</Table.Caption> : null}
-              <Table.Thead>
-                <Table.Tr>
+              {caption ? <TableCaption>{caption}</TableCaption> : null}
+              <TableThead>
+                <TableTr>
                   {columns.map((column) => {
                     const sorted = sort?.key === column.key;
                     const ariaSort = sorted ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none';
                     return (
-                      <Table.Th
+                      <TableTh
                         key={column.key}
                         scope="col"
                         aria-sort={column.sortable ? ariaSort : undefined}
@@ -175,17 +175,17 @@ export function AdminDataTable<T extends Record<string, unknown>>({
                             </Group>
                           </UnstyledButton>
                         ) : column.header}
-                      </Table.Th>
+                      </TableTh>
                     );
                   })}
-                </Table.Tr>
-              </Table.Thead>
-              <Table.Tbody>
+                </TableTr>
+              </TableThead>
+              <TableTbody>
                 {rows.map((row, rowIndex) => (
-                  <Table.Tr key={getRowKey(row, rowIndex)}>
+                  <TableTr key={getRowKey(row, rowIndex)}>
                     {columns.map((column) => {
                       const content = column.accessor ? column.accessor(row, rowIndex) : (row[column.key] as ReactNode);
-                      const Cell = column.rowHeader ? Table.Th : Table.Td;
+                      const Cell = column.rowHeader ? TableTh : TableTd;
                       return (
                         <Cell
                           key={column.key}
@@ -196,9 +196,9 @@ export function AdminDataTable<T extends Record<string, unknown>>({
                         </Cell>
                       );
                     })}
-                  </Table.Tr>
+                  </TableTr>
                 ))}
-              </Table.Tbody>
+              </TableTbody>
             </Table>
           </ScrollArea>
         </>

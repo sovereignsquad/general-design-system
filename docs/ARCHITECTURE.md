@@ -21,7 +21,7 @@ Layering: `gds-theme` depends on no other GDS package. `gds-core` builds on `gds
 ## Entry points
 
 - `.` is the full entry for client code.
-- `./client` and `./server` split the same package for the Next.js App Router. A Server Component imports from `/server`; components that use state, effects or context keep their own `'use client'` directive in the published build. `verify:server-entry-boundaries` checks every module the `/server` entries load. See [INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md), "Server Components".
+- `./client` and `./server` split the same package for the Next.js App Router. A Server Component imports from `/server`; components that use state, effects or context keep their own `'use client'` directive in the published build, and a Server Component may also import those from `/client`. The entry files carry no directive. `verify:server-entry-boundaries` checks every module the `/server` and `/client` entries load on the server. See [INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md), "Server Components".
 - `@sovereignsquad/gds-theme/tokens` loads the token functions and the preset vibe map without Mantine.
 - `@sovereignsquad/gds-theme/styles.css` (and `dates.css`, `gds-core`'s `map.css`) are the stylesheets.
 - `gds-core`'s `./locales/lazy/*` entries load one locale's messages on demand ([docs/I18N_RUNTIME.md](I18N_RUNTIME.md)).

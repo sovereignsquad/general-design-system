@@ -1,6 +1,7 @@
-// React Server Component safety of the packages' `/server` entries (#1002).
+// React Server Component safety of the packages' `/server` and `/client` entries (#1002, #757).
+// A Server Component may import from either.
 //
-// Follows every module a `/server` entry loads on the server: the entry, the modules it
+// Follows every module such an entry loads on the server: the entry, the modules it
 // imports, and onward, stopping at modules marked 'use client' (those load on the client, and
 // a server module may render what they export as JSX). Imports of `@sovereignsquad/gds-theme`
 // are followed into that package's source. Two rules for every module reached that is not
@@ -13,6 +14,9 @@
 // 3. It passes no function as a prop to a component from a 'use client' module. React cannot
 //    send a function from a Server Component to a client component.
 //
+// 4. It reads no property from an import of `@mantine/*`, including `<Table.Tr>`: those modules
+//    are client modules too.
+//
 // Usage: node scripts/verify-server-entry-boundaries.mjs
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -23,7 +27,7 @@ import traverseModule from '@babel/traverse';
 const traverse = traverseModule.default ?? traverseModule;
 const root = resolve(import.meta.dirname, '..');
 
-const ENTRIES = ['packages/gds-theme/src/server.ts', 'packages/gds-core/src/server.ts', 'packages/gds-admin/src/server.ts'];
+const ENTRIES = ['packages/gds-theme/src/server.ts', 'packages/gds-core/src/server.ts', 'packages/gds-admin/src/server.ts', 'packages/gds-theme/src/client.ts', 'packages/gds-core/src/client.ts', 'packages/gds-admin/src/client.ts'];
 const PACKAGE_SOURCE = {
   '@sovereignsquad/gds-theme': 'packages/gds-theme/src/index.ts',
   '@sovereignsquad/gds-theme/server': 'packages/gds-theme/src/server.ts',
@@ -52,11 +56,15 @@ function load(file) {
   const ast = parse(source, { sourceType: 'module', plugins: ['typescript', 'jsx'] });
   const isClient = ast.program.directives.some((d) => d.value.value === 'use client');
   const imports = new Map(); // local name -> { file, imported }
+  const mantine = new Set(); // local names imported from @mantine/*
   const reexports = new Map(); // exported name -> { file, imported }
   const starReexports = [];
   const localExports = new Set();
   for (const node of ast.program.body) {
     if (node.type === 'ImportDeclaration' && node.importKind !== 'type') {
+      if (node.source.value.startsWith('@mantine/')) {
+        for (const s of node.specifiers) if (s.importKind !== 'type') mantine.add(s.local.name);
+      }
       const target = resolveFile(file, node.source.value);
       if (!target) continue;
       for (const s of node.specifiers) {
@@ -80,7 +88,7 @@ function load(file) {
       for (const decl of d.declarations ?? []) if (decl.id?.name) localExports.add(decl.id.name);
     }
   }
-  const info = { file, source, ast, isClient, imports, reexports, starReexports, localExports };
+  const info = { file, source, ast, isClient, imports, mantine, reexports, starReexports, localExports };
   modules.set(file, info);
   return info;
 }
@@ -147,6 +155,11 @@ while (queue.length) {
     },
     JSXOpeningElement(path) {
       const nameNode = path.node.name;
+      if (nameNode.type === 'JSXMemberExpression' && nameNode.object.type === 'JSXIdentifier') {
+        const object = nameNode.object.name;
+        const owner = info.mantine.has(object) ? '@mantine' : clientBinding(object);
+        if (owner) problems.push(`${rel}:${path.node.loc.start.line} renders <${object}.${nameNode.property.name}> from ${owner}, a client module. A Server Component cannot read a property of it; import the flat export (${object}${nameNode.property.name}).`);
+      }
       if (nameNode.type !== 'JSXIdentifier') return;
       const owner = clientBinding(nameNode.name);
       if (!owner) return;
@@ -185,7 +198,7 @@ while (queue.length) {
       const object = path.node.object;
       if (object.type !== 'Identifier') return;
       if (path.parentPath.isCallExpression() && path.parentPath.node.callee === path.node && HOOK.test(path.node.property?.name ?? '')) return;
-      const owner = clientBinding(object.name);
+      const owner = info.mantine.has(object.name) ? '@mantine' : clientBinding(object.name);
       if (owner) problems.push(`${rel}:${path.node.loc.start.line} reads ${object.name}.${path.node.property?.name ?? '[…]'} from the 'use client' module ${owner}. On the server it is a reference.`);
     },
   });
@@ -196,4 +209,4 @@ if (problems.length > 0) {
   for (const p of [...new Set(problems)]) console.error(`- ${p}`);
   process.exit(1);
 }
-console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server entries; none calls a hook or createContext, calls into a 'use client' module, or passes a function to a client component.`);
+console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server and /client entries; none calls a hook or createContext, calls into or reads from a client module, or passes a function to a client component.`);

@@ -1,4 +1,4 @@
-import { Badge, Card, Group, List, Stack, Text } from '@mantine/core';
+import { Badge, Card, Group, List, Stack, Text, ListItem } from '@mantine/core';
 import { createGdsTextExpansionFixture } from './GdsI18nRuntime.shared';
 import { GdsTitle } from './GdsExampleScope.client';
 
@@ -385,10 +385,10 @@ export function GdsContentPatternCatalog() {
             </Group>
             <Text c="dimmed">{pattern.intent}</Text>
             <List size="sm">
-              <List.Item>Components: {pattern.componentContracts.join(', ')}</List.Item>
-              <List.Item>Tasks: {pattern.taskPatterns.join(', ')}</List.Item>
-              <List.Item>Telemetry: {pattern.telemetryEvents.join(', ')}</List.Item>
-              <List.Item>Do not write: {pattern.doNotWrite.join('; ')}</List.Item>
+              <ListItem>Components: {pattern.componentContracts.join(', ')}</ListItem>
+              <ListItem>Tasks: {pattern.taskPatterns.join(', ')}</ListItem>
+              <ListItem>Telemetry: {pattern.telemetryEvents.join(', ')}</ListItem>
+              <ListItem>Do not write: {pattern.doNotWrite.join('; ')}</ListItem>
             </List>
           </Stack>
         </Card>

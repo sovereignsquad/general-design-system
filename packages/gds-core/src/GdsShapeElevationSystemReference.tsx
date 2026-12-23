@@ -1,4 +1,4 @@
-import { Button, Card, Chip, Code, Group, Paper, SimpleGrid, Stack, Table, Text, TextInput } from '@mantine/core';
+import { Button, Card, Chip, Code, Group, Paper, SimpleGrid, Stack, Table, Text, TextInput, TableTbody, TableTd, TableTr } from '@mantine/core';
 import {
   GDS_RADIUS_STEPS, GDS_RADIUS_ROLES, resolveGdsShapeTokens,
   GDS_SHAPE_PROFILE_NAMES, GDS_SHAPE_PROFILES,
@@ -44,14 +44,14 @@ export function GdsShapeElevationSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Tbody>
+          <TableTbody>
             {GDS_RADIUS_ROLES.map((role) => (
-              <Table.Tr key={role}>
-                <Table.Td>{role}</Table.Td>
-                <Table.Td><Code>{shapeTokens[`--gds-radius-${role}`]}</Code></Table.Td>
-              </Table.Tr>
+              <TableTr key={role}>
+                <TableTd>{role}</TableTd>
+                <TableTd><Code>{shapeTokens[`--gds-radius-${role}`]}</Code></TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
         {(() => {
@@ -97,14 +97,14 @@ export function GdsShapeElevationSystemReference() {
                   <Paper p="card-padding-xtight">
                     <GdsTableScrollContainer>
 <Table>
-                      <Table.Tbody>
+                      <TableTbody>
                         {(['card', 'panel', 'input', 'button', 'chip', 'modal', 'sheet'] as const).map((role) => (
-                          <Table.Tr key={role}>
-                            <Table.Td>{role}</Table.Td>
-                            <Table.Td><Code>{roles[role] ?? 'theme'}</Code></Table.Td>
-                          </Table.Tr>
+                          <TableTr key={role}>
+                            <TableTd>{role}</TableTd>
+                            <TableTd><Code>{roles[role] ?? 'theme'}</Code></TableTd>
+                          </TableTr>
                         ))}
-                      </Table.Tbody>
+                      </TableTbody>
                     </Table>
 </GdsTableScrollContainer>
                   </Paper>
@@ -144,21 +144,21 @@ export function GdsShapeElevationSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Tbody>
+          <TableTbody>
             {GDS_ELEVATION_ROLES.map((role) => (
-              <Table.Tr key={role}>
-                <Table.Td>{role}</Table.Td>
-                <Table.Td>
+              <TableTr key={role}>
+                <TableTd>{role}</TableTd>
+                <TableTd>
                   <Paper
                     p="card-padding-xtight"
                     style={{ boxShadow: elevationTokens[`--gds-elevation-${role}`], background: 'var(--gds-bg-card)', display: 'inline-block' }}
                   >
                     <Text size="xs" c="dimmed">{role}</Text>
                   </Paper>
-                </Table.Td>
-              </Table.Tr>
+                </TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>

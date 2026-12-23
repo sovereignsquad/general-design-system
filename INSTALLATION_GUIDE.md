@@ -306,7 +306,15 @@ GDS exports no `ColorSchemeScript` at this version, so the layout imports Mantin
 
 #### Server Components
 
-A Server Component can import GDS from the `/server` entries and render it:
+Import rule for a Server Component (a file without `'use client'`):
+
+- Take server-safe components and plain helpers from a `/server` entry.
+- Take interactive components from a `/client` entry, directly in the server file. No `'use client'` wrapper file of your own is needed.
+- Do not import from a package root (`@sovereignsquad/gds`, `gds-core`, `gds-admin`, `gds-theme`): the root mixes both kinds.
+- Pass only serializable props to a client component. A function prop, such as a column's `render`, an `onClick` or `component={Link}`, cannot cross from server to client. Put that part in your own file with `'use client'` at the top, and render it from the Server Component.
+- A hook or helper that comes from a `'use client'` module, on either entry, is a reference on the server: a client component can call it, a server file cannot.
+
+A Server Component that renders from `/server`:
 
 ```tsx
 // app/orders/page.tsx: a Server Component, no 'use client'
@@ -323,11 +331,9 @@ export default async function OrdersPage() {
 }
 ```
 
-Components that use state, effects or context are client components inside the packages: each module keeps its own `'use client'` directive in the published build, so Next.js renders them across the server/client boundary. The plain helpers on `/server` (formatters such as `formatGdsNumber`, registries, token functions) run on the server.
+Components that use state, effects or context are client components inside the packages: each module keeps its own `'use client'` directive in the published build, so Next.js renders them across the server/client boundary. The entry files (`/client`, `/server` and the root) carry no directive of their own: they only re-export, and Next.js rejects `export *` in a `'use client'` module. The plain helpers on `/server` (formatters such as `formatGdsNumber`, registries, token functions) run on the server.
 
-The one Next.js rule that applies: a Server Component can pass only serializable props to a client component. A function prop, such as a table column's `render` or an `onClick`, has to come from a client component. Put that part in your own file with `'use client'` at the top, and render it from the Server Component.
-
-`verify:server-entry-boundaries` checks every module the `/server` entries load, and `verify:next-server-components` builds a Next 16 App Router app from the packed packages on every release.
+`verify:server-entry-boundaries` checks every module the `/server` and `/client` entries load on the server, `check-export-contract` checks that the build keeps each directive, and `verify:next-server-components` builds a Next 16 App Router app from the packed packages on every release, with a Server Component that imports from every `/client` and `/server` entry.
 
 ### Next.js Pages Router
 

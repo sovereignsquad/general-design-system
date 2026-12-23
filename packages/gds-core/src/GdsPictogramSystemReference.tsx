@@ -1,4 +1,4 @@
-import { Badge, Code, Group, Stack, Table, Text } from '@mantine/core';
+import { Badge, Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import { GdsPictogram, type GdsPictogramState } from './pictograms';
 import { gdsActivityPictograms, getGdsActivityPictogramKeys, gdsPictogramUsageRules, GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_BASE_STROKE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, type GdsPictogramTreatment, type GdsPictogramScale } from './pictograms.shared';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
@@ -51,26 +51,26 @@ export function GdsPictogramSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>Pictogram</Table.Th>
+          <TableThead>
+            <TableTr>
+              <TableTh>Pictogram</TableTh>
               {treatments.map((treatment) => (
-                <Table.Th key={treatment}>{treatment} · {GDS_PICTOGRAM_TREATMENT_SCALE[treatment]} · {GDS_PICTOGRAM_SCALE_PX[GDS_PICTOGRAM_TREATMENT_SCALE[treatment]]}px</Table.Th>
+                <TableTh key={treatment}>{treatment} · {GDS_PICTOGRAM_TREATMENT_SCALE[treatment]} · {GDS_PICTOGRAM_SCALE_PX[GDS_PICTOGRAM_TREATMENT_SCALE[treatment]]}px</TableTh>
               ))}
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
+            </TableTr>
+          </TableThead>
+          <TableTbody>
             {keys.map((key) => (
-              <Table.Tr key={key}>
-                <Table.Td>{gdsActivityPictograms.pictograms[key].label}</Table.Td>
+              <TableTr key={key}>
+                <TableTd>{gdsActivityPictograms.pictograms[key].label}</TableTd>
                 {treatments.map((treatment) => (
-                  <Table.Td key={treatment}>
+                  <TableTd key={treatment}>
                     <GdsPictogram pictogram={key} treatment={treatment} label={gdsActivityPictograms.pictograms[key].label} />
-                  </Table.Td>
+                  </TableTd>
                 ))}
-              </Table.Tr>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>
@@ -102,24 +102,24 @@ export function GdsPictogramSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>Pictogram</Table.Th>
-              {STATES.map((state) => (<Table.Th key={state}>{state}</Table.Th>))}
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
+          <TableThead>
+            <TableTr>
+              <TableTh>Pictogram</TableTh>
+              {STATES.map((state) => (<TableTh key={state}>{state}</TableTh>))}
+            </TableTr>
+          </TableThead>
+          <TableTbody>
             {keys.map((key) => (
-              <Table.Tr key={key}>
-                <Table.Td>{gdsActivityPictograms.pictograms[key].label}</Table.Td>
+              <TableTr key={key}>
+                <TableTd>{gdsActivityPictograms.pictograms[key].label}</TableTd>
                 {STATES.map((state) => (
-                  <Table.Td key={state}>
+                  <TableTd key={state}>
                     <GdsPictogram pictogram={key} treatment="detail" state={state} label={`${gdsActivityPictograms.pictograms[key].label} — ${state}`} />
-                  </Table.Td>
+                  </TableTd>
                 ))}
-              </Table.Tr>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>
@@ -133,26 +133,26 @@ export function GdsPictogramSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>Layer</Table.Th>
-              <Table.Th>scale</Table.Th>
-              <Table.Th>opacity</Table.Th>
-              <Table.Th>offsetX</Table.Th>
-              <Table.Th>offsetY</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
+          <TableThead>
+            <TableTr>
+              <TableTh>Layer</TableTh>
+              <TableTh>scale</TableTh>
+              <TableTh>opacity</TableTh>
+              <TableTh>offsetX</TableTh>
+              <TableTh>offsetY</TableTh>
+            </TableTr>
+          </TableThead>
+          <TableTbody>
             {GDS_PICTOGRAM_HERO_LAYERS.map((layer, index) => (
-              <Table.Tr key={`${layer.scale}-${layer.offsetX}-${layer.offsetY}`}>
-                <Table.Td>{index}</Table.Td>
-                <Table.Td><Code>{layer.scale}</Code></Table.Td>
-                <Table.Td><Code>{layer.opacity}</Code></Table.Td>
-                <Table.Td><Code>{layer.offsetX}</Code></Table.Td>
-                <Table.Td><Code>{layer.offsetY}</Code></Table.Td>
-              </Table.Tr>
+              <TableTr key={`${layer.scale}-${layer.offsetX}-${layer.offsetY}`}>
+                <TableTd>{index}</TableTd>
+                <TableTd><Code>{layer.scale}</Code></TableTd>
+                <TableTd><Code>{layer.opacity}</Code></TableTd>
+                <TableTd><Code>{layer.offsetX}</Code></TableTd>
+                <TableTd><Code>{layer.offsetY}</Code></TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
         <Group gap="inline-gap-xloose" align="center">
@@ -165,32 +165,32 @@ export function GdsPictogramSystemReference() {
         <Text fw={700}>Numeric contract — read from the exports, never retyped</Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Tbody>
-            <Table.Tr>
-              <Table.Td>Optical grid</Table.Td>
-              <Table.Td><Code>{GDS_PICTOGRAM_GRID}×{GDS_PICTOGRAM_GRID}</Code></Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Td>Base stroke</Table.Td>
-              <Table.Td><Code>{GDS_PICTOGRAM_BASE_STROKE}</Code></Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Td>Disabled opacity</Table.Td>
-              <Table.Td><Code>{GDS_PICTOGRAM_DISABLED_OPACITY}</Code></Table.Td>
-            </Table.Tr>
+          <TableTbody>
+            <TableTr>
+              <TableTd>Optical grid</TableTd>
+              <TableTd><Code>{GDS_PICTOGRAM_GRID}×{GDS_PICTOGRAM_GRID}</Code></TableTd>
+            </TableTr>
+            <TableTr>
+              <TableTd>Base stroke</TableTd>
+              <TableTd><Code>{GDS_PICTOGRAM_BASE_STROKE}</Code></TableTd>
+            </TableTr>
+            <TableTr>
+              <TableTd>Disabled opacity</TableTd>
+              <TableTd><Code>{GDS_PICTOGRAM_DISABLED_OPACITY}</Code></TableTd>
+            </TableTr>
             {scales.map((scale) => (
-              <Table.Tr key={scale}>
-                <Table.Td>Scale <Code>{scale}</Code></Table.Td>
-                <Table.Td>{GDS_PICTOGRAM_SCALE_PX[scale]}px, stroke <Code>{GDS_PICTOGRAM_STROKE_BY_SCALE[scale]}</Code></Table.Td>
-              </Table.Tr>
+              <TableTr key={scale}>
+                <TableTd>Scale <Code>{scale}</Code></TableTd>
+                <TableTd>{GDS_PICTOGRAM_SCALE_PX[scale]}px, stroke <Code>{GDS_PICTOGRAM_STROKE_BY_SCALE[scale]}</Code></TableTd>
+              </TableTr>
             ))}
             {treatments.map((treatment) => (
-              <Table.Tr key={treatment}>
-                <Table.Td>Treatment <Code>{treatment}</Code></Table.Td>
-                <Table.Td>defaults to scale <Code>{GDS_PICTOGRAM_TREATMENT_SCALE[treatment]}</Code></Table.Td>
-              </Table.Tr>
+              <TableTr key={treatment}>
+                <TableTd>Treatment <Code>{treatment}</Code></TableTd>
+                <TableTd>defaults to scale <Code>{GDS_PICTOGRAM_TREATMENT_SCALE[treatment]}</Code></TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>

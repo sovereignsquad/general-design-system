@@ -27,6 +27,7 @@ the same boundary contract:
 - **Opaque overlay surfaces** (#342) — exercised by the runtime theme verifiers
   (`verify:forced-colors-runtime`, `verify:theme-trust-runtime`).
 - **Internal export contract** — `check-export-contract`.
+- **React Server Component boundary** — the client boundary is each module that declares `'use client'`, kept by the build; the `/client`, `/server` and root entry files declare none. `check-export-contract`, `verify:server-entry-boundaries` and `verify:next-server-components`.
 
 ## The allowlist discipline
 

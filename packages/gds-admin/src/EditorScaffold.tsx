@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Grid, Paper, Stack } from '@mantine/core';
+import { Grid, Paper, Stack, GridCol } from '@mantine/core';
 
 /** Props for {@link EditorScaffold}. */
 export interface EditorScaffoldProps {
@@ -38,16 +38,16 @@ export function EditorScaffold({
       {header}
       {context}
       <Grid style={{ gap: 'var(--gds-space-grid-gap-loose)', alignItems: 'start' }}>
-        <Grid.Col span={{ base: 12, md: preview ? 7 : 8 }}>
+        <GridCol span={{ base: 12, md: preview ? 7 : 8 }}>
           {form}
-        </Grid.Col>
+        </GridCol>
         {(preview || settings) ? (
-          <Grid.Col span={{ base: 12, md: preview ? 5 : 4 }}>
+          <GridCol span={{ base: 12, md: preview ? 5 : 4 }}>
             <Stack gap="stack-gap-loose">
               {preview}
               {settings}
             </Stack>
-          </Grid.Col>
+          </GridCol>
         ) : null}
       </Grid>
       {footer ? (

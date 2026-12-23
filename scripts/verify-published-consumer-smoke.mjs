@@ -139,7 +139,9 @@ console.log(Boolean(app), athleteGold.label, presets.some((preset) => preset.id 
 
   writeFileSync(
     join(workspaceRoot, 'runtime-smoke.mjs'),
-    `const [
+    `import { readFileSync } from 'node:fs';
+
+const [
   gds,
   theme,
   core,
@@ -163,6 +165,17 @@ if (!gds.GdsProvider || !theme.resolveGdsVibeTheme || !core.GdsDataTable || !adm
 
 if (!a11y.createGdsA11yReport || typeof compliance !== 'object' || !Array.isArray(eslintConfig.default ?? eslintConfig)) {
   throw new Error('Tooling exports missing from published packages.');
+}
+
+for (const [entry, module] of [
+  ['@sovereignsquad/gds-theme/client', './GdsProvider.mjs'],
+  ['@sovereignsquad/gds-core/client', './SemanticButton.mjs'],
+  ['@sovereignsquad/gds-admin/client', './DataTable.mjs'],
+]) {
+  const source = readFileSync(new URL(module, import.meta.resolve(entry)), 'utf8');
+  if (!/^["']use client["'];/.test(source)) {
+    throw new Error(\`\${entry}: \${module} does not start with the 'use client' directive.\`);
+  }
 }
 
 if (theme.resolveGdsVibeTheme('gilded').label !== 'Gilded') {

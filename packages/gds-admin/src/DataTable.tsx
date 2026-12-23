@@ -1,3 +1,5 @@
+'use client';
+
 import type { Key, ReactNode } from 'react';
 import { Table, Paper, LoadingOverlay } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';

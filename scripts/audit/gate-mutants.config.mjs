@@ -59,6 +59,22 @@ export const GATE_MUTANTS = [
         once: true,
       },
       {
+        id: 'server-entry-detects-hook-behind-a-client-entry',
+        claim: 'Detects a module loaded only by a /client entry that calls a React hook without being marked use client',
+        file: 'packages/gds-admin/src/DataTable.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-compound-mantine-component',
+        claim: 'Detects a server module rendering a property of a Mantine client module',
+        file: 'packages/gds-admin/src/EditorScaffold.tsx',
+        find: '<GridCol ',
+        replace: '<Grid.Col ',
+        once: true,
+      },
+      {
         id: 'server-entry-detects-call-into-a-use-client-module',
         claim: 'Detects a server module calling a function exported by a use client module',
         // GdsContentDesign (a server module) calls createGdsTextExpansionFixture from here.

@@ -4,10 +4,12 @@
 // the tarballs into the fixture app in scripts/fixtures/next-rsc-consumer (a Next 16 App Router
 // app set up as INSTALLATION_GUIDE.md describes, with optimizePackageImports on), and fails when:
 //
-// - `next build` fails, which is what happens when a /server entry evaluates client-only code
+// - `next build` fails or prints a warning, which is what happens when a /server entry evaluates client-only code
 //   in a Server Component, or passes a function across the client boundary;
 // - a server-rendered page lacks the GDS output it renders: the icon and shell on `/` and the
-//   table rows on `/table`, from @sovereignsquad/gds-core/server in Server Components.
+//   table rows on `/table`, from @sovereignsquad/gds-core/server in Server Components;
+// - `/client-entries`, a Server Component that imports from every package's `/client` and
+//   `/server` entry with serializable props only, lacks any of that output.
 //
 // Needs the packages built first (npm run build) and network access to the npm registry for the
 // fixture's third-party dependencies.
@@ -69,6 +71,7 @@ try {
   }, null, 2)}\n`);
   run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app, 'npm install');
   const build = run('npx', ['next', 'build'], app, 'next build');
+  if (/⚠|\bwarn(ing)?\b/i.test(build)) failures.push(`next build printed a warning:\n${build.split('\n').filter((l) => /⚠|\bwarn(ing)?\b/i.test(l)).join('\n')}`);
   const routes = build.split('\n').filter((line) => /^[├└┌]/.test(line.trim())).map((l) => l.trim());
 
   server = spawn('npx', ['next', 'start', '-p', String(PORT)], { cwd: app, stdio: 'ignore', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, detached: true });
@@ -80,7 +83,21 @@ try {
   if (rows < 3) failures.push(`/table has ${rows} table row(s); expected a header row and two body rows from SimpleDataTable.`);
   const map = await fetchPage('/map');
   if (!map.includes('data-probe="map-box"')) failures.push('/map does not render its page.');
-  if (failures.length === 0) console.log(`Next.js server components verification passed: ${routes.length} routes built with Next ${THIRD_PARTY.next} from the packed packages; / and /table render GDS output from @sovereignsquad/gds-core/server in Server Components.`);
+  const entries = await fetchPage('/client-entries');
+  for (const [marker, origin] of [
+    ['Server entries', 'PageHeader from @sovereignsquad/gds/server'],
+    ['Umbrella client entry', 'AdminPageHeader from @sovereignsquad/gds/client'],
+    ['data-probe="core-client"', 'SemanticButton from @sovereignsquad/gds-core/client'],
+    ['>harbor<', 'getGdsThemePresets from @sovereignsquad/gds-theme/server'],
+    ['admin-client-row', 'DataTable from @sovereignsquad/gds-admin/client'],
+    ['admin-table-row', 'AdminDataTable from @sovereignsquad/gds-admin/client'],
+    ['admin-server-stat', 'StatsStrip from @sovereignsquad/gds-admin/server'],
+    ['core-server-row', 'SimpleDataTable from @sovereignsquad/gds-core/server'],
+  ]) {
+    if (!entries.includes(marker)) failures.push(`/client-entries lacks the output of ${origin}.`);
+  }
+  if (!/<button[^>]*data-probe="core-client"/.test(entries)) failures.push('/client-entries does not render SemanticButton as a button.');
+  if (failures.length === 0) console.log(`Next.js server components verification passed: ${routes.length} routes built with Next ${THIRD_PARTY.next} from the packed packages; /, /table and /client-entries render GDS output from the /server and /client entries in Server Components.`);
 } catch (error) {
   failures.push(error.message);
 } finally {

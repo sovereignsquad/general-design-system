@@ -21,6 +21,7 @@ Team, we completed the GDS upgrade to the 7.4.1 adoption platform release.
 - Keep the App Router split:
   - `app/layout.tsx` owns `ColorSchemeScript`
   - `app/providers.tsx` is the only client boundary mounting `GdsProvider`
+- Delete `'use client'` files that only re-export a GDS `/client` entry: a Server Component imports from `/client` directly (INSTALLATION_GUIDE.md "Server Components").
 - Replace local mirror/theme wrappers with approved GDS lanes:
   - `gdsTheme`
   - `gdsDarkPublicTheme`

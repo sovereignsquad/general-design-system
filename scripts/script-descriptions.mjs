@@ -53,7 +53,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:component-census': "fails when the published component count differs from the exported components",
   'verify:command-list': "fails when this list is stale, when the README names a script `package.json` does not define, or when a `verify:release` script has no description",
   'verify:gates': "plants a defect for each gate and fails when a gate still passes",
-  'verify:server-entry-boundaries': "checks that everything a package `/server` entry loads is safe for React Server Components",
+  'verify:server-entry-boundaries': "checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components",
   'verify:next-server-components': "installs the packed packages into a Next.js App Router fixture and builds it",
   'verify:smoke-import-surface': "checks, before publishing, the imports used by the published-consumer smoke test",
   'verify:tokens-entry': "checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine",

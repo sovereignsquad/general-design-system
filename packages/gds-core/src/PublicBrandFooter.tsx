@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Anchor, Box, Divider, Grid, Group, Paper, Stack, Text } from '@mantine/core';
+import { Anchor, Box, Divider, Grid, Group, Paper, Stack, Text, GridCol } from '@mantine/core';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** Layout preset controlling the relative column widths of the brand footer. */
@@ -73,11 +73,11 @@ export function PublicBrandFooter({
       <Stack gap="stack-gap-loose">
         <Grid style={{ gap: compact ? 'var(--gds-space-grid-gap-loose)' : 'var(--gds-space-grid-gap-xloose)', alignItems: 'flex-start' }}>
           {media ? (
-            <Grid.Col span={{ base: 12, md: mediaSpan }}>
+            <GridCol span={{ base: 12, md: mediaSpan }}>
               <Box className={classNames?.media}>{media}</Box>
-            </Grid.Col>
+            </GridCol>
           ) : null}
-          <Grid.Col span={{ base: 12, md: primarySpan }}>
+          <GridCol span={{ base: 12, md: primarySpan }}>
             <Stack gap={compact ? 'stack-gap-xtight' : 'stack-gap-tight'} className={classNames?.primary}>
               {brandTitle ? <GdsTitle order={4}>{brandTitle}</GdsTitle> : null}
               {description ? <Text c="dimmed">{description}</Text> : null}
@@ -97,13 +97,13 @@ export function PublicBrandFooter({
                 </Group>
               ) : null}
             </Stack>
-          </Grid.Col>
+          </GridCol>
           {secondary ? (
-            <Grid.Col span={{ base: 12, md: secondarySpan }}>
+            <GridCol span={{ base: 12, md: secondarySpan }}>
               <Stack gap={compact ? 'stack-gap-xtight' : 'stack-gap-tight'} className={classNames?.secondary}>
                 {secondary}
               </Stack>
-            </Grid.Col>
+            </GridCol>
           ) : null}
         </Grid>
         {legal ? (

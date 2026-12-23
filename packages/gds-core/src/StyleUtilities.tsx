@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Box, ScrollArea } from '@mantine/core';
+import { Box, ScrollAreaAutosize } from '@mantine/core';
 import type { BoxProps, ScrollAreaProps } from '@mantine/core';
 import { gdsZIndexToken } from '@sovereignsquad/gds-theme';
 
@@ -17,7 +17,7 @@ export interface OverflowContainerProps extends Omit<ScrollAreaProps, 'children'
 /** Auto-sizing scroll area that caps height at `maxHeight` and scrolls overflow, with an optional accessible label. */
 export function OverflowContainer({ children, maxHeight, minWidth = 0, label, ...props }: OverflowContainerProps) {
   return (
-    <ScrollArea.Autosize
+    <ScrollAreaAutosize
       mah={maxHeight}
       type="auto"
       aria-label={label}
@@ -25,7 +25,7 @@ export function OverflowContainer({ children, maxHeight, minWidth = 0, label, ..
       {...props}
     >
       {children}
-    </ScrollArea.Autosize>
+    </ScrollAreaAutosize>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Badge, Card, Group, Menu, Stack, Text, ThemeIcon, ActionIcon } from '@mantine/core';
+import { Badge, Card, Group, Menu, Stack, Text, ThemeIcon, ActionIcon, MenuDropdown, MenuItem, MenuTarget } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -96,24 +96,24 @@ export function ProductCard({
             )}
             {secondaryActions.length ? (
               <Menu position="bottom-end" withinPortal>
-                <Menu.Target>
+                <MenuTarget>
                   <ActionIcon variant="subtle" size="xl" aria-label="More actions">
                     <MoreIcon size="1rem" />
                   </ActionIcon>
-                </Menu.Target>
-                <Menu.Dropdown>
+                </MenuTarget>
+                <MenuDropdown>
                   {secondaryActions.map((action) =>
                     action.href ? (
-                      <Menu.Item key={action.label} component="a" href={action.href} color={action.color}>
+                      <MenuItem key={action.label} component="a" href={action.href} color={action.color}>
                         {action.label}
-                      </Menu.Item>
+                      </MenuItem>
                     ) : (
-                      <Menu.Item key={action.label} onClick={action.onClick} color={action.color}>
+                      <MenuItem key={action.label} onClick={action.onClick} color={action.color}>
                         {action.label}
-                      </Menu.Item>
+                      </MenuItem>
                     ),
                   )}
-                </Menu.Dropdown>
+                </MenuDropdown>
               </Menu>
             ) : null}
           </Group>
