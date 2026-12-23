@@ -462,3 +462,30 @@ describe('GdsProvider document language (#1033)', () => {
     expect(document.documentElement.getAttribute('lang')).toBe('en');
   });
 });
+
+describe('GdsProvider text roles without a preset (#768)', () => {
+  const theme = createPublicBrandTheme({ canvas: '#f7f5ef' });
+  const vars = theme.other.gdsCssVariables as Record<string, string>;
+
+  it('marks the scope the stylesheet binds the Mantine text variables on and carries the theme roles there', () => {
+    const { container } = render(
+      <GdsProvider theme={theme} cssVariablesSelector="#app">
+        <span>Child</span>
+      </GdsProvider>,
+    );
+    const scope = container.querySelector<HTMLElement>('[data-gds-provider-scope]')!;
+    expect(scope.style.getPropertyValue('--gds-text-secondary')).toBe(vars['--gds-text-secondary']);
+    expect(scope.textContent).toBe('Child');
+  });
+
+  it('writes the roles of the active scheme on the root element that portals read', () => {
+    const { unmount } = render(
+      <GdsProvider theme={theme} forceColorScheme="dark">
+        <span>Child</span>
+      </GdsProvider>,
+    );
+    expect(document.documentElement.style.getPropertyValue('--gds-text-secondary')).toBe(vars['--gds-text-secondary-dark']);
+    unmount();
+    expect(document.documentElement.style.getPropertyValue('--gds-text-secondary')).toBe('');
+  });
+});

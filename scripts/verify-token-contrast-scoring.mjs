@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { createGdsTokenGraph, getGdsExactContrastRatio } from '../packages/gds-theme/dist/index.mjs';
+import { rootRoleValues, scoreThemeLane } from './lib/theme-lane-contrast.mjs';
+import { themeLanes } from './lib/theme-lanes.mjs';
 
 // Real per-token-pair WCAG contrast scoring (issue 456).
 //
@@ -29,8 +33,9 @@ import { createGdsTokenGraph, getGdsExactContrastRatio } from '../packages/gds-t
 // - For the runtime-CSS base presets (default/dark-public/flat-surface/editorial,
 //   painted via Mantine light-dark()/color-mix()), the token-graph values are a
 //   close proxy; their as-painted contrast is additionally covered by the
-//   forced-colors runtime gate. True runtime scoring of those lanes is a further
-//   enhancement.
+//   forced-colors runtime gate.
+// - Theme lanes (GdsProvider `theme` without the preset runtime) are scored below: primary and
+//   secondary text on each surface the lane paints, in both schemes.
 
 function parseColor(value) {
   if (typeof value !== 'string') return null;
@@ -111,6 +116,19 @@ for (const [themeId, roles] of byTheme) {
   }
 }
 
+const theme = createRequire(import.meta.url)('@sovereignsquad/gds-theme/server');
+const rootValues = rootRoleValues(readFileSync(new URL('../packages/gds-theme/styles.css', import.meta.url), 'utf8'));
+const laneRows = themeLanes(theme).flatMap((lane) => scoreThemeLane(lane, rootValues, getGdsExactContrastRatio));
+if (!laneRows.length) {
+  console.error('Token contrast scoring failed — no theme lane pair was scored.');
+  process.exit(1);
+}
+for (const row of laneRows) {
+  if (row.ratio < 4.5) {
+    hardFailures.push({ themeId: row.lane, mode: row.scheme, label: `${row.role} on ${row.surface} (${row.foreground} on ${row.background})`, ratio: +row.ratio.toFixed(4), min: 4.5 });
+  }
+}
+
 if (advisories.length) {
   console.warn(`Contrast scoring advisories (${advisories.length}) — secondary meta-on-page pairs below 4.5:1 (tracked, not release-blocking):`);
   for (const a of advisories) console.warn(`  - ${a.themeId}/${a.mode} ${a.label}: ${a.ratio}:1 (target ${a.min}:1)`);
@@ -123,7 +141,7 @@ if (hardFailures.length) {
 }
 
 console.log(
-  `Token contrast scoring passed: ${hardScored} readable-text fg/bg pairs across ${byTheme.size} themes meet WCAG AA 4.5:1` +
+  `Token contrast scoring passed: ${hardScored} readable-text fg/bg pairs across ${byTheme.size} themes meet WCAG AA 4.5:1; ${laneRows.length} text-role pairs across ${themeLanes(theme).length} theme lanes do too` +
     (advisories.length ? ` (${advisories.length} secondary meta-on-page advisories reported above)` : '') +
     '.',
 );

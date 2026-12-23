@@ -161,12 +161,24 @@ function resolveSchemeCssVariables(variables: Record<string, string>, colorSchem
  * live color scheme via `useComputedColorScheme`. Must be nested under
  * `MantineProvider` for the hook's context, so it re-resolves on scheme change.
  */
-function GdsThemeVariablesScope({ variables, dir, children }: { variables: Record<string, string>; dir: 'ltr' | 'rtl'; children: React.ReactNode }) {
+function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { variables: Record<string, string>; rootElement?: () => HTMLElement | undefined; dir: 'ltr' | 'rtl'; children: React.ReactNode }) {
   const computedColorScheme = useComputedColorScheme('light', { getInitialValueInEffect: true });
   const resolvedVariables = useMemo(() => resolveSchemeCssVariables(variables, computedColorScheme), [variables, computedColorScheme]);
 
+  // Portals render outside this scope and read the root element's copy.
+  useEffect(() => {
+    const root = rootElement?.() ?? document.documentElement;
+    const entries = Object.entries(resolvedVariables);
+    entries.forEach(([property, value]) => root.style.setProperty(property, value));
+
+    return () => {
+      entries.forEach(([property]) => root.style.removeProperty(property));
+    };
+  }, [rootElement, resolvedVariables]);
+
   return (
     <Box
+      data-gds-provider-scope=""
       dir={dir}
       mih="100vh"
       h="100%"
@@ -281,16 +293,6 @@ export function GdsProvider({
     document.documentElement.setAttribute('data-mantine-color-scheme', resolveDocumentColorScheme(requestedScheme));
   }, [applyDocumentColorScheme, defaultColorScheme, forceColorScheme]);
 
-  useEffect(() => {
-    const root = colorSchemeRootElement?.() ?? document.documentElement;
-    const entries = Object.entries(themeCssVariables);
-    entries.forEach(([property, value]) => root.style.setProperty(property, value));
-
-    return () => {
-      entries.forEach(([property]) => root.style.removeProperty(property));
-    };
-  }, [colorSchemeRootElement, themeCssVariables]);
-  
   return (
     <DirectionProvider initialDirection={dir}>
       <GdsI18nContext.Provider value={{ locale, messages }}>
@@ -316,7 +318,7 @@ export function GdsProvider({
             <ModalsProvider>
               <OverlayAdapterProvider adapter={overlayAdapter}>
                 <Notifications />
-                <GdsThemeVariablesScope variables={themeCssVariables} dir={dir}>
+                <GdsThemeVariablesScope variables={themeCssVariables} rootElement={colorSchemeRootElement} dir={dir}>
                   {children}
                 </GdsThemeVariablesScope>
               </OverlayAdapterProvider>

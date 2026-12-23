@@ -40,10 +40,10 @@ Two factories build a branded theme. Both results descend from `gdsTheme`.
 
 | | `createPublicBrandTheme(options)` | `createBrandTheme(...)` |
 | --- | --- | --- |
-| Inputs | `editorialSerif`, `flatSurfaces`, and `overrides` (a Mantine theme override, merged last) | Generic form: `brandColors` (five hex colours, by role below), `fonts { display, body }`, `flatSurfaces`, `overrides`, `designRuleProfile`. Named forms `'harbor'` and `'ochre'` take optional ramp and font overrides. |
+| Inputs | `editorialSerif`, `flatSurfaces`, `canvas` (the page colour), and `overrides` (a Mantine theme override, merged last) | Generic form: `brandColors` (five hex colours, by role below), `fonts { display, body }`, `flatSurfaces`, `overrides`, `designRuleProfile`. Named forms `'harbor'` and `'ochre'` take optional ramp and font overrides. |
 | Returns | A Mantine theme | `{ mantineTheme, cssVariables, tokenGraph, designRuleProfile }`. `mantineTheme` is built with `createPublicBrandTheme` and carries `cssVariables` as `other.gdsCssVariables`. |
-| `--gds-*` role values | None. The page keeps the default role layer ([`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md)). | The full semantic map, light and `-dark`, applied by `GdsProvider` through [`theme.other.gdsCssVariables`](#themeothergdscssvariables). |
-| Contrast validation | None | Throws `GdsBrandThemeError` on the pairs in [`createBrandTheme` contrast scope](#createbrandtheme-contrast-scope). Every other pair is the consumer's to measure. |
+| `--gds-*` role values | None without `canvas`: the page keeps the default role layer ([`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md)). With `canvas`, the text and page roles ([Page colour](docs/SEMANTIC_ROLE_TOKENS.md#a-page-colour-outside-the-roles)). | The full semantic map, light and `-dark`, applied by `GdsProvider` through [`theme.other.gdsCssVariables`](#themeothergdscssvariables). |
+| Contrast validation | None, except that `canvas` text roles are derived to 4.5:1 and the call throws when that is impossible | Throws `GdsBrandThemeError` on the pairs in [`createBrandTheme` contrast scope](#createbrandtheme-contrast-scope). Every other pair is the consumer's to measure. |
 | Fonts | Mantine `fontFamily`/`headings` overrides, or `applyGdsFontLane(theme, lane)` | `fonts` families are written into `fontFamily` and `headings.fontFamily` without a lane check, and nothing loads them. See [Font lanes](#font-lanes-must-cover-every-supported-language). |
 
 Each generic-form input sets the roles below (`deriveBrandSemanticTokens` in `packages/gds-theme/src/brand-tokens.ts`). Use this table for the mapping: choose each input by the role it sets, never by its name.
@@ -356,7 +356,7 @@ network-dependent assertion already exempted elsewhere in the chain.
 - dark products must still provide readable tokens for text, paper, card, alert, table, and link surfaces
 - mixed-mode islands remain exceptions, not the default layout strategy
 - preset styles must set `--mantine-color-text` and `--mantine-color-dimmed` from `--gds-vibe-text` and `--gds-vibe-muted` on body, shell, card, and paper surfaces so nested Mantine components cannot keep stale light-mode foregrounds on dark backgrounds
-- lanes without a preset set `--mantine-color-dimmed` from `--gds-text-meta` on `body`: Mantine's own dimmed colour is below 4.5:1 on its body in both schemes. `verify:default-lane-axis-runtime` measures it in light and dark (#944)
+- lanes without a preset set `--mantine-color-dimmed` from `--gds-text-secondary` and `--mantine-color-text` from `--gds-text-primary`, on `body` and on the `GdsProvider` scope (`[data-gds-provider-scope]`), so a theme's own role values apply; forced colours map them to `GrayText` and `CanvasText`. `verify:token-contrast-scoring` scores the lanes' tokens and `verify:default-lane-axis-runtime` measures the rendered text, in light and dark
 - dark and dark-forward VibeTheme controls must use `--gds-vibe-control` and `--gds-vibe-control-text` for inputs, default buttons, and code-like surfaces rather than assuming the base Mantine default variant remains readable
 - mixed-preview surfaces, such as the Theme Lab shipped-lane gallery and VibeTheme contract preview, must use `data-gds-local-contrast` plus local `--gds-vibe-*`, Mantine foreground variables, local control tokens, and a local radius token when they intentionally render a light preview card inside a dark page
 
@@ -610,10 +610,10 @@ Rules:
   second scheme library or `html` class toggle. Under the pin the built-in toggle renders and
   does nothing.
 - Surfaces and text use the scheme defaults and the [semantic role tokens](docs/SEMANTIC_ROLE_TOKENS.md)
-  (`var(--gds-bg-surface)`, `var(--gds-text-body)`, `var(--gds-text-meta)`). Do not use
-  `c="dimmed"`: outside presets it is Mantine's own dimmed colour, not a GDS text role. Use
-  `var(--gds-text-meta)` for the secondary text instead. Emphasis surfaces use `AccentPanel`,
-  not `bg="<ramp>.0"` tints.
+  (`var(--gds-bg-surface)`, `var(--gds-text-body)`, `var(--gds-text-meta)`). Secondary text is
+  `MetadataText` or `c="dimmed"`, which resolve to `--gds-text-secondary`
+  ([Default Semantic-Role Token Layer](docs/SEMANTIC_ROLE_TOKENS.md#mantine-text-variables)).
+  Emphasis surfaces use `AccentPanel`, not `bg="<ramp>.0"` tints.
 - Brand-coloured text and the CTA label are measured with the test above, against the surfaces
   that render in the pinned scheme. The filled CTA uses the shade Mantine resolves for the
   pinned scheme (`getPrimaryShade`), not a fixed step. A step that passes on dark surfaces is
@@ -631,7 +631,8 @@ What GDS does not provide for this shape:
   role layer, `createPublicBrandTheme` emits no `--gds-*` roles, and `createBrandTheme` emits
   `--gds-brand-accent` as its raw input in both schemes. A product that renders both schemes
   runs the test above for the brand text of each scheme, or stays pinned.
-- No surface-role inputs on `createPublicBrandTheme`. A non-preset brand can only set role
+- No surface-role inputs on `createPublicBrandTheme` beyond the page colour (`canvas`, which
+  derives the text roles). A non-preset brand sets other role
   values through [`theme.other.gdsCssVariables`](#themeothergdscssvariables), which takes literal
   values and derives nothing. Nothing paints `--gds-bg-page` as the page; in non-preset lanes
   the page is `--mantine-color-body`.
@@ -643,7 +644,7 @@ What GDS does not provide for this shape:
 
 - `high-contrast` (`resolveGdsThemePreset('high-contrast')`) is the approved **accessibility** lane: a maximal-contrast, flat, undecorated preset with pure black/white surfaces, WCAG AAA body and meta text in both schemes, solid borders, near-black filled controls, and no decorative gradients. It is a first-class selectable preset (issue #453) — distinct from OS-driven `forced-colors` support, which GDS also honors — for products or users that want a deliberately high-contrast shell. Verified by `verify:token-contrast-scoring` and `verify:theme-accessibility`.
 - `colorblind-safe` (`resolveGdsThemePreset('colorblind-safe')`) is the approved **accessibility** lane whose brand palette is drawn from the Okabe-Ito colorblind-safe qualitative set (blue `#0072b2` / vermillion `#d55e00`) so categorical/brand color stays distinguishable across deuteranopia, protanopia, and tritanopia (issue #453). It complements — it does not replace — GDS's standing rule that state is never signalled by hue alone (semantic components carry a label + icon per WCAG 1.4.1), which is what keeps success/danger distinguishable under every preset.
-- `gdsDarkPublicTheme` is the approved preset for products that deliberately default to a dark public shell. The lane sets no colour scheme: pass `defaultColorScheme="dark"` to `GdsProvider`, or pin the scheme with [Colour scheme](#colour-scheme) recipe (a) for a dark-only product. No theme option declares a theme dark-only.
+- `gdsDarkPublicTheme` is the approved preset for products that deliberately default to a dark public shell. The lane sets no colour scheme: pass `defaultColorScheme="dark"` to `GdsProvider`, or pin the scheme with [Colour scheme](#colour-scheme) recipe (a) for a dark-only product. No theme option declares a theme dark-only. It binds no text roles of its own: dimmed and body text read the default role layer, as in every lane without a preset.
 - `gdsFlatSurfaceTheme` is the approved preset for products that need flatter operational surfaces without creating a second token authority.
 - `gdsEditorialPublicTheme` is the approved preset for public/editorial products that need serif-forward storytelling and flatter public surfaces without creating a private token branch.
 - `createPublicBrandTheme()` is the approved composition helper for branded public products that need to layer serif headings, flat surfaces, and product-local token overrides in one governed merge path.

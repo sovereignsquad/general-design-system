@@ -11,6 +11,7 @@ import { AccessRecoveryPanel } from './AccessRecoveryPanel';
 import { GdsAccessGate, createGdsAccessAdapter, createGdsAccessGateEvent, getGdsAccessGateActionPriority, getGdsAccessGateReasons, getGdsAccessGateStates, redactGdsAccessGateMetadata, resolveGdsAccessAdapterState, resolveGdsAccessState, sortGdsAccessGateActions, validateGdsAccessGateContract } from './GdsAccessGate';
 import { createGdsAccessibilityEvidenceIndex, getGdsAccessibilityEvidence, getGdsAccessibilityEvidenceSummary, validateGdsAccessibilityEvidence } from './AccessibilityEvidence';
 import { AccentPanel, resolveAccentPanelStyles } from './AccentPanel';
+import { FormField } from './FormField';
 import { ActionBar } from './ActionBar';
 import { AdvancedDataTable } from './AdvancedDataTable.client';
 import { GdsDataTable, createGdsTableAdapter, serializeGdsTableQuery } from './GdsDataTable.client';
@@ -5100,4 +5101,20 @@ describe('GdsAccessibilitySystemReference (issue 661)', () => {
     expect(screen.getByText(/rules checked across/)).toBeInTheDocument();
   });
 });
+});
+
+describe('secondary text colour (#768)', () => {
+  it('renders FormField and MetadataText text through the dimmed variable', () => {
+    renderWithGds(
+      <>
+        <FormField label="Field label" description="Field description">
+          <input />
+        </FormField>
+        <MetadataText>Field metadata</MetadataText>
+      </>,
+    );
+    for (const text of ['Field label', 'Field description', 'Field metadata']) {
+      expect(screen.getByText(text).style.color).toBe('var(--mantine-color-dimmed)');
+    }
+  });
 });

@@ -4,6 +4,8 @@ import {
 } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
+import { contrastRatio, ensureContrast, parseCssColor } from './color-math';
+import { getGdsVibeThemeCssVariables } from './vibe-themes';
 
 const GDS_MANTINE_SCALE_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -507,6 +509,48 @@ export interface PublicBrandThemeOptions {
    * do not set keep the `gdsTheme` values, including component defaults.
    */
   overrides?: MantineThemeOverride;
+  /**
+   * The page colour the product paints, when it is not a GDS role value. The text roles are
+   * derived to reach 4.5:1 on it, so dimmed and body text stay readable there, and it becomes
+   * `--gds-bg-page` and `--gds-bg-canvas`. A string is the light scheme's page colour. The light
+   * value must be a light colour and the dark value a dark one, as `#hex` or `rgb()`.
+   */
+  canvas?: string | { light?: string; dark?: string };
+}
+
+const TEXT_ROLES = ['--gds-text-body', '--gds-text-primary', '--gds-text-meta', '--gds-text-secondary'] as const;
+
+function deriveCanvasCssVariables(canvas: NonNullable<PublicBrandThemeOptions['canvas']>): Record<string, string> {
+  const input = typeof canvas === 'string' ? { light: canvas } : canvas;
+  const variables: Record<string, string> = {};
+
+  for (const scheme of ['light', 'dark'] as const) {
+    const defaults = getGdsVibeThemeCssVariables('default', scheme);
+    const supplied = input[scheme];
+    const page = supplied ?? defaults['--gds-bg-page'];
+    const suffix = scheme === 'dark' ? '-dark' : '';
+    const towardWhite = scheme === 'dark';
+
+    if (supplied !== undefined) {
+      const onBlack = contrastRatio('#000000', supplied, '#ffffff');
+      const onWhite = contrastRatio('#ffffff', supplied, '#ffffff');
+      if (onBlack === null || onWhite === null || parseCssColor(supplied)!.a < 1 || (onWhite > onBlack) !== towardWhite) {
+        throw new Error(`createPublicBrandTheme: canvas.${scheme} must be an opaque ${scheme} #hex or rgb() colour, received "${supplied}".`);
+      }
+    }
+
+    variables[`--gds-bg-page${suffix}`] = page;
+    variables[`--gds-bg-canvas${suffix}`] = page;
+    for (const role of TEXT_ROLES) {
+      const value = ensureContrast(defaults[role], page, 4.5, towardWhite, page);
+      if ((contrastRatio(value, page, page) ?? 0) < 4.5) {
+        throw new Error(`createPublicBrandTheme: no text colour reaches 4.5:1 on canvas.${scheme} "${page}".`);
+      }
+      variables[`${role}${suffix}`] = value;
+    }
+  }
+
+  return variables;
 }
 
 function composeGdsTheme(overrides: MantineThemeOverride = {}) {
@@ -516,13 +560,14 @@ function composeGdsTheme(overrides: MantineThemeOverride = {}) {
 /**
  * Composes a public brand theme by layering the flat-surface and/or editorial lanes and the given
  * overrides over the base GDS theme. The result descends from `gdsTheme` and can be passed to
- * `GdsProvider` `theme`. It sets no `--gds-*` role values and runs no contrast check; use
+ * `GdsProvider` `theme`. Without `canvas` it sets no `--gds-*` role values; it checks no other contrast. Use
  * `createBrandTheme` for a brand role map (THEME_GOVERNANCE.md, "Choosing a brand factory").
  */
 export function createPublicBrandTheme({
   editorialSerif = false,
   flatSurfaces = false,
   overrides = {},
+  canvas,
 }: PublicBrandThemeOptions = {}) {
   const layeredOverrides: MantineThemeOverride[] = [];
 
@@ -540,6 +585,11 @@ export function createPublicBrandTheme({
     (theme, layer) => mergeGdsThemeOverrides(theme, layer),
     {},
   );
+
+  if (canvas !== undefined) {
+    const other = (mergedOverrides.other ?? {}) as { gdsCssVariables?: Record<string, string> };
+    mergedOverrides.other = { ...other, gdsCssVariables: { ...other.gdsCssVariables, ...deriveCanvasCssVariables(canvas) } };
+  }
 
   return composeGdsTheme(mergedOverrides);
 }
