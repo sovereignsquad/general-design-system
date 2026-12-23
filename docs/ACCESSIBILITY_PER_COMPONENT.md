@@ -110,6 +110,14 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
 | Column count / title | `totalCount` badge and a `ReactNode` `title` (set `ariaLabel` when the title is not plain text so move-menu targets keep a meaningful accessible name). | GDS + consumer (`ariaLabel` value) |
 
+### FormField (`@sovereignsquad/gds-core`)
+
+| Interaction | Keys / behavior | Provided by |
+|---|---|---|
+| Single labelable control | A `<label>` holding only the label text is bound to the control by `htmlFor`/`id`; clicking it focuses the control, and the accessible name is the label alone. | GDS |
+| Composite, several controls, or a control without a labelable `id` | The field is a `role="group"` named by the label. | GDS |
+| Names inside a group | Each control needs its own accessible name. | consumer |
+
 ### GdsSchemaForm (`@sovereignsquad/gds-core`)
 
 | Interaction | Keys / behavior | Provided by |

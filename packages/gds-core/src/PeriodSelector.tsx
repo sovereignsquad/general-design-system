@@ -52,10 +52,9 @@ export function PeriodSelector({
   const selectedOption = options.find((option) => option.value === value);
 
   return (
-    <FormField label={label} description={description} error={error}>
-      <Stack gap="stack-gap-tight">
+    <Stack gap="stack-gap-tight">
+      <FormField label={label} description={description} error={error}>
         <select
-          aria-label={typeof label === 'string' ? label : 'Reporting period'}
           value={value}
           disabled={disabled}
           onChange={(event) => onChange?.(event.currentTarget.value)}
@@ -66,26 +65,25 @@ export function PeriodSelector({
             </option>
           ))}
         </select>
+      </FormField>
+      <Group gap="inline-gap-xtight" wrap="wrap">
+        {timezone ? <Badge variant="outline" color="gray">Timezone: {timezone}</Badge> : null}
+        {filtered ? <Badge variant="light" color="blue">Filtered</Badge> : null}
+        {stale ? <Badge variant="light" color="orange">Stale data</Badge> : null}
+        {scope ? <Badge variant="outline" color="gray">{scope}</Badge> : null}
+      </Group>
 
-        <Group gap="inline-gap-xtight" wrap="wrap">
-          {timezone ? <Badge variant="outline" color="gray">Timezone: {timezone}</Badge> : null}
-          {filtered ? <Badge variant="light" color="blue">Filtered</Badge> : null}
-          {stale ? <Badge variant="light" color="orange">Stale data</Badge> : null}
-          {scope ? <Badge variant="outline" color="gray">{scope}</Badge> : null}
-        </Group>
+      {selectedOption?.description ? (
+        <Text size="sm" c="dimmed">
+          {selectedOption.description}
+        </Text>
+      ) : null}
 
-        {selectedOption?.description ? (
-          <Text size="sm" c="dimmed">
-            {selectedOption.description}
-          </Text>
-        ) : null}
-
-        {helperText ? (
-          <Text size="sm" c="dimmed">
-            {helperText}
-          </Text>
-        ) : null}
-      </Stack>
-    </FormField>
+      {helperText ? (
+        <Text size="sm" c="dimmed">
+          {helperText}
+        </Text>
+      ) : null}
+    </Stack>
   );
 }
