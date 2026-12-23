@@ -74,3 +74,18 @@ describe('accessibility floor (issue 559)', () => {
     for (const rule of gdsAccessibilityFloorRules) expect(described).toContain(rule.id);
   });
 });
+
+describe('accessibility floor at a threshold boundary', () => {
+  it('reports a pair that only rounds up to 4.5:1, printing a value below the threshold', () => {
+    const violations = validateGdsAccessibilityFloor({
+      presetId: 'fixture',
+      scheme: 'light',
+      tokens: {
+        ...getGdsVibeThemeCssVariables('default', 'light'),
+        '--gds-brand-accent-action': '#0078d7',
+        '--gds-bg-page': '#ffffff',
+      },
+    });
+    expect(violations.find((v) => v.ruleId === 'outline-accent-text-contrast')?.actual).toBe('#0078d7 on #ffffff = 4.49:1');
+  });
+});

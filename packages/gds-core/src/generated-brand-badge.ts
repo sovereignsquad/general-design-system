@@ -1,7 +1,7 @@
 import { cloneElement, createElement, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { computeGdsThemeIdentity, getGdsContrastRatio } from '@sovereignsquad/gds-theme';
+import { computeGdsThemeIdentity, getGdsExactContrastRatio } from '@sovereignsquad/gds-theme';
 import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
 import { GdsBadgeShapes } from './badge-shapes';
 import { GdsIcon } from './icons';
@@ -158,7 +158,7 @@ function resolveMotifBackingKeepPercent(primary: string, accent: string): number
     );
     let ratio: number;
     try {
-      ratio = getGdsContrastRatio(MOTIF_COLOR, midpoint);
+      ratio = getGdsExactContrastRatio(MOTIF_COLOR, midpoint);
     } catch {
       return 100;
     }

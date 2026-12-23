@@ -1,3 +1,5 @@
+import { wcagLuminance, wcagRatio } from './wcag';
+
 /** An opaque or translucent RGB color. */
 export interface RgbColor {
   r: number;
@@ -106,18 +108,13 @@ export function mixCssColors(first: string, second: string, firstWeight: number,
   });
 }
 
-function linearize(channel: number) {
-  const value = channel / 255;
-  return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-}
-
 /** WCAG relative luminance (0-1) of an opaque `RgbColor`. */
 export function luminance(color: RgbColor) {
-  return (0.2126 * linearize(color.r)) + (0.7152 * linearize(color.g)) + (0.0722 * linearize(color.b));
+  return wcagLuminance(color);
 }
 
 /**
- * WCAG contrast ratio between `foreground` and `background`, compositing either over
+ * Unrounded WCAG contrast ratio between `foreground` and `background`, compositing either over
  * `fallbackBackground` first if translucent. Returns `null` if either can't be parsed.
  */
 export function contrastRatio(foreground: string, background: string, fallbackBackground: string) {
@@ -128,9 +125,7 @@ export function contrastRatio(foreground: string, background: string, fallbackBa
     return null;
   }
 
-  const light = Math.max(luminance(foregroundColor), luminance(backgroundColor));
-  const dark = Math.min(luminance(foregroundColor), luminance(backgroundColor));
-  return Number(((light + 0.05) / (dark + 0.05)).toFixed(2));
+  return wcagRatio(luminance(foregroundColor), luminance(backgroundColor));
 }
 
 /**

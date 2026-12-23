@@ -64,7 +64,7 @@ export type { GdsAccessibilityFindingSeverity, GdsContrastCheck, GdsContrastFind
 export { getGdsMapAreaFill, GDS_MAP_AREA_FILL_ACCENT_WEIGHT, GDS_MAP_AREA_FILL_OPACITY } from './map-area-fill';
 export type { GdsMapAreaFill } from './map-area-fill';
 export { mixCssColors } from './color-math';
-export { getGdsContrastRatio, checkGdsContrast, pickGdsAutoForeground } from './contrast';
+export { getGdsContrastRatio, getGdsExactContrastRatio, getGdsRelativeLuminance, checkGdsContrast, pickGdsAutoForeground } from './contrast';
 export type { GdsContrastLevel, GdsContrastResult, GdsContrastTextSize, GdsAutoForegroundOptions } from './contrast';
 
 // ── Token graph, diffing & compatibility ──

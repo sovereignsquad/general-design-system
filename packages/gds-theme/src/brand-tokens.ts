@@ -1,4 +1,5 @@
 import { resolveGdsAccentDarkVariables } from './accent-axis';
+import { displayContrastRatio, roundContrastRatio, wcagLuminance, wcagRatio } from './wcag';
 import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme } from './theme';
@@ -278,19 +279,20 @@ function expandHex(hex: string): [number, number, number] {
   return [(int >> 16) & 255, (int >> 8) & 255, int & 255];
 }
 
-function relativeLuminance(hex: string): number {
-  const channels = expandHex(hex).map((channel) => {
-    const c = channel / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+function exactBrandContrastRatio(foreground: string, background: string): number {
+  const [r, g, b] = expandHex(foreground);
+  const [bgR, bgG, bgB] = expandHex(background);
+  return wcagRatio(wcagLuminance({ r, g, b }), wcagLuminance({ r: bgR, g: bgG, b: bgB }));
 }
 
-/** WCAG contrast ratio between two opaque `#`-prefixed 3- or 6-digit hex colors; throws on any other input (e.g. a CSS variable reference) instead of silently scoring against black. */
+/**
+ * WCAG contrast ratio between two opaque `#`-prefixed 3- or 6-digit hex colors, rounded to 2
+ * decimals for display; throws on any other input (e.g. a CSS variable reference) instead of
+ * silently scoring against black. Do not gate on this value: `getGdsExactContrastRatio` returns
+ * the unrounded ratio that `createBrandTheme` itself compares.
+ */
 export function brandContrastRatio(foreground: string, background: string): number {
-  const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
-  const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
-  return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+  return roundContrastRatio(exactBrandContrastRatio(foreground, background));
 }
 
 /**
@@ -445,13 +447,13 @@ function assertContrast(tokens: Record<BrandSemanticRole, SemanticPair>): GdsTok
   ];
   const findings: GdsTokenValidationFinding[] = [];
   for (const req of requirements) {
-    const ratio = brandContrastRatio(req.foreground, req.background);
+    const ratio = exactBrandContrastRatio(req.foreground, req.background);
     if (ratio < req.min) {
       findings.push({
         severity: 'error',
         rule: 'token.invalid-color',
         tokenId: req.label,
-        message: `${req.label} contrast is ${ratio}:1; expected at least ${req.min}:1.`,
+        message: `${req.label} contrast is ${displayContrastRatio(ratio, req.min)}:1; expected at least ${req.min}:1.`,
       });
     }
   }
@@ -660,7 +662,7 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
   // `Button.defaultProps.color` is `classUsaAction`, so the primary-button contrast gate
   // must check white against the accent (action) color the button actually renders, not
   // `brand.primary` (navy, used for chrome only). White on `action[6]` (#c24a0a) = 4.9:1.
-  if (brandContrastRatio('#ffffff', tokens['brand.accent'].light) < 4.5) {
+  if (exactBrandContrastRatio('#ffffff', tokens['brand.accent'].light) < 4.5) {
     contrastFindings.push({
       severity: 'error',
       rule: 'token.invalid-color',
@@ -811,7 +813,7 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
   };
   const tokens = deriveGoldAthleteSemanticTokens(ramps);
   const contrastFindings = assertContrast(tokens);
-  if (brandContrastRatio('#ffffff', tokens['brand.primary'].light) < 4.5) {
+  if (exactBrandContrastRatio('#ffffff', tokens['brand.primary'].light) < 4.5) {
     contrastFindings.push({
       severity: 'error',
       rule: 'token.invalid-color',

@@ -17,7 +17,9 @@ Exported from `@sovereignsquad/gds-theme` and its `/server` and `/client`
 entrypoints (pure data — no React, no DOM, safe in a Server Component, a route
 handler, or a build script):
 
-- `getGdsContrastRatio(foreground, background)` → `number`
+- `getGdsContrastRatio(foreground, background)` → `number` (display value)
+- `getGdsExactContrastRatio(foreground, background)` → `number` (unrounded)
+- `getGdsRelativeLuminance(color, background?)` → `number`
 - `checkGdsContrast(foreground, background, options?)` → `GdsContrastResult`
 - `pickGdsAutoForeground(background, options?)` → `string`
 - Types: `GdsContrastLevel`, `GdsContrastTextSize`, `GdsContrastResult`, `GdsAutoForegroundOptions`
@@ -30,6 +32,9 @@ translucent foreground (alpha < 1) is composited over the background first, so
 the scored color is the one a user actually sees. **Throws** if either color
 cannot be parsed.
 
+This is a display value. A WCAG threshold is a minimum, so never compare the rounded number
+against it.
+
 ```ts
 import { getGdsContrastRatio } from '@sovereignsquad/gds-theme';
 
@@ -37,6 +42,24 @@ getGdsContrastRatio('#000000', '#ffffff'); // 21   (max)
 getGdsContrastRatio('#767676', '#ffffff'); // 4.54 (the classic AA-normal boundary gray)
 getGdsContrastRatio('rgba(0, 0, 0, 0.5)', '#ffffff'); // ratio of 50%-black composited on white
 ```
+
+### `getGdsExactContrastRatio(foreground, background)`
+
+The same parsing, compositing and errors as `getGdsContrastRatio`, without rounding. Every GDS
+pass/fail decision compares this value: `checkGdsContrast`, `pickGdsAutoForeground`,
+`createBrandTheme`, the accessibility report and floor, and the contrast gates.
+
+```ts
+import { getGdsContrastRatio, getGdsExactContrastRatio } from '@sovereignsquad/gds-theme';
+
+getGdsContrastRatio('#0078d7', '#ffffff'); // 4.5
+getGdsExactContrastRatio('#0078d7', '#ffffff'); // 4.498861479739532, below 4.5
+```
+
+### `getGdsRelativeLuminance(color, background?)`
+
+WCAG relative luminance (0 to 1) of a colour. A translucent colour is composited over
+`background` (default `#ffffff`) first. Throws if a colour cannot be parsed.
 
 ### `checkGdsContrast(foreground, background, options?)`
 
@@ -49,14 +72,18 @@ own readable-text pairs at.
 import { checkGdsContrast } from '@sovereignsquad/gds-theme';
 
 checkGdsContrast('#767676', '#ffffff');
-// { ratio: 4.54, required: 4.5, passes: true, level: 'AA', size: 'normal' }
+// { ratio: 4.54, exactRatio: 4.542224959605253, required: 4.5, passes: true, level: 'AA', size: 'normal' }
 
 checkGdsContrast('#767676', '#ffffff', { level: 'AAA' });
-// { ratio: 4.54, required: 7, passes: false, level: 'AAA', size: 'normal' }
+// { ratio: 4.54, exactRatio: 4.542224959605253, required: 7, passes: false, level: 'AAA', size: 'normal' }
 
 checkGdsContrast('#8f8f8f', '#ffffff', { size: 'large' });
-// { ratio: 3.23, required: 3, passes: true, level: 'AA', size: 'large' }
+// { ratio: 3.23, exactRatio: 3.2339802043350576, required: 3, passes: true, level: 'AA', size: 'large' }
 ```
+
+`passes` is `exactRatio >= required`; `ratio` is `exactRatio` at two decimals. A failing pair
+can therefore report `ratio` equal to `required` (`#0078d7` on `#ffffff`: `ratio: 4.5`,
+`passes: false`). Show `exactRatio` to more decimals, or rounded down, next to a failure.
 
 `options`:
 

@@ -7,6 +7,7 @@
 
 import { createGdsThemeAccessibilityReport, resolveGdsCssVariable } from './accessibility-report';
 import { contrastRatio, deltaE76 } from './color-math';
+import { displayContrastRatio } from './wcag';
 import { evaluateGdsChartContrast, GDS_CHART_SERIES_COUNT } from './chart-tokens';
 import {
   GDS_CONTROL_HEIGHT_EXCEPTIONS,
@@ -63,6 +64,10 @@ const px = (value: string | undefined): number | null => {
   const m = /^(-?\d*\.?\d+)px$/.exec(String(value ?? '').trim());
   return m ? parseFloat(m[1]) : null;
 };
+
+/** A measured ratio as printed in a finding, or `fallback` when the pair could not be measured. */
+const shown = (ratio: number | null, required: number, fallback = 'unresolvable') =>
+  (ratio === null ? fallback : displayContrastRatio(ratio, required));
 
 const violation = (
   ctx: GdsFloorContext,
@@ -199,7 +204,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
           }
           const ratio = contrastRatio(fg, bg, bg);
           if (ratio === null || ratio < 4.5) {
-            out.push(violation(ctx, this, `${lane}-${tone} = ${ratio ?? 'unresolvable'}:1`, '>= 4.5:1',
+            out.push(violation(ctx, this, `${lane}-${tone} = ${shown(ratio, 4.5)}:1`, '>= 4.5:1',
               'The foreground is derived against the background; if this fails, the derivation or the state colour changed.'));
           }
         }
@@ -241,7 +246,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
         for (const text of ['--gds-text-body', '--gds-text-meta']) {
           const ratio = contrastRatio(ctx.tokens[text] ?? '', fill, fill);
           if (ratio === null || ratio < 4.5) {
-            out.push(violation(ctx, this, `${text} on ${surface} = ${ratio ?? 'unresolvable'}:1`, '>= 4.5:1',
+            out.push(violation(ctx, this, `${text} on ${surface} = ${shown(ratio, 4.5)}:1`, '>= 4.5:1',
               'The surface is derived from the shell, page and card; if text fails on it, one of those changed.'));
           }
         }
@@ -250,7 +255,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       const strong = ctx.tokens['--gds-border-strong'];
       const ratio = strong && card ? contrastRatio(strong, card, card) : null;
       if (ratio === null || ratio < 3) {
-        out.push(violation(ctx, this, `--gds-border-strong on --gds-bg-card = ${ratio ?? 'missing'}:1`, '>= 3:1',
+        out.push(violation(ctx, this, `--gds-border-strong on --gds-bg-card = ${shown(ratio, 3, 'missing')}:1`, '>= 3:1',
           'emitSurfaceHierarchyCssVariables pushes the strong border to 3:1 against the card.'));
       }
       return out;
@@ -275,7 +280,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       for (const [label, fg, bg, min] of pairs) {
         const ratio = fg && bg ? contrastRatio(fg, bg, bg) : null;
         if (ratio === null || ratio < min) {
-          out.push(violation(ctx, this, `${label} = ${ratio ?? 'missing'}:1`, `>= ${min}:1`,
+          out.push(violation(ctx, this, `${label} = ${shown(ratio, min, 'missing')}:1`, `>= ${min}:1`,
             'Nav states are derived in emitSurfaceHierarchyCssVariables (semantic token source) from the sidebar, body text and brand accent; if one fails, one of those changed.'));
         }
       }
@@ -294,7 +299,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
         const fg = ctx.tokens[`--gds-message-${side}-fg`];
         const ratio = bg && fg ? contrastRatio(fg, bg, bg) : null;
         if (ratio === null || ratio < 4.5) {
-          out.push(violation(ctx, this, `${side} bubble = ${ratio ?? 'missing'}:1`, '>= 4.5:1',
+          out.push(violation(ctx, this, `${side} bubble = ${shown(ratio, 4.5, 'missing')}:1`, '>= 4.5:1',
             'Message roles are derived in emitSurfaceHierarchyCssVariables (semantic token source) from the brand accent, card and raised surface.'));
         }
       }
@@ -334,7 +339,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       const borderToken = ctx.tokens['--gds-border-card'];
       const border = borderToken ? contrastRatio(borderToken, canvas, card) ?? 1 : 1;
       if (fill >= GDS_DARK_CARD_SEPARATION_MIN.fill || border >= GDS_DARK_CARD_SEPARATION_MIN.border) return [];
-      return [violation(ctx, this, `card ${card} on canvas ${canvas}: fill ${fill.toFixed(2)}:1, border ${border.toFixed(2)}:1`,
+      return [violation(ctx, this, `card ${card} on canvas ${canvas}: fill ${displayContrastRatio(fill, GDS_DARK_CARD_SEPARATION_MIN.fill)}:1, border ${displayContrastRatio(border, GDS_DARK_CARD_SEPARATION_MIN.border)}:1`,
         `fill >= ${GDS_DARK_CARD_SEPARATION_MIN.fill}:1 or border >= ${GDS_DARK_CARD_SEPARATION_MIN.border}:1`,
         'Lift the preset\'s dark card surface (surfaceDark, or bg.card in the semantic token source) toward white until the fill step is met.')];
     },
@@ -374,7 +379,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       if (!fill) return [];
       const ratio = contrastRatio(fg ?? '', fill, fill);
       if (ratio !== null && ratio >= 4.5) return [];
-      return [violation(ctx, this, `${fg ?? 'missing'} on ${fill} = ${ratio ?? 'unresolvable'}:1`, '>= 4.5:1',
+      return [violation(ctx, this, `${fg ?? 'missing'} on ${fill} = ${shown(ratio, 4.5)}:1`, '>= 4.5:1',
         'Emit `--gds-action-fill-fg` from readableForeground over the emitted primary.')];
     },
   },
@@ -392,7 +397,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
           if (!fill || !bg) continue;
           const ratio = contrastRatio(fill, bg, bg);
           if (ratio === null || ratio < 3) {
-            out.push(violation(ctx, this, `${role} ${fill} on ${surface} ${bg} = ${ratio ?? 'unresolvable'}:1`, '>= 3:1',
+            out.push(violation(ctx, this, `${role} ${fill} on ${surface} ${bg} = ${shown(ratio, 3)}:1`, '>= 3:1',
               'getGdsVibeThemeCssVariables separates the primary and accent from canvas and card; a failure means a surface it does not know about.'));
           }
         }
@@ -415,7 +420,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       for (const stop of stops) {
         const ratio = contrastRatio(fg ?? '', stop, stop);
         if (ratio === null || ratio < 4.5) {
-          out.push(violation(ctx, this, `${fg ?? 'missing'} on ${stop} = ${ratio ?? 'unresolvable'}:1`, '>= 4.5:1',
+          out.push(violation(ctx, this, `${fg ?? 'missing'} on ${stop} = ${shown(ratio, 4.5)}:1`, '>= 4.5:1',
             'Darken (light label) or lighten (dark label) that stop in the preset\'s actionGradient.'))
         }
       }
@@ -433,7 +438,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       if (!fill) return [];
       const ratio = contrastRatio('#ffffff', fill, fill);
       if (ratio === null || ratio >= 4.5) return [];
-      return [report(ctx, this, `white on ${fill} = ${ratio}:1`, '>= 4.5:1',
+      return [report(ctx, this, `white on ${fill} = ${displayContrastRatio(ratio, 4.5)}:1`, '>= 4.5:1',
         'Reserved non-text sub-brand lane; gradient-filled controls carry >=14px/600 text per the lane rule (THEME_GOVERNANCE.md), not this fill alone.')];
     },
   },
@@ -448,7 +453,7 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
       if (!fill || !page) return [];
       const ratio = contrastRatio(fill, page, page);
       if (ratio === null || ratio >= 4.5) return [];
-      return [violation(ctx, this, `${fill} on ${page} = ${ratio}:1`, '>= 4.5:1',
+      return [violation(ctx, this, `${fill} on ${page} = ${displayContrastRatio(ratio, 4.5)}:1`, '>= 4.5:1',
         'Derive `--gds-brand-accent-action` against this scheme\'s own canvas and card.')];
     },
   },

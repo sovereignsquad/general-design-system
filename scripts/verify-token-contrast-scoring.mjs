@@ -1,4 +1,4 @@
-import { createGdsTokenGraph } from '../packages/gds-theme/dist/index.mjs';
+import { createGdsTokenGraph, getGdsExactContrastRatio } from '../packages/gds-theme/dist/index.mjs';
 
 // Real per-token-pair WCAG contrast scoring (issue 456).
 //
@@ -58,21 +58,6 @@ function composite(fg, bg) {
   };
 }
 
-function relLum({ r, g, b }) {
-  const f = (c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-}
-
-function contrast(fg, bg) {
-  const L1 = relLum(fg);
-  const L2 = relLum(bg);
-  const [hi, lo] = L1 >= L2 ? [L1, L2] : [L2, L1];
-  return (hi + 0.05) / (lo + 0.05);
-}
-
 const graph = createGdsTokenGraph();
 const byTheme = new Map();
 for (const node of graph.nodes) {
@@ -87,6 +72,10 @@ function eff(roles, role, mode) {
   if (color.a >= 1) return color;
   const canvas = parseColor(roles[mode === 'light' ? 'canvas-light' : 'canvas-dark']) ?? { r: 255, g: 255, b: 255, a: 1 };
   return composite(color, canvas);
+}
+
+function rgb({ r, g, b }) {
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 // [fgRole, bgRole, minRatio, label, tier]
@@ -111,12 +100,12 @@ for (const [themeId, roles] of byTheme) {
       const fg = eff(roles, `${fgRole}-${mode}`, mode);
       const bg = eff(roles, bgBase === 'canvas' ? `canvas-${mode}` : `${bgBase}-${mode}`, mode);
       if (!fg || !bg) continue;
-      const ratio = contrast(fg, bg);
+      const ratio = getGdsExactContrastRatio(rgb(fg), rgb(bg));
       if (tier === HARD) {
         hardScored += 1;
-        if (ratio < min) hardFailures.push({ themeId, mode, label, ratio: +ratio.toFixed(2), min });
+        if (ratio < min) hardFailures.push({ themeId, mode, label, ratio: +ratio.toFixed(4), min });
       } else if (tier === ADVISORY && ratio < min) {
-        advisories.push({ themeId, mode, label, ratio: +ratio.toFixed(2), min });
+        advisories.push({ themeId, mode, label, ratio: +ratio.toFixed(4), min });
       }
     }
   }

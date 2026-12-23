@@ -264,3 +264,21 @@ describe('createBrandTheme geometry (#1076)', () => {
     expect(() => createBrandTheme('ochre', { axes: { layout: { structure: { navigation: 'bottom' as never } } } })).toThrow(GdsAxisError);
   });
 });
+
+describe('createBrandTheme contrast boundary', () => {
+  it('rejects a pair whose ratio only reaches 4.5:1 once rounded', () => {
+    let caught: unknown;
+    try {
+      createBrandTheme({
+        brandColors: { navy: '#0b2040', terracotta: '#a8492c', sage: '#4f6b45', cream: '#ffffff', slate: '#0078d7' },
+        fonts: { display: 'A', body: 'B' },
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(GdsBrandThemeError);
+    expect((caught as GdsBrandThemeError).findings.map((finding) => finding.message)).toContain(
+      'text.secondary on bg.page contrast is 4.49:1; expected at least 4.5:1.',
+    );
+  });
+});
