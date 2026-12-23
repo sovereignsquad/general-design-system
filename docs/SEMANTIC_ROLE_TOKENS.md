@@ -56,7 +56,7 @@ The factory darkens the light-scheme text roles (lightens the dark-scheme ones) 
 
 ### Focus role (#769)
 
-`--gds-focus-ring-color`, with `--gds-focus-ring-width`, `--gds-focus-ring-offset` and `--gds-focus-ring-style`, is the canonical focus role. Every GDS focus indicator renders it: the global keyboard ring, the preset input focus border and halo, the guided-tour buttons, the `GdsDataTable` focused cell, the `GdsMap` selected marker and the safe-style `focus` border. A consumer that styles its own focus indicator reads these four tokens.
+`--gds-focus-ring-color`, with `--gds-focus-ring-width`, `--gds-focus-ring-offset` and `--gds-focus-ring-style`, is the canonical focus role. Every GDS focus indicator renders it: the global keyboard ring, the preset input focus border and halo, the guided-tour buttons, the `GdsDataTable` focused cell, the `GdsMap` selected marker and the safe-style `focus` border. The same four are used for a focus indicator a product styles itself.
 
 - The tokens come from the reaction axis (`axes.reaction.focusRing`). By default `colorRole` is `vibe-focus`, so `--gds-focus-ring-color` is `var(--gds-vibe-focus)`, the body text colour. A theme can point `colorRole` at another role; `focus-ring` selects `--gds-focus-ring`, the accent action colour.
 - `styles.css` declares the defaults at `:root` (the `gds:axis-defaults` block, generated from `GDS_DEFAULT_FOCUS_RING`), so the ring exists before hydration and with no preset.

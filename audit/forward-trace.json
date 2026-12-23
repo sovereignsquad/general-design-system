@@ -7,7 +7,7 @@
     "demoed": 354,
     "explained": 212,
     "variationsShown": 486,
-    "useCase": 110
+    "useCase": 115
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,10 +17,12 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 102,
-  "tokensWithGaps": 393,
-  "gapsClassified": 8,
+  "tokensSatisfyingAll": 107,
+  "tokensWithGaps": 388,
+  "gapsClassified": 6,
   "classificationsExpiredOrStale": [
+    "--gds-focus-ring-offset",
+    "--gds-focus-ring-style",
     "--gds-text-on-support"
   ],
   "rows": [
@@ -5128,38 +5130,6 @@
       ]
     },
     {
-      "token": "--gds-vibe-text",
-      "role": "vibe-text",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-vibe-focus",
-      "role": "vibe-focus",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-vibe-link",
       "role": "vibe-link",
       "declaredIn": [
@@ -5288,22 +5258,6 @@
     {
       "token": "--gds-text-body",
       "role": "text-body",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-text-primary",
-      "role": "text-primary",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -5744,46 +5698,6 @@
       ],
       "classification": {
         "reason": "Same axis and same plan as --gds-focus-ring-offset (issue 965). Its floor is already enforced in accessibility-floor.ts; what is missing is the reference-page story.",
-        "reviewBy": "2027-02-01"
-      }
-    },
-    {
-      "token": "--gds-focus-ring-offset",
-      "role": "focus-ring-offset",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ],
-      "classification": {
-        "reason": "Focus-ring axis token (axes.ts emits it; accessibility-floor.ts polices the axis at runtime). Issue 552 closed on governance without the reference-site docs; the docs are issue 965.",
-        "reviewBy": "2027-02-01"
-      }
-    },
-    {
-      "token": "--gds-focus-ring-style",
-      "role": "focus-ring-style",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ],
-      "classification": {
-        "reason": "Same axis and same plan as --gds-focus-ring-offset (issue 965).",
         "reviewBy": "2027-02-01"
       }
     },
@@ -6451,8 +6365,36 @@
       "gaps": []
     },
     {
+      "token": "--gds-vibe-text",
+      "role": "vibe-text",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-vibe-muted",
       "role": "vibe-muted",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-vibe-focus",
+      "role": "vibe-focus",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -6536,6 +6478,20 @@
     {
       "token": "--gds-border-card",
       "role": "border-card",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-text-primary",
+      "role": "text-primary",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -7318,6 +7274,34 @@
       "role": "elevation-panel",
       "declaredIn": [
         "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-focus-ring-offset",
+      "role": "focus-ring-offset",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-focus-ring-style",
+      "role": "focus-ring-style",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
