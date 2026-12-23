@@ -11,14 +11,50 @@ env:
 permissions:
   contents: read
 
+concurrency:
+  group: gds-quality-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# The tiers come from verify:release (scripts/lib/check-tiers.mjs). Pull requests run `checks`;
+# pushes to main also run Mantine 9 and the browser gates; the mutation suites run nightly.
 jobs:
-  validate:
-    name: validate (mantine-${{ matrix.mantine-version }})
+  checks:
+    name: checks
+    timeout-minutes: 30
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        mantine-version: [7, 9]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --omit=optional
+
+      - name: Install Linux native build bindings
+        run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
+
+      - name: Run the per-change checks
+        run: node scripts/run-checks.mjs --tier change
+
+      - name: Upload budget measurements
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: budget-results
+          path: audit/budget-results.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  mantine-9:
+    name: checks (mantine-9)
+    if: github.event_name == 'push'
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -36,7 +72,6 @@ jobs:
         run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
 
       - name: Override to Mantine 9
-        if: matrix.mantine-version == 9
         # Every workspace asks for Mantine 9 (dates included) and the tree is resolved fresh, so
         # one hoisted Mantine 9 serves all workspaces with no peer overrides.
         run: |
@@ -46,59 +81,18 @@ jobs:
           npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
 
       - name: Verify release alignment and quality gates
-        run: npm run verify:release
+        run: node scripts/run-checks.mjs --tier change
 
-      # Issue 582. One matrix leg is enough: the budgets measure the repository, not the
-      # Mantine version, so uploading from both would race to overwrite the same artifact
-      # with identical content.
-      - name: Upload budget measurements
-        if: always() && matrix.mantine-version == 7
-        uses: actions/upload-artifact@v7
-        with:
-          name: budget-results
-          path: audit/budget-results.json
-          if-no-files-found: warn
-          retention-days: 30
-
-  # Mutants of the browser-driven gates (#1017). Each one rebuilds the playground and runs its
-  # gate against the built site, about an hour in all, so they run here, in parallel with
-  # validate, rather than inside verify:release.
-  runtime-gate-mutants:
-    name: runtime gate mutants
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci --omit=optional
-
-      - name: Install Linux native build bindings
-        run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
-
-      - name: Build
-        run: npm run build
-
-      - name: Mutate the runtime gates
-        run: npm run verify:gates:runtime
-
-  # The runtime gates in RUNTIME_ENGINE_GATES, run in Firefox (Gecko) and WebKit through
-  # Playwright (#1060). verify:release runs them in Chrome.
-  runtime-engines:
-    name: runtime gates (${{ matrix.engine }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+  browser:
+    name: browser gates (mantine-${{ matrix.mantine-version }}, ${{ matrix.shard }}/4)
+    if: github.event_name == 'push'
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        engine: [firefox, webkit]
+        mantine-version: [7, 9]
+        shard: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -115,18 +109,18 @@ jobs:
       - name: Install Linux native build bindings
         run: npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
 
-      - name: Install Playwright and the browser
+      - name: Override to Mantine 9 for the browser gates
+        if: matrix.mantine-version == 9
+        # Every workspace asks for Mantine 9 (dates included) and the tree is resolved fresh, so
+        # one hoisted Mantine 9 serves all workspaces with no peer overrides.
         run: |
-          npm install --no-save playwright@1.63.0
-          npx playwright install --with-deps ${{ matrix.engine }}
+          sed -i -E 's#("@mantine/[a-z]+": )"\^7\.9\.0"#\1"^9.0.0"#' packages/*/package.json apps/*/package.json
+          rm -rf node_modules packages/*/node_modules apps/*/node_modules package-lock.json
+          npm install --omit=optional --no-audit --no-fund
+          npm install --no-save @rollup/rollup-linux-x64-gnu @rolldown/binding-linux-x64-gnu
 
-      - name: Build
-        run: npm run build
-
-      - name: Run the runtime gates
-        env:
-          GDS_RUNTIME_ENGINE: ${{ matrix.engine }}
-        run: npm run verify:runtime-engines
+      - name: Run the browser gates
+        run: node scripts/run-checks.mjs --tier browser --shard ${{ matrix.shard }}/4
 
   # Issue 582 — surface budget deltas at review time, where the decision is made.
   #
@@ -136,7 +130,7 @@ jobs:
   budget-report:
     name: budget report
     if: github.event_name == 'pull_request'
-    needs: validate
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read

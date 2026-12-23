@@ -16,8 +16,7 @@ Nothing lands on `main` (directly or via merge) with:
   warnings, `npm audit`/`npm install` warnings
 - **any error** — build errors, type errors, lint errors, test failures
 
-Applies to the full chain: `npm run build`, `npm run lint`, `npm run test:run`, and
-`npm run verify:release`. Fix the warning or deprecation at the source (upgrade the dependency,
+Applies to every check tier in Rule 13 and to the release chain, `npm run verify:release`. Fix the warning or deprecation at the source (upgrade the dependency,
 replace the deprecated API, correct the code) — never suppress, silence, filter out of logs, or
 hide behind a flag (`--no-warnings`, ESLint disable comments, swallowed stderr) to pass a check.
 If a clean run isn't currently achievable, say so and stop before pushing — don't push anyway
@@ -77,15 +76,15 @@ operations are pre-authorized and don't require asking each time:
 - **Direct push to `main`** — when the user says "commit and push to main" (or equivalent),
   push directly. Don't open a PR instead unless asked for one specifically.
 
-This doesn't relax Rule 1: a direct push to `main` still requires a clean
-build/lint/test/`verify:release` chain first. It doesn't extend to other destructive or
-hard-to-reverse operations (force-push, history rewrite, branch deletion) — those still require
+The normal route is a pull request that merges itself (Rule 13); a direct push is for when the
+user asks for it, and needs `node scripts/run-checks.mjs --tier change` clean first. This doesn't
+extend to other destructive or hard-to-reverse operations (force-push, history rewrite, branch deletion) — those still require
 explicit per-instance confirmation.
 
 ### "Push to origin main" is the git operation, not the downstream CI/CD pipeline
 
-"Push to origin main" means: run `git push origin main` once the commit has passed local
-`verify:release`. That succeeding is what "done" means for the push.
+"Push to origin main" means: run `git push origin main` once the commit has passed the
+per-change checks. That succeeding is what "done" means for the push.
 
 It does not mean waiting for, or gating the report of success on, the separate GitHub Actions
 workflows (`GDS Quality`, `Deploy GDS Playground to GitHub Pages`) that trigger automatically
@@ -208,34 +207,28 @@ invented approximation.
   "under-weighted," "minor," "cosmetic" when it isn't. If something was misjudged, say so
   plainly and fix it.
 
-## 13. Never push without a CI-equivalent local run, and never report done before CI is green
+## 13. Checks run in tiers on GitHub; never report done before CI is green
 
-- **A dirty working tree makes some checks structurally blind.** `verify:gates` only reports
-  files that become dirty *during* the suite — an artifact already uncommitted before the run
-  is invisible to it, but CI checks out clean and sees it. Run the full chain on a clean tree —
-  commit or stash first.
-- **Regenerate artifacts with `npm run artifacts:refresh`, never by hand.** Order matters: the
-  atom registry indexes the other generated files, so rebuild it after regenerating tokens, the
-  component census, and the phrase packs — not before. The audit traces run after the registry,
-  since `dimensions.mjs` reads `registry.json`.
-- **`git status --porcelain` must be empty after the chain.** Use `npm run preflight`, which
-  enforces clean-before, clean-after, and the full chain in one command. `verify:release` alone
-  doesn't satisfy this.
-- **The local tree covers only the Mantine 7 CI leg.** CI also runs the chain on Mantine 9 and
-  React 19. A change that touches Mantine component props, or bumps a Mantine or React
-  dependency, needs `npm run preflight -- --mantine-9`. That runs CI's Mantine 9 steps, read
-  from `.github/workflows/quality.yml`, on the committed HEAD in a throwaway worktree.
-- **Browser-gate mutants run in their own CI job.** A change to a browser-driven gate or to
-  `RUNTIME_GATE_MUTANTS` needs `npm run preflight -- --runtime-mutants`, which runs CI's
-  `runtime gate mutants` job after the chain (about an hour).
-- **Build artifacts must not be assumed.** A developer tree always has a `dist/` from an earlier
-  build; a CI checkout doesn't. When a change touches the release chain's ordering or a gate
-  that reads built output, delete every `dist/` and run the chain from scratch.
-- **The push is not the finish line.** Watch the `GDS Quality` run to completion and report its
-  actual conclusion. Closing an issue or claiming delivery with CI unchecked, or still in
-  progress, overstates the work behind it.
-- **A red run is fixed at the source, immediately** — not batched, not deferred, never left on
-  `main` while moving to the next task.
+`verify:release` is split into tiers by `scripts/lib/check-tiers.mjs`. Do not run the whole
+chain, or `npm run preflight`, for an ordinary change.
+
+| When | What runs | Where |
+| --- | --- | --- |
+| Every pull request | `checks`: build, lint, tests and static gates | GDS Quality |
+| Push to `main` | `checks`, the same on Mantine 9, and the browser gates in four shards on each | GDS Quality |
+| Nightly | mutation suite, runtime gate mutants, Firefox and WebKit gates | GDS Nightly |
+| Release | all of `verify:release` | the release workflows |
+
+- **A change is a short branch and a pull request** with auto-merge (squash) on. It merges when
+  `checks` passes. Start the next change meanwhile.
+- **Locally, run only what the change touches:** its tests, lint, and the generator or gate it
+  affects. `node scripts/run-checks.mjs --tier change` reproduces the pull request check.
+- **Regenerate artifacts with `npm run artifacts:refresh`, never by hand.**
+- **The merge is not the finish line.** Follow the run on `main` to its conclusion before closing
+  the issue or claiming delivery.
+- **A red run on `main` or in GDS Nightly is fixed at the source before other work.**
+- **A release is verified as a whole.** `npm run preflight` runs the full chain on a clean tree
+  when a local reproduction is needed.
 
 ## 14. Documentation must be derived from the system, not describe it
 

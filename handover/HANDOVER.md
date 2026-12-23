@@ -113,7 +113,7 @@ npm run build               # every workspace: packages/* and apps/*
 npm run dev                 # the reference site (apps/playground) on Vite
 ```
 
-Before the first push, run `npm run preflight` once on a clean tree to see the full chain pass on your machine; it takes about 48 minutes (section 9).
+Changes are verified on GitHub in tiers (section 7); no full local run is needed before a push.
 
 **Identity.** Commits carry a person's name and email. The `commit-msg` hook rejects an AI tool as author or committer and AI attribution lines; `verify:commit-authors` enforces the same over history in `verify:release`.
 
@@ -143,7 +143,8 @@ Top-level documents worth reading first: [README.md](../README.md), [CONTRIBUTIN
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `quality.yml` (GDS Quality) | push to `main`, pull requests | `verify:release` on Mantine 7 and on Mantine 9 with React 19; the runtime gates in Firefox and WebKit; the runtime gate mutants |
+| `quality.yml` (GDS Quality) | push to `main`, pull requests | pull requests: the per-change checks. Push to `main`: those checks, the same on Mantine 9 with React 19, and the browser gates in four shards on each |
+| `nightly.yml` (GDS Nightly) | nightly, manual | the mutation suite, the runtime gate mutants and the Firefox and WebKit gates; files a `priority: p1` issue on failure |
 | `deploy-pages.yml` | push to `main`, manual | builds and deploys the reference site |
 | `auto-tag-release.yml` | push to `main` that changes `VERSION` | creates `gds-v<VERSION>` and dispatches `release-bundles.yml`, `publish-github-packages.yml` and `publish-npmjs.yml` on the tag |
 | `release-bundles.yml` | dispatched on a tag, manual | runs `verify:release`, packs the release tarballs (`npm run pack:release`) and attaches them to the GitHub release for the tag |
@@ -156,7 +157,7 @@ Top-level documents worth reading first: [README.md](../README.md), [CONTRIBUTIN
 | `release-tag-repoint.yml` | manual | moves release tags after a history rewrite |
 | `deprecate-legacy-npmjs.yml` | manual | deprecates the legacy npmjs package names |
 
-Run times measured 2026-12-19 on `7962e032`: GDS Quality took 95 minutes end to end, bounded by the runtime gate mutants job; the two `validate` legs took 39–46 minutes, `runtime gates (webkit)` 39 minutes and `runtime gates (firefox)` 17 minutes. The Pages deploy took 3 minutes. On a release, the two publish workflows took 30–33 minutes after the tag (measured on earlier releases).
+The release workflows run all of `verify:release` on the tag.
 
 ## 7. Making a change
 
@@ -165,8 +166,8 @@ Run times measured 2026-12-19 on `7962e032`: GDS Quality took 95 minutes end to 
 3. **Derive checkable claims.** A count, value or threshold stated in documentation is computed from its source (see `generate-doc-counts.mjs`, `generate-site-facts.mjs` and `GdsPinSystemReference`), not typed.
 4. **Ship documentation and tests with the change.** Update the docs whose behaviour changed, the CHANGELOG `## Unreleased` section, and the tests or gates that cover it. A new gate gets a mutant in `verify:gates` that proves it fails on the defect.
 5. **Regenerate, then commit generated output.** `npm run artifacts:refresh`, then any recorded gate output the change alters (section 10).
-6. **Preflight on a clean tree.** `npm run preflight`. Add `-- --mantine-9` when Mantine props or Mantine/React dependencies change, and `-- --runtime-mutants` when a browser gate or `RUNTIME_GATE_MUTANTS` changes. For a change to one browser gate, plain preflight followed by `GDS_GATES_ONLY=<gate> npm run verify:gates:runtime` runs only that gate's mutants.
-7. **Push, then watch.** `git push origin main` (or a branch and pull request). Watch GDS Quality and the Pages deploy to their conclusions; a red run is fixed at the source before other work.
+6. **Open a pull request** from a short branch and turn on auto-merge (squash). `main` requires the `checks` job. Run only the tests and gates the change touches; `node scripts/run-checks.mjs --tier change` reproduces the job.
+7. **Follow `main`.** After the merge, GDS Quality runs Mantine 9 and the browser gates, and Pages deploys. A red run is fixed at the source before other work.
 8. **Verify live and close.** Check the change on the deployed site (section 11), then close the issue with a comment naming the commit, the CI run and what was checked where. Remove its `status:` label on close.
 
 ## 8. Releasing
@@ -183,7 +184,9 @@ The runbook is [RELEASE_PUBLISH.md](../RELEASE_PUBLISH.md). In short:
 ## 9. Commands
 
 ```bash
-npm run preflight                  # the gate before any push: clean tree before, full chain, clean tree after
+node scripts/run-checks.mjs --tier change   # what a pull request runs
+node scripts/run-checks.mjs --tier browser  # the browser gates; add --shard k/4 for one shard
+npm run preflight                  # the full chain with clean-tree checks, for reproducing a release failure
 npm run preflight -- --mantine-9   # also runs CI's Mantine 9 / React 19 leg on HEAD in a throwaway worktree
 npm run preflight -- --runtime-mutants  # also runs CI's runtime gate mutants job after the chain
 npm run build                      # full monorepo build of all workspaces (packages/* and apps/*)
@@ -197,7 +200,7 @@ GDS_GATES_ONLY=verify:button-variants-runtime npm run verify:gates:runtime  # on
 
 **Chain order.** `verify:release` runs the release-alignment and recorded-output checks, then `build`. Next come the fast checks that fail most often: `lint`, `test:run`, `verify:references` (which includes the docs-governance check), `verify:site-claims`, `verify:component-census`, `verify:doc-counts` and `audit:dependencies`. Only then does it run the mutation suite (`verify:gates`), the static gates, the browser gates, and `audit:board`, `verify:mantine` and `verify:component-catalog-parity` last. Preflight runs these steps one at a time. It prints `preflight [n/N, <elapsed> in]: <step>` before each step and the step's time after it, and on a failure it names the step.
 
-**Run times.** `npm run preflight` took 47m36s on `7962e032` (2026-12-19). Earlier measurements: with `--mantine-9`, 25–70 minutes; a separate runtime gate mutants run about 70 minutes; `--runtime-mutants` more than two hours, so start it where a process may run that long.
+**Run times.** `npm run preflight` took about 47 minutes in December 2026, and about twice that with `--mantine-9`.
 
 CI installs with `npm ci --omit=optional`, then the Linux native build bindings. `preflight -- --mantine-9` reads those steps from `.github/workflows/quality.yml`, so the local leg matches CI.
 
@@ -241,7 +244,7 @@ To check a fix by hand, build, start a preview (`npx vite preview` in `apps/play
 ## 12. Reading gate output and troubleshooting
 
 - A line that starts with `FAIL` is not always a failure: several tests and gates run deliberate self-checks that print `FAIL` for a planted defect. Read the process exit code and the runner's summary line.
-- "Preflight passed" and "CI passed" are separate claims. A push to `main` is complete when GDS Quality and the Pages deploy have finished; report their actual conclusions.
+- A change is complete when the GDS Quality run on `main` and the Pages deploy have finished; report their actual conclusions.
 - A runner-environment failure (for example a DevTools connection timeout after `Failed to connect to the bus` messages) on one leg while the other passes on the same commit is worth one rerun before investigating code. If it recurs across commits, check the runner image and the workflow file.
 - A pixel-sampling gate that measures a control against the page colour on one leg only has usually captured while the layout was still moving. `verify:button-variants-runtime` re-reads each button's position around its capture and retries a capture taken while it moved; reuse that approach in a new sampling gate.
 - Preflight, a Mantine 9 worktree and a browser sweep each use several gigabytes of memory. Run them one at a time on a machine with a shared memory limit; a process killed by the out-of-memory handler can look like a hung or failed gate.

@@ -67,30 +67,17 @@ Mantine 9 is in the CI matrix of
 [`.github/workflows/quality.yml`](../.github/workflows/quality.yml):
 
 ```yaml
-# .github/workflows/quality.yml
-name: validate (mantine-${{ matrix.mantine-version }})
+# .github/workflows/quality.yml, jobs that run on a push to main
 strategy:
   matrix:
     mantine-version: [7, 9]
-steps:
-  - name: Override to Mantine 9
-    if: matrix.mantine-version == 9
-    run: |
-      # every workspace manifest asks for @mantine/*@^9, dates included
-      sed -i -E 's#("@mantine/[a-z]+": )"\^7\.9\.0"#\1"^9.0.0"#' packages/*/package.json apps/*/package.json
-      rm -rf node_modules packages/*/node_modules apps/*/node_modules package-lock.json
-      npm install --omit=optional --no-audit --no-fund
-  - name: Verify release alignment and quality gates
-    run: npm run verify:release
+    shard: [1, 2, 3, 4]
 ```
 
-Both legs run the full `verify:release` chain, not just `verify:mantine`. The Mantine 9 leg
-resolves the tree fresh with every `@mantine/*` package at 9, so one hoisted copy serves all
-workspaces and npm reports no peer overrides. `npm run preflight -- --mantine-9` replays the
-same steps locally.
-Confirmed green on `main`: run
-[31492464125](https://github.com/sovereignsquad/general-design-system/actions/runs/31492464125),
-jobs `validate (mantine-7)` and `validate (mantine-9)`.
+The `checks (mantine-9)` job and the Mantine 9 `browser gates` shards resolve the tree fresh with
+every `@mantine/*` package at 9, so one hoisted copy serves all workspaces and npm reports no peer
+overrides. Pull requests run Mantine 7 only. `npm run preflight -- --mantine-9` runs the Mantine 9
+override and the per-change tier locally.
 
 ## Summary
 
