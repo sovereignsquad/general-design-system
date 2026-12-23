@@ -1369,3 +1369,25 @@ describe('gds-compliance check-design-rules CLI (issue #652)', () => {
     expect(exitCode).toBe(1);
   });
 });
+
+describe('scan scope in the JSON report', () => {
+  it('is present on a passing run', () => {
+    const fixture = createFixture({
+      'gds-adoption.json': JSON.stringify({
+        schemaVersion: 1,
+        gdsVersion: '7.4.1',
+        productArchetype: 'public',
+        requiredContracts: ['PageHeader'],
+        localAdapters: [],
+        approvedExceptions: [],
+        migrationStatus: 'governed',
+        owner: 'platform-ui',
+        lastReviewedAt: '2026-10-01',
+      }),
+      'src/a.ts': 'export {};\n',
+    });
+    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
+
+    expect(JSON.parse(formatReport(report, 'json')).scanScope.scannedFileCount).toBe(1);
+  });
+});

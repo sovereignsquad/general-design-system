@@ -88,7 +88,7 @@ Start a full page from a governed page template when one matches the task, befor
 - `@sovereignsquad/gds-core` — layouts, cards, shells, forms, tables, overlays, charts, access, i18n.
 - `@sovereignsquad/gds-admin` — operator scaffolds (`AppShell`, `PageHeader`, `ContentOpsEditor`, `ResponsiveDataView`).
 - `@sovereignsquad/gds-a11y` — Playwright/axe accessibility test helpers.
-- `@sovereignsquad/gds-eslint-config`, `@sovereignsquad/gds-compliance` — shared lint + adoption enforcement.
+- `@sovereignsquad/gds-eslint-config`, `@sovereignsquad/gds-compliance` — shared lint + adoption enforcement. `gds-compliance validate-manifest` validates `gds-adoption.json` against the packaged schema.
 
 ## Component families
 

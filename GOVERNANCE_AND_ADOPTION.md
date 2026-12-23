@@ -68,10 +68,10 @@ Migrate legacy applications via true refactoring, not by bridging old token laye
 Projects must actively enforce the Mantine-only policy to prevent design-system drift.
 
 ### Minimum Enforcement Layers
-- **Adoption Manifest**: Every mature adopter should declare a `gds-adoption.json` file validated against `schemas/gds-adoption.schema.json`.
+- **Adoption Manifest**: Every mature adopter should declare a `gds-adoption.json` file. `gds-compliance validate-manifest` validates it against `schemas/gds-adoption.schema.json`, which the package ships.
 - **Shared Lint Config**: `@sovereignsquad/gds-eslint-config` should be the default enforcement package for raw design value and forbidden import checks. It covers only the forms listed in [COMPLIANCE_TOOLKIT.md, "Lint scope"](COMPLIANCE_TOOLKIT.md#lint-scope).
-- **Compliance CLI**: `gds-compliance` should validate manifest structure, adapter paths, exception metadata, and repo-level drift.
-- **Compliance Config**: `gds-adoption.json` may declare `compliance.documentationPaths`, `compliance.staleDocumentationReferences`, `compliance.protectedSurfacePaths`, and `compliance.bannedImports` so shared tooling can catch stale SSOT references, protected-surface drift, and lingering legacy UI dependencies without product-local scripts.
+- **Compliance CLI**: `gds-compliance validate-manifest` validates the manifest (schema and exception metadata); `gds-compliance check` adds adapter paths and repo-level drift.
+- **Compliance Config**: `gds-adoption.json` may declare `compliance.documentationPaths`, `compliance.staleDocumentationReferences`, `compliance.protectedSurfacePaths`, and `compliance.bannedImports` so shared tooling can catch stale SSOT references, protected-surface drift (in [the file types the rules read](COMPLIANCE_TOOLKIT.md#scanner-scope); other declared paths are reported as not scanned), and lingering legacy UI dependencies without product-local scripts.
 - **Theme Governance Config**: `gds-adoption.json` may declare `compliance.approvedThemeLanes` and `compliance.themeOwnershipPaths` so shared tooling can flag non-canonical branding-layer theme ownership in consumer repos.
 - **Strict GDS-only Mode**: Repos that have already migrated to canonical shells, actions, listings, and detail surfaces should enable `compliance.strictMode` so local shell adapters, local button wrappers, and other prohibited surface drift fail fast.
 - **Compliance Toolkit Contract**: Use [COMPLIANCE_TOOLKIT.md](COMPLIANCE_TOOLKIT.md) as the normative package + CI contract for `@sovereignsquad/gds-eslint-config` and `@sovereignsquad/gds-compliance`.

@@ -246,15 +246,6 @@
     ],
     "approvedTemporaryExceptions": [
       "MapPanel"
-    ],
-    "strictViolationFamilies": [
-      "strict.import.mantine-core",
-      "strict.import.tabler-icons",
-      "strict.raw-control",
-      "strict.browser-dialog",
-      "strict.raw-table",
-      "strict.inline-style",
-      "strict.local-gds-adapter"
     ]
   },
   "migrationStatus": "partial",

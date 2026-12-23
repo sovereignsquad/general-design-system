@@ -529,6 +529,8 @@ gds-compliance validate-manifest --manifest ./gds-adoption.json
 gds-compliance check --manifest ./gds-adoption.json
 ```
 
+`validate-manifest` reads only the manifest and fails on schema or exception-metadata errors. `check` reports the same errors and also scans the repository. Call the CLI in CI: a local script around the exported `validateManifest` covers the manifest only and is not a substitute.
+
 Add it as an actual CI step, not just a command a developer might remember to run locally —
 extend the [CI (GitHub Actions) setup](#ci-github-actions-setup) job below with:
 

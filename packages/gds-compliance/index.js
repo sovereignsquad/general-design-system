@@ -1,14 +1,18 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
 import { hasRawColor } from './color-literals.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
+import {
+  hasRequiredExceptionFields, listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile,
+} from './manifest-validation.js';
+import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkippedFiles, walkRepository } from './scan-scope.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
-const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
-const IGNORED_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
+/** File extensions the source rules read, compared case-insensitively. */
+export const scannedExtensions = Object.freeze(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
 // Matches `var(--token, <fallback>)` where <fallback> is a plain value or one hsl()/oklch()
 // function without nested parens. A literal used only as a var() fallback is not a styling authority --
@@ -87,19 +91,6 @@ const DEFAULT_STALE_DOCUMENTATION_REFERENCES = [
   '/Users/Shared/Projects/GENERAL_DESIGN_SYSTEM',
   'GENERAL_DESIGN_SYSTEM',
 ];
-const STRICT_COMPLIANCE_FIELDS = [
-  'approvedShellPrimitives',
-  'approvedDetailPrimitives',
-  'approvedListingPrimitives',
-  'approvedActionPrimitives',
-  'approvedMediaPrimitives',
-  'approvedReportingPrimitives',
-  'approvedAccessPrimitives',
-  'approvedAdminPrimitives',
-  'approvedTemporaryExceptions',
-  'approvedThemeLanes',
-  'themeOwnershipPaths',
-];
 const DEFAULT_APPROVED_THEME_LANES = [
   'gdsTheme',
   'gdsDarkPublicTheme',
@@ -107,208 +98,6 @@ const DEFAULT_APPROVED_THEME_LANES = [
   'gdsEditorialPublicTheme',
   'createPublicBrandTheme',
 ];
-const EXCEPTION_CATEGORIES = new Set([
-  'runtime-constraint',
-  'product-authored-experience',
-  'package-coverage-gap',
-  'migration-bridge',
-  'dependency-boundary',
-]);
-const EXCEPTION_STATUSES = new Set(['temporary', 'approved', 'deprecated', 'removed', 'active', 'expired', 'removing']);
-const EXCEPTION_REQUIRED_FIELDS = [
-  'category',
-  'scope',
-  'allowedImplementation',
-  'mustStillUse',
-  'mustNotDo',
-  'exitCondition',
-  'status',
-];
-const PRODUCT_AUTHORED_REQUIRED_FIELDS = [
-  'a11yRequirements',
-  'testingRequirements',
-  'observabilityRequirements',
-];
-const DEPENDENCY_BOUNDARY_REQUIRED_FIELDS = [
-  'dependency',
-  'replacementIssue',
-  'rollbackPlan',
-  'riskLevel',
-  'enforcementMode',
-  'a11yRequirements',
-  'testingRequirements',
-  'observabilityRequirements',
-];
-const DEPENDENCY_BOUNDARY_RISK_LEVELS = new Set(['low', 'medium', 'high', 'critical']);
-const DEPENDENCY_BOUNDARY_ENFORCEMENT_MODES = new Set(['warn', 'error']);
-const IDENTITY_PROVIDER_BRANDING_FIELDS = [
-  'approvedProviders',
-  'forbiddenCustomizations',
-  'allowedVariants',
-  'colorAuthority',
-  'minTouchTargetPx',
-  'policyDocument',
-];
-export function validateManifest(manifest) {
-  const findings = [];
-
-  const requiredFields = [
-    'schemaVersion',
-    'gdsVersion',
-    'productArchetype',
-    'requiredContracts',
-    'localAdapters',
-    'approvedExceptions',
-    'migrationStatus',
-    'owner',
-    'lastReviewedAt',
-  ];
-
-  for (const field of requiredFields) {
-    if (!(field in manifest)) {
-      findings.push({
-        rule: 'manifest.missingField',
-        severity: 'error',
-        message: `Missing required manifest field: ${field}`,
-      });
-    }
-  }
-
-  for (const exception of manifest.approvedExceptions ?? []) {
-    for (const field of ['surface', 'reason', 'owner', 'reviewDate']) {
-      if (!exception[field]) {
-        findings.push({
-          rule: 'manifest.invalidException',
-          severity: 'error',
-          message: `Approved exception is missing ${field}.`,
-        });
-      }
-    }
-  }
-
-  for (const [field, value] of Object.entries({
-    documentationPaths: manifest.compliance?.documentationPaths ?? [],
-    staleDocumentationReferences: manifest.compliance?.staleDocumentationReferences ?? [],
-    protectedSurfacePaths: manifest.compliance?.protectedSurfacePaths ?? [],
-    bannedImports: manifest.compliance?.bannedImports ?? [],
-  })) {
-    if (!Array.isArray(value)) {
-      findings.push({
-        rule: 'manifest.invalidComplianceConfig',
-        severity: 'error',
-        message: `compliance.${field} must be an array when provided.`,
-      });
-    }
-  }
-
-  const identityProviderBranding = manifest.compliance?.identityProviderBranding;
-  if (identityProviderBranding != null) {
-    if (typeof identityProviderBranding !== 'object') {
-      findings.push({
-        rule: 'manifest.invalidComplianceConfig',
-        severity: 'error',
-        message: 'compliance.identityProviderBranding must be an object when provided.',
-      });
-    } else {
-      if (!Array.isArray(identityProviderBranding.approvedProviders) || identityProviderBranding.approvedProviders.length === 0) {
-        findings.push({
-          rule: 'manifest.invalidComplianceConfig',
-          severity: 'error',
-          message: 'compliance.identityProviderBranding.approvedProviders must be a non-empty array.',
-        });
-      }
-
-      for (const field of IDENTITY_PROVIDER_BRANDING_FIELDS) {
-        const value = identityProviderBranding[field];
-        if (value == null) {
-          continue;
-        }
-
-        if ((field === 'forbiddenCustomizations' || field === 'allowedVariants') && !Array.isArray(value)) {
-          findings.push({
-            rule: 'manifest.invalidComplianceConfig',
-            severity: 'error',
-            message: `compliance.identityProviderBranding.${field} must be an array when provided.`,
-          });
-        }
-      }
-
-      if (Array.isArray(identityProviderBranding.allowedVariants)) {
-        const invalidVariants = identityProviderBranding.allowedVariants.filter((value) => !['solid', 'outline', 'neutral'].includes(String(value).trim().toLowerCase()));
-        if (invalidVariants.length > 0) {
-          findings.push({
-            rule: 'manifest.invalidComplianceConfig',
-            severity: 'error',
-            message: `compliance.identityProviderBranding.allowedVariants contains invalid values: ${invalidVariants.join(', ')}.`,
-          });
-        }
-      }
-
-      if (Array.isArray(identityProviderBranding.forbiddenCustomizations)) {
-        const hasNonStringCustomization = identityProviderBranding.forbiddenCustomizations.some((value) => typeof value !== 'string');
-        if (hasNonStringCustomization) {
-          findings.push({
-            rule: 'manifest.invalidComplianceConfig',
-            severity: 'error',
-            message: 'compliance.identityProviderBranding.forbiddenCustomizations may only contain strings.',
-          });
-        }
-      }
-
-      if (identityProviderBranding.minTouchTargetPx != null &&
-          (typeof identityProviderBranding.minTouchTargetPx !== 'number' || identityProviderBranding.minTouchTargetPx < 24)) {
-        findings.push({
-          rule: 'manifest.invalidComplianceConfig',
-          severity: 'error',
-          message: 'compliance.identityProviderBranding.minTouchTargetPx must be >= 24 when provided.',
-        });
-      }
-
-      if (identityProviderBranding.colorAuthority != null && !['provider', 'gds-outline', 'gds-neutral'].includes(identityProviderBranding.colorAuthority)) {
-        findings.push({
-          rule: 'manifest.invalidComplianceConfig',
-          severity: 'error',
-          message: 'compliance.identityProviderBranding.colorAuthority must be one of: provider, gds-outline, gds-neutral.',
-        });
-      }
-
-      if (identityProviderBranding.policyDocument != null && typeof identityProviderBranding.policyDocument !== 'string') {
-        findings.push({
-          rule: 'manifest.invalidComplianceConfig',
-          severity: 'error',
-          message: 'compliance.identityProviderBranding.policyDocument must be a string when provided.',
-        });
-      }
-    }
-  }
-
-  if (manifest.compliance?.strictMode != null && typeof manifest.compliance.strictMode !== 'boolean') {
-    findings.push({
-      rule: 'manifest.invalidComplianceConfig',
-      severity: 'error',
-      message: 'compliance.strictMode must be a boolean when provided.',
-    });
-  }
-
-  for (const field of STRICT_COMPLIANCE_FIELDS) {
-    const value = manifest.compliance?.[field];
-    if (value != null && !Array.isArray(value)) {
-      findings.push({
-        rule: 'manifest.invalidComplianceConfig',
-        severity: 'error',
-        message: `compliance.${field} must be an array when provided.`,
-      });
-    }
-  }
-
-  return findings;
-}
-
-function hasBroadScope(scope) {
-  return scope.some((entry) =>
-    ['*', '**', 'app/**', 'src/**', './**', '/**'].includes(entry) || /(^|\/)\*\*$/.test(entry));
-}
-
 function parseDateInput(value) {
   if (!value || typeof value !== 'string') {
     return null;
@@ -322,120 +111,18 @@ function daysBetween(now, future) {
   return Math.ceil((future.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
 
+export { validateManifest };
+
 function getCurrentDate(input) {
   return parseDateInput(input) ?? new Date();
 }
 
-function validateApprovedExceptions(manifest, currentDate) {
+/** The exception rules that depend on the current date. */
+function validateRemovalDates(manifest, currentDate) {
   const findings = [];
 
   for (const exception of manifest.approvedExceptions ?? []) {
-    const missingFields = EXCEPTION_REQUIRED_FIELDS.filter((field) => {
-      const value = exception[field];
-      if (Array.isArray(value)) {
-        return value.length === 0;
-      }
-      return !value;
-    });
-
-    if (missingFields.length > 0) {
-      findings.push({
-        rule: 'exception-required-fields',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" must define ${missingFields.join(', ')}. Upgrade legacy exception entries to the canonical exception-surface contract.`,
-      });
-      continue;
-    }
-
-    if (!EXCEPTION_CATEGORIES.has(exception.category)) {
-      findings.push({
-        rule: 'exception-invalid-category',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" uses unsupported category "${exception.category}".`,
-      });
-    }
-
-    if (!EXCEPTION_STATUSES.has(exception.status)) {
-      findings.push({
-        rule: 'exception-invalid-status',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" uses unsupported status "${exception.status}".`,
-      });
-    }
-
-    if (hasBroadScope(exception.scope ?? [])) {
-      findings.push({
-        rule: 'exception-broad-scope',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" has an over-broad scope. Exception scopes must stay narrow and reviewable.`,
-      });
-    }
-
-    if (exception.category === 'product-authored-experience') {
-      const missingProductAuthoredFields = PRODUCT_AUTHORED_REQUIRED_FIELDS.filter((field) => {
-        const value = exception[field];
-        return !Array.isArray(value) || value.length === 0;
-      });
-
-      if (missingProductAuthoredFields.length > 0) {
-        findings.push({
-          rule: 'exception-product-authored-metadata',
-          severity: 'error',
-          file: exception.surface,
-          message: `Creator-authored experience exception "${exception.surface}" must define ${missingProductAuthoredFields.join(', ')} so accessibility, testing, and observability obligations remain explicit.`,
-        });
-      }
-    }
-
-    if (exception.category === 'dependency-boundary') {
-      const missingDependencyFields = DEPENDENCY_BOUNDARY_REQUIRED_FIELDS.filter((field) => {
-        const value = exception[field];
-        if (Array.isArray(value)) {
-          return value.length === 0;
-        }
-        return !value;
-      });
-
-      if (missingDependencyFields.length > 0) {
-        findings.push({
-          rule: 'dependency-boundary.missing-metadata',
-          severity: 'error',
-          file: exception.surface,
-          message: `Dependency-boundary exception "${exception.surface}" must define ${missingDependencyFields.join(', ')} so dependency drift remains owned, testable, observable, and recoverable.`,
-        });
-      }
-
-      if (exception.riskLevel && !DEPENDENCY_BOUNDARY_RISK_LEVELS.has(exception.riskLevel)) {
-        findings.push({
-          rule: 'dependency-boundary.invalid-risk-level',
-          severity: 'error',
-          file: exception.surface,
-          message: `Dependency-boundary exception "${exception.surface}" uses unsupported risk level "${exception.riskLevel}".`,
-        });
-      }
-
-      if (exception.enforcementMode && !DEPENDENCY_BOUNDARY_ENFORCEMENT_MODES.has(exception.enforcementMode)) {
-        findings.push({
-          rule: 'dependency-boundary.invalid-enforcement-mode',
-          severity: 'error',
-          file: exception.surface,
-          message: `Dependency-boundary exception "${exception.surface}" uses unsupported enforcement mode "${exception.enforcementMode}".`,
-        });
-      }
-
-      if (exception.status === 'expired') {
-        findings.push({
-          rule: 'dependency-boundary.expired',
-          severity: 'error',
-          file: exception.surface,
-          message: `Dependency-boundary exception "${exception.surface}" is expired. Remove the dependency bypass or update it through reviewed governance.`,
-        });
-      }
-
+    if (exception.category === 'dependency-boundary' && hasRequiredExceptionFields(exception)) {
       const removeBy = parseDateInput(exception.removeBy);
       if (removeBy) {
         const remainingDays = daysBetween(currentDate, removeBy);
@@ -533,6 +220,7 @@ export function createAdoptionReport(report, options = {}) {
   const status = score >= 90 ? 'excellent' : score >= 70 ? 'at-risk' : 'blocked';
 
   return {
+    ...(report.scanScope ? { scanScope: report.scanScope } : {}),
     checkedAt: lifecycle.checkedAt,
     owner: report.manifest.owner,
     score,
@@ -557,23 +245,7 @@ export function createAdoptionReport(report, options = {}) {
   };
 }
 
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (IGNORED_DIRS.has(entry.name)) {
-        continue;
-      }
-      walk(join(dir, entry.name), files);
-      continue;
-    }
-
-    if (SOURCE_EXTENSIONS.has(extname(entry.name))) {
-      files.push(join(dir, entry.name));
-    }
-  }
-
-  return files;
-}
+const isScanned = (path) => scannedExtensions.includes(extname(path).toLowerCase());
 
 function normalizePath(value) {
   return value.replace(/\\/g, '/');
@@ -921,29 +593,103 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
   return findings;
 }
 
-function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, sourceFiles }) {
+/** Project-relative form of a manifest path: forward slashes, no `./` prefix or trailing slash. */
+function manifestPathForm(value) {
+  return normalizePath(String(value)).replace(/^(?:\.\/)+/, '').replace(/\/+$/, '').replace(/^\.$/, '');
+}
+
+/** Directory holding every file a scope glob can match. */
+function staticDirectory(pattern) {
+  const segments = manifestPathForm(pattern).split('/');
+  const wildcard = segments.findIndex((segment) => segment.includes('*'));
+  return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/');
+}
+
+function isWithin(path, directory) {
+  return directory === '' || path === directory || path.startsWith(`${directory}/`);
+}
+
+/** Declared paths that exist but that no source rule reads. */
+function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored }) {
+  const notices = [];
+  const extensionOf = (path) => extname(path).toLowerCase();
+
+  for (const exception of manifest.approvedExceptions ?? []) {
+    for (const path of repositoryFiles) {
+      if (!isScanned(path) && matchesScope(path, exception.scope ?? [])) {
+        notices.push({
+          rule: 'path-not-scanned', field: 'approvedExceptions[].scope', surface: exception.surface, path, extension: extensionOf(path),
+        });
+      }
+    }
+  }
+
+  for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
+    const surface = manifestPathForm(surfacePath);
+    const absolutePath = resolve(manifestRoot, surface);
+    if (!existsSync(absolutePath)) continue;
+    if (repositoryFiles.some((path) => isWithin(path, surface) && isScanned(path))) continue;
+
+    const skipped = findSkippedFiles(manifestRoot, surface, gitIgnored)
+      .find((file) => isWithin(file.path, surface) && isScanned(file.path));
+    const extension = statSync(absolutePath).isFile() ? extensionOf(surface) : null;
+    notices.push({
+      rule: 'path-not-scanned',
+      field: 'compliance.protectedSurfacePaths',
+      path: surfacePath,
+      extension,
+      ...(skipped ? { reason: describeSkip(skipped.reason) } : {}),
+    });
+  }
+
+  return notices;
+}
+
+function validateIgnorePaths({ ignorePaths, manifest, repositoryFiles }) {
   const findings = [];
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
-  const normalizedSourceFiles = sourceFiles.map((absolutePath) => ({
-    absolutePath,
-    relativePath: normalizePath(absolutePath).replace(`${normalizedRoot}/`, ''),
-  }));
+  const report = (message) => findings.push({ rule: 'ignore-path-hides-governed-surface', severity: 'error', message });
+
+  for (const pattern of ignorePaths) {
+    for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
+      const surface = manifestPathForm(surfacePath);
+      if (matchesScope(surface, [pattern])
+        || repositoryFiles.some((path) => isWithin(path, surface) && matchesScope(path, [pattern]))) {
+        report(`compliance.ignorePaths entry "${pattern}" hides protected surface "${surfacePath}". Narrow the pattern.`);
+      }
+    }
+  }
+
+  for (const exception of manifest.approvedExceptions ?? []) {
+    const matches = repositoryFiles.filter((path) => matchesScope(path, exception.scope ?? []));
+    if (matches.length && matches.every((path) => matchesScope(path, ignorePaths))) {
+      report(`compliance.ignorePaths hides every file in the scope of approved exception "${exception.surface}". Narrow the pattern or remove the exception.`);
+    }
+  }
+
+  return findings;
+}
+
+function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, walkedFiles, gitIgnored }) {
+  const findings = [];
 
   for (const exception of manifest.approvedExceptions ?? []) {
     const scopes = exception.scope ?? [];
-    if (!scopes.length) {
+    // A scope hidden only by `compliance.ignorePaths` is reported by validateIgnorePaths.
+    if (!scopes.length || walkedFiles.some((path) => matchesScope(path, scopes))) {
       continue;
     }
 
-    const matchingFiles = normalizedSourceFiles.filter((file) => matchesScope(file.relativePath, scopes));
-    if (!matchingFiles.length) {
-      findings.push({
-        rule: 'exception-scope-no-matches',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" does not match any files in the repository. Remove the stale exception or narrow it to the real implementation path.`,
-      });
-    }
+    const reasons = new Set(scopes.flatMap((scope) => findSkippedFiles(manifestRoot, staticDirectory(scope), gitIgnored)
+      .filter((file) => matchesScope(file.path, [scope]))
+      .map((file) => describeSkip(file.reason))));
+    findings.push({
+      rule: 'exception-scope-no-matches',
+      severity: 'error',
+      file: exception.surface,
+      message: reasons.size
+        ? `Approved exception "${exception.surface}" matches only files that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
+        : `Approved exception "${exception.surface}" does not match any files in the repository (${scopes.join(', ')}). Remove the stale exception or narrow it to the real implementation path.`,
+    });
   }
 
   for (const adapter of manifest.localAdapters ?? []) {
@@ -1470,12 +1216,41 @@ function scanThemeGovernance({ manifestRoot, manifest, sourceFiles }) {
   return findings;
 }
 
-export function runComplianceCheck({ manifestPath, currentDate }) {
+function loadManifest(manifestPath) {
   const absoluteManifestPath = resolve(manifestPath);
-  const manifestRoot = dirname(absoluteManifestPath);
-  const manifest = JSON.parse(readFileSync(absoluteManifestPath, 'utf8'));
+  const read = readManifest(absoluteManifestPath);
+  const manifest = toScannableManifest(read.manifest);
+  return {
+    isObject: read.manifest !== null && typeof read.manifest === 'object' && !Array.isArray(read.manifest),
+    report: {
+      manifest,
+      findings: read.findings ?? validateManifestFile(absoluteManifestPath, read.manifest),
+      skippedAdapters: listSkippedAdapters(manifest),
+    },
+  };
+}
+
+/**
+ * Validates the manifest as a file, without reading the repository.
+ * `skippedAdapters` lists the adapters no adapter check covers because of their status.
+ */
+export function runManifestValidation({ manifestPath }) {
+  return loadManifest(manifestPath).report;
+}
+
+/**
+ * Runs `runManifestValidation` and then the repository rules, so its findings include every
+ * manifest finding. A manifest that is not a JSON object is not scanned, and the report then
+ * has no `scanScope`. `notices` lists declared paths no rule reads.
+ */
+export function runComplianceCheck({ manifestPath, currentDate }) {
+  const manifestRoot = dirname(resolve(manifestPath));
+  const { isObject, report } = loadManifest(manifestPath);
+  if (!isObject) {
+    return { ...report, notices: [] };
+  }
+  const { manifest, findings, skippedAdapters } = report;
   const resolvedCurrentDate = getCurrentDate(currentDate);
-  const findings = validateManifest(manifest);
   const allowedImports = new Set();
   const documentationPaths = manifest.compliance?.documentationPaths ?? [];
   const staleDocumentationReferences = [
@@ -1528,7 +1303,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   }
 
   for (const protectedSurfacePath of protectedSurfacePaths) {
-    const absoluteProtectedSurfacePath = resolve(manifestRoot, protectedSurfacePath);
+    const absoluteProtectedSurfacePath = resolve(manifestRoot, manifestPathForm(protectedSurfacePath));
     if (!existsSync(absoluteProtectedSurfacePath)) {
       findings.push({
         rule: 'missing-protected-surface',
@@ -1539,19 +1314,33 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     }
   }
 
-  const sourceFiles = walk(manifestRoot);
+  const walked = walkRepository(manifestRoot);
+  const declaredIgnorePaths = manifest.compliance?.ignorePaths;
+  const ignorePaths = Array.isArray(declaredIgnorePaths)
+    ? declaredIgnorePaths.filter((entry) => typeof entry === 'string' && entry.length > 0)
+    : [];
+  const repositoryFiles = walked.files.filter((path) => !matchesScope(path, ignorePaths));
+  const sourceFiles = repositoryFiles
+    .filter(isScanned)
+    .map((path) => join(manifestRoot, path));
+  findings.push(...validateIgnorePaths({ ignorePaths, manifest, repositoryFiles: walked.files }));
   for (const filePath of sourceFiles) {
     findings.push(...scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot));
   }
 
-  findings.push(...validateApprovedExceptions(manifest, resolvedCurrentDate));
-  findings.push(...validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, sourceFiles }));
+  findings.push(...validateRemovalDates(manifest, resolvedCurrentDate));
+  findings.push(...validateApprovedExceptionsAgainstRepo({
+    manifestRoot,
+    manifest,
+    walkedFiles: walked.files,
+    gitIgnored: walked.ignored,
+  }));
   findings.push(...scanThemeGovernance({ manifestRoot, manifest, sourceFiles }));
   findings.push(...scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }));
   findings.push(...scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }));
 
   if (protectedSurfacePaths.length) {
-    const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, value)));
+    const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, manifestPathForm(value))));
 
     for (const filePath of sourceFiles) {
       const normalizedFilePath = normalizePath(filePath);
@@ -1582,6 +1371,15 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   return {
     manifest,
     findings,
+    skippedAdapters,
+    notices: collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored: walked.ignored }),
+    scanScope: {
+      defaultIgnoredDirectories: [...DEFAULT_IGNORED_DIRECTORIES],
+      structuralSkips: walked.structuralSkips,
+      gitIgnoreApplied: walked.gitIgnoreApplied,
+      ignorePaths,
+      scannedFileCount: sourceFiles.length,
+    },
   };
 }
 
@@ -1590,17 +1388,30 @@ export function formatReport(report, format = 'text') {
     return JSON.stringify(report, null, 2);
   }
 
-  if (!report.findings.length) {
-    return `GDS compliance check passed for ${report.manifest.owner}.`;
+  const lines = report.findings.length
+    ? [
+      `GDS compliance check found ${report.findings.length} issue(s):`,
+      ...report.findings.map((finding) => {
+        const location = finding.file ? ` (${finding.file})` : '';
+        return `- [${finding.severity}] ${finding.rule}${location}: ${finding.message}`;
+      }),
+    ]
+    : [`GDS compliance check passed for ${report.manifest.owner}.`];
+  if (report.skippedAdapters?.length) {
+    lines.push('Skipped adapters:', ...report.skippedAdapters.map((adapter) => `- ${adapter.contract} (${adapter.path}): ${adapter.reason}`));
+  }
+  if (report.notices?.length) {
+    lines.push('Not scanned:', ...report.notices.map((notice) => {
+      const type = notice.extension === null ? 'no scanned files' : notice.extension || 'no extension';
+      return `- ${notice.field}: ${notice.path} (${notice.reason ?? type})`;
+    }));
+  }
+  if (report.scanScope) {
+    const { scannedFileCount, gitIgnoreApplied } = report.scanScope;
+    lines.push(`Scanned ${scannedFileCount} source file(s); git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
   }
 
-  return [
-    `GDS compliance check found ${report.findings.length} issue(s):`,
-    ...report.findings.map((finding) => {
-      const location = finding.file ? ` (${finding.file})` : '';
-      return `- [${finding.severity}] ${finding.rule}${location}: ${finding.message}`;
-    }),
-  ].join('\n');
+  return lines.join('\n');
 }
 
 export function formatExceptionLifecycleReport(report, format = 'text') {

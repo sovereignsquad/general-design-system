@@ -49,7 +49,7 @@ Creator-authored experience exceptions must also remain non-authoritative:
 - the exception may own only the bounded public or editorial experience canvas
 - GDS still owns surrounding shell, navigation, shared controls, consent, legal, and recovery chrome
 - a local exception adapter with status `exception` must be covered by an approved exception scope
-- stale exception scopes that no longer match repository files are invalid and should be removed
+- a stale exception scope, one that matches no repository file, is invalid and should be removed. A scope over files no rule reads, such as stylesheets, is valid and reported as not scanned
 
 ### Worked entry: creator canvas styled from stored data
 

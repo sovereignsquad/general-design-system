@@ -134,12 +134,15 @@ Source:
 
 - `packages/gds-compliance/index.js`
 - `packages/gds-compliance/bin/gds-compliance.js`
+- `packages/gds-compliance/scan-scope.js`
+- `packages/gds-compliance/manifest-validation.js`
 - `schemas/gds-adoption.schema.json`
 - `TEMPLATES/gds-adoption.json.template`
 
 Flow:
 
-1. `runComplianceCheck(...)` loads the manifest, scans repo drift, and validates exception metadata.
+1. `runManifestValidation(...)` parses the manifest and applies the packaged schema (draft 2020-12, `ajv` 8, a runtime dependency of `gds-compliance`) and the exception-metadata rules. `scripts/generate-compliance-schema.mjs` copies the schema into the package, and its test fails on drift. `validate-manifest` stops here.
+   `runComplianceCheck(...)` includes those findings, lists repository files (`walkRepository`: default, structural and git ignore skips, then `compliance.ignorePaths`), scans repo drift, and validates exception metadata.
 2. `createExceptionLifecycleReport(...)` summarizes dependency-boundary ownership, risk, enforcement mode, and expiry buckets.
 3. `createAdoptionReport(...)` combines compliance findings and exception debt into a governed adoption score.
 4. `gds-compliance adoption-report` emits text, JSON, Markdown, or HTML evidence for product-owner review.
