@@ -249,3 +249,35 @@ describe('exception scopes that only match skipped files', () => {
     expect(finding.message).toContain(cause);
   });
 });
+
+describe('explaining an unmatched exception scope', () => {
+  const unmatched = (scope, files) => {
+    const dir = fixture(files, { approvedExceptions: [exception([scope])] });
+    git(dir, 'init', '-q');
+    return check(dir).findings.find((finding) => finding.rule === 'exception-scope-no-matches').message;
+  };
+
+  it('does not search skipped trees for a scope that does not point into one', () => {
+    const message = unmatched('**/Missing.tsx', {
+      'node_modules/pkg/Missing.tsx': '',
+      'env/pyvenv.cfg': '',
+      'env/Missing.tsx': '',
+      'wt/.git': 'gitdir: /elsewhere\n',
+      'wt/Missing.tsx': '',
+    });
+
+    expect(message).toContain('does not match any files');
+  });
+
+  it.each([
+    ['node_modules/pkg/*.js', {}, 'the default ignored directory'],
+    ['env/**', { 'env/pyvenv.cfg': '' }, 'a Python virtualenv'],
+    ['src/*.gen.js', { '.gitignore': '*.gen.js\n', 'src/a.gen.js': '' }, 'git ignore rules'],
+  ])('names why %s is not scanned', (scope, files, cause) => {
+    expect(unmatched(scope, { 'node_modules/pkg/a.js': '', 'env/a.js': '', ...files })).toContain(cause);
+  });
+
+  it('calls a missing file in a skipped directory unmatched', () => {
+    expect(unmatched('env/gone.js', { 'env/pyvenv.cfg': '' })).toContain('does not match any files');
+  });
+});
