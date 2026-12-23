@@ -7,7 +7,7 @@ describe('targetFromEvent', () => {
     expect(targetFromEvent('pull_request_review_comment', { comment: { id: 12 }, pull_request: { number: 6 } })).toEqual({ reviewComment: 12 });
     expect(targetFromEvent('pull_request_review', { review: { id: 13 }, pull_request: { number: 6 } })).toEqual({ review: { pr: 6, id: 13 } });
     expect(targetFromEvent('issues', { issue: { number: 7 } })).toEqual({ issue: 7 });
-    expect(targetFromEvent('pull_request_target', { pull_request: { number: 8 } })).toEqual({ issue: 8 });
+    expect(targetFromEvent('pull_request', { pull_request: { number: 8 } })).toEqual({ issue: 8 });
   });
 
   it('returns null for sweep events', () => {

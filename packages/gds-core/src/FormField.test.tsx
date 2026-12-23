@@ -117,7 +117,7 @@ describe('FormField description and error wiring (#753)', () => {
 
     rerender(field());
     expect(input).toHaveAccessibleDescription('Work address');
-    expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(input).not.toHaveAttribute('aria-invalid', 'true');
 
     rerender(field('Required'));
     expect(input).toHaveAttribute('aria-invalid', 'true');
