@@ -117,6 +117,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Single labelable control | A `<label>` holding only the label text is bound to the control by `htmlFor`/`id`; clicking it focuses the control, and the accessible name is the label alone. | GDS |
 | Composite, several controls, or a control without a labelable `id` | The field is a `role="group"` named by the label. | GDS |
 | Description and error | The control's `aria-describedby` lists them after any ids it already has, and the control is `aria-invalid="true"` while `error` is set. Neither is part of the accessible name. In a group, the group carries the description, and so does its input, select or textarea when there is exactly one. | GDS |
+| Control changes | When the described control changes or goes away, the description ids and `aria-invalid` value `FormField` added are removed; ids and values the control already had stay. | GDS |
 | Server markup | Native controls, and controls that pass `aria-*` through, are described in the server render; Mantine inputs gain `aria-describedby` and `aria-invalid` on hydration. | GDS |
 | Names inside a group | Each control needs its own accessible name. | consumer |
 
