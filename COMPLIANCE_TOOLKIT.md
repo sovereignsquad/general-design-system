@@ -69,6 +69,7 @@ Every rule lives in `packages/gds-compliance/index.js`. `runComplianceCheck` dec
 | Unresolved variables in standalone HTML | `standalone-html-unresolved-var` (`warn`) | `scanSourceFile` | Always. A string or template holding `<html` or `<!doctype html` references `var(--mantine-*)` or `var(--gds-*)` without a fallback, and neither links a `gds*.css` stylesheet, interpolates a stylesheet, nor defines `--gds-*` properties. Documents assembled from several strings are not read |
 | Forbidden UI imports, such as `@radix-ui/*`, `tailwindcss` or configured legacy UI dependencies | `forbidden-import` | `scanSourceFile` | Always: `DEFAULT_FORBIDDEN_IMPORTS` plus `compliance.bannedImports` (exact specifiers, or prefixes ending in `/`). An exception's `dependency` and `allowImports` specifiers are exempt in every file, not only inside that exception's `scope` |
 | Exception metadata | `exception-required-fields`, `exception-invalid-category`, `exception-invalid-status`, `exception-broad-scope`, `exception-product-authored-metadata`, `dependency-boundary.*` | `validateApprovedExceptions` | Always |
+| Ignore patterns over governed paths | `ignore-path-hides-governed-surface` | `validateIgnorePaths` | Only when `compliance.ignorePaths` is declared. A pattern matches a `protectedSurfacePaths` entry or a file inside one, or the patterns together match every file of an exception scope |
 | Exception scopes against the repository | `exception-scope-no-matches`, `exception-adapter-outside-scope` | `validateApprovedExceptionsAgainstRepo` | Always |
 | Theme ownership | `theme.noncanonical-extend-helper`, `theme.parallel-branding-layer` | `scanThemeGovernance` | Only when `compliance.themeOwnershipPaths` is declared |
 | Identity-provider branding | `identity.provider.*` | `scanIdentityProviderBranding` | Only when `compliance.identityProviderBranding.approvedProviders` is non-empty |
@@ -113,8 +114,17 @@ A custom-property definition key (`'--gds-brand-accent': x`) is a definition, no
 
 The source rules scan only the directory that contains the manifest.
 
-- **File types.** `walk` collects only files whose extension is in `SOURCE_EXTENSIONS`, the JavaScript and TypeScript module extensions. No source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
-- **Skipped directories.** `walk` skips every directory whose name is in `IGNORED_DIRS`, at any depth, and does not follow symbolic links to directories. Any other directory is scanned like source, including build output, virtual environments and nested checkouts (for example `build/`, `out/`, `.venv/` or a nested worktree).
+- **File types.** The source rules read only files whose extension is in `SOURCE_EXTENSIONS`, the JavaScript and TypeScript module extensions. No source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
+- **Skipped paths.** `walkRepository` (`packages/gds-compliance/scan-scope.js`) does not follow symbolic links to directories, and skips:
+  - directories named `node_modules`, `.git`, `.next`, `dist` or `coverage`, at any depth
+  - directories named `site-packages` or `__pycache__`
+  - Python virtualenvs: any subdirectory holding a `pyvenv.cfg` file
+  - nested repositories, worktrees and submodules: any subdirectory holding a `.git` file or directory
+  - files git ignores (`.gitignore` at any level, `.git/info/exclude`, `core.excludesFile`) when the manifest directory is in a git work tree. Tracked files are always scanned. The rules are not applied when `git` is unavailable or the manifest directory is itself ignored
+  - files matching `compliance.ignorePaths`
+
+  Anything else is scanned like source, including committed or unignored build output.
+- **Scope report.** JSON output of every command has a `scanScope` object: `defaultIgnoredDirectories`, `structuralSkips` (`path` and `reason`), `gitIgnoreApplied`, `ignorePaths` and `scannedFileCount`. The text output of `check`, `validate-manifest` and `check-design-rules` ends with the file count and whether git ignore rules were applied.
 - **Comments.** `stripComments` blanks JavaScript comments before the content rules run, so text inside a comment never matches.
 - **Path exemptions.**
   - `isThemeOwnedPath`: a path with a `theme/` or `tokens/` directory segment, or one matching `compliance.themeOwnershipPaths`, is exempt from `forbidden-color`, `strict.raw-color`, `strict.inline-color` and `strict.non-token-radius`.
@@ -224,10 +234,13 @@ Optional compliance extensions live in `gds-adoption.json`:
     "documentationPaths": ["README.md"],
     "staleDocumentationReferences": ["legacy-design-system"],
     "protectedSurfacePaths": ["src/gds", "src/components/public"],
-    "bannedImports": ["legacy-ui-kit"]
+    "bannedImports": ["legacy-ui-kit"],
+    "ignorePaths": ["web/static/build/**"]
   }
 }
 ```
+
+`ignorePaths` lists globs, relative to the manifest directory, for files that are not first-party source, such as committed build output. Globs follow exception `scope` syntax: `*` matches within one segment and `**` across segments, so a directory needs `dir/**`. See [Scanner scope](#scanner-scope) for what is already skipped. Use `ignorePaths` for code the app does not own; use `approvedExceptions` for code it does.
 
 `approvedExceptions` entries must now use the canonical exception contract, not a free-form note. Each exception should declare:
 

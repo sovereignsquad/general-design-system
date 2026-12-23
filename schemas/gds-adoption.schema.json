@@ -220,6 +220,12 @@
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
+        "ignorePaths": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Globs, relative to the manifest directory, for files that are not first-party source, such as committed build output. `*` matches within one segment and `**` across segments. A pattern must not hide a protected surface or every file of an exception scope."
+        },
         "strictMode": {
           "type": "boolean"
         },

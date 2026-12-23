@@ -41,12 +41,13 @@ let output = '';
 if (command === 'adoption-report') {
   output = formatAdoptionReport(createAdoptionReport(report, { currentDate }), format);
 } else if (command === 'exceptions' || command === 'expire-check') {
-  output = formatExceptionLifecycleReport(createExceptionLifecycleReport(report.manifest, { currentDate }), format);
+  const lifecycle = createExceptionLifecycleReport(report.manifest, { currentDate });
+  output = formatExceptionLifecycleReport(format === 'json' ? { ...lifecycle, scanScope: report.scanScope } : lifecycle, format);
 } else if (command === 'check-design-rules') {
   // A filtered view over the same findings runComplianceCheck already produces, exactly
   // as adoption-report/exceptions are filtered/reshaped views, not an independent scan.
   const designRuleFindings = report.findings.filter((finding) => finding.rule.startsWith('design-rule.'));
-  output = formatReport({ manifest: report.manifest, findings: designRuleFindings }, format);
+  output = formatReport({ ...report, findings: designRuleFindings }, format);
 } else {
   output = formatReport(report, format);
 }

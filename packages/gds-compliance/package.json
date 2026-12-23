@@ -24,6 +24,7 @@
     "color-literals.js",
     "declarations.js",
     "import-parser.js",
+    "scan-scope.js",
     "source-tokens.js",
     "standalone-html.js",
     "generated-accent-background-vars.js"

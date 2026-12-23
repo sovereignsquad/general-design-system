@@ -1,14 +1,14 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
 import { hasRawColor } from './color-literals.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
+import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkippedFiles, walkRepository } from './scan-scope.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
-const IGNORED_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
 const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
 // Matches `var(--token, <fallback>)` where <fallback> is a plain value or one hsl()/oklch()
 // function without nested parens. A literal used only as a var() fallback is not a styling authority --
@@ -199,6 +199,17 @@ export function validateManifest(manifest) {
         message: `compliance.${field} must be an array when provided.`,
       });
     }
+  }
+
+  const ignorePaths = manifest.compliance?.ignorePaths;
+  if (ignorePaths != null && !(Array.isArray(ignorePaths)
+    && ignorePaths.every((entry) => typeof entry === 'string' && entry.length > 0)
+    && new Set(ignorePaths).size === ignorePaths.length)) {
+    findings.push({
+      rule: 'manifest.invalidComplianceConfig',
+      severity: 'error',
+      message: 'compliance.ignorePaths must be an array of unique, non-empty strings when provided.',
+    });
   }
 
   const identityProviderBranding = manifest.compliance?.identityProviderBranding;
@@ -533,6 +544,7 @@ export function createAdoptionReport(report, options = {}) {
   const status = score >= 90 ? 'excellent' : score >= 70 ? 'at-risk' : 'blocked';
 
   return {
+    ...(report.scanScope ? { scanScope: report.scanScope } : {}),
     checkedAt: lifecycle.checkedAt,
     owner: report.manifest.owner,
     score,
@@ -555,24 +567,6 @@ export function createAdoptionReport(report, options = {}) {
     ].filter(Boolean),
     lifecycle,
   };
-}
-
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (IGNORED_DIRS.has(entry.name)) {
-        continue;
-      }
-      walk(join(dir, entry.name), files);
-      continue;
-    }
-
-    if (SOURCE_EXTENSIONS.has(extname(entry.name))) {
-      files.push(join(dir, entry.name));
-    }
-  }
-
-  return files;
 }
 
 function normalizePath(value) {
@@ -921,29 +915,67 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
   return findings;
 }
 
-function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, sourceFiles }) {
+/** Project-relative form of a manifest path: forward slashes, no `./` prefix or trailing slash. */
+function manifestPathForm(value) {
+  return normalizePath(String(value)).replace(/^(?:\.\/)+/, '').replace(/\/+$/, '').replace(/^\.$/, '');
+}
+
+/** Directory holding every file a scope glob can match. */
+function staticDirectory(pattern) {
+  const segments = manifestPathForm(pattern).split('/');
+  const wildcard = segments.findIndex((segment) => segment.includes('*'));
+  return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/');
+}
+
+function isWithin(path, directory) {
+  return directory === '' || path === directory || path.startsWith(`${directory}/`);
+}
+
+function validateIgnorePaths({ ignorePaths, manifest, repositoryFiles }) {
   const findings = [];
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
-  const normalizedSourceFiles = sourceFiles.map((absolutePath) => ({
-    absolutePath,
-    relativePath: normalizePath(absolutePath).replace(`${normalizedRoot}/`, ''),
-  }));
+  const report = (message) => findings.push({ rule: 'ignore-path-hides-governed-surface', severity: 'error', message });
+
+  for (const pattern of ignorePaths) {
+    for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
+      const surface = manifestPathForm(surfacePath);
+      if (matchesScope(surface, [pattern])
+        || repositoryFiles.some((path) => isWithin(path, surface) && matchesScope(path, [pattern]))) {
+        report(`compliance.ignorePaths entry "${pattern}" hides protected surface "${surfacePath}". Narrow the pattern.`);
+      }
+    }
+  }
+
+  for (const exception of manifest.approvedExceptions ?? []) {
+    const matches = repositoryFiles.filter((path) => matchesScope(path, exception.scope ?? []));
+    if (matches.length && matches.every((path) => matchesScope(path, ignorePaths))) {
+      report(`compliance.ignorePaths hides every file in the scope of approved exception "${exception.surface}". Narrow the pattern or remove the exception.`);
+    }
+  }
+
+  return findings;
+}
+
+function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, walkedFiles, gitIgnored }) {
+  const findings = [];
 
   for (const exception of manifest.approvedExceptions ?? []) {
     const scopes = exception.scope ?? [];
-    if (!scopes.length) {
+    // A scope hidden only by `compliance.ignorePaths` is reported by validateIgnorePaths.
+    if (!scopes.length || walkedFiles.some((path) => matchesScope(path, scopes))) {
       continue;
     }
 
-    const matchingFiles = normalizedSourceFiles.filter((file) => matchesScope(file.relativePath, scopes));
-    if (!matchingFiles.length) {
-      findings.push({
-        rule: 'exception-scope-no-matches',
-        severity: 'error',
-        file: exception.surface,
-        message: `Approved exception "${exception.surface}" does not match any files in the repository. Remove the stale exception or narrow it to the real implementation path.`,
-      });
-    }
+    const reasons = new Set(scopes.flatMap((scope) => findSkippedFiles(manifestRoot, staticDirectory(scope), gitIgnored)
+      .filter((file) => matchesScope(file.path, [scope]))
+      .map((file) => describeSkip(file.reason))));
+    findings.push({
+      rule: 'exception-scope-no-matches',
+      severity: 'error',
+      file: exception.surface,
+      message: reasons.size
+        ? `Approved exception "${exception.surface}" matches only files that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
+        : `Approved exception "${exception.surface}" does not match any files in the repository. Remove the stale exception or narrow it to the real implementation path.`,
+    });
   }
 
   for (const adapter of manifest.localAdapters ?? []) {
@@ -1539,13 +1571,27 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     }
   }
 
-  const sourceFiles = walk(manifestRoot);
+  const walked = walkRepository(manifestRoot);
+  const declaredIgnorePaths = manifest.compliance?.ignorePaths;
+  const ignorePaths = Array.isArray(declaredIgnorePaths)
+    ? declaredIgnorePaths.filter((entry) => typeof entry === 'string' && entry.length > 0)
+    : [];
+  const repositoryFiles = walked.files.filter((path) => !matchesScope(path, ignorePaths));
+  const sourceFiles = repositoryFiles
+    .filter((path) => SOURCE_EXTENSIONS.has(extname(path)))
+    .map((path) => join(manifestRoot, path));
+  findings.push(...validateIgnorePaths({ ignorePaths, manifest, repositoryFiles: walked.files }));
   for (const filePath of sourceFiles) {
     findings.push(...scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot));
   }
 
   findings.push(...validateApprovedExceptions(manifest, resolvedCurrentDate));
-  findings.push(...validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, sourceFiles }));
+  findings.push(...validateApprovedExceptionsAgainstRepo({
+    manifestRoot,
+    manifest,
+    walkedFiles: walked.files.filter((path) => SOURCE_EXTENSIONS.has(extname(path))),
+    gitIgnored: walked.ignored,
+  }));
   findings.push(...scanThemeGovernance({ manifestRoot, manifest, sourceFiles }));
   findings.push(...scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }));
   findings.push(...scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }));
@@ -1582,6 +1628,13 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   return {
     manifest,
     findings,
+    scanScope: {
+      defaultIgnoredDirectories: [...DEFAULT_IGNORED_DIRECTORIES],
+      structuralSkips: walked.structuralSkips,
+      gitIgnoreApplied: walked.gitIgnoreApplied,
+      ignorePaths,
+      scannedFileCount: sourceFiles.length,
+    },
   };
 }
 
@@ -1590,17 +1643,21 @@ export function formatReport(report, format = 'text') {
     return JSON.stringify(report, null, 2);
   }
 
-  if (!report.findings.length) {
-    return `GDS compliance check passed for ${report.manifest.owner}.`;
+  const lines = report.findings.length
+    ? [
+      `GDS compliance check found ${report.findings.length} issue(s):`,
+      ...report.findings.map((finding) => {
+        const location = finding.file ? ` (${finding.file})` : '';
+        return `- [${finding.severity}] ${finding.rule}${location}: ${finding.message}`;
+      }),
+    ]
+    : [`GDS compliance check passed for ${report.manifest.owner}.`];
+  if (report.scanScope) {
+    const { scannedFileCount, gitIgnoreApplied } = report.scanScope;
+    lines.push(`Scanned ${scannedFileCount} source file(s); git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
   }
 
-  return [
-    `GDS compliance check found ${report.findings.length} issue(s):`,
-    ...report.findings.map((finding) => {
-      const location = finding.file ? ` (${finding.file})` : '';
-      return `- [${finding.severity}] ${finding.rule}${location}: ${finding.message}`;
-    }),
-  ].join('\n');
+  return lines.join('\n');
 }
 
 export function formatExceptionLifecycleReport(report, format = 'text') {

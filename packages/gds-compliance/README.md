@@ -20,6 +20,8 @@ gds-compliance validate-manifest --manifest ./gds-adoption.json
 gds-compliance check --manifest ./gds-adoption.json
 ```
 
+The scan skips git-ignored files, nested repositories, Python virtualenvs and `compliance.ignorePaths`.
+
 Commands, output formats, strict mode and the manifest contract: https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md
 
 ## License
