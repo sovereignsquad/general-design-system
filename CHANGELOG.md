@@ -4,6 +4,28 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### gds-compliance scan scope (#780)
+
+- The scan skips nested repositories, worktrees and submodules, Python virtualenvs, `site-packages`, `__pycache__` and git-ignored untracked files. Tracked files are always scanned.
+- `compliance.ignorePaths` excludes further globs. A pattern that hides a protected surface or a whole exception scope fails with `ignore-path-hides-governed-surface`.
+- JSON reports include `scanScope`; text reports end with the scanned file count and whether git ignore rules were applied.
+- Can newly fail: an exception whose scope matches only skipped files reports `exception-scope-no-matches`. Submodule and git-ignored code is no longer scanned.
+
+### gds-compliance manifest paths (#778)
+
+- Exception scopes are matched against all repository files, so a scope over stylesheets or templates no longer fails `exception-scope-no-matches`.
+- Declared paths no rule reads are listed in `report.notices` and under `Not scanned:`. Notices do not change the exit code or adoption score.
+- `scannedExtensions` is exported.
+- Can newly fail: files with upper-case extensions such as `.TSX` are now scanned; `protectedSurfacePaths` written with `\\` separators are now resolved and checked.
+
+### gds-compliance manifest validation (#782)
+
+- `validate-manifest` reads only the manifest and validates it against `gds-adoption.schema.json`, now shipped and exported by the package. `validateManifest` and `check` include the same findings.
+- Malformed JSON reports `manifest.parse`. Reports list `skippedAdapters`.
+- The schema declares `$schema`, the umbrella entry points, `approvedMediaPrimitives`, `approvedReportingPrimitives`, `approvedAccessPrimitives`, `approvedAdminPrimitives` and `localizedRouteCoverage`; conditional exception requirements apply only when `category` is set. `strictViolationFamilies` is removed from the template.
+- `ajv` 8 is a new dependency of `gds-compliance`.
+- Can newly fail: `validate-manifest` and `check` on unknown fields, out-of-enum values, bad dates or versions, wrong types and duplicate list entries; `validateManifest` callers also receive schema and `exception-*` findings. Repository drift no longer fails `validate-manifest`.
+
 ### Contrast verdicts use the unrounded ratio (#767)
 
 - `checkGdsContrast`, `pickGdsAutoForeground`, `createBrandTheme`, the accessibility report and floor, and the chart and accent matrices compare the unrounded ratio. A pair within 0.005 below a threshold now fails (for example `#0078d7` on white, 4.4989:1).
