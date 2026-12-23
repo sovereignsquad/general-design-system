@@ -4,6 +4,7 @@ import { Children, Fragment, cloneElement, isValidElement, useId, useLayoutEffec
 import type { ReactElement, ReactNode } from 'react';
 import { Box, Card, Flex, Grid, Group, Paper, SimpleGrid, Stack, Text } from '@mantine/core';
 import { gdsDevWarnOnce } from '@sovereignsquad/gds-theme';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Props for {@link FormField}. */
 export interface FormFieldProps {
@@ -110,7 +111,7 @@ export function FormField({ label, description, error, children }: FormFieldProp
   const [bound, setBound] = useState(true);
   const grouped = !control || !bound;
   const descriptionMessage = renderMessage(description, `${generatedId}description`, 'dimmed');
-  const errorMessage = renderMessage(error, `${generatedId}error`, 'red.7');
+  const errorMessage = renderMessage(error, `${generatedId}error`, GDS_ERROR_TEXT_COLOR);
   const messageIds = [descriptionMessage.id, errorMessage.id].filter((id): id is string => Boolean(id));
   const invalid = Boolean(error);
   const wiring = useRef<Wiring | null>(null);

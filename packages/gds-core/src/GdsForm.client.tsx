@@ -4,6 +4,7 @@ import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { createContext, useCallback, useContext, useMemo, useReducer, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Alert, Anchor, Stack, Text } from '@mantine/core';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Severity of a validation issue; `blocking` prevents submit, `warning`/`info` do not. */
 export type ValidationSeverity = 'blocking' | 'warning' | 'info';
@@ -425,7 +426,7 @@ export function ValidatedFieldMessage({ field }: { field: string }) {
     return null;
   }
   return (
-    <Text size="xs" c="red.7" id={`${field}-error`}>
+    <Text size="xs" c={GDS_ERROR_TEXT_COLOR} id={`${field}-error`}>
       {issue.message}
     </Text>
   );

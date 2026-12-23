@@ -10,6 +10,7 @@ import { GdsFormProvider, GdsValidationSummary, type GdsFormOrchestrationEvent, 
 import { StateBlock } from './StateBlock';
 import { UploadDropzone, type UploadDropzoneState } from './UploadDropzone';
 import { GdsTitle } from './GdsExampleScope.client';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 function toIsoDateString(date: Date): string {
   const year = date.getFullYear();
@@ -915,7 +916,7 @@ export function GdsSchemaForm<TValues extends Record<string, unknown> = Record<s
               key={field.name}
               label={`${field.label}${field.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}
               description={field.description ? <Text id={`${field.name}-description`} size="xs" c="dimmed">{field.description}</Text> : undefined}
-              error={issue ? <Text id={`${field.name}-error`} size="xs" c="red.7">{issue.message}</Text> : undefined}
+              error={issue ? <Text id={`${field.name}-error`} size="xs" c={GDS_ERROR_TEXT_COLOR}>{issue.message}</Text> : undefined}
             >
               {renderer ? renderer(context) : renderDefaultField(context, { uploadAdapter, onEvent, renderers })}
             </FormField>

@@ -684,6 +684,19 @@ body {
 }
 
 /*
+ * Error text: 4.5:1 on canvas, surface and raised surface in every lane and scheme. Mantine's
+ * error colour (red-6 light, red-8 dark) is below that. State fills and borders keep
+ * --gds-state-danger.
+ */
+:root {
+  --gds-text-danger: light-dark(var(--mantine-color-red-9), var(--mantine-color-red-2));
+}
+
+body {
+  --mantine-color-error: var(--gds-text-danger);
+}
+
+/*
  * Preset opt-out (issue 724). Every rule gated on html[data-gds-theme-preset]
  * carries `:where(:not([data-gds-fixed-tone]))` on its subject, except the
  * `body` rules and the forced-colors / reduced-motion blocks. An element

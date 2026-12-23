@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button, SimpleGrid, Stack, Text, ThemeIcon } from '@mantine/core';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Registry of built-in identity providers, mapping each id to its display label, short mark, and brand color. */
 export const PROVIDER_IDENTITY_REGISTRY = {
@@ -255,7 +256,7 @@ export function ProviderIdentityButton({
           </Text>
         ) : null}
         {error ? (
-          <Text size="xs" c="red.7" lh={1.2} role="alert">
+          <Text size="xs" c={GDS_ERROR_TEXT_COLOR} lh={1.2} role="alert">
             {error}
           </Text>
         ) : null}
