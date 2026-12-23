@@ -1,9 +1,9 @@
 {
-  "releaseChainGates": 73,
-  "gatesWithMutants": 50,
+  "releaseChainGates": 74,
+  "gatesWithMutants": 51,
   "gatesExempted": 8,
-  "mutantsRun": 85,
-  "killed": 85,
+  "mutantsRun": 86,
+  "killed": 86,
   "gateMutationSuiteScore": 100,
   "unexplainedSurvivors": 0,
   "coverageFailures": [],
@@ -355,6 +355,13 @@
       "gate": "verify:doc-counts",
       "mutantId": "doc-counts-detects-stale-component-count-in-ai-guide",
       "claim": "Detects docs/AI_AGENT_GUIDE.md stating a component count that no longer matches the generated census (deep-audit F4)",
+      "status": "KILLED",
+      "detail": "gate exited 1"
+    },
+    {
+      "gate": "verify:command-list",
+      "mutantId": "command-list-detects-undescribed-release-script",
+      "claim": "Detects a verify:release script with no description",
       "status": "KILLED",
       "detail": "gate exited 1"
     },
