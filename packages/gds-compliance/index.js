@@ -1,26 +1,26 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
+import { hasBrowserDialog } from './browser-dialogs.js';
+import { hasRawColor } from './color-literals.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
+import { findUnresolvedHtmlVars } from './standalone-html.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 const SOURCE_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const IGNORED_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
-// A hex colour ends at a non-identifier character: `#add-provider` is a URL fragment, not `#add`.
-const RAW_COLOR_PATTERN = /#(?:[0-9a-fA-F]{3,8})(?![\w-])|rgb[a]?\s*\(/;
 const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
-// Matches `var(--token, <fallback>)` where <fallback> has no nested parens -- the common case
-// (a plain hex/rgb/keyword fallback). A hex/rgb literal used only as a var() fallback is not a
-// styling authority -- the variable is -- so it must not trip RAW_COLOR_PATTERN the way a bare
-// literal does. INLINE_COLOR_STYLE_PATTERN already excludes var(...) for JSX style={{}}; this
-// brings the plain-text scan used by the basic and strict raw-color rules to the same standard.
-const VAR_FALLBACK_WRAPPER_PATTERN = /var\(\s*--[\w-]+\s*,\s*[^()]*\)/g;
+// Matches `var(--token, <fallback>)` where <fallback> is a plain value or one hsl()/oklch()
+// function without nested parens. A literal used only as a var() fallback is not a styling authority --
+// the variable is -- so it must not count the way a bare literal does. INLINE_COLOR_STYLE_PATTERN already excludes var(...) for JSX style={{}}; this
+// brings the scan used by the basic and strict raw-color rules to the same standard.
+const VAR_FALLBACK_WRAPPER_PATTERN = /var\(\s*--[\w-]+\s*,\s*(?:(?:hsla?|oklch)\([^()]*\)|[^()])*\)/g;
 
 function stripVarFallbacksForColorScan(content) {
   // Blank the fallback segment only, preserving string length so any future line/column
   // reporting stays correct. A bare literal elsewhere in the same file is unaffected.
   return content.replace(VAR_FALLBACK_WRAPPER_PATTERN, (full) =>
-    full.replace(/(--[\w-]+\s*,\s*)([^()]*)(\))$/, (_m, prefix, fallback, suffix) =>
+    full.replace(/(--[\w-]+\s*,\s*)(.*)(\))$/s, (_m, prefix, fallback, suffix) =>
       prefix + fallback.replace(/[^\s]/g, ' ') + suffix));
 }
 const NON_TOKEN_RADIUS_PATTERN = /\b(?:borderRadius|radius)\s*[:=]\s*(?:\{\s*)?(?:['"]?\d+(?:\.\d+)?(?:px|rem)?['"]?|\d+(?:\.\d+)?)/;
@@ -45,7 +45,7 @@ const STRICT_RULE_METADATA = {
   'strict.browser-dialog': {
     family: 'runtime-control',
     allowedExceptionCategories: ['runtime-constraint', 'migration-bridge'],
-    remediation: 'Use GDS confirmation and notification contracts instead of alert() or window.confirm().',
+    remediation: 'Use GDS confirmation and notification contracts instead of alert(), window.confirm(), or prompt().',
   },
   'strict.raw-table': {
     family: 'raw-table',
@@ -60,7 +60,7 @@ const STRICT_RULE_METADATA = {
   'strict.raw-color': {
     family: 'raw-color',
     allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Move color authority into GDS theme tokens or a reviewed theme ownership lane; consumer code must not contain app-local hex/rgb literals.',
+    remediation: 'Move color authority into GDS theme tokens or a reviewed theme ownership lane; consumer code must not contain app-local colour literals.',
   },
   'strict.inline-color': {
     family: 'inline-color',
@@ -688,12 +688,21 @@ function scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, ma
   const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
   const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
 
-  if (!isThemeOwnedPath(relativePath, manifest) && RAW_COLOR_PATTERN.test(stripVarFallbacksForColorScan(content))) {
+  if (!isThemeOwnedPath(relativePath, manifest) && hasRawColor(stripVarFallbacksForColorScan(content))) {
     findings.push({
       rule: 'forbidden-color',
       severity: 'error',
       file: filePath,
       message: 'Raw color literal found outside approved theme/token files.',
+    });
+  }
+
+  for (const { name, line } of findUnresolvedHtmlVars(content)) {
+    findings.push({
+      rule: 'standalone-html-unresolved-var',
+      severity: 'warn',
+      file: `${relativePath}:${line}`,
+      message: `Standalone HTML references "${name}" without loading the GDS stylesheet, so the variable does not resolve. Link the stylesheet, define the value, or serve the page through GDS.`,
     });
   }
 
@@ -1046,7 +1055,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
 
     // Case-sensitive here and in strict.raw-table: JSX intrinsic elements are lowercase;
     // `<Button>`, `<Select>`, `<Table>` are components.
-    if (!inDocumentation && /<(button|input|select|textarea)\b/.test(content)) {
+    if (!inDocumentation && hasRawControl(content)) {
       pushStrictFinding({
         findings,
         manifest,
@@ -1057,7 +1066,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (/\b(?:window\.)?(?:alert|confirm)\s*\(/.test(content)) {
+    if (hasBrowserDialog(content)) {
       pushStrictFinding({
         findings,
         manifest,
@@ -1079,7 +1088,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && RAW_COLOR_PATTERN.test(stripVarFallbacksForColorScan(content))) {
+    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && hasRawColor(stripVarFallbacksForColorScan(content))) {
       pushStrictFinding({
         findings,
         manifest,
@@ -1195,28 +1204,44 @@ function mantineControlImports(content) {
   return MANTINE_CONTROL_NAMES.flatMap((name) => localNames(imports, '@mantine/core', name));
 }
 
+/** Index of the `>` that ends the tag whose attributes start at `start`, skipping braces and quotes. */
+function findTagEnd(content, start) {
+  let index = start;
+  let depth = 0;
+  let quote = null;
+  for (; index < content.length; index += 1) {
+    const char = content[index];
+    if (quote) {
+      if (char === quote) quote = null;
+    } else if (char === '"' || char === "'" || char === '`') {
+      quote = char;
+    } else if (char === '{') {
+      depth += 1;
+    } else if (char === '}') {
+      depth -= 1;
+    } else if (char === '>' && depth === 0) {
+      break;
+    }
+  }
+  return index;
+}
+
+/** A native control other than `<input type="hidden">`, which renders nothing. */
+function hasRawControl(content) {
+  return [...content.matchAll(/<(button|input|select|textarea)\b/g)].some((match) => {
+    if (match[1] !== 'input') return true;
+    const start = match.index + match[0].length;
+    const attributes = content.slice(start, findTagEnd(content, start));
+    return !/(?<![\w-])type\s*=\s*(?:\{\s*)?\\?["'`]hidden\\?["'`]/.test(attributes);
+  });
+}
+
 /** Reads each `<Name ...>children</Name>` or `<Name ... />` element, skipping `>` inside braces and quotes. */
 function readJsxElements(content, name) {
   const elements = [];
   const opener = new RegExp(`<${escapeRegex(name)}(?=[\\s/>])`, 'g');
   for (const match of content.matchAll(opener)) {
-    let index = match.index + match[0].length;
-    let depth = 0;
-    let quote = null;
-    for (; index < content.length; index += 1) {
-      const char = content[index];
-      if (quote) {
-        if (char === quote) quote = null;
-      } else if (char === '"' || char === "'" || char === '`') {
-        quote = char;
-      } else if (char === '{') {
-        depth += 1;
-      } else if (char === '}') {
-        depth -= 1;
-      } else if (char === '>' && depth === 0) {
-        break;
-      }
-    }
+    const index = findTagEnd(content, match.index + match[0].length);
     const attributes = content.slice(match.index + match[0].length, index);
     if (attributes.trimEnd().endsWith('/')) {
       elements.push({ attributes, children: '', offset: match.index });

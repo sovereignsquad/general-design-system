@@ -20,9 +20,12 @@
     "bin",
     "index.js",
     "accent-background.js",
+    "browser-dialogs.js",
+    "color-literals.js",
     "declarations.js",
     "import-parser.js",
     "source-tokens.js",
+    "standalone-html.js",
     "generated-accent-background-vars.js"
   ],
   "publishConfig": {
