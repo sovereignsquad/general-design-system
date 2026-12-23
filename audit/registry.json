@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "df37ae55aec99fe19eddafb687d7086fd4b01396",
+  "commit": "590df9dc3aea6bdc9571e0afa45383883e7231c6",
   "counts": {
     "token-published": 573,
     "token-declared": 484,
@@ -45374,7 +45374,7 @@
       "name": "GdsDateInputBaseProps.label",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "ReactNode"
     },
@@ -45384,7 +45384,7 @@
       "name": "GdsDateInputBaseProps.description",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "ReactNode"
     },
@@ -45394,7 +45394,7 @@
       "name": "GdsDateInputBaseProps.placeholder",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "string"
     },
@@ -45404,7 +45404,7 @@
       "name": "GdsDateInputBaseProps.disabled",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "boolean"
     },
@@ -45414,7 +45414,7 @@
       "name": "GdsDateInputBaseProps.required",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "boolean"
     },
@@ -45424,7 +45424,7 @@
       "name": "GdsDateInputBaseProps.error",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "ReactNode"
     },
@@ -45434,7 +45434,7 @@
       "name": "GdsDateInputBaseProps.id",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "string"
     },
@@ -45444,7 +45444,7 @@
       "name": "GdsDateInputBaseProps.name",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "string"
     },
@@ -45454,7 +45454,7 @@
       "name": "GdsDateInputBaseProps.minDate",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "Date | string"
     },
@@ -45464,7 +45464,7 @@
       "name": "GdsDateInputBaseProps.maxDate",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "Date | string"
     },
@@ -45474,7 +45474,7 @@
       "name": "GdsDateInputBaseProps.valueFormat",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "string"
     },
@@ -45484,7 +45484,7 @@
       "name": "GdsDateInputBaseProps.className",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "string"
     },
@@ -45494,7 +45494,7 @@
       "name": "GdsDateInputBaseProps.style",
       "source": {
         "file": "packages/gds-core/src/GdsDateInput.client.tsx",
-        "line": 73
+        "line": 101
       },
       "type": "CSSProperties"
     },

@@ -4,6 +4,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+- **Date-only strings are calendar days in the date inputs** (#747): `GdsDateInput` and `GdsDateTimeInput` showed `value="2026-09-30"` as 29 September west of UTC, and date-only `minDate`/`maxDate` bounds on the date inputs were a day early. Strings without an offset are now read in local time; strings with `Z` or an offset keep their instant. Behaviour changes: a date-only `maxDate` runs to the end of its day, bound warnings name local dates, and on Mantine 8 and 9 `onChange` now emits `Date` objects as typed, where it passed the engine's strings through. To store a date-only string, build it from `getFullYear()`, `getMonth() + 1` and `getDate()`, not `toISOString()`.
+
 ### Checks run in tiers (#1118)
 
 - Pull requests run the per-change checks, pushes to `main` add Mantine 9 and the browser gates, and `GDS Nightly` runs the mutation suites and the Firefox and WebKit gates. The release workflows run all of `verify:release`.

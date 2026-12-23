@@ -4,20 +4,48 @@ import type { CSSProperties, ReactNode } from 'react';
 import { DateInput, DatePickerInput, DateTimePicker } from '@mantine/dates';
 import { gdsDevWarnOnce } from '@sovereignsquad/gds-theme';
 
+/** A calendar date or wall-clock date-time with no offset. */
+const LOCAL_ISO = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?)?$/;
+
+/**
+ * Parses in local time, because `new Date('yyyy-mm-dd')` is UTC midnight: the previous day west of
+ * UTC. Strings carrying an offset or `Z` keep their instant.
+ */
+function parseDate(value: string, endOfDay = false): Date {
+  const match = LOCAL_ISO.exec(value);
+  if (!match) return new Date(value);
+  const [, year, month, day, hours, minutes, seconds, fraction] = match;
+  const wholeDay = endOfDay && hours === undefined;
+  const date = new Date(2000, 0, 1);
+  date.setFullYear(Number(year), Number(month) - 1, Number(day));
+  if (date.getMonth() !== Number(month) - 1 || date.getDate() !== Number(day)) return new Date(Number.NaN);
+  date.setHours(
+    wholeDay ? 23 : Number(hours ?? 0),
+    wholeDay ? 59 : Number(minutes ?? 0),
+    wholeDay ? 59 : Number(seconds ?? 0),
+    wholeDay ? 999 : Number((fraction ?? '').padEnd(3, '0')),
+  );
+  return date;
+}
+
+/** Also normalizes what the date engine emits: `Date` on Mantine 7, a local string on Mantine 8 and 9. */
 function resolveDateValue(value: Date | string | null | undefined): Date | null {
   if (value instanceof Date) return value;
-  if (typeof value === 'string' && value.length > 0) return new Date(value);
+  if (typeof value === 'string' && value.length > 0) return parseDate(value);
   return null;
 }
 
-function resolveBoundDate(value: Date | string | undefined): Date | undefined {
+/** A date-only `maxDate` runs to the end of its day, so times on that day stay in range. */
+function resolveBoundDate(value: Date | string | undefined, bound: 'min' | 'max'): Date | undefined {
   if (value instanceof Date) return value;
-  if (typeof value === 'string' && value.length > 0) return new Date(value);
+  if (typeof value === 'string' && value.length > 0) return parseDate(value, bound === 'max');
   return undefined;
 }
 
 function isoDay(date: Date): string {
-  return Number.isNaN(date.getTime()) ? String(date) : date.toISOString().slice(0, 10);
+  if (Number.isNaN(date.getTime())) return String(date);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 /**
@@ -34,8 +62,8 @@ function warnOnDateBounds(
   maxDate: Date | string | undefined,
   values: Array<Date | null>,
 ): void {
-  const min = resolveBoundDate(minDate);
-  const max = resolveBoundDate(maxDate);
+  const min = resolveBoundDate(minDate, 'min');
+  const max = resolveBoundDate(maxDate, 'max');
 
   if (min && max && !Number.isNaN(min.getTime()) && !Number.isNaN(max.getTime()) && min.getTime() > max.getTime()) {
     gdsDevWarnOnce(
@@ -92,9 +120,13 @@ export interface GdsDateInputBaseProps {
 
 /** Props for {@link GdsDateInput}: a single date `value` (`Date` or ISO string) and a `Date | null` change handler. */
 export interface GdsDateInputProps extends GdsDateInputBaseProps {
-  /** Selected date as a `Date` or ISO (`yyyy-mm-dd`) string. */
+  /** Selected date as a `Date` or ISO (`yyyy-mm-dd`) string. A date-only string is that calendar day in every time zone. */
   value?: Date | string | null;
-  /** Called with the selected date, or `null` when cleared. */
+  /**
+   * Called with the selected date at local midnight, or `null` when cleared. Build a `yyyy-mm-dd`
+   * string from `getFullYear()`, `getMonth() + 1` and `getDate()`; `toISOString()` gives the
+   * previous day east of UTC.
+   */
   onChange?: (value: Date | null) => void;
 }
 
@@ -111,9 +143,9 @@ export function GdsDateInput({ value, onChange, minDate, maxDate, ...rest }: Gds
   return (
     <DateInput
       value={resolveDateValue(value)}
-      onChange={(next) => onChange?.(next as Date | null)}
-      minDate={resolveBoundDate(minDate)}
-      maxDate={resolveBoundDate(maxDate)}
+      onChange={(next: Date | string | null) => onChange?.(resolveDateValue(next))}
+      minDate={resolveBoundDate(minDate, 'min')}
+      maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
       {...rest}
     />
@@ -139,9 +171,9 @@ export function GdsDateTimeInput({ value, onChange, minDate, maxDate, ...rest }:
   return (
     <DateTimePicker
       value={resolveDateValue(value)}
-      onChange={(next) => onChange?.(next as Date | null)}
-      minDate={resolveBoundDate(minDate)}
-      maxDate={resolveBoundDate(maxDate)}
+      onChange={(next: Date | string | null) => onChange?.(resolveDateValue(next))}
+      minDate={resolveBoundDate(minDate, 'min')}
+      maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
       {...rest}
     />
@@ -171,9 +203,11 @@ export function GdsDateRangeInput({ value, onChange, minDate, maxDate, ...rest }
     <DatePickerInput
       type="range"
       value={value ?? [null, null]}
-      onChange={(next) => onChange?.((next ?? [null, null]) as GdsDateRangeValue)}
-      minDate={resolveBoundDate(minDate)}
-      maxDate={resolveBoundDate(maxDate)}
+      onChange={(next: ReadonlyArray<Date | string | null>) =>
+        onChange?.([resolveDateValue(next?.[0]), resolveDateValue(next?.[1])])
+      }
+      minDate={resolveBoundDate(minDate, 'min')}
+      maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
       {...rest}
     />
