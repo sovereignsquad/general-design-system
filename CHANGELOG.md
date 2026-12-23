@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Checks run in tiers (#1118)
+
+- Pull requests run the per-change checks, pushes to `main` add Mantine 9 and the browser gates, and `GDS Nightly` runs the mutation suites and the Firefox and WebKit gates. The release workflows run all of `verify:release`.
+
 ### Arabic, Spanish and Italian placeholders restored (#1115)
 
 - `gds.toast.more`, `gds.search.count` and `gds.ratingDisplay.label` had translated placeholder names, so the number never appeared. The translator now protects placeholders, and the message parity gate fails on a placeholder mismatch.

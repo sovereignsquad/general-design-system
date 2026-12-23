@@ -28,6 +28,7 @@ const MANTINE_9 = process.argv.includes('--mantine-9');
 // leaves it built. Needed for a change to a browser-driven gate or to RUNTIME_GATE_MUTANTS.
 const RUNTIME_MUTANTS = process.argv.includes('--runtime-mutants');
 const WORKFLOW = join(ROOT, '.github/workflows/quality.yml');
+const NIGHTLY = join(ROOT, '.github/workflows/nightly.yml');
 const MANTINE_9_STEPS = [
   'Install dependencies',
   'Install Linux native build bindings',
@@ -98,8 +99,8 @@ if (after) {
 
 // ── 5. Optional: the CI Mantine 9 leg ────────────────────────────────────────
 // Each step's `run:` block is read from the workflow itself, so this leg cannot drift from CI.
-function workflowRun(stepName) {
-  const lines = readFileSync(WORKFLOW, 'utf8').split('\n');
+function workflowRun(stepName, file = WORKFLOW) {
+  const lines = readFileSync(file, 'utf8').split('\n');
   const at = lines.findIndex((line) => line.trim() === `- name: ${stepName}`);
   if (at === -1) die(`.github/workflows/quality.yml has no step named "${stepName}".`, 'Update MANTINE_9_STEPS in scripts/preflight.mjs to match the workflow.');
   const stepIndent = lines[at].indexOf('-');
@@ -145,7 +146,7 @@ if (MANTINE_9) {
 if (RUNTIME_MUTANTS) {
   console.log('\npreflight: running the CI runtime gate mutants job');
   try {
-    execFileSync('bash', ['-eo', 'pipefail', '-c', workflowRun('Mutate the runtime gates')], { cwd: ROOT, stdio: 'inherit' });
+    execFileSync('bash', ['-eo', 'pipefail', '-c', workflowRun('Mutate the runtime gates', NIGHTLY)], { cwd: ROOT, stdio: 'inherit' });
   } catch {
     die('the runtime gate mutants failed.');
   }
