@@ -36,6 +36,7 @@ All notable policy changes to the General Design System are recorded here.
 ### Checks run in tiers (#1118)
 
 - Pull requests run the per-change checks, pushes to `main` add Mantine 9 and the browser gates, and `GDS Nightly` runs the mutation suites and the Firefox and WebKit gates. The release workflows run all of `verify:release`.
+- `GDS Strip AI Footers` runs on `pull_request`, since GitHub blocks `pull_request_target` on public repositories (#1125).
 
 ### Arabic, Spanish and Italian placeholders restored (#1115)
 

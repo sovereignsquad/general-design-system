@@ -7,8 +7,7 @@ export function targetFromEvent(eventName, payload) {
     case 'pull_request_review_comment': return { reviewComment: payload.comment.id };
     case 'pull_request_review': return { review: { pr: payload.pull_request.number, id: payload.review.id } };
     case 'issues': return { issue: payload.issue.number };
-    case 'pull_request':
-    case 'pull_request_target': return { issue: payload.pull_request.number };
+    case 'pull_request': return { issue: payload.pull_request.number };
     default: return null;
   }
 }

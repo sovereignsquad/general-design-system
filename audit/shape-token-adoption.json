@@ -14,7 +14,7 @@
       "reviewBy": "2027-08-01"
     },
     {
-      "at": "packages/gds-core/src/ChatSurface.tsx:145",
+      "at": "packages/gds-core/src/ChatSurface.tsx:146",
       "value": "'50%'",
       "category": "circle",
       "reviewBy": "2027-08-01"
