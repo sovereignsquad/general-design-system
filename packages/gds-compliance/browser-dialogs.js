@@ -31,10 +31,96 @@ function patternNames(parsed, start, end, names = []) {
   return names;
 }
 
+const MEMBER_PREFIXES = new Set(['{', '}', ';', ',', '@', 'async', 'static', 'public', 'private', 'protected', 'get', 'set', 'abstract', 'override', 'readonly', 'declare', 'accessor']);
+const ASSIGNMENTS = new Set([',', '=', '+=', '-=', '*=', '/=', '%=', '**=', '|=', '&=', '^=', '&&=', '||=', '??=']);
+const BEFORE_TYPED_PARAMETERS = new Set(['=', '(', ',', ':', '{', '}', ';', '>', '=>']);
+const EXPRESSION_PREFIXES = new Set(['=', '(', ',', ':', '?', '[', '!', '&&', '||', '??', '=>', 'return']);
+
+/** True when the name at `i` can start a class, object or interface member. */
+function isMemberPosition({ source, tokens, partners }, i) {
+  const previous = tokens[i - 1];
+  if (!previous || MEMBER_PREFIXES.has(previous.value)) return true;
+  if (previous.value === '*') return isMemberPosition({ source, tokens, partners }, i - 1);
+  // Decorators: `@bound` and `@bound()`.
+  if (tokens[i - 2]?.value === '@') return true;
+  if (previous.value === ')' && tokens[(partners.get(i - 1) ?? 0) - 2]?.value === '@') return true;
+  const endsMember = previous.type !== 'punct' || [')', ']', '>'].includes(previous.value);
+  return endsMember && source.slice(previous.end, tokens[i].start).includes('\n');
+}
+
+/** True when a `:` after the `)` of the list opened at `open` can start a return type. */
+function takesReturnType(parsed, open) {
+  const previous = parsed.tokens[open - 1];
+  if (!previous || BEFORE_TYPED_PARAMETERS.has(previous.value)) return true;
+  if (previous.type !== 'id' || previous.value === 'case') return false;
+  return previous.value === 'async' || previous.value === 'function'
+    || parsed.tokens[open - 2]?.value === 'function' || isMemberPosition(parsed, open - 1);
+}
+
+/** Index of the last token of the statement that starts at `start`. */
+function statementEnd(parsed, start) {
+  const { tokens, partners } = parsed;
+  const value = tokens[start]?.value;
+  const after = (open) => (partners.get(open) ?? tokens.length) + 1;
+  if (value === undefined) return tokens.length;
+  if (value === '{') return partners.get(start) ?? tokens.length;
+  if (value === 'if') {
+    const end = statementEnd(parsed, after(start + 1));
+    return tokens[end + 1]?.value === 'else' ? statementEnd(parsed, end + 2) : end;
+  }
+  if (value === 'for' || value === 'while' || value === 'with' || value === 'switch') {
+    return statementEnd(parsed, after(tokens[start + 1]?.value === 'await' ? start + 2 : start + 1));
+  }
+  if (value === 'try') {
+    let end = statementEnd(parsed, start + 1);
+    while (tokens[end + 1]?.value === 'catch' || tokens[end + 1]?.value === 'finally') {
+      end = statementEnd(parsed, tokens[end + 2]?.value === '(' ? after(end + 2) : end + 2);
+    }
+    return end;
+  }
+  if (value === 'do') {
+    const end = statementEnd(parsed, start + 1);
+    if (tokens[end + 1]?.value !== 'while') return end;
+    const close = partners.get(end + 2) ?? tokens.length;
+    return tokens[close + 1]?.value === ';' ? close + 1 : close;
+  }
+  // A labelled statement.
+  if (tokens[start].type === 'id' && tokens[start + 1]?.value === ':') return statementEnd(parsed, start + 2);
+  let at = start;
+  while (['return', 'throw', 'yield', 'delete', '*', '++', '--'].includes(tokens[at]?.value)) at += 1;
+  let end = expressionEnd(parsed, at);
+  while (ASSIGNMENTS.has(tokens[end]?.value)) end = expressionEnd(parsed, end + 1);
+  return tokens[end]?.value === ';' ? end : end - 1;
+}
+
+/** Index of the `}` that closes the body of the named function or class expression at `start`. */
+function expressionBodyEnd(parsed, start) {
+  const { tokens, partners } = parsed;
+  const isClass = tokens[start].value === 'class';
+  let generics = 0;
+  for (let i = start + 2; i < tokens.length; i += 1) {
+    const { value } = tokens[i];
+    if (value === '<') generics += 1;
+    else if (value === '>') generics -= 1;
+    else if (value === '(') {
+      const close = partners.get(i) ?? tokens.length;
+      // The body follows the parameter list and any return type.
+      if (!isClass && generics <= 0) return partners.get(functionBodyStart(parsed, close)) ?? tokens.length;
+      i = close;
+    } else if (value === '{') {
+      if (generics <= 0) return partners.get(i) ?? tokens.length;
+      i = partners.get(i) ?? i;
+    }
+  }
+  return tokens.length;
+}
+
 /** Index of the `=>` or body `{` that follows a parameter list closing at `close`, or -1. */
-function functionBodyStart({ tokens, partners }, close) {
+function functionBodyStart(parsed, close) {
+  const { tokens, partners } = parsed;
   let i = close + 1;
   if (tokens[i]?.value === ':') {
+    if (!takesReturnType(parsed, partners.get(close))) return -1;
     let generics = 0;
     for (i += 1; i < tokens.length; i += 1) {
       const { value } = tokens[i];
@@ -68,11 +154,14 @@ function findBindings(parsed, content) {
     if (value === '{' && type === 'punct') blocks.push(i);
     else if (value === '}' && type === 'punct') blocks.pop();
     else if (type === 'id' && (value === 'const' || value === 'let' || value === 'var')) {
+      const keyword = tokens[i - 2]?.value === 'await' ? i - 3 : i - 2;
+      const inForHeader = value !== 'var' && tokens[i - 1]?.value === '(' && tokens[keyword]?.value === 'for';
+      const [first, last] = inForHeader ? [i, statementEnd(parsed, (partners.get(i - 1) ?? tokens.length) + 1)] : [from, to];
       let at = i + 1;
       for (;;) {
         const patternStart = at;
         at = (tokens[at]?.value === '{' || tokens[at]?.value === '[') ? (partners.get(at) ?? at) + 1 : at + 1;
-        bind(patternNames(parsed, patternStart, at), from, to);
+        bind(patternNames(parsed, patternStart, at), first, last);
         while (at < tokens.length && ![',', ';', '=', 'of', 'in', ')', '}'].includes(tokens[at].value)) {
           at = (partners.get(at) ?? at) + 1;
         }
@@ -81,10 +170,15 @@ function findBindings(parsed, content) {
         at += 1;
       }
     } else if (type === 'id' && (value === 'function' || value === 'class')) {
-      if (DIALOGS.has(tokens[i + 1]?.value)) bind([tokens[i + 1].value], from, to);
+      if (!DIALOGS.has(tokens[i + 1]?.value)) continue;
+      // A named function or class expression is visible only inside itself.
+      const introducer = tokens[i - 1]?.value === 'async' ? tokens[i - 2] : tokens[i - 1];
+      const [first, last] = EXPRESSION_PREFIXES.has(introducer?.value) ? [i, expressionBodyEnd(parsed, i)] : [from, to];
+      bind([tokens[i + 1].value], first, last);
     } else if (value === '(') {
       const close = partners.get(i);
-      if (close === undefined || BLOCK_KEYWORDS.has(tokens[i - 1]?.value)) continue;
+      const forAwait = tokens[i - 1]?.value === 'await' && tokens[i - 2]?.value === 'for';
+      if (close === undefined || forAwait || BLOCK_KEYWORDS.has(tokens[i - 1]?.value)) continue;
       const body = functionBodyStart(parsed, close);
       if (body === -1) continue;
       let end = body;
@@ -101,12 +195,13 @@ function findBindings(parsed, content) {
 }
 
 /** True when the name at `i`, followed by `(`, declares a function or method. */
-function isDefinition({ tokens, partners }, i) {
+function isDefinition(parsed, i) {
+  const { tokens, partners } = parsed;
   const previous = tokens[i - 1]?.value;
   if (previous === 'function' || previous === '#') return true;
   const close = partners.get(i + 1);
   const next = close === undefined ? undefined : tokens[close + 1]?.value;
-  return next === '{' || (next === ':' && previous !== '?' && previous !== 'case');
+  return (next === '{' || next === ':') && isMemberPosition(parsed, i);
 }
 
 /**
