@@ -41,7 +41,7 @@ export { GdsVibeThemeScope } from './VibeThemeScope';
 export type { GdsVibeThemeScopeProps } from './VibeThemeScope';
 export { createGdsThemeAccessibilityReport, validateGdsThemeAccessibility } from './accessibility-report';
 export type { GdsAccessibilityFindingSeverity, GdsContrastCheck, GdsContrastFinding, GdsContrastMode, GdsContrastRole, GdsForcedColorRole, GdsThemeAccessibilityReport } from './accessibility-report';
-export { getGdsContrastRatio, checkGdsContrast, pickGdsAutoForeground } from './contrast';
+export { getGdsContrastRatio, getGdsExactContrastRatio, getGdsRelativeLuminance, checkGdsContrast, pickGdsAutoForeground } from './contrast';
 export type { GdsContrastLevel, GdsContrastResult, GdsContrastTextSize, GdsAutoForegroundOptions } from './contrast';
 export { createGdsTokenDiff, createGdsTokenGraph, createGdsThemeCompatibilityReport, validateGdsTokenGraph } from './token-operations';
 export type { GdsThemeCompatibilityReport, GdsThemeCompatibilityResult, GdsThemeCompatibilitySurface, GdsTokenDiffChangeType, GdsTokenDiffEntry, GdsTokenDiffReport, GdsTokenGraph, GdsTokenNode, GdsTokenSeverity, GdsTokenValidationFinding, GdsTokenValidationReport } from './token-operations';

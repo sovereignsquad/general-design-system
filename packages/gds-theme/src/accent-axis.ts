@@ -7,6 +7,7 @@
 // shade values; derivation governs only accents a theme declares itself.
 
 import { contrastRatio, luminance, parseCssColor } from './color-math';
+import { displayContrastRatio } from './wcag';
 import type { GdsThemePresetId } from './theme-presets';
 
 /** The ten category accent slots. Closed set; slot count is a separate design decision. */
@@ -350,7 +351,7 @@ export function evaluateGdsAccentContrast(
           const required = MODE_REQUIREMENT[mode];
           results.push({
             accent, shade, mode, scheme, foreground, background,
-            ratio: Number(ratio.toFixed(2)), required, passes: ratio >= required,
+            ratio: displayContrastRatio(ratio, required), required, passes: ratio >= required,
             enforced: GDS_ACCENT_MODE_ENFORCEMENT[mode].enforced,
           });
         }

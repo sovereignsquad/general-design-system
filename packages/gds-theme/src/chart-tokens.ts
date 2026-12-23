@@ -3,6 +3,7 @@
 
 import { GDS_DEFAULT_ACCENT_AXIS, type GdsAccentName } from './accent-axis';
 import { contrastRatio, ensureContrast, hueAngleDistance, mixCssColors, parseCssColor, rgbToHsl } from './color-math';
+import { displayContrastRatio } from './wcag';
 
 /** Number of categorical series slots: `--gds-chart-series-1` to `--gds-chart-series-8`. */
 export const GDS_CHART_SERIES_COUNT = 8;
@@ -120,6 +121,6 @@ export function evaluateGdsChartContrast(tokens: Record<string, string>): GdsCha
   return roles.map(([role, required]) => {
     const value = tokens[role] ?? '';
     const ratio = value ? contrastRatio(value, surface, surface) ?? 0 : 0;
-    return { role, value, surface, ratio: Number(ratio.toFixed(2)), required, passes: ratio >= required };
+    return { role, value, surface, ratio: displayContrastRatio(ratio, required), required, passes: ratio >= required };
   });
 }

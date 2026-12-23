@@ -57234,7 +57234,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#0f2c4a",
-                "dark": "rgb(128, 143, 159)"
+                "dark": "rgb(141, 154, 169)"
               }
             }
           }
@@ -57279,7 +57279,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(243, 220, 219)",
-                "dark": "rgb(68, 52, 56)"
+                "dark": "rgb(69, 53, 56)"
               }
             }
           }
@@ -57309,7 +57309,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(219, 232, 241)",
-                "dark": "rgb(47, 62, 75)"
+                "dark": "rgb(48, 63, 76)"
               }
             }
           }
@@ -57339,7 +57339,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "#23272d"
+                "dark": "#24282e"
               }
             }
           }
@@ -57369,7 +57369,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(227, 236, 229)",
-                "dark": "rgb(52, 64, 63)"
+                "dark": "rgb(53, 65, 64)"
               }
             }
           }
@@ -57399,7 +57399,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(246, 236, 221)",
-                "dark": "rgb(65, 59, 47)"
+                "dark": "rgb(66, 60, 48)"
               }
             }
           }
@@ -57624,7 +57624,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "#23272d"
+                "dark": "#24282e"
               }
             }
           }
@@ -57699,7 +57699,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "rgb(57, 61, 66)"
+                "dark": "rgb(58, 61, 67)"
               }
             }
           }
@@ -57729,7 +57729,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "#23272d"
+                "dark": "#24282e"
               }
             }
           }
@@ -59799,7 +59799,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "#ffffff",
-                "dark": "rgb(57, 61, 66)"
+                "dark": "rgb(58, 61, 67)"
               }
             }
           }
@@ -59829,7 +59829,7 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(245, 226, 216)",
-                "dark": "rgb(69, 52, 47)"
+                "dark": "rgb(69, 53, 48)"
               }
             }
           }
@@ -161341,14 +161341,14 @@
         },
         "border-strong": {
           "$type": "color",
-          "$value": "rgb(158, 142, 183)",
+          "$value": "rgb(142, 128, 165)",
           "$description": "royal semantic role \"border-strong\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "border-strong",
               "lane": "semantic",
               "scheme": {
-                "light": "rgb(158, 142, 183)",
+                "light": "rgb(142, 128, 165)",
                 "dark": "rgb(127, 118, 157)"
               }
             }

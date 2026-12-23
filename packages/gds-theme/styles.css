@@ -676,11 +676,22 @@ html[data-mantine-color-scheme='dark'] {
 
 /*
  * Lanes without a preset: Mantine's dimmed colour (gray-6 light, dark-2 dark) is below 4.5:1 on
- * its own body, so secondary text reads the meta-text role. Declared on body, so a preset
- * (html[data-gds-theme-preset] body) or a scoped theme closer to the text still wins.
+ * its own body, so secondary and body text read the text roles. body covers portals; the
+ * GdsProvider scope covers the roles a theme sets there and a cssVariablesSelector below body.
+ * A preset (html[data-gds-theme-preset] body) or a scoped theme closer to the text still wins.
  */
-body {
-  --mantine-color-dimmed: var(--gds-text-meta);
+body,
+html:not([data-gds-theme-preset]) [data-gds-provider-scope] {
+  --mantine-color-dimmed: var(--gds-text-secondary);
+  --mantine-color-text: var(--gds-text-primary);
+}
+
+@media (forced-colors: active) {
+  body,
+  html:not([data-gds-theme-preset]) [data-gds-provider-scope] {
+    --mantine-color-dimmed: GrayText;
+    --mantine-color-text: CanvasText;
+  }
 }
 
 /*

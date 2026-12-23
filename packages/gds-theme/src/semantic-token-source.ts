@@ -118,7 +118,7 @@ export function deriveClassUsaSemanticTokens(ramps: ClassUsaColorRamps): Record<
   const white = '#ffffff';
   const textBody = '#1f3a5c';
   const darkCanvas = '#14171c';
-  const darkSurface = '#23272d';
+  const darkSurface = '#24282e';
 
   return {
     'brand.primary': { light: navy, dark: '#f2ede4' },

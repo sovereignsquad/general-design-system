@@ -83,3 +83,14 @@ describe('accent axis (issue 593)', () => {
     }
   });
 });
+
+describe('accent contrast at a threshold boundary', () => {
+  it('fails a fill that only rounds up to 4.5:1', () => {
+    const results = evaluateGdsAccentContrast(
+      { ramps: { ocean: { base: '#0078d7' } } },
+      { light: '#ffffff', dark: '#000000' },
+    );
+    const filled = results.find((r) => r.scheme === 'light' && r.mode === 'filled' && r.accent === 'ocean' && r.background === '#0078d7');
+    expect(filled).toMatchObject({ ratio: 4.49, required: 4.5, passes: false });
+  });
+});

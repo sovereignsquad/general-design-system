@@ -32,7 +32,7 @@ Every product must have one canonical root UI composition utilizing `MantineProv
 ### Styling API Order
 When styling Mantine surfaces, enforce this exact order of preference:
 1. **Theme defaults**: Fix it for the whole app if it repeats.
-2. **Mantine props**: E.g., `c="dimmed"`, `mt="md"`.
+2. **Mantine props**: E.g., `c="dimmed"` (secondary text: `--gds-text-secondary`, or `--gds-vibe-muted` under a theme preset), `mt="md"`.
 3. **Mantine APIs**: `classNames` or `styles`.
 4. **Shared Utility CSS**: Narrow, documented global layout classes.
 5. **Exception CSS**: Scoped, documented exceptions.

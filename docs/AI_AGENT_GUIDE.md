@@ -63,6 +63,8 @@ GDS is Mantine-based, so you style by component props and theme tokens, not util
 - **No literals:** never hard-code hex, rgb, px, rem or bare numbers (`gap={48}`, `maw={860}`, `fz="3rem"`) in feature code; colors come from theme tokens. `gds/no-raw-design-values` inspects string literals only, so numeric props, rem strings in props and style-object values pass lint. A clean lint run is not evidence of token use.
 - **Prefer the semantic component:** `SemanticButton action="save"`, `SectionPanel` for titled panels, `MetricCard` for one numeric KPI and its trend, `EmptyState`, `StatusBadge`, `GdsDataTable`, the shells — over raw controls.
 
+Secondary text is `MetadataText`, or `c="dimmed"` on a component that takes `c`: both paint `--mantine-color-dimmed`, which `styles.css` binds to `--gds-text-secondary` (`--gds-vibe-muted` under a theme preset). On a page colour that is not a GDS role value, pass it to `createPublicBrandTheme({ canvas })`. Never assign a `--mantine-*` variable.
+
 There is no class-name vocabulary to invent. If you reach for a CSS class, you are off-pattern; use a prop or a GDS layout primitive.
 
 **Choosing a look.** Pick a colour preset for the brand and a style profile for the product type:

@@ -10,7 +10,10 @@
  * Pure data: no React, no DOM. Accepts `#hex` (3- or 6-digit) and
  * `rgb()`/`rgba()` strings; a translucent foreground is composited over the
  * background (or white) so the scored color is the one a user actually sees.
+ * Verdicts compare the unrounded ratio; two-decimal values are for display.
  */
+
+import { roundContrastRatio, wcagLuminance, wcagRatio } from './wcag';
 
 /** WCAG conformance level: `'AA'` (4.5:1 / 3:1) or `'AAA'` (7:1 / 4.5:1). */
 export type GdsContrastLevel = 'AA' | 'AAA';
@@ -20,11 +23,13 @@ export type GdsContrastTextSize = 'normal' | 'large';
 
 /** Outcome of a single `checkGdsContrast` call: the measured ratio, the threshold, and whether it passes. */
 export interface GdsContrastResult {
-  /** WCAG contrast ratio, 1–21, rounded to 2 decimals. */
+  /** WCAG contrast ratio, 1–21, rounded to 2 decimals for display. */
   ratio: number;
+  /** The unrounded ratio, the value `passes` is decided from. */
+  exactRatio: number;
   /** The threshold the pair was checked against for the given level + size. */
   required: number;
-  /** `true` when `ratio >= required`. */
+  /** `true` when `exactRatio >= required`. A failing pair can show `ratio === required`. */
   passes: boolean;
   /** The level checked. */
   level: GdsContrastLevel;
@@ -70,19 +75,14 @@ function composite(fg: Rgba, bg: Rgba): Rgba {
   };
 }
 
-function relativeLuminance({ r, g, b }: Rgba): number {
-  const channel = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
 /**
  * Returns the WCAG 2.x contrast ratio (1–21, rounded to 2 decimals) between a
  * foreground and background color. A translucent foreground (`rgba(...)` with
  * alpha < 1) is composited over the background before scoring, so the ratio
  * reflects what a user actually sees.
+ *
+ * The result is a display value. To compare against a threshold, use
+ * {@link checkGdsContrast} or {@link getGdsExactContrastRatio}: 4.4989:1 returns `4.5` here.
  *
  * @throws if either color cannot be parsed (`#hex`, `rgb()`, `rgba()` only).
  *
@@ -92,16 +92,51 @@ function relativeLuminance({ r, g, b }: Rgba): number {
  * ```
  */
 export function getGdsContrastRatio(foreground: string, background: string): number {
+  return roundContrastRatio(measureRatio('getGdsContrastRatio', foreground, background));
+}
+
+/**
+ * Returns the unrounded WCAG 2.x contrast ratio (1–21), parsing and compositing exactly as
+ * {@link getGdsContrastRatio} does. Use this value for pass/fail decisions.
+ *
+ * @throws if either color cannot be parsed (`#hex`, `rgb()`, `rgba()` only).
+ *
+ * @example
+ * ```ts
+ * getGdsExactContrastRatio('#0078d7', '#ffffff') >= 4.5; // false (4.4989…)
+ * ```
+ */
+export function getGdsExactContrastRatio(foreground: string, background: string): number {
+  return measureRatio('getGdsExactContrastRatio', foreground, background);
+}
+
+/**
+ * Returns the WCAG 2.x relative luminance (0–1) of a color. A translucent color is composited
+ * over `background` (white by default) first.
+ *
+ * @throws if either color cannot be parsed (`#hex`, `rgb()`, `rgba()` only).
+ *
+ * @example
+ * ```ts
+ * getGdsRelativeLuminance('#ffffff'); // 1
+ * ```
+ */
+export function getGdsRelativeLuminance(color: string, background = '#ffffff'): number {
+  const parsed = parseColor(color);
+  const bg = parseColor(background);
+  if (!parsed) throw new Error(`getGdsRelativeLuminance: could not parse color "${color}".`);
+  if (!bg) throw new Error(`getGdsRelativeLuminance: could not parse background color "${background}".`);
+  return wcagLuminance(parsed.a < 1 ? composite(parsed, bg) : parsed);
+}
+
+function measureRatio(caller: string, foreground: string, background: string): number {
   const bg = parseColor(background);
   const fgRaw = parseColor(foreground);
-  if (!bg) throw new Error(`getGdsContrastRatio: could not parse background color "${background}".`);
-  if (!fgRaw) throw new Error(`getGdsContrastRatio: could not parse foreground color "${foreground}".`);
+  if (!bg) throw new Error(`${caller}: could not parse background color "${background}".`);
+  if (!fgRaw) throw new Error(`${caller}: could not parse foreground color "${foreground}".`);
 
   const fg = fgRaw.a < 1 ? composite(fgRaw, bg) : fgRaw;
-  const l1 = relativeLuminance(fg);
-  const l2 = relativeLuminance(bg);
-  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
-  return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  return wcagRatio(wcagLuminance(fg), wcagLuminance(bg));
 }
 
 /**
@@ -115,7 +150,7 @@ export function getGdsContrastRatio(foreground: string, background: string): num
  * @example
  * ```ts
  * checkGdsContrast('#5f6d82', '#eef2ff');
- * // { ratio: 4.7, required: 4.5, passes: true, level: 'AA', size: 'normal' }
+ * // { ratio: 4.7, exactRatio: 4.69…, required: 4.5, passes: true, level: 'AA', size: 'normal' }
  * ```
  */
 export function checkGdsContrast(
@@ -126,8 +161,8 @@ export function checkGdsContrast(
   const level = options.level ?? 'AA';
   const size = options.size ?? 'normal';
   const required = THRESHOLDS[level][size];
-  const ratio = getGdsContrastRatio(foreground, background);
-  return { ratio, required, passes: ratio >= required, level, size };
+  const exactRatio = getGdsExactContrastRatio(foreground, background);
+  return { ratio: roundContrastRatio(exactRatio), exactRatio, required, passes: exactRatio >= required, level, size };
 }
 
 /** Options for {@link pickGdsAutoForeground}. */
@@ -177,7 +212,7 @@ export function pickGdsAutoForeground(background: string, options: GdsAutoForegr
   for (const candidate of candidates) {
     let ratio: number;
     try {
-      ratio = getGdsContrastRatio(candidate, background);
+      ratio = getGdsExactContrastRatio(candidate, background);
     } catch {
       return candidates[0];
     }

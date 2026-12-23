@@ -11,7 +11,7 @@ import { join, relative } from 'node:path';
 const ROOT = new URL('..', import.meta.url).pathname;
 const fail = (msg) => { console.error(`FAIL ${msg}`); process.exit(1); };
 
-const { getGdsVibeThemes, getGdsVibeThemeCssVariables, getGdsContrastRatio } =
+const { getGdsVibeThemes, getGdsVibeThemeCssVariables, getGdsExactContrastRatio } =
   await import(join(ROOT, 'packages/gds-theme/dist/index.js'));
 
 const presets = getGdsVibeThemes().map((t) => t.id);
@@ -82,7 +82,7 @@ for (const pair of pairs) {
           const bg = resolve(bgValue, vars);
           const fg = resolve(fgValue, vars);
           if (!bg || !fg) continue;
-          const ratio = getGdsContrastRatio(fg.color, bg.color);
+          const ratio = getGdsExactContrastRatio(fg.color, bg.color);
           if (ratio === null) continue;
           measured += 1;
           if (ratio < 4.5) {
@@ -122,14 +122,14 @@ for (const f of reported) {
 if (reportedWorst.size) {
   console.log('\n  Reported, not enforced — WCAG 1.4.3 exempts inactive components:');
   for (const f of [...reportedWorst.values()].sort((a, b) => a.ratio - b.ratio)) {
-    console.log(`    ${f.file}: ${f.fgToken} on ${f.bgToken} = ${f.ratio.toFixed(2)}:1 (${f.preset}/${f.scheme})`);
+    console.log(`    ${f.file}: ${f.fgToken} on ${f.bgToken} = ${f.ratio.toFixed(4)}:1 (${f.preset}/${f.scheme})`);
   }
 }
 
 if (worst.size) {
   console.error('\nComponent-declared pairs below 4.5:1 (worst preset shown):');
   for (const f of [...worst.values()].sort((a, b) => a.ratio - b.ratio)) {
-    console.error(`- ${f.file}\n    ${f.fgToken} on ${f.bgToken} = ${f.ratio.toFixed(2)}:1  (${f.preset}/${f.scheme})`);
+    console.error(`- ${f.file}\n    ${f.fgToken} on ${f.bgToken} = ${f.ratio.toFixed(4)}:1  (${f.preset}/${f.scheme})`);
   }
   console.error('\nA fixed foreground on a themeable fill cannot be verified by inspection. Pair the fill with a foreground DERIVED against it (see emitBadgeToneCssVariables).');
   process.exit(1);

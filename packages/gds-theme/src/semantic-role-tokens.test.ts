@@ -59,3 +59,20 @@ describe('default semantic-role contrast contract (#451)', () => {
     expect(getGdsContrastRatio(fg, bg)).toBeGreaterThanOrEqual(min);
   });
 });
+
+describe('text-role bindings without a preset (#768)', () => {
+  const scope = 'body,\nhtml:not([data-gds-theme-preset]) [data-gds-provider-scope] {';
+
+  it('binds dimmed and text to the text roles outside presets, before the preset rules', () => {
+    const start = stylesCss.indexOf(scope);
+    expect(start).toBeGreaterThan(-1);
+    const rule = stylesCss.slice(start, stylesCss.indexOf('}', start));
+    expect(rule).toContain('--mantine-color-dimmed: var(--gds-text-secondary);');
+    expect(rule).toContain('--mantine-color-text: var(--gds-text-primary);');
+    expect(stylesCss.indexOf('html[data-gds-theme-preset] body {')).toBeGreaterThan(start);
+  });
+
+  it('maps dimmed to GrayText under forced colors without a preset', () => {
+    expect(stylesCss).toMatch(/@media \(forced-colors: active\) \{\s*body,\s*html:not\(\[data-gds-theme-preset\]\) \[data-gds-provider-scope\] \{\s*--mantine-color-dimmed: GrayText;/);
+  });
+});
