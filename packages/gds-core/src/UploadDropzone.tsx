@@ -4,6 +4,7 @@ import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { useRef, useState, type ReactNode } from 'react';
 import { Badge, Box, Button, Group, Progress, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Visual/interaction state of an `UploadDropzone`. */
 export type UploadDropzoneState =
@@ -176,12 +177,12 @@ export function UploadDropzone({
           </Box>
         ) : null}
         {policyText ? (
-          <Text size="sm" c={isError ? 'red.7' : 'dimmed'}>
+          <Text size="sm" c={isError ? GDS_ERROR_TEXT_COLOR : 'dimmed'}>
             {policyText}
           </Text>
         ) : null}
         {error ? (
-          <Text size="sm" c="red.7" role="alert">
+          <Text size="sm" c={GDS_ERROR_TEXT_COLOR} role="alert">
             {error}
           </Text>
         ) : null}

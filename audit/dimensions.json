@@ -333,7 +333,7 @@
     ]
   },
   "themeControl": {
-    "mantineVarsGdsDeclares": 8,
+    "mantineVarsGdsDeclares": 9,
     "mantineVarsGdsConsumes": 93,
     "mantineVarsGdsConsumesButNeverDeclares": 86,
     "mantineComponentsWithGdsDefaults": 35,

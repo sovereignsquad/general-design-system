@@ -21,6 +21,7 @@ Defined once in `:root` (light / dark via CSS `light-dark()`), matching the cont
 | `--gds-text-body` / `--gds-text-primary` | `#111827` | `#f8fafc` | Body / primary text |
 | `--gds-text-meta` / `--gds-text-secondary` | `#64748b` | `#cbd5e1` | Meta / secondary text |
 | `--gds-text-on-inverse` | `#f8fafc` | `#f8fafc` | Text on an inverse surface |
+| `--gds-text-danger` | Mantine `red.9` | Mantine `red.2` | Error text, 4.5:1 on every surface role in every preset; declared in `styles.css` |
 
 No provider or shell paints these page roles onto the page: neither `GdsProvider` nor any shell reads `--gds-bg-canvas` or `--gds-bg-page` for the page background. Outside presets the page canvas is `--mantine-color-body`, painted by the `GdsProvider` wrapper and shared with `Paper`, `Card` and modal surfaces; presets paint `body` from `--gds-vibe-canvas`. Components and contrast checks read these roles as the page colour. Consumer rules for the page background are in [`SAFE_STYLING.md`, Global CSS in a GDS app](SAFE_STYLING.md#global-css-in-a-gds-app).
 

@@ -9,11 +9,7 @@ import { GdsTitle } from './GdsExampleScope.client';
 export interface AuthShellProps {
   /** Card heading, rendered as an `h2`. Name the flow here; the intent badge is not a sufficient cue on its own. */
   title: string;
-  /**
-   * Supporting copy under the title. Rendered inside a paragraph (`<p>`), so it accepts phrasing
-   * content only: text, inline elements, an `Anchor` with `href`, a `Button`. Never `Text` (it
-   * renders `<p>`), `Title`, `Stack`, `Group` or another block element.
-   */
+  /** Supporting copy under the title. Rendered in a `div`, so block content such as `Text` is allowed. */
   description?: ReactNode;
   /**
    * Auth flow the shell frames; drives the intent badge. Defaults to `'sign-in'`.
@@ -35,13 +31,12 @@ export interface AuthShellProps {
   /** Header-level actions (e.g. a locale switcher). */
   headerActions?: ReactNode;
   /**
-   * Footer copy shown below the card. Rendered inside a paragraph (`<p>`); phrasing content only,
-   * as for `description`. A sign-in/sign-up switch here is a `Button variant="subtle"
-   * type="button"` or an `Anchor` with `href`, never an `Anchor` with only `onClick`, which is not
-   * keyboard-focusable.
+   * Footer copy shown below the card. Rendered in a `div`, so block content is allowed. A
+   * sign-in/sign-up switch here is a `Button variant="subtle" type="button"` or an `Anchor` with
+   * `href`, never an `Anchor` with only `onClick`, which is not keyboard-focusable.
    */
   footer?: ReactNode;
-  /** Helper copy shown inside the card, below the form. Rendered inside a paragraph (`<p>`); phrasing content only, as for `description`. */
+  /** Helper copy shown inside the card, below the form. Rendered in a `div`, so block content is allowed. */
   helper?: ReactNode;
   /** Error banner shown above the form. */
   error?: ReactNode;
@@ -158,7 +153,7 @@ export function AuthShell({
                 </Group>
                 <GdsTitle order={2}>{title}</GdsTitle>
                 {description ? (
-                  <Text c="dimmed" size="sm">
+                  <Text component="div" c="dimmed" size="sm">
                     {description}
                   </Text>
                 ) : null}
@@ -178,14 +173,14 @@ export function AuthShell({
                 </Group>
               ) : null}
               {helper ? (
-                <Text size="sm" c="dimmed" ta="center">
+                <Text component="div" size="sm" c="dimmed" ta="center">
                   {helper}
                 </Text>
               ) : null}
             </Stack>
           </Card>
           {footer ? (
-            <Text size="sm" c="dimmed" ta="center">
+            <Text component="div" size="sm" c="dimmed" ta="center">
               {footer}
             </Text>
           ) : null}

@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { CloseButton, Combobox, Group, InputBase, Loader, Text, VisuallyHidden, useCombobox } from '@mantine/core';
 import { GdsIcons } from './icons';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /**
  * SearchableSelect / Combobox .
@@ -168,7 +169,7 @@ export function SearchableSelect<T extends string = string>({
       return (
         <Combobox.Empty>
           <Group gap="inline-gap-xtight" justify="space-between">
-            <Text size="sm" c="red">
+            <Text size="sm" c={GDS_ERROR_TEXT_COLOR}>
               {errorLabel}
             </Text>
             <Text

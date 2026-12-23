@@ -12,7 +12,7 @@ Schema forms turn existing contracts into governed GDS form models. Use them whe
 - `jsonSchemaToGdsFormSchema(schema, options?)`: normalizes object JSON Schema contracts.
 - `openApiToGdsFormSchema(document, options?)`: extracts a request body or component schema before normalization.
 - `zodToGdsFormSchema(schema, options?)`: reads consumer-supplied Zod-like object schemas without adding Zod as a hard dependency.
-- `GdsSchemaForm`: renders a generated form through `useGdsFormOrchestration`, `GdsFormProvider`, `GdsValidationSummary`, `FormField`, and `ValidatedFieldMessage`.
+- `GdsSchemaForm`: renders a generated form through `useGdsFormOrchestration`, `GdsFormProvider`, `GdsValidationSummary`, and `FormField`, which shows each field's error and links it to the control.
 - `uploadAdapter`: optional `GdsSchemaUploadAdapter` for schema file-upload fields that must upload immediately and submit upload results instead of raw `File[]` values.
 
 ## Support Matrix
@@ -28,14 +28,14 @@ Two field types cover shapes that previously forced consumers to drop to plain M
 - **`checkbox-group`** — a grouped multi-select rendered as a `fieldset` of checkboxes, distinct from the single `boolean` checkbox and the `select` dropdown. Choices come from the field's `options`; the value is a `string[]`. `required` means at least one selection. From a JSON Schema, an `enum` renders as a `checkbox-group` (instead of a `select`) when the property carries `x-gds-fieldType: 'checkbox-group'`.
 - **`repeatable`** — an "add another row of N fields" primitive. The descriptor carries nested `fields: GdsFieldDescriptor[]`; the value is an array of row objects keyed by those sub-fields. Governed add/remove controls, `minRows`/`maxRows` bounds (`minRows` also seeds the initial row count), and per-row required-sub-field validation are built in. Sub-fields render through the same renderer path (override by sub-field name or type, else the governed default control). Add/remove buttons are labeled with row context, focus moves to the new row on add / the add button on remove, and row-count changes are announced via an `aria-live` region. `addRowLabel`/`removeRowLabel` set the button copy. `repeatable` is intended for hand-authored descriptors; the JSON Schema/OpenAPI/Zod adapters do not auto-build nested `fields`.
 
-Both types flow through the `renderers` override map and `onEvent`. Group- and row-level validation messages surface in `GdsValidationSummary` and at field level via `ValidatedFieldMessage`. The `checkbox-group` renders governed Mantine `Checkbox` controls (so they inherit the GDS theme and forced-colors styling like every other control), and the group/row validation messages, the `repeatable` row-count live announcements, and the `(required)` marker are localized through the `gds.schemaForm.*` message keys (present in all 12 locale packs).
+Both types flow through the `renderers` override map and `onEvent`. Group- and row-level validation messages surface in `GdsValidationSummary` and below the field. The `checkbox-group` renders governed Mantine `Checkbox` controls (so they inherit the GDS theme and forced-colors styling like every other control), and the group/row validation messages, the `repeatable` row-count live announcements, and the `(required)` marker are localized through the `gds.schemaForm.*` message keys (present in all 12 locale packs).
 
 ## Accessibility Contract
 
 - Every generated field has a label and deterministic field ID.
 - Descriptions and errors use deterministic `aria-describedby` IDs.
 - Required fields include visible required copy in the label and native `required` semantics where the input supports it.
-- Validation failures render in `GdsValidationSummary` and at field level through `ValidatedFieldMessage`.
+- Validation failures render in `GdsValidationSummary` and below the field.
 
 ## I18n
 

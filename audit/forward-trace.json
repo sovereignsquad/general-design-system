@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 494,
+  "tokenUniverse": 495,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2470,
+  "cellsEvaluated": 2475,
   "obligationsSatisfied": {
-    "listed": 491,
-    "demoed": 353,
-    "explained": 211,
-    "variationsShown": 485,
-    "useCase": 112
+    "listed": 492,
+    "demoed": 354,
+    "explained": 212,
+    "variationsShown": 486,
+    "useCase": 113
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,7 +17,7 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 104,
+  "tokensSatisfyingAll": 105,
   "tokensWithGaps": 390,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
@@ -7695,6 +7695,19 @@
       "declaredIn": [
         "styles.css",
         "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-text-danger",
+      "role": "text-danger",
+      "declaredIn": [
+        "styles.css"
       ],
       "listed": true,
       "demoed": true,

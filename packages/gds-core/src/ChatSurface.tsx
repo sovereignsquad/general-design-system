@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ActionIcon, Box, Group, Paper, Stack, Text, Textarea } from '@mantine/core';
 import { GdsIcons } from './icons';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /**
  * `ChatThread` renders an auto-scrolling (pin-aware) message list as an ARIA
@@ -95,7 +96,7 @@ export function ChatMessage({
         {message.content}
         {message.state === 'error' ? (
           <Group gap="inline-gap-xtight" mt="section-gap-xtight">
-            <Text fz="sm" c="red">
+            <Text fz="sm" c={GDS_ERROR_TEXT_COLOR}>
               Failed to send.
             </Text>
             {onRetry ? (

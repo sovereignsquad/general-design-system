@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Badge, Button, Divider, Group, Paper, Progress, Stack, Text } from '@mantine/core';
 import { FormField } from './FormField';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Lifecycle / validation state of a media field, driving its status badge. */
 export type MediaFieldState =
@@ -171,7 +172,7 @@ export function MediaField({
           ) : null}
 
           {policyText ? (
-            <Text size="sm" c={error ? 'red.7' : 'dimmed'}>
+            <Text size="sm" c={error ? GDS_ERROR_TEXT_COLOR : 'dimmed'}>
               {policyText}
             </Text>
           ) : null}

@@ -6,6 +6,7 @@ import { Button, Group, Stack, Text, TextInput } from '@mantine/core';
 import { MediaPreviewCard, type MediaFit, type MediaPreviewAspectRatio } from './MediaPreviewCard';
 import { UploadDropzone } from './UploadDropzone';
 import { StateBlock } from './StateBlock';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** How an asset's media is fitted in previews: the underlying `MediaFit` values plus `'crop'`. */
 export type GdsAssetDisplayMode = MediaFit | 'crop';
@@ -298,7 +299,7 @@ export function GdsAssetManager({
               <Button variant="light" color="red" onClick={() => { void queue.remove(item.id); }}>Remove</Button>
             </Group>
           ) : null}
-          {item.status === 'metadata-incomplete' ? <Text role="alert" size="sm" c="red.7">Metadata incomplete. Alt text or caption is required before publish.</Text> : null}
+          {item.status === 'metadata-incomplete' ? <Text role="alert" size="sm" c={GDS_ERROR_TEXT_COLOR}>Metadata incomplete. Alt text or caption is required before publish.</Text> : null}
         </Stack>
       ))}
     </Stack>
