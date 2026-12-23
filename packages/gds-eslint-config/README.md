@@ -41,8 +41,9 @@ immediately); scope it to already-documented files via `jsdocFiles` (a glob arra
 
 ### `no-accent-as-background` (opt-in via `accentBackgroundVariables`)
 
-Flags a `background`/`backgroundColor`/`background-color`/`bg` declaration whose value
-references an accent-classed GDS token (issue #644's `ACCENT_ROLES`) -- meant to be scarce
+Flags a `background`/`backgroundColor`/`background-color`/`bg` property, a `bg`/`background`
+JSX attribute, a `.background` assignment, or a `background:` declaration inside a string or
+template literal, whose value references an accent-classed GDS token (issue #644's `ACCENT_ROLES`) -- meant to be scarce
 by 60-30-10 design intent, never a large-surface fill (issue #647).
 
 ```js

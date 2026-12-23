@@ -65,7 +65,8 @@ Every rule lives in `packages/gds-compliance/index.js`. `runComplianceCheck` dec
 | Manifest fields and compliance config types | `manifest.missingField`, `manifest.invalidException`, `manifest.invalidComplianceConfig` | `validateManifest` | Always |
 | Declared paths exist | `missing-adapter`, `missing-documentation-path`, `missing-protected-surface` | `runComplianceCheck` | Always, for each declared path |
 | Stale SSOT references in docs, including legacy paths to superseded local SSOT directories | `stale-documentation-reference` | `scanDocumentationFile` | Only on files listed in `compliance.documentationPaths` |
-| Raw colour literals outside theme and token files | `forbidden-color` | `scanSourceFile` | Always, whatever `compliance.strictMode` is. A hex or rgb literal used only as a `var(--token, <fallback>)` fallback is ignored, and `compliance.themeOwnershipPaths` is honoured (see [Where a literal value is allowed to live](#where-a-literal-value-is-allowed-to-live)) |
+| Raw colour literals outside theme and token files | `forbidden-color` | `scanSourceFile` | Always, whatever `compliance.strictMode` is. See [Colour literals](#colour-literals). A literal used only as a `var(--token, <fallback>)` fallback is ignored, and `compliance.themeOwnershipPaths` is honoured (see [Where a literal value is allowed to live](#where-a-literal-value-is-allowed-to-live)) |
+| Unresolved variables in standalone HTML | `standalone-html-unresolved-var` (`warn`) | `scanSourceFile` | Always. A string or template holding `<html` or `<!doctype html` references `var(--mantine-*)` or `var(--gds-*)` without a fallback, and neither links a `gds*.css` stylesheet, interpolates a stylesheet, nor defines `--gds-*` properties. Documents assembled from several strings are not read |
 | Forbidden UI imports, such as `@radix-ui/*`, `tailwindcss` or configured legacy UI dependencies | `forbidden-import` | `scanSourceFile` | Always: `DEFAULT_FORBIDDEN_IMPORTS` plus `compliance.bannedImports` (exact specifiers, or prefixes ending in `/`). An exception's `dependency` and `allowImports` specifiers are exempt in every file, not only inside that exception's `scope` |
 | Exception metadata | `exception-required-fields`, `exception-invalid-category`, `exception-invalid-status`, `exception-broad-scope`, `exception-product-authored-metadata`, `dependency-boundary.*` | `validateApprovedExceptions` | Always |
 | Exception scopes against the repository | `exception-scope-no-matches`, `exception-adapter-outside-scope` | `validateApprovedExceptionsAgainstRepo` | Always |
@@ -80,14 +81,33 @@ Strict consumer drift rules (remediation text: `STRICT_RULE_METADATA`):
 
 - `strict.import.mantine-core` for `from '@mantine/core'` imports. Rule, enforcement limits and replacements: [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary)
 - `strict.import.tabler-icons` for `from '@tabler/icons-react'` imports
-- `strict.raw-control` for raw `<button>`, `<input>`, `<select>`, or `<textarea>` usage outside approved scopes. Tag names match case-sensitively: lowercase JSX tags are native elements, and a component such as `<Button>` or `<Select>` is not reported. `strict.raw-table` matches `<table>`, `<th>` and `<td>` the same way.
-- `strict.browser-dialog` for `alert()`, `confirm()`, or `window.confirm()`
+- `strict.raw-control` for raw `<button>`, `<input>`, `<select>`, or `<textarea>` usage outside approved scopes. Tag names match case-sensitively: lowercase JSX tags are native elements, and a component such as `<Button>` or `<Select>` is not reported. `<input type="hidden">` is exempt. `strict.raw-table` matches `<table>`, `<th>` and `<td>` the same way.
+- `strict.browser-dialog` for `alert()`, `confirm()` and `prompt()`: any `window.`, `globalThis.` or `self.` call, and a bare call whose name has no local binding in scope. Other member calls such as `api.confirm()`, the `confirm` from `useGdsConfirm()`, and local functions or parameters of the same name are not reported. Inside a string, a call counts only in markup with a `<script>` or an event handler
 - `strict.raw-table` for raw `<table>`, `<th>`, or `<td>` usage outside approved table contracts
-- `strict.raw-color` for hex or rgb literals outside theme-owned paths
+- `strict.raw-color` for [colour literals](#colour-literals) outside theme-owned paths
 - `strict.inline-color` for literal colour values in inline `style={{ ... }}` objects
 - `strict.non-token-radius` for numeric, `px` or `rem` `radius` and `borderRadius` values
 - `strict.inline-style` for inline `style={{ ... }}` drift outside approved scopes
 - `strict.local-gds-adapter` for undeclared local `components/gds/*` adapters
+
+#### Colour literals
+
+`forbidden-color` and `strict.raw-color` share one grammar:
+
+- 6 and 8 digit hex and `rgb()` / `rgba()` count anywhere in the file, and `hsl()` / `hsla()` / `oklch()` in any string or template literal
+- 3 and 4 digit hex and CSS named colours count only in a colour position: the value of a colour-bearing property or prop (`color`, `c`, `bg`, `fill`, `stroke`, `background`, `border*`, `outline`, `boxShadow`, `textShadow`) or of a CSS declaration. A variable or property whose name ends in `Color` is a colour position for short hex only
+- a Mantine theme colour name (`red`, `gray`, `white`) is a theme token, not a literal, on a component's `color`, `c` or `bg` prop and in plain data (`{ label: 'Blocked', color: 'red' }`). It is reported in a style context: a `style`, `sx` or `styles` value, a `*Style` or `CSSProperties` object, a CSS declaration, or an element attribute such as `<path fill="red">`
+- `transparent`, `currentColor` and `inherit` are never reported
+
+A 6 digit hex word such as `'#facade'` is reported wherever it appears. A colour assembled at runtime (`` `#${digits}` ``) is not detected.
+
+`design-rule.accent-as-background` reports an accent-classed token only when it is part of a background value:
+
+- the value of a `background`, `backgroundColor`, `'background-color'` or `bg` object property
+- the value of a `bg` or `background` JSX attribute, or of a `.background` / `.backgroundColor` assignment
+- the value of a `background:` or `background-color:` declaration inside a string or template literal
+
+A custom-property definition key (`'--gds-brand-accent': x`) is a definition, not a use. The value may wrap over several lines, and nested functions such as `linear-gradient(...)` belong to it. The finding's location is `path:line:column` of the token.
 
 ### Scanner scope
 
@@ -107,9 +127,7 @@ The source rules scan only the directory that contains the manifest.
 
 Each item differs from the rule's stated purpose and affects what a finding means.
 
-- `strict.browser-dialog` matches the text `alert(` and `confirm(` (with or without `window.`). The `confirm(...)` call returned by `useGdsConfirm()` is reported. `window.prompt(` is not matched.
-- `forbidden-color` and `strict.raw-color` match `#` followed by 3 to 8 hexadecimal characters. A hashtag such as `#b2b` in a string is reported as a colour. `hsl()`, `hsla()` and `oklch()` values are not matched.
-- `design-rule.accent-as-background` matches when an accent token name and a background property appear on the same line, whichever property holds the token.
+- `design-rule.accent-as-background` reads values written in the source. It does not follow indirection (`'--card-bg': 'var(--gds-brand-accent)'` used as `background: var(--card-bg)`, or a variable passed as `bg={fill}`).
 - A repository path in `protectedSurfacePaths` passes manifest validation whatever its extension, but only files with an extension in `SOURCE_EXTENSIONS` are ever scanned.
 
 ### What a zero-finding run proves
@@ -173,8 +191,8 @@ inconvenient here" does not qualify. Comments are never scanned (`stripComments`
 
 **HTML emitted outside the React tree is not a literal-value location.** An HTML document that
 an API route or server handler returns as a string loads no GDS or Mantine stylesheet, so
-`var(--gds-*)` and `var(--mantine-*)` do not resolve in it, and a literal palette there is not
-one of the categories above. Serve the page through GDS instead: render `GdsErrorPageTemplate`
+`var(--gds-*)` and `var(--mantine-*)` do not resolve in it (`standalone-html-unresolved-var`
+reports those references), and a literal palette there is not one of the categories above. Serve the page through GDS instead: render `GdsErrorPageTemplate`
 or `AccessRecoveryPanel` on a route and have the handler redirect to it. Pattern:
 [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), subsection "Surfaces outside GdsProvider". An
 app with no React tree at all follows the "Runtime-constrained mirror" profile in
@@ -312,7 +330,7 @@ For identity-provider branding governance, declare a dedicated policy block:
 - rejects providers not listed in `approvedProviders`
 - errors when a provider usage sets `variant` outside `allowedVariants`
 - errors on forbidden prop customizations defined in `forbiddenCustomizations`
-- warns on a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label, `aria-label`, brand icon or sign-in action names a provider; a provider word elsewhere in the file does not count
+- warns at `path:line` on a Mantine `Button`, `UnstyledButton` or `ActionIcon` whose own label, `aria-label`, `label`, brand icon or sign-in action names a provider; a provider word elsewhere in the file does not count, and a translated label such as `{t('linkGoogle')}` is not statically known
 
 For repositories targeting true GDS-only enforcement, enable strict mode:
 
@@ -341,6 +359,8 @@ Strict mode adds hard failures for:
 - local media/upload wrappers that should use `MediaField` or `UploadDropzone`
 - local reporting/chart wrappers that should use `ReportingSection`, `EvidencePanel`, `PeriodSelector`, or `ChartTokenPanel`
 - local auth/access wrappers that should use `AuthShell`, provider identity controls, `AccessSummary`, or `AccessRecoveryPanel`
+
+A wrapper rule reads the file's `import` and `export ... from` declarations. A file is exempt when it imports one of the rule's GDS names from `@sovereignsquad/gds` or `@sovereignsquad/gds-core`, each optionally with `/client` or `/server`. Names match by imported name, so aliases count, and so does `<Ns.Name>` through a namespace import. `import type` never counts. A Mantine component counts when it is imported from `@mantine/core` under any alias. Dynamic `import()` and `require()` are not read.
 
 For the official reference site, strict mode should also be treated as the baseline expectation, not an optional maturity step. `apps/playground` is the canonical proof that docs, demos, and theme exploration can be delivered through GDS-owned contracts.
 

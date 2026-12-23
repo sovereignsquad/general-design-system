@@ -193,3 +193,19 @@ describe('createGdsConfig enforceExportedJsdoc opt-in', () => {
     expect(config[1].files).toEqual(['src/GdsBreadcrumbs.tsx']);
   });
 });
+
+import { ACCENT_BACKGROUND_VECTORS } from '../gds-compliance/design-rule-vectors.fixtures.js';
+
+const sharedVectorRuleTester = new RuleTester({ languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } } });
+sharedVectorRuleTester.run(
+  'no-accent-as-background (shared compliance vectors, #776)',
+  getRule('no-accent-as-background', { accentBackgroundVariables: ACCENT_BACKGROUND_VARIABLES }),
+  {
+    valid: ACCENT_BACKGROUND_VECTORS.filter((vector) => vector.tokens.length === 0).map(({ name, code }) => ({ name, code })),
+    invalid: ACCENT_BACKGROUND_VECTORS.filter((vector) => vector.tokens.length > 0).map(({ name, code, tokens }) => ({
+      name,
+      code,
+      errors: tokens.map((token) => ({ messageId: 'accentAsBackground', data: { token } })),
+    })),
+  },
+);

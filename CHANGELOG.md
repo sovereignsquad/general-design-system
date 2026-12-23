@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+- **Compliance rules read meaning, not proximity** (#776, #777, #779):
+  - `design-rule.accent-as-background` matches the background declaration or prop that holds the token, including wrapped values. Custom-property definitions are no longer reported, and the location is `path:line:column`. The ESLint rule `no-accent-as-background` follows the same rules, including JSX `bg`/`background`, `.background` assignments and CSS in strings.
+  - Import checks parse `import`/`export ... from`. `@sovereignsquad/gds` and `gds-core`, with `/client` or `/server`, earn strict exemptions. Local wrappers far from their imports are reported, and the identity warning is reported per element at `path:line`.
+  - `<input type="hidden">`, locally bound `confirm`/`alert`/`prompt` (including `useGdsConfirm`) and hashtags are no longer reported. New detections: `prompt()`, `hsl()`, `oklch()`, CSS named colours in colour positions, and `standalone-html-unresolved-var` (warning). 3 and 4 digit hex counts only in a colour position.
+  - These can newly fail a consumer: `forbidden-color` catches more colours, and strict mode reports wrappers the old distance limits missed.
+
 - **Date-only strings are calendar days in the date inputs** (#747): `GdsDateInput` and `GdsDateTimeInput` showed `value="2026-09-30"` as 29 September west of UTC, and date-only `minDate`/`maxDate` bounds on the date inputs were a day early. Strings without an offset are now read in local time; strings with `Z` or an offset keep their instant. Behaviour changes: a date-only `maxDate` runs to the end of its day, bound warnings name local dates, and on Mantine 8 and 9 `onChange` now emits `Date` objects as typed, where it passed the engine's strings through. To store a date-only string, build it from `getFullYear()`, `getMonth() + 1` and `getDate()`, not `toISOString()`.
 
 ### Checks run in tiers (#1118)
