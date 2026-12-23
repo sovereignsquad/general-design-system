@@ -6,7 +6,7 @@ import { Button, Checkbox, Group, Paper, Stack, Text } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { FormField } from './FormField';
 import { GdsDateInput } from './GdsDateInput.client';
-import { GdsFormProvider, GdsValidationSummary, type GdsFormOrchestrationEvent, type ValidationIssue, ValidatedFieldMessage, useGdsFormOrchestration } from './GdsForm.client';
+import { GdsFormProvider, GdsValidationSummary, type GdsFormOrchestrationEvent, type ValidationIssue, useGdsFormOrchestration } from './GdsForm.client';
 import { StateBlock } from './StateBlock';
 import { UploadDropzone, type UploadDropzoneState } from './UploadDropzone';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -763,7 +763,7 @@ function RepeatableField({ field, value, setValue, describedBy, invalid, rendere
               const subRenderer = renderers[sub.name] ?? renderers[sub.type];
               return (
                 <FormField key={sub.name} label={`${sub.label}${sub.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}>
-                  {subRenderer ? subRenderer(subContext) : renderDefaultField(subContext, { uploadAdapter, onEvent, renderers })}
+                  {subRenderer ? subRenderer(subContext) : renderDefaultField(subContext, { uploadAdapter, onEvent, renderers, id: `${field.name}-${index}-${sub.name}` })}
                 </FormField>
               );
             })}
@@ -780,9 +780,9 @@ function RepeatableField({ field, value, setValue, describedBy, invalid, rendere
   );
 }
 
-function renderDefaultField({ field, value, setValue, describedBy, invalid }: GdsFieldRendererContext, options: { uploadAdapter?: GdsSchemaUploadAdapter; onEvent?: (event: GdsSchemaFormEvent) => void; renderers?: GdsFieldRendererMap } = {}) {
+function renderDefaultField({ field, value, setValue, describedBy, invalid }: GdsFieldRendererContext, options: { uploadAdapter?: GdsSchemaUploadAdapter; onEvent?: (event: GdsSchemaFormEvent) => void; renderers?: GdsFieldRendererMap; id?: string } = {}) {
   const common = {
-    id: field.name,
+    id: options.id ?? field.name,
     'aria-label': field.label,
     'aria-describedby': describedBy,
     'aria-invalid': invalid || undefined,
@@ -915,11 +915,9 @@ export function GdsSchemaForm<TValues extends Record<string, unknown> = Record<s
               key={field.name}
               label={`${field.label}${field.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}
               description={field.description ? <Text id={`${field.name}-description`} size="xs" c="dimmed">{field.description}</Text> : undefined}
+              error={issue ? <Text id={`${field.name}-error`} size="xs" c="red.7">{issue.message}</Text> : undefined}
             >
               {renderer ? renderer(context) : renderDefaultField(context, { uploadAdapter, onEvent, renderers })}
-              <span id={`${field.name}-error`}>
-                <ValidatedFieldMessage field={field.name} />
-              </span>
             </FormField>
           );
         })}

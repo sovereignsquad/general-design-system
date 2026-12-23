@@ -116,6 +116,8 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 |---|---|---|
 | Single labelable control | A `<label>` holding only the label text is bound to the control by `htmlFor`/`id`; clicking it focuses the control, and the accessible name is the label alone. | GDS |
 | Composite, several controls, or a control without a labelable `id` | The field is a `role="group"` named by the label. | GDS |
+| Description and error | The control's `aria-describedby` lists them after any ids it already has, and the control is `aria-invalid="true"` while `error` is set. Neither is part of the accessible name. In a group, the group carries the description, and so does its input, select or textarea when there is exactly one. | GDS |
+| Server markup | Native controls, and controls that pass `aria-*` through, are described in the server render; Mantine inputs gain `aria-describedby` and `aria-invalid` on hydration. | GDS |
 | Names inside a group | Each control needs its own accessible name. | consumer |
 
 ### GdsSchemaForm (`@sovereignsquad/gds-core`)
@@ -125,7 +127,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Field navigation & submit | Fields follow DOM order under `Tab`; submit is explicit (no on-input context change). Field labels, descriptions, and required markers are associated to controls. | GDS + consumer (label/description copy) |
 | `checkbox-group` (grouped multi-select) | Rendered as a `fieldset` with a visually-hidden `legend`; each option is a themed Mantine `Checkbox` (with `aria-label`) toggled by `Space`. Inherits GDS theme + forced-colors treatment. | GDS |
 | `repeatable` (add-another-row) | Governed **Add**/**Remove** buttons (`Enter`/`Space`), `minRows`/`maxRows` bounds, focus management on add/remove, and an `aria-live="polite"` row-count announcement ("Row added/removed, N rows.") — localized across 12 locales and test-asserted. | GDS |
-| Validation errors | Surfaced in text via `ValidatedFieldMessage`, associated to the field (`aria-describedby`), localized and specific (required, min/max rows, selection-required). | GDS |
+| Validation errors | Surfaced in text below the field through `FormField`, associated to the control (`aria-describedby`, `aria-invalid`), localized and specific (required, min/max rows, selection-required). | GDS |
 
 ### Overlays — modal / drawer / sheet / command (`@sovereignsquad/gds-core`)
 

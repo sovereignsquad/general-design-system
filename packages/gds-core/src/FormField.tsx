@@ -21,7 +21,13 @@ export interface FormFieldProps {
   children: ReactNode;
 }
 
-type ControlProps = { id?: string; label?: unknown };
+type ControlProps = {
+  id?: string;
+  label?: unknown;
+  error?: unknown;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
+};
 
 const LABELABLE = new Set(['input', 'select', 'textarea', 'button', 'meter', 'output', 'progress']);
 const LAYOUTS: unknown[] = [Card, Flex, Grid, Group, Paper, SimpleGrid, Stack];
@@ -38,16 +44,62 @@ function isLabelable(element: Element) {
   return LABELABLE.has(element.tagName.toLowerCase()) && element.getAttribute('type') !== 'hidden';
 }
 
+function joinIds(...lists: Array<string | null | undefined>) {
+  return Array.from(new Set(lists.join(' ').split(/\s+/).filter(Boolean))).join(' ') || undefined;
+}
+
+/** A description or error keeps its own element id; otherwise it gets `fallbackId`. */
+function renderMessage(node: ReactNode, fallbackId: string, color: string) {
+  if (!node) return { id: undefined, element: null };
+  if (typeof node === 'string') {
+    return { id: fallbackId, element: <Text id={fallbackId} size="xs" c={color}>{node}</Text> };
+  }
+  const ownId = isValidElement<{ id?: string }>(node) ? node.props.id : undefined;
+  return ownId ? { id: ownId, element: node } : { id: fallbackId, element: <div id={fallbackId}>{node}</div> };
+}
+
+type Wiring = { element: Element; ids: string[]; invalidBefore?: string | null };
+
+/**
+ * Writes the description and invalid state onto the control's element. Mantine inputs compute both
+ * attributes themselves and drop the props passed to them, so props alone cannot carry them.
+ */
+function wireElement(previous: Wiring | null, element: Element | null, ids: string[], invalid: boolean): Wiring | null {
+  const last = previous?.element === element ? previous : null;
+  if (!element) return null;
+
+  const others = (element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((id) => !last?.ids.includes(id));
+  const describedBy = joinIds(others.join(' '), ids.join(' '));
+  if (describedBy) element.setAttribute('aria-describedby', describedBy);
+  else element.removeAttribute('aria-describedby');
+
+  let invalidBefore = last?.invalidBefore;
+  if (invalid) {
+    if (element.getAttribute('aria-invalid') !== 'true') {
+      invalidBefore = element.getAttribute('aria-invalid');
+      element.setAttribute('aria-invalid', 'true');
+    }
+  } else if (invalidBefore !== undefined) {
+    if (invalidBefore === null) element.removeAttribute('aria-invalid');
+    else element.setAttribute('aria-invalid', invalidBefore);
+    invalidBefore = undefined;
+  }
+  return { element, ids, invalidBefore };
+}
+
 /**
  * Governed label/description/error wrapper for a form control.
  *
  * With a single labelable control as `children`, the label is a `<label>` bound to it by
  * `htmlFor`/`id` (the control's own `id`, or a generated one). Description and error sit outside
- * the label.
+ * the label. The control is described by both (`aria-describedby`, after any ids it already
+ * carries) and is `aria-invalid` while `error` is set, so pass `error` only while there is one.
+ * A description or error element with its own `id` keeps that id.
  *
  * With anything else (several children, a layout composite, or a control that does not put the
  * `id` on a labelable element, such as `Slider`), the field is a `role="group"` named by the label,
- * and each control inside keeps its own accessible name.
+ * and each control inside keeps its own accessible name. The group carries the description, and
+ * when it holds exactly one input, select or textarea, so does that control.
  */
 export function FormField({ label, description, error, children }: FormFieldProps) {
   const generatedId = useId();
@@ -57,18 +109,37 @@ export function FormField({ label, description, error, children }: FormFieldProp
   const labelId = `${generatedId}label`;
   const [bound, setBound] = useState(true);
   const grouped = !control || !bound;
+  const descriptionMessage = renderMessage(description, `${generatedId}description`, 'dimmed');
+  const errorMessage = renderMessage(error, `${generatedId}error`, 'red.7');
+  const messageIds = [descriptionMessage.id, errorMessage.id].filter((id): id is string => Boolean(id));
+  const invalid = Boolean(error);
+  const wiring = useRef<Wiring | null>(null);
 
   useLayoutEffect(() => {
-    if (!control) return;
-    const element = Array.from(rootRef.current?.querySelectorAll('[id]') ?? []).find((node) => node.id === controlId);
-    setBound(Boolean(element && isLabelable(element)));
-    if (control.props.label) {
+    const root = rootRef.current;
+    if (!root) return;
+    const byId = control ? Array.from(root.querySelectorAll('[id]')).find((node) => node.id === controlId) : undefined;
+    let target = byId && isLabelable(byId) ? byId : null;
+    if (control) setBound(Boolean(target));
+    if (!target) {
+      const inputs = root.querySelectorAll('input:not([type="hidden"]), select, textarea');
+      target = inputs.length === 1 ? inputs[0] : null;
+    }
+    const consumerIds = control?.props['aria-describedby']?.split(/\s+/).filter(Boolean) ?? [];
+    const childInvalid = Boolean(control?.props.error) || String(control?.props['aria-invalid']) === 'true';
+    wiring.current = wireElement(
+      wiring.current,
+      target,
+      [...consumerIds, ...messageIds],
+      invalid || childInvalid,
+    );
+    if (control?.props.label) {
       gdsDevWarnOnce('FormField:double-label', 'FormField: the control also sets `label`. Pass the label to FormField only.');
     }
   });
 
   return (
-    <Stack ref={rootRef} gap="text-gap-tight" role={grouped ? 'group' : undefined} aria-labelledby={grouped ? labelId : undefined}>
+    <Stack ref={rootRef} gap="text-gap-tight" role={grouped ? 'group' : undefined} aria-labelledby={grouped ? labelId : undefined} aria-describedby={grouped ? joinIds(...messageIds) : undefined}>
       {typeof label === 'string' ? (
         grouped ? (
           <Text component="div" id={labelId} size="xs" fw={600} c="dimmed">
@@ -84,25 +155,15 @@ export function FormField({ label, description, error, children }: FormFieldProp
       ) : (
         <Box component="label" htmlFor={controlId}>{label}</Box>
       )}
-      {description
-        ? typeof description === 'string'
-          ? (
-            <Text size="xs" c="dimmed">
-              {description}
-            </Text>
-            )
-          : description
-        : null}
-      {control ? cloneElement(control, { id: controlId }) : children}
-      {error
-        ? typeof error === 'string'
-          ? (
-            <Text size="xs" c="red.7">
-              {error}
-            </Text>
-            )
-          : error
-        : null}
+      {descriptionMessage.element}
+      {control
+        ? cloneElement(control, {
+            id: controlId,
+            'aria-describedby': joinIds(control.props['aria-describedby'], ...messageIds),
+            'aria-invalid': invalid ? true : control.props['aria-invalid'],
+          })
+        : children}
+      {errorMessage.element}
     </Stack>
   );
 }

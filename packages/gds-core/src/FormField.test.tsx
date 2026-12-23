@@ -4,9 +4,11 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Anchor, MantineProvider, Slider, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import { findHtmlNestingViolations } from '../../../test-utils/html-validity';
+import axe from 'axe-core';
 import { renderWithGds } from '../../../test-utils/render';
 import { AuthShell } from './AuthShell';
 import { FormField } from './FormField';
+import { GdsSchemaForm } from './GdsSchemaForm.client';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -96,5 +98,113 @@ describe('FormField markup (#763)', () => {
     renderWithGds(<FormField label="Name"><TextInput label="Name" /></FormField>);
     renderWithGds(<FormField label="Name"><TextInput label="Name" /></FormField>);
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('FormField description and error wiring (#753)', () => {
+  const field = (error?: string) => (
+    <FormField label="Email" description="Work address" error={error}>
+      <TextInput />
+    </FormField>
+  );
+
+  it('describes the control and marks it invalid only while there is an error', () => {
+    const { rerender } = renderWithGds(field('Required'));
+    const input = screen.getByRole('textbox');
+    expect(input).toHaveAccessibleName('Email');
+    expect(input).toHaveAccessibleDescription('Work address Required');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    rerender(field());
+    expect(input).toHaveAccessibleDescription('Work address');
+    expect(input).toHaveAttribute('aria-invalid', 'false');
+
+    rerender(field('Required'));
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it.each([
+    ['a Mantine input', <TextInput key="m" aria-describedby="hint" />],
+    ['a native input', <input key="n" aria-describedby="hint" />],
+  ])('keeps a consumer aria-describedby on %s', (_name, control) => {
+    renderWithGds(
+      <>
+        <span id="hint">Hint</span>
+        <FormField label="Email" error="Required">{control}</FormField>
+      </>,
+    );
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Hint Required');
+  });
+
+  it('clears the invalid state of a native input', () => {
+    const view = (error?: string) => <FormField label="Name" error={error}><input /></FormField>;
+    const { rerender } = renderWithGds(view('Required'));
+    rerender(view());
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('uses the id of a description or error element', () => {
+    renderWithGds(
+      <FormField label="Name" description={<Text id="own-help">Help</Text>} error={<Text id="own-error">Bad</Text>}>
+        <input aria-describedby="own-help own-error" />
+      </FormField>,
+    );
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'own-help own-error');
+  });
+
+  it('describes a native control in server markup', () => {
+    const html = renderToString(
+      <MantineProvider>
+        <FormField label="Name" error="Required"><input /></FormField>
+      </MantineProvider>,
+    );
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('aria-describedby=');
+  });
+
+  it('describes the group and its only form control for a composite', () => {
+    renderWithGds(
+      <FormField label="Wallet" error="Required">
+        <Stack><Anchor href="#t">toggle</Anchor><Textarea aria-label="Address" /></Stack>
+      </FormField>,
+    );
+    expect(screen.getByRole('group', { name: 'Wallet' })).toHaveAccessibleDescription('Required');
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Required');
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('has no axe violations in the error state', async () => {
+    const { container } = renderWithGds(field('Required'));
+    const results = await axe.run(container, { rules: { region: { enabled: false }, 'color-contrast': { enabled: false } } });
+    expect(results.violations).toEqual([]);
+  });
+});
+
+describe('FormField in GdsSchemaForm', () => {
+  it('describes an invalid field with its error', async () => {
+    const { container } = renderWithGds(
+      <GdsSchemaForm
+        schema={{ id: 'f', fields: [{ name: 'name', label: 'Name', type: 'text', required: true, description: 'Public' }] }}
+        onSubmit={() => undefined}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    const input = screen.getByRole('textbox', { name: 'Name' });
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAttribute('aria-describedby', 'name-description name-error');
+    expect(input).toHaveAccessibleDescription('Public Name is required.');
+    expect(container.querySelectorAll('#name-error')).toHaveLength(1);
+  });
+
+  it('labels each repeated row control separately', () => {
+    renderWithGds(
+      <GdsSchemaForm
+        schema={{ id: 'f', fields: [{ name: 'people', label: 'People', type: 'repeatable', minRows: 2, fields: [{ name: 'who', label: 'Who', type: 'text' }] }] }}
+        onSubmit={() => undefined}
+      />,
+    );
+    const ids = screen.getAllByRole('textbox').map((input) => input.id);
+    expect(new Set(ids).size).toBe(2);
   });
 });
