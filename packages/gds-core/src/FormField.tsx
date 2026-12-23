@@ -59,7 +59,28 @@ function renderMessage(node: ReactNode, fallbackId: string, color: string) {
   return ownId ? { id: ownId, element: node } : { id: fallbackId, element: <div id={fallbackId}>{node}</div> };
 }
 
+/** `ids` are the description ids added here, not those the element already carried. */
 type Wiring = { element: Element; ids: string[]; invalidBefore?: string | null };
+
+function describedByWithout(element: Element, ids: string[]) {
+  return (element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((id) => id && !ids.includes(id));
+}
+
+function setDescribedBy(element: Element, ids: string[]) {
+  if (ids.length) element.setAttribute('aria-describedby', ids.join(' '));
+  else element.removeAttribute('aria-describedby');
+}
+
+function restoreInvalid(element: Element, before: string | null | undefined) {
+  if (before === undefined || element.getAttribute('aria-invalid') !== 'true') return;
+  if (before === null) element.removeAttribute('aria-invalid');
+  else element.setAttribute('aria-invalid', before);
+}
+
+function unwireElement({ element, ids, invalidBefore }: Wiring) {
+  setDescribedBy(element, describedByWithout(element, ids));
+  restoreInvalid(element, invalidBefore);
+}
 
 /**
  * Writes the description and invalid state onto the control's element. Mantine inputs compute both
@@ -67,25 +88,22 @@ type Wiring = { element: Element; ids: string[]; invalidBefore?: string | null }
  */
 function wireElement(previous: Wiring | null, element: Element | null, ids: string[], invalid: boolean): Wiring | null {
   const last = previous?.element === element ? previous : null;
+  if (previous && !last) unwireElement(previous);
   if (!element) return null;
 
-  const others = (element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((id) => !last?.ids.includes(id));
-  const describedBy = joinIds(others.join(' '), ids.join(' '));
-  if (describedBy) element.setAttribute('aria-describedby', describedBy);
-  else element.removeAttribute('aria-describedby');
+  const others = describedByWithout(element, last?.ids ?? []);
+  const added = Array.from(new Set(ids)).filter((id) => !others.includes(id));
+  setDescribedBy(element, [...others, ...added]);
 
   let invalidBefore = last?.invalidBefore;
-  if (invalid) {
-    if (element.getAttribute('aria-invalid') !== 'true') {
-      invalidBefore = element.getAttribute('aria-invalid');
-      element.setAttribute('aria-invalid', 'true');
-    }
-  } else if (invalidBefore !== undefined) {
-    if (invalidBefore === null) element.removeAttribute('aria-invalid');
-    else element.setAttribute('aria-invalid', invalidBefore);
+  if (!invalid) {
+    restoreInvalid(element, invalidBefore);
     invalidBefore = undefined;
+  } else if (element.getAttribute('aria-invalid') !== 'true') {
+    invalidBefore = element.getAttribute('aria-invalid');
+    element.setAttribute('aria-invalid', 'true');
   }
-  return { element, ids, invalidBefore };
+  return { element, ids: added, invalidBefore };
 }
 
 /**
@@ -115,6 +133,11 @@ export function FormField({ label, description, error, children }: FormFieldProp
   const messageIds = [descriptionMessage.id, errorMessage.id].filter((id): id is string => Boolean(id));
   const invalid = Boolean(error);
   const wiring = useRef<Wiring | null>(null);
+
+  useLayoutEffect(() => () => {
+    if (wiring.current) unwireElement(wiring.current);
+    wiring.current = null;
+  }, []);
 
   useLayoutEffect(() => {
     const root = rootRef.current;

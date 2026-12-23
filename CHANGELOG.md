@@ -42,7 +42,7 @@ All notable policy changes to the General Design System are recorded here.
 
 - **Form fields are linked, valid HTML and readable** (#751, #753, #763):
   - `FormField` no longer wraps its control in `<label>`. The label element holds only the label text and is bound by `htmlFor`/`id`; composite children, several children and controls without a labelable `id` become a `role="group"` named by the label. DOM structure changes; props do not. `FormField` is now a client component.
-  - `FormField` links description and error to the control with `aria-describedby` (keeping consumer ids) and sets `aria-invalid` while there is an error. `GdsSchemaForm` uses it, without duplicate error ids, and repeatable rows have unique control ids.
+  - `FormField` links description and error to the control with `aria-describedby` (keeping consumer ids) and sets `aria-invalid` while there is an error. `GdsSchemaForm` uses it, without duplicate error ids, and repeatable rows have unique control ids. Both attributes are removed from a control `FormField` stops describing; values the control already had stay.
   - `AuthShell` renders `description`, `helper` and `footer` in `div`s, so block content no longer produces `<p>` inside `<p>`.
   - `PeriodSelector`: the select is bound to the field label; badges and help text sit below the field, and the error shows under the select.
   - Error text meets WCAG AA in light and dark through the new `--gds-text-danger` role, which is also Mantine's error colour.

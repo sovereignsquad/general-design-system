@@ -208,3 +208,56 @@ describe('FormField in GdsSchemaForm', () => {
     expect(new Set(ids).size).toBe(2);
   });
 });
+
+describe('FormField unwires a control it no longer describes (#753)', () => {
+  const view = (first: string, second: string | null) => (
+    <FormField label="Wallet" error="Required">
+      <Stack>
+        <input aria-label="A" aria-describedby="hint" type={first} />
+        {second ? <input aria-label="B" type={second} /> : null}
+      </Stack>
+    </FormField>
+  );
+  const expectUntouched = (input: Element) => {
+    expect(input).toHaveAttribute('aria-describedby', 'hint');
+    expect(input).not.toHaveAttribute('aria-invalid');
+  };
+
+  it('when the group gains a second input', () => {
+    const { rerender } = renderWithGds(view('text', null));
+    const a = screen.getByRole('textbox', { name: 'A' });
+    expect(a).toHaveAttribute('aria-invalid', 'true');
+    rerender(view('text', 'text'));
+    expectUntouched(a);
+  });
+
+  it('when another input becomes the only one', () => {
+    const { container, rerender } = renderWithGds(view('text', 'hidden'));
+    const [a, b] = Array.from(container.querySelectorAll('input'));
+    rerender(view('hidden', 'text'));
+    expectUntouched(a);
+    expect(b).toHaveAttribute('aria-invalid', 'true');
+    expect(b.getAttribute('aria-describedby')).toBeTruthy();
+  });
+
+  it('when the field unmounts', () => {
+    const { unmount } = renderWithGds(view('text', null));
+    const a = screen.getByRole('textbox', { name: 'A' });
+    unmount();
+    expectUntouched(a);
+  });
+
+  it('keeps ids the input already carried', () => {
+    const tree = (two: boolean) => (
+      <FormField label="Wallet" error={<Text id="own-error">Bad</Text>}>
+        <Stack>
+          <input aria-label="A" aria-describedby="own-error" />
+          {two ? <input aria-label="B" /> : null}
+        </Stack>
+      </FormField>
+    );
+    const { rerender } = renderWithGds(tree(false));
+    rerender(tree(true));
+    expect(screen.getByRole('textbox', { name: 'A' })).toHaveAttribute('aria-describedby', 'own-error');
+  });
+});
