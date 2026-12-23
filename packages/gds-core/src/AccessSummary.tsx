@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Badge, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsTitle } from './GdsExampleScope.client';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Props for {@link AccessSummary}. */
 export interface AccessSummaryProps {
@@ -57,7 +58,7 @@ export function AccessSummary({ title, roles, scope, blocked = false, state, own
           </Text>
         ) : null}
         {recoveryHint ? (
-          <Text size="sm" c={resolvedState === 'allowed' ? 'dimmed' : 'red.7'}>
+          <Text size="sm" c={resolvedState === 'allowed' ? 'dimmed' : GDS_ERROR_TEXT_COLOR}>
             {recoveryHint}
           </Text>
         ) : null}

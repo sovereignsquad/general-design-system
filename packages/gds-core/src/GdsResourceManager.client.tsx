@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { Button, Group, Stack, Text } from '@mantine/core';
 import { GdsDataTable, createGdsTableAdapter, type GdsTableColumn } from './GdsDataTable.client';
 import { StateBlock } from './StateBlock';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** The governed set of CRUD/lifecycle actions a resource manager can run. */
 export type GdsResourceActionId = 'view' | 'create' | 'edit' | 'delete' | 'activate' | 'archive' | 'copy-preview';
@@ -339,7 +340,7 @@ export function GdsResourceManager<T extends GdsResourceRecord>({
         <Stack gap="text-gap-xtight">
           <Text fw={700}>{title}</Text>
           {description ? <Text size="sm" c="dimmed">{description}</Text> : null}
-          {manager.error ? <Text role="alert" size="sm" c="red.7">{manager.error}</Text> : null}
+          {manager.error ? <Text role="alert" size="sm" c={GDS_ERROR_TEXT_COLOR}>{manager.error}</Text> : null}
         </Stack>
         <Button onClick={() => { void manager.runAction('create', null, { title: 'Untitled resource' } as Partial<T>); }}>Create</Button>
       </Group>

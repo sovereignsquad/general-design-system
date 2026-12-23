@@ -56,6 +56,10 @@ No screen-reader testing has been recorded yet, so every row has status `not-tes
 
 Known limitations must stay visible in the registry. They are not allowed to hide behind vague “supported by browser defaults” wording.
 
+## Error Text Contrast
+
+Error text reads `--gds-text-danger` from `@sovereignsquad/gds-theme/styles.css`, which is also Mantine's error colour (`--mantine-color-error`). It is Mantine `red.9` in light and `red.2` in dark. `packages/gds-theme/src/error-text-contrast.test.ts` holds it at 4.5:1 or better on the canvas, page, surface, card, raised and sidebar roles and the preset canvas and surface colours, in every preset and in both colour schemes, and fails if component text uses a raw red step. Card gradients and tinted fills that a consumer adds are not measured. `--gds-state-danger` stays the colour for state fills and borders.
+
 ## Verification
 
 Run:
