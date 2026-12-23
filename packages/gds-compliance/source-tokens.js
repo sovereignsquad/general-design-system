@@ -10,10 +10,15 @@ const IDENTIFIER = /[A-Za-z_$\u0080-\uFFFF][\w$\u0080-\uFFFF]*/y;
 const NUMBER = /\d[\w.]*/y;
 const SINGLE_QUOTED = /'(?:\\[\s\S]|[^'\\\n])*'/y;
 const DOUBLE_QUOTED = /"(?:\\[\s\S]|[^"\\\n])*"/y;
-// JSX attribute values may span lines.
+// JSX attribute values may span lines and have no escapes.
 const SINGLE_QUOTED_ATTRIBUTE = /'[^']*'/y;
 const DOUBLE_QUOTED_ATTRIBUTE = /"[^"]*"/y;
 const REGEX_LITERAL = /\/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\/[a-z]*/y;
+// What may follow a JSX attribute value; the strict form overrides a JavaScript reading.
+const ATTRIBUTE_FOLLOWER = /(?=\s*\/?>|\s+[\w:-]+(?=[\s=/>])|\s*\{|\s*$)/y;
+const STRICT_ATTRIBUTE_FOLLOWER = /(?=\s*\/?>|\s+[\w:-]+=["'{])/y;
+const ENGLISH_CONTRACTION = /'(?:s|re|ve|ll|d|t|m)(?![\w'])/y;
+const KEYWORDS_BEFORE_STRING = new Set(['return', 'typeof', 'case', 'of', 'in', 'delete', 'void', 'throw', 'new', 'else', 'do', 'yield', 'await', 'from', 'import', 'default', 'instanceof', 'as', 'extends']);
 const KEYWORDS_BEFORE_REGEX = new Set(['return', 'typeof', 'case', 'of', 'in', 'delete', 'void', 'throw', 'new', 'else', 'do', 'yield', 'await']);
 const PUNCT_BEFORE_REGEX_ARROW = new Set(['(', ',', '=', ':', '[', '!', '&&', '||', '?', '{', ';']);
 
@@ -30,6 +35,28 @@ function startsRegex(previous, next) {
   // `/>` closes a JSX element unless an expression is expected.
   if (next === '>') return PUNCT_BEFORE_REGEX_ARROW.has(previous.value);
   return ![')', ']', '}', '<', '</'].includes(previous.value);
+}
+
+/** False for an apostrophe in JSX text such as `Don't` or `{name}'s`. */
+function opensString(source, index, previous) {
+  if (!previous) return true;
+  if (previous.end === index && (previous.type === 'num' || (previous.type === 'id' && !KEYWORDS_BEFORE_STRING.has(previous.value)))) return false;
+  const before = source[index - 1];
+  return !((before === '}' || before === '>') && sticky(ENGLISH_CONTRACTION, source, index));
+}
+
+/** The text of the quoted string at `index`, quotes included, or null. */
+function readQuoted(source, index, previous) {
+  const double = source[index] === '"';
+  const text = sticky(double ? DOUBLE_QUOTED : SINGLE_QUOTED, source, index);
+  if (previous?.value !== '=') return text;
+  const attribute = sticky(double ? DOUBLE_QUOTED_ATTRIBUTE : SINGLE_QUOTED_ATTRIBUTE, source, index);
+  if (!attribute) return text;
+  const follows = (pattern) => sticky(pattern, source, index + attribute.length) !== null;
+  if (!text) return follows(ATTRIBUTE_FOLLOWER) ? attribute : null;
+  // `separator="\"`: the backslash is literal in JSX, and an escape in JavaScript.
+  const escapesItsQuote = attribute.slice(1, -1).match(/\\*$/)[0].length % 2 === 1;
+  return escapesItsQuote && follows(STRICT_ATTRIBUTE_FOLLOWER) ? attribute : text;
 }
 
 export function tokenize(source) {
@@ -57,11 +84,7 @@ export function tokenize(source) {
       }
       const previous = tokens[tokens.length - 1];
       if (ch === '"' || ch === "'") {
-        const attribute = previous?.value === '=';
-        const pattern = ch === '"'
-          ? (attribute ? DOUBLE_QUOTED_ATTRIBUTE : DOUBLE_QUOTED)
-          : (attribute ? SINGLE_QUOTED_ATTRIBUTE : SINGLE_QUOTED);
-        const text = sticky(pattern, source, i);
+        const text = opensString(source, i, previous) ? readQuoted(source, i, previous) : null;
         if (text) {
           push('str', text.slice(1, -1), i, i + text.length);
           i += text.length;
