@@ -1,7 +1,7 @@
 
 
 /**
- * Activity pictogram family, patterned after the `GdsIcons` closed dictionary
+ * Pictogram families, patterned after the `GdsIcons` closed dictionary
  * in `icons.ts` but a deliberately separate mechanism: Tabler chrome icons and activity
  * pictograms are different families with different contracts (24×24 grid, contextual
  * treatments, scale-tuned stroke, and a token-only interaction-state contract).
@@ -66,6 +66,11 @@ export type GdsActivityPictogramKey =
   | 'soccer' | 'baseball' | 'basketball' | 'swimming' | 'tennis'
   | 'flag-football' | 'martial-arts' | 'camps' | 'lacrosse'
   | 'athletics' | 'hockey';
+
+/** The shipped neutral family keys (general subjects). */
+export type GdsNeutralPictogramKey =
+  | 'reading' | 'music' | 'art' | 'cooking' | 'photography' | 'gardening'
+  | 'workshops' | 'science' | 'languages' | 'theatre' | 'camps';
 
 /** Optical grid every pictogram drawing is authored on (24×24 SVG user units). Every shipped path assumes this exact viewBox. */
 export const GDS_PICTOGRAM_GRID = 24;
@@ -375,6 +380,119 @@ export function resolveGdsActivityPictogramLabel(
     case 'lacrosse': return t('gds.pictogram.lacrosse', 'Lacrosse');
     case 'athletics': return t('gds.pictogram.athletics', 'Athletics');
     case 'hockey': return t('gds.pictogram.hockey', 'Hockey');
+    default: return fallback;
+  }
+}
+
+/**
+ * The shipped neutral family: general subjects for products whose content is not sport. Every
+ * drawing is the path data of a `@tabler/icons-react` outline glyph (MIT), the glyph's
+ * sub-paths joined into one path. No `fallbackKey`: an unknown key renders the layout-stable
+ * empty slot.
+ */
+export const gdsNeutralPictograms: GdsPictogramFamily<GdsNeutralPictogramKey> = createGdsPictogramFamily({
+  id: 'gds-neutral',
+  pictograms: {
+    // @tabler/icons-react's IconBook (book), verbatim.
+    reading: {
+      key: 'reading',
+      label: 'Reading',
+      path: 'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6l0 13 M12 6l0 13 M21 6l0 13',
+    },
+    // @tabler/icons-react's IconMusic (music), verbatim.
+    music: {
+      key: 'music',
+      label: 'Music',
+      path: 'M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0 M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0 M9 17v-13h10v13 M9 8h10',
+    },
+    // @tabler/icons-react's IconPalette (palette), verbatim.
+    art: {
+      key: 'art',
+      label: 'Art',
+      path: 'M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25 M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+    },
+    // @tabler/icons-react's IconChefHat (chef-hat), verbatim.
+    cooking: {
+      key: 'cooking',
+      label: 'Cooking',
+      path: 'M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151 M6.161 17.009l11.839 -.009',
+    },
+    // @tabler/icons-react's IconCamera (camera), verbatim.
+    photography: {
+      key: 'photography',
+      label: 'Photography',
+      path: 'M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2 M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0',
+    },
+    // @tabler/icons-react's IconPlant2 (plant-2), verbatim.
+    gardening: {
+      key: 'gardening',
+      label: 'Gardening',
+      path: 'M2 9a10 10 0 1 0 20 0 M12 19a10 10 0 0 1 10 -10 M2 9a10 10 0 0 1 10 10 M12 4a9.7 9.7 0 0 1 2.99 7.5 M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5',
+    },
+    // @tabler/icons-react's IconTools (tools), verbatim.
+    workshops: {
+      key: 'workshops',
+      label: 'Workshops',
+      path: 'M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4 M14.5 5.5l4 4 M12 8l-5 -5l-4 4l5 5 M7 8l-1.5 1.5 M16 12l5 5l-4 4l-5 -5 M16 17l-1.5 1.5',
+    },
+    // @tabler/icons-react's IconFlask (flask), verbatim.
+    science: {
+      key: 'science',
+      label: 'Science',
+      path: 'M9 3l6 0 M10 9l4 0 M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6',
+    },
+    // @tabler/icons-react's IconLanguage (language), verbatim.
+    languages: {
+      key: 'languages',
+      label: 'Languages',
+      path: 'M9 6.371c0 4.418 -2.239 6.629 -5 6.629 M4 6.371h7 M5 9c0 2.144 2.252 3.908 6 4 M12 20l4 -9l4 9 M19.1 18h-6.2 M6.694 3l.793 .582',
+    },
+    // @tabler/icons-react's IconMasksTheater (masks-theater), verbatim.
+    theatre: {
+      key: 'theatre',
+      label: 'Theatre',
+      path: 'M13.192 9h6.616a2 2 0 0 1 1.992 2.183l-.567 6.182a4 4 0 0 1 -3.983 3.635h-1.5a4 4 0 0 1 -3.983 -3.635l-.567 -6.182a2 2 0 0 1 1.992 -2.183 M15 13h.01 M18 13h.01 M15 16.5c1 .667 2 .667 3 0 M8.632 15.982a4.037 4.037 0 0 1 -.382 .018h-1.5a4 4 0 0 1 -3.983 -3.635l-.567 -6.182a2 2 0 0 1 1.992 -2.183h6.616a2 2 0 0 1 2 2 M6 8h.01 M9 8h.01 M6 12c.764 -.51 1.528 -.63 2.291 -.36',
+    },
+    // @tabler/icons-react's IconTent (tent), verbatim.
+    camps: {
+      key: 'camps',
+      label: 'Camps',
+      path: 'M11 14l4 6h6l-9 -16l-9 16h6l4 -6',
+    },
+  },
+});
+
+/** Returns every canonical key in the shipped neutral family, in declaration order. */
+export function getGdsNeutralPictogramKeys(): GdsNeutralPictogramKey[] {
+  return Object.keys(gdsNeutralPictograms.pictograms) as GdsNeutralPictogramKey[];
+}
+
+/** Type guard: whether a string is a canonical {@link gdsNeutralPictograms} key. */
+export function isGdsNeutralPictogramKey(value: string): value is GdsNeutralPictogramKey {
+  return Object.hasOwn(gdsNeutralPictograms.pictograms, value);
+}
+
+/**
+ * Resolves the localized default label for a shipped neutral pictogram key. Same contract as
+ * {@link resolveGdsActivityPictogramLabel}: a key outside the family returns `fallback`.
+ */
+export function resolveGdsNeutralPictogramLabel(
+  key: string,
+  t: (id: string, defaultMessage: string) => string,
+  fallback: string = key,
+): string {
+  switch (key as GdsNeutralPictogramKey) {
+    case 'reading': return t('gds.pictogram.reading', 'Reading');
+    case 'music': return t('gds.pictogram.music', 'Music');
+    case 'art': return t('gds.pictogram.art', 'Art');
+    case 'cooking': return t('gds.pictogram.cooking', 'Cooking');
+    case 'photography': return t('gds.pictogram.photography', 'Photography');
+    case 'gardening': return t('gds.pictogram.gardening', 'Gardening');
+    case 'workshops': return t('gds.pictogram.workshops', 'Workshops');
+    case 'science': return t('gds.pictogram.science', 'Science');
+    case 'languages': return t('gds.pictogram.languages', 'Languages');
+    case 'theatre': return t('gds.pictogram.theatre', 'Theatre');
+    case 'camps': return t('gds.pictogram.camps', 'Camps');
     default: return fallback;
   }
 }
