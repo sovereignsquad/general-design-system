@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Person avatar with photo and initials fallback (#1155)
+
+- `GdsGeneratedAvatar` takes `src`: a photo cropped to the circle, with the initials mark while it is absent, loading or failed to load.
+- `size` also takes `'xs'` to `'xl'`, which follow the control-height tokens. Numbers, CSS lengths and the `'2.5em'` default are unchanged.
 ### Keyboard scrolling in pull to refresh (#1176)
 
 - A `GdsPullToRefresh` list bounded by `maxBodyHeight` is focusable and named, so it can be scrolled with the keyboard. `bodyLabel` sets the name.

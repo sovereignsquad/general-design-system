@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import {
   gdsGeneratedPaletteCssRefs,
@@ -11,10 +11,21 @@ import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
 import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
 
 /**
- * Deterministic identity mark: gradient (theme palette) + initials, seeded rotation so
- * same-initial people still differ. role="img" named by the person's name; initials are
- * aria-hidden.
+ * Person avatar: a photo when `src` loads, otherwise gradient (theme palette) + initials,
+ * seeded rotation so same-initial people still differ. role="img" named by the person's
+ * name; photo and initials are hidden from assistive tech.
  */
+
+/** The set avatar sizes; each follows the theme's control height of the same step. */
+export type GdsAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+const SET_SIZES: Record<GdsAvatarSize, string> = {
+  xs: 'var(--gds-control-height-xs)',
+  sm: 'var(--gds-control-height-sm)',
+  md: 'var(--gds-control-height-md)',
+  lg: 'var(--gds-control-height-lg)',
+  xl: 'var(--gds-control-height-xl)',
+};
 
 /** Props for {@link GdsGeneratedAvatar}. */
 export interface GdsGeneratedAvatarProps {
@@ -25,8 +36,16 @@ export interface GdsGeneratedAvatarProps {
    * when display names can change while the person does not, so their mark stays put.
    */
   seed?: string;
-  /** Rendered size (width = height). Defaults to `'2.5em'` — the control scale's neighbourhood. */
-  size?: number | string;
+  /**
+   * Photo of the person, cropped to the circle. The initials mark shows while it is absent,
+   * loading, or failed to load.
+   */
+  src?: string;
+  /**
+   * Rendered size (width = height): a set size (`'xs'`-`'xl'`), a number in pixels, or a CSS
+   * length. Defaults to `'2.5em'`.
+   */
+  size?: GdsAvatarSize | number | string;
   /** Defaults to `'theme'` — the mark follows the active theme like every generated surface. */
   paletteSource?: GdsGeneratedPaletteSource;
   /** Required when `paletteSource` is `'category'`. */
@@ -40,19 +59,24 @@ export interface GdsGeneratedAvatarProps {
 }
 
 /**
- * Deterministic, theme-aware identity mark — see the module docs for why initials and why no
- * photos. Same `seed`, same mark, every render.
+ * Person avatar with a deterministic, theme-aware initials fallback. Same `seed`, same mark,
+ * every render.
  *
  * @example
  * ```tsx
  * <GdsGeneratedAvatar name="Ada Lovelace" />
  * <GdsGeneratedAvatar name="Ada Lovelace" seed="user-42" size={64} />
+ * <GdsGeneratedAvatar name="Ada Lovelace" src={user.photoUrl} size="lg" />
  * ```
  */
 export function GdsGeneratedAvatar({
-  name, seed, size = '2.5em', paletteSource, category, shade, colors, className, style,
+  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, className, style,
 }: GdsGeneratedAvatarProps) {
   const gradientId = useId();
+  // Keyed by URL, so a new `src` is tried again.
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const photo = src && src !== failedSrc ? src : undefined;
+  const dimension = typeof size === 'string' && Object.hasOwn(SET_SIZES, size) ? SET_SIZES[size as GdsAvatarSize] : size;
   const palette = useMemo(
     () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors }),
     [paletteSource, category, shade, colors],
@@ -71,7 +95,7 @@ export function GdsGeneratedAvatar({
       role="img"
       aria-label={name}
       className={className}
-      style={{ display: 'inline-block', width: size, height: size, borderRadius: '50%', overflow: 'hidden', ...style }}
+      style={{ display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: '50%', overflow: 'hidden', ...style }}
     >
       <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
         <defs>
@@ -96,6 +120,20 @@ export function GdsGeneratedAvatar({
           </text>
         ) : null}
       </svg>
+      {photo ? (
+        <img
+          key={photo}
+          // An image that failed before hydration never fires onError. A zero width alone does
+          // not prove failure (an SVG may have no intrinsic size), so decode() decides.
+          ref={(node) => {
+            if (node?.complete && node.naturalWidth === 0) node.decode?.().catch(() => setFailedSrc(photo));
+          }}
+          src={photo}
+          alt=""
+          onError={() => setFailedSrc(photo)}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      ) : null}
     </span>
   );
 }

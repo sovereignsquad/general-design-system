@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { fireEvent } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsGeneratedAvatar } from './GdsGeneratedAvatar';
 import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
@@ -36,6 +37,45 @@ describe('GdsGeneratedAvatar (#565)', () => {
     const stop = (c: HTMLElement) => (c.querySelector('linearGradient stop') as SVGElement).getAttribute('stop-color');
     expect(stop(a1.container)).toBe(stop(b.container));
     expect(stop(a1.container)).toContain('var(');
+  });
+});
+
+describe('GdsGeneratedAvatar photo and set sizes (#1155)', () => {
+  const avatar = (c: HTMLElement) => c.querySelector('[data-gds-generated-avatar]') as HTMLElement;
+
+  it('lays the photo over the initials and names the avatar once', () => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" src="/ada.jpg" />);
+    const img = container.querySelector('img') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('/ada.jpg');
+    expect(img.getAttribute('alt')).toBe('');
+    expect(avatar(container).getAttribute('aria-label')).toBe('Ada Lovelace');
+    expect(avatar(container).textContent).toBe('AL');
+  });
+
+  it('falls back to the initials when the photo fails, and tries a new src again', () => {
+    const { container, rerender } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" src="/missing.jpg" />);
+    fireEvent.error(container.querySelector('img') as HTMLImageElement);
+    expect(container.querySelector('img')).toBeNull();
+    expect(avatar(container).textContent).toBe('AL');
+    expect(avatar(container).getAttribute('role')).toBe('img');
+    rerender(<GdsGeneratedAvatar name="Ada Lovelace" src="/ada.jpg" />);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/ada.jpg');
+  });
+
+  it('renders no image element without a src', () => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" src="" />);
+    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('maps set sizes to control-height tokens and passes other sizes through', () => {
+    for (const size of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
+      const { container, unmount } = renderWithGds(<GdsGeneratedAvatar name="Ada" size={size} />);
+      expect(avatar(container).style.width).toBe(`var(--gds-control-height-${size})`);
+      expect(avatar(container).style.height).toBe(`var(--gds-control-height-${size})`);
+      unmount();
+    }
+    const custom = renderWithGds(<GdsGeneratedAvatar name="Ada" size={56} />);
+    expect(avatar(custom.container).style.width).toBe('56px');
   });
 });
 

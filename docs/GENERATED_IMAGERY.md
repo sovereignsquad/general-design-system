@@ -2,7 +2,7 @@
 
 Status: Active SSOT
 Version: 7.4.1
-Last updated: 2026-12-13
+Last updated: 2026-12-24
 
 A turnkey, theme-managed generated-imagery system (epic #503):
 deterministic, zero-network SVG+HTML card thumbnails and hero backdrops
@@ -25,6 +25,25 @@ produces the same result, on the server and the client alike.
 | `gdsGeneratedPaletteCssRefs` / `resolveGdsGeneratedPaletteHex` | The shared palette resolver both components (and any headless renderer) draw from | A new color system — it resolves the *existing* theme-token and curated-accent systems |
 | `gdsSeededRandom` | The shared deterministic PRNG both components use for placement | `Math.random()` — never used anywhere in this system, on purpose (SSR/hydration correctness) |
 | `GdsLogoFallback` / `buildGdsLogoFallbackSvg` | The stand-in for a missing or unloadable logo: a solid shape with the first letter of the name, as a component and as a string | A stored logo, a photo, a gradient; it is drawn where the logo would be and the record stays without one |
+
+## Person avatar
+
+`GdsGeneratedAvatar` is a circle named by the person (`role="img"`, `aria-label={name}`).
+
+```tsx
+<GdsGeneratedAvatar name={user.name} seed={user.id} src={user.photoUrl} size="md" />
+```
+
+| Prop | Behaviour |
+|---|---|
+| `src` | Photo, cropped to the circle. The initials mark shows while it is absent, loading, or failed to load; a new URL is tried again |
+| `size` | `'xs'` to `'xl'` follow `--gds-control-height-*`; a number or CSS length is used as given. Default `'2.5em'` |
+| `name` | Required. Accessible name and source of the initials |
+| `seed` | Stable identity for the gradient angle; defaults to `name` |
+
+The photo is loaded from the URL you supply; GDS calls no avatar service. The avatar is not
+focusable. Inside a link or button, the control takes its name from the avatar, so add no second
+label for the same person.
 
 ## Use cases
 
