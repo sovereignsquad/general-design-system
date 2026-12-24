@@ -79,6 +79,6 @@ describe('text-role bindings without a preset (#768)', () => {
 
 describe('foreground on the primary fill (#770)', () => {
   it('labels a checked checkbox with the filled-primary foreground', () => {
-    expect(stylesCss).toMatch(/Checkbox-input:checked[^{]*\+ \.mantine-Checkbox-icon \{\s*color: var\(--gds-action-fill-fg, var\(--mantine-color-white\)\);/);
+    expect(stylesCss).toMatch(/Checkbox-input:checked[^{]*\+ \.mantine-Checkbox-icon[^{]*\{\s*color: var\(--gds-action-fill-fg, var\(--mantine-color-white\)\);/);
   });
 });

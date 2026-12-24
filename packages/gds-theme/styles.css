@@ -1232,7 +1232,7 @@ html[data-gds-theme-preset] .mantine-Checkbox-input:checked:where(:not([data-gds
   border-color: var(--gds-vibe-primary);
 }
 
-html[data-gds-theme-preset] .mantine-Checkbox-input:checked:where(:not([data-gds-fixed-tone])) + .mantine-Checkbox-icon {
+html[data-gds-theme-preset] .mantine-Checkbox-input:checked:where(:not([data-gds-fixed-tone])) + .mantine-Checkbox-icon:where(:not([data-gds-fixed-tone])) {
   color: var(--gds-action-fill-fg, var(--mantine-color-white));
 }
 
