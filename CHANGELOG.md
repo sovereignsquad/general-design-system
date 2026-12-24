@@ -4,6 +4,24 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Server Components can import from the `/client` entries (#757)
+
+- A Server Component can import from `gds-core`, `gds-admin`, `gds-theme` and umbrella `/client` entries directly. Consumer `'use client'` re-export files are no longer needed.
+- `DataTable` (gds-admin) declares `'use client'`; rendering it from a Server Component failed the Next.js build.
+- Components that render in Server Components use Mantine's flat exports (`TableTr`, `GridCol`, `MenuItem` and so on). `AdminDataTable`, `AdminPageHeader`, `EditorScaffold`, `EditorialHero`, `MediaCard`, `ProductCard`, `PublicBrandFooter`, `GdsMeter` and others failed there with an undefined element type.
+- `verify:server-entry-boundaries` also follows the `/client` entries and fails on a property read from a Mantine module.
+- `check-export-contract` fails when a built module loses its `'use client'` directive, or when an entry file or shared chunk carries one, in either quote style.
+- `verify:next-server-components` builds a page that imports from every `/client` and `/server` entry, and fails on a `next build` warning.
+
+### Umbrella stylesheet exports (#758)
+
+- `@sovereignsquad/gds` exports `./styles.css` and `./dates.css`, each an `@import` of the `gds-theme` sheet, so an umbrella-only install works under pnpm's isolated linker.
+- `gds` and `gds-theme` declare `"sideEffects": ["*.css"]`; `gds-theme` declares `@mantine/dates` as an optional peer.
+- Install docs, templates and the reference site import the umbrella stylesheet on umbrella install paths; split-package installs keep the `gds-theme` import.
+- New gate `verify:umbrella-stylesheets` installs the packed umbrella alone with pnpm and npm and checks Vite and Next.js production builds.
+- `verify-install-bootstrap-docs` fails when an umbrella install path imports the `gds-theme` stylesheet.
+- The published-consumer smoke resolves both stylesheets from an umbrella-only pnpm install.
+
 ### gds-compliance scan scope (#780)
 
 - The scan skips nested repositories, worktrees and submodules, Python virtualenvs, `site-packages`, `__pycache__` and git-ignored untracked files. Tracked files are always scanned.
