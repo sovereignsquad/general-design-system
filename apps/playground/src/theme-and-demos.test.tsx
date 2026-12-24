@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { TokensPage } from './info-pages';
 import {
@@ -10,12 +10,21 @@ import {
   VocabularyPage,
 } from './showcase-pages';
 
+// jsdom resolves labels by walking the document once per labelable element, so label and role
+// queries for the Theme Lab controls are scoped to their section.
+function themeLab() {
+  const section = screen.getByText('Theme Lab').closest<HTMLElement>('[data-gds-section-panel]');
+  if (!section) throw new Error('Theme Lab section not found');
+  return within(section);
+}
+
 describe('playground theme explorer and live proofs hub', () => {
   it('lets visitors switch theme presets and compare a second shipped lane', () => {
     renderWithGds(<TokensPage />);
 
-    const presetSelect = screen.getByLabelText('Preset');
-    const schemeSelect = screen.getByLabelText('Preview color scheme');
+    const lab = themeLab();
+    const presetSelect = lab.getByLabelText('Preset');
+    const schemeSelect = lab.getByLabelText('Preview color scheme');
 
     fireEvent.change(presetSelect, { target: { value: 'brand' } });
     fireEvent.change(schemeSelect, { target: { value: 'dark' } });
@@ -24,24 +33,25 @@ describe('playground theme explorer and live proofs hub', () => {
     expect(screen.getAllByText('createPublicBrandTheme(...)').length).toBeGreaterThan(0);
     expect(screen.getAllByText((_, node) => node?.textContent?.includes('Color scheme: dark') ?? false).length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByLabelText('Compare against a second shipped preset'));
-    fireEvent.change(screen.getByLabelText('Comparison preset'), { target: { value: 'flat-surface' } });
+    fireEvent.click(lab.getByLabelText('Compare against a second shipped preset'));
+    fireEvent.change(lab.getByLabelText('Comparison preset'), { target: { value: 'flat-surface' } });
 
     expect(screen.getByText('Comparison Preview Surface')).toBeTruthy();
-    expect((screen.getByLabelText('Comparison preset') as HTMLSelectElement).value).toBe('flat-surface');
+    expect((lab.getByLabelText('Comparison preset') as HTMLSelectElement).value).toBe('flat-surface');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Reset theme lab' }));
+    fireEvent.click(lab.getByRole('button', { name: 'Reset theme lab' }));
 
-    expect((screen.getByLabelText('Preset') as HTMLSelectElement).value).toBe('default');
+    expect((lab.getByLabelText('Preset') as HTMLSelectElement).value).toBe('default');
   });
 
   it('keeps brand controls disabled unless brand lane is selected', () => {
     renderWithGds(<TokensPage />);
 
-    const presetSelect = screen.getByLabelText('Preset');
-    const primaryColorSelect = screen.getByLabelText('Brand primary color');
-    const flatSurfacesCheckbox = screen.getByLabelText('Use flat surfaces');
-    const editorialCheckbox = screen.getByLabelText('Use editorial serif headings');
+    const lab = themeLab();
+    const presetSelect = lab.getByLabelText('Preset');
+    const primaryColorSelect = lab.getByLabelText('Brand primary color');
+    const flatSurfacesCheckbox = lab.getByLabelText('Use flat surfaces');
+    const editorialCheckbox = lab.getByLabelText('Use editorial serif headings');
 
     expect((primaryColorSelect as HTMLSelectElement).disabled).toBe(true);
     expect((flatSurfacesCheckbox as HTMLInputElement).disabled).toBe(true);
@@ -76,21 +86,22 @@ describe('playground theme explorer and live proofs hub', () => {
   it('keeps every shipped lane in the requested preview color scheme', () => {
     renderWithGds(<TokensPage />);
 
-    fireEvent.change(screen.getByLabelText('Preset'), { target: { value: 'dark-public' } });
-    fireEvent.change(screen.getByLabelText('Preview color scheme'), { target: { value: 'light' } });
+    const lab = themeLab();
+    fireEvent.change(lab.getByLabelText('Preset'), { target: { value: 'dark-public' } });
+    fireEvent.change(lab.getByLabelText('Preview color scheme'), { target: { value: 'light' } });
 
     expect(screen.getAllByText((_, node) => node?.textContent?.includes('Color scheme: light') ?? false).length).toBeGreaterThan(0);
     expect(screen.queryByText(/always previews in dark mode/i)).toBeNull();
 
-    fireEvent.change(screen.getByLabelText('Preset'), { target: { value: 'neon-night' } });
+    fireEvent.change(lab.getByLabelText('Preset'), { target: { value: 'neon-night' } });
 
     expect(screen.getAllByText((_, node) => node?.textContent?.includes('Color scheme: light') ?? false).length).toBeGreaterThan(0);
     expect(screen.queryByText(/dark-forward preset always renders in dark mode/i)).toBeNull();
 
-    fireEvent.change(screen.getByLabelText('Preset'), { target: { value: 'cosmic' } });
+    fireEvent.change(lab.getByLabelText('Preset'), { target: { value: 'cosmic' } });
 
     expect(screen.getAllByText((_, node) => node?.textContent?.includes('Color scheme: light') ?? false).length).toBeGreaterThan(0);
-    expect((screen.getByLabelText('Preset') as HTMLSelectElement).value).toBe('cosmic');
+    expect((lab.getByLabelText('Preset') as HTMLSelectElement).value).toBe('cosmic');
   });
 
   it('frames the live proofs section as the official runtime showcase', () => {

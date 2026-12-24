@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Theme preset tests query the Theme Lab section (#1138)
+
+- The `TokensPage` tests look up Theme Lab controls within their section. jsdom walks the whole document once per labelable element for a page-wide label query, which took about 3 of the 8 seconds of the preset comparison test. Assertions and timeouts are unchanged.
+
 ### Brand themes by role (#756)
 
 - `createBrandTheme({ roles })` takes a brand's colours by role (`primary`, `page` and `text` required), each a colour, a 10-step ramp or a `{ light, dark }` pair, with `primaryShade`, `axes` and fonts. It returns the full `--gds-*` set and a `contrast` report; `strict: true` throws on any finding.
