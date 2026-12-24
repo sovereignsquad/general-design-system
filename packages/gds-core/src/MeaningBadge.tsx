@@ -41,8 +41,8 @@ const meaningTokens: Record<MeaningVariant, MeaningTokens> = {
     fg: 'var(--gds-brand-accent-fg, var(--gds-text-on-inverse, var(--mantine-color-white)))',
   },
   validation: {
-    bg: 'var(--gds-badge-solid-success, var(--gds-state-success, var(--mantine-color-teal-6)))',
-    fg: 'var(--gds-badge-solid-success-fg, var(--gds-text-on-inverse, var(--mantine-color-white)))',
+    bg: 'var(--gds-badge-validation, var(--gds-badge-solid-success, var(--gds-state-success, var(--mantine-color-teal-6))))',
+    fg: 'var(--gds-badge-validation-fg, var(--gds-badge-solid-success-fg, var(--gds-text-on-inverse, var(--mantine-color-white))))',
   },
   info: {
     bg: 'var(--gds-bg-info-tag, #f1ece4)',

@@ -167,9 +167,9 @@ describe('no-accent-as-background against real monorepo source (issue #647)', ()
     const findings = lintFiles(sourceFiles, {
       accentBackgroundVariables: ACCENT_BACKGROUND_VARIABLES,
       // --gds-brand-accent: CTA button fill (SemanticButton) and active-tab/badge fills
-      // (BottomTabBar, FitScoreChip). --gds-state-success: a Badge success-variant fill
-      // (MeaningBadge), reached via a var() fallback chain.
-      allowedAccentBackgrounds: ['--gds-brand-accent', '--gds-state-success'],
+      // (BottomTabBar, FitScoreChip). --gds-badge-validation and its --gds-state-success
+      // fallback: the MeaningBadge validation fill.
+      allowedAccentBackgrounds: ['--gds-brand-accent', '--gds-badge-validation', '--gds-state-success'],
     });
     expect(findings).toEqual([]);
   }, 30000);

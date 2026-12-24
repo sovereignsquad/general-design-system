@@ -55,7 +55,7 @@ export default [
     accentBackgroundVariables: ACCENT_BACKGROUND_VARIABLES,
     // Reviewed exceptions: small, scarce, high-signal fills (a CTA button, a badge,
     // an active-tab indicator) are the intended use of an accent token, not a violation.
-    allowedAccentBackgrounds: ['--gds-brand-accent', '--gds-state-success'],
+    allowedAccentBackgrounds: ['--gds-brand-accent', '--gds-badge-validation', '--gds-state-success'],
   }),
 ];
 ```

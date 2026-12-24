@@ -1,7 +1,7 @@
 {
-  "declared": 655,
-  "referenced": 375,
-  "extensionPoints": 140,
+  "declared": 657,
+  "referenced": 377,
+  "extensionPoints": 139,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -661,13 +661,6 @@
       "token": "--gds-badge-urgencyBg",
       "classification": "extension-point",
       "reason": "Same shape as --gds-badge-info: emitCssVariables maps badge.urgencyBg to --gds-brand-accent-tint, referenced by 3 files. The value renders; this spelling does not.",
-      "reviewBy": "2027-02-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-badge-validation",
-      "classification": "extension-point",
-      "reason": "No alias and no consumer. A member of the published BrandSemanticRole union returned by createBrandTheme(), so removal is a breaking change requiring a deprecation cycle (issue 586 §6). Re-examined 2026-11-13: class-usa, gold-athlete and createBrandTheme author values for it, but MeaningBadge validation paints from --gds-badge-solid-success, so those values never render. Wire-or-deprecate decision is issue 964.",
       "reviewBy": "2027-02-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
