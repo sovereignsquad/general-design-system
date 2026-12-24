@@ -205,3 +205,23 @@ describe('heading table in docs/ACCESSIBILITY_PER_COMPONENT.md', () => {
     expect(document.body.querySelector('h1 p, h2 p, h3 p, h4 p, h5 p, h6 p')).toBeNull();
   });
 });
+
+describe('title size by level', () => {
+  const size = (ui: ReactElement) => {
+    const { container, unmount } = renderWithGds(ui);
+    const heading = container.querySelector('h1, h2, h3, h4, h5, h6') as HTMLElement;
+    const value = /--mantine-(h\d)-font-size/.exec(heading.getAttribute('style') ?? '')?.[1];
+    unmount();
+    return value;
+  };
+
+  it('draws AuthShell at h2 size for levels 1 and 2, and at its own level below that', () => {
+    const shell = (order?: 1 | 2 | 4) => size(<core.AuthShell title="Title" titleOrder={order}>{body}</core.AuthShell>);
+    expect([shell(), shell(2), shell(4)]).toEqual(['h2', 'h2', 'h4']);
+  });
+
+  it('draws EmptyState at the size of its level', () => {
+    const state = (order?: 2 | 4) => size(<core.EmptyState title="Title" titleOrder={order} />);
+    expect([state(), state(2), state(4)]).toEqual(['h3', 'h2', 'h4']);
+  });
+});

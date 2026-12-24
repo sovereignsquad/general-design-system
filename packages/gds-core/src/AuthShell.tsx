@@ -7,11 +7,11 @@ import { GdsTitle } from './GdsExampleScope.client';
 
 /** Props for {@link AuthShell}. */
 export interface AuthShellProps {
-  /** Card heading, rendered at `titleOrder` (an `h1` by default) in `h2` size. Name the flow here; the intent badge is not a sufficient cue on its own. */
+  /** Card heading, rendered at `titleOrder` (an `h1` by default), in `h2` size at levels 1 and 2. Name the flow here; the intent badge is not a sufficient cue on its own. */
   title: string;
   /**
    * Heading level of the title; defaults to 1, so a route that is only the shell has its `h1`.
-   * Set it when the shell sits under an existing `h1`. The visual size does not change.
+   * Set it when the shell sits under an existing `h1`. From level 3 the title takes that level's size.
    */
   titleOrder?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Supporting copy under the title. Rendered in a `div`, so block content such as `Text` is allowed. */
@@ -157,7 +157,7 @@ export function AuthShell({
                     {intent.replace('-', ' ')}
                   </Badge>
                 </Group>
-                <GdsTitle order={titleOrder} size="h2">{title}</GdsTitle>
+                <GdsTitle order={titleOrder} size={titleOrder > 2 ? `h${titleOrder}` : 'h2'}>{title}</GdsTitle>
                 {description ? (
                   <Text component="div" c="dimmed" size="sm">
                     {description}
