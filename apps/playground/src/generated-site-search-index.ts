@@ -1506,10 +1506,10 @@ export const siteSearchIndex: GdsSearchItem[] = [
   },
   {
     "id": "pattern:activity-pictograms",
-    "title": "Activity Pictograms",
+    "title": "Pictograms",
     "href": "/foundations#entry-activity-pictograms",
     "group": "Patterns",
-    "description": "The governed activity pictogram family — 11 line-based, non-figurative equipment marks, four contextual treatments (list/detail/hero/pin), three scales, and a token-only interaction-state contract, walked live from getGdsActivityPictogramKeys()/gdsActivityPictograms so the drawing, every number, and the source guidelines' usage rules are never retyped.",
+    "description": "A neutral pictogram family for general subjects: line icons for four contexts (list, detail, hero, pin), three sizes, and interaction states that only use color tokens.",
     "keywords": [
       "Pictograms"
     ]
@@ -3285,7 +3285,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "GdsPictogramSystemReference",
     "href": "/foundations#entry-activity-pictograms",
     "group": "Components",
-    "description": "Activity Pictograms · Pictograms",
+    "description": "Pictograms · Pictograms",
     "keywords": []
   },
   {

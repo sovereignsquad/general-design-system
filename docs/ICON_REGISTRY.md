@@ -206,3 +206,18 @@ npm run verify:release
 ```
 
 The core tests cover aliases, metadata, categories, decorative/informative accessibility behavior, fallback recovery, and tone tokens.
+
+## Pictogram families
+
+Pictograms are a separate dictionary from `GdsIcons`: one path per drawing on a 24×24 grid, rendered by `GdsPictogram`. A drawing is always the path data of a published icon-library glyph: Tabler first, then the wider Iconify catalogue, never hand-drawn.
+
+| Family | Subjects | Keys |
+| --- | --- | --- |
+| `gdsActivityPictograms` (default) | Sport | `soccer`, `baseball`, `basketball`, `swimming`, `tennis`, `flag-football`, `martial-arts`, `camps`, `lacrosse`, `athletics`, `hockey` |
+| `gdsNeutralPictograms` | General | `reading`, `music`, `art`, `cooking`, `photography`, `gardening`, `workshops`, `science`, `languages`, `theatre`, `camps` |
+
+```tsx
+<GdsPictogram family={gdsNeutralPictograms} pictogram="reading" label="Reading club" />
+```
+
+A product with other subjects builds its own family with `createGdsPictogramFamily`.
