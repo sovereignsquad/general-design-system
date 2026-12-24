@@ -10,11 +10,22 @@ export function parseDelivers(message) {
   return [...new Set(numbers)].filter((number) => number > 0);
 }
 
-/** The newest successful push run before `current`, or null. */
-export function previousSuccess(runs, current) {
-  return runs
+export const CLOSE_WORKFLOW = 'close-delivered-issues.yml';
+
+/** The `run-name` of a closing run ends with the commit it processed. */
+export const processedShas = (closeRuns) => new Set(
+  closeRuns.filter((run) => run.conclusion === 'success').map((run) => run.display_title?.split(' ').at(-1)),
+);
+
+/**
+ * The newest successful push run before `current` whose issues were closed without failure, so a
+ * failed closing is read again. Without one, the oldest earlier success; null without either.
+ */
+export function baseRun(runs, current, processed) {
+  const earlier = runs
     .filter((run) => run.conclusion === 'success' && run.event === 'push' && run.run_number < current.run_number)
-    .reduce((best, run) => (best && best.run_number > run.run_number ? best : run), null);
+    .sort((a, b) => b.run_number - a.run_number);
+  return earlier.find((run) => processed.has(run.head_sha)) ?? earlier.at(-1) ?? null;
 }
 
 /** Maps each delivered issue to the newest commit naming it. `commits` is oldest first. */
@@ -58,14 +69,23 @@ export async function closeDelivered({ request, run, dryRun = false }) {
   const { workflow_runs: runs } = await request(
     `/actions/workflows/${run.workflow_id}/runs?branch=main&event=push&status=success&per_page=100`,
   );
-  const base = previousSuccess(runs, run)?.head_sha ?? null;
+  const closeRuns = await request(`/actions/workflows/${CLOSE_WORKFLOW}/runs?status=success&per_page=100`)
+    .catch((error) => {
+      if (error.status === 404) return { workflow_runs: [] };
+      throw error;
+    });
+  const base = baseRun(runs, run, processedShas(closeRuns.workflow_runs))?.head_sha ?? null;
   const deliveries = selectDeliveries(await commitsSince(request, base, run.head_sha));
   const closed = [];
   const skipped = [];
   const failures = [];
   for (const [number, sha] of deliveries) {
     try {
-      const issue = await request(`/issues/${number}`);
+      const issue = await request(`/issues/${number}`).catch((error) => {
+        if (error.status === 404 || error.status === 410) return null;
+        throw error;
+      });
+      if (!issue) { skipped.push({ number, reason: 'not-found' }); continue; }
       const comments = issue.pull_request || issue.state === 'closed'
         ? []
         : await allPages(request, `/issues/${number}/comments`);
@@ -77,14 +97,14 @@ export async function closeDelivered({ request, run, dryRun = false }) {
           await request(`/issues/${number}/comments`, { method: 'POST', body: { body } });
         }
         for (const label of issue.labels.map((entry) => entry.name).filter((name) => name.startsWith('status:'))) {
-          await request(`/issues/${number}/labels/${encodeURIComponent(label)}`, { method: 'DELETE' });
+          await request(`/issues/${number}/labels/${encodeURIComponent(label)}`, { method: 'DELETE' })
+            .catch((error) => { if (error.status !== 404) throw error; });
         }
         await request(`/issues/${number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
       }
       closed.push(number);
     } catch (error) {
-      if (error.status === 404 || error.status === 410) skipped.push({ number, reason: 'not-found' });
-      else failures.push(`#${number}: ${error.message}`);
+      failures.push(`#${number}: ${error.message}`);
     }
   }
   return { base, closed, skipped, failures };

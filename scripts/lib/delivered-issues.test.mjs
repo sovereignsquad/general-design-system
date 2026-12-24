@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { closeDelivered, marker, parseDelivers, planAction, previousSuccess, selectDeliveries } from './delivered-issues.mjs';
+import { baseRun, closeDelivered, marker, parseDelivers, planAction, processedShas, selectDeliveries } from './delivered-issues.mjs';
 
 const commit = (sha, message) => ({ sha, commit: { message } });
 const run = (run_number, head_sha, conclusion = 'success', event = 'push') => ({ run_number, head_sha, conclusion, event });
@@ -27,11 +27,19 @@ describe('parseDelivers', () => {
   });
 });
 
-describe('previousSuccess', () => {
-  it('takes the newest successful push run before the current one', () => {
-    const runs = [run(9, 'later'), run(7, 'failed', 'failure'), run(6, 'pr', 'success', 'pull_request'), run(3, 'old'), run(5, 'base')];
-    expect(previousSuccess(runs, run(8, 'head')).head_sha).toBe('base');
-    expect(previousSuccess(runs, run(1, 'first'))).toBeNull();
+const closing = (sha, conclusion = 'success') => ({ conclusion, display_title: `Delivered issues for ${sha}` });
+
+describe('baseRun', () => {
+  const runs = [run(9, 'later'), run(7, 'failed', 'failure'), run(6, 'pr', 'success', 'pull_request'), run(3, 'old'), run(5, 'unclosed')];
+
+  it('takes the newest earlier success whose issues were closed', () => {
+    const processed = processedShas([closing('old'), closing('unclosed', 'failure')]);
+    expect(baseRun(runs, run(8, 'head'), processed).head_sha).toBe('old');
+  });
+
+  it('takes the oldest earlier success when none was processed', () => {
+    expect(baseRun(runs, run(8, 'head'), new Set()).head_sha).toBe('old');
+    expect(baseRun(runs, run(1, 'first'), new Set())).toBeNull();
   });
 });
 
@@ -65,11 +73,13 @@ describe('closeDelivered', () => {
     };
     return { request, writes };
   }
+  const closeRuns = '/actions/workflows/close-delivered-issues.yml/runs';
   const current = { ...run(8, 'head'), workflow_id: 4, html_url: 'https://example.test/run/8' };
 
   it('closes issues delivered since the last success, including a failed commit', async () => {
     const { request, writes } = api({
       '/actions/workflows/4/runs': { workflow_runs: [current, run(7, 'red', 'failure'), run(6, 'base')] },
+      [closeRuns]: { workflow_runs: [closing('base')] },
       '/compare/base...head': { commits: [commit('red', 'Delivers #1'), commit('head', 'Delivers #2, #99\nRefs #3')] },
       '/issues/1': { state: 'open', labels: [{ name: 'status: in review' }, { name: 'area: docs' }] },
       '/issues/1/comments': [],
@@ -98,5 +108,23 @@ describe('closeDelivered', () => {
     });
     expect((await closeDelivered({ request, run: current, dryRun: true })).closed).toEqual([1]);
     expect(writes).toEqual([]);
+  });
+
+  it('reads a delivery again after its write failed, although a later push succeeded', async () => {
+    const issue = { state: 'open', labels: [] };
+    const routes = {
+      '/actions/workflows/4/runs': { workflow_runs: [current, run(7, 'b'), run(6, 'a')] },
+      [closeRuns]: { workflow_runs: [closing('a'), closing('b', 'failure')] },
+      '/compare/a...head': { commits: [commit('b', 'Delivers #42'), commit('head', 'Refs #3')] },
+      '/issues/42': issue,
+      '/issues/42/comments': [],
+    };
+    const failing = api(routes);
+    const unavailable = async (path, options) => {
+      if (options?.method === 'POST') throw Object.assign(new Error('unavailable'), { status: 503 });
+      return failing.request(path, options);
+    };
+    expect((await closeDelivered({ request: unavailable, run: current })).failures).toEqual(['#42: unavailable']);
+    expect((await closeDelivered({ request: api(routes).request, run: current })).closed).toEqual([42]);
   });
 });
