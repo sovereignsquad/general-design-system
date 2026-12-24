@@ -46,7 +46,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:commit-authors': "fails when a commit reachable from HEAD has an AI tool as author or committer, or carries AI attribution in its message",
   'verify:budgets': "fails when a measured value in `audit/*.json` is worse than its budget in `audit/budgets.json`, or better while the budget was not lowered",
   'verify:registry-drift': "fails when `audit/registry.json` differs from the registry derived from the codebase",
-  'verify:obligation-coverage': "fails when a registry atom gains a gap in the obligations of its kind",
+  'verify:obligation-coverage': "fails when the gaps in registry atom obligations differ from their budget",
   'verify:release-notes': "fails when the reference site release notes differ from `CHANGELOG.md`",
   'verify:pattern-usage': "fails when the usage code shown under a pattern demo differs from the demo source",
   'verify:site-claims': "fails when an absolute claim on the reference site has no registered evidence",
