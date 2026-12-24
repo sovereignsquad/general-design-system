@@ -793,6 +793,7 @@ function ResourceManagerDemo() {
         ...record,
         status: record.active ? 'Active' : 'Archived',
         statusTone: record.active ? 'success' : 'neutral',
+        statusWrapper: 'badge',
       }))}
       actions={[
         {
