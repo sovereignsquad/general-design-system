@@ -15,10 +15,17 @@ const SKIP_DESCRIPTIONS = {
 
 export const describeSkip = (reason) => SKIP_DESCRIPTIONS[reason];
 
-function directorySkipReason(name, absolutePath) {
+/** Skip reason a directory's name alone decides, or null. */
+export function skippedNameReason(name) {
   if (DEFAULT_IGNORED_DIRECTORIES.includes(name)) return 'default-directory';
   if (name === 'site-packages') return 'python-packages';
   if (name === '__pycache__') return 'python-cache';
+  return null;
+}
+
+function directorySkipReason(name, absolutePath) {
+  const named = skippedNameReason(name);
+  if (named) return named;
   const entries = readdirSync(absolutePath);
   if (entries.includes('.git')) return 'nested-repository';
   if (entries.includes('pyvenv.cfg')) return 'python-virtualenv';
@@ -78,40 +85,22 @@ export function walkRepository(root) {
 }
 
 /**
- * Files the walk skipped under `directory` or anywhere below it, as `{ path, reason }`.
- * Used to explain a manifest entry that matches no walked file.
+ * Why the walk skipped `path` itself or a directory above it, or null. Reads only what `path`
+ * names, and nothing outside `root`.
  */
-export function findSkippedFiles(root, directory, ignored) {
-  const found = [];
-  const visit = (parent, inherited) => {
-    let entries;
+export function findSkipReason(root, path, ignored) {
+  const segments = path.split('/').filter((segment) => segment && segment !== '.');
+  if (segments.includes('..')) return null;
+  for (let index = 0; index < segments.length; index += 1) {
+    const prefix = segments.slice(0, index + 1).join('/');
+    if (ignored.has(prefix)) return 'git-ignore';
     try {
-      entries = readdirSync(join(root, parent), { withFileTypes: true });
+      if (!statSync(join(root, prefix)).isDirectory()) return null;
+      const reason = directorySkipReason(segments[index], join(root, prefix));
+      if (reason) return reason;
     } catch {
-      return;
-    }
-    for (const entry of entries) {
-      const path = parent ? `${parent}/${entry.name}` : entry.name;
-      const reason = inherited
-        ?? (ignored.has(path) ? 'git-ignore' : null);
-      if (entry.isDirectory()) {
-        visit(path, reason ?? directorySkipReason(entry.name, join(root, path)));
-      } else if (reason) {
-        found.push({ path, reason });
-      }
-    }
-  };
-
-  let inherited = null;
-  const segments = directory.split('/').filter(Boolean);
-  for (let index = 0; index < segments.length && !inherited; index += 1) {
-    const path = segments.slice(0, index + 1).join('/');
-    try {
-      inherited = ignored.has(path) ? 'git-ignore' : directorySkipReason(segments[index], join(root, path));
-    } catch {
-      return found;
+      return null;
     }
   }
-  visit(segments.join('/'), inherited);
-  return found;
+  return null;
 }
