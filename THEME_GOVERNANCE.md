@@ -15,7 +15,8 @@ This document defines the approved adopter-facing theme lanes for products that 
   - `gdsFlatSurfaceTheme`
   - `gdsEditorialPublicTheme`
   - `createPublicBrandTheme(...)`
-- `createBrandTheme(...)` is not a separate lane: its `mantineTheme` is composed with `createPublicBrandTheme(...)`. Use it when a product also needs the brand's `--gds-*` role map; see [Choosing a brand factory](#choosing-a-brand-factory).
+  - `createBrandTheme({ roles })`, for a brand with its own colours
+- The other `createBrandTheme(...)` forms are not separate lanes: their `mantineTheme` is composed with `createPublicBrandTheme(...)`. The five-colour form is deprecated. See [Choosing a brand factory](#choosing-a-brand-factory).
 - Products may not fork the shared theme into a permanent parallel token system.
 - Public and operator accent surfaces must resolve from shared semantic contracts such as `AccentPanel`, not product-local `light-dark(...)` patches or raw `*.0` shade assumptions.
 - `extendGdsTheme(...)` is no longer a canonical adopter path. It remains temporarily exported only for bounded internal/runtime composition inside GDS-controlled implementation.
@@ -40,23 +41,15 @@ Two factories build a branded theme. Both results descend from `gdsTheme`.
 
 | | `createPublicBrandTheme(options)` | `createBrandTheme(...)` |
 | --- | --- | --- |
-| Inputs | `editorialSerif`, `flatSurfaces`, `canvas` (the page colour), and `overrides` (a Mantine theme override, merged last) | Generic form: `brandColors` (five hex colours, by role below), `fonts { display, body }`, `flatSurfaces`, `overrides`, `designRuleProfile`. Named forms `'harbor'` and `'ochre'` take optional ramp and font overrides. |
-| Returns | A Mantine theme | `{ mantineTheme, cssVariables, tokenGraph, designRuleProfile }`. `mantineTheme` is built with `createPublicBrandTheme` and carries `cssVariables` as `other.gdsCssVariables`. |
+| Inputs | `editorialSerif`, `flatSurfaces`, `canvas` (the page colour), and `overrides` (a Mantine theme override, merged last) | Role form: `roles`, `primaryShade`, `archetype`, `axes`, `fonts`, `flatSurfaces`, `overrides`, `designRuleProfile`, `strict`. Named forms `'harbor'` and `'ochre'` take optional ramp and font overrides. |
+| Returns | A Mantine theme | `{ mantineTheme, cssVariables, tokenGraph, designRuleProfile }`, plus `contrast` in the role form. `mantineTheme` is built with `createPublicBrandTheme` and carries `cssVariables` as `other.gdsCssVariables`. |
 | `--gds-*` role values | None without `canvas`: the page keeps the default role layer ([`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md)). With `canvas`, the text and page roles ([Page colour](docs/SEMANTIC_ROLE_TOKENS.md#a-page-colour-outside-the-roles)). | The full semantic map, light and `-dark`, applied by `GdsProvider` through [`theme.other.gdsCssVariables`](#themeothergdscssvariables). |
 | Contrast validation | None, except that `canvas` text roles are derived to 4.5:1 and the call throws when that is impossible | Throws `GdsBrandThemeError` on the pairs in [`createBrandTheme` contrast scope](#createbrandtheme-contrast-scope). Every other pair is the consumer's to measure. |
 | Fonts | Mantine `fontFamily`/`headings` overrides, or `applyGdsFontLane(theme, lane)` | `fonts` families are written into `fontFamily` and `headings.fontFamily` without a lane check, and nothing loads them. See [Font lanes](#font-lanes-must-cover-every-supported-language). |
 
-Each generic-form input sets the roles below (`deriveBrandSemanticTokens` in `packages/gds-theme/src/brand-tokens.ts`). Use this table for the mapping: choose each input by the role it sets, never by its name.
+The role form takes `primary`, `page` and `text`, and optionally `accent`, `success`, `warning`, `danger`, `info`, `neutral`, `surface` and `textSecondary`. Each is one colour, a 10-step ramp painted at `primaryShade`, or a `{ light, dark }` pair; see [Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
 
-| Input | Role | Sets |
-| --- | --- | --- |
-| `navy` | Primary brand colour and inverse surface | `--gds-bg-inverse`; light `--gds-brand-primary`, `--gds-text-body`, `--gds-text-primary`, `--gds-state-info` |
-| `terracotta` | Scarce accent reserved for price, star ratings, attention badges and the light focus ring; never the primary action fill | `--gds-brand-accent` and `--gds-brand-accent-action` in both schemes; light `--gds-accent`, `--gds-price`, `--gds-star`, `--gds-badge-attention`, `--gds-focus-ring` |
-| `sage` | Success and support: positive state colours | `--gds-state-success`; light `--gds-support`, `--gds-badge-validation` |
-| `cream` | Page background | `--gds-text-on-inverse`; light `--gds-bg-page`, `--gds-bg-canvas`; dark `--gds-brand-primary`, `--gds-text-body`, `--gds-text-primary` |
-| `slate` | Secondary text and inactive labels | light `--gds-text-secondary`, `--gds-text-meta` |
-
-Values the generic form does not derive from its inputs (read `createBrandTheme` in `packages/gds-theme/src/brand-tokens.ts` for the values): `deriveBrandSemanticTokens` sets the card and surface backgrounds, the card border, the pressed primary, the warning and danger states, the info and urgency badge backgrounds, the disabled-control pair, and most dark-scheme values (including the dark page and surfaces) to literals. The Mantine `brand` ramp mixes the inputs with literal steps, and with Mantine's default `primaryShade` the light-scheme filled primary is one of those literal steps, so the filled CTA colour does not follow the inputs. The heading stack is `fonts.display` followed by a Georgia serif fallback.
+The deprecated five-colour form, `createBrandTheme({ brandColors, fonts })`, maps onto it: `navy` to `primary` and `text`, `terracotta` to `accent`, `sage` to `success`, `cream` to `page` and `slate` to `textSecondary`. In the dark scheme `primary` is `cream`.
 
 ### What `GdsProvider` does with `theme`
 
@@ -85,12 +78,9 @@ The channel that puts brand `--gds-*` role values on the page.
 
 `createBrandTheme` throws `GdsBrandThemeError` when a pair it checks falls below its minimum. The checked pairs are `assertContrast` in `packages/gds-theme/src/brand-tokens.ts`, plus one filled-button label check in each named overload. This list is written from that source, not generated from it; the source is authoritative.
 
-- Every overload checks primary and secondary text on the page, primary text on the surface, on-inverse text on the inverse surface, and the derived on-support label on `support`. Only the `support` pair is checked in the dark scheme.
-- `'harbor'` also checks white on its action colour; `'ochre'` checks white on its primary.
-- No overload checks the accent roles that are used for text (`--gds-brand-accent`, `--gds-accent`, `--gds-price`, `--gds-star`) or the focus ring (`--gds-focus-ring`) against the page, or `--gds-badge-attention` against anything.
-- The generic overload does not check the filled primary that its `mantineTheme` paints against that button's label.
-
-A theme that passes `createBrandTheme` is therefore not validated for its CTA, accent text or focus ring. [`docs/CONTRAST_CHECKER.md`, Checking a brand theme](docs/CONTRAST_CHECKER.md#checking-a-brand-theme) scores those pairs; use it for the CTA, accent-text and focus-ring pairs of every brand theme.
+- The role and five-colour forms check `text` and `textSecondary` on the page and surface in both schemes, and throw on a miss. They report the filled button's label on `primary` (4.5:1) and `accent` on the page (3:1) on `contrast`, and throw on those only under `strict: true`. The five-colour form does not return the report.
+- `'harbor'` and `'ochre'` check primary and secondary text on the page, primary text on the surface, on-inverse text, the on-support label, and white on the action colour (`harbor`) or primary (`ochre`).
+- No form checks the focus ring or `info`, `success`, `warning` and `danger` against the page. [`docs/CONTRAST_CHECKER.md`, Checking a brand theme](docs/CONTRAST_CHECKER.md#checking-a-brand-theme) scores further pairs.
 
 ## White-label and tenant theming
 

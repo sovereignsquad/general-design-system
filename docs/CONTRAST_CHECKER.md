@@ -141,8 +141,8 @@ unparseable input, which would crash a render over a caller-supplied color.
 
 `createBrandTheme` validates a fixed set of pairs
 ([`THEME_GOVERNANCE.md`, `createBrandTheme` contrast scope](../THEME_GOVERNANCE.md#createbrandtheme-contrast-scope)).
-It does not validate the filled CTA against its label, the accent roles used as text, or the
-focus ring, and no GDS gate scores a consumer's own theme. Score those pairs in a test or build
+Its role form reports the filled CTA label and the accent on the page; it does not validate the
+focus ring or the state colours, and no GDS gate scores a consumer's own theme. Score those pairs in a test or build
 script:
 
 ```ts

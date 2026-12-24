@@ -265,6 +265,17 @@ Every React root needs two separate steps. `GdsProvider` does not perform the fi
 
 > **Which path:** `@sovereignsquad/gds/styles.css` for an umbrella install, `@sovereignsquad/gds-theme/styles.css` for a [split-package install](#2-canonical-install-commands) (the same holds for `dates.css`). The umbrella sheets only `@import` the `gds-theme` ones, so the rules are identical: import exactly one of the two.
 
+A product with its own colours builds the theme once and passes it to the provider:
+
+```ts
+import { createBrandTheme } from '@sovereignsquad/gds-theme/server';
+
+const { mantineTheme, contrast } = createBrandTheme({ roles: { primary: '#0f766e', page: '#f7f5ef', text: '#171717' } });
+// <GdsProvider theme={mantineTheme}>; `contrast.findings` lists any pair below its minimum.
+```
+
+The roles are listed in [`docs/SEMANTIC_ROLE_TOKENS.md`, Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
+
 #### pnpm
 
 pnpm's isolated linker does not expose a package's own dependencies to the app, so an umbrella-only app cannot resolve any `@sovereignsquad/gds-theme/...` path. Import `@sovereignsquad/gds/styles.css`. With the default `autoInstallPeers`, `pnpm add @sovereignsquad/gds react react-dom` installs the other peers; with it off, list them as in [Peer dependencies](#peer-dependencies). Releases up to `7.4.1` export no umbrella stylesheet: on those, add `@sovereignsquad/gds-theme` as a direct dependency at the umbrella's version and import its sheet.
