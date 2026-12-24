@@ -42,7 +42,7 @@ function resolveActiveId(items: PublicNavItem[], activeId?: string): string | un
  * Fixed, mobile-only (`data-gds-viewport-gated="sm"`) bottom tab navigation rendered from
  * `PublicNavItem[]`. Theme-tokened and safe-area aware, with an optional raised
  * accent center action. An item with a `count` shows a `GdsCountBadge` on its icon, and the
- * count is part of the tab's accessible name. A `renderItem` item draws its own count. Throws if given more than `maxItems` (capped at
+ * count is part of the tab's accessible name; a change is not announced on its own. A `renderItem` item draws its own count. Throws if given more than `maxItems` (capped at
  * {@link BOTTOM_TAB_MAX_ITEMS}); renders nothing when there are no items.
  */
 export function BottomTabBar({
@@ -123,7 +123,8 @@ export function BottomTabBar({
                 top: 'calc(-1 * var(--gds-space-xs))',
                 insetInlineStart: '50%',
                 marginInlineStart: 'var(--gds-space-xs)',
-                whiteSpace: 'nowrap',
+                // Without it the box shrinks to the space left of the tab and clips the number.
+                width: 'max-content',
               }}
             >
               <GdsCountBadge
@@ -131,6 +132,7 @@ export function BottomTabBar({
                 cap={item.countCap}
                 label={item.countLabel ?? t('gds.bottomTabBar.countLabel', "new")}
                 size="sm"
+                live={false}
               />
             </Box>
           );

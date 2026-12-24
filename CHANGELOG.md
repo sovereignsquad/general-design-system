@@ -9,6 +9,8 @@ All notable policy changes to the General Design System are recorded here.
 - `PublicNavItem` takes `count`, `countLabel` and `countCap`. `BottomTabBar` shows them as a `GdsCountBadge` on the tab icon: capped at 99 by default, hidden at zero, and read after the tab label.
 - `countLabel` defaults to the translated message `gds.bottomTabBar.countLabel`.
 - `renderItem` output and items without a `count` are unchanged.
+- `GdsCountBadge` takes `live` (default `true`); `false` drops its `role="status"`, which browsers leave out of the name of a surrounding link or button.
+- A numeric `GdsCountBadge` is never narrower than its text; `99+` could be cut to `9..`.
 
 ### Reference site content gate and generic pictograms in the proofs (#984)
 

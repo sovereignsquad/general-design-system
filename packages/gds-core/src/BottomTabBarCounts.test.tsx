@@ -26,14 +26,17 @@ describe('BottomTabBar counts (#1156)', () => {
     expect(screen.getByRole('button', { name: /^Add\s*9\+ new$/ })).toBeTruthy();
   });
 
-  it('hides the badge at zero and keeps the live region for the next change', () => {
+  it('hides the badge and its text at zero', () => {
     const { rerender } = renderWithGds(<BottomTabBar items={[{ id: 'a', label: 'Inbox', count: 0 }]} />);
     expect(pills()).toEqual([]);
-    const region = screen.getByRole('status');
-    expect(region.textContent).toBe('');
+    expect(screen.getByRole('button', { name: 'Inbox' })).toBeTruthy();
     rerender(<BottomTabBar items={[{ id: 'a', label: 'Inbox', count: 1 }]} />);
-    expect(screen.getByRole('status')).toBe(region);
-    expect(region.textContent).toBe('1 new');
+    expect(screen.getByRole('button', { name: /^Inbox\s*1 new$/ })).toBeTruthy();
+  });
+
+  it('keeps the count outside a status region, which a control name would not include', () => {
+    renderWithGds(<BottomTabBar items={items} />);
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('adds nothing to items without a count or to renderItem output', () => {
@@ -42,6 +45,6 @@ describe('BottomTabBar counts (#1156)', () => {
     unmount();
     const custom = renderWithGds(<BottomTabBar items={items} renderItem={(item) => <span>{item.label}</span>} />);
     expect(custom.container.querySelector('[data-gds-tab-count]')).toBeNull();
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByText(/unread messages/)).toBeNull();
   });
 });
