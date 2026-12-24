@@ -175,9 +175,9 @@ Keep every row grounded in shipped behavior — an interaction listed here must 
 
 ## Heading levels
 
-Every route has one `h1`, from `PageHeader`, `PageTitle` or a page-level component in this table, or from `AuthShell` at its default. `AppShell` provides none. A heading marks a section: a statistic is shown with `MetricCard` or `GdsStatFigure`, which add no heading unless `labelOrder` is set.
+Every route has one `h1`, from `PageHeader`, `PageTitle` or a page-level component in this table, or from `AuthShell` at its default. `AppShell` provides none. A heading marks a section: a statistic is shown with `MetricCard`, `ProgressCard` or `GdsStatFigure`, which add no heading unless `labelOrder` is set.
 
-The table lists each component that writes a heading, the elements it renders with default props, and the prop that changes the level. Components built from these (for example `AsyncSurface`, `ReferenceSection`, the `hero` block of `renderGdsLayout`) emit the headings of what they compose. Inside `GdsExampleScope`, `GdsTitle` based headings render one level lower. `heading-outline.test.tsx` renders every row and fails when it disagrees with the components or when a source file that writes a heading is missing.
+The table lists each public component whose own source file writes its heading, directly or through a component declared there, the elements it renders with default props, and the prop that changes the level. Components built from these (for example `AsyncSurface`, `ReferenceSection`, the `hero` block of `renderGdsLayout`) emit the headings of what they compose. Inside `GdsExampleScope`, `GdsTitle` based headings render one level lower. `heading-outline.test.tsx` renders every row and fails when it disagrees with the components or when such an export or source file is missing.
 
 | Component | Source | Element | Level prop | Notes |
 |---|---|---|---|---|
@@ -200,7 +200,7 @@ The table lists each component that writes a heading, the elements it renders wi
 | `SectionPanel` | `gds-core/src/SectionPanel.tsx` | `h3` | `titleOrder` | 2 to 6 |
 | `MetricCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `GdsStatFigure` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
-| `ProgressCard` | `gds-core/src/ProgressCard.tsx` | `h3` | `-` | The heading is the `value` |
+| `ProgressCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `AccentPanel` | `gds-core/src/AccentPanel.tsx` | `h4` | `-` |  |
 | `AccessSummary` | `gds-core/src/AccessSummary.tsx` | `h4` | `-` |  |
 | `AdminModal` | `gds-admin/src/AdminOverlays.tsx` | `h3` | `-` | String `title` |
@@ -261,4 +261,8 @@ The table lists each component that writes a heading, the elements it renders wi
 | `ReferenceLinkGrid` | `gds-core/src/ReferenceLinkGrid.tsx` | `h4` | `-` |  |
 | `ReferenceThemeExplorer` | `gds-core/src/ReferenceThemeExplorer.tsx` | `h3, h4` | `-` |  |
 | `ReportingSection` | `gds-core/src/ReportingSection.tsx` | `h3` | `-` |  |
+| `KanbanColumn` | `gds-core/src/KanbanBoard.client.tsx` | `h4` | `-` | Column title |
+| `CommandRegistryProvider` | `gds-core/src/CommandPalette.client.tsx` | `h2` | `-` | Palette dialog title when open |
+| `MissingDataPrompt` | `gds-core/src/StateBlock.tsx` | `h4` | `titleOrder` | `h3` when not `compact` |
+| `AdminResourceManager` | `gds-admin/src/AdminResourceManager.tsx` | `h3` | `-` | Toolbar and state titles |
 | `StatsSection` | `gds-core/src/StatsSection.tsx` | `h3` | `-` |  |

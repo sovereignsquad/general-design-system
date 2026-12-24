@@ -3149,7 +3149,10 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <GdsStack gap="sm">
           <MetricCard label="Coverage" value="100%" description="Live catalog coverage." trend={{ tone: 'positive', label: '+2%' }} />
           <ProgressCard label="Adoption" value="18 apps" progress={86} progressLabel="Connected teams" />
-          <GdsStatFigure label="Coverage" value="100%" />
+          <GdsStatFigure label="Coverage" value="100%" size="h1" />
+          <GdsStatFigure label="Coverage" value="100%" size="h2" />
+          <GdsStatFigure label="Coverage" value="100%" size="h3" />
+          <GdsStatFigure label="Coverage" value="100%" size="h4" />
           <GdsStack gap="xs">
             <MetadataText>Fit score — a static measurement, role=&quot;meter&quot; not role=&quot;progressbar&quot;</MetadataText>
             <GdsMeter value={72} label="Fit score" />

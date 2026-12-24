@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Text, Title } from '@mantine/core';
+import { useId } from 'react';
+import { Box, Card, Stack, Text, Title } from '@mantine/core';
 import { useGdsHeadingOrder } from './GdsExampleScope.client';
 import type { GdsStatFigureProps, GdsStatFigureTone } from './GdsStatFigure.client';
 
@@ -55,5 +56,17 @@ export function GdsStatFigureContent({
         </Text>
       )}
     </>
+  );
+}
+
+/** One item of the `stats` layout block: a card that is a group named by its label. */
+export function GdsStatBlockCard({ label, value }: { label: string; value: string }) {
+  const labelId = useId();
+  return (
+    <Card withBorder role="group" aria-labelledby={labelId}>
+      <Stack gap="text-gap-xtight">
+        <GdsStatFigureContent labelId={labelId} label={label} value={value} size="h4" appearance="block" />
+      </Stack>
+    </Card>
   );
 }

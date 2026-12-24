@@ -8,6 +8,7 @@ import { GdsExampleScope } from './GdsExampleScope.client';
 import { GdsStatFigure } from './GdsStatFigure.client';
 import { renderGdsLayout } from './LayoutBlocks';
 import { MetricCard } from './MetricCard';
+import { ProgressCard } from './ProgressCard';
 
 const flowInPhrasing = 'h1 p, h2 p, h3 p, h4 p, h5 p, h6 p, p p, p div';
 const block = <Text size="sm">0xabc</Text>;
@@ -98,5 +99,37 @@ describe('LayoutBlocks stats', () => {
     renderWithGds(<>{renderGdsLayout({ version: '1', blocks: [{ id: 's', type: 'stats', props: { items: [{ label: 'Orders', value: '12' }] } }] })}</>);
     expect(screen.queryByRole('heading')).toBeNull();
     expect(screen.getByRole('group', { name: 'Orders' })).toHaveTextContent('12');
+  });
+});
+
+describe('LayoutBlocks stat label ids', () => {
+  const layout = (value: string) => renderGdsLayout({
+    version: '1',
+    blocks: [{ id: 'landing stats', type: 'stats', props: { items: [{ label: 'Orders', value }, { label: 'Refunds', value: `${value}0` }] } }],
+  });
+
+  it('are unique across layouts and hold for block ids with spaces', () => {
+    const { container } = renderWithGds(<>{layout('1')}{layout('2')}</>);
+    const groups = screen.getAllByRole('group');
+    const ids = groups.map((group) => group.getAttribute('aria-labelledby') ?? '');
+    expect(new Set(ids).size).toBe(4);
+    for (const id of ids) expect(id).not.toMatch(/\s/);
+    expect(screen.getAllByRole('group', { name: 'Orders' })).toHaveLength(2);
+    expect(container.querySelectorAll('[id]').length).toBe(new Set([...container.querySelectorAll('[id]')].map((node) => node.id)).size);
+  });
+});
+
+describe('ProgressCard heading outline', () => {
+  it('is a group named by its label, with no heading', () => {
+    const { container } = renderWithGds(<ProgressCard label="Adoption" value={block} progress={60} />);
+    expect(screen.getByRole('group', { name: 'Adoption' })).toHaveTextContent('0xabc');
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(container.querySelector(flowInPhrasing)).toBeNull();
+  });
+
+  it('makes the label, not the value, the heading at labelOrder', () => {
+    renderWithGds(<ProgressCard label="Adoption" value="18 apps" progress={60} labelOrder={3} />);
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(/^Adoption$/);
+    expect(screen.getAllByRole('heading')).toHaveLength(1);
   });
 });

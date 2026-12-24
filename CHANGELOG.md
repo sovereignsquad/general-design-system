@@ -14,6 +14,7 @@ All notable policy changes to the General Design System are recorded here.
 - Default change: the `AuthShell` title is an `h1` (was `h2`) at the same size. Set `titleOrder={2}` when the shell sits under an existing `h1`.
 - Default change: the `AppShell` logo is no longer a heading.
 - Default change: `stats` layout block values are no longer headings.
+- Default change: the `ProgressCard` value is no longer a heading; it is text at the same size in the body font. The card is a group named by its label, and the new `labelOrder` renders the label as a heading.
 - `MetricCard` renders its value in a `div`, so block content is valid, and the card is a group named by its label. New `labelOrder` renders the label as a heading.
 - `EmptyState` takes `titleOrder` (default 3).
 - New `GdsStatFigure`: a label and value with no heading, with `size`, `tone` and `labelOrder`.

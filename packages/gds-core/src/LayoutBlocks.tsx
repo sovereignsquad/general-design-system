@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { Alert, Card, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Alert, SimpleGrid, Stack, Text } from '@mantine/core';
 import { ActionBar } from './ActionBar';
 import { DataToolbar } from './DataToolbar';
 import { GdsChart } from './GdsChart';
-import { GdsStatFigureContent } from './GdsStatFigureContent.client';
+import { GdsStatBlockCard } from './GdsStatFigureContent.client';
 import { ListingCard } from './ListingCard';
 import { SectionPanel } from './SectionPanel';
 import { SimpleDataTable } from './SimpleDataTable';
@@ -207,16 +207,9 @@ function renderStatsBlock(block: LayoutBlock) {
 
   return (
     <SimpleGrid cols={{ base: 1, md: 3 }}>
-      {items.map((item, index) => {
-        const labelId = `${block.id}-stat-${index}`;
-        return (
-          <Card key={`${block.id}-${asString(item.label, 'Metric')}`} withBorder role="group" aria-labelledby={labelId}>
-            <Stack gap="text-gap-xtight">
-              <GdsStatFigureContent labelId={labelId} label={asString(item.label, 'Metric')} value={asString(item.value, '-')} size="h4" appearance="block" />
-            </Stack>
-          </Card>
-        );
-      })}
+      {items.map((item) => (
+        <GdsStatBlockCard key={`${block.id}-${asString(item.label, 'Metric')}`} label={asString(item.label, 'Metric')} value={asString(item.value, '-')} />
+      ))}
     </SimpleGrid>
   );
 }

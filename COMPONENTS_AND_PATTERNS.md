@@ -451,7 +451,7 @@ The type parameters are inferred from `columns` + `renderItem`, so the explicit 
 
 ### Statistics without headings
 
-A statistic is data, not a section, so GDS never makes its value a heading. Use `MetricCard` for a metric in a card and `GdsStatFigure` for a figure without one. Both are a group named by the label; `labelOrder` (2 to 6) makes the label a heading when the figure opens a section.
+A statistic is data, not a section, so GDS never makes its value a heading. Use `MetricCard` for a metric in a card, `ProgressCard` for a value with progress and `GdsStatFigure` for a figure without a card. Each is a group named by the label; `labelOrder` (2 to 6) makes the label a heading when the figure opens a section.
 
 ```tsx
 <GdsStatFigure label="Countries" value="12" size="h2" />

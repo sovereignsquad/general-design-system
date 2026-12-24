@@ -6,8 +6,9 @@ import { waitFor } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import * as admin from '../../gds-admin/src';
 import * as core from '.';
-import { ReferenceThemeExplorer } from './reference-theme-explorer';
+import * as explorer from './reference-theme-explorer';
 
+const { ReferenceThemeExplorer } = explorer;
 const root = resolve(__dirname, '../../..');
 const noop = () => {};
 const body = <span>Body</span>;
@@ -26,6 +27,14 @@ const overlay = { opened: true, onClose: noop, title: 'Title', children: body };
 const card = { title: 'Title' };
 const partnerLabels = { back: 'Back', photos: 'Photos', website: 'Website', menu: 'Menu', share: 'Share', copied: 'Copied', shareFailed: 'Failed', tip: 'Tip' };
 
+function OpenPalette() {
+  const { open } = core.useCommandLauncher();
+  useEffect(() => {
+    open();
+  }, []);
+  return null;
+}
+
 /** Each component in the heading table, rendered with default props and the content that shows its headings. */
 const fixtures: Record<string, ReactElement> = {
   AccentPanel: <core.AccentPanel title="Title">{body}</core.AccentPanel>,
@@ -41,6 +50,10 @@ const fixtures: Record<string, ReactElement> = {
   CardTitle: <core.CardTitle>Title</core.CardTitle>,
   ChartTokenPanel: <core.ChartTokenPanel title="Title" summary="Summary" />,
   CommandPalette: <core.CommandRegistryProvider><core.CommandPalette opened onClose={noop} actions={[]} /></core.CommandRegistryProvider>,
+  CommandRegistryProvider: <core.CommandRegistryProvider><OpenPalette /></core.CommandRegistryProvider>,
+  AdminResourceManager: <admin.AdminResourceManager records={[]} title="Title" />,
+  KanbanColumn: <core.KanbanColumn column={{ id: 'c', title: 'Column', items: [] }} columns={[]} />,
+  MissingDataPrompt: <core.MissingDataPrompt />,
   ConfirmDialog: <core.ConfirmDialog opened onClose={noop} onConfirm={noop} title="Title">{body}</core.ConfirmDialog>,
   DocsPageShell: <core.DocsPageShell title="Title">{body}</core.DocsPageShell>,
   EditorialCard: <core.EditorialCard {...card} />,
@@ -132,6 +145,29 @@ function sourcesWithHeadings() {
     .map((file) => `${pkg}/src/${file}`));
 }
 
+/** Public components whose own file writes their heading, directly or through a declaration in it. */
+function exportsWithHeadings() {
+  const publicNames = new Set([core, admin, explorer].flatMap((entry) => Object.keys(entry)).filter((name) => /^[A-Z]/.test(name)));
+  return sourcesWithHeadings().flatMap((source) => {
+    const declarations = readFileSync(resolve(root, `packages/${source}`), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .split(/^(?=(?:export )?(?:default )?(?:const|function|interface|type|class) )/m)
+      .flatMap((text) => {
+        const name = /^(?:export )?(?:default )?(?:const|function|class) (\w+)/.exec(text)?.[1];
+        return name ? [{ name, text }] : [];
+      });
+    const writers = new Set<string>();
+    let size = -1;
+    while (size !== writers.size) {
+      size = writers.size;
+      for (const { name, text } of declarations) {
+        if (headingMarkup.test(text) || [...writers].some((writer) => new RegExp(`<${writer}\\b|\\b${writer}\\(`).test(text.replace(name, '')))) writers.add(name);
+      }
+    }
+    return [...writers].filter((name) => publicNames.has(name));
+  });
+}
+
 /** `h1, h3` for the distinct heading elements in the document, or `none`. */
 function renderedHeadings() {
   const levels = [...document.body.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((node) => node.tagName.toLowerCase());
@@ -141,6 +177,12 @@ function renderedHeadings() {
 describe('heading table in docs/ACCESSIBILITY_PER_COMPONENT.md', () => {
   it('lists every source file that writes a heading', () => {
     expect([...new Set(table.map((row) => row.source))].sort()).toEqual(sourcesWithHeadings().sort());
+  });
+
+  it('lists every public component that writes a heading', () => {
+    const listed = new Set(table.map((row) => row.name));
+    expect(exportsWithHeadings()).toContain('SectionPanel');
+    expect(exportsWithHeadings().filter((name) => !listed.has(name))).toEqual([]);
   });
 
   it('lists the components this test renders', () => {
