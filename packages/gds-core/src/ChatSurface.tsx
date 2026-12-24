@@ -178,7 +178,7 @@ export function ChatInput({
   };
 
   return (
-    <Group gap="inline-gap-xtight" align="flex-end" wrap="nowrap">
+    <Group gap="inline-gap-xtight" align="flex-end" wrap="nowrap" data-gds-pull-ignore="">
       <Textarea
         value={value}
         onChange={(event) => setValue(event.currentTarget.value)}

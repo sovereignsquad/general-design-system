@@ -197,7 +197,7 @@ export const hu = {
   'gds.asyncSurface.emptyDescription': "Erről a felületről még nem állnak rendelkezésre adatok.",
   'gds.asyncSurface.errorTitle': "Nem lehet betölteni",
   'gds.asyncSurface.errorDescription': "Hiba történt a felület előkészítése során.",
-  'gds.asyncSurface.refreshingTitle': "Üdítő",
+  'gds.asyncSurface.refreshingTitle': "Frissítés",
   'gds.asyncSurface.refreshingDescription': "A legfrissebb adatok beolvasása folyamatban van.",
   'gds.authShell.dividerLabel': "Vagy folytassa a fiókjával",
   'gds.bottomTabBar.ariaLabel': "Elsődleges",
@@ -514,4 +514,7 @@ export const hu = {
   'gds.themeGeometry.differs': "Nem egyezik",
   'gds.confirm.typeToConfirm': "A megerősítéshez írja be a következőt: {name}",
   'gds.confirm.typedMismatch': "A szöveg még nem egyezik.",
+  'gds.pullToRefresh.refreshing': "Frissítés…",
+  'gds.pullToRefresh.refreshed': "Tartalom frissítve",
+  'gds.pullToRefresh.failed': "Nem sikerült frissíteni",
 };

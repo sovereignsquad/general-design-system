@@ -197,7 +197,7 @@ export const es = {
   'gds.asyncSurface.emptyDescription': "Aún no hay datos disponibles para esta superficie.",
   'gds.asyncSurface.errorTitle': "No se puede cargar",
   'gds.asyncSurface.errorDescription': "Algo salió mal al preparar esta superficie.",
-  'gds.asyncSurface.refreshingTitle': "Refrescante",
+  'gds.asyncSurface.refreshingTitle': "Actualizando",
   'gds.asyncSurface.refreshingDescription': "Se están obteniendo los últimos datos.",
   'gds.authShell.dividerLabel': "O continuar con tu cuenta",
   'gds.bottomTabBar.ariaLabel': "Primario",
@@ -514,4 +514,7 @@ export const es = {
   'gds.themeGeometry.differs': "No coincide",
   'gds.confirm.typeToConfirm': "Escribe {name} para confirmar",
   'gds.confirm.typedMismatch': "El texto aún no coincide.",
+  'gds.pullToRefresh.refreshing': "Actualizando…",
+  'gds.pullToRefresh.refreshed': "Contenido actualizado",
+  'gds.pullToRefresh.failed': "No se pudo actualizar",
 };

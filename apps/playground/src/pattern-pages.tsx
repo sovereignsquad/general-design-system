@@ -190,6 +190,7 @@ import {
   GdsMapPinBadge,
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
+  GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -2568,6 +2569,32 @@ function SearchableSelectDemo() {
   );
 }
 
+function PullToRefreshDemo() {
+  const [reloads, setReloads] = useState(0);
+
+  // Stands in for a request; the indicator stays until the promise settles.
+  const reload = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setReloads((count) => count + 1);
+  };
+
+  return (
+    <SectionPanel
+      title="Pull to Refresh"
+      description="On a touch screen, pull the list down from its top, or pull its header. The refresh button does the same with a keyboard or a mouse. A scrolled list, a sideways swipe and the search field never start a refresh."
+    >
+      <GdsPullToRefresh header={<TextInput aria-label="Find a co-working space" placeholder="Search spaces…" />} onRefresh={reload} maxBodyHeight="14rem">
+        <GdsStack gap="sm">
+          <MetadataText>Reloads so far: {reloads}</MetadataText>
+          {['Riverside Commons', 'Lakeside Studios', 'Northgate Library Hub', 'Harbour Works', 'Summit House', 'Meadow Rooms', 'Old Mill Desk', 'Station Loft'].map((name) => (
+            <BodyText key={name}>{name}</BodyText>
+          ))}
+        </GdsStack>
+      </GdsPullToRefresh>
+    </SectionPanel>
+  );
+}
+
 function ConversationSurfaceDemo() {
   const [messages, setMessages] = useState<ChatMessageModel[]>([
     { id: 'm1', role: 'user', content: 'Which spaces keep a quiet room open on weekday evenings?' },
@@ -4145,6 +4172,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SearchableSelectDemo />;
     case 'conversation-surface':
       return <ConversationSurfaceDemo />;
+    case 'pull-to-refresh':
+      return <PullToRefreshDemo />;
     case 'media-with-fallback':
       return <MediaWithFallbackDemo />;
     case 'number-stepper':

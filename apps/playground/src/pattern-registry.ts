@@ -1105,6 +1105,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     summary: 'Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.',
   },
   {
+    id: 'pull-to-refresh',
+    title: 'Pull to Refresh',
+    docSection: 'Feedback & Messaging',
+    family: 'feedback',
+    section: 'Overlays & Feedback',
+    summary: 'A list reloads on a pull from its header or from its top on a touch screen, and from a refresh button everywhere. Typing, form fields, dialogs, menus, the message box and sideways swipes never start it.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsPullToRefresh',
+  },
+  {
     id: 'notifications',
     title: 'Notifications',
     docSection: 'Feedback & Messaging',

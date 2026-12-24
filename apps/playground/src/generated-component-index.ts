@@ -1540,6 +1540,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsPullToRefresh",
+    "status": "registered",
+    "home": {
+      "id": "pull-to-refresh",
+      "family": "feedback",
+      "section": "Overlays & Feedback"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsRadarChart",
     "status": "registered",
     "home": {

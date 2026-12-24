@@ -514,4 +514,7 @@ export const en = {
   'gds.backToTop.label': "Back to top",
   'gds.confirm.typeToConfirm': "Type {name} to confirm",
   'gds.confirm.typedMismatch': "The text does not match yet.",
+  'gds.pullToRefresh.refreshing': "Refreshing…",
+  'gds.pullToRefresh.refreshed': "Content refreshed",
+  'gds.pullToRefresh.failed': "Could not refresh",
 };
