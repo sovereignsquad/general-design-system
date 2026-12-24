@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Counts on bottom tabs (#1156)
+
+- `PublicNavItem` takes `count`, `countLabel` and `countCap`. `BottomTabBar` shows them as a `GdsCountBadge` on the tab icon: capped at 99 by default, hidden at zero, and read after the tab label.
+- `countLabel` defaults to the translated message `gds.bottomTabBar.countLabel`.
+- `renderItem` output and items without a `count` are unchanged.
+
 ### Reference site content gate and generic pictograms in the proofs (#984)
 
 - `scripts/demo-content.test.mjs` counts client and sport terms in the reference site's string literals and JSX text against `DEMO_CONTENT_BUDGET` in `scripts/demo-content.config.mjs`. A count above or below its budget fails the test run. The only allowance is the sport identity table and its `GdsSportBadge` reference.
