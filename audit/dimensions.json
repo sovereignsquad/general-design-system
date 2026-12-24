@@ -174,34 +174,6 @@
     "englishLeakage": [
       {
         "corpus": "site",
-        "locale": "hu",
-        "total": 2514,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "it",
-        "total": 2514,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "ko",
-        "total": 2514,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
-        "locale": "ru",
-        "total": 2514,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
         "locale": "ar",
         "total": 2514,
         "untranslated": 0,
@@ -237,7 +209,35 @@
       },
       {
         "corpus": "site",
+        "locale": "hu",
+        "total": 2514,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "it",
+        "total": 2514,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
         "locale": "ja",
+        "total": 2514,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "ko",
+        "total": 2514,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "ru",
         "total": 2514,
         "untranslated": 0,
         "rate": 0

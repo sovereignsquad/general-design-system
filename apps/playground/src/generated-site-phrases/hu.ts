@@ -724,7 +724,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Eight-week evening course at the community studio.": "Nyolc hetes esti tanfolyam a közösségi stúdióban.",
   "Email": "Email",
   "Email lane": "E-mail sáv",
-  "Email me updates": "Email me updates",
+  "Email me updates": "Frissítések küldése e-mailben",
   "Embed Surfaces": "Felületek beágyazása",
   "Embeds and media should render inside the sanctioned GDS containment surfaces.": "A beágyazott anyagoknak és a hordozóknak a jóváhagyott GDS-elzáró felületeken belül kell megjelenniük.",
   "Embeds and third-party maps must live inside sanctioned panel chrome with governed states.": "A beágyazott elemeknek és a harmadik féltől származó térképeknek a szabályozott állapotú panelen belül kell lenniük.",

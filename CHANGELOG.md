@@ -8,6 +8,7 @@ All notable policy changes to the General Design System are recorded here.
 
 - The active `GdsSegmentedControl` label and the checked checkbox tick use `--gds-action-fill-fg`, as filled buttons do. The label followed the colour scheme and fell below 4.5:1 in 43 of 60 preset and scheme combinations; the white tick fell below 3:1 in 3.
 - Without that role, both are white.
+- A preset may set `actionFillFg` per scheme in place of the derived foreground; `primary-cta-text-contrast` measures it.
 - `verify:button-variants-runtime` also measures the active segment and a checked checkbox under every preset and scheme.
 
 ### Server Components can import from the `/client` entries (#757)

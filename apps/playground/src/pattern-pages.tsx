@@ -3321,6 +3321,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <BoundedPreviewSurface minHeight="28rem">
           <AuthShell
             title="Sign in to GDS"
+            titleOrder={3}
             description="Canonical auth placement with provider errors, guest entry, and support fallback."
             intent="sign-in"
             error="The last provider attempt timed out. Choose a provider, retry, or continue as guest if your product allows it."
