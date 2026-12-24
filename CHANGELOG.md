@@ -10,6 +10,11 @@ All notable policy changes to the General Design System are recorded here.
 - GDS presets and brand themes set the role to the success colour, so their badges look the same. A theme or stylesheet that sets `--gds-badge-validation` now changes the badge; set `--gds-badge-validation-fg` with it. An override of `--gds-state-success` or `--gds-badge-solid-success` alone no longer reaches this badge when the validation role is defined.
 - `verify:component-color-pairs` also measures pairs declared as `bg` / `fg` token maps.
 
+### Nightly gate mutants (#1141)
+
+- `verify:obligation-coverage` also fails when the gap count is below the `obligationGaps` budget. The budget was 340 against 337 gaps, so up to three new undocumented props passed. It is now 337.
+- The anchors of two gate mutants (`density-detects-step-in-spacing-prop`, `package-readmes-detect-unpacked-llms`) match the current source.
+
 ### Theme preset tests query the Theme Lab section (#1138)
 
 - The `TokensPage` tests look up Theme Lab controls within their section. jsdom walks the whole document once per labelable element for a page-wide label query, which took about 3 of the 8 seconds of the preset comparison test. Assertions and timeouts are unchanged.

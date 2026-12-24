@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 340,
+  "budget": 337,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
