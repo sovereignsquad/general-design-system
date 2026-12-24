@@ -8,6 +8,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - `verify:kanban-drag-accessibility-runtime` waits up to 5 seconds for the menu after pressing Space. It checked once after 300 ms and failed on a loaded machine, where the dropdown mounts later. `KanbanBoard` is unchanged.
 
+### Delivered issues close after `main` passes (#1142)
+
+- An issue named on a `Delivers #N` line of a commit message is closed once `GDS Quality` succeeds for a push to `main` containing it, including commits since the last run that closed its issues without failure.
+- The closing comment names the commit and the run, `status:` labels are removed, and Project 11 is synced. `Refs #N` does not close.
+
 ### Server Components can import from the `/client` entries (#757)
 
 - A Server Component can import from `gds-core`, `gds-admin`, `gds-theme` and umbrella `/client` entries directly. Consumer `'use client'` re-export files are no longer needed.
