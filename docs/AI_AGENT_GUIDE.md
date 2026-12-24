@@ -27,8 +27,10 @@ Bootstrap is two steps. Both are required; neither replaces the other.
 **1. Load the GDS stylesheet** exactly once at the app entry, before any app styles. This is mandatory; without it GDS surfaces (including dropdown/overlay backgrounds) render unstyled:
 
 ```tsx
-import '@sovereignsquad/gds-theme/styles.css';
+import '@sovereignsquad/gds/styles.css';
 ```
+
+Date components also need `@sovereignsquad/gds/dates.css`. Split-package installs import both sheets from `@sovereignsquad/gds-theme`.
 
 The stylesheet supplies the Mantine component CSS (it already includes `@mantine/core/styles.css` and `@mantine/notifications/styles.css`; do not import those separately), the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the Inter font, the rules gated on `data-gds-theme-preset`, and the `forced-colors`, `prefers-reduced-motion` and global `:focus-visible` rules.
 

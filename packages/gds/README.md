@@ -17,8 +17,10 @@ Bootstrap is two steps. Both are required; neither replaces the other.
 1. Load the GDS stylesheet exactly once at the app entry, before any app styles:
 
 ```tsx
-import '@sovereignsquad/gds-theme/styles.css';
+import '@sovereignsquad/gds/styles.css';
 ```
+
+`dates.css` (`@sovereignsquad/gds/dates.css`) is the second sheet, needed only when a GDS date component renders.
 
 2. Wrap the app once in `GdsProvider`, then compose components:
 

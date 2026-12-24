@@ -155,7 +155,7 @@ See [COMPATIBILITY_AND_RELEASES.md](COMPATIBILITY_AND_RELEASES.md) and [VERIFIED
 
 ### Surfaces outside GdsProvider
 
-Every recipe in this guide assumes a React app that bundles `@sovereignsquad/gds-theme/styles.css` and renders inside one `GdsProvider`. This section covers HTML rendered anywhere else.
+Every recipe in this guide assumes a React app that bundles the GDS stylesheet (`@sovereignsquad/gds/styles.css`) and renders inside one `GdsProvider`. This section covers HTML rendered anywhere else.
 
 | Surface | What GDS ships for it at this version | What to depend on | Contracts that still apply | Interim path |
 |---|---|---|---|---|
@@ -258,14 +258,22 @@ Peers: with peer auto-install on, these commands need no peer list. With it off,
 
 Every React root needs two separate steps. `GdsProvider` does not perform the first one.
 
-1. **The stylesheet.** Import `@sovereignsquad/gds-theme/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the bundled Inter font, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
+1. **The stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the bundled Inter font, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 2. **The provider.** Mount one `GdsProvider` at the root. It supplies the Mantine theme and its `--mantine-*` variables, color-scheme handling, direction, locale, modals and notifications, and any `--gds-*` variables the theme itself carries (`theme.other.gdsCssVariables`).
 
-> **Mandatory:** import `@sovereignsquad/gds-theme/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns).
+> **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns).
+
+> **Which path:** `@sovereignsquad/gds/styles.css` for an umbrella install, `@sovereignsquad/gds-theme/styles.css` for a [split-package install](#2-canonical-install-commands) (the same holds for `dates.css`). The umbrella sheets only `@import` the `gds-theme` ones, so the rules are identical: import exactly one of the two.
+
+#### pnpm
+
+pnpm's isolated linker does not expose a package's own dependencies to the app, so an umbrella-only app cannot resolve any `@sovereignsquad/gds-theme/...` path. Import `@sovereignsquad/gds/styles.css`. With the default `autoInstallPeers`, `pnpm add @sovereignsquad/gds react react-dom` installs the other peers; with it off, list them as in [Peer dependencies](#peer-dependencies). Releases up to `7.4.1` export no umbrella stylesheet: on those, add `@sovereignsquad/gds-theme` as a direct dependency at the umbrella's version and import its sheet.
+
+`verify:umbrella-stylesheets` installs the packed umbrella alone with pnpm (`node-linker=isolated`, `hoist=false`) and npm, resolves both sheets, and checks Vite and Next.js production builds.
 
 > **Do not import the Mantine stylesheets yourself.** `styles.css` already `@import`s `@mantine/core/styles.css` and `@mantine/notifications/styles.css`. Importing either one next to `styles.css` loads it twice; importing it instead of `styles.css` leaves out every GDS rule.
 
-> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds-theme/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them.
+> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them.
 
 ### Next.js App Router
 
@@ -273,7 +281,7 @@ Use the server/client split explicitly. The layout owns the color-scheme script 
 
 ```tsx
 // app/layout.tsx
-import '@sovereignsquad/gds-theme/styles.css';
+import '@sovereignsquad/gds/styles.css';
 import { ColorSchemeScript } from '@mantine/core';
 import Providers from './providers';
 
@@ -339,7 +347,7 @@ Components that use state, effects or context are client components inside the p
 
 GDS has no Pages Router recipe, template or reference fixture at this version, and no recorded install proof covers the Pages Router ([VERIFIED_CONSUMER_INSTALL_PROOF.md](VERIFIED_CONSUMER_INSTALL_PROOF.md) records the App Router fixture). The two root steps still apply:
 
-- import `@sovereignsquad/gds-theme/styles.css` once, in `pages/_app`. The Pages Router accepts global CSS imports only from the custom App.
+- import `@sovereignsquad/gds/styles.css` once, in `pages/_app`. The Pages Router accepts global CSS imports only from the custom App.
 - mount one `GdsProvider` in `pages/_app`, around the page component.
 
 GDS documents no `pages/_document` wiring for Mantine's `ColorSchemeScript`. An app that uses both routers imports the stylesheet once per router root: `app/layout` and `pages/_app`.
@@ -351,7 +359,7 @@ Mount one provider at the application root:
 ```tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@sovereignsquad/gds-theme/styles.css'; // mandatory: load once, before app styles
+import '@sovereignsquad/gds/styles.css'; // mandatory: load once, before app styles
 import { GdsProvider } from '@sovereignsquad/gds/client';
 import App from './App';
 
@@ -396,11 +404,11 @@ An empty result is an accessibility defect: the page has lost the opaque overlay
 
 | Symptom | Cause and fix |
 |---|---|
-| `Module not found` / `Can't resolve '@sovereignsquad/gds-theme/styles.css'` with only the umbrella installed | The umbrella exports no stylesheet subpath (`@sovereignsquad/gds/styles.css` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`), and a package manager with an isolated linker (pnpm by default) does not expose the umbrella's own dependencies to the app. Add `@sovereignsquad/gds-theme` as a direct dependency at the same version as the umbrella. |
+| `Module not found` / `Can't resolve '@sovereignsquad/gds-theme/styles.css'` with only the umbrella installed | A package manager with an isolated linker (pnpm by default) does not expose the umbrella's own dependencies to the app. Import `@sovereignsquad/gds/styles.css`. Releases up to `7.4.1` export no umbrella stylesheet: add `@sovereignsquad/gds-theme` as a direct dependency at the same version. |
 | Vite: check fails | Confirm the import sits in the entry module (`main.tsx`), once, above app CSS. GDS's own reference site imports `styles.css` this way in `apps/playground/src/main.tsx` and builds it with `vite build` in `npm run build`. |
 | Next.js with webpack: check fails | App Router: import it in `app/layout`. Pages Router: only `pages/_app` may import global CSS. No GDS gate builds Next.js with webpack. |
 | Next.js with Turbopack: build or dev error on the stylesheet | Every release builds a Next.js 16 App Router app with Turbopack, importing `styles.css` in `app/layout.tsx` (`verify:next-server-components`). If yours fails, compare it with that fixture, `scripts/fixtures/next-rsc-consumer`, then file a GDS issue with the exact error and the Next.js version. `next dev` with Turbopack is not exercised by a gate. |
-| Check passes in dev, fails in production | `packages/gds-theme/package.json` declares `"sideEffects": false`. A bundler that applies that flag to a side-effect-only CSS import removes the stylesheet from production output. File a GDS issue with the bundler and version. |
+| Check passes in dev, fails in production | `gds` and `gds-theme` declare their stylesheets as side effects (`"sideEffects": ["*.css"]`), so a bundler keeps the import. File a GDS issue with the bundler and version. |
 
 Never copy `styles.css` into the app, whole or in part, to get past a bundler error. A copy stays at the version it was taken from, receives no fixes, and keeps any font `@import` it carried.
 
@@ -408,7 +416,7 @@ Never copy `styles.css` into the app, whole or in part, to get past a bundler er
 
 | Mistake | What goes wrong | Fix |
 |---|---|---|
-| The GDS stylesheet is never imported | `GdsProvider` renders, but every `--gds-*` default, the overlay surfaces, the Inter font, the preset rules and the accessibility rules listed in step 1 above are missing. At this version nothing reports it at runtime, and `gds-compliance check` has no rule for it. | Import `@sovereignsquad/gds-theme/styles.css` once in the entry file, then run the [load check](#stylesheet-troubleshooting). |
+| The GDS stylesheet is never imported | `GdsProvider` renders, but every `--gds-*` default, the overlay surfaces, the Inter font, the preset rules and the accessibility rules listed in step 1 above are missing. At this version nothing reports it at runtime, and `gds-compliance check` has no rule for it. | Import `@sovereignsquad/gds/styles.css` once in the entry file, then run the [load check](#stylesheet-troubleshooting). |
 | Mantine stylesheets imported directly | Imported instead of `styles.css`: the GDS layer is missing. Imported next to it: the Mantine sheets load twice. | Remove `@mantine/core/styles.css` and `@mantine/notifications/styles.css` imports; keep only `styles.css` (plus `dates.css` when date components render). |
 | A second provider | `GdsProvider` already renders Mantine's `MantineProvider`, `ModalsProvider` and `Notifications` (`packages/gds-theme/src/GdsProvider.tsx`). Another `MantineProvider` gives its subtree a different theme and can write its own `--mantine-*` variables to `:root`; another `Notifications` adds a second notification region. | Mount exactly one `GdsProvider` per React root and none of those three components yourself. |
 | The deprecated theme factory | `extendGdsTheme(...)` is `@deprecated` and kept for internal composition only. In a file listed in `compliance.themeOwnershipPaths`, `gds-compliance` reports it as `theme.noncanonical-extend-helper`, and a call to Mantine's `createTheme`, `mergeMantineTheme` or `mergeThemeOverrides` as `theme.parallel-branding-layer`. Outside those files nothing reports either. | Use a canonical theme lane: `gdsTheme`, `gdsDarkPublicTheme`, `gdsFlatSurfaceTheme`, `gdsEditorialPublicTheme` or `createPublicBrandTheme(...)`. |

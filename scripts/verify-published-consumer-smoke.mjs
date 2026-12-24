@@ -1,8 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
+
+import { UMBRELLA_CONSUMER } from './lib/tested-versions.mjs';
+import { consumerManifest, pnpmWorkspaceYaml, writeResolveProbe } from './lib/umbrella-consumer.mjs';
 
 const root = process.cwd();
 const version = process.env.GDS_PUBLISHED_SMOKE_VERSION ?? readFileSync(resolve(root, 'VERSION'), 'utf8').trim();
@@ -189,6 +192,23 @@ console.log('Published package runtime imports passed.');
   run('npm', ['install', '--ignore-scripts']);
   run('npm', ['run', 'build']);
   run('npm', ['run', 'smoke']);
+
+  // The umbrella alone under pnpm's isolated linker: both stylesheets resolve from the app root.
+  const umbrellaRoot = join(workspaceRoot, 'umbrella-only');
+  mkdirSync(umbrellaRoot);
+  copyFileSync(join(workspaceRoot, '.npmrc'), join(umbrellaRoot, '.npmrc'));
+  writeFileSync(
+    join(umbrellaRoot, 'package.json'),
+    JSON.stringify(consumerManifest({
+      '@sovereignsquad/gds': version,
+      react: UMBRELLA_CONSUMER.react,
+      'react-dom': UMBRELLA_CONSUMER['react-dom'],
+    }), null, 2),
+  );
+  writeFileSync(join(umbrellaRoot, 'pnpm-workspace.yaml'), pnpmWorkspaceYaml());
+  writeResolveProbe(umbrellaRoot);
+  run('npx', ['--yes', `pnpm@${UMBRELLA_CONSUMER.pnpm}`, 'install'], umbrellaRoot);
+  run('node', ['resolve.mjs'], umbrellaRoot);
 
   console.log(`Published consumer smoke passed for GDS ${version} from ${registry}.`);
 } finally {

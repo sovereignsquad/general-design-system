@@ -90,8 +90,8 @@ If a deprecation is introduced too early:
 
 ### `GdsProvider` without the GDS stylesheet (3.8.0)
 
-- `contract`: a React root that mounts `GdsProvider` without importing `@sovereignsquad/gds-theme/styles.css`. This includes roots that import `@mantine/core/styles.css` or `@mantine/notifications/styles.css` in its place, and roots that load a hand-copied fork of the stylesheet
-- `replacement`: one `import '@sovereignsquad/gds-theme/styles.css'` in the app entry, before app styles, plus `@sovereignsquad/gds-theme/dates.css` when a GDS date component renders. See [`INSTALLATION_GUIDE.md` → Root runtime setup](INSTALLATION_GUIDE.md#3-root-runtime-setup)
+- `contract`: a React root that mounts `GdsProvider` without importing `@sovereignsquad/gds/styles.css` or `@sovereignsquad/gds-theme/styles.css`. This includes roots that import `@mantine/core/styles.css` or `@mantine/notifications/styles.css` in its place, and roots that load a hand-copied fork of the stylesheet
+- `replacement`: one `import '@sovereignsquad/gds/styles.css'` (split-package installs: `@sovereignsquad/gds-theme/styles.css`) in the app entry, before app styles, plus `dates.css` from the same package when a GDS date component renders. See [`INSTALLATION_GUIDE.md` → Root runtime setup](INSTALLATION_GUIDE.md#3-root-runtime-setup)
 - `deprecatedIn`: 3.8.0, when the import became documented as mandatory. Since 3.14.9 the default semantic-role layer is defined only in the stylesheet, so a root without it also lacks those role defaults
 - `removalTarget`: none. No code is removed; a root without the stylesheet is unsupported on every release since 3.8.0
 - `detectionRule`: none automated at this version. `GdsProvider` emits no warning and `gds-compliance check` has no rule for a missing import. Detect it with the load check in [`INSTALLATION_GUIDE.md` → Stylesheet troubleshooting](INSTALLATION_GUIDE.md#stylesheet-troubleshooting), or by searching the app source for the import

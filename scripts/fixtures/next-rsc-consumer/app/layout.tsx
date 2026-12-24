@@ -1,4 +1,4 @@
-import '@sovereignsquad/gds-theme/styles.css';
+import '@sovereignsquad/gds/styles.css';
 import '@sovereignsquad/gds-core/map.css';
 import { ColorSchemeScript } from '@mantine/core';
 import Providers from './providers';

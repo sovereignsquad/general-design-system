@@ -46,6 +46,23 @@ export const EXEMPTIONS = {
  */
 export const GATE_MUTANTS = [
   {
+    npmScript: 'verify:umbrella-stylesheets',
+    script: 'verify-umbrella-stylesheet-resolution.mjs',
+    standalone: true,
+    // Packs, installs and builds two consumers.
+    timeoutMs: 600000,
+    mutants: [
+      {
+        id: 'umbrella-stylesheets-detect-added-rule',
+        claim: 'Detects an umbrella stylesheet that carries rules of its own',
+        file: 'packages/gds/styles.css',
+        find: '@import',
+        replace: 'body { margin: 0; }\n@import',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:server-entry-boundaries',
     script: 'verify-server-entry-boundaries.mjs',
     standalone: true,

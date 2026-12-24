@@ -55,6 +55,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:gates': "plants a defect for each gate and fails when a gate still passes",
   'verify:server-entry-boundaries': "checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components",
   'verify:next-server-components': "installs the packed packages into a Next.js App Router fixture and builds it",
+  'verify:umbrella-stylesheets': "installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve or a production build drops them",
   'verify:smoke-import-surface': "checks, before publishing, the imports used by the published-consumer smoke test",
   'verify:tokens-entry': "checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine",
   'verify:boundary': "runs the boundary suite that keeps the public type and install surface owned by GDS",

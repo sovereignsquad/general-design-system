@@ -7,7 +7,7 @@ How GDS is put together: the packages, their entry points, and the theme preset 
 <!-- gds:generated:packages -->
 | Package | Purpose | Entry points | Depends on |
 | --- | --- | --- | --- |
-| `@sovereignsquad/gds` (`packages/gds`) | General Design System (GDS): governed React design system on Mantine. Umbrella package re-exporting gds-core, gds-theme and gds-admin. | `.`, `./client`, `./server` | `@sovereignsquad/gds-admin`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
+| `@sovereignsquad/gds` (`packages/gds`) | General Design System (GDS): governed React design system on Mantine. Umbrella package re-exporting gds-core, gds-theme and gds-admin. | `.`, `./styles.css`, `./dates.css`, `./client`, `./server` | `@sovereignsquad/gds-admin`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
 | `@sovereignsquad/gds-a11y` (`packages/gds-a11y`) | Playwright and axe accessibility test helpers for apps built on GDS. | `.` | none |
 | `@sovereignsquad/gds-admin` (`packages/gds-admin`) | GDS operator scaffolds: AppShell, PageHeader, ContentOpsEditor, ResponsiveDataView. | `.`, `./client`, `./server` | `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
 | `@sovereignsquad/gds-compliance` (`packages/gds-compliance`) | Adoption enforcement for apps built on GDS: manifest-driven compliance checks and reports. | `.`, `./gds-adoption.schema.json` | none |
@@ -23,7 +23,7 @@ Layering: `gds-theme` depends on no other GDS package. `gds-core` builds on `gds
 - `.` is the full entry for client code.
 - `./client` and `./server` split the same package for the Next.js App Router. A Server Component imports from `/server`; components that use state, effects or context keep their own `'use client'` directive in the published build, and a Server Component may also import those from `/client`. The entry files carry no directive. `verify:server-entry-boundaries` checks every module the `/server` and `/client` entries load on the server. See [INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md), "Server Components".
 - `@sovereignsquad/gds-theme/tokens` loads the token functions and the preset vibe map without Mantine.
-- `@sovereignsquad/gds-theme/styles.css` (and `dates.css`, `gds-core`'s `map.css`) are the stylesheets.
+- `@sovereignsquad/gds-theme/styles.css` (and `dates.css`, `gds-core`'s `map.css`) are the stylesheets. `@sovereignsquad/gds/styles.css` and `dates.css` each import the `gds-theme` sheet of the same name.
 - `gds-core`'s `./locales/lazy/*` entries load one locale's messages on demand ([docs/I18N_RUNTIME.md](I18N_RUNTIME.md)).
 
 ## Theme presets
