@@ -181,6 +181,12 @@ export const siteFacts = {
   ],
   "deprecations": [
     {
+      "name": "AdminResourceAction.icon",
+      "package": "@sovereignsquad/gds-admin",
+      "deprecatedIn": "7.4.1",
+      "removedIn": "9.0.0"
+    },
+    {
       "name": "GdsDeprecatedDetailFactId",
       "package": "@sovereignsquad/gds-core",
       "deprecatedIn": "6.10.0",

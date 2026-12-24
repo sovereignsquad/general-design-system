@@ -138,6 +138,14 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Focus containment | Focus is intentionally bounded inside the open surface (not trapped — it is escapable). Verify in your CI with `expectGdsFocusTrap`. | GDS + consumer (CI assertion) |
 | Reading order | Modal state changes preserve a predictable reading order; non-modal feedback does not steal focus. | GDS |
 
+### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
+
+| Interaction | Keys / behavior | Provided by |
+|---|---|---|
+| Primary, secondary and danger buttons | The action `label` is both the visible text and the accessible name (WCAG 2.5.3 label in name); a `danger` action is announced by its label. | GDS + consumer (label copy) |
+| Icon-only actions | The accessible name is the action `label`, or the vocabulary label when `label` is empty; the glyph from `semanticAction` is decorative. | GDS + consumer (label copy) |
+| Status badge | The status text stays visible; `statusTone` adds colour only. | GDS + consumer (status text) |
+
 ## Adopting the accessibility CI helpers (consumer tooling)
 
 `@sovereignsquad/gds-a11y` turns GDS's internal a11y gates into tooling you run on **your** assembled routes (see [`A11Y_CI_PACKAGE.md`](../A11Y_CI_PACKAGE.md)):
