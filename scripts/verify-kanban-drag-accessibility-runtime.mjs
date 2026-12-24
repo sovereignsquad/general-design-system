@@ -4,6 +4,7 @@ import {
   startPreviewServer as startChromePreviewServer,
   wait,
   waitForReady,
+  waitForCondition,
   evaluate,
 } from './lib/browser-runtime.mjs';
 
@@ -133,8 +134,8 @@ try {
       const spaceKey = { key: ' ', code: 'Space', windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32, text: ' ', unmodifiedText: ' ' };
       await client.send('Input.dispatchKeyEvent', { type: 'keyDown', ...spaceKey });
       await client.send('Input.dispatchKeyEvent', { type: 'keyUp', ...spaceKey });
-      await wait(300);
-      const menuOpened = await evaluate(client, `!!document.querySelector('[role="menu"]') || !!document.querySelector('.mantine-Menu-dropdown')`);
+      // The dropdown mounts after the click, later on a loaded machine.
+      const menuOpened = await waitForCondition(client, `document.querySelector('[role="menu"], .mantine-Menu-dropdown')`);
       if (!menuOpened) {
         failures.push('Pressing Space on the focused Move-menu trigger did not open the menu (keyboard operability regression).');
       }
