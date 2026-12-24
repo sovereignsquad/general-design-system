@@ -64,6 +64,28 @@ describe('ActionBar labels and identity', () => {
     error.mockRestore();
   });
 
+  it('keeps id-less actions mounted and focused when an earlier action is added or removed', () => {
+    const bar = (withCancel: boolean) => (
+      <ActionBar
+        secondary={[...(withCancel ? [{ action: 'cancel' as const }] : []), { action: 'edit' }]}
+        tertiary={[...(withCancel ? [{ action: 'reset' as const }] : []), { action: 'delete' }]}
+        iconOnly={[...(withCancel ? [{ action: 'settings' as const }] : []), { action: 'help' }]}
+      />
+    );
+    const { rerender } = renderWithGds(bar(false));
+
+    for (const name of ['Edit', 'Delete', 'Help']) {
+      const button = screen.getByRole('button', { name });
+      button.focus();
+      rerender(bar(true));
+      expect(screen.getByRole('button', { name })).toBe(button);
+      expect(button).toHaveFocus();
+      rerender(bar(false));
+      expect(screen.getByRole('button', { name })).toBe(button);
+      expect(button).toHaveFocus();
+    }
+  });
+
   it('names vocabularyPacks when a pack action cannot be resolved', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
 

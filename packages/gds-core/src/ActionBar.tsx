@@ -56,7 +56,18 @@ export interface ActionBarProps {
   vocabularyPacks?: GdsVocabularyPack[];
 }
 
-function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'secondary' | 'tertiary', index: number, vocabularyPacks: GdsVocabularyPack[], t: ReturnType<typeof useGdsTranslation>['t']) {
+/** Explicit ids, else the action id numbered among the id-less actions that share it. */
+function actionKeys(actions: { action: SemanticActionId; id?: string }[], prefix: string) {
+  const seen = new Map<SemanticActionId, number>();
+  return actions.map(({ action, id }) => {
+    if (id !== undefined) return id;
+    const occurrence = seen.get(action) ?? 0;
+    seen.set(action, occurrence + 1);
+    return `${prefix}-${action}-${occurrence}`;
+  });
+}
+
+function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'secondary' | 'tertiary', key: string, vocabularyPacks: GdsVocabularyPack[], t: ReturnType<typeof useGdsTranslation>['t']) {
   const { action: actionId, id, label: labelOverride, variant, ariaLabel, type = 'button', ...props } = action;
   const fallbackVariant = slot === 'primary' ? 'filled' : slot === 'secondary' ? 'default' : 'subtle';
   const config = resolveSemanticActionConfig(actionId, vocabularyPacks);
@@ -65,7 +76,7 @@ function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'second
 
   return (
     <Button
-      key={id ?? `${slot}-${actionId}-${index}`}
+      key={key}
       data-gds-action-id={id}
       leftSection={<Icon size="1rem" stroke={1.75} />}
       aria-label={ariaLabel ?? label}
@@ -94,13 +105,16 @@ export function ActionBar({
   vocabularyPacks = [],
 }: ActionBarProps) {
   const { t } = useGdsTranslation();
+  const secondaryKeys = actionKeys(secondary, 'secondary');
+  const tertiaryKeys = actionKeys(tertiary, 'tertiary');
+  const iconKeys = actionKeys(iconOnly, 'icon');
 
   return (
     <Stack gap={gap}>
       <Group justify="space-between" align="center" gap={gap} wrap="wrap">
         <Group gap={gap} wrap="wrap">
-          {secondary.map((action, index) => renderSemanticAction(action, 'secondary', index, vocabularyPacks, t))}
-          {tertiary.map((action, index) => renderSemanticAction(action, 'tertiary', index, vocabularyPacks, t))}
+          {secondary.map((action, index) => renderSemanticAction(action, 'secondary', secondaryKeys[index], vocabularyPacks, t))}
+          {tertiary.map((action, index) => renderSemanticAction(action, 'tertiary', tertiaryKeys[index], vocabularyPacks, t))}
         </Group>
 
         {/*
@@ -119,7 +133,7 @@ export function ActionBar({
 
             return (
               <ActionIcon
-                key={id ?? `icon-${action}-${index}`}
+                key={iconKeys[index]}
                 data-gds-action-id={id}
                 variant="subtle"
                 size="lg"
@@ -130,7 +144,7 @@ export function ActionBar({
               </ActionIcon>
             );
           })}
-          {primary ? renderSemanticAction(primary, 'primary', 0, vocabularyPacks, t) : null}
+          {primary ? renderSemanticAction(primary, 'primary', actionKeys([primary], 'primary')[0], vocabularyPacks, t) : null}
         </Group>
       </Group>
     </Stack>
