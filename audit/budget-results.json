@@ -142,7 +142,7 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 340,
+      "measured": 337,
       "value": 340,
       "direction": "max",
       "unit": "count",
