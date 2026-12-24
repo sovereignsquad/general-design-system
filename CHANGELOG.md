@@ -22,6 +22,28 @@ All notable policy changes to the General Design System are recorded here.
 - `verify-install-bootstrap-docs` fails when an umbrella install path imports the `gds-theme` stylesheet.
 - The published-consumer smoke resolves both stylesheets from an umbrella-only pnpm install.
 
+### Event handlers in Server Components (#757)
+
+- `AdminTextInput`, `AdminTextarea`, `AdminCheckbox`, `AdminSelect`, `AdminFileUpload`, `PeriodSelector`, `ChoiceChip`, `GdsSavedIndicator`, `PublicNav` and `AdminDataTable` sortable columns failed `next build` in a Server Component. Their handlers are now created in client modules.
+- `verify:server-entry-boundaries` also fails on a function prop, or a spread holding one, on a Mantine component or a DOM element.
+- Install docs that show the umbrella stylesheet say that releases up to `7.4.1` do not export it; `verify-install-bootstrap-docs` requires the note.
+- Hebrew, Hungarian and Chinese text of the install page's "stylesheet not found" fix corrected.
+
+### Fixed
+
+- `AdminResourceCard`, `AdminResourceGrid` and `AdminResourceManager` show the caller's action `label` and forward its `id`. Before: every primary and secondary action read "Edit" and every `danger` action "Delete". After: each button shows and announces its own label (#755).
+- Several resource actions of the same kind, or several `ActionBar` actions with the same semantic id, no longer produce duplicate React keys (#755).
+
+### Added
+
+- `ActionBarAction.label` and `ActionBarAction.id`, and `ActionBarIconAction.id`; ids are emitted as `data-gds-action-id` (#755).
+- `AdminResourceAction.semanticAction`, and `vocabularyPacks` on the resource card, grid and manager. The `Unknown semantic action` error names `vocabularyPacks` (#755).
+- `MediaPreviewCard` `statusTone` and `statusWrapper`, and the matching `AdminResourceRecord` fields (#755).
+
+### Deprecated
+
+- `AdminResourceAction.icon`, which was never rendered; use `semanticAction`. Removed in 9.0.0 (#755).
+
 ### gds-compliance scan scope (#780)
 
 - The scan skips nested repositories, worktrees and submodules, Python virtualenvs, `site-packages`, `__pycache__` and git-ignored untracked files. Tracked files are always scanned.

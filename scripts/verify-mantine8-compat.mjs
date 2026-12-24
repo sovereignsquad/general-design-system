@@ -48,6 +48,12 @@ writeFileSync(
   join(appDir, 'index.tsx'),
   `import React from 'react';
 import { AppShell, BrowseSurface, EditorialHero, GdsProvider, MediaField, PageHeader, ResponsiveDataView } from '@sovereignsquad/gds/client';
+import type { ActionBarAction } from '@sovereignsquad/gds-core';
+import { MediaPreviewCard } from '@sovereignsquad/gds-core';
+import type { AdminResourceAction } from '@sovereignsquad/gds-admin';
+
+const save: ActionBarAction = { action: 'save', label: 'Save setup', id: 'save' };
+const archive: AdminResourceAction<{ id: string; title: string }> = { id: 'archive', label: 'Archive', semanticAction: 'records:archive' };
 
 const demo = (
   <GdsProvider>
@@ -55,6 +61,7 @@ const demo = (
       <PageHeader title="Records" description="Shared admin contract" />
       <BrowseSurface title="Browse" content={<div>Results</div>} />
       <EditorialHero title="Hero" />
+      <MediaPreviewCard title="Setup" alt="Setup" status={archive.label} statusTone="success" actions={{ primary: save }} />
       <MediaField label="Media" uploadControl={<button type="button">Upload</button>} />
       <ResponsiveDataView columns={[{ key: 'name', label: 'Name' }]} data={[]} renderCard={() => <div />} />
     </AppShell>

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AspectRatio, Badge, Box, Card, Group, Image, Stack, Text } from '@mantine/core';
 import { ActionBar, type ActionBarProps } from './ActionBar';
 import { StateBlock } from './StateBlock';
+import { StatusBadge, type StatusVariant } from './StatusBadge';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** `object-fit` policy for the preview image. */
@@ -34,8 +35,12 @@ export interface MediaPreviewCardProps {
   metadata?: MediaPreviewMetadata[];
   /** Action bar rendered under the metadata. */
   actions?: ActionBarProps;
-  /** Status badge shown beside the title. */
+  /** Status shown beside the title, inside a badge unless `statusWrapper` is `'none'`. */
   status?: ReactNode;
+  /** Renders the status as a `StatusBadge` of this tone. Ignored when `statusWrapper` is `'none'`. */
+  statusTone?: StatusVariant;
+  /** `'none'` renders `status` as given, for a caller-built badge. Defaults to `'badge'`. */
+  statusWrapper?: 'badge' | 'none';
   /**
    * When true, omit the media area entirely (no image, no placeholder block)
    * for records with no `src`/`thumbnailSrc`, rendering title/metadata/actions only.
@@ -70,6 +75,8 @@ export function MediaPreviewCard({
   metadata = [],
   actions,
   status,
+  statusTone,
+  statusWrapper = 'badge',
   hideWhenNoMedia = false,
 }: MediaPreviewCardProps) {
   const displaySrc = thumbnailSrc ?? src;
@@ -116,7 +123,13 @@ export function MediaPreviewCard({
               </Stack>
             ) : null}
           </Stack>
-          {status ? <Badge variant="light">{status}</Badge> : null}
+          {!status ? null : statusWrapper === 'none' ? (
+            status
+          ) : statusTone ? (
+            <StatusBadge status={statusTone} data-gds-status-tone={statusTone}>{status}</StatusBadge>
+          ) : (
+            <Badge variant="light">{status}</Badge>
+          )}
         </Group>
         {actions ? <ActionBar {...actions} /> : null}
       </Stack>
