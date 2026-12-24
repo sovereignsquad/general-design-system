@@ -2437,16 +2437,16 @@ function BottomTabNavigationDemo() {
   const [sheetOpenFor, setSheetOpenFor] = useState<string | null>(null);
   const items = [
     { id: 'browse', label: 'Browse', icon: <GdsIcon icon="Search" /> },
-    { id: 'saved', label: 'Saved', icon: <GdsIcon icon="Favorite" /> },
+    { id: 'saved', label: 'Saved', icon: <GdsIcon icon="Favorite" />, count: 3 },
     { id: 'book', label: 'Book', icon: <GdsIcon icon="Calendar" /> },
-    { id: 'inbox', label: 'Inbox', icon: <GdsIcon icon="Inbox" /> },
+    { id: 'inbox', label: 'Inbox', icon: <GdsIcon icon="Inbox" />, count: 126, countLabel: 'unread messages' },
     { id: 'profile', label: 'Profile', icon: <GdsIcon icon="Profile" /> },
   ];
 
   return (
     <SectionPanel
       title="Bottom tab navigation"
-      description="A viewport-fixed, mobile-only surface, shown inside a bounded frame that acts as its viewport. The frame is a shipped primitive, not page scaffolding: it establishes a containing block so the bar pins to the frame instead of the window, and publishes its width class so the bar's breakpoint gate resolves against the frame. Outside a frame the bar behaves exactly as before. The active tab carries aria-current. An item with an href is a real link; this example's items have none, so each renders as a button that only switches the active tab."
+      description="A viewport-fixed, mobile-only surface, shown inside a bounded frame that acts as its viewport. The frame is a shipped primitive, not page scaffolding: it establishes a containing block so the bar pins to the frame instead of the window, and publishes its width class so the bar's breakpoint gate resolves against the frame. Outside a frame the bar behaves exactly as before. The active tab carries aria-current. An item with an href is a real link; this example's items have none, so each renders as a button that only switches the active tab. Saved and Inbox carry a count: it is capped, shown on the icon, and read with the tab name. An item drawn by renderItem draws its own count."
     >
       <GdsViewportFrame width="compact" label="Compact width — the class this surface is built for">
         <GdsStack gap="sm">

@@ -514,6 +514,7 @@ export const ar = {
   'gds.themeGeometry.differs': "لا يتطابق",
   'gds.confirm.typeToConfirm': "اكتب {name} للتأكيد",
   'gds.confirm.typedMismatch': "النص غير متطابق بعد.",
+  'gds.bottomTabBar.countLabel': "جديدة",
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",

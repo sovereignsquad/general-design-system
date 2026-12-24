@@ -31,6 +31,11 @@ interface GdsCountBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' |
   anchor?: ReactNode;
   /** Stack box size when `anchor` is given. */
   anchorSize?: number | string;
+  /**
+   * Announce changes through a `role="status"` region; defaults to `true`. Set `false` inside a
+   * link or button: browsers leave a status region out of the control's accessible name.
+   */
+  live?: boolean;
 }
 
 /**
@@ -74,7 +79,7 @@ const toneColor: Record<GdsCountBadgeTone, { bg: string; fg: string }> = {
  * ```
  */
 export function GdsCountBadge(props: GdsCountBadgeProps) {
-  const { label, tone = 'danger', anchor, anchorSize = '1.5em', value, cap, showZero, dot, style, ...rest } =
+  const { label, tone = 'danger', anchor, anchorSize = '1.5em', live = true, value, cap, showZero, dot, style, ...rest } =
     props as GdsCountBadgeBaseProps & {
       value?: number;
       cap?: number;
@@ -98,7 +103,8 @@ export function GdsCountBadge(props: GdsCountBadgeProps) {
       circle={dot || undefined}
       aria-hidden="true"
       {...rest}
-      style={{ backgroundColor: colors.bg, color: colors.fg, border: 'none', ...style }}
+      // Mantine's badge grid lets the label shrink below its text, which clips "99+".
+      style={{ backgroundColor: colors.bg, color: colors.fg, border: 'none', minWidth: dot ? undefined : 'max-content', ...style }}
     >
       {dot ? '​' : display}
     </Badge>
@@ -106,7 +112,7 @@ export function GdsCountBadge(props: GdsCountBadgeProps) {
 
   // Live region always mounts; its text, not the decorative pill, is what AT hears.
   const liveRegion = (
-    <span role="status">
+    <span role={live ? 'status' : undefined}>
       <VisuallyHidden>{visible ? announcement : ''}</VisuallyHidden>
     </span>
   );

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "d011c584b10ada2e8812c14330e4e941071ac01b",
+  "commit": "f8152824afb8bba602a970280ff06a1d75ed1680",
   "counts": {
     "token-published": 574,
     "token-declared": 487,
@@ -43713,7 +43713,7 @@
       "name": "BottomTabBarProps.items",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "PublicNavItem[]"
     },
@@ -43723,7 +43723,7 @@
       "name": "BottomTabBarProps.activeId",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "string"
     },
@@ -43733,7 +43733,7 @@
       "name": "BottomTabBarProps.emphasizedItemId",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "string"
     },
@@ -43743,7 +43743,7 @@
       "name": "BottomTabBarProps.maxItems",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "number"
     },
@@ -43753,7 +43753,7 @@
       "name": "BottomTabBarProps.onNavItemSelect",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "(id: string) => void"
     },
@@ -43763,7 +43763,7 @@
       "name": "BottomTabBarProps.ariaLabel",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "string"
     },
@@ -43773,7 +43773,7 @@
       "name": "BottomTabBarProps.className",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "string"
     },
@@ -43783,7 +43783,7 @@
       "name": "BottomTabBarProps.renderItem",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "type": "(item: PublicNavItem, active: boolean, emphasized: boolean) => ReactNode"
     },
@@ -54125,7 +54125,7 @@
       "name": "PublicNavProps.items",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 23
+        "line": 29
       },
       "type": "PublicNavItem[]"
     },
@@ -54135,7 +54135,7 @@
       "name": "PublicNavProps.activeId",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 23
+        "line": 29
       },
       "type": "string"
     },
@@ -54145,7 +54145,7 @@
       "name": "PublicNavProps.renderLink",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 23
+        "line": 29
       },
       "type": "(item: PublicNavItem, active: boolean) => ReactNode"
     },
@@ -54155,7 +54155,7 @@
       "name": "PublicNavProps.onNavItemSelect",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 23
+        "line": 29
       },
       "type": "(id: string) => void"
     },
@@ -58242,7 +58242,7 @@
         "file": "packages/gds-core/src/locales/ar.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:de#5806",
@@ -58252,7 +58252,7 @@
         "file": "packages/gds-core/src/locales/de.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:en#5807",
@@ -58262,7 +58262,7 @@
         "file": "packages/gds-core/src/locales/en.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:es#5808",
@@ -58272,7 +58272,7 @@
         "file": "packages/gds-core/src/locales/es.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:fr#5809",
@@ -58282,7 +58282,7 @@
         "file": "packages/gds-core/src/locales/fr.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:he#5810",
@@ -58292,7 +58292,7 @@
         "file": "packages/gds-core/src/locales/he.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:hu#5811",
@@ -58302,7 +58302,7 @@
         "file": "packages/gds-core/src/locales/hu.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:it#5812",
@@ -58312,7 +58312,7 @@
         "file": "packages/gds-core/src/locales/it.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:ja#5813",
@@ -58322,7 +58322,7 @@
         "file": "packages/gds-core/src/locales/ja.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:ko#5814",
@@ -58332,7 +58332,7 @@
         "file": "packages/gds-core/src/locales/ko.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:ru#5815",
@@ -58342,7 +58342,7 @@
         "file": "packages/gds-core/src/locales/ru.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-package:zh#5816",
@@ -58352,7 +58352,7 @@
         "file": "packages/gds-core/src/locales/zh.ts",
         "line": 1
       },
-      "keyCount": 517
+      "keyCount": 518
     },
     {
       "id": "locale-pack-site:ar#5817",

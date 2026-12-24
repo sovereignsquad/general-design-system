@@ -514,6 +514,7 @@ export const de = {
   'gds.themeGeometry.differs': "Stimmt nicht überein",
   'gds.confirm.typeToConfirm': "Geben Sie zur Bestätigung {name} ein",
   'gds.confirm.typedMismatch': "Der Text stimmt noch nicht überein.",
+  'gds.bottomTabBar.countLabel': "neu",
   'gds.pullToRefresh.refreshing': "Wird aktualisiert…",
   'gds.pullToRefresh.refreshed': "Inhalt aktualisiert",
   'gds.pullToRefresh.failed': "Konnte nicht aktualisiert werden",

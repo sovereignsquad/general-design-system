@@ -17,6 +17,12 @@ export interface PublicNavItem {
   icon?: ReactNode;
   /** Disabled items are dimmed and non-interactive in icon-based surfaces. */
   disabled?: boolean;
+  /** Count shown on the item's icon by `BottomTabBar`; zero hides it. */
+  count?: number;
+  /** What is counted, read after the number: "3 unread messages". Defaults to a translated "new". */
+  countLabel?: string;
+  /** Above this the badge reads `{countCap}+`. Defaults to 99. */
+  countCap?: number;
 }
 
 /** Props for the `PublicNav` component. */

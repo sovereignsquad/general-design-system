@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Anchor, Box, Stack, Text } from '@mantine/core';
 import { gdsZIndexToken , useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GdsCountBadge } from './GdsCountBadge';
 import type { PublicNavItem } from './PublicNav';
 import { BOTTOM_TAB_HEIGHT, BOTTOM_TAB_MAX_ITEMS } from './BottomTabBar.shared';
 
@@ -40,7 +41,8 @@ function resolveActiveId(items: PublicNavItem[], activeId?: string): string | un
 /**
  * Fixed, mobile-only (`data-gds-viewport-gated="sm"`) bottom tab navigation rendered from
  * `PublicNavItem[]`. Theme-tokened and safe-area aware, with an optional raised
- * accent center action. Throws if given more than `maxItems` (capped at
+ * accent center action. An item with a `count` shows a `GdsCountBadge` on its icon, and the
+ * count is part of the tab's accessible name; a change is not announced on its own. A `renderItem` item draws its own count. Throws if given more than `maxItems` (capped at
  * {@link BOTTOM_TAB_MAX_ITEMS}); renders nothing when there are no items.
  */
 export function BottomTabBar({
@@ -111,10 +113,35 @@ export function BottomTabBar({
           );
         }
 
+        // After the label in the DOM, so the tab reads as its name and then the count.
+        const badge =
+          item.count === undefined ? null : (
+            <Box
+              data-gds-tab-count=""
+              style={{
+                position: 'absolute',
+                top: 'calc(-1 * var(--gds-space-xs))',
+                insetInlineStart: '50%',
+                marginInlineStart: 'var(--gds-space-xs)',
+                // Without it the box shrinks to the space left of the tab and clips the number.
+                width: 'max-content',
+              }}
+            >
+              <GdsCountBadge
+                value={item.count}
+                cap={item.countCap}
+                label={item.countLabel ?? t('gds.bottomTabBar.countLabel', "new")}
+                size="sm"
+                live={false}
+              />
+            </Box>
+          );
+
         const content = emphasized ? (
           <Box
             aria-hidden={false}
             style={{
+              position: 'relative',
               marginTop: -18,
               width: 56,
               height: 56,
@@ -132,13 +159,15 @@ export function BottomTabBar({
             <Text span fz={10} fw={700} style={{ lineHeight: 1 }}>
               {item.label}
             </Text>
+            {badge}
           </Box>
         ) : (
-          <Stack gap="text-gap-xtight" align="center" justify="center">
+          <Stack gap="text-gap-xtight" align="center" justify="center" style={{ position: 'relative' }}>
             {item.icon}
             <Text span fz={11} fw={active ? 700 : 500} style={{ lineHeight: 1 }}>
               {item.label}
             </Text>
+            {badge}
           </Stack>
         );
         const shared = {

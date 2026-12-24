@@ -1312,7 +1312,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Application Shell & Navigation',
     family: 'public',
     section: 'Shell & Navigation Guidance',
-    summary: 'Mobile-first persistent bottom tab bar driven by nav items, with safe-area insets, an active token, and an optional raised center action.',
+    summary: 'Mobile-first persistent bottom tab bar driven by nav items, with safe-area insets, an active token, capped counts, and an optional raised center action.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'BottomTabBar, BOTTOM_TAB_MAX_ITEMS, BOTTOM_TAB_HEIGHT, GdsViewportFrame',
   },

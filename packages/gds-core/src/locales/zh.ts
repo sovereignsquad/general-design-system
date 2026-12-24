@@ -514,6 +514,7 @@ export const zh = {
   'gds.themeGeometry.differs': "不匹配",
   'gds.confirm.typeToConfirm': "输入 {name} 进行确认",
   'gds.confirm.typedMismatch': "文本尚不匹配。",
+  'gds.bottomTabBar.countLabel': "条新内容",
   'gds.pullToRefresh.refreshing': "正在刷新…",
   'gds.pullToRefresh.refreshed': "内容已刷新",
   'gds.pullToRefresh.failed': "无法刷新",

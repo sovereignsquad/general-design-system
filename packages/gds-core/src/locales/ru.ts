@@ -514,6 +514,7 @@ export const ru = {
   'gds.themeGeometry.differs': "Не соответствует",
   'gds.confirm.typeToConfirm': "Введите {name} для подтверждения.",
   'gds.confirm.typedMismatch': "Текст пока не совпадает.",
+  'gds.bottomTabBar.countLabel': "не просмотрено",
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
