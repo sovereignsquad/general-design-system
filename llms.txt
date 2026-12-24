@@ -29,11 +29,12 @@ import '@sovereignsquad/gds-theme/styles.css';
 2. Wrap the app once in `GdsProvider`, then compose components:
 
 ```tsx
-import { GdsProvider, MetricCard, SemanticButton } from '@sovereignsquad/gds';
+import { GdsProvider, MetricCard, PageTitle, SemanticButton } from '@sovereignsquad/gds';
 
 export default function App() {
   return (
     <GdsProvider defaultColorScheme="light">
+      <PageTitle>Adoption</PageTitle>
       <MetricCard label="Active adopters" value="18 apps" trend={{ tone: 'positive', label: '+2%' }} />
       <SemanticButton action="save" />
     </GdsProvider>
@@ -94,12 +95,13 @@ Start a full page from a governed page template when one matches the task, befor
 
 - Layout: `GdsBox`, `GdsStack`, `GdsInline`, `GdsCluster`, `GdsGrid`, `GdsColumnGrid`/`GdsColumnGridItem` (named 12-column track-span grid), `GdsSplit`, `GdsSidebar`, `GdsContainer`, `GdsBleed`
 - Shells: `AppShell`, `PublicShell`, `AuthShell`, `ArticleShell`, `DiscoveryShell`, `WorkspaceHeader`, `PageHeader`, `GdsBreadcrumbs`
-- Cards/surfaces: `MetricCard`, `ProgressCard`, `GdsMeter`, `ProductCard`, `PublicProductCard`, `EditorialCard`, `EditorialHero`, `InfoCard`, `SectionPanel`, `ReportingSection`, `AccentPanel`, `StatsStrip`
+- Cards/surfaces: `MetricCard`, `GdsStatFigure`, `ProgressCard`, `GdsMeter`, `ProductCard`, `PublicProductCard`, `EditorialCard`, `EditorialHero`, `InfoCard`, `SectionPanel`, `ReportingSection`, `AccentPanel`, `StatsStrip`
 - Component selection (full rules: COMPONENTS_AND_PATTERNS.md "Component Selection Rules"):
   - `SectionPanel` — the titled panel for dashboards, detail pages and settings groups. `tone="warning"`/`"critical"` sets only the background, so the title states the severity.
   - `ReportingSection` — report data only (period, metrics, chart, table and evidence slots; report-worded state copy). Use `SectionPanel`, not `ReportingSection`, when there are no period controls, metrics, charting, table fallback or evidence; settings pages use `GdsSettingsTemplate`.
   - `AccentPanel` — `tone` is a decorative color family with no severity meaning, and the panel has no `role`. Severity goes to `InlineAlert` or `BannerNotice` `severity`, with the severity also stated in text.
   - `PublicProductCard` — retail only: it always renders an availability badge (`state` defaults to `'available'`) and labels its helper rows "Pickup" and "Availability". Courses and other progress-bearing items use `ListingCard`; GDS has no progress slot on a listing card.
+  - `GdsStatFigure` — a label and large value outside a card, with no heading unless `labelOrder` is set.
   - `MetricCard` — one numeric KPI (a count, amount, ratio or duration) and its trend. Not for identifiers, addresses, selections, categorical labels or `-` placeholders; label/value text goes to `DetailFactsTable`.
   - `ProgressCard` — an operation in flight (`role="progressbar"`). A static measurement is a `GdsMeter`.
   - `GdsMeter` — a static measurement within a known range (score, completion %, quota usage) with `role="meter"`; not a progress bar.

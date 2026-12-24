@@ -141,6 +141,7 @@ import {
   PlaceholderPanel,
   ProgressCard,
   GdsMeter,
+  GdsStatFigure,
   ProductCard,
   PublicBrandFooter,
   PublicFlowShell,
@@ -3148,6 +3149,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <GdsStack gap="sm">
           <MetricCard label="Coverage" value="100%" description="Live catalog coverage." trend={{ tone: 'positive', label: '+2%' }} />
           <ProgressCard label="Adoption" value="18 apps" progress={86} progressLabel="Connected teams" />
+          <GdsStatFigure label="Coverage" value="100%" />
           <GdsStack gap="xs">
             <MetadataText>Fit score — a static measurement, role=&quot;meter&quot; not role=&quot;progressbar&quot;</MetadataText>
             <GdsMeter value={72} label="Fit score" />

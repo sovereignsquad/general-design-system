@@ -29,6 +29,8 @@ export * from './LayoutPrimitives';
 export * from './SafeStyles';
 export * from './EmptyState';
 export * from './MetricCard';
+export { GdsStatFigure } from './GdsStatFigure.client';
+export type { GdsStatFigureProps, GdsStatFigureTone } from './GdsStatFigure.client';
 export * from './ProgressCard';
 export * from './GdsMeter';
 export * from './GdsRatingDisplay';

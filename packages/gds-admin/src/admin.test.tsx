@@ -40,6 +40,7 @@ describe('@sovereignsquad/gds-admin', () => {
     );
 
     expect(screen.getByText('Control Center')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Control Center/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Settings' })).toBeInTheDocument();
     expect(screen.getByText('Operations workspace')).toBeInTheDocument();

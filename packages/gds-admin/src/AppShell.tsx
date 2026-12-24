@@ -1,13 +1,13 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Divider, Group, Stack, Text, VisuallyHidden } from '@mantine/core';
-import { DiscoveryShell, ThemeToggle, GdsTitle, useGdsNavPresentation } from '@sovereignsquad/gds-core';
+import { Divider, Group, Stack, Text, Title, VisuallyHidden } from '@mantine/core';
+import { DiscoveryShell, ThemeToggle, useGdsNavPresentation } from '@sovereignsquad/gds-core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** Props for {@link AppShell}. */
 export interface AppShellProps {
-  /** Brand text shown in the header; defaults to "GDS". */
+  /** Brand text shown in the header; defaults to "GDS". Rendered in a `div` at `h3` size, not as a heading. */
   logoText?: string;
   /** Legacy alias for `primaryNavigation`; used only when `primaryNavigation` is absent. */
   navLinks?: ReactNode;
@@ -56,6 +56,8 @@ export interface AppShellProps {
  * AppShell provides the standard GDS application layout.
  * It strictly controls the header, sidebar, and main content area.
  *
+ * The shell emits no heading, so each route supplies its `h1` with `PageHeader` or `PageTitle`.
+ *
  * Built on `DiscoveryShell`. Below the collapse breakpoint the sidebar is a drawer that closes
  * when a click lands on, or inside, a link with `href`, a `button`, a `role="menuitem"` element or
  * an element marked `data-gds-nav-close` (`navigationActivationSelector` in `DiscoveryShell.tsx`).
@@ -88,9 +90,9 @@ export function AppShell({
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">
           <Group wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
             <Stack gap={0} style={{ minWidth: 0 }}>
-              <GdsTitle order={3} lineClamp={1}>
+              <Title order={3} lineClamp={1} renderRoot={(props) => <div {...props} />}>
                 {logoText}
-              </GdsTitle>
+              </Title>
               {headerContext ? (
                 <Text size="sm" c="dimmed" lineClamp={1}>
                   {headerContext}

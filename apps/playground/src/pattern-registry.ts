@@ -314,7 +314,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Dashboard & Panel Surfaces',
     summary: 'Metric and progress cards expose value hierarchy, trend semantics, and mobile-safe prioritization. GdsMeter renders a static score with real role="meter" semantics, distinct from a progress bar.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'MetricCard / ProgressCard / GdsMeter',
+    sourceComponent: 'MetricCard / GdsStatFigure / ProgressCard / GdsMeter',
   },
   {
     id: 'data-toolbars',

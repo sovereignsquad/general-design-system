@@ -3,11 +3,11 @@ import { Alert, Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import { ActionBar } from './ActionBar';
 import { DataToolbar } from './DataToolbar';
 import { GdsChart } from './GdsChart';
+import { GdsStatFigureContent } from './GdsStatFigureContent.client';
 import { ListingCard } from './ListingCard';
 import { SectionPanel } from './SectionPanel';
 import { SimpleDataTable } from './SimpleDataTable';
 import { StateBlock } from './StateBlock';
-import { GdsTitle } from './GdsExampleScope.client';
 
 /** Built-in layout block types the default renderers cover. */
 export type LayoutBlockType = 'hero' | 'stats' | 'cards-grid' | 'table' | 'chart' | 'filter' | 'cta' | 'footer';
@@ -207,14 +207,16 @@ function renderStatsBlock(block: LayoutBlock) {
 
   return (
     <SimpleGrid cols={{ base: 1, md: 3 }}>
-      {items.map((item) => (
-        <Card key={`${block.id}-${asString(item.label, 'Metric')}`} withBorder>
-          <Stack gap="text-gap-xtight">
-            <Text size="sm" c="dimmed">{asString(item.label, 'Metric')}</Text>
-            <GdsTitle order={4}>{asString(item.value, '-')}</GdsTitle>
-          </Stack>
-        </Card>
-      ))}
+      {items.map((item, index) => {
+        const labelId = `${block.id}-stat-${index}`;
+        return (
+          <Card key={`${block.id}-${asString(item.label, 'Metric')}`} withBorder role="group" aria-labelledby={labelId}>
+            <Stack gap="text-gap-xtight">
+              <GdsStatFigureContent labelId={labelId} label={asString(item.label, 'Metric')} value={asString(item.value, '-')} size="h4" appearance="block" />
+            </Stack>
+          </Card>
+        );
+      })}
     </SimpleGrid>
   );
 }

@@ -39,6 +39,8 @@ export * from './GdsCompareButton';
 export * from './SemanticButton';
 export * from './ActionBar';
 export * from './MetricCard';
+export { GdsStatFigure } from './GdsStatFigure.client';
+export type { GdsStatFigureProps, GdsStatFigureTone } from './GdsStatFigure.client';
 export * from './ProgressCard';
 export * from './GdsMeter';
 export * from './GdsRatingDisplay';
