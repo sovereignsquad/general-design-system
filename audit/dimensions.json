@@ -174,13 +174,6 @@
     "englishLeakage": [
       {
         "corpus": "site",
-        "locale": "he",
-        "total": 2513,
-        "untranslated": 1,
-        "rate": 0.04
-      },
-      {
-        "corpus": "site",
         "locale": "ar",
         "total": 2513,
         "untranslated": 0,
@@ -203,6 +196,13 @@
       {
         "corpus": "site",
         "locale": "fr",
+        "total": 2513,
+        "untranslated": 0,
+        "rate": 0
+      },
+      {
+        "corpus": "site",
+        "locale": "he",
         "total": 2513,
         "untranslated": 0,
         "rate": 0

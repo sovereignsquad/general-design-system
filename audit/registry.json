@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "4cc9bd4bd76c105d6592ff980183b6f8291fb698",
+  "commit": "c20a81cbde1075423fdd47584af884443c9ca6c2",
   "counts": {
     "token-published": 574,
     "token-declared": 486,
@@ -40798,7 +40798,7 @@
       "name": "AdminFieldBaseProps.id",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "string"
     },
@@ -40808,7 +40808,7 @@
       "name": "AdminFieldBaseProps.name",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "string"
     },
@@ -40818,7 +40818,7 @@
       "name": "AdminFieldBaseProps.label",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "ReactNode"
     },
@@ -40828,7 +40828,7 @@
       "name": "AdminFieldBaseProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "ReactNode"
     },
@@ -40838,7 +40838,7 @@
       "name": "AdminFieldBaseProps.error",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "ReactNode"
     },
@@ -40848,7 +40848,7 @@
       "name": "AdminFieldBaseProps.required",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "boolean"
     },
@@ -40858,7 +40858,7 @@
       "name": "AdminFieldBaseProps.state",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "AdminFieldState"
     },
@@ -40868,7 +40868,7 @@
       "name": "AdminFieldBaseProps.disabled",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "boolean"
     },
@@ -40878,7 +40878,7 @@
       "name": "AdminFieldBaseProps.readOnly",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 31
+        "line": 33
       },
       "type": "boolean"
     },
@@ -40888,7 +40888,7 @@
       "name": "AdminFormSectionProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 294
+        "line": 296
       },
       "type": "string"
     },
@@ -40898,7 +40898,7 @@
       "name": "AdminFormSectionProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 294
+        "line": 296
       },
       "type": "string"
     },
@@ -40908,7 +40908,7 @@
       "name": "AdminFormSectionProps.children",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 294
+        "line": 296
       },
       "type": "ReactNode"
     },
@@ -40918,7 +40918,7 @@
       "name": "AdminFormSectionProps.withDivider",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 294
+        "line": 296
       },
       "type": "boolean"
     },
@@ -40928,7 +40928,7 @@
       "name": "AdminFormStatusProps.state",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 311
+        "line": 313
       },
       "type": "AdminFormStatusState"
     },
@@ -40938,7 +40938,7 @@
       "name": "AdminFormStatusProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 311
+        "line": 313
       },
       "type": "string"
     },
@@ -40948,7 +40948,7 @@
       "name": "AdminFormStatusProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 311
+        "line": 313
       },
       "type": "ReactNode"
     },
@@ -40958,7 +40958,7 @@
       "name": "AdminFormStatusProps.action",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 311
+        "line": 313
       },
       "type": "ReactNode"
     },
@@ -40968,7 +40968,7 @@
       "name": "AdminFormActionsProps.dirty",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "boolean"
     },
@@ -40978,7 +40978,7 @@
       "name": "AdminFormActionsProps.submitting",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "boolean"
     },
@@ -40988,7 +40988,7 @@
       "name": "AdminFormActionsProps.disabled",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "boolean"
     },
@@ -40998,7 +40998,7 @@
       "name": "AdminFormActionsProps.submitAction",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "ActionBarProps['primary']"
     },
@@ -41008,7 +41008,7 @@
       "name": "AdminFormActionsProps.cancelAction",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "NonNullable<ActionBarProps['secondary']>[number]"
     },
@@ -41018,7 +41018,7 @@
       "name": "AdminFormActionsProps.deleteAction",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "NonNullable<ActionBarProps['tertiary']>[number]"
     },
@@ -41028,7 +41028,7 @@
       "name": "AdminFormActionsProps.secondaryActions",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "ActionBarProps['secondary']"
     },
@@ -41038,7 +41038,7 @@
       "name": "AdminFormActionsProps.tertiaryActions",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "ActionBarProps['tertiary']"
     },
@@ -41048,7 +41048,7 @@
       "name": "AdminFormActionsProps.status",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 362
+        "line": 364
       },
       "type": "ReactNode"
     },
@@ -41058,7 +41058,7 @@
       "name": "AdminCrudFormProps.title",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "string"
     },
@@ -41068,7 +41068,7 @@
       "name": "AdminCrudFormProps.description",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "string"
     },
@@ -41078,7 +41078,7 @@
       "name": "AdminCrudFormProps.status",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "AdminFormStatusProps"
     },
@@ -41088,7 +41088,7 @@
       "name": "AdminCrudFormProps.actions",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "AdminFormActionsProps"
     },
@@ -41098,7 +41098,7 @@
       "name": "AdminCrudFormProps.children",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "ReactNode"
     },
@@ -41108,7 +41108,7 @@
       "name": "AdminCrudFormProps.onSubmit",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "(event: FormEvent<HTMLFormElement>) => void"
     },
@@ -41118,7 +41118,7 @@
       "name": "AdminCrudFormProps.ariaLabel",
       "source": {
         "file": "packages/gds-admin/src/AdminForms.tsx",
-        "line": 419
+        "line": 421
       },
       "type": "string"
     },
@@ -48240,7 +48240,7 @@
       "name": "GdsSavedIndicatorProps.saved",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "boolean"
     },
@@ -48250,7 +48250,7 @@
       "name": "GdsSavedIndicatorProps.saveLabel",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "string"
     },
@@ -48260,7 +48260,7 @@
       "name": "GdsSavedIndicatorProps.unsaveLabel",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "string"
     },
@@ -48270,7 +48270,7 @@
       "name": "GdsSavedIndicatorProps.onSaveChange",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "(saved: boolean) => void"
     },
@@ -48280,7 +48280,7 @@
       "name": "GdsSavedIndicatorProps.mode",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "GdsSavedIndicatorMode"
     },
@@ -48290,7 +48290,7 @@
       "name": "GdsSavedIndicatorProps.disabled",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "boolean"
     },
@@ -48300,7 +48300,7 @@
       "name": "GdsSavedIndicatorProps.anchor",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -48310,7 +48310,7 @@
       "name": "GdsSavedIndicatorProps.anchorSize",
       "source": {
         "file": "packages/gds-core/src/GdsSavedIndicator.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "string | number"
     },
@@ -51522,7 +51522,7 @@
       "name": "PeriodSelectorProps.label",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -51532,7 +51532,7 @@
       "name": "PeriodSelectorProps.description",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -51542,7 +51542,7 @@
       "name": "PeriodSelectorProps.value",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "string"
     },
@@ -51552,7 +51552,7 @@
       "name": "PeriodSelectorProps.options",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "PeriodSelectorOption[]"
     },
@@ -51562,7 +51562,7 @@
       "name": "PeriodSelectorProps.onChange",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "(value: string) => void"
     },
@@ -51572,7 +51572,7 @@
       "name": "PeriodSelectorProps.timezone",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "string"
     },
@@ -51582,7 +51582,7 @@
       "name": "PeriodSelectorProps.scope",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -51592,7 +51592,7 @@
       "name": "PeriodSelectorProps.helperText",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -51602,7 +51602,7 @@
       "name": "PeriodSelectorProps.error",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "ReactNode"
     },
@@ -51612,7 +51612,7 @@
       "name": "PeriodSelectorProps.stale",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "boolean"
     },
@@ -51622,7 +51622,7 @@
       "name": "PeriodSelectorProps.filtered",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "boolean"
     },
@@ -51632,7 +51632,7 @@
       "name": "PeriodSelectorProps.disabled",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "type": "boolean"
     },
@@ -52872,7 +52872,7 @@
       "name": "PublicNavProps.items",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "PublicNavItem[]"
     },
@@ -52882,7 +52882,7 @@
       "name": "PublicNavProps.activeId",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "string"
     },
@@ -52892,7 +52892,7 @@
       "name": "PublicNavProps.renderLink",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "(item: PublicNavItem, active: boolean) => ReactNode"
     },
@@ -52902,7 +52902,7 @@
       "name": "PublicNavProps.onNavItemSelect",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 22
+        "line": 23
       },
       "type": "(id: string) => void"
     },
