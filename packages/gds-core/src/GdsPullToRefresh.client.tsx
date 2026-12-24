@@ -61,6 +61,8 @@ export interface GdsPullToRefreshProps {
   disabled?: boolean;
   /** Called with the rejection reason when `onRefresh` fails. */
   onRefreshError?: (error: unknown) => void;
+  /** Accessible name of the scrolling list when `maxBodyHeight` is set. Localized "List" by default. */
+  bodyLabel?: string;
   /** Accessible name of the refresh control. Localized "Refresh" by default. */
   refreshLabel?: string;
   /** Announced when a refresh starts. */
@@ -90,7 +92,7 @@ export interface GdsPullToRefreshProps {
  */
 export function GdsPullToRefresh({
   onRefresh, children, header, maxBodyHeight, refreshing = false, disabled = false, onRefreshError,
-  refreshLabel, refreshingLabel, refreshedLabel, failedLabel,
+  bodyLabel, refreshLabel, refreshingLabel, refreshedLabel, failedLabel,
 }: GdsPullToRefreshProps) {
   const { t } = useGdsTranslation();
   const { prefersReducedMotion } = useGdsReducedMotion();
@@ -267,6 +269,8 @@ export function GdsPullToRefresh({
         ref={bodyRef}
         mah={maxBodyHeight}
         data-gds-pull-body=""
+        // A bounded list scrolls, so keyboard users need to focus it (WCAG 2.1.1).
+        {...(maxBodyHeight === undefined ? {} : { tabIndex: 0, role: 'group', 'aria-label': bodyLabel ?? t('gds.action.list', 'List') })}
         style={maxBodyHeight === undefined ? undefined : { overflowY: 'auto', overscrollBehaviorY: 'contain' }}
       >
         {children}

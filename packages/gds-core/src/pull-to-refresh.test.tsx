@@ -321,3 +321,22 @@ describe('reduced motion', () => {
     await act(async () => { pending.resolve(); });
   });
 });
+
+describe('bounded list', () => {
+  it('is focusable and named so it can be scrolled with the keyboard', () => {
+    const { body } = setup();
+    expect(body).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('group', { name: 'List' })).toBe(body);
+  });
+
+  it('takes the name from bodyLabel', () => {
+    setup({ bodyLabel: 'Messages' });
+    expect(screen.getByRole('group', { name: 'Messages' })).toBeInTheDocument();
+  });
+
+  it('adds no tab stop when the page scrolls', () => {
+    const { body } = setup({ maxBodyHeight: undefined });
+    expect(body).not.toHaveAttribute('tabindex');
+    expect(body).not.toHaveAttribute('role');
+  });
+});

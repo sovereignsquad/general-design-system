@@ -266,6 +266,7 @@ import {
 import { familyMeta, patternsDefinition, sectionSlug } from './pattern-family-meta';
 import { SiteTourLauncher } from './SiteTourLauncher';
 import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
+import { GDS_AVATAR_BROKEN_PHOTO, GDS_AVATAR_SAMPLE_PHOTO } from './avatar-photo-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 
 const catalogEntryCount = patternRegistry.length;
@@ -1342,7 +1343,7 @@ function GeneratedIdentityDemo() {
   return (
     <SectionPanel
       title="Generated identity: avatars and marks"
-      description="The identity shapes of the generated-imagery system. GdsGeneratedAvatar renders a deterministic mark from a person's name — initials on the house gradient, with a seeded gradient angle so two people with the same initials still differ; no photos, no third-party avatar service. GdsGeneratedMark fills logo-shaped slots: the gradient with one motif rendered prominently, seeded tilt for per-entity distinction. Both follow the active theme via live token references, like every generated surface."
+      description="The identity shapes of the generated-imagery system. GdsGeneratedAvatar renders a deterministic mark from a person's name — initials on the house gradient, with a seeded gradient angle so two people with the same initials still differ; no third-party avatar service. A photo passed as src is shown over the mark; without a photo, or when it cannot load, the mark is shown. GdsGeneratedMark fills logo-shaped slots: the gradient with one motif rendered prominently, seeded tilt for per-entity distinction. Both follow the active theme via live token references, like every generated surface."
     >
       <GdsInline gap="md" align="center">
         <GdsGeneratedAvatar name="Ada Lovelace" seed="user-1" size={56} />
@@ -1353,6 +1354,20 @@ function GeneratedIdentityDemo() {
         <GdsGeneratedMark seed="workspace-nova" icon="Gallery" size={56} />
         <GdsGeneratedMark seed="workspace-tide" icon="Location" size={56} />
       </GdsInline>
+      <GdsInline gap="md" align="center">
+        <GdsGeneratedAvatar name="Grace Hopper" src={GDS_AVATAR_SAMPLE_PHOTO} size="xl" />
+        <GdsGeneratedAvatar name="Ada Lovelace" src={GDS_AVATAR_BROKEN_PHOTO} size="xl" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xs" />
+        <GdsGeneratedAvatar name="Alan Turing" size="sm" />
+        <GdsGeneratedAvatar name="Alan Turing" size="md" />
+        <GdsGeneratedAvatar name="Alan Turing" size="lg" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" />
+      </GdsInline>
+      <BodyText>
+        In the second row, the first avatar has a drawing in place of a photo. The second has
+        a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
+        set by the theme.
+      </BodyText>
       <BodyText>
         The first two avatars share the initials and differ only by seed — the distinction lives
         in geometry, never in hue, because hue belongs to the theme. The site&apos;s own favicon
