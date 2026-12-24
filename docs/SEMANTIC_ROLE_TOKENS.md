@@ -83,6 +83,8 @@ A primary control or info badge filled with the body text colour reads as text. 
 
 `--gds-focus-ring` (#765) and the badge roles `--gds-badge-*` (#968) are defaulted too, because components read them without a fallback and render broken without them. With no value, a badge painted with no background colour and the inherited text colour. Both are generated into `packages/gds-theme/styles.css` (the `gds:axis-defaults` and `gds:badge-defaults` blocks, by `npm run tokens:axis-css`), the badge roles from `getGdsDefaultLaneCssVariables()`. Each badge role is a background/foreground pair derived and contrast-checked together, so it holds 4.5:1 on any surface. Presets and brand themes override both, as with every role here. The chart roles `--gds-chart-*` (#954) follow the same pattern in a `gds:chart-defaults` block; see [CHART_TOKENS.md](CHART_TOKENS.md).
 
+`MeaningBadge` `validation` paints `--gds-badge-validation` with `--gds-badge-validation-fg` (#964), falling back to the solid success pair. Presets and brand themes set the fill to their success colour and derive the foreground at 4.5:1. A theme or stylesheet that sets the fill sets the foreground with it; `badge-tone-pairs-legible` measures the pair.
+
 No default brand-accent text role exists. `--gds-brand-accent` is undefined at this layer, `createPublicBrandTheme` emits no `--gds-*` roles, and `createBrandTheme` emits `--gds-brand-accent` as its input and `--gds-brand-accent-action` as that colour at 4.5:1 on the page and card (role and five-colour forms). Use [`checkGdsContrast`](CONTRAST_CHECKER.md#brand-text-on-role-surfaces) for the brand-coloured text, measured against these surfaces in each scheme the product renders.
 
 ### Button variants keep their emphasis under every preset (#977)

@@ -209,6 +209,15 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
           }
         }
       }
+      const validation = ctx.tokens['--gds-badge-validation'];
+      if (validation) {
+        const fg = ctx.tokens['--gds-badge-validation-fg'];
+        const ratio = fg ? contrastRatio(fg, validation, validation) : null;
+        if (ratio === null || ratio < 4.5) {
+          out.push(violation(ctx, this, fg ? `validation = ${shown(ratio, 4.5)}:1` : 'validation foreground missing', '>= 4.5:1',
+            'Set `--gds-badge-validation-fg` against `--gds-badge-validation`, or derive both with emitBadgeToneCssVariables.'));
+        }
+      }
       return out;
     },
   },

@@ -645,7 +645,7 @@ export function emitBadgeToneCssVariables(base: Record<string, string>): Record<
 
   // Brand fills used as badge backgrounds get a derived foreground too — a fixed foreground
   // on a themeable fill is the same defect wherever it appears.
-  for (const fill of ['--gds-brand-primary', '--gds-brand-accent', '--gds-brand-accent-action', '--gds-bg-info-tag', '--gds-brand-accent-tint']) {
+  for (const fill of ['--gds-brand-primary', '--gds-brand-accent', '--gds-brand-accent-action', '--gds-bg-info-tag', '--gds-brand-accent-tint', '--gds-badge-validation']) {
     for (const [suffix, surface] of [['', card], ['-dark', cardDark]]) {
       const value = base[`${fill}${suffix}`] ?? base[fill];
       if (!value) continue;

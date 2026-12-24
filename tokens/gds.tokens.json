@@ -5,9 +5,9 @@
       "generator": "scripts/generate-dtcg-tokens.mjs",
       "source": "createGdsTokenGraph() from @sovereignsquad/gds-theme",
       "themeCount": 30,
-      "tokenCount": 13854,
+      "tokenCount": 13884,
       "atmosphereTokenCount": 510,
-      "semanticTokenCount": 13344,
+      "semanticTokenCount": 13374,
       "globalTokenCount": 34,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
@@ -2408,6 +2408,21 @@
               "scheme": {
                 "light": "rgb(54, 118, 116)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "default semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -9297,6 +9312,21 @@
               "scheme": {
                 "light": "rgb(26, 119, 93)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "high-contrast semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -16205,6 +16235,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "colorblind-safe semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f6f8fb",
@@ -23105,6 +23150,21 @@
               "scheme": {
                 "light": "rgb(58, 127, 119)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "dark-public semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -30028,6 +30088,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "flat-surface semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f8fafc",
@@ -36932,6 +37007,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "editorial semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#fff7ed",
@@ -43817,6 +43907,21 @@
               "scheme": {
                 "light": "rgb(54, 118, 116)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "brand semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -50710,6 +50815,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "partner-discovery semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#ffffff",
@@ -57595,6 +57715,21 @@
               "scheme": {
                 "light": "#4f8a5b",
                 "dark": "#8fc2a0"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "harbor semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -64488,6 +64623,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "ochre semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#fbf7ee",
@@ -71373,6 +71523,21 @@
               "scheme": {
                 "light": "rgb(26, 142, 76)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "meadow semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -78311,6 +78476,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "linen semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#faf7f1",
@@ -85196,6 +85376,21 @@
               "scheme": {
                 "light": "rgb(86, 132, 63)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "sunset semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -92089,6 +92284,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "oceanic semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#ecfeff",
@@ -98974,6 +99184,21 @@
               "scheme": {
                 "light": "rgb(29, 144, 76)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "forest semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -105867,6 +106092,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "ruby semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#fff1f2",
@@ -112752,6 +112992,21 @@
               "scheme": {
                 "light": "rgb(78, 133, 59)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "amber semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -119671,6 +119926,21 @@
               "scheme": {
                 "light": "rgb(56, 155, 63)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "neon-night semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -126609,6 +126879,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "skyline semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#eef2ff",
@@ -133543,6 +133828,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "aurora semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f0fdfa",
@@ -140458,6 +140758,21 @@
               "scheme": {
                 "light": "rgb(78, 113, 87)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "coral semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -147381,6 +147696,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "mint semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#ecfdf5",
@@ -154266,6 +154596,21 @@
               "scheme": {
                 "light": "rgb(60, 116, 116)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "orchid semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -161189,6 +161534,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "royal semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f5f3ff",
@@ -168108,6 +168468,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "warm semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#fffbf0",
@@ -174993,6 +175368,21 @@
               "scheme": {
                 "light": "rgb(80, 145, 66)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "gilded semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#000000",
+                "dark": "#000000"
               }
             }
           }
@@ -181886,6 +182276,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "cosmic semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f7f3ff",
@@ -188771,6 +189176,21 @@
               "scheme": {
                 "light": "rgb(28, 108, 61)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "monochrome semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
@@ -195664,6 +196084,21 @@
             }
           }
         },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "wireframe semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
+              }
+            }
+          }
+        },
         "bg-canvas": {
           "$type": "color",
           "$value": "#f7f7f5",
@@ -202549,6 +202984,21 @@
               "scheme": {
                 "light": "rgb(33, 128, 116)",
                 "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
+        "badge-validation-fg": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$description": "cobalt semantic role \"badge-validation-fg\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "badge-validation-fg",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#ffffff",
+                "dark": "#000000"
               }
             }
           }
