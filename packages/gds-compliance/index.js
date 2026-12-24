@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
@@ -8,7 +8,7 @@ import { findUnresolvedHtmlVars } from './standalone-html.js';
 import {
   hasRequiredExceptionFields, listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile,
 } from './manifest-validation.js';
-import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkippedFiles, walkRepository } from './scan-scope.js';
+import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkipReason, skippedNameReason, walkRepository } from './scan-scope.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 /** File extensions the source rules read, compared case-insensitively. */
@@ -605,6 +605,38 @@ function staticDirectory(pattern) {
   return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/');
 }
 
+function hasMatchingFile(manifestRoot, directory, pattern) {
+  return readdirSync(resolve(manifestRoot, directory), { withFileTypes: true })
+    .some((entry) => !entry.isDirectory() && matchesScope(directory ? `${directory}/${entry.name}` : entry.name, [pattern]));
+}
+
+/** Skip reasons for a scope, from the paths it names and the git-ignored paths it matches. */
+function explainUnmatchedScope(manifestRoot, scope, gitIgnored) {
+  const pattern = manifestPathForm(scope);
+  const wildcard = pattern.includes('*');
+  if (!wildcard && !existsSync(resolve(manifestRoot, pattern))) return [];
+  const directory = wildcard ? staticDirectory(pattern) : pattern;
+  const reason = findSkipReason(manifestRoot, directory, gitIgnored);
+  // git also lists a directory that merely holds nothing but ignored directories, so a
+  // scope limited to one directory's own files needs a matching file there.
+  const ownFilesOnly = wildcard && pattern.lastIndexOf('/') < pattern.indexOf('*') && !pattern.includes('**');
+  if (reason === 'git-ignore' && ownFilesOnly && !hasMatchingFile(manifestRoot, directory, pattern)) return [];
+  if (reason) return [reason];
+  const segments = pattern.split('/');
+  if (!wildcard || segments.includes('..')) return [];
+
+  // Directory names written after the first wildcard, which no single path can be read for.
+  const named = segments.slice(segments.findIndex((segment) => segment.includes('*')) + 1, -1)
+    .map(skippedNameReason)
+    .filter(Boolean);
+  if (named.length) return named;
+
+  // git lists a wholly ignored directory as one entry, which is not a file the scope matches.
+  return [...gitIgnored].some((path) => matchesScope(path, [pattern]) && statSync(resolve(manifestRoot, path)).isFile())
+    ? ['git-ignore']
+    : [];
+}
+
 function isWithin(path, directory) {
   return directory === '' || path === directory || path.startsWith(`${directory}/`);
 }
@@ -630,15 +662,14 @@ function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored })
     if (!existsSync(absolutePath)) continue;
     if (repositoryFiles.some((path) => isWithin(path, surface) && isScanned(path))) continue;
 
-    const skipped = findSkippedFiles(manifestRoot, surface, gitIgnored)
-      .find((file) => isWithin(file.path, surface) && isScanned(file.path));
+    const reason = findSkipReason(manifestRoot, surface, gitIgnored);
     const extension = statSync(absolutePath).isFile() ? extensionOf(surface) : null;
     notices.push({
       rule: 'path-not-scanned',
       field: 'compliance.protectedSurfacePaths',
       path: surfacePath,
       extension,
-      ...(skipped ? { reason: describeSkip(skipped.reason) } : {}),
+      ...(reason ? { reason: describeSkip(reason) } : {}),
     });
   }
 
@@ -679,15 +710,13 @@ function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, walkedF
       continue;
     }
 
-    const reasons = new Set(scopes.flatMap((scope) => findSkippedFiles(manifestRoot, staticDirectory(scope), gitIgnored)
-      .filter((file) => matchesScope(file.path, [scope]))
-      .map((file) => describeSkip(file.reason))));
+    const reasons = new Set(scopes.flatMap((scope) => explainUnmatchedScope(manifestRoot, scope, gitIgnored)).map(describeSkip));
     findings.push({
       rule: 'exception-scope-no-matches',
       severity: 'error',
       file: exception.surface,
       message: reasons.size
-        ? `Approved exception "${exception.surface}" matches only files that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
+        ? `Approved exception "${exception.surface}" matches no scanned file. Its scope points at paths that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
         : `Approved exception "${exception.surface}" does not match any files in the repository (${scopes.join(', ')}). Remove the stale exception or narrow it to the real implementation path.`,
     });
   }
