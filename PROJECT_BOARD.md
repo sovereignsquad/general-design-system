@@ -158,6 +158,10 @@ value.
   issues without exactly one status label, and failed writes. A failed write, a
   missing `Status` option or a missing key fails the run.
 
+[`close-delivered-issues.yml`](.github/workflows/close-delivered-issues.yml) runs
+the same script for each issue it closes from a `Delivers #N` commit line, since
+its own `GITHUB_TOKEN` changes trigger no workflow.
+
 **Authentication.** The default `GITHUB_TOKEN` cannot reach organization
 projects. The workflow mints a short-lived installation token for the org-owned
 **Project Board Management** GitHub App (Organization projects: read and write;
