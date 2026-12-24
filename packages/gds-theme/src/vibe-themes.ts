@@ -118,6 +118,12 @@ export interface GdsVibeThemeFields {
    */
   actionGradient?: Partial<Record<'light' | 'dark', GdsVibeActionGradient>>;
   /**
+   * The foreground on the primary fill in one scheme, in place of the derived white or black.
+   * The accessibility floor requires 4.5:1 against `--gds-vibe-primary`.
+   * Emitted as `--gds-action-fill-fg`.
+   */
+  actionFillFg?: Partial<Record<'light' | 'dark', string>>;
+  /**
    * Reserved sub-brand accent lane: see {@link GdsAiAccentLane}. Optional and
    * absent for every preset without a distinct AI/sub-brand identity.
    */
@@ -346,8 +352,8 @@ export function getGdsVibeThemeCssVariables(presetId: GdsThemePresetId, colorSch
       ? `color-mix(in srgb, ${primary} 18%, ${dark ? vibe.surfaceDark : vibe.surfaceLight})`
       : `radial-gradient(circle at 50% 50%, color-mix(in srgb, ${accent} 34%, ${dark ? vibe.surfaceDark : vibe.surfaceLight}) 0%, color-mix(in srgb, ${primary} 22%, ${dark ? vibe.surfaceDark : vibe.surfaceLight}) 100%)`,
     '--gds-vibe-atmosphere': vibe.flatSurfaces ? '0' : '1',
-    // Label on a filled primary button: white or black, whichever reaches 4.5:1 on the fill.
-    '--gds-action-fill-fg': readableForeground(primary, 4.5, '#ffffff'),
+    // Label on a filled primary button: the preset's own, else white or black at 4.5:1.
+    '--gds-action-fill-fg': vibe.actionFillFg?.[colorScheme] ?? readableForeground(primary, 4.5, '#ffffff'),
     // The primary at 4.5:1 on this scheme's canvas and card: the outline button's border.
     '--gds-action-outline': separated(primary, surfaces, dark, 4.5),
   };

@@ -724,6 +724,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Eight-week evening course at the community studio.": "在社区工作室进行为期八周的晚间课程。",
   "Email": "电子邮件",
   "Email lane": "电子邮件通道",
+  "Email me updates": "通过电子邮件向我发送更新",
   "Embed Surfaces": "嵌入表面",
   "Embeds and media should render inside the sanctioned GDS containment surfaces.": "嵌入物和媒体应在认可的 GDS 遏制表面内渲染。",
   "Embeds and third-party maps must live inside sanctioned panel chrome with governed states.": "嵌入和第三方地图必须位于受管制状态的批准面板镀铬内。",

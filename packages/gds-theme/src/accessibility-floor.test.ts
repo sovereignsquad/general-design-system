@@ -3,7 +3,7 @@ import {
   auditGdsAccessibilityFloor, describeGdsAccessibilityFloor,
   gdsAccessibilityFloorRules, validateGdsAccessibilityFloor,
 } from './accessibility-floor';
-import { getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
+import { getGdsVibeThemeCssVariables, getGdsVibeThemes, resolveGdsVibeTheme } from './vibe-themes';
 
 const base = getGdsVibeThemeCssVariables('default', 'light');
 // The default light sidebar matches both page and card, so it always carries the
@@ -87,5 +87,22 @@ describe('accessibility floor at a threshold boundary', () => {
       },
     });
     expect(violations.find((v) => v.ruleId === 'outline-accent-text-contrast')?.actual).toBe('#0078d7 on #ffffff = 4.49:1');
+  });
+});
+
+describe('preset-supplied foreground on the primary fill (#770)', () => {
+  it('emits it for its scheme only and measures it', () => {
+    const vibe = resolveGdsVibeTheme('default');
+    const { '--gds-vibe-primary': fill, '--gds-action-fill-fg': derived } = getGdsVibeThemeCssVariables('default', 'light');
+    vibe.actionFillFg = { light: fill };
+    try {
+      const tokens = getGdsVibeThemeCssVariables('default', 'light');
+      expect(tokens['--gds-action-fill-fg']).toBe(fill);
+      expect(getGdsVibeThemeCssVariables('default', 'dark')['--gds-action-fill-fg']).not.toBe(fill);
+      expect(probe(tokens).map((finding) => finding.ruleId)).toContain('primary-cta-text-contrast');
+    } finally {
+      delete vibe.actionFillFg;
+    }
+    expect(getGdsVibeThemeCssVariables('default', 'light')['--gds-action-fill-fg']).toBe(derived);
   });
 });

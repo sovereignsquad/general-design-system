@@ -9,12 +9,14 @@
 // - The filled button differs from light, outline, subtle and default.
 // - Filled red differs from light red.
 // - Every variant's label measures at least 4.5:1 against that background.
+// - On /patterns/operations, the active segment label (4.5:1) and a checked checkbox tick (3:1).
 import sharp from 'sharp';
 import { createCdpClient, launchBrowser, startPreviewServer, wait, waitForReady, evaluate } from './lib/browser-runtime.mjs';
 
 const baseUrl = process.env.GDS_BUTTON_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system';
 const ownsPreviewServer = !process.env.GDS_BUTTON_BASE_URL;
 const route = '/patterns/feedback';
+const controlsRoute = '/patterns/operations';
 const { getGdsVibeThemes } = await import(new URL('../packages/gds-theme/dist/tokens.mjs', import.meta.url).href);
 const presets = getGdsVibeThemes().map((theme) => theme.id);
 if (presets.length === 0) {
@@ -25,6 +27,7 @@ if (presets.length === 0) {
 const failures = [];
 let worst = { ratio: Infinity, label: '' };
 let measuredButtons = 0;
+let measuredControls = 0;
 
 const lum = ([r, g, b]) => {
   const f = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -98,6 +101,40 @@ async function open(client, preset, scheme) {
   return false;
 }
 
+// The other surfaces filled with the primary: the active segment (label, 4.5:1) and a checked
+// checkbox (tick, 3:1).
+const CONTROLS = `(() => {
+  const label = document.querySelector('.mantine-SegmentedControl-label[data-active]');
+  const indicator = label?.closest('.mantine-SegmentedControl-root').querySelector('.mantine-SegmentedControl-indicator');
+  const box = document.querySelector('.mantine-Checkbox-input:checked');
+  if (!indicator || !box) return null;
+  const tick = box.parentElement.querySelector('.mantine-Checkbox-icon');
+  return [
+    { id: 'active segment', fg: getComputedStyle(label).color, bg: getComputedStyle(indicator).backgroundColor, min: 4.5 },
+    { id: 'checkbox tick', fg: getComputedStyle(tick).color, bg: getComputedStyle(box).backgroundColor, min: 3 },
+  ];
+})()`;
+
+async function measureControls(client, preset, scheme) {
+  await client.send('Page.navigate', { url: `${baseUrl.replace(/\/$/, '')}${controlsRoute}` });
+  await wait(200);
+  await waitForReady(client);
+  let controls = null;
+  for (let i = 0; i < 60 && !controls; i += 1) {
+    if (await evaluate(client, `document.documentElement.getAttribute('data-gds-theme-preset') === '${preset}'`)) controls = await evaluate(client, CONTROLS);
+    if (!controls) await wait(100);
+  }
+  if (!controls) { failures.push(`${preset} ${scheme}: no active segment and checked checkbox on ${controlsRoute}.`); return; }
+  for (const { id, fg, bg, min } of controls) {
+    const text = parseColor(fg);
+    const fill = parseColor(bg);
+    if (!text || !fill || fill.a < 1) { failures.push(`${preset} ${scheme} ${id}: cannot measure ${fg} on ${bg}.`); continue; }
+    const measured = ratio(text.rgb, fill.rgb);
+    measuredControls += 1;
+    if (measured < min) failures.push(`${preset} ${scheme} ${id}: ${measured.toFixed(2)}:1, needs ${min}:1.`);
+  }
+}
+
 try {
   const client = await createCdpClient(session.webSocketDebuggerUrl);
   await client.send('Page.enable');
@@ -142,6 +179,7 @@ try {
       if (results['red-filled'] && results['red-light'] && distance(results['red-filled'], results['red-light']) < 40) {
         failures.push(`${preset} ${scheme}: red filled and red light share the background rgb(${results['red-filled'].join(', ')}).`);
       }
+      await measureControls(client, preset, scheme);
     }
   }
   await client.close();
@@ -151,9 +189,10 @@ try {
 }
 
 if (measuredButtons === 0) failures.push('No button was measured; this gate must not pass vacuously.');
+if (measuredControls === 0) failures.push('No segment or checkbox was measured; this gate must not pass vacuously.');
 if (failures.length > 0) {
   console.error(`Button variant runtime verification failed (${failures.length}):\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Button variant runtime verification passed: ${measuredButtons} buttons across ${presets.length} presets x 2 schemes; filled stays distinct from light, outline, subtle and default; worst label ${worst.ratio.toFixed(2)}:1 (${worst.label}).`);
+console.log(`Button variant runtime verification passed: ${measuredButtons} buttons across ${presets.length} presets x 2 schemes; filled stays distinct from light, outline, subtle and default; ${measuredControls} active segments and checkbox ticks legible; worst button label ${worst.ratio.toFixed(2)}:1 (${worst.label}).`);
 process.exit(0);
