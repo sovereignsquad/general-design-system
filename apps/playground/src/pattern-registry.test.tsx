@@ -167,6 +167,18 @@ describe('playground pattern registry', () => {
     expect(screen.getByRole('link', { name: 'Open theme governance' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Open exception-surface rules' })).toBeTruthy();
   });
+
+  it('keeps the auth shell example one level below its entry heading', () => {
+    const { container, unmount } = renderWithGds(<PatternFamilyPage family="access" />);
+
+    const entry = container.querySelector('#entry-auth-shells');
+    expect(entry).not.toBeNull();
+    const entryHeading = entry!.querySelector('h3');
+    expect(entryHeading?.textContent).toBe('Auth Shells');
+    const exampleTitle = [...entry!.querySelectorAll('h2, h3, h4')].find((heading) => heading.textContent === 'Sign in to GDS');
+    expect(exampleTitle?.tagName).toBe('H4');
+    unmount();
+  });
 });
 
 describe('numbers quoted in coverage metadata match the system', () => {
