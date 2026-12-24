@@ -201,9 +201,9 @@ The table lists each public component whose own source file writes its heading, 
 | `DocsPageShell` | `gds-core/src/DocsPageShell.tsx` | `h1` | `-` | Page heading |
 | `BrowseSurface` | `gds-core/src/BrowseSurface.tsx` | `h1` | `-` | Page heading |
 | `EditorialHero` | `gds-core/src/EditorialHero.tsx` | `h1` | `-` | Page heading |
-| `AuthShell` | `gds-core/src/AuthShell.tsx` | `h1` | `titleOrder` | 1 to 6; `h2` size at 1 and 2 |
+| `AuthShell` | `gds-core/src/AuthShell.tsx` | `h1` | `titleOrder` | 1 to 6, one visual size |
 | `AppShell` | `gds-admin/src/AppShell.tsx` | `none` | `-` | Logo text is not a heading |
-| `EmptyState` | `gds-core/src/EmptyState.tsx` | `h3` | `titleOrder` | 2 to 6 |
+| `EmptyState` | `gds-core/src/EmptyState.tsx` | `h3` | `titleOrder` | 2 to 6, one visual size |
 | `StateBlock` | `gds-core/src/StateBlock.tsx` | `h3` | `titleOrder` | `h4` when `compact` |
 | `SectionPanel` | `gds-core/src/SectionPanel.tsx` | `h3` | `titleOrder` | 2 to 6 |
 | `MetricCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
