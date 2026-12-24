@@ -106,3 +106,17 @@ describe('preset-supplied foreground on the primary fill (#770)', () => {
     expect(getGdsVibeThemeCssVariables('default', 'light')['--gds-action-fill-fg']).toBe(derived);
   });
 });
+
+describe('badge.validation pair (#964)', () => {
+  const rules = (tokens: Record<string, string>) =>
+    validateGdsAccessibilityFloor({ presetId: 'default', scheme: 'light', tokens })
+      .map((violation) => violation.ruleId);
+
+  it('fails an unreadable validation foreground and a missing one', () => {
+    const tokens = getGdsVibeThemeCssVariables('default', 'light');
+    const fill = tokens['--gds-badge-validation'];
+    expect(rules({ ...tokens, '--gds-badge-validation-fg': fill })).toContain('badge-tone-pairs-legible');
+    const { '--gds-badge-validation-fg': _fg, ...without } = tokens;
+    expect(rules(without)).toContain('badge-tone-pairs-legible');
+  });
+});

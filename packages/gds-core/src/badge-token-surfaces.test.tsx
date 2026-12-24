@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderWithGds } from '../../../test-utils/render';
 import { ChartTokenPanel } from './ChartTokenPanel';
 import { GdsRemovableTag } from './GdsRemovableTag';
+import { MeaningBadge } from './MeaningBadge';
 import { MetricCard } from './MetricCard';
 import { CountBadge } from './StatusBadge';
 
@@ -40,5 +41,14 @@ describe('status surfaces read badge token pairs (#952)', () => {
   it('ChartTokenPanel state badge paints a soft pair', () => {
     const { container } = renderWithGds(<ChartTokenPanel title="Visits" summary="Weekly visits" state="permission-limited" />);
     expect(badgeStyle(container, 'permission limited')).toContain('var(--gds-badge-soft-info)');
+  });
+});
+
+describe('MeaningBadge validation reads the badge.validation role (#964)', () => {
+  it('paints the validation pair with the success pair as fallback', () => {
+    const { container } = renderWithGds(<MeaningBadge variant="validation" label="Verified" />);
+    const style = badgeStyle(container, 'Verified');
+    expect(style).toContain('var(--gds-badge-validation, var(--gds-badge-solid-success');
+    expect(style).toContain('var(--gds-badge-validation-fg, var(--gds-badge-solid-success-fg');
   });
 });

@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 495,
+  "tokenUniverse": 496,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2475,
+  "cellsEvaluated": 2480,
   "obligationsSatisfied": {
-    "listed": 492,
-    "demoed": 354,
-    "explained": 212,
-    "variationsShown": 486,
-    "useCase": 115
+    "listed": 493,
+    "demoed": 356,
+    "explained": 213,
+    "variationsShown": 487,
+    "useCase": 114
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 107,
-  "tokensWithGaps": 388,
+  "tokensWithGaps": 389,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -5795,12 +5795,12 @@
         "ts-emitter"
       ],
       "listed": true,
-      "demoed": false,
+      "demoed": true,
       "explained": true,
       "variationsShown": true,
-      "useCase": true,
+      "useCase": false,
       "gaps": [
-        "demoed"
+        "useCase"
       ]
     },
     {
@@ -5851,6 +5851,21 @@
     {
       "token": "--gds-badge-soft-info",
       "role": "badge-soft-info",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-badge-validation-fg",
+      "role": "badge-validation-fg",
       "declaredIn": [
         "styles.css"
       ],

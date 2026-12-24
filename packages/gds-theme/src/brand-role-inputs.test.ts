@@ -95,3 +95,14 @@ describe('five-colour adapter (#756)', () => {
     expect(mantineTheme.headings.fontFamily).toBe('Anton, system-ui, sans-serif');
   });
 });
+
+describe('badge.validation foreground (#964)', () => {
+  it('pairs the validation fill at 4.5:1 in every brand form and scheme', () => {
+    for (const { cssVariables } of [createBrandTheme({ roles: full }), createBrandTheme({ roles: minimal }), createBrandTheme('harbor'), createBrandTheme('ochre')]) {
+      for (const suffix of ['', '-dark']) {
+        const fill = cssVariables[`--gds-badge-validation${suffix}`];
+        expect(getGdsContrastRatio(cssVariables[`--gds-badge-validation-fg${suffix}`], fill)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});

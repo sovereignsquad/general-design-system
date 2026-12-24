@@ -328,6 +328,8 @@ import { MeaningBadge } from '@sovereignsquad/gds-core';
 
 Variants map to brand tokens; meaning is always conveyed by label text, not color alone.
 
+`validation` paints `--gds-badge-validation` with `--gds-badge-validation-fg`. GDS presets and brand themes set the fill to the success colour and derive the foreground at 4.5:1. To give validation its own colour, set both variables (and their `-dark` forms where the theme carries them).
+
 ---
 
 ## B8 — Resilient card media (`MediaWithFallback`)

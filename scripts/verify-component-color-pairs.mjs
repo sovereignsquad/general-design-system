@@ -43,13 +43,15 @@ function resolve(value, vars) {
 // A style object that sets a background AND a colour has declared a pair. Matching the object
 // rather than the file keeps unrelated declarations from being paired with each other.
 const OBJECT = /\{([^{}]*(?:background(?:Color)?|background)\s*:[^{}]*color\s*:[^{}]*|[^{}]*color\s*:[^{}]*background(?:Color)?\s*:[^{}]*)\}/g;
-const BG = /(?:^|[\s,{])(?:background|backgroundColor|background-color)\s*:\s*(?:`|')([^`']+)(?:`|')/;
-const FG = /(?:^|[\s,{])color\s*:\s*(?:`|')([^`']+)(?:`|')/;
+// The same pair declared as a `{ bg, fg }` token map and applied to the style later.
+const TOKEN_MAP = /\{([^{}]*\bbg\s*:\s*['`][^{}]*\bfg\s*:\s*['`][^{}]*)\}/g;
+const BG = /(?:^|[\s,{])(?:bg|background|backgroundColor|background-color)\s*:\s*(?:`|')([^`']+)(?:`|')/;
+const FG = /(?:^|[\s,{])(?:fg|color)\s*:\s*(?:`|')([^`']+)(?:`|')/;
 
 const pairs = [];
 for (const file of walk(join(ROOT, 'packages'))) {
   const source = readFileSync(file, 'utf8');
-  for (const [, body] of source.matchAll(OBJECT)) {
+  for (const [, body] of [...source.matchAll(OBJECT), ...source.matchAll(TOKEN_MAP)]) {
     const bg = BG.exec(body)?.[1];
     const fg = FG.exec(body)?.[1];
     if (!bg || !fg) continue;

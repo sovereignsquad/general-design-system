@@ -623,6 +623,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-badge-solid-info-fg: light-dark(#ffffff, #000000);
   --gds-badge-soft-info: light-dark(rgb(230, 233, 236), rgb(62, 69, 86));
   --gds-badge-soft-info-fg: light-dark(#000000, #ffffff);
+  --gds-badge-validation-fg: light-dark(#ffffff, #000000);
   --gds-badge-soft-neutral: light-dark(#ffffff, rgb(44, 51, 68));
   --gds-badge-soft-neutral-fg: light-dark(#000000, #ffffff);
   --gds-badge-solid-neutral: light-dark(#64748b, #cbd5e1);
