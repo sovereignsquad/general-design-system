@@ -224,8 +224,12 @@ chain, or `npm run preflight`, for an ordinary change.
 - **Locally, run only what the change touches:** its tests, lint, and the generator or gate it
   affects. `node scripts/run-checks.mjs --tier change` reproduces the pull request check.
 - **Regenerate artifacts with `npm run artifacts:refresh`, never by hand.**
-- **The merge is not the finish line.** Follow the run on `main` to its conclusion before closing
-  the issue or claiming delivery.
+- **The merge is not the finish line.** Follow the run on `main` to its conclusion before claiming
+  delivery.
+- **Delivered issues close themselves.** Put `Delivers #N` (or `Delivers #1, #2`) on its own line
+  in the commit message; the pull request description does not count. Once `GDS Quality` succeeds
+  for that push to `main`, browser gates included, `close-delivered-issues.yml` comments, removes
+  `status:` labels and closes the issue. Use `Refs #N` for partial work.
 - **A red run on `main` or in GDS Nightly is fixed at the source before other work.**
 - **A release is verified as a whole.** `npm run preflight` runs the full chain on a clean tree
   when a local reproduction is needed.
