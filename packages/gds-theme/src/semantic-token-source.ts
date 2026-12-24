@@ -8,6 +8,7 @@
 // cycle. The dependency-free extraction is what makes single-sourcing possible.
 
 import { resolveGdsAccentDarkVariables } from './accent-axis';
+import { wcagLuminance } from './wcag';
 import { blend, ensureContrast, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { GDS_BRAND_LANE_DENSITY_AXIS, GDS_DEFAULT_SHAPE_AXIS, GDS_DEFAULT_TYPOGRAPHY_AXIS, resolveGdsAxisTokens, type GdsShapeAxis, type GdsThemeAxes } from './axes';
 import { HARBOR_IDENTITY } from './presets/identities';
@@ -664,4 +665,157 @@ export function emitBadgeToneCssVariables(base: Record<string, string>): Record<
     vars[`--gds-badge-solid-neutral-fg${suffix}`] = readableForeground(neutralFill, 4.5, surface);
   }
   return vars;
+}
+
+/**
+ * One brand role: a colour, a 10-step ramp whose step at `primaryShade` is painted, or a
+ * separate value per scheme.
+ */
+export type GdsBrandRoleValue = string | readonly string[] | { light: string | readonly string[]; dark: string | readonly string[] };
+
+/** The colours of a custom brand by role. Only `primary`, `page` and `text` are required. */
+export interface GdsBrandRoles {
+  primary: GdsBrandRoleValue;
+  page: GdsBrandRoleValue;
+  text: GdsBrandRoleValue;
+  accent?: GdsBrandRoleValue;
+  success?: GdsBrandRoleValue;
+  warning?: GdsBrandRoleValue;
+  danger?: GdsBrandRoleValue;
+  info?: GdsBrandRoleValue;
+  neutral?: GdsBrandRoleValue;
+  surface?: GdsBrandRoleValue;
+  textSecondary?: GdsBrandRoleValue;
+}
+
+/** Every role resolved to one colour for one scheme. `success`, `warning` and `info` stay unset when omitted. */
+export interface GdsBrandSchemeColors {
+  primary: string;
+  accent: string;
+  page: string;
+  surface: string;
+  text: string;
+  textSecondary: string;
+  neutral: string;
+  danger: string;
+  success?: string;
+  warning?: string;
+  info?: string;
+}
+
+function luminanceOf(color: string): number {
+  const parsed = parseCssColor(color);
+  return parsed ? wcagLuminance(parsed) : 0;
+}
+
+function roleColor(value: GdsBrandRoleValue | undefined, scheme: 'light' | 'dark', step: number): string | undefined {
+  if (value === undefined) return undefined;
+  const scoped = typeof value === 'string' || Array.isArray(value) ? value : (value as { light: string | readonly string[]; dark: string | readonly string[] })[scheme];
+  return typeof scoped === 'string' ? scoped : (scoped as readonly string[])[step];
+}
+
+const isSchemePair = (value: GdsBrandRoleValue | undefined) => typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * Resolves the roles to one colour each per scheme. A single value serves both schemes for the
+ * brand and state colours. For `page`, `surface`, `text` and `textSecondary` of a light brand, the
+ * dark scheme is derived from `text` and `page`; a brand whose page is darker than its text keeps
+ * its values in both.
+ */
+export function resolveGdsBrandSchemeColors(roles: GdsBrandRoles, shade: { light: number; dark: number }): { light: GdsBrandSchemeColors; dark: GdsBrandSchemeColors } {
+  const lightPage = roleColor(roles.page, 'light', shade.light)!;
+  const lightText = roleColor(roles.text, 'light', shade.light)!;
+  const darkBrand = luminanceOf(lightPage) < luminanceOf(lightText);
+  const derivedDarkPage = darkBrand ? lightPage : mixCssColors(lightText, '#000000', 0.4, lightPage);
+
+  const scheme = (mode: 'light' | 'dark'): GdsBrandSchemeColors => {
+    const dark = mode === 'dark';
+    const step = shade[mode];
+    const given = (value: GdsBrandRoleValue | undefined) => (!dark || darkBrand || isSchemePair(value) ? roleColor(value, mode, step) : undefined);
+    const page = given(roles.page) ?? derivedDarkPage;
+    const text = given(roles.text) ?? ensureContrast(lightPage, page, 7, true, page);
+    const isDark = luminanceOf(page) < luminanceOf(text);
+    const surface = given(roles.surface) ?? (isDark ? mixCssColors(text, page, 0.06, page) : mixCssColors('#ffffff', page, 0.6, page));
+    const textSecondary = given(roles.textSecondary) ?? ensureContrast(mixCssColors(text, page, 0.72, page), surface, 4.5, isDark, surface);
+    const primary = roleColor(roles.primary, mode, step)!;
+    return {
+      page,
+      text,
+      surface,
+      textSecondary,
+      primary,
+      accent: roleColor(roles.accent, mode, step) ?? primary,
+      neutral: roleColor(roles.neutral, mode, step) ?? textSecondary,
+      danger: roleColor(roles.danger, mode, step) ?? (dark ? UNIVERSAL_DANGER_DARK : UNIVERSAL_DANGER),
+      success: roleColor(roles.success, mode, step),
+      warning: roleColor(roles.warning, mode, step),
+      info: roleColor(roles.info, mode, step),
+    };
+  };
+  return { light: scheme('light'), dark: scheme('dark') };
+}
+
+/** A 10-step ramp holding each anchor verbatim at its index, mixed toward white below and black above. */
+export function deriveGdsColorRamp(anchors: ReadonlyArray<readonly [index: number, color: string]>): string[] {
+  const sorted = [...anchors].sort((a, b) => a[0] - b[0]).filter((anchor, i, all) => i === 0 || anchor[0] !== all[i - 1][0]);
+  const [firstIndex, first] = sorted[0];
+  const [lastIndex, last] = sorted[sorted.length - 1];
+  return Array.from({ length: 10 }, (_, index) => {
+    const exact = sorted.find(([at]) => at === index);
+    if (exact) return exact[1];
+    if (index < firstIndex) return mixCssColors(first, '#ffffff', (index + 1) / (firstIndex + 1), first);
+    if (index > lastIndex) return mixCssColors(last, '#000000', 1 - ((index - lastIndex) / (10 - lastIndex)) * 0.6, last);
+    const upper = sorted.findIndex(([at]) => at > index);
+    const [fromIndex, from] = sorted[upper - 1];
+    const [toIndex, to] = sorted[upper];
+    return mixCssColors(to, from, (index - fromIndex) / (toIndex - fromIndex), from);
+  });
+}
+
+/** The `--gds-*` colour set of a role-keyed brand, with the same names as the named brand lanes. */
+export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark: GdsBrandSchemeColors): Record<string, string> {
+  const hairline = (s: GdsBrandSchemeColors) => mixCssColors(s.neutral, s.surface, 0.2, s.surface);
+  const vars = deriveVibeSemanticCssVariables({
+    primary: light.primary,
+    accent: light.accent,
+    canvasLight: light.page,
+    canvasDark: dark.page,
+    surfaceLight: light.surface,
+    surfaceDark: dark.surface,
+    borderLight: hairline(light),
+    borderDark: hairline(dark),
+    textLight: light.text,
+    textDark: dark.text,
+    mutedLight: light.textSecondary,
+    mutedDark: dark.textSecondary,
+    shellLight: light.surface,
+    shellDark: dark.surface,
+  } as GdsVibeTheme);
+
+  for (const [suffix, s, isDark] of [['', light, false], ['-dark', dark, true]] as const) {
+    const set = (name: string, value: string) => { vars[`${name}${suffix}`] = value; };
+    const accentText = ensureContrast(ensureContrast(s.accent, s.page, 4.5, isDark, s.page), s.surface, 4.5, isDark, s.surface);
+    set('--gds-brand-primary', s.primary);
+    set('--gds-brand-primary-pressed', mixCssColors(s.primary, '#000000', 0.85, s.page));
+    set('--gds-brand-accent', s.accent);
+    set('--gds-accent', s.accent);
+    set('--gds-price', accentText);
+    set('--gds-star', s.accent);
+    set('--gds-badge-attention', s.accent);
+    set('--gds-brand-accent-action', accentText);
+    set('--gds-action-fill-fg', readableForeground(s.primary, 4.5, '#ffffff'));
+    set('--gds-state-danger', s.danger);
+    const urgency = mixCssColors(s.danger, s.surface, 0.16, s.surface);
+    set('--gds-badge-urgencyBg', urgency);
+    set('--gds-brand-accent-tint', urgency);
+    set('--gds-state-info', s.info ?? ensureContrast(s.primary, s.surface, 3, isDark, s.surface));
+    if (s.success) { set('--gds-state-success', s.success); set('--gds-badge-validation', s.success); }
+    if (s.warning) set('--gds-state-warning', s.warning);
+  }
+  return {
+    ...vars,
+    ...emitBadgeToneCssVariables(vars),
+    ...emitChartCssVariables(vars),
+    ...emitSurfaceHierarchyCssVariables(vars, { light: light.surface, dark: dark.surface }),
+  };
 }

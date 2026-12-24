@@ -235,6 +235,24 @@ export const siteFacts = {
       "removedIn": "8.0.0"
     },
     {
+      "name": "BrandColorRamps",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.4.1",
+      "removedIn": "9.0.0"
+    },
+    {
+      "name": "deriveBrandSemanticTokens",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.4.1",
+      "removedIn": "9.0.0"
+    },
+    {
+      "name": "createBrandTheme",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.4.1",
+      "removedIn": "9.0.0"
+    },
+    {
       "name": "GDS_THEME_PRESET_ALIASES",
       "package": "@sovereignsquad/gds-theme",
       "deprecatedIn": "6.10.0",
