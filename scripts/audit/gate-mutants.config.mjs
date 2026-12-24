@@ -84,6 +84,22 @@ export const GATE_MUTANTS = [
         once: true,
       },
       {
+        id: 'server-entry-detects-handler-on-a-mantine-component',
+        claim: 'Detects a server module passing a function prop to a Mantine component',
+        file: 'packages/gds-admin/src/AdminForms.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-handler-on-a-dom-element',
+        claim: 'Detects a server module passing a function prop to a DOM element',
+        file: 'packages/gds-core/src/PeriodSelector.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
         id: 'server-entry-detects-compound-mantine-component',
         claim: 'Detects a server module rendering a property of a Mantine client module',
         file: 'packages/gds-admin/src/EditorScaffold.tsx',

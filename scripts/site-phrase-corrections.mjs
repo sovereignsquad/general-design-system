@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "请改为导入 @sovereignsquad/gds/styles.css。7.4.1 及更早版本的总包不导出样式表：在这些版本上，请将 @sovereignsquad/gds-theme 添加为相同版本的直接依赖。",
     'Delete with typed name': '输入名称后删除',
     'Launch plan': '发布计划',
     "Every cell renders the template from the package under the preset picked above it, with that preset's geometry, fonts and page structure applied to its own subtree. The cells start on four presets with different page structures.": "每个单元格都会在其上方选取的预设下呈现包中的模板，并将该预设的几何形状、字体和页面结构应用于其自己的子树。这些单元格从具有不同页面结构的四个预设开始。",
@@ -352,6 +353,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "Autre chose ?",
   },
   he: {
+    "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "ייבאו במקום זאת את @sovereignsquad/gds/styles.css. גרסאות עד 7.4.1 אינן מייצאות גיליון סגנונות מחבילת-העל: בהן הוסיפו את @sovereignsquad/gds-theme כתלות ישירה באותה גרסה.",
     'Release checks': 'בדיקות שחרור',
     "Themes side by side": "ערכות נושא זו לצד זו",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "כל כרטיס מוצג בערכת הנושא שלו. בחירה באחד משנה את הצבעים, הגופנים, הפריסה, הקווים והמשטחים של העמוד כולו.",
@@ -387,6 +389,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "משהו אחר?",
   },
   hu: {
+    "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "Importálja helyette a @sovereignsquad/gds/styles.css fájlt. A 7.4.1-es és korábbi kiadások nem exportálnak gyűjtőcsomag-stíluslapot: ezeknél vegye fel a @sovereignsquad/gds-theme csomagot közvetlen függőségként, azonos verzióval.",
     'Release checks': 'Kiadás-ellenőrzések',
     "Calm and practical: one saturated blue for actions, white surfaces with a border and a soft shadow, and the Inter typeface. Suited to sign-in, account and admin pages.": "Nyugodt és praktikus: egy telített kék a műveletekhez, fehér felületek szegéllyel és lágy árnyékkal, valamint az Inter betűtípus. Bejelentkezési, fiók- és adminisztrációs oldalakhoz alkalmas.",
     "Each card renders in its own theme. Selecting one changes the colours, typefaces, layout, strokes and surfaces of the whole page.": "Minden kártya a saját témájában jelenik meg. A kiválasztás az egész oldal színeit, betűtípusait, elrendezését, vonalait és felületeit megváltoztatja.",

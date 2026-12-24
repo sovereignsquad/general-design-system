@@ -1048,7 +1048,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Image unavailable": "A kép nem érhető el",
   "Image URL": "Kép URL-je",
   "Import '@sovereignsquad/gds-theme/dates.css' once next to styles.css when a date field renders.": "Importálja egyszer a „@sovereignsquad/gds-theme/dates.css” karakterláncot a styles.css mellé, amikor egy dátummező megjelenik.",
-  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "Helyette importálja a @sovereignsquad/gds/styles.css fájlt. Kiadja a 7.4.1-ig terjedő export no esernyő stíluslapot: ott adja hozzá a @sovereignsquad/gds-témát közvetlen függőségként ugyanahhoz a verzióhoz.",
+  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "Importálja helyette a @sovereignsquad/gds/styles.css fájlt. A 7.4.1-es és korábbi kiadások nem exportálnak gyűjtőcsomag-stíluslapot: ezeknél vegye fel a @sovereignsquad/gds-theme csomagot közvetlen függőségként, azonos verzióval.",
   "Import @sovereignsquad/gds/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.": "Importáld a @sovereignsquad/gds/styles.css fájlt egyszer, a belépési fájlban: Next.js App Routerben az app/layout.tsx, Pages Routerben a pages/_app.tsx, Vite-ban a main.tsx fájlban. A saját stílusaid előtt importáld.",
   "Import from": "Importálás innen",
   "In progress": "Folyamatban van",

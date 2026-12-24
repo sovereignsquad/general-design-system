@@ -261,7 +261,7 @@ Every React root needs two separate steps. `GdsProvider` does not perform the fi
 1. **The stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the bundled Inter font, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 2. **The provider.** Mount one `GdsProvider` at the root. It supplies the Mantine theme and its `--mantine-*` variables, color-scheme handling, direction, locale, modals and notifications, and any `--gds-*` variables the theme itself carries (`theme.other.gdsCssVariables`).
 
-> **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns).
+> **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 > **Which path:** `@sovereignsquad/gds/styles.css` for an umbrella install, `@sovereignsquad/gds-theme/styles.css` for a [split-package install](#2-canonical-install-commands) (the same holds for `dates.css`). The umbrella sheets only `@import` the `gds-theme` ones, so the rules are identical: import exactly one of the two.
 
@@ -273,7 +273,7 @@ pnpm's isolated linker does not expose a package's own dependencies to the app, 
 
 > **Do not import the Mantine stylesheets yourself.** `styles.css` already `@import`s `@mantine/core/styles.css` and `@mantine/notifications/styles.css`. Importing either one next to `styles.css` loads it twice; importing it instead of `styles.css` leaves out every GDS rule.
 
-> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them.
+> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them. Releases up to `7.4.1` export neither umbrella sheet: use `@sovereignsquad/gds-theme/dates.css` there.
 
 ### Next.js App Router
 
@@ -281,6 +281,7 @@ Use the server/client split explicitly. The layout owns the color-scheme script 
 
 ```tsx
 // app/layout.tsx
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
 import { ColorSchemeScript } from '@mantine/core';
 import Providers from './providers';
@@ -359,6 +360,7 @@ Mount one provider at the application root:
 ```tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css'; // mandatory: load once, before app styles
 import { GdsProvider } from '@sovereignsquad/gds/client';
 import App from './App';

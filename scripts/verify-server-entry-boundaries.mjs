@@ -11,8 +11,9 @@
 // 2. It calls no function, constructs nothing, and reads no property from an export of a
 //    'use client' module. On the server those exports are references, not values; only
 //    rendering them as JSX (or passing them along) works.
-// 3. It passes no function as a prop to a component from a 'use client' module. React cannot
-//    send a function from a Server Component to a client component.
+// 3. It passes no function as a prop to a component from a 'use client' module, to a Mantine
+//    component or to a DOM element. React cannot send a function from a Server Component to the
+//    client.
 //
 // 4. It reads no property from an import of `@mantine/*`, including `<Table.Tr>`: those modules
 //    are client modules too.
@@ -109,6 +110,24 @@ function definingModule(file, name, seen = new Set()) {
   return null;
 }
 
+/** True when an expression holds a function literal outside nested JSX. */
+function holdsFunction(expression) {
+  const stack = [expression];
+  while (stack.length) {
+    const n = stack.pop();
+    if (!n || typeof n !== 'object') continue;
+    if (n.type === 'ArrowFunctionExpression' || n.type === 'FunctionExpression' || n.type === 'ObjectMethod') return true;
+    if (n.type === 'JSXElement' || n.type === 'JSXFragment') continue;
+    for (const key of Object.keys(n)) {
+      if (key === 'loc' || key === 'leadingComments' || key === 'trailingComments') continue;
+      const v = n[key];
+      if (Array.isArray(v)) stack.push(...v); else if (v && typeof v.type === 'string') stack.push(v);
+    }
+  }
+  return false;
+}
+
+const KIND = { '@mantine': 'a Mantine component', 'the DOM': 'a DOM element', 'a component chosen at run time': 'chosen at run time' };
 const problems = [];
 const visited = new Set();
 const queue = ENTRIES.map((e) => resolve(root, e));
@@ -161,11 +180,25 @@ while (queue.length) {
         if (owner) problems.push(`${rel}:${path.node.loc.start.line} renders <${object}.${nameNode.property.name}> from ${owner}, a client module. A Server Component cannot read a property of it; import the flat export (${object}${nameNode.property.name}).`);
       }
       if (nameNode.type !== 'JSXIdentifier') return;
-      const owner = clientBinding(nameNode.name);
+      // Mantine components and DOM elements take functions from a client module only, too.
+      // `const Cell = header ? TableTh : TableTd` can be any of them.
+      const local = path.scope.getBinding(nameNode.name)?.path.node;
+      const chosen = local?.type === 'VariableDeclarator' && !['ArrowFunctionExpression', 'FunctionExpression'].includes(local.init?.type);
+      const owner = clientBinding(nameNode.name)
+        ?? (info.mantine.has(nameNode.name) ? '@mantine' : /^[a-z]/.test(nameNode.name) ? 'the DOM' : chosen ? 'a component chosen at run time' : null);
       if (!owner) return;
       for (const attr of path.node.attributes) {
+        // {...(active ? { onClick: () => … } : {})}
+        const spread = attr.argument?.type === 'Identifier' ? path.scope.getBinding(attr.argument.name)?.path.node.init : attr.argument;
+        if (attr.type === 'JSXSpreadAttribute' && holdsFunction(spread)) {
+          problems.push(`${rel}:${attr.loc.start.line} spreads a function onto <${nameNode.name}>. Mark this module 'use client', or pass data instead.`);
+        }
         if (attr.type !== 'JSXAttribute' || attr.value?.type !== 'JSXExpressionContainer') continue;
-        const expr = attr.value.expression;
+        // `handler ? () => … : undefined` and `flag && (() => …)` send a function as well.
+        const branches = (node) => node.type === 'ConditionalExpression' ? [...branches(node.consequent), ...branches(node.alternate)]
+          : node.type === 'LogicalExpression' ? [...branches(node.left), ...branches(node.right)] : [node];
+        const candidates = branches(attr.value.expression);
+        const expr = candidates.find((c) => ['ArrowFunctionExpression', 'FunctionExpression'].includes(c.type)) ?? attr.value.expression;
         let isFunction = expr.type === 'ArrowFunctionExpression' || expr.type === 'FunctionExpression';
         // A call in a callback-named prop is a factory returning a function (renderer={make()}).
         if (!isFunction && expr.type === 'CallExpression') isFunction = /^(on[A-Z]|render)/.test(attr.name.name);
@@ -178,20 +211,9 @@ while (queue.length) {
         // A function nested in an object or array prop (columns={[{ render: (row) => … }]}) is
         // just as unsendable; JSX nested in a prop is fine and is not searched.
         if (!isFunction && (expr.type === 'ObjectExpression' || expr.type === 'ArrayExpression')) {
-          const stack = [expr];
-          while (stack.length && !isFunction) {
-            const n = stack.pop();
-            if (!n || typeof n !== 'object') continue;
-            if (n.type === 'ArrowFunctionExpression' || n.type === 'FunctionExpression' || n.type === 'ObjectMethod') { isFunction = true; break; }
-            if (n.type === 'JSXElement' || n.type === 'JSXFragment') continue;
-            for (const key of Object.keys(n)) {
-              if (key === 'loc' || key === 'leadingComments' || key === 'trailingComments') continue;
-              const v = n[key];
-              if (Array.isArray(v)) stack.push(...v); else if (v && typeof v.type === 'string') stack.push(v);
-            }
-          }
+          isFunction = holdsFunction(expr);
         }
-        if (isFunction) problems.push(`${rel}:${attr.loc.start.line} passes a function (${attr.name.name}) to <${nameNode.name}>, a component from the 'use client' module ${owner}. Mark this module 'use client', or pass data instead.`);
+        if (isFunction) problems.push(`${rel}:${attr.loc.start.line} passes a function (${attr.name.name}) to <${nameNode.name}>, which ${owner.includes('/') ? `comes from the 'use client' module ${owner}` : `is ${KIND[owner]}`}. Mark this module 'use client', or pass data instead.`);
       }
     },
     MemberExpression(path) {

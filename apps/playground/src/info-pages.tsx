@@ -80,6 +80,7 @@ const mantineCorePackage = '@mantine/' + 'core';
 
 const nextLayoutCode = `// app/layout.tsx
 // Mandatory: load the GDS stylesheet once, before your app styles.
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
 import { ColorSchemeScript } from '${mantineCorePackage}';
 import Providers from './providers';
@@ -132,6 +133,7 @@ export default function Page() {
 
 const datesCssCode = `// Only if you render GdsDateInput, GdsDateTimeInput, GdsDateRangeInput
 // or a GdsSchemaForm date field: once, next to styles.css.
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/dates.css there.
 import '@sovereignsquad/gds/dates.css';`;
 
 const clientIslandCode = `// app/orders/order-actions.tsx: a function prop needs a client component
@@ -147,6 +149,7 @@ const viteBootstrapCode = `// src/main.tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 // Mandatory: load the GDS stylesheet once, before your app styles.
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
 import { GdsProvider } from '@sovereignsquad/gds/client';
 import App from './App';

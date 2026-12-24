@@ -1,7 +1,7 @@
 import type { Key, ReactNode } from 'react';
-import { Box, Group, Paper, ScrollArea, Table, Text, UnstyledButton, TableCaption, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
+import { Box, Group, Paper, ScrollArea, Table, Text, TableCaption, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import { StateBlock, type StateBlockProps } from '@sovereignsquad/gds-core';
-import { GdsIcons } from '@sovereignsquad/gds-core';
+import { AdminSortButton } from './AdminSortButton.client';
 
 /** Sort direction for an admin table column. */
 export type AdminSortDirection = 'asc' | 'desc';
@@ -70,13 +70,6 @@ function toTextAlign(align?: AdminColumnAlign, numeric?: boolean) {
   if (align === 'center') return 'center';
   if (align === 'end' || numeric) return 'right';
   return 'left';
-}
-
-function nextSort(column: AdminDataTableColumn<unknown>, current?: AdminDataTableSort): AdminDataTableSort {
-  if (current?.key !== column.key) {
-    return { key: column.key, direction: 'asc' };
-  }
-  return { key: column.key, direction: current.direction === 'asc' ? 'desc' : 'asc' };
 }
 
 function stateBlockFor(state: AdminTableState, error?: ReactNode, empty?: ReactNode): Pick<StateBlockProps, 'variant' | 'title' | 'description'> {
@@ -164,16 +157,7 @@ export function AdminDataTable<T extends Record<string, unknown>>({
                         style={{ textAlign: toTextAlign(column.align, column.numeric), width: column.width }}
                       >
                         {column.sortable ? (
-                          <UnstyledButton
-                            type="button"
-                            onClick={() => onSortChange?.(nextSort(column as AdminDataTableColumn<unknown>, sort))}
-                            aria-label={`Sort by ${typeof column.header === 'string' ? column.header : column.key}`}
-                          >
-                            <Group gap="text-gap-tight" wrap="nowrap">
-                              <span>{column.header}</span>
-                              <GdsIcons.Sort size="0.9rem" aria-hidden />
-                            </Group>
-                          </UnstyledButton>
+                          <AdminSortButton columnKey={column.key} header={column.header} sort={sort} onSortChange={onSortChange} />
                         ) : column.header}
                       </TableTh>
                     );

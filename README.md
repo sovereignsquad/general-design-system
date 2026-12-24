@@ -23,6 +23,7 @@ Import the stylesheet once at the app entry, then mount one `GdsProvider` at the
 
 ```tsx
 import ReactDOM from 'react-dom/client';
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css'; // once, before your own styles
 import { GdsProvider, MetricCard, SectionPanel, SemanticButton } from '@sovereignsquad/gds/client';
 
@@ -69,7 +70,7 @@ GDS is built to be consumed by AI coding agents, not just humans:
 - **Drop-in repo rules:** [`TEMPLATES/AGENTS.md.template`](TEMPLATES/AGENTS.md.template) (the cross-tool `AGENTS.md` standard) — copy into a consuming repo as `AGENTS.md` so every agent session builds with GDS automatically.
 - **Creating a new GDS theme:** [`TEMPLATES/GDS_THEME_CREATION_PROMPT.md`](TEMPLATES/GDS_THEME_CREATION_PROMPT.md) — a copy-pasteable brief for any Claude session (Claude Code, Claude for Design, or plain claude.ai) to prepare a new environment and build a theme lane, including how to responsibly import an externally-produced design (a Figma file, a screenshot, Claude Design output) instead of copying it directly. See [`CONTRIBUTING.md`](CONTRIBUTING.md#importing-an-externally-designed-theme) and [`THEME_GOVERNANCE.md`](THEME_GOVERNANCE.md) for the governing rules.
 
-The quickest start for any agent: install `@sovereignsquad/gds`, import `@sovereignsquad/gds/styles.css` once at the app entry, wrap the app once in `GdsProvider`, and compose shipped components with no custom CSS. Import the Mantine components GDS re-exports from a GDS entry, never from `@mantine/core`; see [DEPENDENCY_GOVERNANCE.md "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
+The quickest start for any agent: install `@sovereignsquad/gds`, import `@sovereignsquad/gds/styles.css` once at the app entry, wrap the app once in `GdsProvider`, and compose shipped components with no custom CSS. Import the Mantine components GDS re-exports from a GDS entry, never from `@mantine/core`; see [DEPENDENCY_GOVERNANCE.md "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 ## How to Use This Design System
 
@@ -77,7 +78,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 
 ### Getting Started
 
-> **Mandatory first step for consumers:** import the GDS stylesheet exactly once at your app entry, before your own app styles — `import '@sovereignsquad/gds/styles.css'`. Without it, GDS surfaces (including dropdown/menu/overlay backgrounds) render unstyled. `GdsProvider` does not replace it: the stylesheet supplies the default `--gds-*` role, overlay and motion tokens, the Inter font, and the `forced-colors`, `prefers-reduced-motion` and `:focus-visible` rules. It already includes the Mantine core and notifications stylesheets, so do not import those separately. See [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md). An app that installs the split packages instead of the umbrella imports the same sheets from `@sovereignsquad/gds-theme`; either way, import exactly one.
+> **Mandatory first step for consumers:** import the GDS stylesheet exactly once at your app entry, before your own app styles — `import '@sovereignsquad/gds/styles.css'`. Without it, GDS surfaces (including dropdown/menu/overlay backgrounds) render unstyled. `GdsProvider` does not replace it: the stylesheet supplies the default `--gds-*` role, overlay and motion tokens, the Inter font, and the `forced-colors`, `prefers-reduced-motion` and `:focus-visible` rules. It already includes the Mantine core and notifications stylesheets, so do not import those separately. See [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md). An app that installs the split packages instead of the umbrella imports the same sheets from `@sovereignsquad/gds-theme`; either way, import exactly one. Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 1. **Familiarize Yourself with the Foundation**: Start by reading [FOUNDATION.md](FOUNDATION.md) to understand the core principles, accessibility baselines, and our strict Mantine token policies.
 2. **Review the Component Contracts**: Before building a new UI component or workflow, check [COMPONENTS_AND_PATTERNS.md](COMPONENTS_AND_PATTERNS.md) to see if a canonical pattern already exists for buttons, tables, modals, public shells, docs pages, or public data surfaces. Its [Component Selection Rules](COMPONENTS_AND_PATTERNS.md#component-selection-rules) state when a panel, card, metric or progress component is the wrong choice and what to use instead.

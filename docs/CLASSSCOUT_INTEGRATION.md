@@ -16,10 +16,11 @@ npm install @sovereignsquad/gds@7.4.1
 
 Wrap the app once. For ClassScout the provider belongs in your root layout/providers file:
 
-> **Mandatory first step — load the GDS stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once at your app entry (Vite `main.tsx`, Next `app/layout.tsx`), before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns).
+> **Mandatory first step — load the GDS stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once at your app entry (Vite `main.tsx`, Next `app/layout.tsx`), before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 ```tsx
 // At your app entry, before app styles:
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
 ```
 

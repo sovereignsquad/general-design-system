@@ -1048,7 +1048,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Image unavailable": "图片不可用",
   "Image URL": "图片网址",
   "Import '@sovereignsquad/gds-theme/dates.css' once next to styles.css when a date field renders.": "当日期字段呈现时，在 styles.css 旁边导入一次“@sovereignsquad/gds-theme/dates.css”。",
-  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "改为导入@sovereignsquad/gds/styles.css。发布到 7.4.1 为止，不导出伞形样式表：在那里，添加 @sovereignsquad/gds-theme 作为同一版本的直接依赖项。",
+  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "请改为导入 @sovereignsquad/gds/styles.css。7.4.1 及更早版本的总包不导出样式表：在这些版本上，请将 @sovereignsquad/gds-theme 添加为相同版本的直接依赖。",
   "Import @sovereignsquad/gds/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.": "在入口文件中只导入一次 @sovereignsquad/gds/styles.css：Next.js App Router 中为 app/layout.tsx，Pages Router 中为 pages/_app.tsx，Vite 中为 main.tsx。请在你自己的样式之前导入。",
   "Import from": "导入自",
   "In progress": "进行中",

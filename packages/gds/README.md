@@ -17,6 +17,7 @@ Bootstrap is two steps. Both are required; neither replaces the other.
 1. Load the GDS stylesheet exactly once at the app entry, before any app styles:
 
 ```tsx
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
 ```
 

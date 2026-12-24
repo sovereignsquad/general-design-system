@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { findStylesheetPairingFailures } from './lib/stylesheet-imports.mjs';
+import { findStylesheetPairingFailures, findUnreleasedImportFailures } from './lib/stylesheet-imports.mjs';
 
 const root = process.cwd();
 const version = readFileSync(resolve(root, 'VERSION'), 'utf8').trim();
@@ -111,6 +111,7 @@ for (const file of files) {
     }
   }
   failures.push(...findStylesheetPairingFailures(file, contents));
+  failures.push(...findUnreleasedImportFailures(file, contents, version));
 }
 
 if (failures.length) {

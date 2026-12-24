@@ -1048,7 +1048,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Image unavailable": "התמונה לא זמינה",
   "Image URL": "כתובת אתר של תמונה",
   "Import '@sovereignsquad/gds-theme/dates.css' once next to styles.css when a date field renders.": "ייבא את '@sovereignsquad/gds-theme/dates.css' פעם אחת ליד styles.css כאשר שדה תאריך מוצג.",
-  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.",
+  "Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.": "ייבאו במקום זאת את @sovereignsquad/gds/styles.css. גרסאות עד 7.4.1 אינן מייצאות גיליון סגנונות מחבילת-העל: בהן הוסיפו את @sovereignsquad/gds-theme כתלות ישירה באותה גרסה.",
   "Import @sovereignsquad/gds/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.": "ייבאו את @sovereignsquad/gds/styles.css פעם אחת בקובץ הכניסה: app/layout.tsx ב-Next.js App Router, pages/_app.tsx ב-Pages Router, main.tsx ב-Vite. ייבאו אותו לפני הסגנונות שלכם.",
   "Import from": "ייבוא ​​מ",
   "In progress": "בתהליך",

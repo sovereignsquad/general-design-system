@@ -19,3 +19,18 @@ export function findStylesheetPairingFailures(file, contents) {
     );
   });
 }
+
+/** The last release that exports no umbrella stylesheet. */
+export const LAST_RELEASE_WITHOUT_UMBRELLA_SHEETS = '7.4.1';
+const UMBRELLA_SHEET_IMPORT = /import\s+(["'])@sovereignsquad\/gds\/(styles|dates)\.css\1/;
+
+/**
+ * While the documented version is that release, every place that shows an umbrella stylesheet
+ * import also names it.
+ */
+export function findUnreleasedImportFailures(file, contents, version) {
+  if (version !== LAST_RELEASE_WITHOUT_UMBRELLA_SHEETS) return [];
+  return snippets(file, contents)
+    .filter((snippet) => UMBRELLA_SHEET_IMPORT.test(snippet) && !snippet.includes(version))
+    .map((snippet) => `${file} shows ${UMBRELLA_SHEET_IMPORT.exec(snippet)[0]} without saying that ${version} does not export it.`);
+}
