@@ -103,6 +103,7 @@ export const provenPatternIds: readonly string[] = [
   "public-product-cards",
   "public-shells",
   "public-site-footer",
+  "pull-to-refresh",
   "quick-start-card",
   "reference-link-grid",
   "reference-locale-notice",

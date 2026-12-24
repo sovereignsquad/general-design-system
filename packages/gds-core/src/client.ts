@@ -152,6 +152,7 @@ export * from './Notifications';
 export { createGdsNotificationId, getGdsNotificationLivePolicy, createGdsNotificationAuditEvent } from './Notifications.shared';
 export type { GdsNotificationSeverity, GdsNotificationStatus, GdsNotificationPersistence, GdsNotificationLivePolicy, GdsNotificationAuditEventType, GdsNotificationAction, GdsNotificationRetryPolicy, GdsNotificationMessage, GdsNotificationAuditEvent } from './Notifications.shared';
 export * from './Notifications.client';
+export * from './GdsPullToRefresh.client';
 export * from './GdsNotificationBell';
 export * from './Telemetry.client';
 export * from './SurfacePresentation';

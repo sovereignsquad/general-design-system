@@ -197,7 +197,7 @@ export const he = {
   'gds.asyncSurface.emptyDescription': "עדיין אין נתונים זמינים עבור משטח זה.",
   'gds.asyncSurface.errorTitle': "לא ניתן לטעון",
   'gds.asyncSurface.errorDescription': "משהו השתבש במהלך הכנת המשטח הזה.",
-  'gds.asyncSurface.refreshingTitle': "מְרַעֲנֵן",
+  'gds.asyncSurface.refreshingTitle': "מרענן",
   'gds.asyncSurface.refreshingDescription': "הנתונים העדכניים ביותר מאוחזרים.",
   'gds.authShell.dividerLabel': "או המשך עם החשבון שלך",
   'gds.bottomTabBar.ariaLabel': "יְסוֹדִי",
@@ -514,4 +514,7 @@ export const he = {
   'gds.themeGeometry.differs': "לא תואם",
   'gds.confirm.typeToConfirm': "הקלד {name} כדי לאשר",
   'gds.confirm.typedMismatch': "הטקסט עדיין לא תואם.",
+  'gds.pullToRefresh.refreshing': "מרענן…",
+  'gds.pullToRefresh.refreshed': "תוכן רענן",
+  'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
 };
