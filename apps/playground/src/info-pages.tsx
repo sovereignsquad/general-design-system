@@ -80,7 +80,8 @@ const mantineCorePackage = '@mantine/' + 'core';
 
 const nextLayoutCode = `// app/layout.tsx
 // Mandatory: load the GDS stylesheet once, before your app styles.
-import '@sovereignsquad/gds-theme/styles.css';
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
+import '@sovereignsquad/gds/styles.css';
 import { ColorSchemeScript } from '${mantineCorePackage}';
 import Providers from './providers';
 
@@ -132,7 +133,8 @@ export default function Page() {
 
 const datesCssCode = `// Only if you render GdsDateInput, GdsDateTimeInput, GdsDateRangeInput
 // or a GdsSchemaForm date field: once, next to styles.css.
-import '@sovereignsquad/gds-theme/dates.css';`;
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/dates.css there.
+import '@sovereignsquad/gds/dates.css';`;
 
 const clientIslandCode = `// app/orders/order-actions.tsx: a function prop needs a client component
 'use client';
@@ -147,7 +149,8 @@ const viteBootstrapCode = `// src/main.tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 // Mandatory: load the GDS stylesheet once, before your app styles.
-import '@sovereignsquad/gds-theme/styles.css';
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
+import '@sovereignsquad/gds/styles.css';
 import { GdsProvider } from '@sovereignsquad/gds/client';
 import App from './App';
 
@@ -257,12 +260,12 @@ const troubleshootingRows = [
   {
     id: 'unstyled',
     symptom: 'The page renders without GDS colours, fonts or focus rings; the stylesheet check returns an empty string.',
-    fix: 'Import @sovereignsquad/gds-theme/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.',
+    fix: 'Import @sovereignsquad/gds/styles.css once in the entry file: app/layout.tsx in the Next.js App Router, pages/_app.tsx in the Pages Router, main.tsx in Vite. Import it before your own styles.',
   },
   {
     id: 'styles-not-found',
     symptom: "Module not found: Can't resolve '@sovereignsquad/gds-theme/styles.css', with only the umbrella installed (pnpm and other isolated linkers).",
-    fix: 'Add @sovereignsquad/gds-theme as a direct dependency at the same version as @sovereignsquad/gds. The umbrella does not export a stylesheet of its own.',
+    fix: 'Import @sovereignsquad/gds/styles.css instead. Releases up to 7.4.1 export no umbrella stylesheet: there, add @sovereignsquad/gds-theme as a direct dependency at the same version.',
   },
   {
     id: 'server-call',
@@ -1156,7 +1159,7 @@ export function InstallPage() {
       <SupportedVersionsSection />
 
       <GdsBox data-gds-tour-target="install-provider">
-      <ReferenceSection id="add-provider" title={copy.providerSectionTitle} description="Every React root needs two steps. Import @sovereignsquad/gds-theme/styles.css once, before your own styles: it already includes Mantine's core and notifications stylesheets, so do not import those yourself. Then mount one GdsProvider at the root.">
+      <ReferenceSection id="add-provider" title={copy.providerSectionTitle} description="Every React root needs two steps. Import @sovereignsquad/gds/styles.css once (split packages: the same file from gds-theme), before your own styles: it already includes Mantine's core and notifications stylesheets, so do not import those yourself. Then mount one GdsProvider at the root.">
         <DocsCodeBlock code={nextLayoutCode} language="tsx" title={copy.nextLayoutTitle} />
         <DocsCodeBlock code={providerCode} language="tsx" title={copy.providerCodeTitle} />
         <DocsCodeBlock code={nextPageCode} language="tsx" title="Next.js page" />

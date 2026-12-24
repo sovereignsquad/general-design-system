@@ -21,7 +21,9 @@
       ]
     }
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "access": "public",
     "registry": "https://npm.pkg.github.com"
@@ -37,6 +39,8 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
+    "./styles.css": "./styles.css",
+    "./dates.css": "./dates.css",
     "./client": {
       "types": "./dist/client.d.ts",
       "import": "./dist/client.mjs",
@@ -50,7 +54,9 @@
   },
   "files": [
     "dist",
-    "llms.txt"
+    "llms.txt",
+    "styles.css",
+    "dates.css"
   ],
   "scripts": {
     "build": "tsup",

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { findStylesheetPairingFailures, findUnreleasedImportFailures } from './lib/stylesheet-imports.mjs';
+
 const root = process.cwd();
 const version = readFileSync(resolve(root, 'VERSION'), 'utf8').trim();
 
@@ -17,12 +19,16 @@ const files = [
   'TEMPLATES/vite-main.tsx.template',
   'docs/CLASSSCOUT_INTEGRATION.md',
   'docs/AI_AGENT_GUIDE.md',
+  'README.md',
+  'llms.txt',
+  'packages/gds/README.md',
+  'TEMPLATES/providers.tsx.template',
 ];
 
 // The GDS stylesheet import is the single mandatory integration step that paints
 // every GDS surface (including dropdown/overlay backgrounds). Every consumer
 // integration path must document it or the build fails here (issue 344).
-const MANDATORY_STYLESHEET_IMPORT = '@sovereignsquad/gds-theme/styles.css';
+const MANDATORY_STYLESHEET_IMPORT = '@sovereignsquad/gds/styles.css';
 
 const requiredByFile = {
   'INSTALLATION_GUIDE.md': [
@@ -33,6 +39,8 @@ const requiredByFile = {
     'npm run verify:published:consumer',
     `gds-v${version}`,
     MANDATORY_STYLESHEET_IMPORT,
+    '@sovereignsquad/gds-theme/styles.css',
+    '#### pnpm',
   ],
   'COMPATIBILITY_AND_RELEASES.md': [
     `@sovereignsquad/gds@${version}`,
@@ -88,6 +96,9 @@ const requiredByFile = {
   'docs/AI_AGENT_GUIDE.md': [
     MANDATORY_STYLESHEET_IMPORT,
   ],
+  'README.md': [MANDATORY_STYLESHEET_IMPORT],
+  'llms.txt': [MANDATORY_STYLESHEET_IMPORT],
+  'packages/gds/README.md': [MANDATORY_STYLESHEET_IMPORT],
 };
 
 const failures = [];
@@ -99,6 +110,8 @@ for (const file of files) {
       failures.push(`${file} is missing required install/bootstrap evidence: ${required}`);
     }
   }
+  failures.push(...findStylesheetPairingFailures(file, contents));
+  failures.push(...findUnreleasedImportFailures(file, contents, version));
 }
 
 if (failures.length) {

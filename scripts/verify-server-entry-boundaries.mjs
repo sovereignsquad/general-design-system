@@ -1,6 +1,7 @@
-// React Server Component safety of the packages' `/server` entries (#1002).
+// React Server Component safety of the packages' `/server` and `/client` entries (#1002, #757).
+// A Server Component may import from either.
 //
-// Follows every module a `/server` entry loads on the server: the entry, the modules it
+// Follows every module such an entry loads on the server: the entry, the modules it
 // imports, and onward, stopping at modules marked 'use client' (those load on the client, and
 // a server module may render what they export as JSX). Imports of `@sovereignsquad/gds-theme`
 // are followed into that package's source. Two rules for every module reached that is not
@@ -10,8 +11,12 @@
 // 2. It calls no function, constructs nothing, and reads no property from an export of a
 //    'use client' module. On the server those exports are references, not values; only
 //    rendering them as JSX (or passing them along) works.
-// 3. It passes no function as a prop to a component from a 'use client' module. React cannot
-//    send a function from a Server Component to a client component.
+// 3. It passes no function as a prop to a component from a 'use client' module, to a Mantine
+//    component or to a DOM element. React cannot send a function from a Server Component to the
+//    client.
+//
+// 4. It reads no property from an import of `@mantine/*`, including `<Table.Tr>`: those modules
+//    are client modules too.
 //
 // Usage: node scripts/verify-server-entry-boundaries.mjs
 
@@ -23,7 +28,7 @@ import traverseModule from '@babel/traverse';
 const traverse = traverseModule.default ?? traverseModule;
 const root = resolve(import.meta.dirname, '..');
 
-const ENTRIES = ['packages/gds-theme/src/server.ts', 'packages/gds-core/src/server.ts', 'packages/gds-admin/src/server.ts'];
+const ENTRIES = ['packages/gds-theme/src/server.ts', 'packages/gds-core/src/server.ts', 'packages/gds-admin/src/server.ts', 'packages/gds-theme/src/client.ts', 'packages/gds-core/src/client.ts', 'packages/gds-admin/src/client.ts'];
 const PACKAGE_SOURCE = {
   '@sovereignsquad/gds-theme': 'packages/gds-theme/src/index.ts',
   '@sovereignsquad/gds-theme/server': 'packages/gds-theme/src/server.ts',
@@ -52,11 +57,15 @@ function load(file) {
   const ast = parse(source, { sourceType: 'module', plugins: ['typescript', 'jsx'] });
   const isClient = ast.program.directives.some((d) => d.value.value === 'use client');
   const imports = new Map(); // local name -> { file, imported }
+  const mantine = new Set(); // local names imported from @mantine/*
   const reexports = new Map(); // exported name -> { file, imported }
   const starReexports = [];
   const localExports = new Set();
   for (const node of ast.program.body) {
     if (node.type === 'ImportDeclaration' && node.importKind !== 'type') {
+      if (node.source.value.startsWith('@mantine/')) {
+        for (const s of node.specifiers) if (s.importKind !== 'type') mantine.add(s.local.name);
+      }
       const target = resolveFile(file, node.source.value);
       if (!target) continue;
       for (const s of node.specifiers) {
@@ -80,7 +89,7 @@ function load(file) {
       for (const decl of d.declarations ?? []) if (decl.id?.name) localExports.add(decl.id.name);
     }
   }
-  const info = { file, source, ast, isClient, imports, reexports, starReexports, localExports };
+  const info = { file, source, ast, isClient, imports, mantine, reexports, starReexports, localExports };
   modules.set(file, info);
   return info;
 }
@@ -101,6 +110,24 @@ function definingModule(file, name, seen = new Set()) {
   return null;
 }
 
+/** True when an expression holds a function literal outside nested JSX. */
+function holdsFunction(expression) {
+  const stack = [expression];
+  while (stack.length) {
+    const n = stack.pop();
+    if (!n || typeof n !== 'object') continue;
+    if (n.type === 'ArrowFunctionExpression' || n.type === 'FunctionExpression' || n.type === 'ObjectMethod') return true;
+    if (n.type === 'JSXElement' || n.type === 'JSXFragment') continue;
+    for (const key of Object.keys(n)) {
+      if (key === 'loc' || key === 'leadingComments' || key === 'trailingComments') continue;
+      const v = n[key];
+      if (Array.isArray(v)) stack.push(...v); else if (v && typeof v.type === 'string') stack.push(v);
+    }
+  }
+  return false;
+}
+
+const KIND = { '@mantine': 'a Mantine component', 'the DOM': 'a DOM element', 'a component chosen at run time': 'chosen at run time' };
 const problems = [];
 const visited = new Set();
 const queue = ENTRIES.map((e) => resolve(root, e));
@@ -147,12 +174,31 @@ while (queue.length) {
     },
     JSXOpeningElement(path) {
       const nameNode = path.node.name;
+      if (nameNode.type === 'JSXMemberExpression' && nameNode.object.type === 'JSXIdentifier') {
+        const object = nameNode.object.name;
+        const owner = info.mantine.has(object) ? '@mantine' : clientBinding(object);
+        if (owner) problems.push(`${rel}:${path.node.loc.start.line} renders <${object}.${nameNode.property.name}> from ${owner}, a client module. A Server Component cannot read a property of it; import the flat export (${object}${nameNode.property.name}).`);
+      }
       if (nameNode.type !== 'JSXIdentifier') return;
-      const owner = clientBinding(nameNode.name);
+      // Mantine components and DOM elements take functions from a client module only, too.
+      // `const Cell = header ? TableTh : TableTd` can be any of them.
+      const local = path.scope.getBinding(nameNode.name)?.path.node;
+      const chosen = local?.type === 'VariableDeclarator' && !['ArrowFunctionExpression', 'FunctionExpression'].includes(local.init?.type);
+      const owner = clientBinding(nameNode.name)
+        ?? (info.mantine.has(nameNode.name) ? '@mantine' : /^[a-z]/.test(nameNode.name) ? 'the DOM' : chosen ? 'a component chosen at run time' : null);
       if (!owner) return;
       for (const attr of path.node.attributes) {
+        // {...(active ? { onClick: () => … } : {})}
+        const spread = attr.argument?.type === 'Identifier' ? path.scope.getBinding(attr.argument.name)?.path.node.init : attr.argument;
+        if (attr.type === 'JSXSpreadAttribute' && holdsFunction(spread)) {
+          problems.push(`${rel}:${attr.loc.start.line} spreads a function onto <${nameNode.name}>. Mark this module 'use client', or pass data instead.`);
+        }
         if (attr.type !== 'JSXAttribute' || attr.value?.type !== 'JSXExpressionContainer') continue;
-        const expr = attr.value.expression;
+        // `handler ? () => … : undefined` and `flag && (() => …)` send a function as well.
+        const branches = (node) => node.type === 'ConditionalExpression' ? [...branches(node.consequent), ...branches(node.alternate)]
+          : node.type === 'LogicalExpression' ? [...branches(node.left), ...branches(node.right)] : [node];
+        const candidates = branches(attr.value.expression);
+        const expr = candidates.find((c) => ['ArrowFunctionExpression', 'FunctionExpression'].includes(c.type)) ?? attr.value.expression;
         let isFunction = expr.type === 'ArrowFunctionExpression' || expr.type === 'FunctionExpression';
         // A call in a callback-named prop is a factory returning a function (renderer={make()}).
         if (!isFunction && expr.type === 'CallExpression') isFunction = /^(on[A-Z]|render)/.test(attr.name.name);
@@ -165,27 +211,16 @@ while (queue.length) {
         // A function nested in an object or array prop (columns={[{ render: (row) => … }]}) is
         // just as unsendable; JSX nested in a prop is fine and is not searched.
         if (!isFunction && (expr.type === 'ObjectExpression' || expr.type === 'ArrayExpression')) {
-          const stack = [expr];
-          while (stack.length && !isFunction) {
-            const n = stack.pop();
-            if (!n || typeof n !== 'object') continue;
-            if (n.type === 'ArrowFunctionExpression' || n.type === 'FunctionExpression' || n.type === 'ObjectMethod') { isFunction = true; break; }
-            if (n.type === 'JSXElement' || n.type === 'JSXFragment') continue;
-            for (const key of Object.keys(n)) {
-              if (key === 'loc' || key === 'leadingComments' || key === 'trailingComments') continue;
-              const v = n[key];
-              if (Array.isArray(v)) stack.push(...v); else if (v && typeof v.type === 'string') stack.push(v);
-            }
-          }
+          isFunction = holdsFunction(expr);
         }
-        if (isFunction) problems.push(`${rel}:${attr.loc.start.line} passes a function (${attr.name.name}) to <${nameNode.name}>, a component from the 'use client' module ${owner}. Mark this module 'use client', or pass data instead.`);
+        if (isFunction) problems.push(`${rel}:${attr.loc.start.line} passes a function (${attr.name.name}) to <${nameNode.name}>, which ${owner.includes('/') ? `comes from the 'use client' module ${owner}` : `is ${KIND[owner]}`}. Mark this module 'use client', or pass data instead.`);
       }
     },
     MemberExpression(path) {
       const object = path.node.object;
       if (object.type !== 'Identifier') return;
       if (path.parentPath.isCallExpression() && path.parentPath.node.callee === path.node && HOOK.test(path.node.property?.name ?? '')) return;
-      const owner = clientBinding(object.name);
+      const owner = info.mantine.has(object.name) ? '@mantine' : clientBinding(object.name);
       if (owner) problems.push(`${rel}:${path.node.loc.start.line} reads ${object.name}.${path.node.property?.name ?? '[…]'} from the 'use client' module ${owner}. On the server it is a reference.`);
     },
   });
@@ -196,4 +231,4 @@ if (problems.length > 0) {
   for (const p of [...new Set(problems)]) console.error(`- ${p}`);
   process.exit(1);
 }
-console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server entries; none calls a hook or createContext, calls into a 'use client' module, or passes a function to a client component.`);
+console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server and /client entries; none calls a hook or createContext, calls into or reads from a client module, or passes a function to a client component.`);

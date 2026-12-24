@@ -1,4 +1,4 @@
-import { Box, Code, Group, Stack, Table, Text } from '@mantine/core';
+import { Box, Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import {
   GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
   resolveGdsDensityTokens, formatGdsLengthPx, gdsSpaceRoleKey,
@@ -51,23 +51,23 @@ export function GdsDensitySpacingSystemReference() {
         </Text>
         <GdsTableScrollContainer>
           <Table withTableBorder data-gds-space-roles="">
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Role</Table.Th>
-                {GDS_SPACE_TIERS.map((tier) => <Table.Th key={tier}>{tier}</Table.Th>)}
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
+            <TableThead>
+              <TableTr>
+                <TableTh>Role</TableTh>
+                {GDS_SPACE_TIERS.map((tier) => <TableTh key={tier}>{tier}</TableTh>)}
+              </TableTr>
+            </TableThead>
+            <TableTbody>
               {GDS_SPACE_ROLES.map((role) => (
-                <Table.Tr key={role}>
-                  <Table.Td><Code>{role}</Code></Table.Td>
+                <TableTr key={role}>
+                  <TableTd><Code>{role}</Code></TableTd>
                   {GDS_SPACE_TIERS.map((tier) => {
                     const value = tokens[`--gds-space-${gdsSpaceRoleKey(role, tier)}`];
-                    return <Table.Td key={tier} title={value}>{formatGdsLengthPx(resolve(value))}</Table.Td>;
+                    return <TableTd key={tier} title={value}>{formatGdsLengthPx(resolve(value))}</TableTd>;
                   })}
-                </Table.Tr>
+                </TableTr>
               ))}
-            </Table.Tbody>
+            </TableTbody>
           </Table>
         </GdsTableScrollContainer>
       </Stack>
@@ -83,19 +83,19 @@ export function GdsDensitySpacingSystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Tbody>
+          <TableTbody>
             {GDS_CONTROL_SIZES.map((size) => (
-              <Table.Tr key={size}>
-                <Table.Td>{size}</Table.Td>
-                <Table.Td><Code>{tokens[`--gds-control-height-${size}`]}</Code></Table.Td>
-                <Table.Td>
+              <TableTr key={size}>
+                <TableTd>{size}</TableTd>
+                <TableTd><Code>{tokens[`--gds-control-height-${size}`]}</Code></TableTd>
+                <TableTd>
                   <Text size="xs" c="dimmed">
                     {GDS_CONTROL_HEIGHT_EXCEPTIONS[size] ?? 'holds the floor'}
                   </Text>
-                </Table.Td>
-              </Table.Tr>
+                </TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>

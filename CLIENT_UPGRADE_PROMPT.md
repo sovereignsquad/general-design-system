@@ -18,9 +18,11 @@ Team, we completed the GDS upgrade to the 7.4.1 adoption platform release.
   - `@sovereignsquad/gds-core@7.4.1`
   - `@sovereignsquad/gds-admin@7.4.1`
 - Install Mantine peers normally; do not force peer resolution.
+- Import the stylesheet as `@sovereignsquad/gds/styles.css` (and `dates.css` for date components) if you install the umbrella; releases up to `7.4.1` export it only from `@sovereignsquad/gds-theme`.
 - Keep the App Router split:
   - `app/layout.tsx` owns `ColorSchemeScript`
   - `app/providers.tsx` is the only client boundary mounting `GdsProvider`
+- Delete `'use client'` files that only re-export a GDS `/client` entry: a Server Component imports from `/client` directly (INSTALLATION_GUIDE.md "Server Components").
 - Replace local mirror/theme wrappers with approved GDS lanes:
   - `gdsTheme`
   - `gdsDarkPublicTheme`

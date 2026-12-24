@@ -14,7 +14,7 @@ import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } fr
 
 /**
  * Props for `GdsProvider`, the root provider mounted once per React root. The app entry also
- * imports `@sovereignsquad/gds-theme/styles.css`; the provider does not load it.
+ * imports `@sovereignsquad/gds/styles.css` (split install: `@sovereignsquad/gds-theme/styles.css`); the provider does not load it.
  */
 export interface GdsProviderProps {
   children: React.ReactNode;
@@ -193,7 +193,7 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
 
 /**
  * Root provider for a GDS application, mounted once per React root alongside a one-time
- * `import '@sovereignsquad/gds-theme/styles.css'` in the app entry, before app styles.
+ * `import '@sovereignsquad/gds/styles.css'` (split install: `gds-theme/styles.css`) in the app entry, before app styles.
  *
  * The provider supplies the Mantine theme (`theme`, default `gdsTheme`) and its `--mantine-*`
  * variables, colour-scheme handling, text direction, locale and messages, the overlay adapter, and

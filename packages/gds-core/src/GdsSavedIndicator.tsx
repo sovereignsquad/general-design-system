@@ -1,3 +1,5 @@
+'use client';
+
 import { ActionIcon } from '@mantine/core';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 import type { ReactNode } from 'react';

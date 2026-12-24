@@ -3118,7 +3118,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3132,7 +3132,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3146,7 +3146,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3160,7 +3160,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3174,7 +3174,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3188,7 +3188,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3202,7 +3202,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3216,7 +3216,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PeriodSelector.tsx",
-        "line": 14
+        "line": 16
       },
       "unmet": [
         {
@@ -3958,7 +3958,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 22
+        "line": 23
       },
       "unmet": [
         {

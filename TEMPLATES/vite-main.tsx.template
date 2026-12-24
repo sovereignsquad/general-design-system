@@ -2,7 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 // Mandatory: load the GDS stylesheet exactly once, before your own app styles.
 // Without it, GDS surfaces (including dropdown/overlay backgrounds) render unstyled.
-import "@sovereignsquad/gds-theme/styles.css";
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
+import "@sovereignsquad/gds/styles.css";
 import { GdsProvider } from "@sovereignsquad/gds/client";
 import App from "./App";
 

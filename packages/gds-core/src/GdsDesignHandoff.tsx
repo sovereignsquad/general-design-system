@@ -1,4 +1,4 @@
-import { Badge, Card, Group, List, Stack, Text } from '@mantine/core';
+import { Badge, Card, Group, List, Stack, Text, ListItem } from '@mantine/core';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** Lifecycle status of a design-to-code mapping. */
@@ -264,10 +264,10 @@ export function GdsDesignHandoffCatalog() {
             </Group>
             <Text c="dimmed">{component.figmaComponent}</Text>
             <List size="sm">
-              <List.Item>Contracts: {component.componentContracts.join(', ')}</List.Item>
-              <List.Item>Props: {component.props.map((prop) => prop.prop).join(', ')}</List.Item>
-              <List.Item>Focus: {component.annotations.focusBehavior}</List.Item>
-              <List.Item>Recovery: {component.recovery}</List.Item>
+              <ListItem>Contracts: {component.componentContracts.join(', ')}</ListItem>
+              <ListItem>Props: {component.props.map((prop) => prop.prop).join(', ')}</ListItem>
+              <ListItem>Focus: {component.annotations.focusBehavior}</ListItem>
+              <ListItem>Recovery: {component.recovery}</ListItem>
             </List>
           </Stack>
         </Card>

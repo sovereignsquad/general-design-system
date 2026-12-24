@@ -1,7 +1,7 @@
 "use client";
 
 // GdsProvider does not load the GDS stylesheet. Import
-// "@sovereignsquad/gds-theme/styles.css" once in the app entry:
+// "@sovereignsquad/gds/styles.css" once in the app entry:
 // next-app-layout.tsx.template (Next.js) or vite-main.tsx.template (Vite).
 import type { ReactNode } from "react";
 import { GdsProvider } from "@sovereignsquad/gds-theme/client";

@@ -23,6 +23,8 @@ if (files.length === 0) {
 const SANCTIONED_STYLESHEETS = [
   '@sovereignsquad/gds-theme/styles.css',
   '@sovereignsquad/gds-theme/dates.css',
+  '@sovereignsquad/gds/styles.css',
+  '@sovereignsquad/gds/dates.css',
   '@sovereignsquad/gds-core/map.css',
 ];
 

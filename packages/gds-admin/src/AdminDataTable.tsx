@@ -1,7 +1,7 @@
 import type { Key, ReactNode } from 'react';
-import { Box, Group, Paper, ScrollArea, Table, Text, UnstyledButton } from '@mantine/core';
+import { Box, Group, Paper, ScrollArea, Table, Text, TableCaption, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import { StateBlock, type StateBlockProps } from '@sovereignsquad/gds-core';
-import { GdsIcons } from '@sovereignsquad/gds-core';
+import { AdminSortButton } from './AdminSortButton.client';
 
 /** Sort direction for an admin table column. */
 export type AdminSortDirection = 'asc' | 'desc';
@@ -70,13 +70,6 @@ function toTextAlign(align?: AdminColumnAlign, numeric?: boolean) {
   if (align === 'center') return 'center';
   if (align === 'end' || numeric) return 'right';
   return 'left';
-}
-
-function nextSort(column: AdminDataTableColumn<unknown>, current?: AdminDataTableSort): AdminDataTableSort {
-  if (current?.key !== column.key) {
-    return { key: column.key, direction: 'asc' };
-  }
-  return { key: column.key, direction: current.direction === 'asc' ? 'desc' : 'asc' };
 }
 
 function stateBlockFor(state: AdminTableState, error?: ReactNode, empty?: ReactNode): Pick<StateBlockProps, 'variant' | 'title' | 'description'> {
@@ -150,42 +143,33 @@ export function AdminDataTable<T extends Record<string, unknown>>({
           ) : null}
           <ScrollArea type="auto" visibleFrom={renderMobileCard ? 'sm' : undefined}>
             <Table striped highlightOnHover withTableBorder={false}>
-              {caption ? <Table.Caption>{caption}</Table.Caption> : null}
-              <Table.Thead>
-                <Table.Tr>
+              {caption ? <TableCaption>{caption}</TableCaption> : null}
+              <TableThead>
+                <TableTr>
                   {columns.map((column) => {
                     const sorted = sort?.key === column.key;
                     const ariaSort = sorted ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none';
                     return (
-                      <Table.Th
+                      <TableTh
                         key={column.key}
                         scope="col"
                         aria-sort={column.sortable ? ariaSort : undefined}
                         style={{ textAlign: toTextAlign(column.align, column.numeric), width: column.width }}
                       >
                         {column.sortable ? (
-                          <UnstyledButton
-                            type="button"
-                            onClick={() => onSortChange?.(nextSort(column as AdminDataTableColumn<unknown>, sort))}
-                            aria-label={`Sort by ${typeof column.header === 'string' ? column.header : column.key}`}
-                          >
-                            <Group gap="text-gap-tight" wrap="nowrap">
-                              <span>{column.header}</span>
-                              <GdsIcons.Sort size="0.9rem" aria-hidden />
-                            </Group>
-                          </UnstyledButton>
+                          <AdminSortButton columnKey={column.key} header={column.header} sort={sort} onSortChange={onSortChange} />
                         ) : column.header}
-                      </Table.Th>
+                      </TableTh>
                     );
                   })}
-                </Table.Tr>
-              </Table.Thead>
-              <Table.Tbody>
+                </TableTr>
+              </TableThead>
+              <TableTbody>
                 {rows.map((row, rowIndex) => (
-                  <Table.Tr key={getRowKey(row, rowIndex)}>
+                  <TableTr key={getRowKey(row, rowIndex)}>
                     {columns.map((column) => {
                       const content = column.accessor ? column.accessor(row, rowIndex) : (row[column.key] as ReactNode);
-                      const Cell = column.rowHeader ? Table.Th : Table.Td;
+                      const Cell = column.rowHeader ? TableTh : TableTd;
                       return (
                         <Cell
                           key={column.key}
@@ -196,9 +180,9 @@ export function AdminDataTable<T extends Record<string, unknown>>({
                         </Cell>
                       );
                     })}
-                  </Table.Tr>
+                  </TableTr>
                 ))}
-              </Table.Tbody>
+              </TableTbody>
             </Table>
           </ScrollArea>
         </>

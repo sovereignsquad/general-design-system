@@ -20,7 +20,7 @@ Load the stylesheet exactly once at the app entry, before any app styles:
 import '@sovereignsquad/gds-theme/styles.css';
 ```
 
-Apps that render a GDS date component also import `@sovereignsquad/gds-theme/dates.css`. The provider setup is in the [installation guide](https://github.com/sovereignsquad/general-design-system/blob/main/INSTALLATION_GUIDE.md#3-root-runtime-setup).
+Apps that render a GDS date component also import `@sovereignsquad/gds-theme/dates.css`, which needs `@mantine/dates` (an optional peer of this package). The provider setup is in the [installation guide](https://github.com/sovereignsquad/general-design-system/blob/main/INSTALLATION_GUIDE.md#3-root-runtime-setup).
 
 ## Entry points
 

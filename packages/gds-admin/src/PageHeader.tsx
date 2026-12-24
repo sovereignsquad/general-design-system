@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActionIcon, Breadcrumbs, Group, Menu, Text, Box, Stack } from '@mantine/core';
+import { ActionIcon, Breadcrumbs, Group, Menu, Text, Box, Stack, MenuDropdown, MenuItem, MenuTarget } from '@mantine/core';
 import { GdsIcons, GdsPageTitle } from '@sovereignsquad/gds-core';
 
 /** A single item in the {@link PageHeader} overflow ("More actions") menu. */
@@ -95,14 +95,14 @@ export function PageHeader({
             {primaryAction ? <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box> : null}
             {overflowActions.length ? (
               <Menu shadow="md" width={220} withinPortal>
-                <Menu.Target>
+                <MenuTarget>
                   <ActionIcon variant="default" size="xl" aria-label="More actions">
                     <GdsIcons.Menu size="1rem" />
                   </ActionIcon>
-                </Menu.Target>
-                <Menu.Dropdown>
+                </MenuTarget>
+                <MenuDropdown>
                   {overflowActions.map((action, index) => (
-                    <Menu.Item
+                    <MenuItem
                       key={`${String(action.label)}-${index}`}
                       component={action.href ? 'a' : 'button'}
                       href={action.href}
@@ -111,9 +111,9 @@ export function PageHeader({
                       disabled={action.disabled}
                     >
                       {action.label}
-                    </Menu.Item>
+                    </MenuItem>
                   ))}
-                </Menu.Dropdown>
+                </MenuDropdown>
               </Menu>
             ) : null}
           </Group>

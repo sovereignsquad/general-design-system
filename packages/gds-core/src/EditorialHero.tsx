@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text } from '@mantine/core';
+import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text, GridCol } from '@mantine/core';
 import { GdsPageTitle } from './GdsExampleScope.client';
 import { AccentPanel } from './AccentPanel';
 import { CtaButtonGroup } from './CtaButtonGroup';
@@ -149,7 +149,7 @@ function LoadingHero({ compact }: { compact: boolean }) {
   return (
     <Paper withBorder radius="xl" p={compact ? 'card-padding-loose' : 'card-padding-xloose'}>
       <Grid style={{ gap: compact ? 'var(--gds-space-grid-gap-loose)' : 'var(--gds-space-grid-gap-xloose)', alignItems: 'center' }}>
-        <Grid.Col span={{ base: 12, md: 6 }}>
+        <GridCol span={{ base: 12, md: 6 }}>
           <Stack gap="stack-gap">
             <Skeleton height={16} width={96} radius="xl" />
             <Skeleton height={48} width="90%" radius="md" />
@@ -160,12 +160,12 @@ function LoadingHero({ compact }: { compact: boolean }) {
               <Skeleton height={40} width={140} radius="md" />
             </Group>
           </Stack>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 6 }}>
+        </GridCol>
+        <GridCol span={{ base: 12, md: 6 }}>
           <AspectRatio ratio={16 / 11}>
             <Skeleton radius="lg" />
           </AspectRatio>
-        </Grid.Col>
+        </GridCol>
       </Grid>
     </Paper>
   );
@@ -337,15 +337,15 @@ export function EditorialHero({
   );
 
   const textCol = (
-    <Grid.Col span={{ base: 12, md: 6 }} order={{ base: 1, md: mediaPosition === 'left' ? 2 : 1 }}>
+    <GridCol span={{ base: 12, md: 6 }} order={{ base: 1, md: mediaPosition === 'left' ? 2 : 1 }}>
       {textSlot}
-    </Grid.Col>
+    </GridCol>
   );
 
   const mediaCol = (
-    <Grid.Col span={{ base: 12, md: 6 }} order={{ base: 2, md: mediaPosition === 'left' ? 1 : 2 }}>
+    <GridCol span={{ base: 12, md: 6 }} order={{ base: 2, md: mediaPosition === 'left' ? 1 : 2 }}>
       {mediaSlot}
-    </Grid.Col>
+    </GridCol>
   );
 
   return (

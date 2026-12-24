@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
+
+import { hasUseClientDirective } from './lib/use-client-directive.mjs';
 
 const root = process.cwd();
 
@@ -42,20 +44,31 @@ for (const packageDir of packages) {
     }
   }
 
-  // What a server entry may reach is checked by verify-server-entry-boundaries.mjs: a 'use client'
-  // module is a client boundary there, and the rules apply to the modules that load on the server.
+  // What a server entry may reach is checked by verify-server-entry-boundaries.mjs. Here: the
+  // build keeps each module's 'use client' directive, and the public barrels carry none (a
+  // directive there would turn every export into a client reference, and Next.js rejects
+  // `export *` in a client module).
+  const sourceRoot = resolve(packageRoot, 'src');
+  for (const sourcePath of walk(sourceRoot)) {
+    const relativePath = sourcePath.slice(sourceRoot.length + 1);
+    if (!/\.tsx?$/.test(relativePath) || /\.(test|test-fixture|d)\.tsx?$/.test(relativePath)) continue;
+    if (!hasUseClientDirective(readFileSync(sourcePath, 'utf8'))) continue;
+    for (const extension of ['.mjs', '.js']) {
+      const output = `dist/${relativePath.replace(/\.tsx?$/, extension)}`;
+      const outputPath = resolve(packageRoot, output);
+      if (!existsSync(outputPath) || !hasUseClientDirective(readFileSync(outputPath, 'utf8'))) {
+        mismatches.push(`${pkg.name} ${output} lost the 'use client' directive of src/${relativePath}`);
+      }
+    }
+  }
 
-  const distFiles = walk(resolve(packageRoot, 'dist')).filter((filePath) => ['.js', '.mjs', '.d.ts'].includes(extname(filePath)));
-  const unexpectedClientDirective = distFiles.filter(
-    (filePath) => filePath.includes('/server.') && readFileSync(filePath, 'utf8').includes("'use client'"),
-  );
-
-  if (unexpectedClientDirective.length) {
-    mismatches.push(
-      `${pkg.name} server dist output contains client directive: ${unexpectedClientDirective
-        .map((filePath) => filePath.replace(`${packageRoot}/`, ''))
-        .join(', ')}`,
-    );
+  const distRoot = resolve(packageRoot, 'dist');
+  for (const filePath of walk(distRoot)) {
+    const relativePath = filePath.slice(distRoot.length + 1);
+    if (!/^((index|client|server)|(.*\/)?chunk-[^/]+)\.m?js$/.test(relativePath)) continue;
+    if (hasUseClientDirective(readFileSync(filePath, 'utf8'))) {
+      mismatches.push(`${pkg.name} dist/${relativePath} carries a 'use client' directive; entry barrels and shared chunks must not`);
+    }
   }
 }
 

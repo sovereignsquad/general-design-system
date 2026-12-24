@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Anchor, Group } from '@mantine/core';
+import { Group } from '@mantine/core';
+import { PublicNavAnchor } from './PublicNavAnchor.client';
 
 /** A single public navigation entry. */
 export interface PublicNavItem {
@@ -40,15 +41,16 @@ export function PublicNav({ items, activeId, renderLink, onNavItemSelect }: Publ
         }
 
         const shared = {
-          onClick: () => onNavItemSelect?.(item.id),
+          itemId: item.id,
+          onNavItemSelect,
           'aria-current': active ? ('page' as const) : undefined,
           c: active ? 'var(--mantine-color-text)' : 'dimmed',
           fw: active ? 700 : 500,
           underline: 'never' as const,
-          'data-gds-link-tone': 'text',
+          'data-gds-link-tone': 'text' as const,
         };
         return item.href ? (
-          <Anchor
+          <PublicNavAnchor
             key={item.id}
             href={item.href}
             target={item.external ? '_blank' : undefined}
@@ -56,11 +58,11 @@ export function PublicNav({ items, activeId, renderLink, onNavItemSelect }: Publ
             {...shared}
           >
             {item.label}
-          </Anchor>
+          </PublicNavAnchor>
         ) : (
-          <Anchor key={item.id} component="button" type="button" {...shared}>
+          <PublicNavAnchor key={item.id} component="button" type="button" {...shared}>
             {item.label}
-          </Anchor>
+          </PublicNavAnchor>
         );
       })}
     </Group>

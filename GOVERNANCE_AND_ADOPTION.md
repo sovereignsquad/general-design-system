@@ -41,7 +41,7 @@ Before starting a new product UI implementation or a Mantine migration, projects
 4. **Legacy Boundary**: Which files are legacy and frozen from new UI work.
 5. **Pattern Contract Inventory**: Which local files implement required GDS pattern families and which are still backlog.
 
-**First PR Shape:** The first PR should establish the `@sovereignsquad/gds-theme/styles.css` import, the root provider, theme, and modal/notification setup, migrating *one* high-value surface. Do not attempt a full-app migration in one pass.
+**First PR Shape:** The first PR should establish the `@sovereignsquad/gds/styles.css` import, the root provider, theme, and modal/notification setup, migrating *one* high-value surface. Do not attempt a full-app migration in one pass.
 
 Projects should also be classified in `PROJECTS/PORTFOLIO_ADOPTION_MATRIX.md` before major migration work begins.
 
@@ -56,7 +56,7 @@ Migrate legacy applications via true refactoring, not by bridging old token laye
 
 ### Standard Migration Phases
 1. **Phase 0: Freeze** - Ban new product UI in the old system.
-2. **Phase 1: Root Platform** - Import `@sovereignsquad/gds-theme/styles.css` once, mount `GdsProvider` with an approved theme lane, and set up central overlays ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3).
+2. **Phase 1: Root Platform** - Import `@sovereignsquad/gds/styles.css` once, mount `GdsProvider` with an approved theme lane, and set up central overlays ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3).
 3. **Phase 2: Core Primitives** - Migrate buttons, inputs, alerts, cards.
 4. **Phase 3: Auth & High-Traffic** - Migrate login, registration, and core user journeys.
 5. **Phase 4: Admin & CRUD** - Migrate dashboards, tables, and settings.

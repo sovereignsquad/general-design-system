@@ -43,3 +43,12 @@ export const NEXT_RSC_CONSUMER = {
   '@types/react': '19.2.2',
   '@types/node': '24.10.1',
 };
+
+/** The package manager, bundler and runtime of the umbrella-only consumer built by verify:umbrella-stylesheets. */
+export const UMBRELLA_CONSUMER = {
+  pnpm: '11.5.1',
+  vite: '8.3.8',
+  next: NEXT_RSC_CONSUMER.next,
+  react: NEXT_RSC_CONSUMER.react,
+  'react-dom': NEXT_RSC_CONSUMER['react-dom'],
+};

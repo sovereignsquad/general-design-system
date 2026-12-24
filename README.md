@@ -23,7 +23,8 @@ Import the stylesheet once at the app entry, then mount one `GdsProvider` at the
 
 ```tsx
 import ReactDOM from 'react-dom/client';
-import '@sovereignsquad/gds-theme/styles.css'; // once, before your own styles
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
+import '@sovereignsquad/gds/styles.css'; // once, before your own styles
 import { GdsProvider, MetricCard, PageTitle, SectionPanel, SemanticButton } from '@sovereignsquad/gds/client';
 
 function App() {
@@ -72,7 +73,7 @@ GDS is built to be consumed by AI coding agents, not just humans:
 - **Drop-in repo rules:** [`TEMPLATES/AGENTS.md.template`](TEMPLATES/AGENTS.md.template) (the cross-tool `AGENTS.md` standard) — copy into a consuming repo as `AGENTS.md` so every agent session builds with GDS automatically.
 - **Creating a new GDS theme:** [`TEMPLATES/GDS_THEME_CREATION_PROMPT.md`](TEMPLATES/GDS_THEME_CREATION_PROMPT.md) — a copy-pasteable brief for any Claude session (Claude Code, Claude for Design, or plain claude.ai) to prepare a new environment and build a theme lane, including how to responsibly import an externally-produced design (a Figma file, a screenshot, Claude Design output) instead of copying it directly. See [`CONTRIBUTING.md`](CONTRIBUTING.md#importing-an-externally-designed-theme) and [`THEME_GOVERNANCE.md`](THEME_GOVERNANCE.md) for the governing rules.
 
-The quickest start for any agent: install `@sovereignsquad/gds`, import `@sovereignsquad/gds-theme/styles.css` once at the app entry, wrap the app once in `GdsProvider`, and compose shipped components with no custom CSS. Import the Mantine components GDS re-exports from a GDS entry, never from `@mantine/core`; see [DEPENDENCY_GOVERNANCE.md "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
+The quickest start for any agent: install `@sovereignsquad/gds`, import `@sovereignsquad/gds/styles.css` once at the app entry, wrap the app once in `GdsProvider`, and compose shipped components with no custom CSS. Import the Mantine components GDS re-exports from a GDS entry, never from `@mantine/core`; see [DEPENDENCY_GOVERNANCE.md "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 ## How to Use This Design System
 
@@ -80,7 +81,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 
 ### Getting Started
 
-> **Mandatory first step for consumers:** import the GDS stylesheet exactly once at your app entry, before your own app styles — `import '@sovereignsquad/gds-theme/styles.css'`. Without it, GDS surfaces (including dropdown/menu/overlay backgrounds) render unstyled. `GdsProvider` does not replace it: the stylesheet supplies the default `--gds-*` role, overlay and motion tokens, the Inter font, and the `forced-colors`, `prefers-reduced-motion` and `:focus-visible` rules. It already includes the Mantine core and notifications stylesheets, so do not import those separately. See [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md).
+> **Mandatory first step for consumers:** import the GDS stylesheet exactly once at your app entry, before your own app styles — `import '@sovereignsquad/gds/styles.css'`. Without it, GDS surfaces (including dropdown/menu/overlay backgrounds) render unstyled. `GdsProvider` does not replace it: the stylesheet supplies the default `--gds-*` role, overlay and motion tokens, the Inter font, and the `forced-colors`, `prefers-reduced-motion` and `:focus-visible` rules. It already includes the Mantine core and notifications stylesheets, so do not import those separately. See [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md). An app that installs the split packages instead of the umbrella imports the same sheets from `@sovereignsquad/gds-theme`; either way, import exactly one. Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 1. **Familiarize Yourself with the Foundation**: Start by reading [FOUNDATION.md](FOUNDATION.md) to understand the core principles, accessibility baselines, and our strict Mantine token policies.
 2. **Review the Component Contracts**: Before building a new UI component or workflow, check [COMPONENTS_AND_PATTERNS.md](COMPONENTS_AND_PATTERNS.md) to see if a canonical pattern already exists for buttons, tables, modals, public shells, docs pages, or public data surfaces. Its [Component Selection Rules](COMPONENTS_AND_PATTERNS.md#component-selection-rules) state when a panel, card, metric or progress component is the wrong choice and what to use instead.
@@ -137,7 +138,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 - **PWA Viewport & Zoom Policy**: [docs/PWA_VIEWPORT_POLICY.md](docs/PWA_VIEWPORT_POLICY.md) — Canonical `<meta name="viewport">` content via `getGdsPwaViewportMetaContent(...)`, the reviewed `app-shell-fixed` (zoom-disabled) exception lane for installed PWA app shells, and its required WCAG 1.4.4/1.4.10 mitigations.
 - **Confirmation Service**: [docs/CONFIRMATION_SERVICE.md](docs/CONFIRMATION_SERVICE.md) — Typed destructive action requests, risk copy, async execution, retry, undo windows, focus return, and metadata-only confirmation events.
 - **Form Orchestration**: [docs/FORM_ORCHESTRATION.md](docs/FORM_ORCHESTRATION.md) — Advanced validation, dirty state, autosave, optimistic submit, server error mapping, retry, draft restore, and metadata-only form events.
-- **Schema Forms**: [docs/SCHEMA_FORMS.md](docs/SCHEMA_FORMS.md) — JSON Schema, OpenAPI, and Zod-like adapters for generated GDS forms with i18n keys, required metadata, validation, renderer overrides, and accessibility wiring. Field types include `checkbox-group` (themed grouped multi-select rendered with the governed Mantine `Checkbox`, not a raw native input) and `repeatable` (add-another-row of N sub-fields); all validation messages and `repeatable` aria-live announcements are localized across the 12 supported locales, and the date field types require the opt-in `@sovereignsquad/gds-theme/dates.css` import.
+- **Schema Forms**: [docs/SCHEMA_FORMS.md](docs/SCHEMA_FORMS.md) — JSON Schema, OpenAPI, and Zod-like adapters for generated GDS forms with i18n keys, required metadata, validation, renderer overrides, and accessibility wiring. Field types include `checkbox-group` (themed grouped multi-select rendered with the governed Mantine `Checkbox`, not a raw native input) and `repeatable` (add-another-row of N sub-fields); all validation messages and `repeatable` aria-live announcements are localized across the 12 supported locales, and the date field types require the opt-in `@sovereignsquad/gds/dates.css` import.
 - **I18n Runtime**: [docs/I18N_RUNTIME.md](docs/I18N_RUNTIME.md) — Pluralization, number/currency/date/relative-time formatting, locale-aware sorting, RTL direction utilities, text-expansion fixtures, and missing-key telemetry.
 - **Content Design System**: [docs/CONTENT_DESIGN.md](docs/CONTENT_DESIGN.md) — Voice/tone, errors, retry copy, destructive confirmations, empty states, permission messages, CTAs, form hints, success feedback, placeholder contracts, and localization-safe templates.
 - **Design-To-Code Handoff**: [docs/DESIGN_HANDOFF.md](docs/DESIGN_HANDOFF.md) — Figma component mapping, token variable mapping, handoff status, prop annotations, state semantics, accessibility annotations, report generation, and stale/missing mapping validation.
@@ -368,8 +369,9 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:component-census` — fails when the published component count differs from the exported components
 - `npm run verify:command-list` — fails when this list is stale, when the README names a script `package.json` does not define, or when a `verify:release` script has no description
 - `npm run verify:gates` — plants a defect for each gate and fails when a gate still passes
-- `npm run verify:server-entry-boundaries` — checks that everything a package `/server` entry loads is safe for React Server Components
+- `npm run verify:server-entry-boundaries` — checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components
 - `npm run verify:next-server-components` — installs the packed packages into a Next.js App Router fixture and builds it
+- `npm run verify:umbrella-stylesheets` — installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve or a production build drops them
 - `npm run verify:smoke-import-surface` — checks, before publishing, the imports used by the published-consumer smoke test
 - `npm run verify:tokens-entry` — checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine
 - `npm run verify:boundary` — runs the boundary suite that keeps the public type and install surface owned by GDS

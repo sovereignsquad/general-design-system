@@ -46,6 +46,23 @@ export const EXEMPTIONS = {
  */
 export const GATE_MUTANTS = [
   {
+    npmScript: 'verify:umbrella-stylesheets',
+    script: 'verify-umbrella-stylesheet-resolution.mjs',
+    standalone: true,
+    // Packs, installs and builds two consumers.
+    timeoutMs: 600000,
+    mutants: [
+      {
+        id: 'umbrella-stylesheets-detect-added-rule',
+        claim: 'Detects an umbrella stylesheet that carries rules of its own',
+        file: 'packages/gds/styles.css',
+        find: '@import',
+        replace: 'body { margin: 0; }\n@import',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:server-entry-boundaries',
     script: 'verify-server-entry-boundaries.mjs',
     standalone: true,
@@ -56,6 +73,38 @@ export const GATE_MUTANTS = [
         file: 'packages/gds-core/src/SimpleDataTable.tsx',
         find: "'use client';\n\n",
         replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-hook-behind-a-client-entry',
+        claim: 'Detects a module loaded only by a /client entry that calls a React hook without being marked use client',
+        file: 'packages/gds-admin/src/DataTable.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-handler-on-a-mantine-component',
+        claim: 'Detects a server module passing a function prop to a Mantine component',
+        file: 'packages/gds-admin/src/AdminForms.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-handler-on-a-dom-element',
+        claim: 'Detects a server module passing a function prop to a DOM element',
+        file: 'packages/gds-core/src/PeriodSelector.tsx',
+        find: "'use client';\n\n",
+        replace: '',
+        once: true,
+      },
+      {
+        id: 'server-entry-detects-compound-mantine-component',
+        claim: 'Detects a server module rendering a property of a Mantine client module',
+        file: 'packages/gds-admin/src/EditorScaffold.tsx',
+        find: '<GridCol ',
+        replace: '<Grid.Col ',
         once: true,
       },
       {

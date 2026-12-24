@@ -28,7 +28,7 @@ Use them to:
 
 ## Root setup
 
-- The entry files are [next-app-layout.tsx.template](next-app-layout.tsx.template) (Next.js App Router) and [vite-main.tsx.template](vite-main.tsx.template) (Vite). Each imports `@sovereignsquad/gds-theme/styles.css` once, before app styles. The import is mandatory and `GdsProvider` does not replace it.
+- The entry files are [next-app-layout.tsx.template](next-app-layout.tsx.template) (Next.js App Router) and [vite-main.tsx.template](vite-main.tsx.template) (Vite). Each imports `@sovereignsquad/gds/styles.css` once, before app styles. The import is mandatory and `GdsProvider` does not replace it.
 - The stylesheet already contains `@mantine/core/styles.css` and `@mantine/notifications/styles.css` and loads the Inter font. Do not import those sheets or load Inter again.
 - [providers.tsx.template](providers.tsx.template) is the client boundary that `next-app-layout.tsx.template` imports as `./providers`. It mounts the single `GdsProvider` with the theme from `theme.ts.template`; keep its `mode` equal to the layout's `ColorSchemeScript` `defaultColorScheme`.
 - No Next.js Pages Router template exists. See [INSTALLATION_GUIDE.md, "Next.js Pages Router"](../INSTALLATION_GUIDE.md#nextjs-pages-router).

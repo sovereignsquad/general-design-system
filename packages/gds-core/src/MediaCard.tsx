@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActionIcon, Badge, Card, Group, Stack, Text } from '@mantine/core';
+import { ActionIcon, Badge, Card, Group, Stack, Text, CardSection } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -47,14 +47,14 @@ export function MediaCard({
 
   return (
     <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
-      <Card.Section pos="relative">
+      <CardSection pos="relative">
         {image}
         {overlay ? (
           <div style={{ position: 'absolute', inset: 12, display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-start' }}>
             {overlay}
           </div>
         ) : null}
-      </Card.Section>
+      </CardSection>
       <Stack gap={contract.gap} mt={contract.gap}>
         <Group justify="space-between" align="flex-start">
           <Stack gap="text-gap-tight">

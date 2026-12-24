@@ -1,11 +1,11 @@
-import { Progress } from '@mantine/core';
+import { ProgressRoot, ProgressSection } from '@mantine/core';
 import type { MantineColor, MantineRadius, MantineSize } from '@mantine/core';
 
 /**
  * A static measurement, not an operation in flight — `role="meter"`. Mantine's top-level
  * `Progress` convenience component hardcodes `role="progressbar"` on the element that
  * actually carries ARIA semantics and does not expose a way to override it; this builds on
- * Mantine's lower-level `Progress.Root`/`Progress.Section` compound API instead, with
+ * Mantine's lower-level `ProgressRoot`/`ProgressSection` compound API instead, with
  * `withAria={false}` on the section so this component supplies the ARIA block itself.
  */
 
@@ -42,8 +42,8 @@ export interface GdsMeterProps {
 export function GdsMeter({ value, min = 0, max = 100, label, valueText, size = 'md', radius = 'xl', color, className }: GdsMeterProps) {
   const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
   return (
-    <Progress.Root size={size} radius={radius} className={className}>
-      <Progress.Section
+    <ProgressRoot size={size} radius={radius} className={className}>
+      <ProgressSection
         value={Math.min(100, Math.max(0, percent))}
         color={color}
         withAria={false}
@@ -54,6 +54,6 @@ export function GdsMeter({ value, min = 0, max = 100, label, valueText, size = '
         aria-valuenow={value}
         aria-valuetext={valueText ?? `${value} of ${max}`}
       />
-    </Progress.Root>
+    </ProgressRoot>
   );
 }

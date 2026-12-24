@@ -23,8 +23,11 @@ Bootstrap is two steps. Both are required; neither replaces the other.
 1. Load the GDS stylesheet exactly once at the app entry, before any app styles:
 
 ```tsx
-import '@sovereignsquad/gds-theme/styles.css';
+// Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
+import '@sovereignsquad/gds/styles.css';
 ```
+
+Date components also need `@sovereignsquad/gds/dates.css`. Split-package installs import both sheets from `@sovereignsquad/gds-theme`.
 
 2. Wrap the app once in `GdsProvider`, then compose components:
 
@@ -83,7 +86,7 @@ Start a full page from a governed page template when one matches the task, befor
 
 ## Packages
 
-- `@sovereignsquad/gds` — umbrella install (theme + core + admin); root, `/client`, `/server` entrypoints. Server Components import from `/server` and may render any GDS component, passing only serializable props; function props (column `render`, `onClick`) belong in a `'use client'` file.
+- `@sovereignsquad/gds` — umbrella install (theme + core + admin); root, `/client`, `/server` entrypoints. Server Components import from `/server` or `/client` (never a root), with no wrapper file, passing only serializable props to client components; function props (column `render`, `onClick`, `component={Link}`) belong in a `'use client'` file.
 - `@sovereignsquad/gds-theme` — tokens, theme presets, VibeThemes, font lanes, motion system.
   - Geometry: every colour preset declares one of five archetypes (`GDS_GEOMETRY_ARCHETYPES`: `compact-operations`, `comfortable-product`, `spacious-editorial`, `rounded-playful`, `structured-enterprise`) with its own deviations. A brand picks one with `createBrandTheme({ ..., archetype, axes })`; the layout axis decides navigation placement (`sidebar`, `sidebar-end`, `top`, `drawer`), sidebar style, header style, phone navigation, content width and grid columns, and the shells follow it. See THEME_GOVERNANCE.md "Geometry archetypes".
 - `@sovereignsquad/gds-core` — layouts, cards, shells, forms, tables, overlays, charts, access, i18n.
@@ -105,7 +108,7 @@ Start a full page from a governed page template when one matches the task, befor
   - `MetricCard` — one numeric KPI (a count, amount, ratio or duration) and its trend. Not for identifiers, addresses, selections, categorical labels or `-` placeholders; label/value text goes to `DetailFactsTable`.
   - `ProgressCard` — an operation in flight (`role="progressbar"`). A static measurement is a `GdsMeter`.
   - `GdsMeter` — a static measurement within a known range (score, completion %, quota usage) with `role="meter"`; not a progress bar.
-- Forms: `GdsForm`, `GdsSchemaForm` (schema-driven; field types include `checkbox-group` grouped multi-select and `repeatable` "add another row of N fields", alongside text/select/date/file-upload/…), `FormField`, `FormSection`, `SearchableSelect`, Mantine passthroughs `Select`, `MultiSelect`, `TextInput`, `Switch`, `Radio` (import from `@sovereignsquad/gds/client`), `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput` (date components need the opt-in `@sovereignsquad/gds-theme/dates.css` import + `@mantine/dates`/`dayjs`), `GdsRichTextEditor` (import from `@sovereignsquad/gds-core/rich-text-editor`, not the main entry — its Tiptap dependency is deliberately opt-in)
+- Forms: `GdsForm`, `GdsSchemaForm` (schema-driven; field types include `checkbox-group` grouped multi-select and `repeatable` "add another row of N fields", alongside text/select/date/file-upload/…), `FormField`, `FormSection`, `SearchableSelect`, Mantine passthroughs `Select`, `MultiSelect`, `TextInput`, `Switch`, `Radio` (import from `@sovereignsquad/gds/client`), `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput` (date components need the opt-in `@sovereignsquad/gds/dates.css` import + `@mantine/dates`/`dayjs`), `GdsRichTextEditor` (import from `@sovereignsquad/gds-core/rich-text-editor`, not the main entry — its Tiptap dependency is deliberately opt-in)
 - Data: `GdsDataTable`/`DataTable` (via `createGdsTableAdapter`), `SimpleDataTable`, `Table` (Mantine passthrough, import from `@sovereignsquad/gds/client`), `GdsBarChart`, `GdsLineChart`
 - Feedback/overlay: `EmptyState`, `StateBlock`, `GdsNotificationProvider`+`GdsNotificationCenter`, `GdsModal`, `GdsDrawer`, `ConfirmDialog`, `CommandPalette`
 - Operations: `KanbanBoard` (stage/column tracking — portrait-mobile stacked, landscape/tablet/desktop multi-column; keyboard-accessible move-to-column menu always available, plus an opt-in `enableDrag` pointer/touch/keyboard drag handle built on `@dnd-kit`, never native HTML5 drag-and-drop; generic over item/column shape — `KanbanBoard<TItem, TColumn>` — for typed `renderItem` on app-extended records, defaulting to the base contracts. Columns support `totalCount` (server-paginated count badge), a `ReactNode` `title` (+`ariaLabel`), a `footer`/`renderColumnFooter` slot, and opt-in `collapsible` columns with board-level `collapsedColumnIds`/`onCollapsedChange`.)

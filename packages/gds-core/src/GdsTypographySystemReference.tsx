@@ -1,4 +1,4 @@
-import { Code, Group, Stack, Table, Text } from '@mantine/core';
+import { Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@mantine/core';
 import {
   GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
@@ -61,14 +61,14 @@ export function GdsTypographySystemReference() {
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
-          <Table.Tbody>
+          <TableTbody>
             {(['display', 'body', 'mono'] as const).map((role) => (
-              <Table.Tr key={role}>
-                <Table.Td>{role}</Table.Td>
-                <Table.Td><Code>{tokens[`--gds-font-lane-${role}`]}</Code></Table.Td>
-              </Table.Tr>
+              <TableTr key={role}>
+                <TableTd>{role}</TableTd>
+                <TableTd><Code>{tokens[`--gds-font-lane-${role}`]}</Code></TableTd>
+              </TableTr>
             ))}
-          </Table.Tbody>
+          </TableTbody>
         </Table>
 </GdsTableScrollContainer>
       </Stack>

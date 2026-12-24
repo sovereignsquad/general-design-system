@@ -100,7 +100,7 @@ Enforcement at this version:
 - `@sovereignsquad/gds-eslint-config` does not cover `@mantine/core`. `gds/no-forbidden-ui-imports` checks the fixed `DEFAULT_FORBIDDEN_IMPORTS` list in `packages/gds-eslint-config/index.js`, and the config has no option to add a specifier.
 - Without `strictMode` or that `bannedImports` entry, a direct `@mantine/core` import produces no tool signal.
 
-Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets are a separate rule: `@sovereignsquad/gds-theme/styles.css` already imports Mantine's core and notifications sheets, so a consumer does not import them directly ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3). The other Mantine packages follow [Import Boundary](#import-boundary).
+Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets are a separate rule: the GDS stylesheet (`@sovereignsquad/gds/styles.css`, or `@sovereignsquad/gds-theme/styles.css` for split installs) already imports Mantine's core and notifications sheets, so a consumer does not import them directly ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3). The other Mantine packages follow [Import Boundary](#import-boundary).
 
 ### Replacements for names GDS does not re-export
 

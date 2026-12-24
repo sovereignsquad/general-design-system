@@ -11,7 +11,7 @@ This playbook defines the canonical path for adopting GDS through direct package
 Every governed consumer should converge on this shape:
 
 1. install `@sovereignsquad/gds-theme`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-admin`, and governance packages from a registry
-2. import `@sovereignsquad/gds-theme/styles.css` once, before app styles, and mount `GdsProvider` once at the application root. The provider does not load the stylesheet, and the stylesheet already includes Mantine's core and notifications sheets, so the app does not import those separately ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3)
+2. import `@sovereignsquad/gds/styles.css` (split-package installs: `@sovereignsquad/gds-theme/styles.css`) once, before app styles, and mount `GdsProvider` once at the application root. The provider does not load the stylesheet, and the stylesheet already includes Mantine's core and notifications sheets, so the app does not import those separately ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3)
 3. consume shared contracts through documented `server` and `client` entrypoints
 4. keep local adapters narrow, temporary, and machine-declared in `gds-adoption.json`
 5. validate adoption through build, test, codemods where applicable, and `gds-compliance`
@@ -26,7 +26,7 @@ Use when the product has little or no existing UI system.
 
 Execution:
 1. install packages
-2. import `@sovereignsquad/gds-theme/styles.css` once, then wire root provider and theme through one approved lane (`gdsTheme`, shipped public preset, or `createPublicBrandTheme(...)`)
+2. import `@sovereignsquad/gds/styles.css` once, then wire root provider and theme through one approved lane (`gdsTheme`, shipped public preset, or `createPublicBrandTheme(...)`)
 3. choose shell, page-header, state-block, card, and action contracts
 4. add `gds-adoption.json`
 5. enable shared lint/gds-compliance in CI
@@ -93,7 +93,7 @@ Use when the product still has a prior design/token/component authority.
 
 Execution:
 1. freeze legacy UI expansion
-2. import `@sovereignsquad/gds-theme/styles.css` once and establish `GdsProvider` and theme ownership
+2. import `@sovereignsquad/gds/styles.css` once and establish `GdsProvider` and theme ownership
 3. migrate one governed surface family at a time in this order: shell -> navigation -> actions -> listing -> detail -> embeds
 4. record exceptions narrowly
 5. delete legacy primitives and token sources
@@ -124,7 +124,7 @@ import { AppShell } from '@sovereignsquad/gds-admin/client';
 ### Root bootstrap
 
 `app/layout.tsx` should own:
-- the single `@sovereignsquad/gds-theme/styles.css` import, before app styles
+- the single `@sovereignsquad/gds/styles.css` import, before app styles
 - `ColorSchemeScript`, imported from `@mantine/core` because GDS has no export for it ([DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary))
 - root `lang`
 - root `dir`
