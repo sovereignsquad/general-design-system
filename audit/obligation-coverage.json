@@ -1,14 +1,14 @@
 {
-  "evaluated": 1368,
-  "gapCount": 340,
+  "evaluated": 1385,
+  "gapCount": 337,
   "excludedCount": 88,
   "byKind": {
     "prop": {
-      "evaluated": 1244,
-      "gaps": 302
+      "evaluated": 1255,
+      "gaps": 299
     },
     "variant": {
-      "evaluated": 114,
+      "evaluated": 120,
       "gaps": 38
     },
     "accent": {
@@ -1206,20 +1206,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'flat-public' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "EmptyStateProps.title",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/EmptyState.tsx",
-        "line": 6
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
         }
       ]
     },
@@ -2922,7 +2908,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "unmet": [
         {
@@ -2936,7 +2922,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "unmet": [
         {
@@ -2950,7 +2936,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "unmet": [
         {
@@ -2964,7 +2950,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "unmet": [
         {
@@ -2978,7 +2964,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaPreviewCard.tsx",
-        "line": 21
+        "line": 22
       },
       "unmet": [
         {
@@ -3464,39 +3450,11 @@
       ]
     },
     {
-      "atom": "ProgressCardProps.label",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 6
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "ProgressCardProps.value",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 6
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
       "atom": "ProgressCardProps.description",
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ProgressCard.tsx",
-        "line": 6
+        "line": 8
       },
       "unmet": [
         {

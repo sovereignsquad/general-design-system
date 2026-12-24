@@ -145,6 +145,13 @@ async function verifyCase(client, route, testCase) {
     }
     if (focusFailures.length) failures.push('Focusable controls without visible focus styling: ' + focusFailures.slice(0, 6).join(', '));
 
+    const pageHeadings = document.querySelectorAll('h1').length;
+    if (pageHeadings !== 1) failures.push('Expected one h1, found ' + pageHeadings + '.');
+    const numericHeadings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+      .map((element) => (element.textContent || '').trim())
+      .filter((text) => text && /^[\\d\\s\\p{P}\\p{S}]+$/u.test(text));
+    if (numericHeadings.length) failures.push('Headings holding only digits and punctuation: ' + numericHeadings.slice(0, 6).join(' | '));
+
     const themedRoots = [...document.querySelectorAll('[data-gds-preview-root]')];
     if (location.pathname.endsWith('/themes') && themedRoots.length === 0) failures.push('Theme preview roots missing from theme explorer.');
 

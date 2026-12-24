@@ -6,7 +6,10 @@ import { GdsTitle } from './GdsExampleScope.client';
 export interface EmptyStateProps {
   /** Optional icon shown above the title. */
   icon?: ReactNode;
+  /** Heading of the state, rendered at `titleOrder` in `h3` size. */
   title: string;
+  /** Heading level of the title; defaults to 3. Set it to fit the surrounding outline. */
+  titleOrder?: 2 | 3 | 4 | 5 | 6;
   description: string;
   /** Optional recovery/primary action shown below the description. */
   action?: ReactNode;
@@ -15,11 +18,11 @@ export interface EmptyStateProps {
 /**
  * Standardized EmptyState component.
  */
-export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({ icon, title, titleOrder = 3, description, action }: EmptyStateProps) {
   return (
     <Stack align="center" justify="center" gap="stack-gap" py="panel-padding-xloose" ta="center">
       {icon && <Box c="dimmed">{icon}</Box>}
-      <GdsTitle order={3}>{title}</GdsTitle>
+      <GdsTitle order={titleOrder} size="h3">{title}</GdsTitle>
       <Text c="dimmed" maw={400}>
         {description}
       </Text>

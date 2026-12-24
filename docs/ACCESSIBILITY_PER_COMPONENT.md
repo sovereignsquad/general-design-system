@@ -180,3 +180,97 @@ Known limitations: <title, impact, owner, recovery path> (or "none")
 ```
 
 Keep every row grounded in shipped behavior — an interaction listed here must be operable exactly as written, or the component's evidence record (and this table) is wrong and must be fixed, not the other way around.
+
+## Heading levels
+
+Every route has one `h1`, from `PageHeader`, `PageTitle` or a page-level component in this table, or from `AuthShell` at its default. `AppShell` provides none. A heading marks a section: a statistic is shown with `MetricCard`, `ProgressCard` or `GdsStatFigure`, which add no heading unless `labelOrder` is set.
+
+The table lists each public component whose own source file writes its heading, directly or through a component declared there, the elements it renders with default props, and the prop that changes the level. Components built from these (for example `AsyncSurface`, `ReferenceSection`, the `hero` block of `renderGdsLayout`) emit the headings of what they compose. Inside `GdsExampleScope`, `GdsTitle` based headings render one level lower. `heading-outline.test.tsx` renders every row and fails when it disagrees with the components or when such an export or source file is missing.
+
+| Component | Source | Element | Level prop | Notes |
+|---|---|---|---|---|
+| `GdsTitle` | `gds-core/src/GdsExampleScope.client.tsx` | `h1` | `order` | `GdsHeadingOrder`, `h1` to `h6` |
+| `GdsPageTitle` | `gds-core/src/GdsExampleScope.client.tsx` | `h1` | `-` | Page heading |
+| `PageTitle` | `gds-core/src/Typography.tsx` | `h1` | `order` | Page heading |
+| `SectionTitle` | `gds-core/src/Typography.tsx` | `h2` | `order` |  |
+| `CardTitle` | `gds-core/src/Typography.tsx` | `h3` | `order` |  |
+| `PageHeader` | `gds-core/src/PageHeader.tsx` | `h1` | `-` | Page heading |
+| `PageHeader (gds-admin)` | `gds-admin/src/PageHeader.tsx` | `h1` | `-` | Page heading |
+| `WorkspaceHeader` | `gds-admin/src/WorkspaceHeader.tsx` | `h1` | `-` | Page heading |
+| `ArticleShell` | `gds-core/src/ArticleShell.tsx` | `h1` | `-` | Page heading |
+| `DocsPageShell` | `gds-core/src/DocsPageShell.tsx` | `h1` | `-` | Page heading |
+| `BrowseSurface` | `gds-core/src/BrowseSurface.tsx` | `h1` | `-` | Page heading |
+| `EditorialHero` | `gds-core/src/EditorialHero.tsx` | `h1` | `-` | Page heading |
+| `AuthShell` | `gds-core/src/AuthShell.tsx` | `h1` | `titleOrder` | 1 to 6, one visual size |
+| `AppShell` | `gds-admin/src/AppShell.tsx` | `none` | `-` | Logo text is not a heading |
+| `EmptyState` | `gds-core/src/EmptyState.tsx` | `h3` | `titleOrder` | 2 to 6, one visual size |
+| `StateBlock` | `gds-core/src/StateBlock.tsx` | `h3` | `titleOrder` | `h4` when `compact` |
+| `SectionPanel` | `gds-core/src/SectionPanel.tsx` | `h3` | `titleOrder` | 2 to 6 |
+| `MetricCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
+| `GdsStatFigure` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
+| `ProgressCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
+| `AccentPanel` | `gds-core/src/AccentPanel.tsx` | `h4` | `-` |  |
+| `AccessSummary` | `gds-core/src/AccessSummary.tsx` | `h4` | `-` |  |
+| `AdminModal` | `gds-admin/src/AdminOverlays.tsx` | `h3` | `-` | String `title` |
+| `AdminDetailDrawer` | `gds-admin/src/AdminOverlays.tsx` | `h3` | `-` | String `title` |
+| `AdminResourceToolbar` | `gds-admin/src/AdminResourceManager.tsx` | `h3` | `-` | String `title` |
+| `AdminResourceEmptyState` | `gds-admin/src/AdminResourceManager.tsx` | `h3` | `-` |  |
+| `FormSection` | `gds-admin/src/FormSection.tsx` | `h4` | `-` |  |
+| `ChartTokenPanel` | `gds-core/src/ChartTokenPanel.tsx` | `h4` | `-` |  |
+| `CommandPalette` | `gds-core/src/CommandPalette.client.tsx` | `h2` | `-` | Dialog title |
+| `ConfirmDialog` | `gds-core/src/ConfirmDialog.tsx` | `h2` | `-` | Dialog title |
+| `FilterDrawer` | `gds-core/src/FilterDrawer.tsx` | `h2` | `-` | Dialog title |
+| `GdsSiteSearch` | `gds-core/src/GdsSiteSearch.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsModal` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsDialog` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsDrawer` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsSheet` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsSidePanel` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `EditorialCard` | `gds-core/src/EditorialCard.tsx` | `h4` | `size` | Card title contract: `xs` `h6`, `sm` `h5`, `md` and `lg` `h4`, `xl` `h3` |
+| `ListingCard` | `gds-core/src/ListingCard.tsx` | `h4` | `size` | Card title contract |
+| `MediaCard` | `gds-core/src/MediaCard.tsx` | `h4` | `size` | Card title contract |
+| `ProductCard` | `gds-core/src/ProductCard.tsx` | `h4` | `size` | Card title contract |
+| `PublicFoodCard` | `gds-core/src/PublicFoodCard.tsx` | `h4` | `size` | Card title contract |
+| `PublicProductCard` | `gds-core/src/PublicProductCard.tsx` | `h4` | `size` | Card title contract |
+| `MediaPreviewCard` | `gds-core/src/MediaPreviewCard.tsx` | `h4` | `-` | String `title` |
+| `EvidencePanel` | `gds-core/src/EvidencePanel.tsx` | `h4` | `-` |  |
+| `FeatureBand` | `gds-core/src/FeatureBand.tsx` | `h4` | `-` | Item titles |
+| `FoodMenuSection` | `gds-core/src/FoodMenuSection.tsx` | `h2, h3` | `-` | Section and category titles |
+| `GdsAccessGate` | `gds-core/src/GdsAccessGate.tsx` | `h3, h4` | `-` | The `h4` is its state block |
+| `GdsContentPatternCatalog` | `gds-core/src/GdsContentDesign.tsx` | `h3` | `-` |  |
+| `GdsDesignHandoffCatalog` | `gds-core/src/GdsDesignHandoff.tsx` | `h3` | `-` |  |
+| `GdsEmptyStateTemplate` | `gds-core/src/GdsPageTemplates.tsx` | `h1, h2` | `-` | Page and state titles |
+| `GdsPageTemplateCatalog` | `gds-core/src/GdsPageTemplates.tsx` | `h3` | `-` |  |
+| `GdsWorkspaceInboxTemplate` | `gds-core/src/GdsPageTemplates.client.tsx` | `h1, h2` | `-` | Page and detail titles |
+| `GdsMapPinPreviewCard` | `gds-core/src/GdsMapPinPreviewCard.tsx` | `h3` | `-` |  |
+| `GdsReleaseNotes` | `gds-core/src/GdsReleaseNotes.client.tsx` | `h2, h3` | `headingLevel` | Release at 2 or 3, sections one below |
+| `GdsSchemaForm` | `gds-core/src/GdsSchemaForm.client.tsx` | `h4` | `-` | `schema.title` |
+| `GdsThemeCardWall` | `gds-core/src/GdsThemeCardWall.client.tsx` | `h3` | `-` | Theme names |
+| `GdsThemeGeometryReference` | `gds-core/src/GdsThemeGeometryReference.tsx` | `h3` | `-` | Display samples |
+| `GdsTourProvider` | `gds-core/src/GdsTour.client.tsx` | `h2` | `-` | Step title while a tour runs |
+| `GdsUsageGuidance` | `gds-core/src/GdsUsageGuidance.tsx` | `h4` | `headingOrder` | 3 to 6 |
+| `GdsWizardStepper` | `gds-core/src/GdsFormControls.tsx` | `h4` | `-` | Current step title |
+| `KanbanBoard` | `gds-core/src/KanbanBoard.client.tsx` | `h3, h4` | `-` | Board and column titles |
+| `MapPanel` | `gds-core/src/MapPanel.tsx` | `h3, h4` | `-` | The `h4` is its state block |
+| `BannerNotice` | `gds-core/src/Notifications.tsx` | `h4` | `-` |  |
+| `NotificationCenterView` | `gds-core/src/Notifications.tsx` | `h4` | `-` |  |
+| `PartnerAboutPageSections` | `gds-core/src/PartnerDiscovery.tsx` | `h1, h2` | `-` | Page and section titles |
+| `PartnerContactBlock` | `gds-core/src/PartnerDiscovery.tsx` | `h2` | `-` |  |
+| `PartnerDiscoveryFilters` | `gds-core/src/PartnerDiscovery.tsx` | `h2, h4` | `-` | Dialog title when `opened` |
+| `PartnerFaqList` | `gds-core/src/PartnerDiscovery.tsx` | `h3` | `-` | Questions |
+| `PartnerListIndex` | `gds-core/src/PartnerDiscovery.tsx` | `h1, h4` | `-` | Page heading and empty state |
+| `PartnerNewsletterCapture` | `gds-core/src/PartnerDiscovery.tsx` | `h2` | `-` | Dialog title |
+| `PartnerPlaceDetailTemplate` | `gds-core/src/PartnerDiscovery.tsx` | `h1, h4` | `-` | Page heading |
+| `PartnerSubmissionEntry` | `gds-core/src/PartnerDiscovery.tsx` | `h1` | `-` | Page heading |
+| `PlaceholderPanel` | `gds-core/src/PlaceholderPanel.tsx` | `h4` | `-` |  |
+| `PlaybackSurface` | `gds-core/src/PlaybackSurface.tsx` | `h3` | `-` |  |
+| `PublicBrandFooter` | `gds-core/src/PublicBrandFooter.tsx` | `h4` | `-` | `brandTitle` |
+| `PublicFlowShell` | `gds-core/src/PublicFlowShell.tsx` | `h2, h3` | `-` | Stage title and state block |
+| `ReferenceLinkGrid` | `gds-core/src/ReferenceLinkGrid.tsx` | `h4` | `-` |  |
+| `ReferenceThemeExplorer` | `gds-core/src/ReferenceThemeExplorer.tsx` | `h3, h4` | `-` |  |
+| `ReportingSection` | `gds-core/src/ReportingSection.tsx` | `h3` | `-` |  |
+| `KanbanColumn` | `gds-core/src/KanbanBoard.client.tsx` | `h4` | `-` | Column title |
+| `CommandRegistryProvider` | `gds-core/src/CommandPalette.client.tsx` | `h2` | `-` | Palette dialog title when open |
+| `MissingDataPrompt` | `gds-core/src/StateBlock.tsx` | `h4` | `titleOrder` | `h3` when not `compact` |
+| `AdminResourceManager` | `gds-admin/src/AdminResourceManager.tsx` | `h3` | `-` | Toolbar and state titles |
+| `StatsSection` | `gds-core/src/StatsSection.tsx` | `h3` | `-` |  |

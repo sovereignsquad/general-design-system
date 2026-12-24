@@ -88,6 +88,8 @@ export * from './Telemetry.client';
 
 // ── Cards & content surfaces ──
 export * from './MetricCard';
+export { GdsStatFigure } from './GdsStatFigure.client';
+export type { GdsStatFigureProps, GdsStatFigureTone } from './GdsStatFigure.client';
 export * from './ProgressCard';
 export * from './ConsumerSection';
 export * from './ConsumerDashboardGrid';

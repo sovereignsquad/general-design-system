@@ -1,16 +1,21 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useId, type ReactNode } from 'react';
 import { Badge, Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { GdsStatFigureContent } from './GdsStatFigureContent.client';
 
 /** Props for {@link MetricCard}. */
 export interface MetricCardProps {
-  /** Name of the metric. */
+  /** Name of the metric. It names the card, which is a `group`. Rendered as a `p`, or as a heading with `labelOrder`. */
   label: string;
   /**
-   * One numeric KPI: a count, amount, ratio or duration, with an optional unit. Rendered as
-   * `h3`-sized text, not a heading. Not for identifiers, addresses, selections, categorical
+   * One numeric KPI: a count, amount, ratio or duration, with an optional unit. Rendered in a
+   * `div` at `h3` size, not as a heading. Not for identifiers, addresses, selections, categorical
    * labels such as "Level 3", or placeholders such as `-`; omit the card when there is no value.
    */
   value: ReactNode;
+  /** Render the label as a heading at this level. By default the card has no heading. */
+  labelOrder?: 2 | 3 | 4 | 5 | 6;
   /** Supporting text under the value. */
   description?: ReactNode;
   /** Optional trend indicator rendered as a tone-colored badge. */
@@ -44,17 +49,14 @@ const trendLane: Record<MetricTrendTone, 'success' | 'danger' | 'neutral'> = {
  * measurement within a known range to `GdsMeter`. The card has no empty or loading state; omit it
  * when there is no value. Selection rules: COMPONENTS_AND_PATTERNS.md, "Component Selection Rules".
  */
-export function MetricCard({ label, value, description, trend, icon, footer }: MetricCardProps) {
+export function MetricCard({ label, value, labelOrder, description, trend, icon, footer }: MetricCardProps) {
+  const labelId = useId();
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose">
+    <Card withBorder radius="lg" padding="card-padding-loose" role="group" aria-labelledby={labelId}>
       <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start" wrap="nowrap">
           <Stack gap="text-gap-tight">
-            <Text size="sm" c="dimmed" fw={600}>
-              {label}
-            </Text>
-            {/* A metric value is data, not a heading; it keeps the h3 type scale. */}
-            <Text component="p" fz="h3" lh="h3" style={{ fontWeight: 'var(--gds-weight-semibold)' }}>{value}</Text>
+            <GdsStatFigureContent labelId={labelId} label={label} value={value} labelOrder={labelOrder} />
           </Stack>
           {icon ? (
             <ThemeIcon variant="light" size="xl" radius="xl" aria-hidden>

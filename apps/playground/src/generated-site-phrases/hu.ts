@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "Metrikus és haladási felületek",
   "Metric Cards": "Metrikus kártyák",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "A mérőszám-, az előrehaladás és a fiók-összefoglaló kártyáknak egy megosztott, adaptív irányítópult-rácsban kell elhelyezkedniük.",
-  "MetricCard / ProgressCard / GdsMeter": "MetricCard / ProgressCard / GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "Metrikák",
   "Metrics and sections behind one shared loading, empty and error gate.": "Mérőszámok és szakaszok egy megosztott betöltési, üres és hibakapu mögött.",
   "Metrics appear here once they are available.": "A mutatók itt jelennek meg, amint rendelkezésre állnak.",

@@ -596,6 +596,7 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'MapPanel', status: 'live-proof', registryId: 'map-panel', rationale: 'Canonical map/embed containment surface.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'MediaCard', status: 'live-proof', registryId: 'media-card', rationale: 'Compatibility media card represented separately from PublicProductCard.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'MediaField', status: 'live-proof', registryId: 'media-fields', rationale: 'Canonical media selection/editing field.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsStatFigure', status: 'live-proof', registryId: 'metric-cards', rationale: 'Non-heading stat figure used by the metric card.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'MetricCard', status: 'live-proof', registryId: 'metric-cards', rationale: 'Canonical metric card.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsNotificationProvider', status: 'live-proof', registryId: 'notifications', rationale: 'Canonical notification provider and queue contract.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsNotificationCenter', status: 'live-proof', registryId: 'notifications', rationale: 'Canonical notification-center alias for provider-owned visual queue rendering.' },
