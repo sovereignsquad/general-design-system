@@ -2,7 +2,7 @@
 
 import { createElement } from 'react';
 import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { resolveGdsActivityPictogramLabel, gdsActivityPictograms, type GdsPictogramFamily, type GdsPictogramDefinition, type GdsPictogramTreatment, GDS_PICTOGRAM_DISABLED_OPACITY, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_TREATMENT_SCALE, type GdsPictogramScale, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_GRID } from './pictograms.shared';
+import { resolveGdsActivityPictogramLabel, resolveGdsNeutralPictogramLabel, gdsActivityPictograms, gdsNeutralPictograms, type GdsPictogramFamily, type GdsPictogramDefinition, type GdsPictogramTreatment, GDS_PICTOGRAM_DISABLED_OPACITY, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_TREATMENT_SCALE, type GdsPictogramScale, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_GRID } from './pictograms.shared';
 
 /** Interaction/emphasis state, expressed only through existing color tokens — never a new hue. */
 export type GdsPictogramState = 'default' | 'hover' | 'selected' | 'disabled';
@@ -91,7 +91,7 @@ function renderGdsPictogramSvg(definition: GdsPictogramDefinition, options: GdsP
 export interface GdsPictogramProps {
   /** Family to draw from. Defaults to the shipped activity family. */
   family?: GdsPictogramFamily;
-  /** Pictogram key within the family (typed to `GdsActivityPictogramKey` for the default family). */
+  /** Pictogram key within the family: a `GdsActivityPictogramKey` for the default family, a `GdsNeutralPictogramKey` for `gdsNeutralPictograms`. */
   pictogram: string;
   /** Contextual treatment. Defaults to 'list'. */
   treatment?: GdsPictogramTreatment;
@@ -105,8 +105,19 @@ export interface GdsPictogramProps {
   decorative?: boolean;
 }
 
+/** Localized default label for the two shipped families; a consumer family's `label` is used verbatim. */
+function resolveFamilyLabel(
+  family: GdsPictogramFamily<string>,
+  definition: GdsPictogramDefinition,
+  t: (id: string, defaultMessage: string) => string,
+): string {
+  if (family === gdsActivityPictograms) return resolveGdsActivityPictogramLabel(definition.key, t, definition.label);
+  if (family === gdsNeutralPictograms) return resolveGdsNeutralPictogramLabel(definition.key, t, definition.label);
+  return definition.label;
+}
+
 /**
- * Renders a governed activity pictogram: a deterministic, synchronous, SSR-safe inline SVG
+ * Renders a governed pictogram: a deterministic, synchronous, SSR-safe inline SVG
  * resolved from a validated {@link GdsPictogramFamily} by key, contextual treatment, scale, and
  * interaction state. One drawing per pictogram — treatment and scale never swap geometry, only
  * size, stroke weight, and (for `hero`) layered scale/opacity copies of the same path. An
@@ -114,7 +125,7 @@ export interface GdsPictogramProps {
  * slot, and warns once in development — it never throws at render time.
  *
  * Accessibility mirrors `GdsIcon` exactly: no `label` renders `aria-hidden`; supplying `label`
- * (or `decorative={false}`) renders `role="img"` with an `aria-label`, using the shipped
+ * (or `decorative={false}`) renders `role="img"` with an `aria-label`, using a shipped
  * family's localized default label when the caller supplies none.
  */
 export function GdsPictogram(props: GdsPictogramProps) {
@@ -142,10 +153,7 @@ export function GdsPictogram(props: GdsPictogramProps) {
     return renderGdsPictogramSvg(fallbackDefinition, { sizePx, strokeWidth, state, treatment, isDecorative, ariaLabel: fallbackAriaLabel });
   }
 
-  const isDefaultFamily = family === gdsActivityPictograms;
-  const defaultLabel = isDefaultFamily
-    ? resolveGdsActivityPictogramLabel(props.pictogram, t, definition.label)
-    : definition.label;
+  const defaultLabel = resolveFamilyLabel(family, definition, t);
   const ariaLabel = isDecorative ? undefined : (props.label ?? defaultLabel);
 
   return renderGdsPictogramSvg(definition, { sizePx, strokeWidth, state, treatment, isDecorative, ariaLabel });

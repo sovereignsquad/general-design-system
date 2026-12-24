@@ -638,6 +638,7 @@
         "packages/gds-core/src/BottomTabBar.tsx",
         "packages/gds-core/src/ChatSurface.tsx",
         "packages/gds-core/src/ChoiceChip.tsx",
+        "packages/gds-core/src/GdsFormControls.tsx",
         "packages/gds-core/src/GdsGeneratedAvatar.tsx",
         "packages/gds-core/src/GdsGeneratedHero.tsx",
         "packages/gds-core/src/GdsGeneratedMark.tsx",

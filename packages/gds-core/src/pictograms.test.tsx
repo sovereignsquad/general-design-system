@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetGdsDevWarnings } from '@sovereignsquad/gds-theme';
+import { IconBook, IconCamera, IconChefHat, IconFlask, IconLanguage, IconMasksTheater, IconMusic, IconPalette, IconPlant2, IconTent, IconTools } from '@tabler/icons-react';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsPictogram } from './pictograms';
-import { createGdsPictogramFamily, gdsActivityPictograms, getGdsActivityPictogramKeys, isGdsActivityPictogramKey, resolveGdsActivityPictogramLabel, gdsPictogramUsageRules, GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, type GdsPictogramFamily, type GdsPictogramTreatment } from './pictograms.shared';
+import { createGdsPictogramFamily, gdsActivityPictograms, getGdsActivityPictogramKeys, isGdsActivityPictogramKey, resolveGdsActivityPictogramLabel, gdsNeutralPictograms, getGdsNeutralPictogramKeys, isGdsNeutralPictogramKey, resolveGdsNeutralPictogramLabel, gdsPictogramUsageRules, GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, type GdsPictogramFamily, type GdsPictogramTreatment } from './pictograms.shared';
+import { de } from './locales/de';
 import { es } from './locales/es';
 
 const rawHexPattern = /#[0-9a-fA-F]{3,8}\b/;
@@ -34,6 +36,58 @@ describe('gdsActivityPictograms (issue 708)', () => {
     expect(isGdsActivityPictogramKey('flag-football')).toBe(true);
     expect(isGdsActivityPictogramKey('cricket')).toBe(false);
     expect(isGdsActivityPictogramKey('')).toBe(false);
+  });
+});
+
+describe('gdsNeutralPictograms', () => {
+  const tablerGlyphs = {
+    reading: IconBook,
+    music: IconMusic,
+    art: IconPalette,
+    cooking: IconChefHat,
+    photography: IconCamera,
+    gardening: IconPlant2,
+    workshops: IconTools,
+    science: IconFlask,
+    languages: IconLanguage,
+    theatre: IconMasksTheater,
+    camps: IconTent,
+  };
+
+  it('ships exactly the 11 neutral keys', () => {
+    expect(getGdsNeutralPictogramKeys()).toEqual(Object.keys(tablerGlyphs));
+  });
+
+  it.each(Object.entries(tablerGlyphs))('%s carries the Tabler glyph path data unchanged', (key, Glyph) => {
+    const { container } = renderWithGds(<Glyph />);
+    const source = Array.from(container.querySelectorAll('svg path'), (path) => path.getAttribute('d')).join(' ');
+    const definition = gdsNeutralPictograms.pictograms[key as keyof typeof tablerGlyphs];
+    expect(definition.path).toBe(source);
+    expect(definition.fillMode).toBeUndefined();
+  });
+
+  it('renders through GdsPictogram with its label in the active locale', () => {
+    const { container } = renderWithGds(
+      <GdsPictogram family={gdsNeutralPictograms} pictogram="reading" decorative={false} />,
+      { locale: 'de', messages: de },
+    );
+    const svg = container.querySelector('svg') as SVGSVGElement;
+    expect(svg.getAttribute('data-gds-pictogram')).toBe('reading');
+    expect(svg.getAttribute('aria-label')).toBe('Lesen');
+  });
+
+  it('resolves every key to its English default and passes unknown keys to the fallback', () => {
+    const t = (_id: string, defaultMessage: string) => defaultMessage;
+    for (const key of getGdsNeutralPictogramKeys()) {
+      expect(resolveGdsNeutralPictogramLabel(key, t)).toBe(gdsNeutralPictograms.pictograms[key].label);
+    }
+    expect(resolveGdsNeutralPictogramLabel('chess', t, 'Chess')).toBe('Chess');
+  });
+
+  it('isGdsNeutralPictogramKey recognizes its own keys only', () => {
+    expect(isGdsNeutralPictogramKey('theatre')).toBe(true);
+    expect(isGdsNeutralPictogramKey('soccer')).toBe(false);
+    expect(isGdsNeutralPictogramKey('toString')).toBe(false);
   });
 });
 

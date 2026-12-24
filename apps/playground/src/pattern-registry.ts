@@ -1166,11 +1166,11 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
   },
   {
     id: 'activity-pictograms',
-    title: 'Activity Pictograms',
+    title: 'Pictograms',
     docSection: 'Core Component Contracts',
     family: 'foundations',
     section: 'Pictograms',
-    summary: 'The governed activity pictogram family — 11 line-based, non-figurative equipment marks, four contextual treatments (list/detail/hero/pin), three scales, and a token-only interaction-state contract, walked live from getGdsActivityPictogramKeys()/gdsActivityPictograms so the drawing, every number, and the source guidelines\' usage rules are never retyped.',
+    summary: 'A neutral pictogram family for general subjects: line icons for four contexts (list, detail, hero, pin), three sizes, and interaction states that only use color tokens. Every drawing, number and usage rule comes from the package.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsPictogramSystemReference',
   },

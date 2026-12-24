@@ -1,42 +1,69 @@
+'use client';
+
 import { Badge, Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsPictogram, type GdsPictogramState } from './pictograms';
-import { gdsActivityPictograms, getGdsActivityPictogramKeys, gdsPictogramUsageRules, GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_BASE_STROKE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, type GdsPictogramTreatment, type GdsPictogramScale } from './pictograms.shared';
+import { gdsActivityPictograms, gdsNeutralPictograms, resolveGdsActivityPictogramLabel, resolveGdsNeutralPictogramLabel, gdsPictogramUsageRules, GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_BASE_STROKE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, type GdsPictogramFamily, type GdsPictogramTreatment, type GdsPictogramScale } from './pictograms.shared';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
 const STATES: GdsPictogramState[] = ['default', 'hover', 'selected', 'disabled'];
 
+/** Props for {@link GdsPictogramSystemReference}. */
+export interface GdsPictogramSystemReferenceProps {
+  /** Family the panel documents. Defaults to `gdsActivityPictograms`. */
+  family?: GdsPictogramFamily;
+}
+
 /**
- * Reference for the activity pictogram system: the shipped family, every contextual treatment
- * and scale and interaction state crossed with every pictogram, the numeric contract, and the
- * source guidelines' usage rules — every count and value below is read from the package
- * exports at render time, never retyped.
+ * Reference for the pictogram system: one family, every contextual treatment and scale and
+ * interaction state crossed with every pictogram, the numeric contract, and the source
+ * guidelines' usage rules. Every count and value is read from the package exports at render time.
  */
-export function GdsPictogramSystemReference() {
-  const keys = getGdsActivityPictogramKeys();
+export function GdsPictogramSystemReference({ family = gdsActivityPictograms }: GdsPictogramSystemReferenceProps) {
+  const { t } = useGdsTranslation();
+  const keys = Object.keys(family.pictograms);
+  const definitions = Object.values(family.pictograms);
+  const fillCount = definitions.filter((definition) => definition.fillMode === 'fill').length;
+  const familyName = family === gdsActivityPictograms ? 'activity' : family === gdsNeutralPictograms ? 'neutral' : family.id;
+  const resolveLabel = family === gdsActivityPictograms
+    ? resolveGdsActivityPictogramLabel
+    : family === gdsNeutralPictograms ? resolveGdsNeutralPictogramLabel : undefined;
+  const labelFor = (key: string) => {
+    const { label } = family.pictograms[key];
+    return resolveLabel ? resolveLabel(key, t, label) : label;
+  };
+  const sample = (index: number) => keys[index % keys.length];
   const treatments = Object.keys(GDS_PICTOGRAM_TREATMENT_SCALE) as GdsPictogramTreatment[];
   const scales = Object.keys(GDS_PICTOGRAM_SCALE_PX) as GdsPictogramScale[];
 
   return (
     <Stack gap="stack-gap" data-gds-pictogram-system-reference="">
       <Stack gap="text-gap-tight">
-        <Text fw={700}>The activity family — {keys.length} pictograms</Text>
+        <Text fw={700}>The {familyName} family — {keys.length} pictograms</Text>
         <Text size="sm">
-          One governed family (<Code>{gdsActivityPictograms.id}</Code>) on a{' '}
-          {GDS_PICTOGRAM_GRID}×{GDS_PICTOGRAM_GRID} optical grid — they signal the activity,
-          never a scene. Every path is the real, unmodified data of a published icon-library
-          glyph, never hand-drawn or redrawn:{' '}
-          {keys.length - Object.values(gdsActivityPictograms.pictograms).filter((p) => p.fillMode === 'fill').length}{' '}
-          render as a line drawing at a base stroke of <Code>{GDS_PICTOGRAM_BASE_STROKE}</Code>,
-          matching the source icon set's own line grammar; the remaining{' '}
-          {Object.values(gdsActivityPictograms.pictograms).filter((p) => p.fillMode === 'fill').length}{' '}
-          ship as a solid <Code>currentColor</Code> shape because that is the only real form the
-          source glyph exists in.
+          One governed family (<Code>{family.id}</Code>) on a{' '}
+          {GDS_PICTOGRAM_GRID}×{GDS_PICTOGRAM_GRID} optical grid — each mark signals its subject,
+          never a scene. Every path of a shipped family is the data of a published icon-library
+          glyph, never hand-drawn or redrawn. {keys.length - fillCount} render as a line drawing
+          at a base stroke of <Code>{GDS_PICTOGRAM_BASE_STROKE}</Code>
+          {fillCount > 0 ? (
+            <>
+              ; {fillCount} ship as a solid <Code>currentColor</Code> shape, the only form their
+              source glyph exists in
+            </>
+          ) : null}
+          .
+        </Text>
+        <Text size="sm">
+          GDS ships two families, <Code>gdsActivityPictograms</Code> and{' '}
+          <Code>gdsNeutralPictograms</Code>. The <Code>family</Code> prop of{' '}
+          <Code>GdsPictogram</Code> selects one; the default is <Code>gdsActivityPictograms</Code>.
         </Text>
         <Group gap="inline-gap-loose">
           {keys.map((key) => (
-            <Stack key={key} gap="text-gap-tight" align="center" w={72}>
-              <GdsPictogram pictogram={key} treatment="detail" label={gdsActivityPictograms.pictograms[key].label} />
-              <Text size="xs" c="dimmed" ta="center">{gdsActivityPictograms.pictograms[key].label}</Text>
+            <Stack key={key} gap="text-gap-tight" align="center" miw={72}>
+              <GdsPictogram family={family} pictogram={key} treatment="detail" label={labelFor(key)} />
+              <Text size="xs" c="dimmed" ta="center">{labelFor(key)}</Text>
             </Stack>
           ))}
         </Group>
@@ -62,10 +89,10 @@ export function GdsPictogramSystemReference() {
           <TableTbody>
             {keys.map((key) => (
               <TableTr key={key}>
-                <TableTd>{gdsActivityPictograms.pictograms[key].label}</TableTd>
+                <TableTd>{labelFor(key)}</TableTd>
                 {treatments.map((treatment) => (
                   <TableTd key={treatment}>
-                    <GdsPictogram pictogram={key} treatment={treatment} label={gdsActivityPictograms.pictograms[key].label} />
+                    <GdsPictogram family={family} pictogram={key} treatment={treatment} label={labelFor(key)} />
                   </TableTd>
                 ))}
               </TableTr>
@@ -78,14 +105,14 @@ export function GdsPictogramSystemReference() {
       <Stack gap="text-gap-tight">
         <Text fw={700}>Scales — {scales.length} sizes, stroke tuned per size</Text>
         <Text size="sm">
-          The same <Code>soccer</Code> drawing at each scale, with the grid-space stroke width
+          The same <Code>{sample(0)}</Code> drawing at each scale, with the grid-space stroke width
           (<Code>GDS_PICTOGRAM_STROKE_BY_SCALE</Code>) that keeps it legible at that rendered
           size — <Code>scale</Code> overrides a treatment&rsquo;s default here to isolate the axis.
         </Text>
         <Group gap="inline-gap-xloose" align="flex-end">
           {scales.map((scale) => (
             <Stack key={scale} gap="text-gap-tight" align="center">
-              <GdsPictogram pictogram="soccer" scale={scale} label={`Soccer at ${scale}`} />
+              <GdsPictogram family={family} pictogram={sample(0)} scale={scale} label={`${labelFor(sample(0))} at ${scale}`} />
               <Text size="xs" c="dimmed">{scale} · {GDS_PICTOGRAM_SCALE_PX[scale]}px · stroke {GDS_PICTOGRAM_STROKE_BY_SCALE[scale]}</Text>
             </Stack>
           ))}
@@ -111,10 +138,10 @@ export function GdsPictogramSystemReference() {
           <TableTbody>
             {keys.map((key) => (
               <TableTr key={key}>
-                <TableTd>{gdsActivityPictograms.pictograms[key].label}</TableTd>
+                <TableTd>{labelFor(key)}</TableTd>
                 {STATES.map((state) => (
                   <TableTd key={state}>
-                    <GdsPictogram pictogram={key} treatment="detail" state={state} label={`${gdsActivityPictograms.pictograms[key].label} — ${state}`} />
+                    <GdsPictogram family={family} pictogram={key} treatment="detail" state={state} label={`${labelFor(key)} — ${state}`} />
                   </TableTd>
                 ))}
               </TableTr>
@@ -156,8 +183,9 @@ export function GdsPictogramSystemReference() {
         </Table>
 </GdsTableScrollContainer>
         <Group gap="inline-gap-xloose" align="center">
-          <GdsPictogram pictogram="basketball" treatment="hero" label="Basketball, hero treatment" />
-          <GdsPictogram pictogram="camps" treatment="hero" label="Camps, hero treatment" />
+          {[sample(1), sample(2)].map((key, index) => (
+            <GdsPictogram key={`${index}-${key}`} family={family} pictogram={key} treatment="hero" label={`${labelFor(key)}, hero treatment`} />
+          ))}
         </Group>
       </Stack>
 
@@ -221,11 +249,11 @@ export function GdsPictogramSystemReference() {
         </Text>
         <Group gap="inline-gap-xloose">
           <Group gap="inline-gap-xtight">
-            <GdsPictogram pictogram="tennis" />
+            <GdsPictogram family={family} pictogram={sample(3)} />
             <Text size="sm">Decorative — no label, aria-hidden, the card&rsquo;s own title carries the name</Text>
           </Group>
           <Group gap="inline-gap-xtight">
-            <GdsPictogram pictogram="tennis" label="Tennis" />
+            <GdsPictogram family={family} pictogram={sample(3)} label={labelFor(sample(3))} />
             <Text size="sm">Informative — labelled, the pictogram alone carries the name</Text>
           </Group>
         </Group>
