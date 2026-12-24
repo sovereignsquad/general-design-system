@@ -1009,7 +1009,7 @@ function BadgeCardCompositionDemo() {
           score={<GdsBadge tone="info" icon="Info" label="Great fit" />}
           reason={
             <GdsInline gap="xs">
-              <GdsBadge accent="grape" shape="circle" icon="Message" label="Choir" />
+              <GdsBadge accent="grape" shape="circle" icon="Users" label="Choir" />
               <GdsBadge accent="forest" shape="shield" icon="Verify" label="Verified host" />
             </GdsInline>
           }
@@ -1042,12 +1042,12 @@ const MAP_PIN_MARKERS: Array<{
   id: string;
   position: { lat: number; lng: number };
   accent: keyof typeof gdsBadgeAccentColors;
-  icon: 'Location' | 'Habit' | 'Message' | 'Verify';
+  icon: 'Location' | 'Course' | 'Gallery' | 'Verify';
   label: string;
 }> = [
   { id: 'cafe', position: { lat: 51.5079, lng: -0.0877 }, accent: 'ocean', icon: 'Location', label: 'Bankside café' },
-  { id: 'library', position: { lat: 51.5133, lng: -0.0886 }, accent: 'teal', icon: 'Habit', label: 'Barbican library' },
-  { id: 'gallery', position: { lat: 51.5031, lng: -0.1195 }, accent: 'grape', icon: 'Message', label: 'South Bank gallery' },
+  { id: 'library', position: { lat: 51.5133, lng: -0.0886 }, accent: 'teal', icon: 'Course', label: 'Barbican library' },
+  { id: 'gallery', position: { lat: 51.5031, lng: -0.1195 }, accent: 'grape', icon: 'Gallery', label: 'South Bank gallery' },
   { id: 'coworking', position: { lat: 51.5014, lng: -0.0993 }, accent: 'forest', icon: 'Verify', label: 'Borough co-working' },
 ];
 
@@ -1056,12 +1056,12 @@ const MAP_PIN_MARKERS: Array<{
 const MAP_PIN_DETAILS: Record<string, {
   category: string; categoryId: string; neighbourhood: string; summary: string;
   audience: string; priceEstimate?: string; lastChecked?: string;
-  verified?: boolean; categoryIcon: 'Location' | 'Habit' | 'Message' | 'Verify';
+  verified?: boolean; categoryIcon: 'Location' | 'Course' | 'Gallery' | 'Verify';
 }> = {
   // Four different domains, deliberately: the pin system is domain-agnostic.
   cafe: { category: 'Coffee', categoryId: 'coffee', neighbourhood: 'Bankside', summary: 'Independent roastery with long tables and reliable wifi.', audience: 'All ages', priceEstimate: '~\u00a34 / visit', lastChecked: 'Checked last week', categoryIcon: 'Location' },
-  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'Habit' },
-  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'Message' },
+  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'Course' },
+  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'Gallery' },
   coworking: { category: 'Co-working', categoryId: 'coworking', neighbourhood: 'Borough', summary: 'Hot desks, bookable meeting rooms and a shared kitchen.', audience: '18+', priceEstimate: '~\u00a3180 / month', lastChecked: 'Checked last week', verified: true, categoryIcon: 'Verify' },
 };
 
@@ -1251,7 +1251,7 @@ function GeneratedThumbnailDemo() {
               categories={[
                 { key: 'coffee', label: 'Coffee', icon: 'Location' },
                 { key: 'painting', label: 'Painting', icon: 'Gallery' },
-                { key: 'choir', label: 'Choir', icon: 'Message' },
+                { key: 'choir', label: 'Choir', icon: 'Users' },
               ]}
             />
           </GdsBox>
@@ -1271,8 +1271,8 @@ function GeneratedThumbnailDemo() {
             <GdsGeneratedThumbnail
               seed="demo-listing-3"
               categories={[
-                { key: 'wellness', label: 'Wellness', icon: 'Star' },
-                { key: 'yoga', label: 'Yoga', icon: 'Habit' },
+                { key: 'wellness', label: 'Wellness', icon: 'Favorite' },
+                { key: 'massage', label: 'Massage', icon: 'Time' },
               ]}
               paletteSource="category"
               category="teal"
@@ -1365,7 +1365,7 @@ function LogoFallbackDemo() {
   return (
     <SectionPanel
       title="Logo fallback"
-      description="GdsLogoFallback stands in where a logo is missing or cannot load: a solid shape with the first letter of the name. The circle is the default, the squircle suits brands and the shield suits clubs. With no accent given, the colour is picked from the name, so the same name always gets the same mark; a club can pass its sport's accent. It is drawn on screen and never stored, so the record stays without a logo until a real one is collected."
+      description="GdsLogoFallback stands in where a logo is missing or cannot load: a solid shape with the first letter of the name. The circle is the default, the squircle suits brands and the shield suits associations. With no accent given, the colour is picked from the name, so the same name always gets the same mark; an organisation can pass its own accent. It is drawn on screen and never stored, so the record stays without a logo until a real one is collected."
     >
       <GdsInline gap="md" align="center">
         <GdsLogoFallback name="atlas" size={56} />
@@ -1402,11 +1402,11 @@ function LogoLockupDemo() {
 function GeneratedHeroDemo() {
   const badges = [
     { key: 'coffee', label: 'Coffee', icon: 'Location' as const },
-    { key: 'photography', label: 'Photography', icon: 'Habit' as const },
-    { key: 'talks', label: 'Talks', icon: 'Trophy' as const },
-    { key: 'wellness', label: 'Wellness', icon: 'Star' as const },
+    { key: 'photography', label: 'Photography', icon: 'Capture' as const },
+    { key: 'talks', label: 'Talks', icon: 'Message' as const },
+    { key: 'wellness', label: 'Wellness', icon: 'Favorite' as const },
     { key: 'art', label: 'Art', icon: 'Gallery' as const },
-    { key: 'music', label: 'Music', icon: 'Message' as const },
+    { key: 'music', label: 'Music', icon: 'Play' as const },
   ];
   return (
     <SectionPanel
@@ -1450,7 +1450,7 @@ function GeneratedImageryCardPlaceholderDemo() {
           image={
             <GdsGeneratedThumbnail
               seed="listing-riverside-choir"
-              categories={[{ key: 'music', label: 'Choir', icon: 'Message' }]}
+              categories={[{ key: 'music', label: 'Choir', icon: 'Users' }]}
               aspectRatio="4:3"
             />
           }
@@ -1506,7 +1506,7 @@ function BadgeProfileClusterDemo() {
           <BodyText>Jordan Rivera</BodyText>
           <GdsInline gap="xs">
             <GdsBadge accent="teal" shape="hexagon" icon="Habit" label="Ceramics" />
-            <GdsBadge accent="grape" shape="circle" icon="Message" label="Choir" />
+            <GdsBadge accent="grape" shape="circle" icon="Users" label="Choir" />
             <GdsBadge accent="forest" shape="shield" icon="Verify" label="Verified seller" />
             <GdsCountBadge value={3} label="badges earned this year" tone="info" />
           </GdsInline>
@@ -2304,8 +2304,8 @@ function BadgeVocabularyDemo() {
         title="Composed badge — category accent"
         description="An accent names a category and means the same thing in every theme, which is why it does not shift with the preset the way a tone does."
       >
-        <GdsBadge accent="teal" shape="hexagon" icon="Habit" label="Photography" />
-        <GdsBadge accent="grape" shape="circle" icon="Message" label="Choir" />
+        <GdsBadge accent="teal" shape="hexagon" icon="Capture" label="Photography" />
+        <GdsBadge accent="grape" shape="circle" icon="Users" label="Choir" />
         <GdsBadge accent="forest" shape="shield" icon="Verify" label="Certified" />
         <GdsBadge accent="terracotta" shape="pin" icon="Location" label="Nearby" />
       </BadgeSection>
@@ -2339,7 +2339,7 @@ function BadgeVocabularyDemo() {
         description="A flat accent disc with no text, for a category already named by adjacent content — a legend, a caption, an aria-labelled group. Decorative by default; pass label when it stands alone."
       >
         <GdsInline gap="sm" align="center">
-          <GdsIconBadge accent="teal" icon="Habit" label="Wellness" />
+          <GdsIconBadge accent="teal" icon="Favorite" label="Wellness" />
           <GdsIconBadge accent="ocean" shade="deep" icon="Location" label="Nearby" />
           <GdsIconBadge accent="terracotta" icon="Calendar" label="Scheduled" />
         </GdsInline>

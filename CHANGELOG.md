@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Reference site content gate and generic pictograms in the proofs (#984)
+
+- `scripts/demo-content.test.mjs` counts client and sport terms in the reference site's string literals and JSX text against `DEMO_CONTENT_BUDGET` in `scripts/demo-content.config.mjs`. A count above or below its budget fails the test run. The only allowance is the sport identity table and its `GdsSportBadge` reference.
+- Icons in the badge, map, thumbnail and hero proofs match their subjects: a book for the library, a picture for the gallery, a camera for photography, people for the choir.
+- A yoga category is now massage, and the logo fallback text speaks of associations instead of sports clubs.
+- The API reference names the current `meadow` and `linen` preset ids.
+
 ### Theme preset tests query the Theme Lab section (#1138)
 
 - The `TokensPage` tests look up Theme Lab controls within their section. jsdom walks the whole document once per labelable element for a page-wide label query, which took about 3 of the 8 seconds of the preset comparison test. Assertions and timeouts are unchanged.

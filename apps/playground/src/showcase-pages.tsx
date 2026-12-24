@@ -67,11 +67,11 @@ const BROWSE_SELECTION_LISTINGS: Array<{
   title: string;
   description: string;
   accent: 'ocean' | 'teal' | 'grape';
-  icon: 'Location' | 'Habit' | 'Message';
+  icon: 'Location' | 'Course' | 'Gallery';
 }> = [
   { id: 'cafe', title: 'Bankside café', description: 'Independent roastery with long tables and reliable wifi.', accent: 'ocean', icon: 'Location' },
-  { id: 'library', title: 'Barbican library', description: 'Public library with quiet study floors and weekly author talks.', accent: 'teal', icon: 'Habit' },
-  { id: 'gallery', title: 'South Bank gallery', description: 'Riverside gallery with rotating exhibitions and guided tours.', accent: 'grape', icon: 'Message' },
+  { id: 'library', title: 'Barbican library', description: 'Public library with quiet study floors and weekly author talks.', accent: 'teal', icon: 'Course' },
+  { id: 'gallery', title: 'South Bank gallery', description: 'Riverside gallery with rotating exhibitions and guided tours.', accent: 'grape', icon: 'Gallery' },
 ];
 
 // Labels reuse AsyncSurface's own governed default titles (already localized package-side)
