@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Keyboard scrolling in pull to refresh (#1176)
+
+- A `GdsPullToRefresh` list bounded by `maxBodyHeight` is focusable and named, so it can be scrolled with the keyboard. `bodyLabel` sets the name.
+
 ### Pull to refresh (#1161)
 
 - `GdsPullToRefresh` reloads a list on a pull from its header or from its top on a touch screen, and from a refresh button. It takes an async `onRefresh`, shows the indicator until the promise settles, runs one refresh at a time and announces start, end and failure. It never starts from typing, fields, forms, dialogs, menus, composers or a sideways or upward movement.
