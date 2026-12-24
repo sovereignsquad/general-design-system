@@ -1,5 +1,5 @@
 // Checks every atom in audit/registry.json against the obligations its kind carries.
-// Ratcheted: existing debt never blocks work, only new gaps do.
+// Ratcheted: existing debt never blocks work; the gap count must equal the budget.
 // Output: audit/obligation-coverage.json
 
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
@@ -157,4 +157,7 @@ if (gaps.length > budget) {
   process.exit(1);
 }
 
-console.log(`\nObligation coverage within budget: ${gaps.length} gap(s) <= ${budget}.`);
+// Unclaimed slack would let the same number of new gaps pass unnoticed.
+if (gaps.length < budget) fail(`Obligation gaps ${gaps.length} are below budget ${budget}. Lower \`obligationGaps\` in audit/budgets.json to ${gaps.length}.`);
+
+console.log(`\nObligation coverage on budget: ${gaps.length} gap(s).`);
