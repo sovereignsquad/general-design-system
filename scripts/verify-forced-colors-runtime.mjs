@@ -72,6 +72,10 @@ const chartComponents = [
   { selector: '.gds-chart-legend-swatch', label: 'Chart legend swatch', expect: { property: 'outline-style', equals: 'solid' } },
 ];
 
+const resourceStatusComponents = [
+  { selector: '[data-gds-status-tone]', label: 'MediaPreviewCard toned status badge' },
+];
+
 // Route coverage follows the pattern-catalog families that mount the components
 // (`/patterns/operations` = Kanban and Forms; `/systems` = the badge system).
 const routeConfigs = [
@@ -85,7 +89,7 @@ const routeConfigs = [
   // Badge system lives under the systems family now; the sweep follows the content, not the old filing.
   { route: '/systems', cases: baseCases, components: badgeShapeComponents },
   { route: '/patterns/feedback', cases: baseCases, components: brandIntentComponents },
-  { route: '/patterns/data', cases: widenedCases, components: chartComponents },
+  { route: '/patterns/data', cases: widenedCases, components: [...chartComponents, ...resourceStatusComponents] },
 ];
 
 async function launchBrowser() {

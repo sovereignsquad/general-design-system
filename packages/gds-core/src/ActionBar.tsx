@@ -9,12 +9,16 @@ import type { GdsVocabularyPack, SemanticActionId } from './vocabulary';
 /**
  * A button action in an {@link ActionBar}, resolved from the GDS action
  * vocabulary. Extends Mantine `ButtonProps` (minus `leftSection`/`children`,
- * which the vocabulary supplies as the icon and label).
+ * which carry the vocabulary icon and the label).
  */
 export interface ActionBarAction extends Omit<ButtonProps, 'leftSection' | 'children'> {
   /** Semantic action id (e.g. `'save'`, `'cancel'`); resolves the label, icon, and default variant. */
   action: SemanticActionId;
-  /** Overrides the accessible name (defaults to the resolved vocabulary label). */
+  /** Overrides the visible vocabulary label, and with it the accessible name. */
+  label?: string;
+  /** Identity of the action within the bar; emitted as `data-gds-action-id`, not as a DOM id. */
+  id?: string;
+  /** Overrides the accessible name (defaults to the visible label). */
   ariaLabel?: string;
   /** Click handler. */
   onClick?: () => void;
@@ -26,6 +30,8 @@ export interface ActionBarAction extends Omit<ButtonProps, 'leftSection' | 'chil
 export interface ActionBarIconAction {
   /** Semantic action id; resolves the icon and accessible label. */
   action: SemanticActionId;
+  /** Identity of the action within the bar; emitted as `data-gds-action-id`, not as a DOM id. */
+  id?: string;
   /** Click handler. */
   onClick?: () => void;
   /** Disables the control. */
@@ -50,16 +56,17 @@ export interface ActionBarProps {
   vocabularyPacks?: GdsVocabularyPack[];
 }
 
-function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'secondary' | 'tertiary', vocabularyPacks: GdsVocabularyPack[], t: ReturnType<typeof useGdsTranslation>['t']) {
-  const { action: actionId, variant, ariaLabel, type = 'button', ...props } = action;
+function renderSemanticAction(action: ActionBarAction, slot: 'primary' | 'secondary' | 'tertiary', index: number, vocabularyPacks: GdsVocabularyPack[], t: ReturnType<typeof useGdsTranslation>['t']) {
+  const { action: actionId, id, label: labelOverride, variant, ariaLabel, type = 'button', ...props } = action;
   const fallbackVariant = slot === 'primary' ? 'filled' : slot === 'secondary' ? 'default' : 'subtle';
   const config = resolveSemanticActionConfig(actionId, vocabularyPacks);
   const Icon = config.icon;
-  const label = getSemanticActionLabel(actionId, t, vocabularyPacks);
+  const label = labelOverride || getSemanticActionLabel(actionId, t, vocabularyPacks);
 
   return (
     <Button
-      key={`${slot}-${actionId}`}
+      key={id ?? `${slot}-${actionId}-${index}`}
+      data-gds-action-id={id}
       leftSection={<Icon size="1rem" stroke={1.75} />}
       aria-label={ariaLabel ?? label}
       variant={variant ?? fallbackVariant}
@@ -92,8 +99,8 @@ export function ActionBar({
     <Stack gap={gap}>
       <Group justify="space-between" align="center" gap={gap} wrap="wrap">
         <Group gap={gap} wrap="wrap">
-          {secondary.map((action) => renderSemanticAction(action, 'secondary', vocabularyPacks, t))}
-          {tertiary.map((action) => renderSemanticAction(action, 'tertiary', vocabularyPacks, t))}
+          {secondary.map((action, index) => renderSemanticAction(action, 'secondary', index, vocabularyPacks, t))}
+          {tertiary.map((action, index) => renderSemanticAction(action, 'tertiary', index, vocabularyPacks, t))}
         </Group>
 
         {/*
@@ -106,13 +113,14 @@ export function ActionBar({
          * coherent stacked list.
          */}
         <Group gap={gap} wrap="wrap" justify="flex-end">
-          {iconOnly.map(({ action, ariaLabel, ...props }) => {
+          {iconOnly.map(({ action, id, ariaLabel, ...props }, index) => {
             const config = resolveSemanticActionConfig(action, vocabularyPacks);
             const Icon = config.icon;
 
             return (
               <ActionIcon
-                key={`icon-${action}`}
+                key={id ?? `icon-${action}-${index}`}
+                data-gds-action-id={id}
                 variant="subtle"
                 size="lg"
                 aria-label={ariaLabel ?? getSemanticActionLabel(action, t, vocabularyPacks)}
@@ -122,7 +130,7 @@ export function ActionBar({
               </ActionIcon>
             );
           })}
-          {primary ? renderSemanticAction(primary, 'primary', vocabularyPacks, t) : null}
+          {primary ? renderSemanticAction(primary, 'primary', 0, vocabularyPacks, t) : null}
         </Group>
       </Group>
     </Stack>

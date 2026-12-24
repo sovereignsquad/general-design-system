@@ -116,6 +116,16 @@ If a deprecation is introduced too early:
 - `migrationGuide`: rename `pending` to `loading` on every page-template action. When both are set, `loading` wins. The busy state renders the same either way, so there is no accessibility change
 - `riskLevel`: low
 
+### `AdminResourceAction.icon` superseded by `semanticAction` (7.4.1, #755)
+
+- `contract`: `AdminResourceAction.icon` (`@sovereignsquad/gds-admin`)
+- `replacement`: `AdminResourceAction.semanticAction`, a core vocabulary action or a `createGdsVocabularyPack` action passed through `vocabularyPacks`
+- `deprecatedIn`: 7.4.1
+- `removalTarget`: 9.0.0
+- `detectionRule`: the `@deprecated` TSDoc tag on the property. No lint or compliance rule
+- `migrationGuide`: remove `icon` and set `semanticAction`. `icon` was never rendered, so removing it alone changes nothing; `semanticAction` changes the glyph. No accessibility change, since the accessible name comes from `label`
+- `riskLevel`: low
+
 ### `gdsBadgeAccentColors` and `gdsBadgeAccentShades` derived from the accent axis (6.1.0)
 
 - `contract`: the `gdsBadgeAccentColors` and `gdsBadgeAccentShades` exports of `@sovereignsquad/gds-core`
