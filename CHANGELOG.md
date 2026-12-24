@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Kanban Move-menu gate waits for the menu (#1140)
+
+- `verify:kanban-drag-accessibility-runtime` waits up to 5 seconds for the menu after pressing Space. It checked once after 300 ms and failed on a loaded machine, where the dropdown mounts later. `KanbanBoard` is unchanged.
+
 ### Server Components can import from the `/client` entries (#757)
 
 - A Server Component can import from `gds-core`, `gds-admin`, `gds-theme` and umbrella `/client` entries directly. Consumer `'use client'` re-export files are no longer needed.
