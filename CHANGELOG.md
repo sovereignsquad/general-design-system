@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.5.0 - 2026-12-24 — Counts on bottom tabs, photo avatars, pull to refresh, neutral pictograms, brand themes by role (#1156, #1155, #1161, #984, #756)
 
 ### Counts on bottom tabs (#1156)
 

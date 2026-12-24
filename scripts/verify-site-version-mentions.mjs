@@ -1,13 +1,15 @@
 // Reference-site source names no GDS release other than the current one. A release number in
 // page copy goes stale on the next release; copy reads the version from site-copy.ts
 // (targetGdsVersion / stableGdsVersion), which the release process bumps. The release notes
-// page and generated files are exempt, as are tests.
+// page and generated files are exempt, as are tests. "up to <last release without the umbrella
+// stylesheets>" is a fixed historical cutoff and is allowed.
 //
 // GDS release numbers are the CHANGELOG's version headings, so third-party versions (React,
 // Mantine, Next.js) in the same files are not mistaken for GDS releases.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { LAST_RELEASE_WITHOUT_UMBRELLA_SHEETS } from './lib/stylesheet-imports.mjs';
 
 const root = process.cwd();
 const current = readFileSync(resolve(root, 'VERSION'), 'utf8').trim();
@@ -35,7 +37,8 @@ for (const file of files) {
   readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
     // Comments are not copy; WCAG success criteria (criterion: '1.3.1') are not versions.
     if (/^\s*(\/\/|\*|\/\*)/.test(line) || /criterion:\s*'/.test(line)) return;
-    for (const match of line.matchAll(/(?<![\w.^~>=<-])(\d+\.\d+\.\d+)(?![\w.])/g)) {
+    const copy = line.replaceAll(`up to ${LAST_RELEASE_WITHOUT_UMBRELLA_SHEETS}`, 'up to');
+    for (const match of copy.matchAll(/(?<![\w.^~>=<-])(\d+\.\d+\.\d+)(?![\w.])/g)) {
       const version = match[1];
       if (version !== current && releases.has(version)) {
         problems.push(`${relative(root, file)}:${index + 1} names GDS ${version}; read the version from site-copy.ts instead.`);

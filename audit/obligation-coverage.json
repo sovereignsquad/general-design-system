@@ -1,10 +1,10 @@
 {
-  "evaluated": 1397,
+  "evaluated": 1398,
   "gapCount": 337,
   "excludedCount": 89,
   "byKind": {
     "prop": {
-      "evaluated": 1267,
+      "evaluated": 1268,
       "gaps": 299
     },
     "variant": {
@@ -206,7 +206,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/BottomTabBar.tsx",
-        "line": 10
+        "line": 11
       },
       "unmet": [
         {
@@ -3958,7 +3958,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicNav.tsx",
-        "line": 23
+        "line": 29
       },
       "unmet": [
         {
