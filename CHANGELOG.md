@@ -8,6 +8,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - The `TokensPage` tests look up Theme Lab controls within their section. jsdom walks the whole document once per labelable element for a page-wide label query, which took about 3 of the 8 seconds of the preset comparison test. Assertions and timeouts are unchanged.
 
+### Brand themes by role (#756)
+
+- `createBrandTheme({ roles })` takes a brand's colours by role (`primary`, `page` and `text` required), each a colour, a 10-step ramp or a `{ light, dark }` pair, with `primaryShade`, `axes` and fonts. It returns the full `--gds-*` set and a `contrast` report; `strict: true` throws on any finding.
+- The five-colour form is deprecated and maps onto the role form, with `cream` as the dark-scheme primary. **Its output changes:** values are derived from the inputs instead of fixed, the filled primary is `navy` instead of a fixed `#b56e57` ramp step, and the heading stack falls back to `system-ui` instead of Georgia.
+
 ### Foreground on every primary fill (#770)
 
 - The active `GdsSegmentedControl` label and the checked checkbox tick use `--gds-action-fill-fg`, as filled buttons do. The label followed the colour scheme and fell below 4.5:1 in 43 of 60 preset and scheme combinations; the white tick fell below 3:1 in 3.

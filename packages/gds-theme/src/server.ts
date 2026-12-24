@@ -53,6 +53,7 @@ export { gdsZIndexToken } from './z-index';
 export type { GdsZIndexTier } from './z-index';
 export type { GdsMotionDurationToken, GdsMotionEasingToken, GdsMotionPreset, GdsMotionPresetId, GdsReducedMotionPolicy, GdsResolvedMotionPreset } from './motion';
 export { createBrandTheme, deriveBrandSemanticTokens, brandContrastRatio, GdsBrandThemeError } from './brand-tokens';
+export type { CreateRoleBrandThemeOptions, RoleBrandThemeResult, GdsBrandContrastFinding, GdsBrandRoles, GdsBrandRoleValue } from './brand-tokens';
 export type { BrandColorRamp, BrandColorRamps, BrandFonts, ClassUsaColorRampName, ClassUsaColorRamps, CreateBrandThemeOptions, GdsBrandGeometryOptions, CreateClassUsaBrandThemeOptions, GoldAthleteColorRampName, GoldAthleteColorRamps, CreateGoldAthleteBrandThemeOptions, BrandSemanticRole, BrandThemeResult } from './brand-tokens';
 export { getGdsPwaViewportMetaContent } from './viewport';
 export type { GdsPwaViewportOptions, GdsViewportZoomPolicy } from './viewport';

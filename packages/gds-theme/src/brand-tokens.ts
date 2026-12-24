@@ -2,8 +2,8 @@ import { resolveGdsAccentDarkVariables } from './accent-axis';
 import { displayContrastRatio, roundContrastRatio, wcagLuminance, wcagRatio } from './wcag';
 import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
-import { createPublicBrandTheme } from './theme';
-import { parseCssColor, readableForeground, toRgbString } from './color-math';
+import { createPublicBrandTheme, gdsTheme } from './theme';
+import { blend, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
 import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
 import { ACCENT_ROLES, resolveGdsColorProportionProfile } from './color-proportion-classification';
@@ -15,9 +15,14 @@ import type { GdsThemePresetId } from './theme-presets';
 // Re-exported below so the public API is unchanged.
 import {
   deriveClassUsaSemanticTokens,
+  deriveGdsColorRamp,
   deriveGoldAthleteSemanticTokens,
+  deriveRoleSemanticCssVariables,
+  resolveGdsBrandSchemeColors,
+  type GdsBrandRoles,
+  type GdsBrandRoleValue,
+  type GdsBrandSchemeColors,
   emitClassUsaCssVariables,
-  emitCssVariables,
   emitGoldAthleteCssVariables,
   GDS_HARBOR_AXES,
   GDS_OCHRE_AXES,
@@ -33,6 +38,8 @@ import {
 } from './semantic-token-source';
 
 export type {
+  GdsBrandRoles,
+  GdsBrandRoleValue,
   BrandColorRamp,
   BrandSemanticRole,
   ClassUsaColorRampName,
@@ -50,21 +57,20 @@ import {
 /**
  * Governed brand-theme entry point.
  *
- * The generic form takes five brand colours and two font families; the named forms
+ * The role form takes a brand's colours by role; the named forms
  * (`'harbor'`, `'ochre'`) take optional ramp and font overrides. Each returns a Mantine
  * theme, a brand-named semantic CSS-variable map, and a validated token graph. Components read
  * the emitted `--gds-*` variables instead of hardcoding hex, keeping brand application inside GDS
  * token governance.
  *
- * Contrast validation is partial. It covers the pairs in `assertContrast`, most of them in the
- * light scheme only, plus one filled-button label check in each named form. It does not check
- * the accent roles used as text or the focus ring against the page, and the generic form does not
- * check its filled primary against the button label. Scope per form: THEME_GOVERNANCE.md,
- * "`createBrandTheme` contrast scope"; measuring the unchecked pairs: docs/CONTRAST_CHECKER.md,
- * "Checking a brand theme".
+ * Contrast validation is partial: THEME_GOVERNANCE.md, "`createBrandTheme` contrast scope".
  */
 
 /**
+ * @deprecated Use `createBrandTheme({ roles })`. These five map to `primary` and `text` (navy),
+ * `accent` (terracotta), `success` (sage), `page` and the dark-scheme `primary` (cream) and
+ * `textSecondary` (slate). Deprecated in 7.4.1. Removed in 9.0.0.
+ *
  * The five role colours of the generic `createBrandTheme(options)` form, each a 3- or 6-digit hex.
  * Field names are one brand's palette names; read each field by its role. Exact role mapping:
  * `deriveBrandSemanticTokens`.
@@ -185,13 +191,6 @@ export interface BrandThemeResult {
    * Mantine theme built with `createPublicBrandTheme`, for `GdsProvider` `theme`. It descends from
    * `gdsTheme`, so it keeps the component class hooks and every default the brand does not
    * override, and it carries `cssVariables` as `other.gdsCssVariables`.
-   *
-   * In the generic form some values do not follow the inputs. Steps 1-3, 6 and 9 of the `brand`
-   * ramp are literals, and with Mantine's default `primaryShade` the light-scheme filled primary is
-   * literal step 6, so the filled CTA colour is the same for every input set and its label is not
-   * contrast-checked. The heading stack is `fonts.display` followed by a Georgia serif fallback.
-   * The fixed role values are described on `deriveBrandSemanticTokens`. Source of the values:
-   * `createLegacyBrandTheme` in this file.
    */
   mantineTheme: MantineTheme;
   /**
@@ -205,6 +204,37 @@ export interface BrandThemeResult {
   tokenGraph: GdsTokenGraph;
   /** The design-rule profile actually applied (explicit `designRuleProfile`, or the computed default). */
   designRuleProfile: GdsDesignRuleProfile;
+}
+
+/** Options for the role-keyed `createBrandTheme({ roles })` form. */
+export interface CreateRoleBrandThemeOptions extends GdsBrandGeometryOptions {
+  /** The brand's colours by role. Each must be a literal colour; `var()` cannot be measured. */
+  roles: GdsBrandRoles;
+  /** Ramp step that is painted. Defaults to 6, and `{ light: 6, dark: 8 }` when `primary` differs per scheme. */
+  primaryShade?: number | { light: number; dark: number };
+  /** Display and body families. `var()` is allowed. */
+  fonts?: Partial<BrandFonts>;
+  flatSurfaces?: boolean;
+  /** Discouraged escape hatch; governed roles win over collisions. */
+  overrides?: MantineThemeOverride;
+  designRuleProfile?: GdsDesignRuleProfile;
+  /** Throw `GdsBrandThemeError` on any contrast finding, not only on unreadable text. */
+  strict?: boolean;
+}
+
+/** A colour pair that misses its contrast minimum. */
+export interface GdsBrandContrastFinding {
+  pair: string;
+  scheme: 'light' | 'dark';
+  foreground: string;
+  background: string;
+  ratio: number;
+  min: number;
+}
+
+/** Result of the role-keyed form. */
+export interface RoleBrandThemeResult extends BrandThemeResult {
+  contrast: { ok: boolean; findings: GdsBrandContrastFinding[] };
 }
 
 /** Error thrown when brand theme input, WCAG contrast, or token-graph validation fails; carries the collected findings. */
@@ -296,11 +326,8 @@ export function brandContrastRatio(foreground: string, background: string): numb
 }
 
 /**
- * Deterministically derive the full brand semantic role set (light + dark) from
- * the five generic-form role colours. Many values are literals that do not follow the
- * inputs, including the light card and surface backgrounds, the card border, the pressed primary,
- * the warning and danger states, the info and urgency badge backgrounds, the disabled-control
- * pair, and most dark-scheme values, among them the dark page, canvas, card and surface.
+ * @deprecated The fixed role set the five-colour form emitted up to 7.4.1. `createBrandTheme` no
+ * longer uses it. Deprecated in 7.4.1. Removed in 9.0.0.
  */
 export function deriveBrandSemanticTokens(colors: BrandColorRamps): Record<BrandSemanticRole, SemanticPair> {
   const { navy, terracotta, sage, cream, slate } = colors;
@@ -374,6 +401,24 @@ function buildTokenGraph(colors: BrandColorRamps, tokens: Record<BrandSemanticRo
     themes: [themeId],
     nodes,
   };
+}
+
+function buildRoleTokenGraph(schemes: { light: GdsBrandSchemeColors; dark: GdsBrandSchemeColors }, vars: Record<string, string>): GdsTokenGraph {
+  const roles = [
+    ['canvas', '--gds-bg-canvas'], ['shell', '--gds-bg-sidebar'], ['surface', '--gds-bg-card'],
+    ['border', '--gds-border-card'], ['text', '--gds-text-body'], ['muted', '--gds-text-meta'],
+  ] as const;
+  const node = (id: string, role: GdsTokenNode['role'], value: string, mode: GdsTokenNode['mode']): GdsTokenNode =>
+    ({ id: `brand.${id}`, themeId: 'brand', role, value, category: 'color', mode });
+  const nodes: GdsTokenNode[] = [
+    node('primary', 'primary', schemes.light.primary, 'shared'),
+    node('accent', 'accent', schemes.light.accent, 'shared'),
+    ...roles.flatMap(([name, variable]) => [
+      node(`${name}-light`, `${name}-light`, vars[variable], 'light'),
+      node(`${name}-dark`, `${name}-dark`, vars[`${variable}-dark`], 'dark'),
+    ]),
+  ];
+  return { generatedAt: new Date(0).toISOString(), themeCount: 1, tokenCount: nodes.length, themes: ['brand'], nodes };
 }
 
 function validateBrandInput(opts: CreateBrandThemeOptions): GdsTokenValidationFinding[] {
@@ -554,27 +599,24 @@ function collectAccentColorValues(tokens: Record<BrandSemanticRole, SemanticPair
  * CSS-variable map, and validated token graph. Throws `GdsBrandThemeError` when
  * input, WCAG contrast, or token-graph validation fails.
  *
- * The contrast check is not a full WCAG AA guarantee. It covers the pairs in `assertContrast`,
- * most of them in the light scheme only, plus one filled-button label check in each named
- * overload. It does not check the accent roles used as text (accent, price, star) or the focus ring
- * against the page, and the generic overload does not check its `mantineTheme` filled primary
- * against the button label. Measure those pairs with `checkGdsContrast` (docs/CONTRAST_CHECKER.md,
- * "Checking a brand theme"). Scope per overload: THEME_GOVERNANCE.md, "`createBrandTheme` contrast
- * scope".
+ * The contrast check is not a full WCAG AA guarantee; its scope per form is in
+ * THEME_GOVERNANCE.md, "`createBrandTheme` contrast scope".
  *
  * Overload: the built-in `'harbor'` brand (deprecated id `'class-usa'`), optionally customized.
  */
 export function createBrandTheme(id: 'harbor' | 'class-usa', options?: CreateClassUsaBrandThemeOptions): BrandThemeResult;
 /** Overload: the built-in `'ochre'` brand (deprecated id `'gold-athlete'`), optionally customized. */
 export function createBrandTheme(id: 'ochre' | 'gold-athlete', options?: CreateGoldAthleteBrandThemeOptions): BrandThemeResult;
-/**
- * Overload: a custom brand derived from five role colours and two fonts. Its filled primary,
- * heading fallback and several role values are fixed literals; see `BrandThemeResult.mantineTheme`.
- */
+/** @deprecated Overload: five role colours and two fonts. Use `createBrandTheme({ roles })`. Deprecated in 7.4.1. Removed in 9.0.0. */
 export function createBrandTheme(options: CreateBrandThemeOptions): BrandThemeResult;
+/**
+ * Overload: a custom brand stated by role. Every colour is an input or derived from one. Unreadable
+ * text roles throw; other contrast misses are reported on `contrast`, and throw under `strict`.
+ */
+export function createBrandTheme(options: CreateRoleBrandThemeOptions): RoleBrandThemeResult;
 /** Implementation dispatching to the `createBrandTheme` overloads above. */
 export function createBrandTheme(
-  idOrOptions: 'harbor' | 'class-usa' | 'ochre' | 'gold-athlete' | CreateBrandThemeOptions,
+  idOrOptions: 'harbor' | 'class-usa' | 'ochre' | 'gold-athlete' | CreateBrandThemeOptions | CreateRoleBrandThemeOptions,
   maybeOptions: CreateClassUsaBrandThemeOptions | CreateGoldAthleteBrandThemeOptions = {},
 ): BrandThemeResult {
   if (idOrOptions === 'harbor' || idOrOptions === 'class-usa') {
@@ -583,7 +625,7 @@ export function createBrandTheme(
   if (idOrOptions === 'ochre' || idOrOptions === 'gold-athlete') {
     return createGoldAthleteBrandTheme(maybeOptions);
   }
-  return createLegacyBrandTheme(idOrOptions);
+  return 'roles' in idOrOptions ? createRoleBrandTheme(idOrOptions) : createLegacyBrandTheme(idOrOptions);
 }
 
 function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult {
@@ -591,59 +633,144 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
   if (inputFindings.length > 0) {
     throw new GdsBrandThemeError('Invalid brand theme input.', inputFindings);
   }
+  const { navy, terracotta, sage, cream, slate } = opts.brandColors;
+  const { brandColors: _brandColors, ...shared } = opts;
+  return createRoleBrandTheme({
+    ...shared,
+    primaryShade: 6,
+    // A navy primary would not show on the derived dark page, so the dark scheme paints cream.
+    roles: { primary: { light: navy, dark: cream }, text: navy, accent: terracotta, success: sage, page: cream, textSecondary: slate },
+  });
+}
 
-  const tokens = deriveBrandSemanticTokens(opts.brandColors);
+const ROLE_NAMES = ['primary', 'page', 'text', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'surface', 'textSecondary'] as const;
+const REQUIRED_ROLES = ['primary', 'page', 'text'] as const;
 
-  const contrastFindings = assertContrast(tokens);
-  if (contrastFindings.length > 0) {
-    throw new GdsBrandThemeError('Brand theme failed WCAG AA contrast requirements.', contrastFindings);
+function validateRoles(roles: GdsBrandRoles): GdsTokenValidationFinding[] {
+  const findings: GdsTokenValidationFinding[] = [];
+  const fail = (tokenId: string, message: string) => findings.push({ severity: 'error', rule: 'token.invalid-color', tokenId, message });
+  const check = (tokenId: string, value: unknown) => {
+    if (Array.isArray(value)) {
+      if (value.length !== 10) fail(tokenId, `${tokenId} ramp must contain exactly 10 colours.`);
+      value.forEach((step, index) => check(`${tokenId}.${index}`, step));
+    } else if (typeof value !== 'string' || !parseCssColor(value)) {
+      fail(tokenId, `${tokenId} must be a literal colour, received "${String(value)}".`);
+    }
+  };
+  for (const name of ROLE_NAMES) {
+    const value = roles[name];
+    if (value === undefined) {
+      if ((REQUIRED_ROLES as readonly string[]).includes(name)) fail(`roles.${name}`, `roles.${name} is required.`);
+    } else if (typeof value === 'object' && !Array.isArray(value)) {
+      const pair = value as { light?: unknown; dark?: unknown };
+      check(`roles.${name}.light`, pair.light);
+      check(`roles.${name}.dark`, pair.dark);
+    } else {
+      check(`roles.${name}`, value);
+    }
   }
+  return findings;
+}
 
-  const tokenGraph = buildTokenGraph(opts.brandColors, tokens);
-  const graphReport = validateGdsTokenGraph(tokenGraph);
-  if (!graphReport.ok) {
-    throw new GdsBrandThemeError('Brand token graph failed validation.', graphReport.findings);
+function measureRoleContrast(schemes: { light: GdsBrandSchemeColors; dark: GdsBrandSchemeColors }, vars: Record<string, string>) {
+  const text: GdsBrandContrastFinding[] = [];
+  const other: GdsBrandContrastFinding[] = [];
+  for (const [suffix, scheme] of [['', 'light'], ['-dark', 'dark']] as const) {
+    const s = schemes[scheme];
+    const measure = (into: GdsBrandContrastFinding[], pair: string, foreground: string, background: string, min: number) => {
+      const exact = contrastOver(foreground, background, s.page);
+      if (exact < min) into.push({ pair, scheme, foreground, background, ratio: displayContrastRatio(exact, min), min });
+    };
+    for (const [role, colour] of [['text.primary', s.text], ['text.secondary', s.textSecondary]] as const) {
+      measure(text, `${role} on bg.page`, colour, s.page, 4.5);
+      measure(text, `${role} on bg.surface`, colour, s.surface, 4.5);
+    }
+    measure(other, 'button label on brand.primary', vars[`--gds-action-fill-fg${suffix}`], s.primary, 4.5);
+    measure(other, 'brand.accent on bg.page', s.accent, s.page, 3);
   }
+  return { text, other };
+}
 
-  // Same key set as the class-usa and gold-athlete lane emitters: the default axis tokens, then
-  // the semantic roles.
+function contrastOver(foreground: string, background: string, page: string): number {
+  const under = parseCssColor(page)!;
+  const flatten = (colour: string, backdrop: typeof under) => {
+    const top = parseCssColor(colour)!;
+    return top.a === 1 ? top : blend(top, backdrop);
+  };
+  const bg = flatten(background, under);
+  return wcagRatio(wcagLuminance(flatten(foreground, bg)), wcagLuminance(bg));
+}
+
+function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'brand'): RoleBrandThemeResult {
+  const inputFindings = validateRoles(opts.roles);
+  if (inputFindings.length > 0) {
+    throw new GdsBrandThemeError('Invalid brand theme input.', inputFindings);
+  }
+  const perScheme = typeof opts.roles.primary === 'object' && !Array.isArray(opts.roles.primary);
+  const shade = typeof opts.primaryShade === 'object'
+    ? opts.primaryShade
+    : { light: opts.primaryShade ?? 6, dark: opts.primaryShade ?? (perScheme ? 8 : 6) };
+  const schemes = resolveGdsBrandSchemeColors(opts.roles, shade);
+
   const axes = resolveBrandAxes({}, opts);
-  const cssVariables = { ...resolveGdsAxisTokens(axes, 'brand'), ...resolveGdsAccentDarkVariables(axes?.accent, 'brand'), ...emitCssVariables(tokens) };
+  const cssVariables = {
+    ...resolveGdsAxisTokens(axes, themeId),
+    ...resolveGdsAccentDarkVariables(axes?.accent, themeId),
+    ...deriveRoleSemanticCssVariables(schemes.light, schemes.dark),
+  };
+
+  const measured = measureRoleContrast(schemes, cssVariables);
+  const findings = [...measured.text, ...measured.other];
+  const fatal = opts.strict ? findings : measured.text;
+  if (fatal.length > 0) {
+    throw new GdsBrandThemeError('Brand theme failed WCAG contrast requirements.', fatal.map((finding) => ({
+      severity: 'error',
+      rule: 'token.invalid-color',
+      tokenId: `${finding.pair} (${finding.scheme})`,
+      message: `${finding.pair} contrast is ${finding.ratio}:1${finding.scheme === 'dark' ? ' in the dark scheme' : ''}; expected at least ${finding.min}:1.`,
+    })));
+  }
+
+  const ramp = (role: GdsBrandRoleValue | undefined, light: string, dark: string): MantineColorsTuple => {
+    const supplied = Array.isArray(role) ? (role as readonly string[]) : null;
+    return (supplied ? [...supplied] : deriveGdsColorRamp(light === dark ? [[shade.light, light], [shade.dark, light]] : [[shade.light, light], [shade.dark, dark]])) as unknown as MantineColorsTuple;
+  };
+  const colors: Record<string, MantineColorsTuple> = {
+    brand: ramp(opts.roles.primary, schemes.light.primary, schemes.dark.primary),
+    accent: ramp(opts.roles.accent, schemes.light.accent, schemes.dark.accent),
+  };
 
   const brandOverrides: MantineThemeOverride = {
-    fontFamily: `${opts.fonts.body}, system-ui, sans-serif`,
-    headings: { fontFamily: `${opts.fonts.display}, Georgia, serif` },
+    ...(opts.fonts?.body ? { fontFamily: `${opts.fonts.body}, system-ui, sans-serif` } : {}),
+    ...(opts.fonts?.display ? { headings: { fontFamily: `${opts.fonts.display}, system-ui, sans-serif` } } : {}),
     primaryColor: 'brand',
-    colors: {
-      brand: [
-        tokens['bg.page'].light,
-        '#e9d9cd',
-        '#dcc0ac',
-        '#cfa68b',
-        opts.brandColors.terracotta,
-        opts.brandColors.terracotta,
-        '#b56e57',
-        opts.brandColors.navy,
-        opts.brandColors.navy,
-        '#06182f',
-      ] as unknown as MantineColorsTuple,
+    primaryShade: shade as MantineTheme['primaryShade'],
+    colors,
+    // A filled primary button labels itself with the measured foreground.
+    variantColorResolver: (input) => {
+      const base = gdsTheme.variantColorResolver!(input);
+      return input.variant === 'filled' && (!input.color || input.color === 'brand')
+        ? { ...base, color: 'var(--gds-action-fill-fg)' }
+        : base;
     },
     other: {
-      gdsBrandThemeId: 'brand',
+      gdsBrandThemeId: themeId,
       gdsCssVariables: cssVariables,
-      ...brandLayoutStructure(axes, opts, 'brand'),
+      ...brandLayoutStructure(axes, opts, themeId),
     },
   };
 
   const mantineTheme = createPublicBrandTheme({
     flatSurfaces: opts.flatSurfaces,
-    overrides: mergeGdsThemeOverrides(brandOverrides, opts.overrides ?? {}),
+    overrides: mergeGdsThemeOverrides(opts.overrides ?? {}, brandOverrides),
   });
 
   const designRuleProfile = resolveEffectiveDesignRuleProfile(null, opts.designRuleProfile);
-  checkOverridesAgainstDesignRuleProfile(opts.overrides, designRuleProfile, collectAccentColorValues(tokens));
+  checkOverridesAgainstDesignRuleProfile(opts.overrides, designRuleProfile,
+    new Set([schemes.light.accent, schemes.dark.accent].map(normalizeColorLiteral)));
 
-  return { mantineTheme, cssVariables, tokenGraph, designRuleProfile };
+  const tokenGraph = buildRoleTokenGraph(schemes, cssVariables);
+  return { mantineTheme, cssVariables, tokenGraph, designRuleProfile, contrast: { ok: findings.length === 0, findings } };
 }
 
 function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {}): BrandThemeResult {

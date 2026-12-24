@@ -52,7 +52,7 @@ import { createPublicBrandTheme } from '@sovereignsquad/gds-theme/client';
 export const theme = createPublicBrandTheme({ canvas: '#f7f5ef' });
 ```
 
-The factory darkens the light-scheme text roles (lightens the dark-scheme ones) until each reaches 4.5:1 on the colour, emits them with `--gds-bg-page` and `--gds-bg-canvas`, and throws when the colour has the wrong polarity or cannot be met. It does not paint the page. `createBrandTheme` checks `text.secondary` against its own page colour, `brandColors.cream`.
+The factory darkens the light-scheme text roles (lightens the dark-scheme ones) until each reaches 4.5:1 on the colour, emits them with `--gds-bg-page` and `--gds-bg-canvas`, and throws when the colour has the wrong polarity or cannot be met. It does not paint the page. `createBrandTheme` checks `text.secondary` against the brand's own page colour.
 
 ### Focus role (#769)
 
@@ -83,7 +83,7 @@ A primary control or info badge filled with the body text colour reads as text. 
 
 `--gds-focus-ring` (#765) and the badge roles `--gds-badge-*` (#968) are defaulted too, because components read them without a fallback and render broken without them. With no value, a badge painted with no background colour and the inherited text colour. Both are generated into `packages/gds-theme/styles.css` (the `gds:axis-defaults` and `gds:badge-defaults` blocks, by `npm run tokens:axis-css`), the badge roles from `getGdsDefaultLaneCssVariables()`. Each badge role is a background/foreground pair derived and contrast-checked together, so it holds 4.5:1 on any surface. Presets and brand themes override both, as with every role here. The chart roles `--gds-chart-*` (#954) follow the same pattern in a `gds:chart-defaults` block; see [CHART_TOKENS.md](CHART_TOKENS.md).
 
-No default brand-accent text role exists. `--gds-brand-accent` is undefined at this layer, `createPublicBrandTheme` emits no `--gds-*` roles, and `createBrandTheme` emits `--gds-brand-accent` as its raw input in both schemes, so no GDS role gives a brand-coloured text value derived per scheme. Use [`checkGdsContrast`](CONTRAST_CHECKER.md#brand-text-on-role-surfaces) for the brand-coloured text, measured against these surfaces in each scheme the product renders.
+No default brand-accent text role exists. `--gds-brand-accent` is undefined at this layer, `createPublicBrandTheme` emits no `--gds-*` roles, and `createBrandTheme` emits `--gds-brand-accent` as its input and `--gds-brand-accent-action` as that colour at 4.5:1 on the page and card (role and five-colour forms). Use [`checkGdsContrast`](CONTRAST_CHECKER.md#brand-text-on-role-surfaces) for the brand-coloured text, measured against these surfaces in each scheme the product renders.
 
 ### Button variants keep their emphasis under every preset (#977)
 
@@ -173,3 +173,24 @@ Read the role variable with a Mantine fallback, so the value degrades gracefully
 Do **not** hard-code `#fff` / `gray-6` / etc. for these structural needs — reach for the role so the default layer, presets, and brand themes can all re-theme it. See [`SAFE_STYLING.md`](SAFE_STYLING.md) for the token-backed style contracts that wrap these roles.
 
 Read `--mantine-*` variables; never assign them in consumer CSS. Mantine declares its scheme variables under `:root[data-mantine-color-scheme='light']` and `:root[data-mantine-color-scheme='dark']`, specificity (0,2,0), so a weaker override loses silently, and a winning override of `--mantine-color-body` repaints the page wrapper, `Paper`, `Card` and modal surfaces together. Rules for consumer stylesheets: [`SAFE_STYLING.md`, Global CSS in a GDS app](SAFE_STYLING.md#global-css-in-a-gds-app).
+
+## Brand roles
+
+`createBrandTheme({ roles })` emits these from the caller's colours. Derivations are in `packages/gds-theme/src/semantic-token-source.ts` (`resolveGdsBrandSchemeColors`, `deriveRoleSemanticCssVariables`).
+
+| Role | Emitted as | When omitted |
+| --- | --- | --- |
+| `primary` | `--gds-brand-primary`, the Mantine `brand` ramp, the filled button | required |
+| `page` | `--gds-bg-page`, `--gds-bg-canvas` | required |
+| `text` | `--gds-text-body`, `--gds-text-primary`, `--gds-bg-inverse` | required |
+| `surface` | `--gds-bg-card`, `--gds-bg-surface` | `page` toward white, or toward `text` on a dark page |
+| `textSecondary` | `--gds-text-secondary`, `--gds-text-meta` | `text` toward `page`, at 4.5:1 on the surface |
+| `accent` | `--gds-brand-accent`, `--gds-accent`; at 4.5:1 as `--gds-brand-accent-action` and `--gds-price` | `primary` |
+| `neutral` | `--gds-border-card` | `textSecondary` |
+| `success`, `warning` | `--gds-state-success`, `--gds-state-warning` | a system anchor mixed with `primary` |
+| `danger` | `--gds-state-danger`, the urgency badge tint | the system danger anchor |
+| `info` | `--gds-state-info` | `primary` at 3:1 on the surface |
+
+`--gds-action-fill-fg` is white or black, whichever reaches 4.5:1 on `primary`. The system anchors are the `UNIVERSAL_*` constants, the only fixed colours besides the chart series.
+
+A single value serves both schemes for the brand and state roles. For a light brand the dark page is `text` mixed toward black and the dark text is derived from `page`; a brand whose page is darker than its text keeps its values in both schemes. Pass `{ light, dark }` to state both.
