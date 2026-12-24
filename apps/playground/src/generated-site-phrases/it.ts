@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "Superfici metriche e di avanzamento",
   "Metric Cards": "Schede metriche",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "Le schede metriche, di avanzamento e di riepilogo dell'account dovrebbero trovarsi all'interno di una griglia dashboard reattiva condivisa.",
-  "MetricCard / ProgressCard / GdsMeter": "MetricCard/ProgressCard/GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "Metrica",
   "Metrics and sections behind one shared loading, empty and error gate.": "Metriche e sezioni dietro un gate di caricamento, vuoto ed errore condiviso.",
   "Metrics appear here once they are available.": "Le metriche vengono visualizzate qui non appena sono disponibili.",

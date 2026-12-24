@@ -25,14 +25,17 @@ Import the stylesheet once at the app entry, then mount one `GdsProvider` at the
 import ReactDOM from 'react-dom/client';
 // Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css'; // once, before your own styles
-import { GdsProvider, MetricCard, SectionPanel, SemanticButton } from '@sovereignsquad/gds/client';
+import { GdsProvider, MetricCard, PageTitle, SectionPanel, SemanticButton } from '@sovereignsquad/gds/client';
 
 function App() {
   return (
-    <SectionPanel title="This week">
-      <MetricCard label="Open requests" value={12} />
-      <SemanticButton action="refresh" />
-    </SectionPanel>
+    <>
+      <PageTitle>Requests</PageTitle>
+      <SectionPanel title="This week">
+        <MetricCard label="Open requests" value={12} />
+        <SemanticButton action="refresh" />
+      </SectionPanel>
+    </>
   );
 }
 

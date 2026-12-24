@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "メトリックサーフェスと進捗サーフェス",
   "Metric Cards": "メトリックカード",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "メトリクス、進捗状況、およびアカウント概要カードは、共有の応答性の高いダッシュボード グリッド内に配置する必要があります。",
-  "MetricCard / ProgressCard / GdsMeter": "メトリックカード / プログレスカード / GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "メトリクス",
   "Metrics and sections behind one shared loading, empty and error gate.": "1 つの共有ローディング、空ゲート、エラー ゲートの背後にあるメトリクスとセクション。",
   "Metrics appear here once they are available.": "メトリクスが利用可能になると、ここに表示されます。",

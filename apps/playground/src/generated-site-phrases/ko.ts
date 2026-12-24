@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "미터법 및 진행 표면",
   "Metric Cards": "측정항목 카드",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "지표, 진행 상황, 계정 요약 카드는 공유된 반응형 대시보드 그리드 안에 있어야 합니다.",
-  "MetricCard / ProgressCard / GdsMeter": "MetricCard / ProgressCard / GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "측정항목",
   "Metrics and sections behind one shared loading, empty and error gate.": "하나의 공유 로딩, 비어 있음 및 오류 게이트 뒤에 있는 측정항목 및 섹션입니다.",
   "Metrics appear here once they are available.": "측정항목을 사용할 수 있게 되면 여기에 표시됩니다.",

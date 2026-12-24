@@ -1780,6 +1780,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsStatFigure",
+    "status": "registered",
+    "home": {
+      "id": "metric-cards",
+      "family": "operations",
+      "section": "Dashboard & Panel Surfaces"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSymmetryChart",
     "status": "exempt",
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."

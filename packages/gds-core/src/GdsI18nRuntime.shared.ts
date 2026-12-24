@@ -143,15 +143,27 @@ export function formatGdsCurrency(value: number, currency: string, options: GdsF
   });
 }
 
-/** Formats a date for the resolved locale via a cached `Intl.DateTimeFormat`, falling back to the fallback locale on unsupported options. */
+/** Whether `value` is a date-only `yyyy-mm-dd` string: a calendar day with no time or time zone. */
+export function isGdsDateOnly(value: Date | number | string): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+/**
+ * Formats a date for the resolved locale via a cached `Intl.DateTimeFormat`, falling back to the fallback locale on unsupported options.
+ * A date-only `yyyy-mm-dd` string is a calendar day: it shows as that day in every time zone, and `timeZone` is ignored for it.
+ * A string with `Z` or an offset, a number and a `Date` are instants.
+ */
 export function formatGdsDate(value: Date | number | string, options: GdsFormatOptions & Intl.DateTimeFormatOptions = {}) {
   const { locale, fallbackLocale, onEvent, ...formatOptions } = options;
   const resolvedLocale = resolveGdsLocale({ locale, fallbackLocale, onEvent });
-  const key = cacheKey(resolvedLocale, formatOptions);
+  // `new Date` reads a date-only string as UTC midnight, so it is formatted in UTC.
+  const zone: Intl.DateTimeFormatOptions = isGdsDateOnly(value) ? { timeZone: 'UTC' } : {};
+  const resolvedOptions = { ...formatOptions, ...zone };
+  const key = cacheKey(resolvedLocale, resolvedOptions);
   let formatter = dateFormatCache.get(key);
   if (!formatter) {
     try {
-      formatter = new Intl.DateTimeFormat(resolvedLocale, formatOptions);
+      formatter = new Intl.DateTimeFormat(resolvedLocale, resolvedOptions);
     } catch (error) {
       emitEvent(options, {
         type: 'unsupported_format_option',
@@ -159,7 +171,7 @@ export function formatGdsDate(value: Date | number | string, options: GdsFormatO
         formatter: 'date',
         reason: error instanceof Error ? error.message : 'Intl.DateTimeFormat rejected the provided options.',
       });
-      formatter = new Intl.DateTimeFormat(resolveGdsLocale({ locale: fallbackLocale ?? 'en' }));
+      formatter = new Intl.DateTimeFormat(resolveGdsLocale({ locale: fallbackLocale ?? 'en' }), zone);
     }
     dateFormatCache.set(key, formatter);
   }

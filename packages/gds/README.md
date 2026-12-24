@@ -26,11 +26,12 @@ import '@sovereignsquad/gds/styles.css';
 2. Wrap the app once in `GdsProvider`, then compose components:
 
 ```tsx
-import { GdsProvider, MetricCard, SemanticButton } from '@sovereignsquad/gds';
+import { GdsProvider, MetricCard, PageTitle, SemanticButton } from '@sovereignsquad/gds';
 
 export default function App() {
   return (
     <GdsProvider defaultColorScheme="light">
+      <PageTitle>Adoption</PageTitle>
       <MetricCard label="Active adopters" value="18 apps" trend={{ tone: 'positive', label: '+2%' }} />
       <SemanticButton action="save" />
     </GdsProvider>

@@ -1,11 +1,17 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useId, type ReactNode } from 'react';
 import { Card, Group, Progress, Stack, Text } from '@mantine/core';
-import { GdsTitle } from './GdsExampleScope.client';
+import { GdsStatFigureContent } from './GdsStatFigureContent.client';
 
 /** Props for {@link ProgressCard}. */
 export interface ProgressCardProps {
+  /** Name of what progresses. It names the card, which is a `group`. Rendered as a `p`, or as a heading with `labelOrder`. */
   label: string;
+  /** The current figure. Rendered in a `div` at `h3` size, not as a heading, so block content is allowed. */
   value: ReactNode;
+  /** Render the label as a heading at this level. By default the card has no heading. */
+  labelOrder?: 2 | 3 | 4 | 5 | 6;
   /** Progress percentage (0–100) shown by the bar and the rounded percent label. */
   progress: number;
   /** Label for the progress row. Defaults to "Progress". */
@@ -24,20 +30,19 @@ export interface ProgressCardProps {
 export function ProgressCard({
   label,
   value,
+  labelOrder,
   progress,
   progressLabel,
   description,
   action,
 }: ProgressCardProps) {
+  const labelId = useId();
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose">
+    <Card withBorder radius="lg" padding="card-padding-loose" role="group" aria-labelledby={labelId}>
       <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start">
           <Stack gap="text-gap-tight">
-            <Text size="sm" c="dimmed" fw={600}>
-              {label}
-            </Text>
-            <GdsTitle order={3}>{value}</GdsTitle>
+            <GdsStatFigureContent labelId={labelId} label={label} value={value} labelOrder={labelOrder} />
           </Stack>
           {action}
         </Group>

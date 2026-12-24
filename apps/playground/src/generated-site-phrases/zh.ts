@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "公制和进度表面",
   "Metric Cards": "公制卡",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "指标、进度和帐户摘要卡应位于共享的响应式仪表板网格内。",
-  "MetricCard / ProgressCard / GdsMeter": "MetricCard / ProgressCard / GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "指标",
   "Metrics and sections behind one shared loading, empty and error gate.": "一个共享加载、空和错误门背后的指标和部分。",
   "Metrics appear here once they are available.": "指标一旦可用就会显示在此处。",

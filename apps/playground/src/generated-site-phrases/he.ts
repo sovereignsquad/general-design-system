@@ -1289,7 +1289,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Metric and progress surfaces": "משטחי מטרי והתקדמות",
   "Metric Cards": "כרטיסים מטריים",
   "Metric, progress, and account-summary cards should sit inside a shared responsive dashboard grid.": "כרטיסי מדד, התקדמות וסיכום חשבון צריכים לשבת בתוך רשת של לוח מחוונים רספונסיבית משותפת.",
-  "MetricCard / ProgressCard / GdsMeter": "MetricCard / ProgressCard / GdsMeter",
+  "MetricCard / GdsStatFigure / ProgressCard / GdsMeter": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter",
   "Metrics": "מדדים",
   "Metrics and sections behind one shared loading, empty and error gate.": "מדדים וקטעים מאחורי טעינה משותפת, ריק ושער שגיאה.",
   "Metrics appear here once they are available.": "מדדים מופיעים כאן ברגע שהם זמינים.",
