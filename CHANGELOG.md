@@ -12,6 +12,13 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsCountBadge` takes `live` (default `true`); `false` drops its `role="status"`, which browsers leave out of the name of a surrounding link or button.
 - A numeric `GdsCountBadge` is never narrower than its text; `99+` could be cut to `9..`.
 
+### Pull to refresh (#1161)
+
+- `GdsPullToRefresh` reloads a list on a pull from its header or from its top on a touch screen, and from a refresh button. It takes an async `onRefresh`, shows the indicator until the promise settles, runs one refresh at a time and announces start, end and failure. It never starts from typing, fields, forms, dialogs, menus, composers or a sideways or upward movement.
+- `ChatInput` is marked `data-gds-pull-ignore`.
+- `gds.pullToRefresh.refreshing`, `.refreshed` and `.failed` are in every locale pack.
+- `gds.asyncSurface.refreshingTitle` in `ar`, `de`, `es`, `fr`, `he`, `hu`, `it`, `ja` and `ru` said "refreshing" in the sense of a refreshing drink; it now means updating. The `ja` and `ko` "Refresh" action labels read as a button label.
+
 ### Neutral pictogram family (#984)
 
 - `gdsNeutralPictograms` adds 11 pictograms for general subjects: reading, music, art, cooking, photography, gardening, workshops, science, languages, theatre and camps. Each is Tabler outline path data. `getGdsNeutralPictogramKeys`, `isGdsNeutralPictogramKey`, `resolveGdsNeutralPictogramLabel` and the `GdsNeutralPictogramKey` type go with it, and the labels are translated in every locale pack.

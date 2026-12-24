@@ -61,7 +61,7 @@ export const ko = {
   'gds.action.pause': '정지시키다',
   'gds.action.message': '메시지',
   'gds.action.mail': '우편',
-  'gds.action.refresh': '새로 고치다',
+  'gds.action.refresh': '새로 고침',
   'gds.action.trendingUp': '추세 상승',
   'gds.action.trendingDown': '추세 하락',
   'gds.action.currency': '통화',
@@ -515,4 +515,7 @@ export const ko = {
   'gds.confirm.typeToConfirm': "확인하려면 {name}을 입력하세요.",
   'gds.confirm.typedMismatch': "텍스트가 아직 일치하지 않습니다.",
   'gds.bottomTabBar.countLabel': "개의 새 항목",
+  'gds.pullToRefresh.refreshing': "새로 고치는 중…",
+  'gds.pullToRefresh.refreshed': "콘텐츠가 새로 고쳐졌습니다.",
+  'gds.pullToRefresh.failed': "새로고침할 수 없습니다.",
 };

@@ -6,6 +6,16 @@ import type { GdsUsageGuidanceProps } from '@sovereignsquad/gds-core';
  * and holds the number of entries without guidance to a budget that only goes down.
  */
 export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headingOrder'>> = {
+  'pull-to-refresh': {
+    whenToUse: 'A list that changes on the server and is read on a phone, such as an inbox or a feed.',
+    whenNotToUse: 'When new items can appear on their own, add them as they arrive. When one load has failed, offer a retry button.',
+    states: [
+      { name: 'Refreshing', description: 'The indicator stays until onRefresh finishes, and another refresh cannot start.' },
+      { name: 'Failed', description: 'A message says the refresh failed. The next pull or button press tries again.' },
+    ],
+    dos: ['Let onRefresh wait for the request, so the indicator lasts as long as the request does.'],
+    donts: ['Do not add your own touch handlers around the list.'],
+  },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',

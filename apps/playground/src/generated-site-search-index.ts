@@ -1443,6 +1443,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:pull-to-refresh",
+    "title": "Pull to Refresh",
+    "href": "/patterns/feedback#entry-pull-to-refresh",
+    "group": "Patterns",
+    "description": "A list reloads on a pull from its header or from its top on a touch screen, and from a refresh button everywhere.",
+    "keywords": [
+      "Overlays & Feedback"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -3310,6 +3320,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
     "description": "Page Templates · Page Templates",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPullToRefresh",
+    "title": "GdsPullToRefresh",
+    "href": "/patterns/feedback#entry-pull-to-refresh",
+    "group": "Components",
+    "description": "Pull to Refresh · Overlays & Feedback",
     "keywords": []
   },
   {

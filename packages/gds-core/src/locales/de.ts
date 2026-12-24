@@ -197,7 +197,7 @@ export const de = {
   'gds.asyncSurface.emptyDescription': "Für diese Oberfläche liegen noch keine Daten vor.",
   'gds.asyncSurface.errorTitle': "Laden nicht möglich",
   'gds.asyncSurface.errorDescription': "Beim Vorbereiten dieser Oberfläche ist ein Fehler aufgetreten.",
-  'gds.asyncSurface.refreshingTitle': "Erfrischend",
+  'gds.asyncSurface.refreshingTitle': "Wird aktualisiert",
   'gds.asyncSurface.refreshingDescription': "Die neuesten Daten werden abgerufen.",
   'gds.authShell.dividerLabel': "Oder fahren Sie mit Ihrem Konto fort",
   'gds.bottomTabBar.ariaLabel': "Primär",
@@ -515,4 +515,7 @@ export const de = {
   'gds.confirm.typeToConfirm': "Geben Sie zur Bestätigung {name} ein",
   'gds.confirm.typedMismatch': "Der Text stimmt noch nicht überein.",
   'gds.bottomTabBar.countLabel': "neu",
+  'gds.pullToRefresh.refreshing': "Wird aktualisiert…",
+  'gds.pullToRefresh.refreshed': "Inhalt aktualisiert",
+  'gds.pullToRefresh.failed': "Konnte nicht aktualisiert werden",
 };
