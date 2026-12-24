@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsPictogramSystemReference } from './GdsPictogramSystemReference';
 import { GdsPictogram } from './pictograms';
-import { gdsActivityPictograms, getGdsActivityPictogramKeys, gdsPictogramUsageRules, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_TREATMENT_SCALE } from './pictograms.shared';
+import { createGdsPictogramFamily, gdsActivityPictograms, gdsNeutralPictograms, getGdsActivityPictogramKeys, getGdsNeutralPictogramKeys, gdsPictogramUsageRules, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_TREATMENT_SCALE } from './pictograms.shared';
 import { GdsMapPinBadge } from './GdsMapPinBadge';
+import { de } from './locales/de';
 
 describe('GdsPictogramSystemReference (issue 708)', () => {
   it('renders the reference panel root', () => {
@@ -53,6 +54,41 @@ describe('GdsPictogramSystemReference (issue 708)', () => {
     const { getByText } = renderWithGds(<GdsPictogramSystemReference />);
     const scaleCount = Object.keys(GDS_PICTOGRAM_SCALE_PX).length;
     expect(getByText(`${scaleCount} sizes, stroke tuned per size`, { exact: false })).toBeTruthy();
+  });
+});
+
+describe('GdsPictogramSystemReference family prop', () => {
+  const drawnKeys = (container: HTMLElement) =>
+    new Set(Array.from(container.querySelectorAll('svg[data-gds-pictogram]'), (svg) => svg.getAttribute('data-gds-pictogram')));
+
+  it('documents the activity family by default', () => {
+    const { container } = renderWithGds(<GdsPictogramSystemReference />);
+    expect(drawnKeys(container)).toEqual(new Set(getGdsActivityPictogramKeys()));
+  });
+
+  it('draws only the given family, in every section', () => {
+    const { container, getByText } = renderWithGds(<GdsPictogramSystemReference family={gdsNeutralPictograms} />);
+    expect(drawnKeys(container)).toEqual(new Set(getGdsNeutralPictogramKeys()));
+    expect(getByText(`The neutral family — ${getGdsNeutralPictogramKeys().length} pictograms`)).toBeTruthy();
+    expect(container.textContent).not.toMatch(/soccer|basketball|tennis|solid currentColor/i);
+  });
+
+  it('shows the labels in the active locale', () => {
+    const { getAllByText } = renderWithGds(
+      <GdsPictogramSystemReference family={gdsNeutralPictograms} />,
+      { locale: 'de', messages: de },
+    );
+    expect(getAllByText('Gärtnern').length).toBeGreaterThan(0);
+  });
+
+  it('renders a consumer family smaller than the sample count', () => {
+    const family = createGdsPictogramFamily({
+      id: 'consumer',
+      pictograms: { widget: { key: 'widget', label: 'Widget', path: 'M3 3L21 21' } },
+    });
+    const { container, getAllByText } = renderWithGds(<GdsPictogramSystemReference family={family} />);
+    expect(drawnKeys(container)).toEqual(new Set(['widget']));
+    expect(getAllByText('Widget').length).toBeGreaterThan(0);
   });
 });
 

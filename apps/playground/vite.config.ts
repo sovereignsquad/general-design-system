@@ -42,6 +42,13 @@ export default defineConfig({
               priority: 2,
             },
             {
+              // The package message packs grow with every translated message, so they are kept
+              // out of the component chunks.
+              name: 'vendor-gds-messages',
+              test: /[\\/]packages[\\/]gds-core[\\/]dist[\\/]locales[\\/]/,
+              priority: 3,
+            },
+            {
               // The opt-in rich-text editor subpath; only admin-editor-flows imports it.
               name: 'vendor-gds-rich-text-editor',
               test: /[\\/]packages[\\/]gds-core[\\/]dist[\\/](rich-text-editor|GdsRichTextEditor)/,
