@@ -504,4 +504,5 @@ export const hu = {
   'gds.themeGeometry.differs': "Nem egyezik",
   'gds.confirm.typeToConfirm': "A megerősítéshez írja be a következőt: {name}",
   'gds.confirm.typedMismatch': "A szöveg még nem egyezik.",
+  'gds.bottomTabBar.countLabel': "új",
 };

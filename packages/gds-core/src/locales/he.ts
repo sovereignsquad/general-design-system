@@ -504,4 +504,5 @@ export const he = {
   'gds.themeGeometry.differs': "לא תואם",
   'gds.confirm.typeToConfirm': "הקלד {name} כדי לאשר",
   'gds.confirm.typedMismatch': "הטקסט עדיין לא תואם.",
+  'gds.bottomTabBar.countLabel': "חדשים",
 };

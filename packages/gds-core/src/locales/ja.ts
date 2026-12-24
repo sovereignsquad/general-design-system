@@ -504,4 +504,5 @@ export const ja = {
   'gds.themeGeometry.differs': "一致しません",
   'gds.confirm.typeToConfirm': "確認するには「{name}」と入力してください",
   'gds.confirm.typedMismatch': "テキストがまだ一致していません。",
+  'gds.bottomTabBar.countLabel': "件の新着",
 };

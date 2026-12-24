@@ -1651,7 +1651,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Bottom Tab Navigation",
     "href": "/patterns/public#entry-bottom-tab-navigation",
     "group": "Patterns",
-    "description": "Mobile-first persistent bottom tab bar driven by nav items, with safe-area insets, an active token, and an optional raised center action.",
+    "description": "Mobile-first persistent bottom tab bar driven by nav items, with safe-area insets, an active token, capped counts, and an optional raised center action.",
     "keywords": [
       "Shell & Navigation Guidance"
     ]

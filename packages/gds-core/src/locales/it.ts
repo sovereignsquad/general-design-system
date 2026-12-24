@@ -504,4 +504,5 @@ export const it = {
   'gds.themeGeometry.differs': "Non corrisponde",
   'gds.confirm.typeToConfirm': "Digita {name} per confermare",
   'gds.confirm.typedMismatch': "Il testo non corrisponde ancora.",
+  'gds.bottomTabBar.countLabel': "da vedere",
 };

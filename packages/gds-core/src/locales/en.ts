@@ -504,4 +504,5 @@ export const en = {
   'gds.backToTop.label': "Back to top",
   'gds.confirm.typeToConfirm': "Type {name} to confirm",
   'gds.confirm.typedMismatch': "The text does not match yet.",
+  'gds.bottomTabBar.countLabel': "new",
 };
