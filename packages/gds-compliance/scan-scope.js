@@ -15,10 +15,17 @@ const SKIP_DESCRIPTIONS = {
 
 export const describeSkip = (reason) => SKIP_DESCRIPTIONS[reason];
 
-function directorySkipReason(name, absolutePath) {
+/** Skip reason a directory's name alone decides, or null. */
+export function skippedNameReason(name) {
   if (DEFAULT_IGNORED_DIRECTORIES.includes(name)) return 'default-directory';
   if (name === 'site-packages') return 'python-packages';
   if (name === '__pycache__') return 'python-cache';
+  return null;
+}
+
+function directorySkipReason(name, absolutePath) {
+  const named = skippedNameReason(name);
+  if (named) return named;
   const entries = readdirSync(absolutePath);
   if (entries.includes('.git')) return 'nested-repository';
   if (entries.includes('pyvenv.cfg')) return 'python-virtualenv';
@@ -78,15 +85,17 @@ export function walkRepository(root) {
 }
 
 /**
- * Why the walk skipped `path` itself or a directory above it, or null. Reads only the
- * directories named in `path`.
+ * Why the walk skipped `path` itself or a directory above it, or null. Reads only what `path`
+ * names, and nothing outside `root`.
  */
 export function findSkipReason(root, path, ignored) {
-  const segments = path.split('/').filter(Boolean);
+  const segments = path.split('/').filter((segment) => segment && segment !== '.');
+  if (segments.includes('..')) return null;
   for (let index = 0; index < segments.length; index += 1) {
     const prefix = segments.slice(0, index + 1).join('/');
     if (ignored.has(prefix)) return 'git-ignore';
     try {
+      if (!statSync(join(root, prefix)).isDirectory()) return null;
       const reason = directorySkipReason(segments[index], join(root, prefix));
       if (reason) return reason;
     } catch {

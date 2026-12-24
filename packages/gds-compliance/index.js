@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
@@ -8,7 +8,7 @@ import { findUnresolvedHtmlVars } from './standalone-html.js';
 import {
   hasRequiredExceptionFields, listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile,
 } from './manifest-validation.js';
-import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkipReason, walkRepository } from './scan-scope.js';
+import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkipReason, skippedNameReason, walkRepository } from './scan-scope.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 /** File extensions the source rules read, compared case-insensitively. */
@@ -605,14 +605,36 @@ function staticDirectory(pattern) {
   return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/');
 }
 
+function hasMatchingFile(manifestRoot, directory, pattern) {
+  return readdirSync(resolve(manifestRoot, directory), { withFileTypes: true })
+    .some((entry) => !entry.isDirectory() && matchesScope(directory ? `${directory}/${entry.name}` : entry.name, [pattern]));
+}
+
 /** Skip reasons for a scope, from the paths it names and the git-ignored paths it matches. */
 function explainUnmatchedScope(manifestRoot, scope, gitIgnored) {
   const pattern = manifestPathForm(scope);
   const wildcard = pattern.includes('*');
   if (!wildcard && !existsSync(resolve(manifestRoot, pattern))) return [];
-  const reason = findSkipReason(manifestRoot, wildcard ? staticDirectory(pattern) : pattern, gitIgnored);
+  const directory = wildcard ? staticDirectory(pattern) : pattern;
+  const reason = findSkipReason(manifestRoot, directory, gitIgnored);
+  // git also lists a directory that merely holds nothing but ignored directories, so a
+  // scope limited to one directory's own files needs a matching file there.
+  const ownFilesOnly = wildcard && pattern.lastIndexOf('/') < pattern.indexOf('*') && !pattern.includes('**');
+  if (reason === 'git-ignore' && ownFilesOnly && !hasMatchingFile(manifestRoot, directory, pattern)) return [];
   if (reason) return [reason];
-  return wildcard && [...gitIgnored].some((path) => matchesScope(path, [pattern])) ? ['git-ignore'] : [];
+  const segments = pattern.split('/');
+  if (!wildcard || segments.includes('..')) return [];
+
+  // Directory names written after the first wildcard, which no single path can be read for.
+  const named = segments.slice(segments.findIndex((segment) => segment.includes('*')) + 1, -1)
+    .map(skippedNameReason)
+    .filter(Boolean);
+  if (named.length) return named;
+
+  // git lists a wholly ignored directory as one entry, which is not a file the scope matches.
+  return [...gitIgnored].some((path) => matchesScope(path, [pattern]) && statSync(resolve(manifestRoot, path)).isFile())
+    ? ['git-ignore']
+    : [];
 }
 
 function isWithin(path, directory) {

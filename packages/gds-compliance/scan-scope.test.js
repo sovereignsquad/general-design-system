@@ -280,4 +280,29 @@ describe('explaining an unmatched exception scope', () => {
   it('calls a missing file in a skipped directory unmatched', () => {
     expect(unmatched('env/gone.js', { 'env/pyvenv.cfg': '' })).toContain('does not match any files');
   });
+
+  it.each(['packages/*/dist/i.js', 'packages/*/dist/**'])('names a skipped directory after a wildcard in %s', (scope) => {
+    expect(unmatched(scope, { 'packages/a/dist/i.js': '' })).toContain('the default ignored directory');
+  });
+
+  it.each([{}, { 'src/sub/keep.ts': '' }])('does not take an ignored directory for a file `src/*` matches, beside %j', (files) => {
+    expect(unmatched('src/*', { '.gitignore': 'gen/\n', 'src/gen/a.js': '', ...files })).toContain('does not match any files');
+  });
+
+  it('gives no reason for a scope that leaves the manifest directory', () => {
+    const dir = fixture({
+      'app/gds-adoption.json': manifest({ approvedExceptions: [exception(['../nothing/**'])] }),
+    });
+    git(dir, 'init', '-q');
+    const report = runComplianceCheck({ manifestPath: join(dir, 'app/gds-adoption.json') });
+
+    expect(report.findings.find((finding) => finding.rule === 'exception-scope-no-matches').message)
+      .toContain('does not match any files');
+  });
+
+  it.each(['coverage', 'dist', '__pycache__'])('does not take an extensionless file named %s for a directory', (name) => {
+    const dir = fixture({ [`tools/${name}`]: '' }, { compliance: { protectedSurfacePaths: [`tools/${name}`] } });
+
+    expect(check(dir).notices).toEqual([expect.not.objectContaining({ reason: expect.anything() })]);
+  });
 });
