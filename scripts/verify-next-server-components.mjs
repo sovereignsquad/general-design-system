@@ -14,12 +14,13 @@
 // Needs the packages built first (npm run build) and network access to the npm registry for the
 // fixture's third-party dependencies.
 
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { NEXT_RSC_CONSUMER } from './lib/tested-versions.mjs';
+import { checkCommandOutput } from './lib/umbrella-consumer.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const fixture = resolve(root, 'scripts/fixtures/next-rsc-consumer');
@@ -33,13 +34,14 @@ const app = join(work, 'app');
 const failures = [];
 let server;
 
+/** Returns stdout and stderr together: npm, Vite and Next write warnings to either. */
 function run(cmd, args, cwd, label) {
-  try {
-    return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
-  } catch (error) {
-    const output = `${error.stdout ?? ''}${error.stderr ?? ''}`.trim().split('\n').slice(-40).join('\n');
-    throw new Error(`${label} failed:\n${output}`);
+  const result = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, maxBuffer: 64 * 1024 * 1024 });
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  if (result.error || result.status !== 0) {
+    throw new Error(`${label} failed:\n${result.error?.message ?? output.trim().split('\n').slice(-40).join('\n')}`);
   }
+  return output;
 }
 
 async function fetchPage(path) {
@@ -69,9 +71,12 @@ try {
     dependencies: { ...THIRD_PARTY, ...packed },
     overrides: Object.fromEntries(Object.entries(packed)),
   }, null, 2)}\n`);
-  run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], app, 'npm install');
+  const installed = run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=warn'], app, 'npm install');
+  failures.push(...checkCommandOutput(installed, 'npm install'));
+  // Under CI, Next warns when this directory is missing; the fixture is always a cold build.
+  mkdirSync(join(app, '.next', 'cache'), { recursive: true });
   const build = run('npx', ['next', 'build'], app, 'next build');
-  if (/⚠|\bwarn(ing)?\b/i.test(build)) failures.push(`next build printed a warning:\n${build.split('\n').filter((l) => /⚠|\bwarn(ing)?\b/i.test(l)).join('\n')}`);
+  failures.push(...checkCommandOutput(build, 'next build'));
   const routes = build.split('\n').filter((line) => /^[├└┌]/.test(line.trim())).map((l) => l.trim());
 
   server = spawn('npx', ['next', 'start', '-p', String(PORT)], { cwd: app, stdio: 'ignore', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, detached: true });

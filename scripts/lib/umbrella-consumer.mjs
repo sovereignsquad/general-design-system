@@ -26,8 +26,8 @@ export function checkBuiltCss(css, label, extra = []) {
     .map(([, description]) => `${label}: the built CSS lacks ${description}.`);
 }
 
-export function checkInstallOutput(output, label) {
-  const lines = output.split('\n').filter((line) => /\bWARN\b|\bwarn\b|⚠|deprecat/i.test(line));
+export function checkCommandOutput(output, label) {
+  const lines = output.split('\n').filter((line) => /\bwarn(ing)?\b|⚠|deprecat/i.test(line));
   return lines.length ? [`${label} printed a warning:\n${lines.join('\n')}`] : [];
 }
 

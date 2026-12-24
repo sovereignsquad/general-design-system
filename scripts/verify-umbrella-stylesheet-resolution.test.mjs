@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   checkBuiltCss,
-  checkInstallOutput,
+  checkCommandOutput,
   checkUmbrellaStylesheet,
   consumerManifest,
   pnpmWorkspaceYaml,
@@ -25,8 +25,10 @@ describe('umbrella stylesheet checks', () => {
   });
 
   it('reports install warnings', () => {
-    expect(checkInstallOutput('Done in 1s', 'pnpm install')).toEqual([]);
-    expect(checkInstallOutput(' WARN  deprecated x@1', 'pnpm install')[0]).toContain('deprecated x@1');
+    expect(checkCommandOutput('Done in 1s', 'pnpm install')).toEqual([]);
+    expect(checkCommandOutput(' WARN  deprecated x@1', 'pnpm install')[0]).toContain('deprecated x@1');
+    expect(checkCommandOutput('npm warn deprecated y@1', 'npm install')[0]).toContain('y@1');
+    expect(checkCommandOutput('⚠ Invalid next.config.mjs options detected', 'next build')[0]).toContain('Invalid');
   });
 
   it('writes an isolated, unhoisted consumer with tarball overrides', () => {
