@@ -672,7 +672,7 @@ export function VocabularyPage() {
       <ReferenceSection title="Canonical social auth" description="Provider-based login belongs to the shared auth surface, not to custom stacks inside each product.">
         <AuthShell
           title="Sign in to GDS"
-          titleOrder={4}
+          titleOrder={2}
           description="Canonical social-auth placement inside the shared auth shell."
           socialAuth={(
             <ProviderIdentityButtonGroup
