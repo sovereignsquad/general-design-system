@@ -3,8 +3,8 @@
 // the release policy and the @deprecated notes in packages/*/src. Do not edit; regenerate via artifacts:refresh.
 
 export const siteFacts = {
-  "version": "7.4.1",
-  "releaseDate": "2026-12-19",
+  "version": "7.5.0",
+  "releaseDate": "2026-12-24",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",
   "repositoryUrl": "https://github.com/sovereignsquad/general-design-system",
@@ -183,7 +183,7 @@ export const siteFacts = {
     {
       "name": "AdminResourceAction.icon",
       "package": "@sovereignsquad/gds-admin",
-      "deprecatedIn": "7.4.1",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
@@ -237,19 +237,19 @@ export const siteFacts = {
     {
       "name": "BrandColorRamps",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.4.1",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
       "name": "deriveBrandSemanticTokens",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.4.1",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
       "name": "createBrandTheme",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.4.1",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {

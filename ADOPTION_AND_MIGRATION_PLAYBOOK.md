@@ -1,7 +1,7 @@
 # Adoption & Migration Playbook
 
 Status: Active SSOT
-Version: 7.4.1
+Version: 7.5.0
 Last updated: 2026-10-01
 
 This playbook defines the canonical path for adopting GDS through direct package consumption and for migrating repos away from local mirrored adapters or legacy UI systems.

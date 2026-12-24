@@ -1061,7 +1061,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
-        gdsVersion: '7.4.1',
+        gdsVersion: '7.5.0',
         productArchetype: 'admin',
         requiredContracts: [],
         localAdapters: [],
@@ -1375,7 +1375,7 @@ describe('scan scope in the JSON report', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
-        gdsVersion: '7.4.1',
+        gdsVersion: '7.5.0',
         productArchetype: 'public',
         requiredContracts: ['PageHeader'],
         localAdapters: [],

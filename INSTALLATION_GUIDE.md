@@ -1,7 +1,7 @@
 # Installation Guide
 
 Status: Active SSOT
-Version: 7.4.1
+Version: 7.5.0
 Last updated: 2026-11-13
 
 This guide is the canonical consumer setup path for the public umbrella package `@sovereignsquad/gds`. Granular package lanes remain available when a consumer explicitly wants them.
@@ -125,7 +125,7 @@ npm view @sovereignsquad/gds@<version> peerDependencies
 
 Release-line rule:
 
-- current stable package line: `7.4.1`
+- current stable package line: `7.5.0`
 - current major line: `6.x`
 - do not announce or ask clients to install a new version until it is available on npmjs.com: `GDS_NPM_REGISTRY=https://registry.npmjs.org npm run verify:published` (the script checks the GitHub Packages mirror when `GDS_NPM_REGISTRY` is unset)
 
@@ -233,23 +233,23 @@ No GDS artifact covers error HTML served before the React app can boot (edge mid
 
 All commands below install from npmjs.com with no `.npmrc` entry. Apps that use the GitHub Packages mirror need its `.npmrc` entry from [GitHub Packages mirror (authenticated)](#github-packages-mirror-authenticated) in place first.
 
-Preferred `7.4.1` runtime package:
+Preferred `7.5.0` runtime package:
 
 ```bash
-npm install @sovereignsquad/gds@7.4.1
+npm install @sovereignsquad/gds@7.5.0
 ```
 
 Governance packages:
 
 ```bash
-npm install -D @sovereignsquad/gds-eslint-config@7.4.1 @sovereignsquad/gds-compliance@7.4.1 @sovereignsquad/gds-a11y@7.4.1
+npm install -D @sovereignsquad/gds-eslint-config@7.5.0 @sovereignsquad/gds-compliance@7.5.0 @sovereignsquad/gds-a11y@7.5.0
 ```
 
 Granular runtime packages when package separation is intentional:
 
 ```bash
-npm install @sovereignsquad/gds-theme@7.4.1 @sovereignsquad/gds-core@7.4.1 @sovereignsquad/gds-admin@7.4.1
-npm install -D @sovereignsquad/gds-eslint-config@7.4.1 @sovereignsquad/gds-compliance@7.4.1 @sovereignsquad/gds-a11y@7.4.1
+npm install @sovereignsquad/gds-theme@7.5.0 @sovereignsquad/gds-core@7.5.0 @sovereignsquad/gds-admin@7.5.0
+npm install -D @sovereignsquad/gds-eslint-config@7.5.0 @sovereignsquad/gds-compliance@7.5.0 @sovereignsquad/gds-a11y@7.5.0
 ```
 
 Peers: with peer auto-install on, these commands need no peer list. With it off, add the peers as described in [Peer dependencies](#peer-dependencies).
@@ -261,7 +261,7 @@ Every React root needs two separate steps. `GdsProvider` does not perform the fi
 1. **The stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the bundled Inter font, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 2. **The provider.** Mount one `GdsProvider` at the root. It supplies the Mantine theme and its `--mantine-*` variables, color-scheme handling, direction, locale, modals and notifications, and any `--gds-*` variables the theme itself carries (`theme.other.gdsCssVariables`).
 
-> **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
+> **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns). Releases up to `7.5.0` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
 
 > **Which path:** `@sovereignsquad/gds/styles.css` for an umbrella install, `@sovereignsquad/gds-theme/styles.css` for a [split-package install](#2-canonical-install-commands) (the same holds for `dates.css`). The umbrella sheets only `@import` the `gds-theme` ones, so the rules are identical: import exactly one of the two.
 
@@ -278,13 +278,13 @@ The roles are listed in [`docs/SEMANTIC_ROLE_TOKENS.md`, Brand roles](docs/SEMAN
 
 #### pnpm
 
-pnpm's isolated linker does not expose a package's own dependencies to the app, so an umbrella-only app cannot resolve any `@sovereignsquad/gds-theme/...` path. Import `@sovereignsquad/gds/styles.css`. With the default `autoInstallPeers`, `pnpm add @sovereignsquad/gds react react-dom` installs the other peers; with it off, list them as in [Peer dependencies](#peer-dependencies). Releases up to `7.4.1` export no umbrella stylesheet: on those, add `@sovereignsquad/gds-theme` as a direct dependency at the umbrella's version and import its sheet.
+pnpm's isolated linker does not expose a package's own dependencies to the app, so an umbrella-only app cannot resolve any `@sovereignsquad/gds-theme/...` path. Import `@sovereignsquad/gds/styles.css`. With the default `autoInstallPeers`, `pnpm add @sovereignsquad/gds react react-dom` installs the other peers; with it off, list them as in [Peer dependencies](#peer-dependencies). Releases up to `7.5.0` export no umbrella stylesheet: on those, add `@sovereignsquad/gds-theme` as a direct dependency at the umbrella's version and import its sheet.
 
 `verify:umbrella-stylesheets` installs the packed umbrella alone with pnpm (`node-linker=isolated`, `hoist=false`) and npm, resolves both sheets, and checks Vite and Next.js production builds.
 
 > **Do not import the Mantine stylesheets yourself.** `styles.css` already `@import`s `@mantine/core/styles.css` and `@mantine/notifications/styles.css`. Importing either one next to `styles.css` loads it twice; importing it instead of `styles.css` leaves out every GDS rule.
 
-> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them. Releases up to `7.4.1` export neither umbrella sheet: use `@sovereignsquad/gds-theme/dates.css` there.
+> **Date components:** `styles.css` does not include the Mantine dates stylesheet. If you render `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput`, or a `GdsSchemaForm` `date` field, also `import '@sovereignsquad/gds/dates.css';` once, next to `styles.css`. The `@mantine/dates` and `dayjs` packages are needed whether or not you render a date component: the root and `/client` entries of `@sovereignsquad/gds-core`, which the umbrella re-exports, include the date inputs, and those import `@mantine/dates`, which in turn needs `dayjs`. Both are peers of the umbrella, so the [peer rule](#peer-dependencies) installs them. Releases up to `7.5.0` export neither umbrella sheet: use `@sovereignsquad/gds-theme/dates.css` there.
 
 ### Next.js App Router
 
@@ -417,7 +417,7 @@ An empty result is an accessibility defect: the page has lost the opaque overlay
 
 | Symptom | Cause and fix |
 |---|---|
-| `Module not found` / `Can't resolve '@sovereignsquad/gds-theme/styles.css'` with only the umbrella installed | A package manager with an isolated linker (pnpm by default) does not expose the umbrella's own dependencies to the app. Import `@sovereignsquad/gds/styles.css`. Releases up to `7.4.1` export no umbrella stylesheet: add `@sovereignsquad/gds-theme` as a direct dependency at the same version. |
+| `Module not found` / `Can't resolve '@sovereignsquad/gds-theme/styles.css'` with only the umbrella installed | A package manager with an isolated linker (pnpm by default) does not expose the umbrella's own dependencies to the app. Import `@sovereignsquad/gds/styles.css`. Releases up to `7.5.0` export no umbrella stylesheet: add `@sovereignsquad/gds-theme` as a direct dependency at the same version. |
 | Vite: check fails | Confirm the import sits in the entry module (`main.tsx`), once, above app CSS. GDS's own reference site imports `styles.css` this way in `apps/playground/src/main.tsx` and builds it with `vite build` in `npm run build`. |
 | Next.js with webpack: check fails | App Router: import it in `app/layout`. Pages Router: only `pages/_app` may import global CSS. No GDS gate builds Next.js with webpack. |
 | Next.js with Turbopack: build or dev error on the stylesheet | Every release builds a Next.js 16 App Router app with Turbopack, importing `styles.css` in `app/layout.tsx` (`verify:next-server-components`). If yours fails, compare it with that fixture, `scripts/fixtures/next-rsc-consumer`, then file a GDS issue with the exact error and the Next.js version. `next dev` with Turbopack is not exercised by a gate. |
@@ -709,7 +709,7 @@ Install-path steps:
 
 1. **Registry.** Install from npmjs.com with no `.npmrc` entry ([Single install surface](#single-install-surface)). Apps that use the GitHub Packages mirror add its `.npmrc` lines ([GitHub Packages mirror](#github-packages-mirror-authenticated)).
 2. **CI token.** Only for the mirror: give each workflow that installs `permissions: packages: read`, `registry-url` and `NODE_AUTH_TOKEN` ([CI setup](#ci-github-actions-setup)), and set `GITHUB_TOKEN` on every deployment host that builds ([deployment hosts](#getting-github_token-into-a-deployment-hosts-build)).
-3. **Install.** Switch to the umbrella at the current version: `npm install @sovereignsquad/gds@7.4.1`. It re-exports `gds-core`, `gds-theme` and `gds-admin`. To keep the split packages, install `@sovereignsquad/gds-core@6.7.0` and `@sovereignsquad/gds-theme@6.7.0` instead. Apply the [peer rule](#peer-dependencies): `@mantine/dates` and `dayjs` became peers of `gds-core` and the umbrella in `3.12.0`.
+3. **Install.** Switch to the umbrella at the current version: `npm install @sovereignsquad/gds@7.5.0`. It re-exports `gds-core`, `gds-theme` and `gds-admin`. To keep the split packages, install `@sovereignsquad/gds-core@6.7.0` and `@sovereignsquad/gds-theme@6.7.0` instead. Apply the [peer rule](#peer-dependencies): `@mantine/dates` and `dayjs` became peers of `gds-core` and the umbrella in `3.12.0`.
 4. **Lockfile.** Regenerate the lockfile, then confirm the declared, locked and installed versions agree with `npm ls @sovereignsquad/gds` (or `pnpm list @sovereignsquad/gds`). Remove any `3.9.0` entries from pnpm's `minimumReleaseAgeExclude`.
 
 Export names: comparing the root, `/client` and `/server` entries of `@sovereignsquad/gds`, `gds-core`, `gds-theme` and `gds-admin` at the tags `gds-v3.9.0` and `gds-v6.7.0`, the only removed names are the `5.0.0` `ReferenceThemeExplorer` relocation below. Every other name `3.9.0` exported, such as `OverlayManagerProvider`, `useOverlayManager`, `DiscoveryShell` and `SidebarNavItem`, is still exported from the same entry. The full rename list is the "3.9.0 to current" entry in [DEPRECATIONS_AND_MIGRATIONS.md](DEPRECATIONS_AND_MIGRATIONS.md#390-to-current).
@@ -765,6 +765,6 @@ Do not:
 
 ## 8. Release-visibility artifacts (not an install path)
 
-Each `gds-v<VERSION>` tag (for example `gds-v7.4.1`) also gets a GitHub Release page with `.tgz` tarballs attached, generated by `.github/workflows/release-bundles.yml`. This exists for release-notes visibility and offline/audit purposes — it is **not** a supported consumer install path: it carries no update signal at all, so a consumer installing from a Release tarball URL can drift multiple major versions behind with nothing ever prompting an upgrade. Install from npmjs.com as described above. The only sanctioned use of these tarballs in a consumer is the time-boxed [registry-outage fallback](#registry-outage-bounded-vendored-fallback).
+Each `gds-v<VERSION>` tag (for example `gds-v7.5.0`) also gets a GitHub Release page with `.tgz` tarballs attached, generated by `.github/workflows/release-bundles.yml`. This exists for release-notes visibility and offline/audit purposes — it is **not** a supported consumer install path: it carries no update signal at all, so a consumer installing from a Release tarball URL can drift multiple major versions behind with nothing ever prompting an upgrade. Install from npmjs.com as described above. The only sanctioned use of these tarballs in a consumer is the time-boxed [registry-outage fallback](#registry-outage-bounded-vendored-fallback).
 
 See [RELEASE_PUBLISH.md](RELEASE_PUBLISH.md) for the full publish/release process.
