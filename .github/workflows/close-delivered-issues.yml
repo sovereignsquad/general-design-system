@@ -1,0 +1,75 @@
+name: GDS Close Delivered Issues
+run-name: Delivered issues for ${{ github.event.workflow_run.head_sha }}
+
+# Closes the issues named on `Delivers #N` lines once GDS Quality succeeds for a push to main,
+# with scripts/close-delivered-issues.mjs. The commits read are those since the newest earlier
+# run whose closing succeeded, matched by the commit ending `run-name`. Changes made with
+# GITHUB_TOKEN trigger no workflow, so the `board` job moves the closed issues on Project 11.
+
+on:
+  workflow_run:
+    workflows: ["GDS Quality"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  close:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    outputs:
+      closed: ${{ steps.close.outputs.closed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Close delivered issues
+        id: close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: node scripts/close-delivered-issues.mjs
+
+  board:
+    needs: close
+    if: ${{ !cancelled() && needs.close.outputs.closed != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Mint board App token
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv23lif73CHVmvf4RNbf
+          private-key: ${{ secrets.GDS_BOARD_APP_PRIVATE_KEY }}
+          owner: sovereignsquad
+
+      - name: Sync Project 11
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ISSUES: ${{ needs.close.outputs.closed }}
+        run: |
+          for number in $ISSUES; do
+            node scripts/sync-project-board.mjs --issue "$number"
+          done
