@@ -5,7 +5,11 @@ import { ActionBar,
   GdsIcons,
   MediaPreviewCard,
   type ActionBarProps,
-  type MediaPreviewMetadata, GdsTitle } from '@sovereignsquad/gds-core';
+  type GdsVocabularyPack,
+  type MediaPreviewCardProps,
+  type MediaPreviewMetadata,
+  type SemanticActionId,
+  type StatusVariant, GdsTitle } from '@sovereignsquad/gds-core';
 
 /** Governed lifecycle state for the resource manager; mapped onto `AsyncSurface` states. */
 export type AdminResourceState = 'loading' | 'ready' | 'empty' | 'error' | 'filtered' | 'permission-limited';
@@ -26,6 +30,10 @@ export interface AdminResourceRecord {
   mediaAlt?: string;
   /** Status indicator content. */
   status?: ReactNode;
+  /** Governed tone of the status badge. */
+  statusTone?: StatusVariant;
+  /** `'none'` renders `status` as given, for a caller-built badge. */
+  statusWrapper?: MediaPreviewCardProps['statusWrapper'];
   /** Metadata rows shown on the preview card. */
   metadata?: MediaPreviewMetadata[];
 }
@@ -34,11 +42,16 @@ export interface AdminResourceRecord {
 export interface AdminResourceAction<T> {
   /** Stable action identity. */
   id: string;
-  /** Action label; also used as the aria-label for icon-only actions. */
+  /** Visible text of primary, secondary and danger actions; accessible name of every action. */
   label: string;
   /** Action grouping/prominence; determines how it maps onto the card's action slots. */
   kind?: 'primary' | 'secondary' | 'danger' | 'icon';
-  /** Optional icon for the action. */
+  /** Vocabulary action that supplies the icon; defaults by `kind` (`delete`, `edit` or `settings`). */
+  semanticAction?: SemanticActionId;
+  /**
+   * @deprecated Never rendered; set `semanticAction`, with a vocabulary pack for a custom glyph.
+   * Deprecated in 7.4.1. Removed in 9.0.0.
+   */
   icon?: ReactNode;
   /** Invoked with the record when the action is selected. */
   onSelect?: (record: T) => void | Promise<void>;
@@ -82,6 +95,8 @@ export interface AdminResourceCardProps<T extends AdminResourceRecord> {
   onPreview?: (record: T) => void;
   /** Omit the media area entirely for records with no media, instead of a placeholder block. */
   hideWhenNoMedia?: boolean;
+  /** Vocabulary packs that define the pack ids used in `semanticAction`. */
+  vocabularyPacks?: GdsVocabularyPack[];
 }
 
 /**
@@ -89,7 +104,7 @@ export interface AdminResourceCardProps<T extends AdminResourceRecord> {
  * onto the GDS `MediaPreviewCard`, sorting actions into primary/secondary/icon
  * slots by their `kind`.
  */
-export function AdminResourceCard<T extends AdminResourceRecord>({ record, actions = [], onPreview, hideWhenNoMedia }: AdminResourceCardProps<T>) {
+export function AdminResourceCard<T extends AdminResourceRecord>({ record, actions = [], onPreview, hideWhenNoMedia, vocabularyPacks }: AdminResourceCardProps<T>) {
   const primary = actions.find((action) => action.kind === 'primary');
   const secondary = actions.filter((action) => action.kind === 'secondary' || action.kind === 'danger');
   const iconOnly = actions.filter((action) => action.kind === 'icon');
@@ -102,12 +117,17 @@ export function AdminResourceCard<T extends AdminResourceRecord>({ record, actio
       alt={record.mediaAlt ?? (typeof record.title === 'string' ? record.title : 'Resource media')}
       caption={record.description}
       status={record.status}
+      statusTone={record.statusTone}
+      statusWrapper={record.statusWrapper}
       metadata={record.metadata}
       hideWhenNoMedia={hideWhenNoMedia}
       actions={{
+        vocabularyPacks,
         primary: primary
           ? {
-              action: primary.kind === 'danger' ? 'delete' : 'edit',
+              action: primary.semanticAction ?? 'edit',
+              id: primary.id,
+              label: primary.label,
               onClick: () => primary.onSelect?.(record),
               disabled: primary.disabled?.(record),
             }
@@ -115,14 +135,17 @@ export function AdminResourceCard<T extends AdminResourceRecord>({ record, actio
             ? { action: 'preview', onClick: () => onPreview(record) }
             : undefined,
         secondary: secondary.map((action) => ({
-          action: action.kind === 'danger' ? 'delete' : 'edit',
+          action: action.semanticAction ?? (action.kind === 'danger' ? 'delete' : 'edit'),
+          id: action.id,
+          label: action.label,
           color: action.kind === 'danger' ? 'red' : undefined,
           onClick: () => action.onSelect?.(record),
           disabled: action.disabled?.(record),
         })),
         iconOnly: iconOnly.map((action) => ({
-          action: 'settings',
-          ariaLabel: action.label,
+          action: action.semanticAction ?? 'settings',
+          id: action.id,
+          ariaLabel: action.label || undefined,
           onClick: () => action.onSelect?.(record),
           disabled: action.disabled?.(record),
         })),
@@ -141,14 +164,16 @@ export interface AdminResourceGridProps<T extends AdminResourceRecord> {
   onPreview?: (record: T) => void;
   /** Omit the media area entirely for records with no media, instead of a placeholder block. */
   hideWhenNoMedia?: boolean;
+  /** Vocabulary packs passed through to each card. */
+  vocabularyPacks?: GdsVocabularyPack[];
 }
 
 /** Responsive 1/2/3-column grid of {@link AdminResourceCard}s. */
-export function AdminResourceGrid<T extends AdminResourceRecord>({ records, actions, onPreview, hideWhenNoMedia }: AdminResourceGridProps<T>) {
+export function AdminResourceGrid<T extends AdminResourceRecord>({ records, actions, onPreview, hideWhenNoMedia, vocabularyPacks }: AdminResourceGridProps<T>) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="grid-gap">
       {records.map((record) => (
-        <AdminResourceCard key={record.id} record={record} actions={actions} onPreview={onPreview} hideWhenNoMedia={hideWhenNoMedia} />
+        <AdminResourceCard key={record.id} record={record} actions={actions} onPreview={onPreview} hideWhenNoMedia={hideWhenNoMedia} vocabularyPacks={vocabularyPacks} />
       ))}
     </SimpleGrid>
   );
@@ -210,6 +235,8 @@ export interface AdminResourceManagerProps<T extends AdminResourceRecord> {
   errorDescription?: ReactNode;
   /** Omit the media area entirely for records with no media, instead of a placeholder block. */
   hideWhenNoMedia?: boolean;
+  /** Vocabulary packs passed through to the grid's cards. */
+  vocabularyPacks?: GdsVocabularyPack[];
 }
 
 /**
@@ -230,6 +257,7 @@ export function AdminResourceManager<T extends AdminResourceRecord>({
   emptyState,
   errorDescription,
   hideWhenNoMedia,
+  vocabularyPacks,
 }: AdminResourceManagerProps<T>) {
   const asyncState = state === 'ready'
     ? 'success'
@@ -249,7 +277,7 @@ export function AdminResourceManager<T extends AdminResourceRecord>({
         emptyDescription={state === 'filtered' ? 'Reset filters or adjust the current scope.' : 'Create the first resource to continue.'}
         errorTitle={state === 'permission-limited' ? 'Limited access' : 'Unable to load resources'}
         errorDescription={errorDescription ?? (state === 'permission-limited' ? 'You do not have access to every resource in this manager.' : undefined)}
-        successContent={<AdminResourceGrid records={records} actions={actions} onPreview={onPreview} hideWhenNoMedia={hideWhenNoMedia} />}
+        successContent={<AdminResourceGrid records={records} actions={actions} onPreview={onPreview} hideWhenNoMedia={hideWhenNoMedia} vocabularyPacks={vocabularyPacks} />}
         retryAction={emptyState}
       />
     </Stack>

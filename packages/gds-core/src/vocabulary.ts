@@ -189,7 +189,7 @@ export function resolveSemanticActionConfig(action: SemanticActionId, packs: Gds
     return packConfig;
   }
 
-  throw new Error(`Unknown semantic action: ${action}`);
+  throw new Error(`Unknown semantic action: ${action}. Pass the pack that defines it as \`vocabularyPacks\`.`);
 }
 
 /** Convenience alias of {@link resolveSemanticActionConfig}. */

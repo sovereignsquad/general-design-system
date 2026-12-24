@@ -4,6 +4,21 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Fixed
+
+- `AdminResourceCard`, `AdminResourceGrid` and `AdminResourceManager` show the caller's action `label` and forward its `id`. Before: every primary and secondary action read "Edit" and every `danger` action "Delete". After: each button shows and announces its own label (#755).
+- Several resource actions of the same kind, or several `ActionBar` actions with the same semantic id, no longer produce duplicate React keys (#755).
+
+### Added
+
+- `ActionBarAction.label` and `ActionBarAction.id`, and `ActionBarIconAction.id`; ids are emitted as `data-gds-action-id` (#755).
+- `AdminResourceAction.semanticAction`, and `vocabularyPacks` on the resource card, grid and manager. The `Unknown semantic action` error names `vocabularyPacks` (#755).
+- `MediaPreviewCard` `statusTone` and `statusWrapper`, and the matching `AdminResourceRecord` fields (#755).
+
+### Deprecated
+
+- `AdminResourceAction.icon`, which was never rendered; use `semanticAction`. Removed in 9.0.0 (#755).
+
 ### gds-compliance scan scope (#780)
 
 - The scan skips nested repositories, worktrees and submodules, Python virtualenvs, `site-packages`, `__pycache__` and git-ignored untracked files. Tracked files are always scanned.

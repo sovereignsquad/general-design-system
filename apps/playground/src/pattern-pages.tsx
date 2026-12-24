@@ -235,6 +235,7 @@ import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
 import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
+  AdminResourceManager,
   AdminSelect,
   AdminTextarea,
   AdminTextInput,
@@ -769,6 +770,47 @@ function BulkActionBarDemo() {
         { action: 'delete', onClick: () => setSelected(0) },
       ]}
       onClearSelection={() => setSelected(0)}
+    />
+  );
+}
+
+const RESOURCE_VOCAB = createGdsVocabularyPack('records', {
+  activate: { defaultMessage: 'Activate', icon: GdsIcons.Toggle },
+});
+
+function ResourceManagerDemo() {
+  const [records, setRecords] = useState([
+    { id: 'listing', title: 'ListingCard', active: true },
+    { id: 'map', title: 'MapPanel', active: false },
+  ]);
+
+  return (
+    <AdminResourceManager
+      title="Resources"
+      hideWhenNoMedia
+      vocabularyPacks={[RESOURCE_VOCAB]}
+      records={records.map((record) => ({
+        ...record,
+        status: record.active ? 'Active' : 'Archived',
+        statusTone: record.active ? 'success' : 'neutral',
+        statusWrapper: 'badge',
+      }))}
+      actions={[
+        {
+          id: 'activate',
+          label: 'Activate',
+          kind: 'secondary',
+          semanticAction: 'records:activate',
+          onSelect: ({ id }) => setRecords((current) => current.map((record) => (record.id === id ? { ...record, active: true } : record))),
+          disabled: (record) => record.status === 'Active',
+        },
+        {
+          id: 'remove',
+          label: 'Remove asset',
+          kind: 'danger',
+          onSelect: ({ id }) => setRecords((current) => current.filter((record) => record.id !== id)),
+        },
+      ]}
     />
   );
 }
@@ -3745,24 +3787,27 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'responsive-data-view':
       return (
-        <ResponsiveDataView
-          data={[
-            { id: '1', surface: 'ListingCard', state: 'Live proof' },
-            { id: '2', surface: 'MapPanel', state: 'Live proof' },
-          ]}
-          columns={[
-            { key: 'surface', label: 'Surface' },
-            { key: 'state', label: 'State' },
-          ]}
-          activeFilters={[{ label: 'Live proof', onRemove: () => {} }]}
-          renderCard={(item) => (
-            <SectionPanel title={String(item.surface)} description={String(item.state)}>
-              <BodyText>Card fallback is owned by the consumer slot, not the responsive contract.</BodyText>
-            </SectionPanel>
-          )}
-          getRowKey={(row) => String(row.id)}
-          showViewToggle
-        />
+        <GdsStack gap="lg">
+          <ResponsiveDataView
+            data={[
+              { id: '1', surface: 'ListingCard', state: 'Live proof' },
+              { id: '2', surface: 'MapPanel', state: 'Live proof' },
+            ]}
+            columns={[
+              { key: 'surface', label: 'Surface' },
+              { key: 'state', label: 'State' },
+            ]}
+            activeFilters={[{ label: 'Live proof', onRemove: () => {} }]}
+            renderCard={(item) => (
+              <SectionPanel title={String(item.surface)} description={String(item.state)}>
+                <BodyText>Card fallback is owned by the consumer slot, not the responsive contract.</BodyText>
+              </SectionPanel>
+            )}
+            getRowKey={(row) => String(row.id)}
+            showViewToggle
+          />
+          <ResourceManagerDemo />
+        </GdsStack>
       );
     case 'tree-view':
       return (
