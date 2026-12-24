@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Theme preset tests query the Theme Lab section (#1138)
+
+- The `TokensPage` tests look up Theme Lab controls within their section. jsdom walks the whole document once per labelable element for a page-wide label query, which took about 3 of the 8 seconds of the preset comparison test. Assertions and timeouts are unchanged.
+
 ### Foreground on every primary fill (#770)
 
 - The active `GdsSegmentedControl` label and the checked checkbox tick use `--gds-action-fill-fg`, as filled buttons do. The label followed the colour scheme and fell below 4.5:1 in 43 of 60 preset and scheme combinations; the white tick fell below 3:1 in 3.
