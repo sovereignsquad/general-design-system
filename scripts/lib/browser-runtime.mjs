@@ -226,6 +226,16 @@ export async function evaluate(client, expression) {
   return result.result.value;
 }
 
+// Resolves true as soon as the page expression is truthy, false if the deadline passes first.
+export async function waitForCondition(client, expression, { timeout = 5000, interval = 50 } = {}) {
+  const deadline = Date.now() + timeout;
+  for (;;) {
+    if (await evaluate(client, `!!(${expression})`)) return true;
+    if (Date.now() >= deadline) return false;
+    await wait(interval);
+  }
+}
+
 // Poll until the page has actually rendered a governed surface with readable
 // text, instead of relying on a fixed delay. In a DocsShell, only the route content counts: the
 // page footer renders on every page before a lazily loaded route arrives, and a loading

@@ -11,6 +11,10 @@ All notable policy changes to the General Design System are recorded here.
 - A preset may set `actionFillFg` per scheme in place of the derived foreground; `primary-cta-text-contrast` measures it.
 - `verify:button-variants-runtime` also measures the active segment and a checked checkbox under every preset and scheme.
 
+### Kanban Move-menu gate waits for the menu (#1140)
+
+- `verify:kanban-drag-accessibility-runtime` waits up to 5 seconds for the menu after pressing Space. It checked once after 300 ms and failed on a loaded machine, where the dropdown mounts later. `KanbanBoard` is unchanged.
+
 ### Delivered issues close after `main` passes (#1142)
 
 - An issue named on a `Delivers #N` line of a commit message is closed once `GDS Quality` succeeds for a push to `main` containing it, including commits since the last run that closed its issues without failure.
