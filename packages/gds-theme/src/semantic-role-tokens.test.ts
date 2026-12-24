@@ -76,3 +76,9 @@ describe('text-role bindings without a preset (#768)', () => {
     expect(stylesCss).toMatch(/@media \(forced-colors: active\) \{\s*body,\s*html:not\(\[data-gds-theme-preset\]\) \[data-gds-provider-scope\] \{\s*--mantine-color-dimmed: GrayText;/);
   });
 });
+
+describe('foreground on the primary fill (#770)', () => {
+  it('labels a checked checkbox with the filled-primary foreground', () => {
+    expect(stylesCss).toMatch(/Checkbox-input:checked[^{]*\+ \.mantine-Checkbox-icon \{\s*color: var\(--gds-action-fill-fg, var\(--mantine-color-white\)\);/);
+  });
+});

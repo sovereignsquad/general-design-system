@@ -23,6 +23,7 @@ import {
   SearchableSelect,
   type ChatMessageModel,
   AccessSummary,
+  Checkbox,
   AccessRecoveryPanel,
   ActionBar,
   AccentPanel,
@@ -519,6 +520,7 @@ function FormControlFamilyDemo() {
               { value: 'activity', label: 'Activity' },
             ]}
           />
+          <Checkbox label="Email me updates" defaultChecked />
         </GdsStack>
       </SectionPanel>
       <SectionPanel title="Slider and rating" description="1-10 effort slider, a boundary case where min equals max, and a 1-5 rating scale.">

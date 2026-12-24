@@ -724,6 +724,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Eight-week evening course at the community studio.": "Восьминедельный вечерний курс в общественной студии.",
   "Email": "Электронная почта",
   "Email lane": "Электронная почта",
+  "Email me updates": "Email me updates",
   "Embed Surfaces": "Встроить поверхности",
   "Embeds and media should render inside the sanctioned GDS containment surfaces.": "Встроенные элементы и медиафайлы должны отображаться внутри разрешенных защитных поверхностей GDS.",
   "Embeds and third-party maps must live inside sanctioned panel chrome with governed states.": "Встроенные и сторонние карты должны находиться внутри санкционированной хромированной панели с управляемыми состояниями.",

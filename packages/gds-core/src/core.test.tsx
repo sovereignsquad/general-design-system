@@ -1190,6 +1190,8 @@ describe('@sovereignsquad/gds-core', () => {
     );
 
     expect(screen.getByRole('group', { name: 'Module tabs' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Module tabs' }).querySelector<HTMLElement>('.mantine-SegmentedControl-root')?.style.getPropertyValue('--sc-label-color'))
+      .toBe('var(--gds-action-fill-fg, var(--mantine-color-white))');
     expect(screen.getByText('Confidence')).toBeInTheDocument();
     expect(screen.getByText('Readiness')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'One' })).toHaveAttribute('aria-current', 'step');

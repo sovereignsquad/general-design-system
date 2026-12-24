@@ -61,6 +61,7 @@ export function GdsSegmentedControl<T extends string = string>({
             minWidth: overflow === 'scroll' ? 'max-content' : undefined,
             flexWrap: overflow === 'wrap' ? 'wrap' : undefined,
             background: 'var(--gds-vibe-control, var(--mantine-color-gray-1))',
+            '--sc-label-color': 'var(--gds-action-fill-fg, var(--mantine-color-white))',
           },
           label: {
             minHeight: 36,
