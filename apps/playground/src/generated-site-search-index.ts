@@ -3555,6 +3555,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsStatFigure",
+    "title": "GdsStatFigure",
+    "href": "/patterns/operations#entry-metric-cards",
+    "group": "Components",
+    "description": "Metric Cards · Dashboard & Panel Surfaces",
+    "keywords": []
+  },
+  {
     "id": "component:GdsSymmetryChart",
     "title": "GdsSymmetryChart",
     "href": "/components#component-GdsSymmetryChart",
