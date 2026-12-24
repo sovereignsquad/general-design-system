@@ -670,14 +670,10 @@ export const GATE_MUTANTS = [
       {
         id: 'reachability-detects-expired-extension-point',
         claim: 'Detects an extension-point allowlist entry whose reviewBy date has passed',
-        // Anchored on the last reason fragment and reviewBy of --gds-badge-validation, the only
-        // entry naming issue 964; several entries share the 2027-02-01 date, so the date alone is
-        // not unique. issue 586 §6 retains this published BrandSemanticRole member because
-        // dropping it is breaking. When issue 964 removes or re-points the entry, retarget this
-        // mutant to another extension point.
+        // Anchored on one whole entry of a token that nothing consumes; a consumed token's entry is never read.
         file: 'scripts/token-reachability.config.mjs',
-        find: "Wire-or-deprecate decision is issue 964.',\n    reviewBy: '2027-02-01',\n  },",
-        replace: "Wire-or-deprecate decision is issue 964.',\n    reviewBy: '2020-01-01',\n  },",
+        find: "  '--gds-accent-bronze-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2027-08-01' },",
+        replace: "  '--gds-accent-bronze-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2020-01-01' },",
         once: true,
       },
     ],
