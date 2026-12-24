@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Person avatar with photo and initials fallback (#1155)
+
+- `GdsGeneratedAvatar` takes `src`: a photo cropped to the circle, with the initials mark while it is absent, loading or failed to load.
+- `size` also takes `'xs'` to `'xl'`, which follow the control-height tokens. Numbers, CSS lengths and the `'2.5em'` default are unchanged.
+
 ### Reference site content gate and generic pictograms in the proofs (#984)
 
 - `scripts/demo-content.test.mjs` counts client and sport terms in the reference site's string literals and JSX text against `DEMO_CONTENT_BUDGET` in `scripts/demo-content.config.mjs`. A count above or below its budget fails the test run. The only allowance is the sport identity table and its `GdsSportBadge` reference.

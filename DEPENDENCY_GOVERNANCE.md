@@ -108,7 +108,7 @@ Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets a
 |---|---|---|
 | `Alert` | `InlineAlert` | Live-region role and `aria-live` from `getGdsNotificationLivePolicy`. |
 | `AspectRatio` | `GdsMediaFrame` (`aspectRatio` token), `MediaWithFallback` (`ratio`) | |
-| `Avatar` | `GdsGeneratedAvatar` | Initials mark derived from `name`; it renders no photo. Exported from the root entries only (`@sovereignsquad/gds`, `@sovereignsquad/gds-core`). No photo avatar export exists. |
+| `Avatar` | `GdsGeneratedAvatar` | Photo from `src`, with an initials mark derived from `name` while there is no photo or it fails to load. Exported from the root entries only (`@sovereignsquad/gds`, `@sovereignsquad/gds-core`). |
 | `Burger` | No standalone export | `DiscoveryShell` and `DocsShell` render their own labelled navigation toggle. |
 | `Card` | `ListingCard`, `SectionPanel`, `InfoCard` (`@sovereignsquad/gds-admin`) | |
 | `ColorSchemeScript` | No GDS export | The Next.js layout in [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) imports it from `@mantine/core`. Under `strictMode` that file reports `strict.import.mantine-core` unless an exception covers it. |

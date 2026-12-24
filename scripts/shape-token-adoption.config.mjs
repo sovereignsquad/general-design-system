@@ -9,7 +9,7 @@
  * `debt` entries are ordinary hardcoding with a near `reviewBy`.
  */
 export const SHAPE_ALLOWLIST = {
-  "packages/gds-core/src/GdsGeneratedAvatar.tsx::style={{ display: 'inline-block', width: size, height: size, borderRadius: '50%', overflow: 'hidden', ...style }}": {
+  "packages/gds-core/src/GdsGeneratedAvatar.tsx::style={{ display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: '50%', overflow: 'hidden', ...style }}": {
     category: 'circle',
     reason: 'Identity avatar. 50% is a circle primitive; a radius step would turn every avatar into a rounded square under a small-radius theme — the same reasoning as the typing-indicator dot.',
     reviewBy: '2027-08-01',
