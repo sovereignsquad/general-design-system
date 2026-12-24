@@ -670,27 +670,29 @@ export function VocabularyPage() {
       </ReferenceSection>
 
       <ReferenceSection title="Canonical social auth" description="Provider-based login belongs to the shared auth surface, not to custom stacks inside each product.">
-        <AuthShell
-          title="Sign in to GDS"
-          titleOrder={2}
-          description="Canonical social-auth placement inside the shared auth shell."
-          socialAuth={(
-            <ProviderIdentityButtonGroup
-              layout="grid"
-              providers={[
-                { provider: 'google' },
-                { provider: 'apple' },
-                { provider: 'github' },
-                { provider: 'microsoft' },
-              ]}
-            />
-          )}
-          helper="You can swap in your product session wiring while preserving the shared auth presentation."
-        >
-          <SectionPanel title="Email lane" description="Products keep their backend auth implementation. GDS governs the surface contract.">
-            <BodyText>This bounded helper block replaces the old pattern of every app inventing a different social-login stack.</BodyText>
-          </SectionPanel>
-        </AuthShell>
+        <GdsExampleScope>
+          <AuthShell
+            title="Sign in to GDS"
+            titleOrder={2}
+            description="Canonical social-auth placement inside the shared auth shell."
+            socialAuth={(
+              <ProviderIdentityButtonGroup
+                layout="grid"
+                providers={[
+                  { provider: 'google' },
+                  { provider: 'apple' },
+                  { provider: 'github' },
+                  { provider: 'microsoft' },
+                ]}
+              />
+            )}
+            helper="You can swap in your product session wiring while preserving the shared auth presentation."
+          >
+            <SectionPanel title="Email lane" description="Products keep their backend auth implementation. GDS governs the surface contract.">
+              <BodyText>This bounded helper block replaces the old pattern of every app inventing a different social-login stack.</BodyText>
+            </SectionPanel>
+          </AuthShell>
+        </GdsExampleScope>
       </ReferenceSection>
 
       <ReferenceSection title="Share buttons" description="Use the canonical share-button group instead of per-product icon clusters.">
