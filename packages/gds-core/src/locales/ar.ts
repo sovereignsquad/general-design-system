@@ -197,7 +197,7 @@ export const ar = {
   'gds.asyncSurface.emptyDescription': "لا توجد بيانات متاحة لهذا السطح حتى الآن.",
   'gds.asyncSurface.errorTitle': "غير قادر على التحميل",
   'gds.asyncSurface.errorDescription': "حدث خطأ ما أثناء تحضير هذا السطح.",
-  'gds.asyncSurface.refreshingTitle': "منعش",
+  'gds.asyncSurface.refreshingTitle': "جارٍ التحديث",
   'gds.asyncSurface.refreshingDescription': "يتم الآن جلب أحدث البيانات.",
   'gds.authShell.dividerLabel': "أو الاستمرار في حسابك",
   'gds.bottomTabBar.ariaLabel': "أساسي",
@@ -514,4 +514,7 @@ export const ar = {
   'gds.themeGeometry.differs': "لا يتطابق",
   'gds.confirm.typeToConfirm': "اكتب {name} للتأكيد",
   'gds.confirm.typedMismatch': "النص غير متطابق بعد.",
+  'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
+  'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
+  'gds.pullToRefresh.failed': "تعذر التحديث",
 };

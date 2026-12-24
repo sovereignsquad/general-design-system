@@ -42,6 +42,16 @@ export const REGISTERED_NUMERIC_CLAIMS = {
 };
 
 export const REGISTERED_CLAIMS = {
+  'On a touch screen, pull the list down from its top, or pull its header. The refresh button does the same with a keyboard or a mouse. A scrolled list, a sideways swipe and the search field never start a refresh.': {
+    evidence: 'test',
+    ref: 'packages/gds-core/src/pull-to-refresh.test.tsx ("does not start from a scrolled list"; "ignores a sideways swipe"; "does not start from a text field"; "is reachable and operable by keyboard")',
+    note: 'The scrolled list, sideways movement and field exclusions are each a must-not-trigger case.',
+  },
+  'A list reloads on a pull from its header or from its top on a touch screen, and from a refresh button everywhere. Typing, form fields, dialogs, menus, the message box and sideways swipes never start it.': {
+    evidence: 'test',
+    ref: 'packages/gds-core/src/pull-to-refresh.test.tsx ("where a pull starts"; "which gestures count")',
+    note: 'Typing, each field, the form, dialog, menu, chat composer and sideways swipe have their own must-not-trigger case.',
+  },
   "A preset's declared colour proportions, the proportions measured on the rendered page, its type-scale ratio and its colour-harmony classification. Every number is read live from the theme resolvers and a generated copy of the measurement, never typed in.": {
     evidence: 'derived',
     ref: 'GdsDesignRuleProfilePanel (packages/gds-core/src/GdsDesignRuleProfilePanel.tsx) calls resolveGdsColorProportionProfile, resolveGdsTypeScaleProfile and resolveGdsColorHarmonyProfile at render and reads the measured proportions from generated-design-rule-coverage.ts, which verify:design-rule-coverage-module keeps current.',

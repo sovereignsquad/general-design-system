@@ -197,7 +197,7 @@ export const ru = {
   'gds.asyncSurface.emptyDescription': "Данных по этой поверхности пока нет.",
   'gds.asyncSurface.errorTitle': "Не удалось загрузить",
   'gds.asyncSurface.errorDescription': "Что-то пошло не так при подготовке поверхности.",
-  'gds.asyncSurface.refreshingTitle': "Освежающий",
+  'gds.asyncSurface.refreshingTitle': "Обновление",
   'gds.asyncSurface.refreshingDescription': "Последние данные извлекаются.",
   'gds.authShell.dividerLabel': "Или продолжить работу со своей учетной записью",
   'gds.bottomTabBar.ariaLabel': "Начальный",
@@ -514,4 +514,7 @@ export const ru = {
   'gds.themeGeometry.differs': "Не соответствует",
   'gds.confirm.typeToConfirm': "Введите {name} для подтверждения.",
   'gds.confirm.typedMismatch': "Текст пока не совпадает.",
+  'gds.pullToRefresh.refreshing': "Обновление…",
+  'gds.pullToRefresh.refreshed': "Содержимое обновлено",
+  'gds.pullToRefresh.failed': "Не удалось обновить",
 };
