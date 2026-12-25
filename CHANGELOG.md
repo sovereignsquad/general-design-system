@@ -6,7 +6,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### `AsyncSurface` retry button (#752)
 
-- The default retry button is 44 px high.
+- The default retry button takes the theme's medium control height.
 - When `onRetry` returns a promise, the button is disabled and shows a loader until it settles.
 - New `retryLabel` prop.
 - `TemplateStateGate` uses the same button.

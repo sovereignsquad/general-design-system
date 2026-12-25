@@ -2897,7 +2897,7 @@ describe('@sovereignsquad/gds-core', () => {
     expect(screen.getByText('Records loaded')).toBeInTheDocument();
   });
 
-  it('gives AsyncSurface a 44px themed retry button that is disabled while the retry is pending (#752)', async () => {
+  it('gives AsyncSurface a medium themed retry button that is disabled while the retry is pending (#752)', async () => {
     const user = userEvent.setup();
     let settle = () => {};
     const onRetry = vi.fn(() => new Promise<void>((resolve) => { settle = resolve; }));
