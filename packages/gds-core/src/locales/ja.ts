@@ -518,4 +518,12 @@ export const ja = {
   'gds.pullToRefresh.refreshing': "更新中…",
   'gds.pullToRefresh.refreshed': "コンテンツが更新されました",
   'gds.pullToRefresh.failed': "更新できませんでした",
+  'gds.sortable.instructions': "Space または Enter を押して項目を選択し、矢印キーを使用して移動し、Space または Enter を押してドロップするか、Escape を押してキャンセルします。",
+  'gds.sortable.reorder': "{item}を並べ替えます",
+  'gds.sortable.moveUp': "{item} を上に移動",
+  'gds.sortable.moveDown': "{item} を下に移動",
+  'gds.sortable.moved': "{item} を {position}/{total} の位置に移動しました",
+  'gds.sortable.pickedUp': "{item} を選択しました。位置 {position}/{total}",
+  'gds.sortable.over': "{item} は {position}/{total} の位置にあります",
+  'gds.sortable.cancelled': "移動をキャンセルしました。{item} は {position}/{total} の位置に戻りました",
 };

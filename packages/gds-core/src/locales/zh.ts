@@ -518,4 +518,12 @@ export const zh = {
   'gds.pullToRefresh.refreshing': "正在刷新…",
   'gds.pullToRefresh.refreshed': "内容已刷新",
   'gds.pullToRefresh.failed': "无法刷新",
+  'gds.sortable.instructions': "按空格键或 Enter 键拾取该项目，使用箭头键将其移动，按空格键或 Enter 键将其放下，或按 Esc 键取消。",
+  'gds.sortable.reorder': "重新排序{item}",
+  'gds.sortable.moveUp': "向上移动 {item}",
+  'gds.sortable.moveDown': "向下移动{item}",
+  'gds.sortable.moved': "{item}已移至第 {position} 位（共 {total} 位）",
+  'gds.sortable.pickedUp': "已拾取 {item}，位置为 {position}（共 {total}）",
+  'gds.sortable.over': "{item}位于第 {position} 位（共 {total} 位）",
+  'gds.sortable.cancelled': "已取消移动。{item}回到第 {position} 位（共 {total} 位）",
 };

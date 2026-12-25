@@ -518,4 +518,12 @@ export const de = {
   'gds.pullToRefresh.refreshing': "Wird aktualisiert…",
   'gds.pullToRefresh.refreshed': "Inhalt aktualisiert",
   'gds.pullToRefresh.failed': "Konnte nicht aktualisiert werden",
+  'gds.sortable.instructions': "Drücken Sie die Leertaste oder die Eingabetaste, um das Element aufzunehmen, verschieben Sie es mit den Pfeiltasten und drücken Sie die Leertaste oder die Eingabetaste, um es abzulegen, oder Esc, um abzubrechen.",
+  'gds.sortable.reorder': "{item} neu anordnen",
+  'gds.sortable.moveUp': "{item} nach oben verschieben",
+  'gds.sortable.moveDown': "{item} nach unten verschieben",
+  'gds.sortable.moved': "{item} wurde an Position {position} von {total} verschoben",
+  'gds.sortable.pickedUp': "{item} aufgenommen, Position {position} von {total}",
+  'gds.sortable.over': "{item} befindet sich an Position {position} von {total}",
+  'gds.sortable.cancelled': "Verschieben abgebrochen. {item} ist wieder an Position {position} von {total}",
 };

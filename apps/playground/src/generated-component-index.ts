@@ -1765,6 +1765,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsSortableList",
+    "status": "registered",
+    "home": {
+      "id": "sortable-list",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSparkline",
     "status": "registered",
     "home": {

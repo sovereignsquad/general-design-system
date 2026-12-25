@@ -518,4 +518,12 @@ export const en = {
   'gds.pullToRefresh.refreshing': "Refreshing…",
   'gds.pullToRefresh.refreshed': "Content refreshed",
   'gds.pullToRefresh.failed': "Could not refresh",
+  'gds.sortable.instructions': "Press Space or Enter to pick up the item, use the arrow keys to move it, press Space or Enter to drop it, or press Escape to cancel.",
+  'gds.sortable.reorder': "Reorder {item}",
+  'gds.sortable.moveUp': "Move {item} up",
+  'gds.sortable.moveDown': "Move {item} down",
+  'gds.sortable.moved': "{item} moved to position {position} of {total}",
+  'gds.sortable.pickedUp': "Picked up {item}, position {position} of {total}",
+  'gds.sortable.over': "{item} is at position {position} of {total}",
+  'gds.sortable.cancelled': "Reordering cancelled. {item} is back at position {position} of {total}",
 };

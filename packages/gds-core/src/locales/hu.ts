@@ -518,4 +518,12 @@ export const hu = {
   'gds.pullToRefresh.refreshing': "Frissítés…",
   'gds.pullToRefresh.refreshed': "Tartalom frissítve",
   'gds.pullToRefresh.failed': "Nem sikerült frissíteni",
+  'gds.sortable.instructions': "Nyomja meg a szóköz vagy az Enter billentyűt az elem felvételéhez, használja a nyílbillentyűket az áthelyezéshez, nyomja meg a szóközt vagy az Entert az eldobáshoz, vagy az Escape billentyűt a megszakításhoz.",
+  'gds.sortable.reorder': "{item} átrendezése",
+  'gds.sortable.moveUp': "{item} mozgatása felfelé",
+  'gds.sortable.moveDown': "{item} mozgatása lefelé",
+  'gds.sortable.moved': "{item} áthelyezve a(z) {total}/{position}. pozícióba",
+  'gds.sortable.pickedUp': "Felvétel: {item}, {total}/{position}. pozíció",
+  'gds.sortable.over': "{item} a(z) {total}/{position}. pozícióban van",
+  'gds.sortable.cancelled': "Az áthelyezés megszakítva. {item} visszakerült a(z) {total}/{position}. pozícióba",
 };

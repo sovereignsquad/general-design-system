@@ -1115,6 +1115,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsPullToRefresh',
   },
   {
+    id: 'sortable-list',
+    title: 'Sortable List',
+    docSection: 'Core Component Contracts',
+    family: 'components',
+    section: 'Controls & Inputs',
+    summary: 'An ordered list rearranged by dragging, with Move up and Move down buttons, or from the keyboard. Screen readers announce where each item lands.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsSortableList',
+  },
+  {
     id: 'notifications',
     title: 'Notifications',
     docSection: 'Feedback & Messaging',

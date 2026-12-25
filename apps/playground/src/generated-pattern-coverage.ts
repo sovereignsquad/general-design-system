@@ -128,6 +128,7 @@ export const provenPatternIds: readonly string[] = [
   "site-search",
   "small-screen-priority",
   "social-auth-buttons",
+  "sortable-list",
   "stable-shell",
   "state-blocks",
   "stats-sections",

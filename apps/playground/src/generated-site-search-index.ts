@@ -1453,6 +1453,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:sortable-list",
+    "title": "Sortable List",
+    "href": "/components#entry-sortable-list",
+    "group": "Patterns",
+    "description": "An ordered list rearranged by dragging, with Move up and Move down buttons, or from the keyboard.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -3538,6 +3548,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsSlopeChart",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSortableList",
+    "title": "GdsSortableList",
+    "href": "/components#entry-sortable-list",
+    "group": "Components",
+    "description": "Sortable List · Controls & Inputs",
     "keywords": []
   },
   {

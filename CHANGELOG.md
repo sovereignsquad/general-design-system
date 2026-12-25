@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsSortableList`: a reorderable list (#1157)
+
+- New `GdsSortableList` in `@sovereignsquad/gds-core`: drag by a handle, Move up and Move down buttons on each row, and keyboard pick-up, move, drop and cancel.
+- Moves are announced, dragging autoscrolls, and `onMove` reports `previousId`, `nextId` and the new `order`. `gdsSortableMove` builds the same report from a list of ids.
+- The `gds.sortable.*` messages are in every locale pack.
+
 ### `GdsSearchField`: a search field in the page (#1168)
 
 - New `GdsSearchField` in `@sovereignsquad/gds-core`: a combobox that lists ranked `GdsSearchItem` results below itself, with `limit` (default 8), `label`, `placeholder` and `groupOrder`.

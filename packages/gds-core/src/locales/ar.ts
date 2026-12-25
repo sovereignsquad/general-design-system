@@ -518,4 +518,12 @@ export const ar = {
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",
+  'gds.sortable.instructions': "اضغط على Space أو Enter لالتقاط العنصر، أو استخدم مفاتيح الأسهم لتحريكه، أو اضغط على Space أو Enter لإسقاطه، أو اضغط على Escape للإلغاء.",
+  'gds.sortable.reorder': "إعادة ترتيب {item}",
+  'gds.sortable.moveUp': "حرك {item} لأعلى",
+  'gds.sortable.moveDown': "حرك {item} لأسفل",
+  'gds.sortable.moved': "تم نقل {item} إلى الموضع {position} من {total}",
+  'gds.sortable.pickedUp': "تم التقاط {item}، الموضع {position} من {total}",
+  'gds.sortable.over': "{item} في الموضع {position} من {total}",
+  'gds.sortable.cancelled': "تم إلغاء النقل. عاد {item} إلى الموضع {position} من {total}",
 };

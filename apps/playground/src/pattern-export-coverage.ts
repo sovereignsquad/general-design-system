@@ -616,6 +616,8 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_PULL_THRESHOLD', status: 'support-api', registryId: 'pull-to-refresh', rationale: 'Indicator travel that arms a refresh.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_PULL_MAX', status: 'support-api', registryId: 'pull-to-refresh', rationale: 'Largest indicator travel.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'gdsPullOffset', status: 'support-api', registryId: 'pull-to-refresh', rationale: 'Finger distance to indicator travel.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsSortableList', status: 'live-proof', registryId: 'sortable-list', rationale: 'Reorderable list proven on a live agenda with drag, move buttons and keyboard pick-up.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'gdsSortableMove', status: 'support-api', registryId: 'sortable-list', rationale: 'The move report for one position change.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'InlineAlert', status: 'live-proof', registryId: 'alerts', rationale: 'Canonical inline alert primitive for local contextual messaging.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'BannerNotice', status: 'live-proof', registryId: 'notifications', rationale: 'Canonical banner-style notification surface.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'PageHeader', status: 'live-proof', registryId: 'page-headers', rationale: 'Core page-header contract for public/shared surfaces.' },

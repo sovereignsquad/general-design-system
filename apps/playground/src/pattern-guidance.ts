@@ -16,6 +16,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Let onRefresh wait for the request, so the indicator lasts as long as the request does.'],
     donts: ['Do not add your own touch handlers around the list.'],
   },
+  'sortable-list': {
+    whenToUse: 'A short list whose order the reader decides, such as a playlist, a set of priorities or the steps of a plan.',
+    whenNotToUse: 'When items move between groups, use KanbanBoard. When the order follows a value such as a date or a name, sort the data instead.',
+    states: [
+      { name: 'While dragging', description: 'A row being moved is raised, and its position is announced as it moves.' },
+      { name: 'Disabled', description: 'The list reads in order and shows no move controls.' },
+    ],
+    dos: ['Store the new sequence that onMove reports, together with the neighbouring items.'],
+    donts: ['Do not hide the move buttons: a drag alone leaves out people who cannot drag.'],
+  },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',

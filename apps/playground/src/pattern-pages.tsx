@@ -191,6 +191,7 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsPullToRefresh,
+  GdsSortableList,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -2570,6 +2571,36 @@ function SearchableSelectDemo() {
   );
 }
 
+function SortableListDemo() {
+  const [items, setItems] = useState([
+    { id: 'welcome', label: 'Welcome and introductions' },
+    { id: 'tour', label: 'Tour of the workshop' },
+    { id: 'safety', label: 'Safety briefing' },
+    { id: 'build', label: 'First practical exercise' },
+    { id: 'wrap', label: 'Questions and wrap-up' },
+  ]);
+  const [lastMove, setLastMove] = useState('');
+
+  return (
+    <SectionPanel
+      title="Sortable List"
+      description="Drag a row by its handle, press Move up or Move down, or focus a handle and press Space, the arrow keys, then Space again."
+    >
+      <GdsStack gap="sm">
+        <GdsSortableList
+          label="Workshop agenda"
+          items={items}
+          onMove={({ previousId, nextId, order }) => {
+            setLastMove(`after ${previousId ?? '—'}, before ${nextId ?? '—'}`);
+            setItems((current) => order.map((id) => current.find((item) => item.id === id)!));
+          }}
+        />
+        <MetadataText>Latest change: {lastMove || '—'}</MetadataText>
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4173,6 +4204,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SearchableSelectDemo />;
     case 'conversation-surface':
       return <ConversationSurfaceDemo />;
+    case 'sortable-list':
+      return <SortableListDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

@@ -518,4 +518,12 @@ export const ru = {
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
+  'gds.sortable.instructions': "Нажмите пробел или Enter, чтобы взять элемент, перемещайте его клавишами со стрелками, нажмите пробел или Enter, чтобы отпустить, или Escape, чтобы отменить.",
+  'gds.sortable.reorder': "Изменить порядок {item}",
+  'gds.sortable.moveUp': "Переместить {item} вверх",
+  'gds.sortable.moveDown': "Переместить {item} вниз",
+  'gds.sortable.moved': "{item}: перемещено на позицию {position} из {total}",
+  'gds.sortable.pickedUp': "Выбрано: {item}, позиция {position} из {total}",
+  'gds.sortable.over': "{item} находится на позиции {position} из {total}",
+  'gds.sortable.cancelled': "Перемещение отменено. {item}: снова позиция {position} из {total}",
 };

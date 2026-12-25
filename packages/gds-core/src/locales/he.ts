@@ -518,4 +518,12 @@ export const he = {
   'gds.pullToRefresh.refreshing': "מרענן…",
   'gds.pullToRefresh.refreshed': "תוכן רענן",
   'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
+  'gds.sortable.instructions': "הקש על רווח או אנטר כדי להרים את הפריט, השתמש במקשי החצים כדי להזיז אותו, הקש על רווח או על Enter כדי לשחרר אותו, או הקש על Escape כדי לבטל.",
+  'gds.sortable.reorder': "סדר מחדש את {item}",
+  'gds.sortable.moveUp': "הזז את {item} למעלה",
+  'gds.sortable.moveDown': "הזז את {item} למטה",
+  'gds.sortable.moved': "{item} הועבר למיקום {position} מתוך {total}",
+  'gds.sortable.pickedUp': "{item} נבחר, מיקום {position} מתוך {total}",
+  'gds.sortable.over': "{item} נמצא במיקום {position} מתוך {total}",
+  'gds.sortable.cancelled': "ההזזה בוטלה. {item} חזר למיקום {position} מתוך {total}",
 };

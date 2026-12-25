@@ -518,4 +518,12 @@ export const ko = {
   'gds.pullToRefresh.refreshing': "새로 고치는 중…",
   'gds.pullToRefresh.refreshed': "콘텐츠가 새로 고쳐졌습니다.",
   'gds.pullToRefresh.failed': "새로고침할 수 없습니다.",
+  'gds.sortable.instructions': "항목을 선택하려면 Space 또는 Enter를 누르고, 항목을 이동하려면 화살표 키를 사용하고, 항목을 놓려면 Space 또는 Enter를 누르고, 취소하려면 Esc를 누르세요.",
+  'gds.sortable.reorder': "{item} 재정렬",
+  'gds.sortable.moveUp': "{item}을(를) 위로 이동",
+  'gds.sortable.moveDown': "{item}을(를) 아래로 이동",
+  'gds.sortable.moved': "{item}이(가) {total} 중 {position} 위치로 이동했습니다.",
+  'gds.sortable.pickedUp': "{total} 중 {position} 위치에서 {item}을(를) 선택했습니다.",
+  'gds.sortable.over': "{item}은(는) {total}의 {position} 위치에 있습니다.",
+  'gds.sortable.cancelled': "이동이 취소되었습니다. {item}이(가) {total}개 중 {position}번째 위치로 돌아왔습니다.",
 };
