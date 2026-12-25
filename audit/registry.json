@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "3a549ac31dd44df16d16b2321667507721d15902",
+  "commit": "06c737b7393782e786562b47622d949d71c8145e",
   "counts": {
     "token-published": 574,
     "token-declared": 487,
@@ -13227,7 +13227,7 @@
       "name": "--gds-badge-soft-warning",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 3355
+        "line": 3373
       }
     },
     {
@@ -13236,7 +13236,7 @@
       "name": "--gds-badge-soft-warning-fg",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 3356
+        "line": 3374
       }
     },
     {
@@ -13245,7 +13245,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5083
+        "line": 5101
       }
     },
     {
@@ -13254,7 +13254,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5084
+        "line": 5102
       }
     },
     {
@@ -13263,7 +13263,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5092
+        "line": 5110
       }
     },
     {
