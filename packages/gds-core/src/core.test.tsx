@@ -2909,6 +2909,24 @@ describe('@sovereignsquad/gds-core', () => {
     expect(screen.getByText('Records loaded')).toBeInTheDocument();
   });
 
+  it('gives AsyncSurface a medium themed retry button that is disabled while the retry is pending (#752)', async () => {
+    const user = userEvent.setup();
+    let settle = () => {};
+    const onRetry = vi.fn(() => new Promise<void>((resolve) => { settle = resolve; }));
+    renderWithGds(<AsyncSurface state="error" onRetry={onRetry} retryLabel="Load again" />);
+    const button = screen.getByRole('button', { name: 'Load again' });
+    expect(button).toHaveClass('mantine-Button-root');
+    expect(button).toHaveAttribute('data-size', 'md');
+
+    await user.click(button);
+    expect(button).toBeDisabled();
+    await user.click(button);
+    expect(onRetry).toHaveBeenCalledTimes(1);
+
+    await act(async () => { settle(); });
+    expect(button).toBeEnabled();
+  });
+
   it('resolves surface presentation styles for inline, centered, and fill modes', () => {
     // Every mode is a flex column with a governed gap (issue: deep-audit UX pass) -- a body
     // with no gap and multiple stacked children rendered every one flush against the next,

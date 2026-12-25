@@ -154,8 +154,6 @@ export function TemplateStateGate({
 }) {
   const { t } = useGdsTranslation();
   const retryLabel = retryLabelProp ?? t('gds.gdsPageTemplates.retryLabel', "Retry");
-
-  const retryAction = onRetry ? <Button variant="light" onClick={onRetry}>{retryLabel}</Button> : undefined;
   return (
     <AsyncSurface
       state={stateToAsyncState(state)}
@@ -168,7 +166,8 @@ export function TemplateStateGate({
       errorDescription={stateDescription(state === 'permission-denied' || state === 'not-found' ? state : 'error', t)}
       refreshingTitle={stateTitle('retrying', t)}
       refreshingDescription={stateDescription('retrying', t)}
-      retryAction={retryAction}
+      onRetry={onRetry}
+      retryLabel={retryLabel}
       compact={false}
       titleOrder={2}
     />
