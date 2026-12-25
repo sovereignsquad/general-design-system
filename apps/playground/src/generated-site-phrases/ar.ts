@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "عقد سطحي قابل للبحث والتصفية.",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "تأطير القسم الأساسي للمستندات/الصفحات المرجعية الرسمية مع عنوان وملخص وإيقاع عمل محدد.",
   "Canonical sidebar-first shell for authenticated apps.": "الشريط الجانبي الكنسي هو أول غلاف للتطبيقات التي تمت مصادقتها.",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "الغلاف الأول للشريط الجانبي الأساسي مع الرأس والشريط الجانبي والمنطقة الرئيسية وانهيار الهاتف المحمول وسلوك التنقل الثابت.",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "الغلاف الأول للشريط الجانبي الأساسي مع الرأس والشريط الجانبي والمنطقة الرئيسية وانهيار الهاتف المحمول وسلوك التنقل الثابت. اضغط على Tab في الصفحة التي تم تحميلها حديثًا للوصول إلى رابط التخطي الذي ينقل التركيز إلى المحتوى الرئيسي.",
   "Canonical social auth": "المصادقة الاجتماعية الكنسي",
   "Canonical social-auth placement inside the shared auth shell.": "وضع المصادقة الاجتماعية الأساسية داخل غلاف المصادقة المشترك.",
   "Canonical stepper-like flow shell for staged experiences.": "غلاف تدفق يشبه السائر الكنسي للتجارب المرحلية.",

@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "정식 검색 및 필터링 가능한 표면 계약입니다.",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "제목, 요약 및 동작 리듬이 관리되는 공식 문서/참조 페이지의 표준 섹션 프레이밍입니다.",
   "Canonical sidebar-first shell for authenticated apps.": "인증된 앱을 위한 정식 사이드바 우선 셸입니다.",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "헤더, 사이드바, 기본 영역, 모바일 축소 및 고정 탐색 동작이 포함된 정식 사이드바 우선 셸입니다.",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "헤더, 사이드바, 기본 영역, 모바일 축소 및 고정 탐색 동작이 포함된 정식 사이드바 우선 셸입니다. 새로 로드된 페이지에서 Tab 키를 누르면 초점을 기본 콘텐츠로 이동하는 건너뛰기 링크로 이동합니다.",
   "Canonical social auth": "정식 소셜 인증",
   "Canonical social-auth placement inside the shared auth shell.": "공유 인증 셸 내부의 정식 소셜 인증 배치입니다.",
   "Canonical stepper-like flow shell for staged experiences.": "단계적 경험을 위한 정식 스테퍼형 흐름 셸입니다.",

@@ -32,6 +32,8 @@ export interface ReferenceSiteShellProps {
   onLocaleChange: (locale: string) => void;
   /** Localization status notice; strings render inside an amber `AccentPanel`. */
   localizationNotice?: ReactNode;
+  /** Renders the "Skip to main content" link; defaults to `true`. */
+  skipLink?: boolean;
   /** Main content area. */
   children: ReactNode;
 }
@@ -50,12 +52,14 @@ export function ReferenceSiteShell({
   localeOptions,
   onLocaleChange,
   localizationNotice,
+  skipLink,
   children,
 }: ReferenceSiteShellProps) {
   const activeLocale = localeOptions.find((option) => option.id === locale) ?? localeOptions[0];
 
   return (
     <AppShell
+      skipLink={skipLink}
       logoText={logoText}
       primaryNavigation={primaryNavigation}
       secondaryNavigation={secondaryNavigation}

@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
 import { useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
+import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
@@ -65,6 +66,11 @@ export interface PublicShellProps {
   mobileNavigationMode?: PublicShellMobileNavigationMode;
   /** Options applied when `mobileNavigationMode` is `bottom-tab`. */
   bottomTab?: PublicShellBottomTabOptions;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
   classNames?: PublicShellClassNames;
 }
 
@@ -148,7 +154,9 @@ export function PublicShell({
   mobileNavigationMode: mobileNavigationModeProp,
   bottomTab,
   classNames,
+  skipLink,
 }: PublicShellProps) {
+  const landmark = useGdsShellLandmark({ skipLink });
   const structure = useGdsLayoutStructure();
   const headerVariant = headerVariantProp ?? (structure.headerStyle === 'compact' ? 'compact' : 'default');
   const mobileNavigationMode = mobileNavigationModeProp ?? (
@@ -167,13 +175,14 @@ export function PublicShell({
     Boolean(mobileNavigation) && mobileNavigationMode !== 'sheet' && mobileNavigationMode !== 'bottom-tab';
   const usesSheetMobileNavigation = Boolean(mobileNavigation) && mobileNavigationMode === 'sheet';
 
-  return (
+  return landmark.scope(
     <AppShell
       className={classNames?.root}
       header={{ height: headerHeight }}
       footer={usesSheetMobileNavigation ? { height: 'var(--gds-layout-footer-height, 68px)' } : undefined}
       padding={0}
     >
+      {landmark.skipLink}
       <AppShell.Header withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
         <Container size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
           <Group
@@ -212,7 +221,7 @@ export function PublicShell({
         </AppShell.Footer>
       ) : null}
 
-      <AppShell.Main>
+      <AppShell.Main {...landmark.mainProps}>
         <Container
           size={containerSize}
           py={mainPadding}

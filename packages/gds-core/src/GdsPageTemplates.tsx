@@ -59,8 +59,9 @@ export interface GdsPageTemplateBaseProps {
   /** Optional content rendered in a bordered card between the header and the body. */
   metadata?: ReactNode;
   /**
-   * `main` (default) renders the template as the page's `<main>` landmark. `none` renders a
-   * plain container, for a template embedded in a page that already has a `<main>`.
+   * `main` renders the template as the page's `<main>` landmark; `none` renders a plain container,
+   * for a template embedded in a page that already has a `<main>`. Defaults to `none` inside a GDS
+   * shell, which provides the landmark, and to `main` elsewhere.
    */
   landmark?: 'main' | 'none';
 }

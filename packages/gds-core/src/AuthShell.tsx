@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Alert, Badge, Box, Card, Container, Divider, Group, Stack, Text } from '@mantine/core';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -55,6 +56,11 @@ export interface AuthShellProps {
   dividerLabel?: ReactNode;
   /** The form (or other primary content) rendered inside the card. */
   children: ReactNode;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
 }
 
 /**
@@ -135,13 +141,16 @@ export function AuthShell({
   socialAuth,
   dividerLabel: dividerLabelProp,
   children,
+  skipLink,
 }: AuthShellProps) {
+  const landmark = useGdsShellLandmark({ skipLink });
   const { t } = useGdsTranslation();
   const dividerLabel = dividerLabelProp ?? t('gds.authShell.dividerLabel', "Or continue with your account");
 
-  return (
+  return landmark.scope(
     <Box py={{ base: 'section-gap-xloose', md: 'section-gap-2xloose' }}>
-      <Container size="var(--gds-layout-form-max-width, 540px)">
+      {landmark.skipLink}
+      <Container {...landmark.mainProps} size="var(--gds-layout-form-max-width, 540px)">
         <Stack gap="stack-gap-xloose">
           {brand || headerActions ? (
             <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">

@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "Kanonikus kereshető és szűrhető felületi szerződés.",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "Kanonikus szakaszkeretezés hivatalos dokumentumokhoz/referenciaoldalakhoz szabályozott címmel, összefoglalóval és cselekvési ritmussal.",
   "Canonical sidebar-first shell for authenticated apps.": "Kanonikus oldalsáv-első shell hitelesített alkalmazásokhoz.",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "Kanonikus oldalsáv-első shell fejléccel, oldalsávval, fő régióval, mobil összecsukással és ragadós navigációs viselkedéssel.",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "Kanonikus oldalsáv-első shell fejléccel, oldalsávval, fő régióval, mobil összecsukással és ragadós navigációs viselkedéssel. Nyomja meg a Tab gombot egy frissen betöltött oldalon, hogy elérje a kihagyó hivatkozást, amely a fő tartalomra helyezi a fókuszt.",
   "Canonical social auth": "Kanonikus társadalmi hitelesség",
   "Canonical social-auth placement inside the shared auth shell.": "Kanonikus közösségi hitelesítési elhelyezés a megosztott hitelesítési shellben.",
   "Canonical stepper-like flow shell for staged experiences.": "Kanonikus léptetőszerű flow shell a színpadi élményekhez.",

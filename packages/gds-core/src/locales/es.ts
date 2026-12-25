@@ -216,6 +216,7 @@ export const es = {
   'gds.chatSurface.sendLabel': "Enviar",
   'gds.discoveryShell.mobileNavigationLabel': "Alternar navegación",
   'gds.discoveryShell.desktopNavigationLabel': "Alternar barra lateral",
+  'gds.shell.skipToContent': "Saltar al contenido principal",
   'gds.navigation.openMobile': "Navegación de documentos abiertos",
   'gds.editorialCard.ctaLabel': "Explorar",
   'gds.featureBand.emptyTitle': "No hay detalles de respaldo disponibles",

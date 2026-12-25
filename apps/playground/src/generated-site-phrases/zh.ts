@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "规范的可搜索和可过滤的表面契约。",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "官方文档/参考页的规范部分框架，具有受控的标题、摘要和操作节奏。",
   "Canonical sidebar-first shell for authenticated apps.": "用于经过身份验证的应用程序的规范侧边栏优先 shell。",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "规范的侧边栏优先外壳，具有标题、侧边栏、主要区域、移动折叠和粘性导航行为。",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "规范的侧边栏优先外壳，具有标题、侧边栏、主要区域、移动折叠和粘性导航行为。在新加载的页面上按 Tab 键可到达将焦点移至主要内容的跳过链接。",
   "Canonical social auth": "规范社会认证",
   "Canonical social-auth placement inside the shared auth shell.": "共享身份验证外壳内的规范社交身份验证放置。",
   "Canonical stepper-like flow shell for staged experiences.": "用于舞台体验的规范步进式流程外壳。",

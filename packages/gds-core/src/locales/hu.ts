@@ -216,6 +216,7 @@ export const hu = {
   'gds.chatSurface.sendLabel': "Elküld",
   'gds.discoveryShell.mobileNavigationLabel': "Kapcsolja be a navigációt",
   'gds.discoveryShell.desktopNavigationLabel': "Oldalsáv váltása",
+  'gds.shell.skipToContent': "Ugrás a fő tartalomra",
   'gds.navigation.openMobile': "Nyissa meg a dokumentumok navigációját",
   'gds.editorialCard.ctaLabel': "Fedezze fel",
   'gds.featureBand.emptyTitle': "Nem állnak rendelkezésre alátámasztó részletek",

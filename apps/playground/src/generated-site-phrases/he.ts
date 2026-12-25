@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "חוזה משטח קנוני הניתן לחיפוש וניתן לסינון.",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "מסגור קטעים קנוניים עבור מסמכים/דפי עיון רשמיים עם כותרת, תקציר וקצב פעולה מוסדרים.",
   "Canonical sidebar-first shell for authenticated apps.": "סרגל צד קנוני - מעטפת ראשונה עבור אפליקציות מאומתות.",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "סרגל צד קנוני - מעטפת ראשונה עם כותרת עליונה, סרגל צד, אזור ראשי, כיווץ נייד והתנהגות ניווט דביקה.",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "סרגל צד קנוני - מעטפת ראשונה עם כותרת עליונה, סרגל צד, אזור ראשי, כיווץ נייד והתנהגות ניווט דביקה. לחץ על Tab בדף שנטען טרי כדי להגיע לקישור הדילוג שמעביר את המיקוד לתוכן הראשי.",
   "Canonical social auth": "אישור חברתי קנוני",
   "Canonical social-auth placement inside the shared auth shell.": "מיקום אישור חברתי קנוני בתוך מעטפת האישור המשותפת.",
   "Canonical stepper-like flow shell for staged experiences.": "מעטפת זרימה דמוית סטפר קנונית לחוויות מבוימות.",

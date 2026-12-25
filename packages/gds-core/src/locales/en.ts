@@ -216,6 +216,7 @@ export const en = {
   'gds.chatSurface.sendLabel': "Send",
   'gds.discoveryShell.mobileNavigationLabel': "Toggle navigation",
   'gds.discoveryShell.desktopNavigationLabel': "Toggle sidebar",
+  'gds.shell.skipToContent': "Skip to main content",
   'gds.navigation.openMobile': "Open docs navigation",
   'gds.editorialCard.ctaLabel': "Explore",
   'gds.featureBand.emptyTitle': "No supporting details available",

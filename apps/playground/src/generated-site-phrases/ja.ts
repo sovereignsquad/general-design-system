@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "正規の検索可能およびフィルタリング可能なサーフェス コントラクト。",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "公式ドキュメント/リファレンス ページの正規セクションの構成。タイトル、概要、アクションのリズムが管理されています。",
   "Canonical sidebar-first shell for authenticated apps.": "認証済みアプリ用の正規のサイドバーファーストシェル。",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "ヘッダー、サイドバー、メイン領域、モバイル折りたたみ、およびスティッキー ナビゲーション動作を備えた正規のサイドバー優先シェル。",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "ヘッダー、サイドバー、メイン領域、モバイルの折りたたみ、およびスティッキー ナビゲーション動作を備えた正規のサイドバー優先シェル。新しく読み込まれたページで Tab キーを押すと、メイン コンテンツにフォーカスを移動するスキップ リンクにアクセスできます。",
   "Canonical social auth": "正規のソーシャル認証",
   "Canonical social-auth placement inside the shared auth shell.": "共有認証シェル内の正規のソーシャル認証の配置。",
   "Canonical stepper-like flow shell for staged experiences.": "段階的なエクスペリエンスのための標準的なステッパーのようなフロー シェル。",
