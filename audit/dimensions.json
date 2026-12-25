@@ -336,7 +336,7 @@
     "mantineVarsGdsDeclares": 9,
     "mantineVarsGdsConsumes": 89,
     "mantineVarsGdsConsumesButNeverDeclares": 82,
-    "mantineComponentsWithGdsDefaults": 36,
+    "mantineComponentsWithGdsDefaults": 37,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -353,6 +353,7 @@
       "ButtonGroup",
       "Card",
       "Paper",
+      "Fieldset",
       "Alert",
       "Code",
       "Input",

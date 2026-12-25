@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `useGdsBreakpoint` and `Fieldset` (#1202)
+
+- New `useGdsBreakpoint(alias)` in `@sovereignsquad/gds-core`: whether the viewport reaches `theme.breakpoints[alias]`. It returns `false` on the server and on the first client render.
+- `Fieldset` and `FieldsetProps` join the sanctioned Mantine passthroughs. `gdsTheme` gives it the `panel` corner role.
+
 ### `GdsSearchField`: a search field in the page (#1168)
 
 - New `GdsSearchField` in `@sovereignsquad/gds-core`: a combobox that lists ranked `GdsSearchItem` results below itself, with `limit` (default 8), `label`, `placeholder` and `groupOrder`.

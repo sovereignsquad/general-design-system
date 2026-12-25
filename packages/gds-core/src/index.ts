@@ -39,6 +39,7 @@ export * from './GdsGeneratedHero';
 export * from './GdsRemovableTag';
 export * from './GdsSavedIndicator';
 export * from './GdsPullToRefresh.client';
+export * from './useGdsBreakpoint.client';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';
