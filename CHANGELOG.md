@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Multi-line button labels (#864)
+
+- `SemanticButton` takes `wrap`; a plain `Button` takes the `data-gds-button-wrap` attribute. The label wraps and the button grows, never below its size or the medium control step (needs `@sovereignsquad/gds-theme/styles.css`).
+- `GdsCompareButton` uses the same rule instead of its own inline height and label style.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

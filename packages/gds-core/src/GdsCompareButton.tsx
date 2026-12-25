@@ -62,19 +62,17 @@ export function GdsCompareButton({
       aria-pressed={added}
       disabled={disabled}
       data-gds-compare-button={added ? 'added' : 'off'}
+      data-gds-button-wrap=""
       leftSection={<GdsIcon icon={added ? 'Success' : 'Compare'} size="xs" decorative />}
       onClick={() => {
         if (disabled) return;
         onAddedChange?.(!added);
       }}
       style={{
-        height: 'auto',
-        minHeight: 'var(--gds-control-height-md)',
         borderWidth: 1,
         borderStyle: 'solid',
         ...(added ? addedStyle : offStyle),
       }}
-      styles={{ label: { whiteSpace: 'normal', overflow: 'visible' } }}
     >
       {added ? resolvedAddedLabel : resolvedAddLabel}
     </Button>

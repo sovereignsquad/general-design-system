@@ -59,9 +59,12 @@ describe('GdsCompareButton (issue 713)', () => {
     expect(button).toBeInTheDocument();
   });
 
-  it('takes its minimum height from the control scale, never a literal', () => {
+  it('wraps through the shared rule, with no private height or label style', () => {
     renderWithGds(<GdsCompareButton added={false} />);
     const button = screen.getByRole('button');
-    expect(button.style.minHeight).toBe('var(--gds-control-height-md)');
+    expect(button).toHaveAttribute('data-gds-button-wrap');
+    expect(button.style.height).toBe('');
+    expect(button.style.minHeight).toBe('');
+    expect(button.querySelector<HTMLElement>('.mantine-Button-label')!.getAttribute('style')).toBeNull();
   });
 });

@@ -2863,3 +2863,39 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
 }
+
+/*
+ * Multi-line button labels (`data-gds-button-wrap`, or `wrap` on SemanticButton). The button
+ * grows with its label and is never shorter than its size or the medium control step.
+ */
+[data-gds-button-wrap].mantine-Button-root {
+  height: auto;
+  max-width: 100%;
+  min-height: max(var(--button-height, 0px), var(--gds-control-height-md, 2.75rem));
+  padding-block: var(--mantine-spacing-xs);
+}
+
+[data-gds-button-wrap] .mantine-Button-inner,
+[data-gds-button-wrap] .mantine-Button-label {
+  min-width: 0;
+}
+
+[data-gds-button-wrap] .mantine-Button-label {
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: var(--gds-line-height-md, var(--mantine-line-height));
+  text-align: center;
+}
+
+/* Text follows the button's `justify`; React writes the variable with or without a space. */
+[data-gds-button-wrap][style*='--button-justify:flex-start'] .mantine-Button-label,
+[data-gds-button-wrap][style*='--button-justify: flex-start'] .mantine-Button-label {
+  text-align: start;
+}
+
+[data-gds-button-wrap][style*='--button-justify:flex-end'] .mantine-Button-label,
+[data-gds-button-wrap][style*='--button-justify: flex-end'] .mantine-Button-label {
+  text-align: end;
+}
