@@ -562,9 +562,9 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'public',
     section: 'Public Shells & Docs',
-    summary: 'Header search for a docs or product site: a button (and Ctrl+K) opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results.',
+    summary: 'On a docs or product site, a button at the top of the page, or Ctrl+K, opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results. A search box placed in the page shows the same ranked results below the box.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsSiteSearch, GdsSearchButton',
+    sourceComponent: 'GdsSiteSearch, GdsSearchButton, GdsSearchField',
   },
   {
     id: 'reference-section',
