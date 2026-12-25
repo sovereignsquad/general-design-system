@@ -201,6 +201,9 @@ export function DiscoveryShell({
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
+  const footerHeight = bottomBar
+    ? 'calc(var(--gds-layout-bottom-bar-height, 64px) + env(safe-area-inset-bottom, 0px))'
+    : 'var(--gds-layout-footer-height, 68px)';
 
   // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
   useEffect(() => {
@@ -212,6 +215,18 @@ export function DiscoveryShell({
       else rootStyle.removeProperty('scroll-padding-top');
     };
   }, [scrollOffset]);
+
+  // Focused controls and fragment targets stop above the fixed bottom bar or footer (WCAG 2.4.11).
+  useEffect(() => {
+    if (!footerAtThisWidth) return undefined;
+    const rootStyle = document.documentElement.style;
+    const previous = rootStyle.getPropertyValue('scroll-padding-bottom');
+    rootStyle.setProperty('scroll-padding-bottom', `calc(${footerHeight} + var(--gds-space-xs, 0.5rem))`);
+    return () => {
+      if (previous) rootStyle.setProperty('scroll-padding-bottom', previous);
+      else rootStyle.removeProperty('scroll-padding-bottom');
+    };
+  }, [footerAtThisWidth, footerHeight]);
 
   // Escape closes the open mobile navigation and returns focus to its toggle.
   useEffect(() => {
@@ -244,13 +259,7 @@ export function DiscoveryShell({
   return (
     <MantineAppShell
       header={{ height: headerHeight }}
-      footer={footerAtThisWidth
-        ? {
-            height: bottomBar
-              ? 'calc(var(--gds-layout-bottom-bar-height, 64px) + env(safe-area-inset-bottom, 0px))'
-              : 'var(--gds-layout-footer-height, 68px)',
-          }
-        : undefined}
+      footer={footerAtThisWidth ? { height: footerHeight } : undefined}
       navbar={atEnd || atTop || bottomBar ? undefined : navigationConfig}
       aside={atEnd && !atTop && !bottomBar ? navigationConfig : undefined}
       padding={shellPadding}
