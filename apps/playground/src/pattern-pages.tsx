@@ -191,6 +191,7 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsPullToRefresh,
+  GdsTabNav,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -2570,6 +2571,29 @@ function SearchableSelectDemo() {
   );
 }
 
+function TabNavDemo() {
+  const [current, setCurrent] = useState('#venue');
+  const items = [
+    { href: '#venue', label: 'Venue' },
+    { href: '#timetable', label: 'Timetable' },
+    { href: '#bookings', label: 'Bookings' },
+    { href: '#reviews', label: 'Reviews' },
+  ];
+
+  return (
+    <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
+      <div onClick={(event) => {
+        const link = (event.target as Element).closest('a');
+        if (!link) return;
+        event.preventDefault();
+        setCurrent(link.getAttribute('href') ?? current);
+      }}>
+        <GdsTabNav ariaLabel="Venue pages" activeHref={current} items={items} />
+      </div>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4173,6 +4197,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SearchableSelectDemo />;
     case 'conversation-surface':
       return <ConversationSurfaceDemo />;
+    case 'tab-nav':
+      return <TabNavDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

@@ -136,6 +136,7 @@ export * from './NavPresentation.client';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './GdsBreadcrumbs';
+export * from './GdsTabNav';
 export * from './PageHeader';
 export * from './DocsCodeBlock';
 export * from './DocsCodeDisclosure';

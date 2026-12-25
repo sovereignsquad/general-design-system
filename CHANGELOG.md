@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsTabNav`: route tabs (#896)
+
+- New `GdsTabNav` in every `@sovereignsquad/gds-core` entry: a named `<nav>` of links, `aria-current="page"` on the one whose `href` equals `activeHref`, `linkComponent` for router links, and `overflow` `scroll` or `wrap`.
+- `@sovereignsquad/gds-theme/styles.css` gives `[data-gds-tab-nav-link]` the default tab look, the focus ring, the preset text colour and forced-colours treatment.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

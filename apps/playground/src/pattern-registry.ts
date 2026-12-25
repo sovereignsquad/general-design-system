@@ -1105,6 +1105,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     summary: 'Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.',
   },
   {
+    id: 'tab-nav',
+    title: 'Route Tabs',
+    docSection: 'Application Shell and Navigation',
+    family: 'components',
+    section: 'Navigation',
+    summary: 'Tabs that are links. Each one opens its own page, and the current page is marked for sight and for screen readers.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsTabNav',
+  },
+  {
     id: 'pull-to-refresh',
     title: 'Pull to Refresh',
     docSection: 'Feedback & Messaging',

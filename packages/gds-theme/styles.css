@@ -1283,7 +1283,9 @@ textarea:focus-visible,
 .mantine-NavLink-root:focus,
 .mantine-NavLink-root:focus-visible,
 .mantine-Tabs-tab:focus,
-.mantine-Tabs-tab:focus-visible {
+.mantine-Tabs-tab:focus-visible,
+[data-gds-tab-nav-link]:focus,
+[data-gds-tab-nav-link]:focus-visible {
   outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color) !important;
   outline-offset: var(--gds-focus-ring-offset) !important;
 }
@@ -1343,6 +1345,7 @@ html[data-gds-theme-preset] .mantine-Table-td:where(:not([data-gds-fixed-tone]))
 html[data-gds-theme-preset] .mantine-Table-th:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Menu-item:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Tabs-tab:where(:not([data-gds-fixed-tone])),
+html[data-gds-theme-preset] [data-gds-tab-nav-link]:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Checkbox-label:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Radio-label:where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] .mantine-Switch-label:where(:not([data-gds-fixed-tone])) {
@@ -1848,7 +1851,9 @@ html[data-gds-theme-preset] [data-gds-local-contrast] .mantine-Badge-root:where(
   .mantine-NavLink-root:focus,
   .mantine-NavLink-root:focus-visible,
   .mantine-Tabs-tab:focus,
-  .mantine-Tabs-tab:focus-visible {
+  .mantine-Tabs-tab:focus-visible,
+  [data-gds-tab-nav-link]:focus,
+  [data-gds-tab-nav-link]:focus-visible {
     outline-color: Highlight !important;
     outline-style: solid !important;
     outline-width: var(--gds-focus-ring-width) !important;
@@ -2862,4 +2867,75 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
    .gds-paper/.gds-card rule, including the !important ones, so the tint is never dropped. */
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
+}
+
+/*
+ * GdsTabNav: route links drawn like the default Tabs list. The list padding keeps the focus
+ * ring inside the scrolling box.
+ */
+[data-gds-tab-nav] > ul {
+  display: flex;
+  margin: 0;
+  padding: calc(var(--gds-focus-ring-width) + var(--gds-focus-ring-offset));
+  list-style: none;
+  border-bottom: 0.125rem solid var(--mantine-color-default-border);
+}
+
+[data-gds-tab-nav='scroll'] > ul {
+  overflow-x: auto;
+}
+
+[data-gds-tab-nav='wrap'] > ul {
+  flex-wrap: wrap;
+}
+
+[data-gds-tab-nav] li {
+  flex: none;
+  max-width: 100%;
+}
+
+[data-gds-tab-nav='scroll'] li {
+  max-width: none;
+}
+
+[data-gds-tab-nav-link] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--gds-control-height-md, 2.75rem);
+  min-width: var(--gds-control-height-md, 2.75rem);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  font-size: var(--mantine-font-size-sm);
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0.125rem solid transparent;
+}
+
+[data-gds-tab-nav='scroll'] [data-gds-tab-nav-link] {
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  [data-gds-tab-nav-link]:hover {
+    background: var(--mantine-color-default-hover);
+    border-bottom-color: var(--mantine-color-default-border);
+  }
+}
+
+[data-gds-tab-nav-link][data-active] {
+  border-bottom-color: var(--mantine-primary-color-filled);
+  font-weight: 600;
+}
+
+/* Forced colours paints a transparent border, which would underline every tab. */
+@media (forced-colors: active) {
+  [data-gds-tab-nav-link] {
+    color: LinkText;
+    border-bottom-color: Canvas;
+  }
+
+  [data-gds-tab-nav-link][data-active] {
+    color: CanvasText;
+    border-bottom-color: Highlight;
+  }
 }

@@ -110,6 +110,12 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
 | Column count / title | `totalCount` badge and a `ReactNode` `title` (set `ariaLabel` when the title is not plain text so move-menu targets keep a meaningful accessible name). | GDS + consumer (`ariaLabel` value) |
 
+### GdsTabNav (`@sovereignsquad/gds-core`)
+
+- A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.
+- These are links, not a `tablist`: Tab moves between them, Enter follows, and there are no arrow-key handlers, because no panel on the page changes.
+- Give each navigation landmark on the page its own `ariaLabel`.
+
 ### FormField (`@sovereignsquad/gds-core`)
 
 | Interaction | Keys / behavior | Provided by |
