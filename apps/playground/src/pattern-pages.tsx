@@ -3337,25 +3337,32 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'public-shells':
       return (
-        <BoundedPreviewSurface minHeight="30rem">
-          <PublicShell
-            brand={<InlineEmphasis>General Design System</InlineEmphasis>}
-            navItems={[
-              { id: 'overview', label: 'Overview', href: '/general-design-system/patterns' },
-              { id: 'docs', label: 'Docs', href: '/general-design-system/themes' },
-            ]}
-            activeNavId="overview"
-            actions={<Button variant="default" size="compact-sm" type="button">Sign in</Button>}
-            mobileNavigationMode="inline-collapse"
-            mobileNavigation={<GdsInlineLink href="/general-design-system/patterns">Patterns</GdsInlineLink>}
-            footer={<PublicBrandFooter brandTitle="GDS" description="Canonical public shell." />}
-            maxContentWidth="lg"
-          >
-            <SectionPanel title="Public content area" description="Bounded public shell for docs and marketing pages.">
-              <BodyText>Public chrome should not be re-implemented locally.</BodyText>
-            </SectionPanel>
-          </PublicShell>
-        </BoundedPreviewSurface>
+        <GdsStack gap="md">
+          <GdsViewportFrame width="medium" height="24rem" label="Content centred between the header and the bottom">
+            <PublicShell brand={<InlineEmphasis>Centred page</InlineEmphasis>} contentVerticalAlign="center" contentFill="container" footer="Footer at the bottom">
+              <SectionPanel title="Request received" description="A short page sits in the middle of the screen." />
+            </PublicShell>
+          </GdsViewportFrame>
+          <BoundedPreviewSurface minHeight="30rem">
+            <PublicShell
+              brand={<InlineEmphasis>General Design System</InlineEmphasis>}
+              navItems={[
+                { id: 'overview', label: 'Overview', href: '/general-design-system/patterns' },
+                { id: 'docs', label: 'Docs', href: '/general-design-system/themes' },
+              ]}
+              activeNavId="overview"
+              actions={<Button variant="default" size="compact-sm" type="button">Sign in</Button>}
+              mobileNavigationMode="inline-collapse"
+              mobileNavigation={<GdsInlineLink href="/general-design-system/patterns">Patterns</GdsInlineLink>}
+              footer={<PublicBrandFooter brandTitle="GDS" description="Canonical public shell." />}
+              maxContentWidth="lg"
+            >
+              <SectionPanel title="Public content area" description="Bounded public shell for docs and marketing pages.">
+                <BodyText>Public chrome should not be re-implemented locally.</BodyText>
+              </SectionPanel>
+            </PublicShell>
+          </BoundedPreviewSurface>
+        </GdsStack>
       );
     case 'public-nav':
       return <PublicNav activeId="patterns" items={[{ id: 'overview', label: 'Overview', href: '/general-design-system/' }, { id: 'install', label: 'Install', href: '/general-design-system/install' }]} />;

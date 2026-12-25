@@ -14,6 +14,9 @@ export type PublicShellHeaderVariant = 'default' | 'branded-quiet' | 'compact';
 /** How mobile navigation is presented: bottom sheet, inline collapse, drawer, or bottom tab bar. */
 export type PublicShellMobileNavigationMode = 'sheet' | 'inline-collapse' | 'drawer' | 'bottom-tab';
 
+/** Vertical placement of the content of a {@link PublicShell}. */
+export type PublicShellContentAlign = 'start' | 'center';
+
 /** Options for the `bottom-tab` mobile navigation mode. */
 export interface PublicShellBottomTabOptions {
   /** Item id rendered as a raised center action (e.g. an assistant entry). */
@@ -49,6 +52,16 @@ export interface PublicShellProps {
   children: ReactNode;
   headerBordered?: boolean;
   compact?: boolean;
+  /**
+   * `center` fills the area below the header and centres the content vertically in it, with the
+   * `footer` at the bottom. Content taller than the area scrolls normally. Defaults to `start`.
+   */
+  contentVerticalAlign?: PublicShellContentAlign;
+  /**
+   * What `contentVerticalAlign="center"` fills: the viewport (default), or `container`, a parent
+   * of definite height such as `GdsViewportFrame`.
+   */
+  contentFill?: 'viewport' | 'container';
   /**
    * Max content width: a Mantine container size or an explicit pixel width. Defaults to the
    * active theme's content width, or `lg` (`md` when `compact`) when the theme leaves it `auto`.
@@ -149,6 +162,8 @@ export function PublicShell({
   children,
   headerBordered = true,
   compact = false,
+  contentVerticalAlign = 'start',
+  contentFill = 'viewport',
   maxContentWidth,
   headerVariant: headerVariantProp,
   mobileNavigationMode: mobileNavigationModeProp,
@@ -175,8 +190,15 @@ export function PublicShell({
     Boolean(mobileNavigation) && mobileNavigationMode !== 'sheet' && mobileNavigationMode !== 'bottom-tab';
   const usesSheetMobileNavigation = Boolean(mobileNavigation) && mobileNavigationMode === 'sheet';
 
+  const centered = contentVerticalAlign === 'center';
+  const fillsContainer = centered && contentFill === 'container';
+  const bottomTabPadding = usesBottomTabNavigation
+    ? { paddingBottom: `calc(var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl))) + env(safe-area-inset-bottom, 0px))` }
+    : undefined;
+
   return landmark.scope(
     <AppShell
+      style={fillsContainer ? { display: 'flex', flexDirection: 'column', minHeight: '100%' } : undefined}
       className={classNames?.root}
       header={{ height: headerHeight }}
       footer={usesSheetMobileNavigation ? { height: 'var(--gds-layout-footer-height, 68px)' } : undefined}
@@ -221,15 +243,27 @@ export function PublicShell({
         </AppShell.Footer>
       ) : null}
 
-      <AppShell.Main {...landmark.mainProps}>
+      <AppShell.Main
+        {...landmark.mainProps}
+        {...(centered ? {
+          'data-gds-content-align': 'center',
+          // The main region already pads for the header and footer, so it only has to be as tall
+          // as what it fills.
+          style: {
+            display: 'flex',
+            flexDirection: 'column' as const,
+            ...(fillsContainer ? { flex: '1 0 auto', minHeight: 0 } : { minHeight: 'var(--gds-viewport-height, 100dvh)' }),
+          },
+        } : undefined)}
+      >
         <Container
           size={containerSize}
           py={mainPadding}
           className={classNames?.content}
           style={
-            usesBottomTabNavigation
-              ? { paddingBottom: `calc(var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl))) + env(safe-area-inset-bottom, 0px))` }
-              : undefined
+            centered
+              ? { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: '1 0 auto', width: '100%', ...bottomTabPadding }
+              : bottomTabPadding
           }
         >
           <Stack gap="stack-gap-xloose">{children}</Stack>

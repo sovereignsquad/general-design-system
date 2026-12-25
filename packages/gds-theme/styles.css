@@ -767,7 +767,7 @@ html[data-gds-theme-preset='high-contrast'] body {
 html[data-gds-theme-preset] .mantine-AppShell-main:where(:not([data-gds-fixed-tone])) {
   --mantine-color-text: var(--gds-vibe-text);
   --mantine-color-dimmed: var(--gds-vibe-muted);
-  min-height: 100vh;
+  min-height: var(--gds-viewport-height, 100vh);
   color: var(--gds-vibe-text);
   background:
     radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--gds-vibe-accent) 18%, transparent), transparent 24rem),
@@ -2862,4 +2862,18 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
    .gds-paper/.gds-card rule, including the !important ones, so the tint is never dropped. */
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
+}
+
+/*
+ * The visible viewport height. `dvh` follows mobile browser toolbars; `vh` is the fallback
+ * where it is unsupported.
+ */
+:root {
+  --gds-viewport-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --gds-viewport-height: 100dvh;
+  }
 }
