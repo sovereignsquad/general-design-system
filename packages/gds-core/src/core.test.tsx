@@ -2726,6 +2726,18 @@ describe('@sovereignsquad/gds-core', () => {
     expect(status).not.toHaveTextContent('not enough');
   });
 
+  it.each([
+    ['success', 'Success'],
+    ['error', 'Error'],
+    ['warning', 'Warning'],
+    ['info', 'Info'],
+    ['neutral', 'Notice'],
+    ['loading', 'In progress'],
+  ] as const)('badges a %s BannerNotice "%s" (#750)', (severity, label) => {
+    renderWithGds(<BannerNotice severity={severity} title="Title" />);
+    expect(screen.getByRole(severity === 'error' ? 'alert' : 'status').textContent).toBe(`${label}Title`);
+  });
+
   it('renders a one-line compact BannerNotice with no title (#642)', () => {
     renderWithGds(
       <BannerNotice variant="compact" severity="info" message="Preview mode — changes are not saved." />,
