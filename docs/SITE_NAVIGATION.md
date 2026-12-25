@@ -77,7 +77,28 @@ the order shown. Each `GdsSearchItem` has
 `id`, `title`, `href`, and optional `group`, `description` and `keywords` (synonyms and old
 names).
 
-`rankGdsSearchItems(items, query, limit = 20)` is the ranking the dialog uses, exported for
+## GdsSearchField
+
+A search field in the page, for example on a settings page. It takes the same `items` and lists
+ranked results below itself as the reader types, using the ranking and result rows of the dialog.
+
+```tsx
+import { GdsSearchField, type GdsSearchItem } from '@sovereignsquad/gds-core';
+
+function SettingsSearch({ items, navigate }: { items: GdsSearchItem[]; navigate: (href: string) => void }) {
+  return <GdsSearchField items={items} label="Find a setting" onNavigate={(item) => navigate(item.href)} />;
+}
+```
+
+Props: `items`, `onNavigate`, `label?` (default: translated "Search"), `placeholder?`,
+`limit?` (default 8), `groupOrder?`. Arrow keys move through the results, Enter or a click opens
+one and clears the field, Escape closes the list and a second Escape clears the field, and the
+list closes when focus leaves. The number of results, the loading message and the no-results
+message are announced.
+
+## Ranking
+
+`rankGdsSearchItems(items, query, limit = 20)` is the ranking both use, exported for
 tests and server-side use:
 
 - every word of the query must match a word, or the start of a word, in the title, a keyword

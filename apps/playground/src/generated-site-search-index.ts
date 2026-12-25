@@ -890,7 +890,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Site Search",
     "href": "/patterns/public#entry-site-search",
     "group": "Patterns",
-    "description": "Header search for a docs or product site: a button (and Ctrl+K) opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results.",
+    "description": "On a docs or product site, a button at the top of the page, or Ctrl+K, opens a dialog that ranks pages and other destinations by name and synonyms, with keyboard navigation through grouped results.",
     "keywords": [
       "Public Shells & Docs"
     ]
@@ -3445,6 +3445,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsSearchButton",
     "title": "GdsSearchButton",
+    "href": "/patterns/public#entry-site-search",
+    "group": "Components",
+    "description": "Site Search · Public Shells & Docs",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSearchField",
+    "title": "GdsSearchField",
     "href": "/patterns/public#entry-site-search",
     "group": "Components",
     "description": "Site Search · Public Shells & Docs",
