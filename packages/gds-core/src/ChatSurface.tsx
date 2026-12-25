@@ -83,7 +83,7 @@ export function ChatMessage({
         {roleLabel}
         {message.createdAt ? <time dateTime={message.createdAt}> · {new Date(message.createdAt).toLocaleTimeString()}</time> : null}
       </Text>
-      <Paper
+      <Paper radius="var(--gds-radius-card)"
         p="card-padding-tight"
         style={{
           maxWidth: '85%',

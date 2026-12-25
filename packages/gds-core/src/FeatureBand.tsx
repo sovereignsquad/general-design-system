@@ -44,13 +44,13 @@ function FeatureBandSkeleton({
   return (
     <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
       {Array.from({ length: columns }).map((_, index) => (
-        <Paper key={index} withBorder={bordered} p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
+        <Paper key={index} radius="var(--gds-radius-card)" withBorder={bordered} p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
           <Stack gap="stack-gap">
             <Skeleton height={variant === 'process' ? 28 : 42} width={variant === 'process' ? 72 : 42} radius="var(--gds-radius-badge)" />
             <Stack gap="stack-gap-xtight">
-              <Skeleton height={20} width="75%" radius="var(--gds-radius-surface)" />
-              <Skeleton height={14} width="100%" radius="var(--gds-radius-surface)" />
-              <Skeleton height={14} width="82%" radius="var(--gds-radius-surface)" />
+              <Skeleton height={20} width="75%" radius="var(--gds-radius-md)" />
+              <Skeleton height={14} width="100%" radius="var(--gds-radius-md)" />
+              <Skeleton height={14} width="82%" radius="var(--gds-radius-md)" />
             </Stack>
           </Stack>
         </Paper>
@@ -89,7 +89,7 @@ export function FeatureBand({
     <Box component="section" aria-label={t('gds.featureBand.sectionLabel', 'Supporting features')}>
       <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
         {items.map((item, index) => (
-          <Paper key={item.id} withBorder={bordered} p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
+          <Paper key={item.id} radius="var(--gds-radius-card)" withBorder={bordered} p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>
             <Stack gap="stack-gap">
               {variant === 'process' ? (
                 <Group>

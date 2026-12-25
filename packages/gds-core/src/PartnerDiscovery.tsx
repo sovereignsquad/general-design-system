@@ -729,7 +729,7 @@ export function PartnerParentTipPanel({
   children: ReactNode;
 }) {
   return (
-    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding">
+    <Paper withBorder radius="var(--gds-radius-card)" p="card-padding">
       <Stack gap="stack-gap-xtight" align="center">
         <Badge color="teal" tt="uppercase" lts={1.5}>{label}</Badge>
         <Text fs="italic" ta="center">{children}</Text>
@@ -747,7 +747,7 @@ export function PartnerAmenityBadgeGrid({ amenities }: { amenities: PartnerAmeni
   return (
     <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="grid-gap-xtight">
       {amenities.map((amenity) => (
-        <Paper key={amenity.id} withBorder radius="var(--gds-radius-surface)" p="card-padding-tight">
+        <Paper key={amenity.id} withBorder radius="var(--gds-radius-card)" p="card-padding-tight">
           <Stack gap="text-gap-tight" align="center" ta="center">
             {amenity.icon ? <ThemeIcon variant="light" radius="var(--gds-radius-badge)">{amenity.icon}</ThemeIcon> : null}
             <Text size="sm" fw={600}>{amenity.label}</Text>
@@ -929,7 +929,7 @@ export function PartnerContactBlock({
   email?: string;
 }) {
   return (
-    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding">
+    <Paper withBorder radius="var(--gds-radius-card)" p="card-padding">
       <Stack gap="stack-gap-xtight">
         <GdsTitle order={2}>{title}</GdsTitle>
         {description ? <Text>{description}</Text> : null}

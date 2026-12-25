@@ -127,7 +127,7 @@ export function UploadDropzone({
       p={mode === 'inline' ? 'panel-padding' : 'panel-padding-xloose'}
       style={{
         border: `1px dashed var(${effectiveState === 'drag-active' ? '--mantine-color-violet-6' : isError ? '--mantine-color-red-6' : '--mantine-color-default-border'})`,
-        borderRadius: 'var(--gds-radius-panel)',
+        borderRadius: 'var(--gds-radius-input)',
         background: effectiveState === 'drag-active' ? 'var(--mantine-color-violet-light)' : 'transparent',
       }}
       aria-invalid={isError || undefined}

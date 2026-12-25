@@ -6,7 +6,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Corner shapes and colours come from tokens (#1184)
 
-- `gds-core` and `gds-admin` set no corner shape of their own: components take the theme default of the component they render, or a `--gds-radius-<role>` variable. Round dots and discs use `--gds-radius-pill`; `GdsIconBadge` and icon tiles that were fully round use the `badge` role; text-line placeholders and chart bars use a radius step.
+- `gds-core` and `gds-admin` set no corner shape of their own: components take the theme default of the component they render, or a `--gds-radius-<role>` variable. Round dots and discs use `--gds-radius-pill`; `GdsIconBadge` and icon tiles that were fully round use the `badge` role; text-line placeholders and chart bars use a radius step. Elements that are cards take the `card` role and controls the `button`, `input` or `chip` role.
 - `gdsTheme` gives `Avatar` the `avatar` role and `ActionIcon` and `CloseButton` the `button` role.
 - `GdsRadiusToken` adds `surface` and `image`.
 - Stylesheet corners in `@sovereignsquad/gds-theme/styles.css` read radius roles, and `--gds-tour-spotlight-radius` defaults to the `surface` role.
@@ -23,6 +23,8 @@ Corners that look different under the default theme:
 - 8px to 32px (`badge` role): the badges of the partner discovery components. 8px to 16px (`card` role): their location card.
 - 4px to 8px: native `input`, `select` and `textarea` under a preset, tour buttons, the `DocsShell` inline navigation, the data table loading overlay, the toned `GdsStatFigure` and the rich text editor area.
 - 12px to 8px: the tour spotlight.
+- 8px to 16px (`card` role): Kanban cards, `GameBoardTile`, `StatsStrip` items, the partner discovery quote, amenity and contact cards, and the scheme and token cards of the theme reference.
+- 16px to 8px (`input` role): `UploadDropzone`.
 
 ### Avatar shape follows the theme (#1181)
 

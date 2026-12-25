@@ -180,7 +180,7 @@ export function KanbanCard<
   return (
     <Paper
       withBorder
-      radius="var(--gds-radius-surface)"
+      radius="var(--gds-radius-card)"
       p="card-padding-tight"
       data-gds-kanban-card={item.id}
       ref={enableDrag ? sortable.setNodeRef : undefined}
@@ -739,7 +739,7 @@ export function KanbanBoard<
       {board}
       <DragOverlay>
         {activeItem ? (
-          <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding-tight" shadow="md">
+          <Paper withBorder radius="var(--gds-radius-card)" p="card-padding-tight" shadow="md">
             <Stack gap="text-gap-xtight">
               {typeof activeItem.item.title === 'string' ? (
                 <Text fw={600} size="sm">

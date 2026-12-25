@@ -31,7 +31,7 @@ export function ReferenceLinkGrid({
   return (
     <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose" miw={0}>
       {items.map((item) => (
-        <Paper key={item.id} withBorder p="card-padding-loose" miw={0}>
+        <Paper key={item.id} radius="var(--gds-radius-card)" withBorder p="card-padding-loose" miw={0}>
           <Stack gap="stack-gap" miw={0}>
             <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">
               <Stack gap="text-gap" maw={540} miw={0}>

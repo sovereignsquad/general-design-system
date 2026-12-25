@@ -68,9 +68,9 @@ function PreviewSkeleton() {
   return (
     <Stack gap="stack-gap-tight">
       <Skeleton height={140} radius="var(--gds-radius-image)" />
-      <Skeleton height={24} width="70%" radius="var(--gds-radius-surface)" />
-      <Skeleton height={14} width="45%" radius="var(--gds-radius-surface)" />
-      <Skeleton height={14} width="100%" radius="var(--gds-radius-surface)" />
+      <Skeleton height={24} width="70%" radius="var(--gds-radius-md)" />
+      <Skeleton height={14} width="45%" radius="var(--gds-radius-md)" />
+      <Skeleton height={14} width="100%" radius="var(--gds-radius-md)" />
       <Skeleton height={44} radius="var(--gds-radius-button)" />
     </Stack>
   );
@@ -94,7 +94,7 @@ export function GdsMapPinPreviewCard({
   const meta = [category, neighbourhood].filter((part) => part !== undefined && part !== null);
 
   return (
-    <Paper
+    <Paper radius="var(--gds-radius-card)"
       withBorder
       p="card-padding"
       data-gds-map-pin-preview-card

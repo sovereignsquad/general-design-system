@@ -92,7 +92,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
         alignItems: 'center',
         justifyContent: 'center',
         padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
-        borderRadius: 'var(--gds-radius-image)',
+        borderRadius: 'var(--gds-radius-button)',
         fontWeight: 600,
         minHeight: '2.5rem',
         border: variant === 'default' ? '1px solid var(--mantine-color-default-border)' : '1px solid transparent',
@@ -122,7 +122,7 @@ function HeroAction({ action, variant }: { action: EditorialHeroAction; variant:
           alignItems: 'center',
           justifyContent: 'center',
           padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
-          borderRadius: 'var(--gds-radius-image)',
+          borderRadius: 'var(--gds-radius-button)',
           fontWeight: 600,
           minHeight: '2.5rem',
           border: variant === 'default' ? '1px solid var(--mantine-color-default-border)' : '1px solid transparent',
@@ -152,9 +152,9 @@ function LoadingHero({ compact }: { compact: boolean }) {
         <GridCol span={{ base: 12, md: 6 }}>
           <Stack gap="stack-gap">
             <Skeleton height={16} width={96} radius="var(--gds-radius-badge)" />
-            <Skeleton height={48} width="90%" radius="var(--gds-radius-surface)" />
-            <Skeleton height={18} width="100%" radius="var(--gds-radius-surface)" />
-            <Skeleton height={18} width="82%" radius="var(--gds-radius-surface)" />
+            <Skeleton height={48} width="90%" radius="var(--gds-radius-md)" />
+            <Skeleton height={18} width="100%" radius="var(--gds-radius-md)" />
+            <Skeleton height={18} width="82%" radius="var(--gds-radius-md)" />
             <Group>
               <Skeleton height={40} width={140} radius="var(--gds-radius-button)" />
               <Skeleton height={40} width={140} radius="var(--gds-radius-button)" />
@@ -313,7 +313,7 @@ export function EditorialHero({
               px="panel-padding-tight"
               py="pill-padding"
               style={{
-                borderRadius: 'var(--gds-radius-chip)',
+                borderRadius: 'var(--gds-radius-badge)',
                 background: 'light-dark(var(--mantine-color-gray-0), color-mix(in srgb, var(--mantine-color-dark-7) 92%, black))',
               }}
             >

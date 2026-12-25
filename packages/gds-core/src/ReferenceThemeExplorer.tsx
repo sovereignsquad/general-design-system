@@ -638,7 +638,7 @@ export function ReferenceThemeExplorer({
                 background: vibe.flatSurfaces
                   ? vibe.surfaceLight
                   : `linear-gradient(135deg, ${vibe.surfaceLight}, color-mix(in srgb, ${vibe.primary} 12%, ${vibe.surfaceLight})), ${vibe.gradient}`,
-                radius: 'var(--gds-radius-panel)',
+                radius: 'var(--gds-radius-card)',
                 backgroundColor: vibe.surfaceLight,
                 borderColor: isSelected ? vibe.primary : vibe.borderLight,
                 boxShadow: isSelected
@@ -651,7 +651,7 @@ export function ReferenceThemeExplorer({
             <Paper
               key={lane.themeKey}
               withBorder
-              radius="var(--gds-radius-surface)"
+              radius="var(--gds-radius-card)"
               p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}
               role="group"
               aria-label={`${lane.label} ${copy.cssVibeTheme}`}
@@ -751,7 +751,7 @@ export function ReferenceThemeExplorer({
               [copy.tokenLabels[4], selectedVibe.surfaceLight],
               [copy.tokenLabels[5], selectedVibe.surfaceDark],
             ].map(([label, value]) => (
-              <Paper key={label} withBorder radius="var(--gds-radius-surface)" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+              <Paper key={label} withBorder radius="var(--gds-radius-card)" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
                 <Stack gap="text-gap-loose">
                   <Box
                     aria-hidden="true"
@@ -784,7 +784,7 @@ export function ReferenceThemeExplorer({
       >
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing="grid-gap">
           {colorSchemeProof.map((item) => (
-            <Paper key={item.id} withBorder radius="var(--gds-radius-surface)" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
+            <Paper key={item.id} withBorder radius="var(--gds-radius-card)" p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding' }}>
               <Stack gap="text-gap">
                 <Badge variant="light" color={item.id === 'dark' ? 'violet' : item.id === 'auto' ? 'teal' : 'blue'} w="fit-content">
                   {copy.schemes[item.id]}
