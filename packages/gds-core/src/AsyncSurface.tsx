@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Button } from '@mantine/core';
 import { StateBlock } from './StateBlock';
@@ -31,8 +31,13 @@ export interface AsyncSurfaceProps extends SurfacePresentationProps {
   errorDescription?: ReactNode;
   refreshingTitle?: string;
   refreshingDescription?: ReactNode;
-  /** Builds the default retry button shown in the empty and error states. */
+  /**
+   * Builds the default retry button shown in the empty and error states. When it returns a
+   * promise, the button is disabled and shows a loader until the promise settles.
+   */
   onRetry?: () => void;
+  /** Label of the default retry button; defaults to the translated "Retry". */
+  retryLabel?: string;
   /** Custom retry action; overrides the default button built from `onRetry`. */
   retryAction?: ReactNode;
   compact?: boolean;
@@ -40,11 +45,28 @@ export interface AsyncSurfaceProps extends SurfacePresentationProps {
   titleOrder?: 2 | 3 | 4 | 5 | 6;
 }
 
-function getRetryAction(label: string, onRetry?: () => void) {
-  if (!onRetry) {
-    return undefined;
-  }
-  return <Button variant="light" onClick={onRetry}>{label}</Button>;
+function RetryButton({ label, onRetry }: { label: string; onRetry: () => unknown }) {
+  const [pending, setPending] = useState(false);
+
+  // A rejection is left to propagate, as it would from a plain click handler.
+  const handleClick = async () => {
+    const result = onRetry();
+    if (!(result instanceof Promise)) {
+      return;
+    }
+    setPending(true);
+    try {
+      await result;
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <Button variant="light" size="md" loading={pending} onClick={handleClick}>
+      {label}
+    </Button>
+  );
 }
 
 function renderStateBlock({
@@ -106,6 +128,7 @@ export function AsyncSurface({
   refreshingTitle: refreshingTitleProp,
   refreshingDescription: refreshingDescriptionProp,
   onRetry,
+  retryLabel: retryLabelProp,
   retryAction,
   compact = false,
   titleOrder,
@@ -124,7 +147,8 @@ export function AsyncSurface({
   const refreshingTitle = refreshingTitleProp ?? t('gds.asyncSurface.refreshingTitle', "Refreshing");
   const refreshingDescription = refreshingDescriptionProp ?? t('gds.asyncSurface.refreshingDescription', "The latest data is being fetched.");
 
-  const fallbackRetryAction = retryAction ?? getRetryAction(t('gds.asyncSurface.retry', 'Retry'), onRetry);
+  const retryLabel = retryLabelProp ?? t('gds.asyncSurface.retry', 'Retry');
+  const fallbackRetryAction = retryAction ?? (onRetry ? <RetryButton label={retryLabel} onRetry={onRetry} /> : undefined);
 
   if (state === 'success') {
     return <>{successContent}</>;
