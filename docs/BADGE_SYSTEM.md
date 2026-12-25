@@ -1,7 +1,7 @@
 # Badge System
 
 Status: Active SSOT
-Version: 7.5.0
+Version: 7.6.0
 Last updated: 2026-12-13
 
 The unified, always-theme-aware GDS badge system (epic #484): one governed
