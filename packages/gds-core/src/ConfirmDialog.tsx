@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Modal, Group, Text, TextInput } from '@mantine/core';
+import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { Modal, Group, Stack, Text, TextInput } from '@mantine/core';
 import { gdsZIndexToken, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { SemanticButton } from './SemanticButton';
 import type { SemanticAction } from './vocabulary';
@@ -26,10 +26,35 @@ export interface ConfirmDialogProps {
   /** Visible label of the cancel button; defaults to the `cancelAction` vocabulary label. */
   cancelLabel?: ReactNode;
   /**
-   * Text the user must type, exactly, before the confirm button is enabled.
+   * Text the user must type before the confirm button is enabled.
    * Use the target's name for irreversible deletes.
    */
   requireText?: string;
+  /**
+   * How the typed text is compared with `requireText`; defaults to `exact`. Both sides are
+   * trimmed and Unicode-normalized first.
+   */
+  requireTextMatch?: GdsTypedTextMatch;
+  /** Disables the confirm button; defaults to false. */
+  confirmDisabled?: boolean;
+  /**
+   * A form control shown under the body. The control and the actions are then one form, so
+   * Enter confirms while the confirm button is enabled.
+   */
+  field?: ReactNode;
+}
+
+/** How typed confirmation text is compared. */
+export type GdsTypedTextMatch = 'exact' | 'case-insensitive';
+
+function comparable(text: string, match: GdsTypedTextMatch) {
+  const normalized = text.normalize('NFC').trim();
+  return match === 'case-insensitive' ? normalized.toLowerCase() : normalized;
+}
+
+/** Keeps the Enter that accepts an input-method composition from submitting the form. */
+export function holdComposingEnter(event: KeyboardEvent) {
+  if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault();
 }
 
 /**
@@ -48,15 +73,34 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   requireText,
+  requireTextMatch = 'exact',
+  confirmDisabled = false,
+  field,
 }: ConfirmDialogProps) {
   const { t } = useGdsTranslation();
   const [typed, setTyped] = useState('');
   useEffect(() => setTyped(''), [opened, requireText]);
-  const matches = !requireText || typed === requireText;
+  const matches = !requireText || comparable(typed, requireTextMatch) === comparable(requireText, requireTextMatch);
+  const blocked = !matches || confirmDisabled;
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (matches && !loading) onConfirm();
+    if (!blocked && !loading) onConfirm();
   };
+  const [labelStart, labelEnd = ''] = t('gds.confirm.typeToConfirm', 'Type {name} to confirm').split('{name}');
+  const actions = (
+    <Group justify="flex-end">
+      <SemanticButton action={cancelAction} label={cancelLabel} variant="default" onClick={onClose} disabled={loading} type="button" />
+      <SemanticButton
+        action={confirmAction}
+        label={confirmLabel}
+        destructive={isDanger}
+        type={field ? 'submit' : 'button'}
+        onClick={field ? undefined : onConfirm}
+        loading={loading}
+        disabled={blocked}
+      />
+    </Group>
+  );
   return (
     <Modal
       opened={opened}
@@ -67,13 +111,17 @@ export function ConfirmDialog({
       zIndex={gdsZIndexToken.nestedModal}
       closeButtonProps={{ 'aria-label': t('gds.overlay.close', 'Close') }}
     >
-      <Text component="div" size="sm" mb="section-gap-xloose">
-        {children}
-      </Text>
+      {children ? (
+        <Text component="div" size="sm" mb="section-gap-xloose">
+          {children}
+        </Text>
+      ) : null}
       {requireText ? (
         <form onSubmit={submit}>
           <TextInput
-            label={t('gds.confirm.typeToConfirm', 'Type {name} to confirm').replace('{name}', () => requireText)}
+            label={<>{labelStart}<bdi>{requireText}</bdi>{labelEnd}</>}
+            description={t('gds.confirm.typedHint', 'The button is enabled when the text matches.')}
+            onKeyDown={holdComposingEnter}
             value={typed}
             onChange={(event) => setTyped(event.currentTarget.value)}
             disabled={loading}
@@ -88,10 +136,14 @@ export function ConfirmDialog({
           </Text>
         </form>
       ) : null}
-      <Group justify="flex-end">
-        <SemanticButton action={cancelAction} label={cancelLabel} variant="default" onClick={onClose} disabled={loading} />
-        <SemanticButton action={confirmAction} label={confirmLabel} destructive={isDanger} onClick={onConfirm} loading={loading} disabled={!matches} />
-      </Group>
+      {field ? (
+        <form onSubmit={submit}>
+          <Stack gap="section-gap-loose">
+            {field}
+            {actions}
+          </Stack>
+        </form>
+      ) : actions}
     </Modal>
   );
 }

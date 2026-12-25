@@ -138,6 +138,12 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Focus containment | Focus is intentionally bounded inside the open surface (not trapped — it is escapable). Verify in your CI with `expectGdsFocusTrap`. | GDS + consumer (CI assertion) |
 | Reading order | Modal state changes preserve a predictable reading order; non-modal feedback does not steal focus. | GDS |
 
+Confirmation and prompt dialogs:
+
+- The text field is labelled; a typed-target label contains the target name, isolated with `<bdi>`, and its description says the button is enabled when the text matches.
+- Focus starts in the field, Enter submits only while the button is enabled and not during input-method composition, and focus returns to the invoking control.
+- A validation message is tied to the field with `aria-invalid` and `aria-describedby`.
+
 ### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
 
 | Interaction | Keys / behavior | Provided by |

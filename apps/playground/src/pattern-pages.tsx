@@ -191,6 +191,8 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsPullToRefresh,
+  useGdsConfirm,
+  GdsConfirmProvider,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -954,6 +956,33 @@ function OverlayAliasDemo() {
   );
 }
 
+function ConfirmServiceDemo() {
+  const { prompt, confirmDestructive } = useGdsConfirm();
+  const [name, setName] = useState('Launch plan');
+  return (
+    <GdsStack gap="sm">
+      <BodyText>Project name: {name}</BodyText>
+      <GdsInline gap="sm">
+        <SemanticButton
+          action="edit"
+          label="Rename project"
+          variant="default"
+          onClick={async () => {
+            const next = await prompt({ title: 'Rename project', label: 'Project name', defaultValue: name, maxLength: 40 });
+            if (next !== null) setName(next);
+          }}
+        />
+        <SemanticButton
+          action="delete"
+          label="Delete project"
+          variant="default"
+          onClick={() => void confirmDestructive({ title: 'Delete project', message: 'This removes the project.', targetName: name, requireTypedTarget: true, typedTargetMatch: 'case-insensitive' })}
+        />
+      </GdsInline>
+    </GdsStack>
+  );
+}
+
 function DestructiveActionDemo() {
   const [open, setOpen] = useState(false);
   const [typedOpen, setTypedOpen] = useState(false);
@@ -982,6 +1011,9 @@ function DestructiveActionDemo() {
       >
         Type the project name to delete it permanently.
       </ConfirmDialog>
+      <GdsConfirmProvider>
+        <ConfirmServiceDemo />
+      </GdsConfirmProvider>
     </SectionPanel>
   );
 }

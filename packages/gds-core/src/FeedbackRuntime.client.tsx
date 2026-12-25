@@ -1,10 +1,10 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Alert, Button, Group, Paper, Stack, Text } from '@mantine/core';
-import { ConfirmDialog } from './ConfirmDialog';
+import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { Alert, Button, Group, Paper, Stack, Text, TextInput } from '@mantine/core';
+import { ConfirmDialog, holdComposingEnter, type GdsTypedTextMatch } from './ConfirmDialog';
 import { GdsNotificationProvider, GdsToastViewport, useGdsNotifications, type GdsToastViewportProps } from './Notifications.client';
 import type { GdsNotificationMessage } from './Notifications.shared';
 import type { SemanticAction } from './vocabulary';
@@ -16,8 +16,14 @@ export interface ConfirmRequest {
   message: ReactNode;
   /** Name of the target being acted on, shown in bold above the message. */
   targetName?: string;
-  /** Requires the user to type `targetName` exactly before the confirm button is enabled. */
+  /** Requires the user to type `targetName` before the confirm button is enabled. */
   requireTypedTarget?: boolean;
+  /** How the typed text is compared with `targetName`; defaults to `exact`. */
+  typedTargetMatch?: GdsTypedTextMatch;
+  /** Visible label of the confirm button; defaults to the `confirmAction` vocabulary label. */
+  confirmLabel?: ReactNode;
+  /** Visible label of the cancel button; defaults to the `cancelAction` vocabulary label. */
+  cancelLabel?: ReactNode;
   /** Consequence text rendered beneath the message. */
   consequence?: ReactNode;
   /** Semantic action id for the confirm button; defaults to `confirm` (or `delete` when `danger`). */
@@ -28,6 +34,34 @@ export interface ConfirmRequest {
   danger?: boolean;
 }
 
+/** A request for one line of text, shown by `useGdsConfirm().prompt`. */
+export interface GdsPromptRequest {
+  /** Identifies the dialog in confirmation events. */
+  id?: string;
+  title: string;
+  /** Label and accessible name of the text field. */
+  label: string;
+  /** Help text under the label. */
+  description?: ReactNode;
+  /** Initial value, selected when the dialog opens. */
+  defaultValue?: string;
+  placeholder?: string;
+  /** Semantic action id for the confirm button; defaults to `save`. */
+  confirmAction?: SemanticAction;
+  /** Semantic action id for the cancel button; defaults to `cancel`. */
+  cancelAction?: SemanticAction;
+  confirmLabel?: ReactNode;
+  cancelLabel?: ReactNode;
+  /** An empty value cannot be submitted; defaults to true. */
+  required?: boolean;
+  /** Removes surrounding spaces from the value; defaults to true. */
+  trim?: boolean;
+  /** Longest value the field accepts. The remaining count is shown. */
+  maxLength?: number;
+  /** Return `true` to accept the value, or the message to show under the field. */
+  validate?: (value: string) => true | string | Promise<true | string>;
+}
+
 /** Imperative confirmation API provided by `GdsConfirmProvider` and read via `useGdsConfirm`. */
 export interface GdsConfirmApi {
   /** Opens a yes/no confirmation and resolves to whether the user confirmed. */
@@ -36,6 +70,8 @@ export interface GdsConfirmApi {
   confirmDestructive: (request: ConfirmRequest & { targetName: string }) => Promise<boolean>;
   /** Runs a full destructive-action flow (validate, execute, optional undo) and resolves with the result. */
   confirmAction: <TPayload = unknown>(request: GdsConfirmationRequest<TPayload>) => Promise<GdsDestructiveActionResult<TPayload>>;
+  /** Asks for one line of text and resolves to it, or to `null` when the user cancels. */
+  prompt: (request: GdsPromptRequest) => Promise<string | null>;
 }
 
 /** Relative risk of a confirmed action, used to derive default danger styling and event metadata. */
@@ -133,10 +169,95 @@ function createConfirmationEvent(type: GdsConfirmationEventType, request: Pick<C
   };
 }
 
-function timeoutPromise(timeoutMs: number) {
+function timeoutPromise(timeoutMs: number, message: string) {
   return new Promise<never>((_, reject) => {
-    window.setTimeout(() => reject(new Error('Confirmation action timed out.')), timeoutMs);
+    window.setTimeout(() => reject(new Error(message)), timeoutMs);
   });
+}
+
+function PromptDialog({ request, onDone }: { request: GdsPromptRequest; onDone: (value: string | null) => void }) {
+  const { t } = useGdsTranslation();
+  const { required = true, trim = true, maxLength, validate } = request;
+  const [value, setValue] = useState(request.defaultValue ?? '');
+  const [error, setError] = useState<string>();
+  const [validating, setValidating] = useState(false);
+  const selected = useRef(false);
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
+  const result = trim ? value.trim() : value;
+
+  const submit = async () => {
+    if (!validate) {
+      onDone(result);
+      return;
+    }
+    setValidating(true);
+    let outcome: true | string;
+    try {
+      outcome = await validate(result);
+    } catch {
+      outcome = t('gds.confirm.failedDescription', 'The action did not complete.');
+    }
+    // Cancelled or replaced while validating: the promise is already settled.
+    if (!open.current) return;
+    setValidating(false);
+    if (outcome === true) onDone(result);
+    else setError(outcome);
+  };
+
+  const remaining = maxLength === undefined
+    ? undefined
+    : t('gds.confirm.charactersLeft', '{count} characters left').replace('{count}', String(Math.max(0, maxLength - value.length)));
+
+  return (
+    <ConfirmDialog
+      opened
+      onClose={() => onDone(null)}
+      onConfirm={() => void submit()}
+      title={request.title}
+      confirmAction={request.confirmAction ?? 'save'}
+      cancelAction={request.cancelAction ?? 'cancel'}
+      confirmLabel={request.confirmLabel}
+      cancelLabel={request.cancelLabel}
+      isDanger={false}
+      loading={validating}
+      confirmDisabled={required && !result.trim()}
+      field={(
+        <TextInput
+          label={request.label}
+          description={request.description || remaining ? (
+            <>
+              {request.description}
+              {request.description && remaining ? ' ' : null}
+              {remaining}
+            </>
+          ) : undefined}
+          error={error}
+          value={value}
+          placeholder={request.placeholder}
+          maxLength={maxLength}
+          readOnly={validating}
+          onChange={(event) => {
+            setValue(event.currentTarget.value);
+            setError(undefined);
+          }}
+          onKeyDown={holdComposingEnter}
+          onFocus={(event) => {
+            if (!selected.current) event.currentTarget.select();
+            selected.current = true;
+          }}
+          data-autofocus
+        />
+      )}
+    >
+      {null}
+    </ConfirmDialog>
+  );
 }
 
 /**
@@ -156,6 +277,9 @@ export function GdsConfirmProvider({
   const activeResolver = useRef<((confirmed: boolean) => void) | null>(null);
   const actionResolver = useRef<((result: GdsDestructiveActionResult<unknown>) => void) | null>(null);
   const focusReturnTarget = useRef<HTMLElement | null>(null);
+  const [promptState, setPromptState] = useState<{ request: GdsPromptRequest; key: number } | null>(null);
+  const promptResolver = useRef<((value: string | null) => void) | null>(null);
+  const promptCount = useRef(0);
 
   const emit = useCallback((type: GdsConfirmationEventType, request: Pick<ConfirmRequest, 'id' | 'danger'> & { riskLevel?: GdsRiskLevel }, status: GdsConfirmationStatus) => {
     onConfirmationEvent?.(createConfirmationEvent(type, request, status));
@@ -167,21 +291,36 @@ export function GdsConfirmProvider({
     if (target) window.setTimeout(() => target.focus(), 0);
   }, []);
 
-  const openConfirm = useCallback((request: ConfirmRequest) => new Promise<boolean>((resolve) => {
-    if (activeResolver.current) {
-      activeResolver.current(false);
+  /** Settles whatever is open as cancelled, and keeps the element focus goes back to. */
+  const supersede = useCallback(() => {
+    if (!activeResolver.current && !actionResolver.current && !promptResolver.current) {
+      focusReturnTarget.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
-    focusReturnTarget.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    activeResolver.current?.(false);
+    actionResolver.current?.({ status: 'cancelled' });
+    promptResolver.current?.(null);
+    activeResolver.current = null;
+    actionResolver.current = null;
+    promptResolver.current = null;
+    setActiveRequest(null);
+    setPromptState(null);
+  }, []);
+
+  const openConfirm = useCallback((request: ConfirmRequest) => new Promise<boolean>((resolve) => {
+    if (request.requireTypedTarget && !request.targetName) {
+      gdsDevWarnOnce('GdsConfirm:typed-target', 'useGdsConfirm: requireTypedTarget needs targetName; without it nothing has to be typed.');
+    }
+    supersede();
     activeResolver.current = resolve;
     emit('opened', request, 'open');
     setActiveRequest({ ...request, mode: 'boolean', status: 'open', resolve });
-  }), [emit]);
+  }), [emit, supersede]);
 
   const openActionConfirm = useCallback(<TPayload,>(request: GdsConfirmationRequest<TPayload>) => new Promise<GdsDestructiveActionResult<TPayload>>((resolve) => {
-    if (actionResolver.current) {
-      actionResolver.current({ status: 'cancelled' });
+    if (request.requireTypedTarget && !request.targetName) {
+      gdsDevWarnOnce('GdsConfirm:typed-target', 'useGdsConfirm: requireTypedTarget needs targetName; without it nothing has to be typed.');
     }
-    focusReturnTarget.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    supersede();
     const resolver = resolve as (result: GdsDestructiveActionResult<any>) => void;
     actionResolver.current = resolver;
     emit('opened', request, 'open');
@@ -194,7 +333,25 @@ export function GdsConfirmProvider({
       confirmAction: request.confirmAction ?? (isDanger ? 'delete' : 'confirm'),
       resolve: resolver,
     });
-  }), [emit]);
+  }), [emit, supersede]);
+
+  const openPrompt = useCallback((request: GdsPromptRequest) => new Promise<string | null>((resolve) => {
+    supersede();
+    promptResolver.current = resolve;
+    emit('opened', { id: request.id }, 'open');
+    promptCount.current += 1;
+    setPromptState({ request, key: promptCount.current });
+  }), [emit, supersede]);
+
+  const resolvePrompt = useCallback((value: string | null) => {
+    if (promptState) {
+      emit(value === null ? 'cancelled' : 'confirmed', { id: promptState.request.id }, value === null ? 'cancelled' : 'succeeded');
+    }
+    promptResolver.current?.(value);
+    promptResolver.current = null;
+    setPromptState(null);
+    restoreFocus();
+  }, [promptState, emit, restoreFocus]);
 
   const resolveActive = useCallback((confirmed: boolean) => {
     if (activeRequest?.mode === 'boolean') {
@@ -226,7 +383,7 @@ export function GdsConfirmProvider({
       if (request.validateTarget) {
         const validation = await request.validateTarget(request.payload);
         if (validation !== true) {
-          throw new Error(typeof validation === 'string' ? validation : 'Target could not be validated.');
+          throw new Error(typeof validation === 'string' ? validation : t('gds.confirm.validationFailed', 'The target could not be validated.'));
         }
       }
 
@@ -234,7 +391,7 @@ export function GdsConfirmProvider({
       if (request.execute) {
         await Promise.race([
           request.execute(request.payload),
-          timeoutPromise(request.timeoutMs ?? defaultTimeoutMs),
+          timeoutPromise(request.timeoutMs ?? defaultTimeoutMs, t('gds.confirm.timedOut', 'The action took too long.')),
         ]);
       }
 
@@ -268,13 +425,14 @@ export function GdsConfirmProvider({
       emit('failed', request, 'failed');
       setActiveRequest({ ...request, status: 'failed', error: message });
     }
-  }, [activeRequest, defaultTimeoutMs, emit, restoreFocus]);
+  }, [activeRequest, defaultTimeoutMs, emit, restoreFocus, t]);
 
   const value = useMemo<GdsConfirmApi>(() => ({
     confirm: openConfirm,
     confirmDestructive: (request) => openConfirm({ ...request, danger: true, confirmAction: request.confirmAction ?? 'delete' }),
     confirmAction: openActionConfirm,
-  }), [openActionConfirm, openConfirm]);
+    prompt: openPrompt,
+  }), [openActionConfirm, openConfirm, openPrompt]);
 
   return (
     <GdsConfirmContext.Provider value={value}>
@@ -302,6 +460,9 @@ export function GdsConfirmProvider({
         isDanger={activeRequest?.danger ?? false}
         loading={activeRequest?.status === 'executing' || activeRequest?.status === 'validating'}
         requireText={activeRequest?.requireTypedTarget ? activeRequest.targetName : undefined}
+        requireTextMatch={activeRequest?.typedTargetMatch}
+        confirmLabel={activeRequest?.confirmLabel}
+        cancelLabel={activeRequest?.cancelLabel}
       >
         <Stack gap="stack-gap-xtight">
           {activeRequest?.targetName ? <strong>{activeRequest.targetName}</strong> : null}
@@ -322,6 +483,7 @@ export function GdsConfirmProvider({
           ) : null}
         </Stack>
       </ConfirmDialog>
+      {promptState ? <PromptDialog key={promptState.key} request={promptState.request} onDone={resolvePrompt} /> : null}
     </GdsConfirmContext.Provider>
   );
 }

@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Text prompts and typed confirmations (#826)
+
+- `useGdsConfirm().prompt(request)` resolves to one line of text or `null`.
+- `ConfirmRequest` takes `typedTargetMatch`, `confirmLabel` and `cancelLabel`. Typed text is trimmed and Unicode-normalized before comparison.
+- `ConfirmDialog` takes `confirmDisabled`, `field` and `requireTextMatch`; the typed field explains when the button is enabled.
+- A new request settles whatever confirmation or prompt is open. The timeout and validation messages are translated.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.
