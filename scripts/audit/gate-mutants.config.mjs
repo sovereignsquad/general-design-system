@@ -581,8 +581,8 @@ export const GATE_MUTANTS = [
         id: 'density-detects-step-in-spacing-prop',
         claim: 'Detects a component spacing prop naming a step instead of a space role (issue 1071)',
         file: 'packages/gds-core/src/MetricCard.tsx',
-        find: '<Card withBorder radius="lg" padding="card-padding-loose"',
-        replace: '<Card withBorder radius="lg" padding="lg"',
+        find: '<Card withBorder padding="card-padding-loose"',
+        replace: '<Card withBorder padding="lg"',
         once: true,
       },
       {
@@ -932,8 +932,8 @@ export const GATE_MUTANTS = [
         claim: 'Detects a newly consumed --mantine-* variable that no GDS theme dictates',
         file: 'packages/gds-core/src/GdsBadge.tsx',
         // Must add a consumption, not swap one, or the ungoverned count doesn't move.
-        find: 'var(--mantine-color-gray-1, #f1f3f5)',
-        replace: 'var(--mantine-color-gray-1, var(--mantine-color-pink-6, #f1f3f5))',
+        find: 'var(--mantine-color-gray-1)',
+        replace: 'var(--mantine-color-gray-1, var(--mantine-color-pink-6))',
         once: true,
       },
       {
