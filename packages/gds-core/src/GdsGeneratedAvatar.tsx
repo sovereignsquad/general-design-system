@@ -13,7 +13,8 @@ import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
 /**
  * Person avatar: a photo when `src` loads, otherwise gradient (theme palette) + initials,
  * seeded rotation so same-initial people still differ. role="img" named by the person's
- * name; photo and initials are hidden from assistive tech.
+ * name; photo and initials are hidden from assistive tech. The theme's `avatar` radius role
+ * sets the shape.
  */
 
 /** The set avatar sizes; each follows the theme's control height of the same step. */
@@ -37,7 +38,7 @@ export interface GdsGeneratedAvatarProps {
    */
   seed?: string;
   /**
-   * Photo of the person, cropped to the circle. The initials mark shows while it is absent,
+   * Photo of the person, cropped to the avatar's shape. The initials mark shows while it is absent,
    * loading, or failed to load.
    */
   src?: string;
@@ -95,7 +96,7 @@ export function GdsGeneratedAvatar({
       role="img"
       aria-label={name}
       className={className}
-      style={{ display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: '50%', overflow: 'hidden', ...style }}
+      style={{ display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: 'var(--gds-radius-avatar)', overflow: 'hidden', ...style }}
     >
       <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
         <defs>

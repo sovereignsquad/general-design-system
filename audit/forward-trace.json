@@ -4,8 +4,8 @@
   "cellsEvaluated": 2480,
   "obligationsSatisfied": {
     "listed": 493,
-    "demoed": 356,
-    "explained": 213,
+    "demoed": 357,
+    "explained": 214,
     "variationsShown": 487,
     "useCase": 114
   },
@@ -139,23 +139,6 @@
     {
       "token": "--gds-radius-pin",
       "role": "radius-pin",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-radius-avatar",
-      "role": "radius-avatar",
       "declaredIn": [
         "styles.css"
       ],
@@ -5409,6 +5392,21 @@
     {
       "token": "--gds-radius-sheet",
       "role": "radius-sheet",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-radius-avatar",
+      "role": "radius-avatar",
       "declaredIn": [
         "styles.css"
       ],

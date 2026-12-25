@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Avatar shape follows the theme (#1181)
+
+- `GdsGeneratedAvatar` takes its corners from the theme's `avatar` radius role (`--gds-radius-avatar`) in place of a fixed circle. With the default theme it is a rounded square; a theme that wants circles sets the role to `9999px`.
+
 ### Phone bottom bar fit and focus (#1182)
 
 - In the `DiscoveryShell` phone bottom bar, `SidebarNavItem` and `NavLink` items stack the icon and right section over the label and share the width. An item is never narrower than its label, or than its icon and right section side by side; when the items at those widths do not fit the bar, the bar scrolls sideways. An item `description` is not shown in the bar. The rules are in `@sovereignsquad/gds-theme/styles.css`.

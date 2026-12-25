@@ -28,7 +28,7 @@ produces the same result, on the server and the client alike.
 
 ## Person avatar
 
-`GdsGeneratedAvatar` is a circle named by the person (`role="img"`, `aria-label={name}`).
+`GdsGeneratedAvatar` is named by the person (`role="img"`, `aria-label={name}`). Its shape is the theme's `avatar` radius role (`--gds-radius-avatar`).
 
 ```tsx
 <GdsGeneratedAvatar name={user.name} seed={user.id} src={user.photoUrl} size="md" />
@@ -36,7 +36,7 @@ produces the same result, on the server and the client alike.
 
 | Prop | Behaviour |
 |---|---|
-| `src` | Photo, cropped to the circle. The initials mark shows while it is absent, loading, or failed to load; a new URL is tried again |
+| `src` | Photo, cropped to the avatar's shape. The initials mark shows while it is absent, loading, or failed to load; a new URL is tried again |
 | `size` | `'xs'` to `'xl'` follow `--gds-control-height-*`; a number or CSS length is used as given. Default `'2.5em'` |
 | `name` | Required. Accessible name and source of the initials |
 | `seed` | Stable identity for the gradient angle; defaults to `name` |

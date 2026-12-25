@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "f9d92ff845004bfab2b35f1de10c1ca77059201c",
+  "commit": "34edf7c5a0e381f585d3d0d2dd5df51d6de86286",
   "counts": {
     "token-published": 574,
     "token-declared": 487,
@@ -47218,7 +47218,7 @@
       "name": "GdsGeneratedAvatarProps.name",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "string"
     },
@@ -47228,7 +47228,7 @@
       "name": "GdsGeneratedAvatarProps.seed",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "string"
     },
@@ -47238,7 +47238,7 @@
       "name": "GdsGeneratedAvatarProps.src",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "string"
     },
@@ -47248,7 +47248,7 @@
       "name": "GdsGeneratedAvatarProps.size",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "GdsAvatarSize | number | string"
     },
@@ -47258,7 +47258,7 @@
       "name": "GdsGeneratedAvatarProps.paletteSource",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "GdsGeneratedPaletteSource"
     },
@@ -47268,7 +47268,7 @@
       "name": "GdsGeneratedAvatarProps.category",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "GdsBadgeAccentName"
     },
@@ -47278,7 +47278,7 @@
       "name": "GdsGeneratedAvatarProps.shade",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "GdsBadgeAccentShade"
     },
@@ -47288,7 +47288,7 @@
       "name": "GdsGeneratedAvatarProps.colors",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "GdsGeneratedPaletteColors"
     },
@@ -47298,7 +47298,7 @@
       "name": "GdsGeneratedAvatarProps.className",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "string"
     },
@@ -47308,7 +47308,7 @@
       "name": "GdsGeneratedAvatarProps.style",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 31
+        "line": 32
       },
       "type": "CSSProperties"
     },
