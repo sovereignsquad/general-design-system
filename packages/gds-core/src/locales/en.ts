@@ -218,6 +218,7 @@ export const en = {
   'gds.discoveryShell.desktopNavigationLabel': "Toggle sidebar",
   'gds.accessibilityMode.label': "Accessibility mode",
   'gds.accessibilityMode.description': "Larger text, and pinch zoom is allowed",
+  'gds.accessibilityMode.textSize': "Text size",
   'gds.navigation.openMobile': "Open docs navigation",
   'gds.editorialCard.ctaLabel': "Explore",
   'gds.featureBand.emptyTitle': "No supporting details available",

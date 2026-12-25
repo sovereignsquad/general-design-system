@@ -68,6 +68,30 @@ describe('accessibility mode', () => {
     expect(toggle().checked).toBe(true);
   });
 
+  it('applies the chosen text size and remembers it', () => {
+    const onTextSizeChange = vi.fn();
+    const first = render(app({ onTextSizeChange }));
+    const size = (name: string) => screen.getByRole('radio', { name }) as HTMLInputElement;
+    expect(size('200%').checked).toBe(true);
+    expect(size('125%').disabled).toBe(true);
+    fireEvent.click(toggle());
+    expect(document.documentElement.getAttribute('data-gds-text-size')).toBe('200');
+    fireEvent.click(size('150%'));
+    expect(document.documentElement.getAttribute('data-gds-text-size')).toBe('150');
+    expect(onTextSizeChange).toHaveBeenCalledWith(150);
+    first.unmount();
+    expect(document.documentElement.hasAttribute('data-gds-text-size')).toBe(false);
+    render(app());
+    expect(size('150%').checked).toBe(true);
+    expect(document.documentElement.getAttribute('data-gds-text-size')).toBe('150');
+  });
+
+  it('starts from the default text size of the provider and ignores an unknown stored one', () => {
+    window.localStorage.setItem('gds-accessibility-mode-text-size', '300');
+    render(app({ defaultEnabled: true, defaultTextSize: 125 }));
+    expect(document.documentElement.getAttribute('data-gds-text-size')).toBe('125');
+  });
+
   it('shares the outer provider with a nested one', () => {
     render(
       <GdsProvider accessibilityMode={{ defaultEnabled: true }}>

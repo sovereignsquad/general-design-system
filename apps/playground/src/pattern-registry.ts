@@ -82,7 +82,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'components',
     section: 'Controls & Inputs',
-    summary: 'A mode you switch on yourself, off by default, that doubles the text size and allows pinch zoom in an installed app; your device remembers the choice.',
+    summary: 'A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsAccessibilityModeSwitch',
   },

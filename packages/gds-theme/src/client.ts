@@ -50,8 +50,8 @@ export { getGdsThemePresetDocument, type GdsThemePresetDocument } from './theme-
 export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource } from './font-lanes';
 export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme, useGdsLayoutStructure } from './theme-runtime';
 export { useGdsLocalePreference } from './locale-preference';
-export { useGdsAccessibilityMode } from './accessibility-mode.client';
-export type { GdsAccessibilityModeSettings, GdsAccessibilityModeState } from './accessibility-mode.client';
+export { useGdsAccessibilityMode, GDS_ACCESSIBILITY_TEXT_SIZES } from './accessibility-mode.client';
+export type { GdsAccessibilityModeSettings, GdsAccessibilityModeState, GdsAccessibilityTextSize } from './accessibility-mode.client';
 export type { UseGdsLocalePreferenceOptions, UseGdsLocalePreferenceResult } from './locale-preference';
 export type { GdsAmbientTheme } from './theme-runtime';
 export type { GdsStoredThemePresetState, GdsThemePresetSelection, GdsThemeScheme, UseGdsThemePresetStateOptions, UseGdsThemePresetStateResult } from './theme-runtime';

@@ -218,6 +218,7 @@ export const ja = {
   'gds.discoveryShell.desktopNavigationLabel': "サイドバーの切り替え",
   'gds.accessibilityMode.label': "アクセシビリティモード",
   'gds.accessibilityMode.description': "文字が大きくなり、ピンチ操作で拡大できます",
+  'gds.accessibilityMode.textSize': "文字サイズ",
   'gds.navigation.openMobile': "ドキュメントを開くナビゲーション",
   'gds.editorialCard.ctaLabel': "詳しく見る",
   'gds.featureBand.emptyTitle': "サポートの詳細はありません",

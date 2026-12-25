@@ -6,8 +6,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Accessibility mode: zoom and larger text (#1162)
 
-- `GdsAccessibilityModeSwitch` turns on an accessibility mode that sets the root text size to 200% and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
-- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `storageKey`, `onChange`), and `useGdsAccessibilityMode()` reads and sets the mode.
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
 - While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
 - While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
 

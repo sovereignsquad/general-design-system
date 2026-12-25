@@ -218,6 +218,7 @@ export const de = {
   'gds.discoveryShell.desktopNavigationLabel': "Seitenleiste umschalten",
   'gds.accessibilityMode.label': "Bedienungshilfen-Modus",
   'gds.accessibilityMode.description': "Größerer Text, und Zoomen mit zwei Fingern ist erlaubt",
+  'gds.accessibilityMode.textSize': "Textgröße",
   'gds.navigation.openMobile': "Öffnen Sie die Dokumentennavigation",
   'gds.editorialCard.ctaLabel': "Erkunden",
   'gds.featureBand.emptyTitle': "Keine unterstützenden Details verfügbar",

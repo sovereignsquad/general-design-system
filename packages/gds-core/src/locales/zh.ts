@@ -218,6 +218,7 @@ export const zh = {
   'gds.discoveryShell.desktopNavigationLabel': "切换侧边栏",
   'gds.accessibilityMode.label': "无障碍模式",
   'gds.accessibilityMode.description': "文字更大，并允许双指缩放",
+  'gds.accessibilityMode.textSize': "文字大小",
   'gds.navigation.openMobile': "打开文档导航",
   'gds.editorialCard.ctaLabel': "探索",
   'gds.featureBand.emptyTitle': "没有可用的支持细节",

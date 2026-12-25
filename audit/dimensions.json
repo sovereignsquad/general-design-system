@@ -32,73 +32,73 @@
     "packageParity": [
       {
         "locale": "ar",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "en",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 520,
+        "keys": 521,
         "missing": 0,
         "extra": 0
       }
@@ -252,77 +252,77 @@
       {
         "corpus": "package",
         "locale": "ar",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "de",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "es",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "fr",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "he",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "hu",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "it",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ja",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ko",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "ru",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "package",
         "locale": "zh",
-        "total": 520,
+        "total": 521,
         "untranslated": 0,
         "rate": 0
       }
@@ -382,11 +382,11 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1741
+        "atoms": 1746
       },
       {
         "kind": "prop",
-        "atoms": 1356
+        "atoms": 1357
       },
       {
         "kind": "variant",

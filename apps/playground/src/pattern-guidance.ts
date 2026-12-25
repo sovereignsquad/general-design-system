@@ -11,7 +11,7 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     whenNotToUse: 'Do not use it in place of a layout that already works with the browser text size.',
     states: [
       { name: 'Mode switched off', description: 'This is the default. The app looks and zooms as it did before.' },
-      { name: 'Mode switched on', description: 'The text size doubles, pinch zoom is allowed and the choice is remembered.' },
+      { name: 'Mode switched on', description: 'The text takes the chosen size, pinch zoom is allowed and the choice is remembered.' },
     ],
     dos: ['Place the switch where it can be found without zooming.'],
     donts: ['Do not size text in pixels, because it does not follow the mode.'],

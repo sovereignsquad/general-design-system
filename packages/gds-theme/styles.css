@@ -2418,10 +2418,20 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   z-index: calc(var(--mantine-z-index-overlay, 200) + 1);
 }
 
-/* Accessibility mode: type and rem-based sizes follow the root; shells scale their pixel tokens. */
+/* Accessibility mode: type and rem-based sizes follow the root; shells scale their pixel tokens.
+   --gds-text-scale carries the chosen step. */
 html[data-gds-accessibility-mode='on'] {
   --gds-text-scale: 2;
   font-size: calc(var(--gds-text-scale) * 100%);
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='125'] {
+  --gds-text-scale: 1.25;
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='150'] {
+  --gds-text-scale: 1.5;
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='175'] {
+  --gds-text-scale: 1.75;
 }
 html[data-gds-accessibility-mode='on'] * {
   overflow-wrap: break-word !important;
@@ -2475,7 +2485,8 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
   }
 }
 /* gds:accessibility-mode-spacing:end */
-.gds-accessibility-switch__body {
+.gds-accessibility-switch__body,
+.gds-accessibility-size__body {
   align-items: center;
   min-block-size: var(--gds-control-height-md);
 }
