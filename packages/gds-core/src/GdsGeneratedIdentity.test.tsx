@@ -43,6 +43,11 @@ describe('GdsGeneratedAvatar (#565)', () => {
 describe('GdsGeneratedAvatar photo and set sizes (#1155)', () => {
   const avatar = (c: HTMLElement) => c.querySelector('[data-gds-generated-avatar]') as HTMLElement;
 
+  it("takes its corners from the theme's avatar radius role", () => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" />);
+    expect(avatar(container).style.borderRadius).toBe('var(--gds-radius-avatar)');
+  });
+
   it('lays the photo over the initials and names the avatar once', () => {
     const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" src="/ada.jpg" />);
     const img = container.querySelector('img') as HTMLImageElement;
