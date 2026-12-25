@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Shell skip link and main landmark (#1164)
+
+- `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.
+- A shell nested in another GDS shell renders neither. A `main` rendered by the application takes the landmark over.
+- `GdsPageTemplate` components default to `landmark="none"` inside a GDS shell, and to `main` elsewhere as before.
+- `AuthShell` now renders its form column as `main`.
+
 ## 7.6.0 - 2026-12-25 — Corner shapes and colours from theme tokens, avatar shape by theme, phone bottom bar fit (#1184, #1181, #1182)
 
 ### Corner shapes and colours come from tokens (#1184)

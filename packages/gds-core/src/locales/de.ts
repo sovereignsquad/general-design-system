@@ -216,6 +216,7 @@ export const de = {
   'gds.chatSurface.sendLabel': "Schicken",
   'gds.discoveryShell.mobileNavigationLabel': "Navigation umschalten",
   'gds.discoveryShell.desktopNavigationLabel': "Seitenleiste umschalten",
+  'gds.shell.skipToContent': "Zum Hauptinhalt springen",
   'gds.navigation.openMobile': "Öffnen Sie die Dokumentennavigation",
   'gds.editorialCard.ctaLabel': "Erkunden",
   'gds.featureBand.emptyTitle': "Keine unterstützenden Details verfügbar",

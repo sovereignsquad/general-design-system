@@ -216,6 +216,7 @@ export const ko = {
   'gds.chatSurface.sendLabel': "보내기",
   'gds.discoveryShell.mobileNavigationLabel': "탐색 전환",
   'gds.discoveryShell.desktopNavigationLabel': "사이드바 전환",
+  'gds.shell.skipToContent': "본문으로 건너뛰기",
   'gds.navigation.openMobile': "문서 탐색 열기",
   'gds.editorialCard.ctaLabel': "탐색",
   'gds.featureBand.emptyTitle': "지원 세부정보가 없습니다.",

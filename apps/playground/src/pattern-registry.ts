@@ -112,7 +112,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'components',
     section: 'Shell & Navigation',
-    summary: 'Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.',
+    summary: 'Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'DiscoveryShell / AppShell',
   },

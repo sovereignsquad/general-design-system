@@ -216,6 +216,7 @@ export const he = {
   'gds.chatSurface.sendLabel': "לִשְׁלוֹחַ",
   'gds.discoveryShell.mobileNavigationLabel': "החלף ניווט",
   'gds.discoveryShell.desktopNavigationLabel': "החלף את סרגל הצד",
+  'gds.shell.skipToContent': "דלג לתוכן הראשי",
   'gds.navigation.openMobile': "פתח ניווט במסמכים",
   'gds.editorialCard.ctaLabel': "גלו",
   'gds.featureBand.emptyTitle': "אין פרטים תומכים זמינים",

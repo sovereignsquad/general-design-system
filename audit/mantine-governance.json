@@ -95,7 +95,8 @@
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-core/src/SectionPanel.tsx",
         "packages/gds-theme/src/GdsProvider.tsx",
-        "packages/gds-theme/src/theme.ts"
+        "packages/gds-theme/src/theme.ts",
+        "packages/gds-theme/styles.css"
       ]
     },
     {

@@ -358,7 +358,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Canonical searchable and filterable surface contract.": "Contrato de superficie canónico con capacidad de búsqueda y filtrado.",
   "Canonical section framing for official docs/reference pages with governed title, summary, and action rhythm.": "Marco de sección canónica para documentos oficiales/páginas de referencia con título, resumen y ritmo de acción gobernados.",
   "Canonical sidebar-first shell for authenticated apps.": "Primer shell de la barra lateral canónica para aplicaciones autenticadas.",
-  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.": "Primer shell canónico de la barra lateral con encabezado, barra lateral, región principal, colapso móvil y comportamiento de navegación fija.",
+  "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.": "Primer shell canónico de la barra lateral con encabezado, barra lateral, región principal, colapso móvil y comportamiento de navegación fija. Presione Tab en una página recién cargada para llegar al enlace de omisión que mueve el foco al contenido principal.",
   "Canonical social auth": "Autenticación social canónica",
   "Canonical social-auth placement inside the shared auth shell.": "Ubicación canónica de autenticación social dentro del shell de autenticación compartida.",
   "Canonical stepper-like flow shell for staged experiences.": "Carcasa de flujo canónica tipo paso a paso para experiencias en escena.",

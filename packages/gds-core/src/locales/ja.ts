@@ -216,6 +216,7 @@ export const ja = {
   'gds.chatSurface.sendLabel': "送信",
   'gds.discoveryShell.mobileNavigationLabel': "ナビゲーションを切り替え",
   'gds.discoveryShell.desktopNavigationLabel': "サイドバーの切り替え",
+  'gds.shell.skipToContent': "メインコンテンツへスキップ",
   'gds.navigation.openMobile': "ドキュメントを開くナビゲーション",
   'gds.editorialCard.ctaLabel': "詳しく見る",
   'gds.featureBand.emptyTitle': "サポートの詳細はありません",
