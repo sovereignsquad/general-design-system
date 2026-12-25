@@ -2,7 +2,7 @@ import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { GdsSearchButton, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
+import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
 import { patternGuidance } from './pattern-guidance';
 import { GDS_PUBLIC_COMPONENT_COUNT } from './generated-component-census';
@@ -360,10 +360,11 @@ function SiteSearchDemo() {
     group: 'Pages',
   })), []);
   return (
-    <>
+    <GdsStack gap="sm">
       <GdsSearchButton onOpen={() => setOpened(true)} shortcut={false} />
       <GdsSiteSearch opened={opened} onClose={() => setOpened(false)} items={items} onNavigate={(item) => navigate(item.href)} />
-    </>
+      <GdsSearchField items={items} onNavigate={(item) => navigate(item.href)} />
+    </GdsStack>
   );
 }
 

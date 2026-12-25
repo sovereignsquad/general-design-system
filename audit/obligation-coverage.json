@@ -1,10 +1,10 @@
 {
-  "evaluated": 1402,
+  "evaluated": 1411,
   "gapCount": 337,
   "excludedCount": 89,
   "byKind": {
     "prop": {
-      "evaluated": 1272,
+      "evaluated": 1281,
       "gaps": 299
     },
     "variant": {
@@ -178,7 +178,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 9
+        "line": 10
       },
       "unmet": [
         {
@@ -192,7 +192,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 9
+        "line": 10
       },
       "unmet": [
         {
@@ -892,7 +892,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -906,7 +906,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -920,7 +920,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -934,7 +934,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -948,7 +948,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -962,7 +962,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 83
+        "line": 84
       },
       "unmet": [
         {
@@ -3076,7 +3076,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 642
+        "line": 652
       },
       "unmet": [
         {
@@ -3090,7 +3090,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 642
+        "line": 652
       },
       "unmet": [
         {
@@ -3104,7 +3104,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 642
+        "line": 652
       },
       "unmet": [
         {
@@ -4112,7 +4112,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4126,7 +4126,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4140,7 +4140,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4154,7 +4154,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4168,7 +4168,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4182,7 +4182,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4196,7 +4196,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {
@@ -4210,7 +4210,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 38
+        "line": 39
       },
       "unmet": [
         {

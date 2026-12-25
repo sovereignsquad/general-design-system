@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useGdsInsideShell } from './GdsShellLandmark.client';
 import { Button, Card, Group } from '@mantine/core';
 import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { AsyncSurface, type AsyncSurfaceState } from './AsyncSurface';
@@ -116,10 +117,12 @@ export function PageTemplateFrame({
   actions,
   statusLabel,
   metadata,
-  landmark = 'main',
+  landmark: landmarkProp,
   children,
 }: GdsPageTemplateBaseProps & { id: GdsPageTemplateId }) {
   const { t } = useGdsTranslation();
+  const insideShell = useGdsInsideShell();
+  const landmark = landmarkProp ?? (insideShell ? 'none' : 'main');
   return (
     <GdsBox component={landmark === 'main' ? 'main' : 'div'} padding={{ base: 'panel-padding', md: 'panel-padding-xloose' }} data-gds-page-template={id}>
       <GdsStack gap="stack-gap-loose">
@@ -154,8 +157,6 @@ export function TemplateStateGate({
 }) {
   const { t } = useGdsTranslation();
   const retryLabel = retryLabelProp ?? t('gds.gdsPageTemplates.retryLabel', "Retry");
-
-  const retryAction = onRetry ? <Button variant="light" onClick={onRetry}>{retryLabel}</Button> : undefined;
   return (
     <AsyncSurface
       state={stateToAsyncState(state)}
@@ -168,7 +169,8 @@ export function TemplateStateGate({
       errorDescription={stateDescription(state === 'permission-denied' || state === 'not-found' ? state : 'error', t)}
       refreshingTitle={stateTitle('retrying', t)}
       refreshingDescription={stateDescription('retrying', t)}
-      retryAction={retryAction}
+      onRetry={onRetry}
+      retryLabel={retryLabel}
       compact={false}
       titleOrder={2}
     />

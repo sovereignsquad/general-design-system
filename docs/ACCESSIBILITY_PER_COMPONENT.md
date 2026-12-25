@@ -15,7 +15,7 @@ Scope: per-component keyboard, focus and screen-reader behaviour. The evidence e
 GDS is a component library, so accessibility is a shared contract:
 
 - **GDS provides (the "system"):** semantic roles, keyboard operability, focus management, visible focus (light/dark/forced-colors), state exposure (name/role/value), localized status announcements, and the CI gates that keep them from regressing.
-- **You provide (the "consumer"):** the real content and text alternatives, meaningful labels and link text, page structure (landmarks, headings, `lang`, page title, skip links), and running the `@sovereignsquad/gds-a11y` gate on your assembled routes.
+- **You provide (the "consumer"):** the real content and text alternatives, meaningful labels and link text, page structure (headings, `lang`, page title; landmarks and a skip link on pages built without a GDS page shell), and running the `@sovereignsquad/gds-a11y` gate on your assembled routes.
 
 Part of the system half ships in `@sovereignsquad/gds-theme/styles.css`, not in `GdsProvider`: the stylesheet's global `:focus-visible` rules, its `forced-colors` and `prefers-reduced-motion` overrides, and the overlay surface and scrim tokens load only with it. Importing it once is part of the consumer half ([INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md), section 3).
 
@@ -45,7 +45,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Activation | `Enter` and `Space` trigger the focused control without a pointer-only affordance. |
 | Escape | `Escape` closes governed drawers, menus, and temporary shells when present. |
 | Other keys | Arrow keys move inside roving/grouped controls where exposed; `Home`/`End` keep native behavior. |
-| Screen reader | header / navigation / main landmarks, named buttons and links; active route and expanded/collapsed nav state stay programmatic. |
+| Screen reader | header / navigation / main landmarks, a skip link in the page shells, named buttons and links; active route and expanded/collapsed nav state stay programmatic. |
 | Consumer recovery | If shell behavior regresses, pin the previous package version and keep route-local wrappers deleted until the contract is corrected. |
 
 ### Public, editorial & docs

@@ -9,6 +9,7 @@ import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea } from '@ma
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
+import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
@@ -130,6 +131,11 @@ export interface DiscoveryShellProps {
    * theme's layout structure.
    */
   phoneNavigation?: GdsPhoneNavigation;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
 }
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
@@ -167,7 +173,9 @@ export function DiscoveryShell({
   sidebarStyle: sidebarStyleProp,
   headerStyle: headerStyleProp,
   phoneNavigation: phoneNavigationProp,
+  skipLink,
 }: DiscoveryShellProps) {
+  const landmark = useGdsShellLandmark({ skipLink });
   const structure = useGdsLayoutStructure();
   const placement = navigation ?? structure.navigation;
   const sidebarStyle = sidebarStyleProp ?? structure.sidebarStyle;
@@ -262,7 +270,7 @@ export function DiscoveryShell({
   };
   const NavigationRegion = atEnd ? MantineAppShell.Aside : MantineAppShell.Navbar;
 
-  return (
+  return landmark.scope(
     <MantineAppShell
       header={{ height: headerHeight }}
       footer={footerAtThisWidth ? { height: footerHeight } : undefined}
@@ -274,6 +282,7 @@ export function DiscoveryShell({
       data-gds-header-style={headerStyle}
       data-gds-phone-navigation={phoneNavigation}
     >
+      {landmark.skipLink}
       <MantineAppShell.Header>
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
           {hideMobileNavigationToggle || bottomBar ? null : (
@@ -354,7 +363,7 @@ export function DiscoveryShell({
         </MantineAppShell.Footer>
       ) : null}
 
-      <MantineAppShell.Main onClick={() => {
+      <MantineAppShell.Main {...landmark.mainProps} onClick={() => {
         if (overlaysContent) {
           close();
         }

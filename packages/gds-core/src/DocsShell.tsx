@@ -43,6 +43,11 @@ export interface DocsShellProps {
   contentWidth?: number | 'sm' | 'md' | 'lg' | 'xl' | GdsContentWidthMode;
   /** Brand position in the header. Defaults to the active theme's layout structure. */
   headerAlign?: GdsHeaderAlign;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
 }
 
 interface DocsShellSidebarProps {
@@ -152,6 +157,7 @@ export function DocsShell({
   children,
   contentWidth: contentWidthProp,
   headerAlign: headerAlignProp,
+  skipLink,
 }: DocsShellProps) {
   const structure = useGdsLayoutStructure();
   const contentWidth = contentWidthProp ?? structure.contentWidth;
@@ -175,6 +181,7 @@ export function DocsShell({
 
   return (
     <DiscoveryShell
+      skipLink={skipLink}
       header={(
         <Box
           data-gds-docs-shell-header

@@ -219,6 +219,7 @@ export const es = {
   'gds.accessibilityMode.label': "Modo de accesibilidad",
   'gds.accessibilityMode.description': "Texto más grande y zoom con dos dedos permitido",
   'gds.accessibilityMode.textSize': "Tamaño del texto",
+  'gds.shell.skipToContent': "Saltar al contenido principal",
   'gds.navigation.openMobile': "Navegación de documentos abiertos",
   'gds.editorialCard.ctaLabel': "Explorar",
   'gds.featureBand.emptyTitle': "No hay detalles de respaldo disponibles",

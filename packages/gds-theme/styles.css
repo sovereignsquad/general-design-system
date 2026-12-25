@@ -2490,6 +2490,27 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
   align-items: center;
   min-block-size: var(--gds-control-height-md);
 }
+
+/* Shell skip link: parked above the viewport until it takes focus. */
+.gds-skip-link {
+  position: fixed;
+  inset-block-start: var(--gds-space-xs, 0.5rem);
+  inset-inline-start: var(--gds-space-xs, 0.5rem);
+  z-index: calc(var(--mantine-z-index-overlay, 200) + 3);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--gds-control-height-md);
+  padding-inline: var(--gds-space-md, 1rem);
+  background: var(--mantine-color-body);
+  color: var(--gds-text-primary, var(--mantine-color-text));
+  border: 1px solid var(--gds-border-card, var(--mantine-color-default-border));
+  border-radius: var(--gds-radius-button);
+  font-weight: 600;
+  transform: translateY(calc(-100% - var(--gds-space-xl, 2rem)));
+}
+.gds-skip-link:focus {
+  transform: none;
+}
 /* Badge composition stack (GH-488): Font Awesome layering model — a square
    1em-default box with absolutely-positioned, centered layers. Corner layers
    offset via transform; the optional cutout is a CSS mask (geometry, survives

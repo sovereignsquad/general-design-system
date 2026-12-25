@@ -219,6 +219,7 @@ export const ja = {
   'gds.accessibilityMode.label': "アクセシビリティモード",
   'gds.accessibilityMode.description': "文字が大きくなり、ピンチ操作で拡大できます",
   'gds.accessibilityMode.textSize': "文字サイズ",
+  'gds.shell.skipToContent': "メインコンテンツへスキップ",
   'gds.navigation.openMobile': "ドキュメントを開くナビゲーション",
   'gds.editorialCard.ctaLabel': "詳しく見る",
   'gds.featureBand.emptyTitle': "サポートの詳細はありません",

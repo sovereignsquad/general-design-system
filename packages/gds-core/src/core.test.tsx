@@ -2726,6 +2726,18 @@ describe('@sovereignsquad/gds-core', () => {
     expect(status).not.toHaveTextContent('not enough');
   });
 
+  it.each([
+    ['success', 'Success'],
+    ['error', 'Error'],
+    ['warning', 'Warning'],
+    ['info', 'Info'],
+    ['neutral', 'Notice'],
+    ['loading', 'In progress'],
+  ] as const)('badges a %s BannerNotice "%s" (#750)', (severity, label) => {
+    renderWithGds(<BannerNotice severity={severity} title="Title" />);
+    expect(screen.getByRole(severity === 'error' ? 'alert' : 'status').textContent).toBe(`${label}Title`);
+  });
+
   it('renders a one-line compact BannerNotice with no title (#642)', () => {
     renderWithGds(
       <BannerNotice variant="compact" severity="info" message="Preview mode — changes are not saved." />,
@@ -2895,6 +2907,24 @@ describe('@sovereignsquad/gds-core', () => {
       />,
     );
     expect(screen.getByText('Records loaded')).toBeInTheDocument();
+  });
+
+  it('gives AsyncSurface a medium themed retry button that is disabled while the retry is pending (#752)', async () => {
+    const user = userEvent.setup();
+    let settle = () => {};
+    const onRetry = vi.fn(() => new Promise<void>((resolve) => { settle = resolve; }));
+    renderWithGds(<AsyncSurface state="error" onRetry={onRetry} retryLabel="Load again" />);
+    const button = screen.getByRole('button', { name: 'Load again' });
+    expect(button).toHaveClass('mantine-Button-root');
+    expect(button).toHaveAttribute('data-size', 'md');
+
+    await user.click(button);
+    expect(button).toBeDisabled();
+    await user.click(button);
+    expect(onRetry).toHaveBeenCalledTimes(1);
+
+    await act(async () => { settle(); });
+    expect(button).toBeEnabled();
   });
 
   it('resolves surface presentation styles for inline, centered, and fill modes', () => {

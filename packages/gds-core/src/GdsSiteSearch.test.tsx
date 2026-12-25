@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
-import { GdsSearchButton, GdsSiteSearch, rankGdsSearchItems, type GdsSearchItem } from './GdsSiteSearch.client';
+import { GdsSearchButton, GdsSearchField, GdsSiteSearch, rankGdsSearchItems, type GdsSearchItem } from './GdsSiteSearch.client';
 
 const items: GdsSearchItem[] = [
   { id: 'page-releases', title: 'Release notes', href: '/releases', group: 'Pages', keywords: ['changelog', 'what is new'] },
@@ -94,6 +94,75 @@ describe('GdsSiteSearch', () => {
     rerender(<GdsSiteSearch opened onClose={() => {}} items={items} onNavigate={() => {}} />);
     await userEvent.type(screen.getByRole('combobox'), 'zebra');
     expect(screen.getByText('No results. Try another word.')).toBeInTheDocument();
+  });
+});
+
+describe('GdsSearchField', () => {
+  const field = () => screen.getByRole('combobox', { name: 'Search' });
+
+  it('lists ranked results below the field, limited, and announces their number', async () => {
+    renderWithGds(<GdsSearchField items={items} onNavigate={() => {}} limit={1} />);
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await userEvent.type(field(), 'table');
+    expect(field()).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByRole('option').map((option) => option.getAttribute('data-gds-search-href'))).toEqual([
+      '/patterns/data#entry-admin-data-table',
+    ]);
+    expect(screen.getByText('1 results')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('moves with the arrow keys, opens with Enter and clears the field', async () => {
+    const onNavigate = vi.fn();
+    renderWithGds(<GdsSearchField items={items} onNavigate={onNavigate} />);
+    await userEvent.type(field(), 'table');
+    await userEvent.keyboard('{ArrowUp}');
+    const last = screen.getAllByRole('option')[1];
+    expect(last).toHaveAttribute('aria-selected', 'true');
+    expect(field()).toHaveAttribute('aria-activedescendant', last.id);
+    await userEvent.keyboard('{Enter}');
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'p-tables' }));
+    expect(field()).toHaveValue('');
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    expect(field()).toHaveFocus();
+  });
+
+  it('opens a clicked result', async () => {
+    const onNavigate = vi.fn();
+    renderWithGds(<GdsSearchField items={items} onNavigate={onNavigate} />);
+    await userEvent.type(field(), 'cafe');
+    await userEvent.click(screen.getByRole('option'));
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'p-cafe' }));
+  });
+
+  it('closes the list with Escape, clears with a second Escape, and reopens with an arrow', async () => {
+    renderWithGds(<GdsSearchField items={items} onNavigate={() => {}} />);
+    await userEvent.type(field(), 'table');
+    await userEvent.keyboard('{Escape}');
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    expect(field()).toHaveValue('table');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(field()).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Escape}{Escape}');
+    expect(field()).toHaveValue('');
+  });
+
+  it('closes the list when focus leaves', async () => {
+    renderWithGds(<GdsSearchField items={items} onNavigate={() => {}} />);
+    await userEvent.type(field(), 'table');
+    await userEvent.tab();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it('says when nothing matches and while the items load', async () => {
+    const { rerender } = renderWithGds(<GdsSearchField items={undefined} onNavigate={() => {}} label="Find a setting" />);
+    const input = screen.getByRole('combobox', { name: 'Find a setting' });
+    await userEvent.type(input, 'zebra');
+    expect(screen.getByText('Loading the search index…')).toBeInTheDocument();
+    rerender(<GdsSearchField items={items} onNavigate={() => {}} label="Find a setting" />);
+    expect(screen.getByText('No results. Try another word.')).toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-expanded', 'false');
   });
 });
 

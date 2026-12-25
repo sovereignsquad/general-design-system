@@ -219,6 +219,7 @@ export const ar = {
   'gds.accessibilityMode.label': "وضع تسهيلات الاستخدام",
   'gds.accessibilityMode.description': "نص أكبر، مع السماح بالتكبير بإصبعين",
   'gds.accessibilityMode.textSize': "حجم النص",
+  'gds.shell.skipToContent': "تخطَّ إلى المحتوى الرئيسي",
   'gds.navigation.openMobile': "افتح التنقل في المستندات",
   'gds.editorialCard.ctaLabel': "استكشف",
   'gds.featureBand.emptyTitle': "لا توجد تفاصيل داعمة متاحة",

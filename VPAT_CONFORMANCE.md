@@ -56,7 +56,7 @@ Re-run the full evidence chain with `npm run verify:accessibility-evidence && np
 | **2.1.4** Character Key Shortcuts | Not Applicable | GDS defines no single-character key shortcuts; documented shortcuts are standard navigation keys. |
 | **2.2.1 / 2.2.2** Timing / Pause-Stop-Hide | Partially Supports | GDS ships no time-limited content; motion honors `prefers-reduced-motion` (motion tokens collapse to 0ms). Any consumer-introduced timing is the consumer's responsibility. |
 | **2.3.1** Three Flashes | Supports | No GDS component flashes; motion presets are subtle and reduced-motion-aware. |
-| **2.4.1** Bypass Blocks | Partially Supports | Governed shells expose landmark structure; a page-level skip link is the consumer's app-shell responsibility. |
+| **2.4.1** Bypass Blocks | Supports | `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a skip link and one `main` landmark. A page built without one of them provides its own. |
 | **2.4.2** Page Titled | Not Applicable | Page `<title>` is owned by the consumer application/route, not the component library. |
 | **2.4.3** Focus Order | Supports | Deterministic focus order per family; `expectGdsTabOrder` verifies expected keyboard stops in order in consumer CI. Evidence: keyboard records, `A11Y_CI_PACKAGE.md`. |
 | **2.4.4** Link Purpose (In Context) | Partially Supports | Link/action primitives preserve link semantics and accessible names; the consumer supplies meaningful link text. |

@@ -219,6 +219,7 @@ export const ru = {
   'gds.accessibilityMode.label': "Режим специальных возможностей",
   'gds.accessibilityMode.description': "Крупный текст, и разрешено масштабирование щипком",
   'gds.accessibilityMode.textSize': "Размер текста",
+  'gds.shell.skipToContent': "Перейти к основному содержимому",
   'gds.navigation.openMobile': "Открытая навигация по документам",
   'gds.editorialCard.ctaLabel': "Исследовать",
   'gds.featureBand.emptyTitle': "Подтверждающие данные отсутствуют.",

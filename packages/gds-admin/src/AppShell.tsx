@@ -48,6 +48,11 @@ export interface AppShellProps {
    * in `headerActions`. See THEME_GOVERNANCE.md, "Colour scheme".
    */
   showThemeToggle?: boolean;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
   /** Main content area. */
   children: ReactNode;
 }
@@ -78,6 +83,7 @@ export function AppShell({
   primaryHeading,
   secondaryHeading,
   accountHeading,
+  skipLink,
   children,
 }: AppShellProps) {
   const { t } = useGdsTranslation();
@@ -85,6 +91,7 @@ export function AppShell({
 
   return (
     <DiscoveryShell
+      skipLink={skipLink}
       headerHeight={headerContext ? 'var(--gds-layout-header-height-tall, 72px)' : undefined}
       header={(
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">

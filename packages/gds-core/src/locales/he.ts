@@ -219,6 +219,7 @@ export const he = {
   'gds.accessibilityMode.label': "מצב נגישות",
   'gds.accessibilityMode.description': "טקסט גדול יותר, ואפשר להגדיל בצביטה",
   'gds.accessibilityMode.textSize': "גודל הטקסט",
+  'gds.shell.skipToContent': "דלג לתוכן הראשי",
   'gds.navigation.openMobile': "פתח ניווט במסמכים",
   'gds.editorialCard.ctaLabel': "גלו",
   'gds.featureBand.emptyTitle': "אין פרטים תומכים זמינים",
