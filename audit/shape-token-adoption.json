@@ -1,60 +1,7 @@
 {
-  "declarationsScanned": 57,
-  "adopted": 45,
-  "allowlisted": 8,
+  "declarationsScanned": 177,
+  "allowlisted": 0,
   "violationCount": 0,
-  "byCategory": {
-    "circle": 8
-  },
-  "allowed": [
-    {
-      "at": "packages/gds-core/src/BottomTabBar.tsx:148",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/ChatSurface.tsx:146",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/GdsBadge.tsx:120",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/GdsGeneratedHero.tsx:416",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/GdsGeneratedThumbnail.tsx:485",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/GdsIconBadge.tsx:69",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-core/src/GdsNotificationBell.tsx:36",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    },
-    {
-      "at": "packages/gds-theme/src/VibeThemePicker.client.tsx:60",
-      "value": "'50%'",
-      "category": "circle",
-      "reviewBy": "2027-08-01"
-    }
-  ],
+  "allowed": [],
   "violations": []
 }

@@ -45,11 +45,11 @@ const meaningTokens: Record<MeaningVariant, MeaningTokens> = {
     fg: 'var(--gds-badge-validation-fg, var(--gds-badge-solid-success-fg, var(--gds-text-on-inverse, var(--mantine-color-white))))',
   },
   info: {
-    bg: 'var(--gds-bg-info-tag, #f1ece4)',
+    bg: 'var(--gds-bg-info-tag, var(--mantine-color-gray-1))',
     fg: 'var(--gds-bg-info-tag-fg, var(--gds-text-primary, var(--mantine-color-dark-7)))',
   },
   urgency: {
-    bg: 'var(--gds-brand-accent-tint, #f3ded5)',
+    bg: 'var(--gds-brand-accent-tint, var(--mantine-color-orange-0))',
     fg: 'var(--gds-brand-accent-tint-fg, var(--gds-text-primary, var(--mantine-color-dark-7)))',
   },
 };

@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
-  GDS_ACCENT_SHADES, getGdsExactContrastRatio, getGdsVibeThemeCssVariables,
+  GDS_ACCENT_SHADES, gdsTheme, getGdsExactContrastRatio, getGdsVibeThemeCssVariables,
   resolveGdsAccentTokens, type GdsAccentName, type GdsThemePresetId,
   useGdsAmbientTheme, useGdsTranslation,
 } from '@sovereignsquad/gds-theme';
@@ -47,7 +47,7 @@ export function GdsPinSystemReference({
     return accents.flatMap((accent) => GDS_ACCENT_SHADES.map((shade) => {
       const value = tokens[`--gds-accent-${accent}-${shade}`];
       // Filled mode: white icon on accent, measured with the release-gate resolver.
-      const filled = getGdsExactContrastRatio('#ffffff', value);
+      const filled = getGdsExactContrastRatio(gdsTheme.white, value);
       const outline = getGdsExactContrastRatio(value, surface);
       return { accent, shade, value, filled, outline };
     }));

@@ -65,7 +65,6 @@ export function PublicBrandFooter({
     <Paper
       component="footer"
       withBorder
-      radius="xl"
       p={compact ? 'card-padding-loose' : 'card-padding-xloose'}
       className={classNames?.root}
       data-layout-variant={layoutVariant}

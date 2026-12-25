@@ -110,7 +110,7 @@ export function AdminDataTable<T extends Record<string, unknown>>({
   const stateProps = stateBlockFor(state, error, empty);
 
   return (
-    <Paper withBorder radius="lg" p={0} data-gds-admin-table-state={state}>
+    <Paper withBorder p={0} data-gds-admin-table-state={state}>
       {(toolbar || actions) ? (
         <Group justify="space-between" align="center" gap="inline-gap" p="panel-padding" wrap="wrap">
           {toolbar}

@@ -93,19 +93,19 @@ function LoadingCard({ compact, size, density, variant }: { compact: boolean; si
   const contract = resolveGdsCardContract({ compact, size, density, variant });
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <Stack gap={contract.gap}>
         <AspectRatio ratio={contract.mediaRatio}>
-          <Skeleton radius="md" />
+          <Skeleton radius="var(--gds-radius-image)" />
         </AspectRatio>
         <Stack gap="stack-gap-xtight">
-          <Skeleton height={20} radius="sm" width="70%" />
-          <Skeleton height={14} radius="sm" width="100%" />
-          <Skeleton height={14} radius="sm" width="85%" />
+          <Skeleton height={20} radius="var(--gds-radius-sm)" width="70%" />
+          <Skeleton height={14} radius="var(--gds-radius-sm)" width="100%" />
+          <Skeleton height={14} radius="var(--gds-radius-sm)" width="85%" />
         </Stack>
         <Group justify="space-between" align="center">
-          <Skeleton height={18} radius="sm" width={72} />
-          <Skeleton height={36} radius="md" width={120} />
+          <Skeleton height={18} radius="var(--gds-radius-sm)" width={72} />
+          <Skeleton height={36} radius="var(--gds-radius-button)" width={120} />
         </Group>
       </Stack>
     </Card>
@@ -172,7 +172,7 @@ export function PublicProductCard({
     : {};
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes} {...interactiveProps}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes} {...interactiveProps}>
       <Stack gap={contract.gap}>
         {image ?? <ImageFallback compact={compact} seed={typeof title === 'string' ? title : 'gds-product'} label={typeof title === 'string' ? title : 'Product'} />}
 

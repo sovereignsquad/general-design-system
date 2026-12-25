@@ -371,7 +371,7 @@ export function GdsGeneratedHero({
         position: 'relative',
         aspectRatio: aspectRatio.replace(':', ' / '),
         overflow: 'hidden',
-        borderRadius: 'var(--mantine-radius-md, 12px)',
+        borderRadius: 'var(--gds-radius-image)',
         ...style,
       }}
     >
@@ -413,7 +413,7 @@ export function GdsGeneratedHero({
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              borderRadius: '50%',
+              borderRadius: 'var(--gds-radius-pill)',
               background: darkSurface(palette.accent),
               color: inverseColor,
               opacity: SLOT_OPACITY[size],

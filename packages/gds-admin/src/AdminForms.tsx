@@ -348,7 +348,7 @@ export function AdminFormStatus({ state, title, description, action }: AdminForm
           ? 'disabled'
           : 'info';
   return (
-    <Paper withBorder radius="lg" p="card-padding">
+    <Paper withBorder p="card-padding">
       <StateBlock
         variant={variant}
         title={title ?? statusTitle[state]}
@@ -405,7 +405,7 @@ export function AdminFormActions({
   const tertiary = deleteAction ? [...tertiaryActions, { color: 'red', ...deleteAction }] : tertiaryActions;
 
   return (
-    <Paper withBorder radius="xl" p="card-padding">
+    <Paper withBorder p="card-padding">
       <Group justify="space-between" gap="inline-gap" wrap="wrap">
         <Stack gap="text-gap-xtight">
           <AdminFormStateLabel submitting={submitting} dirty={dirty} />

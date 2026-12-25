@@ -33,7 +33,7 @@ export function ChoiceChip({
   const sharedProps = {
     variant: active ? 'filled' : 'light',
     size: 'sm' as const,
-    radius: 'xl' as const,
+    radius: 'var(--gds-radius-chip)',
     ...props,
   };
 
@@ -116,11 +116,11 @@ function SelectionBadge<T extends string>({
       component="button"
       type="button"
       role="radio"
+      radius="var(--gds-radius-chip)"
       aria-checked={active}
       tabIndex={isTabStop ? 0 : -1}
       data-gds-selection-value={option.value}
       disabled={option.disabled}
-      radius="xl"
       size={size === 'macro' ? 'lg' : 'md'}
       onClick={() => {
         if (!option.disabled) {

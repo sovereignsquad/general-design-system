@@ -93,7 +93,7 @@ export function StateBlock({
       ta={centeredText ? 'center' : 'left'}
       style={layout}
     >
-      <ThemeIcon variant="light" color={config.color} size={compact ? 'lg' : 'xl'} radius="xl">
+      <ThemeIcon variant="light" color={config.color} size={compact ? 'lg' : 'xl'} radius="var(--gds-radius-badge)">
         {icon ?? config.icon}
       </ThemeIcon>
       <Stack gap="text-gap" align={headingAlign}>

@@ -334,9 +334,9 @@
   },
   "themeControl": {
     "mantineVarsGdsDeclares": 9,
-    "mantineVarsGdsConsumes": 93,
-    "mantineVarsGdsConsumesButNeverDeclares": 86,
-    "mantineComponentsWithGdsDefaults": 35,
+    "mantineVarsGdsConsumes": 89,
+    "mantineVarsGdsConsumesButNeverDeclares": 82,
+    "mantineComponentsWithGdsDefaults": 36,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -346,6 +346,7 @@
       "Checkbox",
       "Radio",
       "Switch",
+      "Avatar",
       "Pill",
       "SegmentedControl",
       "CardSection",

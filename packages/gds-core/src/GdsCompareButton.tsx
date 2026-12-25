@@ -58,7 +58,6 @@ export function GdsCompareButton({
     <Button
       type="button"
       variant="outline"
-      radius="xl"
       size="sm"
       aria-pressed={added}
       disabled={disabled}

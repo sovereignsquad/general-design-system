@@ -99,7 +99,7 @@ const PIN_HEAD_CENTER_OFFSET = GDS_PIN_HEAD_CENTER_OFFSET;
 const ICON_SCALE = GDS_PIN_ICON_SCALE;
 
 /** Fixed dark-neutral fill for the emoji-mode disc, same value as `GdsBadge`'s emoji coin. Not theme-derived. */
-const EMOJI_DISC_FILL = 'var(--mantine-color-dark-7, #1f2937)';
+const EMOJI_DISC_FILL = 'var(--mantine-color-dark-7)';
 
 /**
  * Category-colored map-pin marker: pin outline + centered icon in one `accent` color.

@@ -145,7 +145,7 @@ export function SourceBlock({ sourceType, sourceUrl, lastChecked, priceStatus, s
   }
 
   return (
-    <Paper withBorder radius="lg" p="card-padding" data-gds-source-block="">
+    <Paper withBorder p="card-padding" data-gds-source-block="">
       <Stack gap="stack-gap-xtight">
         <Group gap="inline-gap-xtight">
           <GdsIcon icon="SourceInfo" size="sm" />
@@ -215,7 +215,6 @@ export function ConfirmChecklist({ items, title }: ConfirmChecklistProps) {
   return (
     <Paper
       withBorder
-      radius="lg"
       p="card-padding"
       data-gds-confirm-checklist=""
       style={{ background: ROLE_WARNING_TINT_BG, borderColor: 'var(--gds-state-warning, var(--mantine-color-yellow-6))' }}

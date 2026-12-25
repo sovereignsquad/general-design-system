@@ -125,7 +125,7 @@ export const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(function
       ref={ref}
       tabIndex={focusable ? -1 : undefined}
       withBorder
-      radius="md"
+      radius="var(--gds-radius-surface)"
       p="card-padding-tight"
       role={live ? (severity === 'error' ? 'alert' : 'status') : 'group'}
       aria-live={live && livePolicy !== 'off' ? livePolicy : undefined}
@@ -173,7 +173,7 @@ export function BannerNotice({
 
   if (variant === 'compact') {
     return (
-      <Paper withBorder radius="lg" p="card-padding-xtight">
+      <Paper withBorder p="card-padding-xtight">
         <Group
           justify="center"
           align="center"
@@ -193,7 +193,6 @@ export function BannerNotice({
   return (
     <Paper
       withBorder
-      radius="lg"
       p="card-padding"
       role={severity === 'error' ? 'alert' : 'status'}
       aria-live={livePolicy === 'off' ? undefined : livePolicy}
@@ -248,7 +247,7 @@ export function NotificationCenterView({
   const visibleNotifications = notifications.filter((item) => item.persistence !== 'announcement-only' && !item.announcementOnly);
 
   return (
-    <Paper withBorder radius="lg" p="card-padding" role="region" aria-label={typeof title === 'string' ? title : 'Notifications'}>
+    <Paper withBorder p="card-padding" role="region" aria-label={typeof title === 'string' ? title : 'Notifications'}>
       <Stack gap="stack-gap">
         <Group justify="space-between" align="center">
           <GdsTitle order={4}>{title}</GdsTitle>

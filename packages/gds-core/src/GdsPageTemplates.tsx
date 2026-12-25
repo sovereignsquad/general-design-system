@@ -342,7 +342,7 @@ export function GdsAnalyticsTemplate<T extends Record<string, unknown> = Record<
                 ) : (chart ?? <StateBlock variant="not-enough-data" title={t('gds.gdsPageTemplates.analytics.noChartTitle', "No chart available")} description={t('gds.gdsPageTemplates.analytics.noChartDescription', "The data is in the table below.")} compact titleOrder={3} />)}
               </GdsStack>
             </SectionPanel>
-            {insight ? <Card withBorder radius="lg" padding="card-padding">{insight}</Card> : null}
+            {insight ? <Card withBorder padding="card-padding">{insight}</Card> : null}
             {table ?? <SimpleDataTable rows={rows} columns={columns} emptyTitle={t('gds.gdsPageTemplates.analytics.emptyTitle', "No data for this period")} emptyDescription={t('gds.gdsPageTemplates.analytics.emptyDescription', "Choose another period or check back later.")} stateTitleOrder={3} />}
           </GdsStack>
         )}
@@ -372,8 +372,8 @@ export function GdsPublicEventTemplate({
         retryLabel={retryLabel}
         successContent={(
           <GdsGrid columns={{ base: 1, md: media ? 2 : 1 }} gap="grid-gap-loose">
-            {media ? <Card withBorder radius="lg" padding="card-padding">{media}</Card> : <StateBlock variant="empty" title={t('gds.gdsPageTemplates.event.noMediaTitle', "No image")} description={t('gds.gdsPageTemplates.event.noMediaDescription', "This event has no image.")} compact titleOrder={2} />}
-            <Card withBorder radius="lg" padding="card-padding-loose">
+            {media ? <Card withBorder padding="card-padding">{media}</Card> : <StateBlock variant="empty" title={t('gds.gdsPageTemplates.event.noMediaTitle', "No image")} description={t('gds.gdsPageTemplates.event.noMediaDescription', "This event has no image.")} compact titleOrder={2} />}
+            <Card withBorder padding="card-padding-loose">
               <Stack gap="stack-gap">
                 <Group gap="inline-gap-tight" wrap="wrap">
                   <Badge variant="light">{t('gds.gdsPageTemplates.event.badge', "Event")}</Badge>
@@ -441,7 +441,7 @@ export function GdsEmptyStateTemplate({
 }: GdsEmptyStateTemplateProps) {
   return (
     <PageTemplateFrame id="empty-state-page" state={state} title={title} description={description} {...props}>
-      <Card withBorder radius="lg" padding="card-padding-xloose">
+      <Card withBorder padding="card-padding-xloose">
         <Stack align="center" gap="stack-gap-loose" ta="center">
           {illustration}
           <GdsTitle order={2}>{title}</GdsTitle>
@@ -458,7 +458,7 @@ export function GdsPageTemplateCatalog() {
   return (
     <GdsStack gap="stack-gap">
       {templateConfigs.map((template) => (
-        <Card key={template.id} withBorder radius="lg" padding="card-padding-loose">
+        <Card key={template.id} withBorder padding="card-padding-loose">
           <Stack gap="stack-gap-tight">
             <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{template.title}</GdsTitle>

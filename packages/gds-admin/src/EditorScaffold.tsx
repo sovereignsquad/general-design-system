@@ -54,7 +54,6 @@ export function EditorScaffold({
         stickyFooter ? (
           <Paper
             withBorder
-            radius="xl"
             p="card-padding"
             style={{
               position: 'sticky',

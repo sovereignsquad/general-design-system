@@ -122,7 +122,7 @@ export function GdsThreadList({
                 }}
               >
                 <Group gap="inline-gap-tight" wrap="nowrap" align="flex-start">
-                  <Avatar src={thread.avatarSrc} name={thread.avatarName ?? thread.title} alt={thread.avatarName ?? thread.title} radius="xl" size="md" />
+                  <Avatar src={thread.avatarSrc} name={thread.avatarName ?? thread.title} alt={thread.avatarName ?? thread.title} size="md" />
                   <Box style={{ minWidth: 0, flex: 1 }}>
                     <Group gap="inline-gap-xtight" justify="space-between" wrap="nowrap">
                       <Text size="sm" fw={thread.unread ? 700 : 500} truncate>

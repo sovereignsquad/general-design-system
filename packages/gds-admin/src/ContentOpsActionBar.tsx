@@ -36,7 +36,7 @@ export function ContentOpsActionBar({
   tertiaryAction,
 }: ContentOpsActionBarProps) {
   return (
-    <Paper withBorder radius="xl" p="card-padding">
+    <Paper withBorder p="card-padding">
       <Group justify="space-between" align="center" gap="inline-gap" wrap="wrap">
         <Group gap="inline-gap-tight" wrap="wrap">
           <Badge color={saving ? 'violet' : dirty ? 'yellow' : 'teal'} variant="light">

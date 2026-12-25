@@ -18,7 +18,7 @@ describe('GdsIconBadge (#638)', () => {
   it('renders a flat circular disc in the given accent color', () => {
     const { container } = renderWithGds(<GdsIconBadge accent="ocean" shade="deep" icon="Location" label="Nearby" />);
     const mark = container.querySelector('[data-gds-icon-badge]') as HTMLElement;
-    expect(mark.style.borderRadius).toBe('50%');
+    expect(mark.style.borderRadius).toBe('var(--gds-radius-badge)');
     expect(mark.style.background).toContain('--gds-accent-ocean-deep');
   });
 });

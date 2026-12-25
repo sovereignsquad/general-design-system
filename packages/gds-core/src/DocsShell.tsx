@@ -218,7 +218,7 @@ export function DocsShell({
                         id={inlineNavId}
                         mt="section-gap-xtight"
                         p="card-padding-tight"
-                        radius="sm"
+                        radius="var(--gds-radius-surface)"
                         withBorder
                         onClickCapture={(event) => {
                           if (isNavigationActivationTarget(event.target)) {

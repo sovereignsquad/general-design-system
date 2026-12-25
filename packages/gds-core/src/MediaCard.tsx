@@ -46,7 +46,7 @@ export function MediaCard({
   const contract = resolveGdsCardContract({ size, density, variant });
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <CardSection pos="relative">
         {image}
         {overlay ? (

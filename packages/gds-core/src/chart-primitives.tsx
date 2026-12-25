@@ -24,7 +24,7 @@ export interface SemanticChartFrameProps {
  */
 export function SemanticChartFrame({ title, summary, children, labelledBy, describedBy }: SemanticChartFrameProps) {
   return (
-    <Paper withBorder radius="md" p="card-padding" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
+    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding" role="img" aria-labelledby={labelledBy} aria-describedby={describedBy}>
       <Stack gap="stack-gap-tight">
         <Text id={labelledBy} fw={700}>{title}</Text>
         <Text id={describedBy} size="sm" c="dimmed">{summary}</Text>
@@ -45,7 +45,7 @@ function Bars({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: GdsSer
       {data.map((item) => (
         <Group key={`${item.group ?? 'series'}-${item.label}`} gap="inline-gap-xtight" wrap="nowrap">
           <Text size="xs" miw={96}>{item.label}</Text>
-          <Box h={12} bg={getGdsSeriesColor(tone)} style={{ width: `${Math.max(4, Math.abs(item.value ?? 0) / max * 100)}%`, borderRadius: 'var(--mantine-radius-sm)' }} />
+          <Box h={12} bg={getGdsSeriesColor(tone)} style={{ width: `${Math.max(4, Math.abs(item.value ?? 0) / max * 100)}%`, borderRadius: 'var(--gds-radius-sm)' }} />
           <Text size="xs" c="dimmed">{item.value ?? '-'}</Text>
         </Group>
       ))}
@@ -174,8 +174,8 @@ function Gauge({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: GdsSe
 
   return (
     <Stack gap="stack-gap-xtight">
-      <Box h={18} bg="var(--gds-bg-info-tag, var(--mantine-color-gray-1))" style={{ borderRadius: 'var(--mantine-radius-xl)', overflow: 'hidden' }}>
-        <Box h="100%" bg={getGdsSeriesColor(tone)} style={{ width, borderRadius: 'var(--mantine-radius-xl)' }} />
+      <Box h={18} bg="var(--gds-bg-info-tag, var(--mantine-color-gray-1))" style={{ borderRadius: 'var(--gds-radius-pill)', overflow: 'hidden' }}>
+        <Box h="100%" bg={getGdsSeriesColor(tone)} style={{ width, borderRadius: 'var(--gds-radius-pill)' }} />
       </Box>
       <Text size="xs" c="dimmed">{data[0]?.label ?? 'Current'}: {data[0]?.value ?? '-'}</Text>
     </Stack>
@@ -199,7 +199,7 @@ function Heatmap({ data, tone = 'primary' }: { data: GdsChartDatum[]; tone?: Gds
           p="panel-padding-xtight"
           style={{
             minHeight: 48,
-            borderRadius: 'var(--mantine-radius-sm)',
+            borderRadius: 'var(--gds-radius-sm)',
             background: getGdsSeriesColor(tone),
             opacity: Math.max(0.22, Math.abs(item.value ?? 0) / max),
           }}

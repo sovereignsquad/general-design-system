@@ -33,7 +33,7 @@ const dotStyle: CSSProperties = {
   height: '0.55em',
   color: 'var(--gds-badge-attention)',
   boxShadow: '0 0 0 0.15em var(--gds-bg-card)',
-  borderRadius: '50%',
+  borderRadius: 'var(--gds-radius-pill)',
   pointerEvents: 'none',
 };
 
@@ -65,7 +65,6 @@ export function GdsNotificationBell({
   return (
     <ActionIcon
       variant="subtle"
-      radius="xl"
       aria-label={unread ? resolvedUnreadLabel : resolvedLabel}
       disabled={disabled}
       onClick={onClick}

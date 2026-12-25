@@ -52,9 +52,9 @@ const toneColors: Record<GdsBadgeTone, BadgeColors> = {
   danger: { bg: 'var(--gds-badge-solid-danger)', fg: 'var(--gds-badge-solid-danger-fg)' },
   info: { bg: 'var(--gds-badge-solid-info)', fg: 'var(--gds-badge-solid-info-fg)' },
   neutral: {
-    bg: 'var(--gds-bg-card, var(--mantine-color-gray-1, #f1f3f5))',
-    fg: 'var(--gds-text-primary, var(--mantine-color-dark-7, #1f2937))',
-    border: '1px solid var(--gds-border-card, var(--mantine-color-gray-4, #ced4da))',
+    bg: 'var(--gds-bg-card, var(--mantine-color-gray-1))',
+    fg: 'var(--gds-text-primary, var(--mantine-color-dark-7))',
+    border: '1px solid var(--gds-border-card, var(--mantine-color-gray-4))',
   },
 };
 
@@ -101,7 +101,7 @@ interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'var
  * Emoji badge glyph: centered on a fixed dark-neutral disc,
  * never directly on the badge's own accent/tone background. The disc uses
  * the same fixed neutral-dark value `toneColors.neutral` already uses for
- * its own foreground below (`var(--mantine-color-dark-7, #1f2937)`) — not a
+ * its own foreground below (`var(--mantine-color-dark-7)`) — not a
  * theme- or brand-specific color — so it reads consistently against every
  * accent and every built-in preset, the same way the curated accent
  * palette itself stays fixed across presets.
@@ -117,8 +117,8 @@ function GdsBadgeEmojiCoin({ emoji }: { emoji: string }) {
         justifyContent: 'center',
         width: '1.35em',
         height: '1.35em',
-        borderRadius: '50%',
-        background: 'var(--mantine-color-dark-7, #1f2937)',
+        borderRadius: 'var(--gds-radius-pill)',
+        background: 'var(--mantine-color-dark-7)',
         fontSize: '0.75em',
         lineHeight: 1,
         flexShrink: 0,
@@ -164,7 +164,7 @@ export function GdsBadge(props: GdsBadgeProps) {
   }
 
   const colors: BadgeColors = accent
-    ? { bg: accentToken(accent), fg: `var(--gds-accent-${accent}-base-on, var(--gds-accent-${accent}-on, #ffffff))` }
+    ? { bg: accentToken(accent), fg: `var(--gds-accent-${accent}-base-on, var(--gds-accent-${accent}-on, var(--mantine-color-white)))` }
     : toneColors[tone ?? 'neutral'];
 
   // The failsafe (issue 525): a badge with no `emoji` keeps its Tabler

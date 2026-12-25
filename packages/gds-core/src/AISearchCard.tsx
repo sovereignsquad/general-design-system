@@ -67,7 +67,7 @@ export function AISearchCard({
   };
 
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose" role="search" aria-label={ariaLabel}>
+    <Card withBorder padding="card-padding-loose" role="search" aria-label={ariaLabel}>
       <Stack gap="stack-gap-tight">
         <Group justify="flex-end">
           <MeaningBadge variant="info" label={betaLabel} />

@@ -280,7 +280,7 @@ export function GdsConfirmProvider({
     <GdsConfirmContext.Provider value={value}>
       {children}
       {undoState ? (
-        <Paper withBorder radius="md" p="card-padding-tight" mb="section-gap-tight" role="status" aria-live="polite" aria-label={t('gds.confirm.undoTitle', 'Action can be undone')}>
+        <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding-tight" mb="section-gap-tight" role="status" aria-live="polite" aria-label={t('gds.confirm.undoTitle', 'Action can be undone')}>
           <Group justify="space-between">
             <Stack gap="text-gap-xtight">
               <Text fw={700} size="sm">{t('gds.confirm.undoTitle', 'Action can be undone')}</Text>

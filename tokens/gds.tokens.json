@@ -202,8 +202,8 @@
         }
       },
       "tour-spotlight-radius": {
-        "$type": "dimension",
-        "$value": "12px",
+        "$type": "com.sovereignsquad.gds.cssComputed",
+        "$value": "var(--gds-radius-surface)",
         "$description": "Theme-invariant GDS token \"tour-spotlight-radius\" — identical under every preset.",
         "$extensions": {
           "com.sovereignsquad.gds": {

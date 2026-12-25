@@ -8,6 +8,7 @@ import { gdsSeededRandom, resolveGdsGeneratedPaletteHex } from './generated-art-
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
 import type { GdsGeneratedThumbnailAspectRatio, GdsGeneratedThumbnailBackground, GdsGeneratedThumbnailCategory } from './GdsGeneratedThumbnail';
 import type { GdsGeneratedHeroAspectRatio, GdsGeneratedHeroBackground, GdsGeneratedHeroBadge } from './GdsGeneratedHero';
+import { gdsTheme } from '@sovereignsquad/gds-theme';
 import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
 
 /**
@@ -175,7 +176,7 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
               })
               .join('')
           : '';
-  const inverse = '#ffffff';
+  const inverse = gdsTheme.white;
   const pillBg = mixHexTowardBlack(palette.accent, 30);
   const gradientDark = mixHexTowardBlack(palette.primary, 30);
 
@@ -332,7 +333,7 @@ function computeIconFieldSvg(seed: string, badges: GdsGeneratedHeroBadge[], widt
     const rotationDeg = (placementRandom() - 0.5) * 40;
     const badge = badges[Math.floor(pickRandom() * badges.length)];
     groups.push(
-      `<g transform="translate(${x} ${y}) rotate(${rotationDeg}) scale(${size / 24})" opacity="0.1"><g transform="translate(-12 -12)">${iconSvg(badge.icon, '#ffffff', 24)}</g></g>`,
+      `<g transform="translate(${x} ${y}) rotate(${rotationDeg}) scale(${size / 24})" opacity="0.1"><g transform="translate(-12 -12)">${iconSvg(badge.icon, gdsTheme.white, 24)}</g></g>`,
     );
   }
   return groups.join('');
@@ -385,7 +386,7 @@ export function buildGdsHeroSvg(options: GdsGeneratedHeroSvgOptions): string {
       return `
       <g transform="translate(${cx} ${cy}) rotate(${jitterDeg})" opacity="${SLOT_OPACITY[size]}">
         <circle r="${boxSize / 2}" fill="${accentDark}" stroke="${gradientDark}" stroke-width="2" />
-        <g transform="translate(${-boxSize * 0.275} ${-boxSize * 0.275})">${iconSvg(badge.icon, '#ffffff', boxSize * 0.55)}</g>
+        <g transform="translate(${-boxSize * 0.275} ${-boxSize * 0.275})">${iconSvg(badge.icon, gdsTheme.white, boxSize * 0.55)}</g>
       </g>`;
     })
     .join('');

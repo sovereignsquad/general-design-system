@@ -382,7 +382,8 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:axis-css` — fails when the default axis tokens in `styles.css` differ from their source
 - `npm run verify:default-lane-axis-tokens` — checks that each axis token read without a fallback resolves in lanes without the preset runtime
 - `npm run verify:motion-scale` — fails when a shipped transition or animation bypasses the motion scale
-- `npm run verify:shape-token-adoption` — fails when a component hardcodes a corner radius
+- `npm run verify:shape-token-adoption` — fails when package code sets a corner shape outside the theme's radius tokens
+- `npm run verify:colour-literals` — fails when gds-core or gds-admin hardcodes a hex colour
 - `npm run verify:density-token-adoption` — fails when component spacing does not come from a density space role
 - `npm run verify:a11y-floor` — checks accessibility minimums across every preset and colour scheme
 - `npm run verify:accent-contrast` — computes the contrast guarantee of the accent axis

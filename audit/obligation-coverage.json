@@ -3076,7 +3076,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 645
+        "line": 642
       },
       "unmet": [
         {
@@ -3090,7 +3090,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 645
+        "line": 642
       },
       "unmet": [
         {
@@ -3104,7 +3104,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 645
+        "line": 642
       },
       "unmet": [
         {

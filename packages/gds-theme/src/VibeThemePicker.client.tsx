@@ -57,7 +57,7 @@ export function VibeThemePicker({ value, onChange, label = 'Choose theme' }: Vib
               style={{
                 width: 32,
                 height: 32,
-                borderRadius: '50%',
+                borderRadius: 'var(--gds-radius-pill)',
                 border: selected
                   ? `3px solid ${vars['--gds-vibe-text']}`
                   : `2px solid ${vars['--gds-vibe-border']}`,

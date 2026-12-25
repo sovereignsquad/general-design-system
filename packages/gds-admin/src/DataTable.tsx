@@ -48,7 +48,7 @@ export function DataTable<T extends Record<string, unknown>>({ data, columns, lo
 
   return (
     <Paper withBorder pos="relative" style={{ overflow: 'hidden' }}>
-      <LoadingOverlay visible={loading} zIndex={1000} overlayProps={{ radius: 'sm', blur: 2 }} />
+      <LoadingOverlay visible={loading} zIndex={1000} overlayProps={{ radius: 'var(--gds-radius-surface)', blur: 2 }} />
       <GdsTableScrollContainer>
 <Table striped highlightOnHover>
         <Table.Thead>

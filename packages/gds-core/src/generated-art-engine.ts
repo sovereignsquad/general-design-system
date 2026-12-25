@@ -1,4 +1,4 @@
-import { mixCssColors, resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
+import { gdsTheme, mixCssColors, resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
 
 /** Axis-derived defaults, for the paths where a CSS variable cannot resolve. */
 const gdsResolvedAccentFallback = resolveGdsAccentTokens(undefined, 'light');
@@ -208,7 +208,7 @@ function applyHexTint(color: string, options: ResolveGdsGeneratedPaletteHexOptio
   if (!options.tintWithBackground || options.mixRatio === undefined) {
     return color;
   }
-  return mixCssColors(color, options.tintWithBackground, options.mixRatio, '#ffffff');
+  return mixCssColors(color, options.tintWithBackground, options.mixRatio, gdsTheme.white);
 }
 
 export function resolveGdsGeneratedPaletteHex(options: ResolveGdsGeneratedPaletteHexOptions = {}): GdsGeneratedPalette {

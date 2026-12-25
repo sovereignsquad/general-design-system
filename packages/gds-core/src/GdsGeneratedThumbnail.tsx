@@ -389,7 +389,7 @@ export function GdsGeneratedThumbnail({
         position: 'relative',
         aspectRatio: aspectRatio.replace(':', ' / '),
         overflow: 'hidden',
-        borderRadius: 'var(--mantine-radius-md, 12px)',
+        borderRadius: 'var(--gds-radius-thumbnail)',
         ...style,
       }}
     >
@@ -482,7 +482,7 @@ export function GdsGeneratedThumbnail({
                 width: '1.9em',
                 height: '1.9em',
                 marginInlineStart: index === 0 ? '-0.3em' : '-0.5em',
-                borderRadius: '50%',
+                borderRadius: 'var(--gds-radius-pill)',
                 background: pillBg,
                 color: inverseColor,
                 border: '2px solid ' + darkSurface(palette.primary),

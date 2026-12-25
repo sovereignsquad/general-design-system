@@ -38,7 +38,7 @@ export function ProgressCard({
 }: ProgressCardProps) {
   const labelId = useId();
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose" role="group" aria-labelledby={labelId}>
+    <Card withBorder padding="card-padding-loose" role="group" aria-labelledby={labelId}>
       <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start">
           <Stack gap="text-gap-tight">
@@ -62,7 +62,7 @@ export function ProgressCard({
               {Math.round(progress)}%
             </Text>
           </Group>
-          <Progress value={progress} radius="xl" size="md" />
+          <Progress value={progress} radius="var(--gds-radius-pill)" size="md" />
         </Stack>
       </Stack>
     </Card>

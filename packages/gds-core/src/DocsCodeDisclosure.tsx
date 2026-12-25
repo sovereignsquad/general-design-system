@@ -59,7 +59,7 @@ export function DocsCodeDisclosure({ code, loadCode, language, label, defaultOpe
   return (
     <Accordion
       variant="contained"
-      radius="lg"
+      radius="var(--gds-radius-panel)"
       value={opened ? 'code' : null}
       onChange={(value) => setOpen(value === 'code')}
       data-gds-code-disclosure=""

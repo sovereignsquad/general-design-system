@@ -95,7 +95,7 @@ export function AccentPanel({
   const styles = resolveAccentPanelStyles(tone, variant);
 
   return (
-    <Paper withBorder radius="lg" p="card-padding-loose" data-gds-surface-tint="" style={{ ...styles, '--gds-surface-tint': styles.backgroundColor } as CSSProperties}>
+    <Paper withBorder p="card-padding-loose" data-gds-surface-tint="" style={{ ...styles, '--gds-surface-tint': styles.backgroundColor } as CSSProperties}>
       <Stack gap="stack-gap-tight">
         {(title || badge) ? (
           <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">

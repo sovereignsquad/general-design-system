@@ -176,7 +176,6 @@ export function GdsAccessGate({
       component="section"
       aria-labelledby={headingId}
       withBorder
-      radius="xl"
       p="card-padding-loose"
       data-gds-access-gate={id}
       data-gds-access-state={state}
@@ -219,7 +218,7 @@ export function GdsAccessGate({
         {!unlocked && !loading ? (
           <Stack gap="stack-gap" data-gds-access-locked>
             <Box aria-hidden="true">
-              {lockedPlaceholder ?? <Skeleton height={96} radius="lg" />}
+              {lockedPlaceholder ?? <Skeleton height={96} radius="var(--gds-radius-panel)" />}
             </Box>
             <AccessRecoveryPanel
               state={recoveryStateForGate(state, reason)}

@@ -1,7 +1,7 @@
 import { cloneElement, createElement, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { computeGdsThemeIdentity, getGdsExactContrastRatio } from '@sovereignsquad/gds-theme';
+import { computeGdsThemeIdentity, gdsTheme, getGdsExactContrastRatio } from '@sovereignsquad/gds-theme';
 import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
 import { GdsBadgeShapes } from './badge-shapes';
 import { GdsIcon } from './icons';
@@ -43,8 +43,8 @@ const DEFAULT_CORNER_RADIUS_RATIO = 0.25;
 const MASKABLE_SAFE_ZONE_RATIO = 0.8;
 /** Matches `GdsGeneratedMark`'s `size="55%"` icon proportion. */
 const MOTIF_SIZE_RATIO = 0.55;
-/** Motif ink color — fixed literal, matching `generated-art-svg.ts`'s identical `inverse = '#ffffff'` precedent for the same reason: this is the headless equivalent of `GdsGeneratedMark`'s `var(--gds-text-on-inverse, var(--mantine-color-white, #ffffff))`, and CSS variables don't resolve outside a browser. */
-const MOTIF_COLOR = '#ffffff';
+/** Motif ink. A token value, not a CSS variable: the SVG renders outside a browser. */
+const MOTIF_COLOR = gdsTheme.white;
 
 const isIconKey = (icon: GdsIconKey | ReactNode | undefined): icon is GdsIconKey => typeof icon === 'string';
 

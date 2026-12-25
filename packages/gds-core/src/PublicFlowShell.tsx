@@ -142,7 +142,7 @@ export function PublicFlowShell({
   }
 
   return (
-    <Paper withBorder radius="xl" p="card-padding-loose">
+    <Paper withBorder p="card-padding-loose">
       <Stack gap="stack-gap-loose">
         <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
           <Stack gap="text-gap-tight">

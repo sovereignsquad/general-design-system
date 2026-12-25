@@ -84,7 +84,7 @@ export function MediaPreviewCard({
   const suppressMediaArea = hideWhenNoMedia && mediaState === 'missing';
 
   return (
-    <Card withBorder radius="lg" padding="card-padding">
+    <Card withBorder padding="card-padding">
       <Stack gap="stack-gap">
         {suppressMediaArea ? null : (
           <AspectRatio ratio={aspectRatios[aspectRatio]}>
@@ -93,7 +93,7 @@ export function MediaPreviewCard({
                 src={displaySrc}
                 alt={alt}
                 fit={fit}
-                radius="md"
+                radius="var(--gds-radius-image)"
                 fallbackSrc=""
               />
             ) : (

@@ -313,7 +313,7 @@ describe('GdsMapPinBadge (#501)', () => {
         { defaultBadgeIconStyle: 'emoji' },
       );
       const pin = container.querySelector('svg.tabler-icon-gds-badge-shape-pin') as SVGElement;
-      expect(pin.getAttribute('fill')).toBe('var(--mantine-color-dark-7, #1f2937)');
+      expect(pin.getAttribute('fill')).toBe('var(--mantine-color-dark-7)');
       expect(pin.getAttribute('stroke')).toBe(`var(--gds-accent-terracotta-base, ${gdsBadgeAccentColors.terracotta})`);
       expect(container.querySelector('svg[data-gds-icon]')).toBeNull();
       const glyphLayer = Array.from(container.querySelectorAll('[data-gds-badge-stack-layer]')).at(-1) as HTMLElement;
@@ -353,7 +353,7 @@ describe('GdsMapPinBadge (#501)', () => {
           { defaultBadgeIconStyle: 'emoji' },
         );
         const pin = container.querySelector('svg.tabler-icon-gds-badge-shape-pin') as SVGElement;
-        expect(pin.getAttribute('fill')).toBe('var(--mantine-color-dark-7, #1f2937)');
+        expect(pin.getAttribute('fill')).toBe('var(--mantine-color-dark-7)');
         expect(pin.getAttribute('fill-opacity')).toBe('1');
         expect(warnSpy).toHaveBeenCalled();
         expect(warnSpy.mock.calls.some((call) => /emoji.*filled|filled.*emoji/i.test(String(call[0])))).toBe(true);

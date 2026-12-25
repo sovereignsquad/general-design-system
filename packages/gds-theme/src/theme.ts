@@ -208,6 +208,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
     },
     ActionIcon: {
+      defaultProps: {
+        radius: 'var(--gds-radius-button)',
+      },
       vars: (_theme: unknown, props: SizeProps) => {
         const inputStep = typeof props.size === 'string' && props.size.startsWith('input-') ? controlStep(props.size.slice(6), 'md') : null;
         if (inputStep) return { root: { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } };
@@ -215,6 +218,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
     },
     CloseButton: {
+      defaultProps: {
+        radius: 'var(--gds-radius-button)',
+      },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('cb', ['size'], controlStep(props.size, 'md')) ?? {},
       }),
@@ -233,6 +239,11 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('switch', ['height', 'width', 'thumb-size', 'track-label-padding', 'label-font-size'], controlStep(props.size, 'sm')) ?? {},
       }),
+    },
+    Avatar: {
+      defaultProps: {
+        radius: 'var(--gds-radius-avatar)',
+      },
     },
     Pill: {
       vars: (_theme: unknown, props: SizeProps) => ({

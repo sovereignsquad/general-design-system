@@ -30,7 +30,7 @@ export function DetailProfileShell({
   const content = sections.filter(Boolean);
 
   return (
-    <Paper withBorder={mode === 'drawer'} radius={mode === 'drawer' ? 'xl' : 'md'} p={padding}>
+    <Paper withBorder={mode === 'drawer'} radius={mode === 'drawer' ? 'var(--gds-radius-panel)' : 'var(--gds-radius-surface)'} p={padding}>
       <Stack gap="stack-gap-loose">
         {hero}
         {actions}

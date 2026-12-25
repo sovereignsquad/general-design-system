@@ -115,7 +115,7 @@ export function BrowseSurface({
 
   return (
     <Stack gap="stack-gap-loose">
-      <Paper withBorder radius="xl" p="card-padding-xloose">
+      <Paper withBorder p="card-padding-xloose">
         <Stack gap="stack-gap-loose">
           <Group justify="space-between" align="flex-start" gap="inline-gap">
             <Stack gap="stack-gap-xtight" maw={760}>
@@ -133,7 +133,7 @@ export function BrowseSurface({
             </Stack>
             <Stack align="flex-end" gap="stack-gap-xtight">
               {typeof resultCount === 'number' ? (
-                <Badge size="lg" radius="xl" variant="light" color="violet">
+                <Badge size="lg" variant="light" color="violet">
                   {resultCount} {resultLabel}
                 </Badge>
               ) : null}
@@ -152,7 +152,6 @@ export function BrowseSurface({
                     key={option.id}
                     variant={option.active ? 'filled' : 'default'}
                     color={option.active ? 'violet' : 'gray'}
-                    radius="xl"
                     size="sm"
                     onClick={option.onSelect}
                   >

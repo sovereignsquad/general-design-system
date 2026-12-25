@@ -22,7 +22,7 @@ export function BoundedPreviewSurface({
   maxHeight = '42rem',
 }: BoundedPreviewSurfaceProps) {
   return (
-    <Paper withBorder radius="xl" p={0} style={{ isolation: 'isolate', overflow: 'hidden', position: 'relative' }}>
+    <Paper withBorder p={0} style={{ isolation: 'isolate', overflow: 'hidden', position: 'relative' }}>
       <Box
         data-gds-bounded-preview-surface
         style={{
