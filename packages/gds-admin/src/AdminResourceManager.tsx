@@ -196,9 +196,9 @@ export function AdminResourceEmptyState({
   action,
 }: AdminResourceEmptyStateProps) {
   return (
-    <Paper withBorder radius="lg" p="card-padding-xloose">
+    <Paper withBorder p="card-padding-xloose">
       <Stack align="center" gap="stack-gap">
-        <ActionIcon variant="light" size="xl" radius="xl" aria-hidden>
+        <ActionIcon variant="light" size="xl" aria-hidden>
           <GdsIcons.Inbox size="1.2rem" />
         </ActionIcon>
         <Stack gap="text-gap-tight" align="center" ta="center">

@@ -32,7 +32,7 @@ export function AccessSummary({ title, roles, scope, blocked = false, state, own
   const meta = accessStateMeta[resolvedState];
 
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose">
+    <Card withBorder padding="card-padding-loose">
       <Stack gap="stack-gap-tight">
         <Group justify="space-between" align="center">
           <GdsTitle order={4}>{title}</GdsTitle>

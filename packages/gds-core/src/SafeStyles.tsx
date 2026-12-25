@@ -13,7 +13,7 @@ export type GdsSemanticBackground = 'canvas' | 'surface' | 'subtle' | 'accent' |
 /** Semantic border role mapped to theme-aware border tokens. */
 export type GdsBorderRole = 'none' | 'default' | 'subtle' | 'accent' | 'danger' | 'success' | 'focus';
 /** Corner-radius token, from `none` to fully `round`. */
-export type GdsRadiusToken = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'round';
+export type GdsRadiusToken = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'round' | 'surface' | 'image';
 /** Visibility state: shown, `display:none`, or visually hidden but screen-reader accessible. */
 export type GdsVisibilityValue = 'visible' | 'hidden' | 'screen-reader-only';
 
@@ -115,12 +115,14 @@ const borderMap: Record<GdsBorderRole, CSSProperties> = {
 };
 
 const radiusMap: Record<GdsRadiusToken, CSSProperties['borderRadius']> = {
-  none: 0,
-  sm: 'var(--mantine-radius-sm)',
-  md: 'var(--mantine-radius-md)',
-  lg: 'var(--mantine-radius-lg)',
-  xl: 'var(--mantine-radius-xl)',
-  round: '999rem',
+  none: 'var(--gds-radius-none)',
+  sm: 'var(--gds-radius-sm)',
+  md: 'var(--gds-radius-md)',
+  lg: 'var(--gds-radius-lg)',
+  xl: 'var(--gds-radius-xl)',
+  round: 'var(--gds-radius-pill)',
+  surface: 'var(--gds-radius-surface)',
+  image: 'var(--gds-radius-image)',
 };
 
 const shadowMap: Record<NonNullable<GdsSafeStyleProps['shadow']>, CSSProperties['boxShadow']> = {
@@ -339,7 +341,7 @@ export function GdsMediaFrame({
 }: GdsMediaFrameProps) {
   return (
     <GdsSafeBox
-      safeStyle={{ mediaFit: fit, aspectRatio, overflow: 'clip', radius: 'lg', background: 'subtle' }}
+      safeStyle={{ mediaFit: fit, aspectRatio, overflow: 'clip', radius: 'image', background: 'subtle' }}
       style={{ display: 'grid', placeItems: 'center', ...style }}
       {...props}
     >
@@ -357,7 +359,7 @@ export function GdsOverflowFrame({
 }: GdsOverflowFrameProps) {
   return (
     <GdsSafeBox
-      safeStyle={{ overflow: policy, border: policy === 'visible' ? 'none' : 'subtle', radius: 'md' }}
+      safeStyle={{ overflow: policy, border: policy === 'visible' ? 'none' : 'subtle', radius: 'surface' }}
       aria-label={label}
       {...props}
     >

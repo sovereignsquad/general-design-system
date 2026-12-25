@@ -145,7 +145,7 @@ export function BottomTabBar({
               marginTop: -18,
               width: 56,
               height: 56,
-              borderRadius: '50%',
+              borderRadius: 'var(--gds-radius-pill)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

@@ -377,7 +377,7 @@ export function GdsContentPatternCatalog() {
   return (
     <Stack gap="stack-gap">
       {contentPatterns.map((pattern) => (
-        <Card key={pattern.id} withBorder radius="lg" padding="card-padding-loose">
+        <Card key={pattern.id} withBorder padding="card-padding-loose">
           <Stack gap="stack-gap-tight">
             <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{pattern.title}</GdsTitle>

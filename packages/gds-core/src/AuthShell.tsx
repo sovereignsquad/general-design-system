@@ -149,7 +149,7 @@ export function AuthShell({
               {headerActions ? <Group gap="inline-gap-tight">{headerActions}</Group> : null}
             </Group>
           ) : null}
-          <Card withBorder radius="lg" padding="card-padding-xloose">
+          <Card withBorder padding="card-padding-xloose">
             <Stack gap="stack-gap-loose">
               <Stack gap="stack-gap-xtight" ta="center">
                 <Group justify="center">

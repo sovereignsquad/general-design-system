@@ -112,7 +112,7 @@ function InlineMobileNavigation({
           }
         }}
         style={{
-          borderRadius: 'var(--mantine-radius-lg)',
+          borderRadius: 'var(--gds-radius-panel)',
           border: '1px solid var(--mantine-color-default-border)',
           background:
             mode === 'drawer'

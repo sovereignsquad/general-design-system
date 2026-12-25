@@ -33,7 +33,7 @@ export function InfoCard({ title, value, description, icon, color = 'blue' }: In
           )}
         </Box>
         {icon && (
-          <ThemeIcon size="xl" radius="md" variant="light" color={color}>
+          <ThemeIcon size="xl" radius="var(--gds-radius-surface)" variant="light" color={color}>
             {icon}
           </ThemeIcon>
         )}

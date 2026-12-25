@@ -604,9 +604,39 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:colour-literals',
+    script: null,
+    mutants: [
+      {
+        id: 'colour-detects-hex-literal',
+        claim: 'Detects a hex colour in a package component',
+        file: 'packages/gds-core/src/GdsMapPinBadge.tsx',
+        find: "const EMOJI_DISC_FILL = 'var(--mantine-color-dark-7)';",
+        replace: "const EMOJI_DISC_FILL = '#1f2937';",
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:shape-token-adoption',
     script: null,
     mutants: [
+      {
+        id: 'shape-detects-radius-size-prop',
+        claim: 'Detects a radius prop on a size key instead of a theme default or radius role',
+        file: 'packages/gds-core/src/MapPanel.tsx',
+        find: '<Paper withBorder p="card-padding-loose">',
+        replace: '<Paper withBorder radius="xl" p="card-padding-loose">',
+        once: true,
+      },
+      {
+        id: 'shape-detects-stylesheet-radius',
+        claim: 'Detects a literal corner radius in a package stylesheet',
+        file: 'packages/gds-theme/styles.css',
+        find: 'border-radius: var(--gds-radius-input);',
+        replace: 'border-radius: 4px;',
+        once: true,
+      },
       {
         id: 'shape-detects-hardcoded-radius',
         claim: 'Detects a component hardcoding a corner radius instead of reading the shape axis',

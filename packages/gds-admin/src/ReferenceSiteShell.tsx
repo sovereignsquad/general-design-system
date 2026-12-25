@@ -68,7 +68,6 @@ export function ReferenceSiteShell({
               {/* Icon-only on phones so the brand keeps its width; the name stays the locale. */}
               <Button
                 variant="light"
-                radius="md"
                 aria-label={activeLocale?.label ?? 'Language'}
                 leftSection={<IconLanguage size="1.1rem" />}
                 rightSection={<IconChevronDown size="0.95rem" />}

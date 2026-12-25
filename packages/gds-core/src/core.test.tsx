@@ -831,7 +831,7 @@ describe('@sovereignsquad/gds-core', () => {
     expect(resolved.attributes['data-gds-overflow-policy']).toBe('contained');
     expect(resolved.style.backgroundColor).toContain('var(--mantine-color-red-0)');
     expect(resolved.style.border).toContain('var(--mantine-color-red-6)');
-    expect(resolved.style.borderRadius).toBe('var(--mantine-radius-lg)');
+    expect(resolved.style.borderRadius).toBe('var(--gds-radius-lg)');
     expect(resolved.style.padding).toBe('var(--mantine-spacing-md)');
     expect(resolved.style.overscrollBehavior).toBe('contain');
 

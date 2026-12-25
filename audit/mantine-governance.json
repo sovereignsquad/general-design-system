@@ -1,6 +1,6 @@
 {
-  "consumed": 94,
-  "governed": 16,
+  "consumed": 90,
+  "governed": 12,
   "delegated": 7,
   "dynamic": 1,
   "laneGoverned": 8,
@@ -237,6 +237,7 @@
       "files": [
         "packages/gds-core/src/GdsBadge.tsx",
         "packages/gds-core/src/GdsFormControls.tsx",
+        "packages/gds-core/src/MeaningBadge.tsx",
         "packages/gds-core/src/MediaWithFallback.tsx",
         "packages/gds-core/src/ProviderCTA.tsx",
         "packages/gds-core/src/chart-primitives.tsx"
@@ -248,6 +249,7 @@
       "why": "GDS does not change gdsTheme.colors.gray.2 from Mantine's default",
       "files": [
         "packages/gds-core/src/AccentPanel.tsx",
+        "packages/gds-core/src/MediaWithFallback.tsx",
         "packages/gds-core/src/QuickStartCard.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-core/src/SemanticButton.tsx",
@@ -399,7 +401,8 @@
       "classification": "ungoverned",
       "why": "GDS does not change gdsTheme.colors.orange.0 from Mantine's default",
       "files": [
-        "packages/gds-core/src/EditorialCard.tsx"
+        "packages/gds-core/src/EditorialCard.tsx",
+        "packages/gds-core/src/MeaningBadge.tsx"
       ]
     },
     {
@@ -638,11 +641,13 @@
         "packages/gds-core/src/BottomTabBar.tsx",
         "packages/gds-core/src/ChatSurface.tsx",
         "packages/gds-core/src/ChoiceChip.tsx",
+        "packages/gds-core/src/GdsBadge.tsx",
         "packages/gds-core/src/GdsFormControls.tsx",
         "packages/gds-core/src/GdsGeneratedAvatar.tsx",
         "packages/gds-core/src/GdsGeneratedHero.tsx",
         "packages/gds-core/src/GdsGeneratedMark.tsx",
         "packages/gds-core/src/GdsGeneratedThumbnail.tsx",
+        "packages/gds-core/src/GdsIconBadge.tsx",
         "packages/gds-core/src/GdsMap.client.tsx",
         "packages/gds-core/src/GdsMapPinBadge.tsx",
         "packages/gds-core/src/ListingCard.tsx",
@@ -652,7 +657,6 @@
         "packages/gds-core/src/PublicShell.tsx",
         "packages/gds-core/src/SemanticButton.tsx",
         "packages/gds-core/src/chart-primitives.tsx",
-        "packages/gds-core/src/generated-brand-badge.ts",
         "packages/gds-theme/src/presets/vibrant.ts",
         "packages/gds-theme/src/theme.ts",
         "packages/gds-theme/styles.css"
@@ -795,59 +799,6 @@
       "why": "no GDS theme field maps to this variable",
       "files": [
         "packages/gds-core/src/SafeStyles.tsx"
-      ]
-    },
-    {
-      "variable": "--mantine-radius-lg",
-      "classification": "governed",
-      "declaredIn": "gdsTheme.radius.lg",
-      "value": "var(--gds-radius-lg)",
-      "files": [
-        "packages/gds-core/src/PublicShell.tsx",
-        "packages/gds-core/src/ReferenceThemeExplorer.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/UploadDropzone.tsx",
-        "packages/gds-theme/styles.css"
-      ]
-    },
-    {
-      "variable": "--mantine-radius-md",
-      "classification": "governed",
-      "declaredIn": "gdsTheme.radius.md",
-      "value": "var(--gds-radius-md)",
-      "files": [
-        "packages/gds-core/src/EditorialHero.tsx",
-        "packages/gds-core/src/GdsGeneratedHero.tsx",
-        "packages/gds-core/src/GdsGeneratedMark.tsx",
-        "packages/gds-core/src/GdsGeneratedThumbnail.tsx",
-        "packages/gds-core/src/MediaWithFallback.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-theme/styles.css"
-      ]
-    },
-    {
-      "variable": "--mantine-radius-sm",
-      "classification": "governed",
-      "declaredIn": "gdsTheme.radius.sm",
-      "value": "var(--gds-radius-sm)",
-      "files": [
-        "packages/gds-core/src/GdsRichTextEditor.client.tsx",
-        "packages/gds-core/src/GdsStatFigureContent.client.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/chart-primitives.tsx",
-        "packages/gds-theme/styles.css"
-      ]
-    },
-    {
-      "variable": "--mantine-radius-xl",
-      "classification": "governed",
-      "declaredIn": "gdsTheme.radius.xl",
-      "value": "var(--gds-radius-xl)",
-      "files": [
-        "packages/gds-core/src/EditorialHero.tsx",
-        "packages/gds-core/src/ReferenceThemeExplorer.tsx",
-        "packages/gds-core/src/SafeStyles.tsx",
-        "packages/gds-core/src/chart-primitives.tsx"
       ]
     },
     {

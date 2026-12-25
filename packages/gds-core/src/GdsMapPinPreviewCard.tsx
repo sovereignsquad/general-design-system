@@ -67,11 +67,11 @@ const SURFACE_SHADOW = 'var(--gds-elevation-sheet, var(--mantine-shadow-lg))';
 function PreviewSkeleton() {
   return (
     <Stack gap="stack-gap-tight">
-      <Skeleton height={140} radius="md" />
-      <Skeleton height={24} width="70%" radius="md" />
-      <Skeleton height={14} width="45%" radius="md" />
-      <Skeleton height={14} width="100%" radius="md" />
-      <Skeleton height={44} radius="md" />
+      <Skeleton height={140} radius="var(--gds-radius-image)" />
+      <Skeleton height={24} width="70%" radius="var(--gds-radius-surface)" />
+      <Skeleton height={14} width="45%" radius="var(--gds-radius-surface)" />
+      <Skeleton height={14} width="100%" radius="var(--gds-radius-surface)" />
+      <Skeleton height={44} radius="var(--gds-radius-button)" />
     </Stack>
   );
 }
@@ -96,7 +96,6 @@ export function GdsMapPinPreviewCard({
   return (
     <Paper
       withBorder
-      radius="lg"
       p="card-padding"
       data-gds-map-pin-preview-card
       style={{ boxShadow: SURFACE_SHADOW, maxWidth: 360 }}
@@ -115,7 +114,6 @@ export function GdsMapPinPreviewCard({
                 <CloseButton
                   aria-label={closeLabel}
                   onClick={onClose}
-                  radius="xl"
                   size="lg"
                   variant="filled"
                   style={{ position: 'absolute', top: 'var(--mantine-spacing-xs)', right: 'var(--mantine-spacing-xs)' }}
@@ -124,7 +122,7 @@ export function GdsMapPinPreviewCard({
             </Box>
           ) : onClose && closeLabel ? (
             <Group justify="flex-end">
-              <CloseButton aria-label={closeLabel} onClick={onClose} radius="xl" size="lg" />
+              <CloseButton aria-label={closeLabel} onClick={onClose} size="lg" />
             </Group>
           ) : null}
 
@@ -149,7 +147,7 @@ export function GdsMapPinPreviewCard({
           ) : null}
 
           {hasEstimate ? (
-            <Paper withBorder radius="md" p="card-padding-tight" data-gds-map-pin-preview-estimate>
+            <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding-tight" data-gds-map-pin-preview-estimate>
               <Stack gap="text-gap-xtight">
                 {priceEstimate ? <Text size="sm" fw={600}>{priceEstimate}</Text> : null}
                 {lastChecked ? <Text size="xs" c="dimmed">{lastChecked}</Text> : null}

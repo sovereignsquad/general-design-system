@@ -256,7 +256,7 @@ export function GdsDesignHandoffCatalog() {
   return (
     <Stack gap="stack-gap">
       {report.components.map((component) => (
-        <Card key={component.id} withBorder radius="lg" padding="card-padding-loose">
+        <Card key={component.id} withBorder padding="card-padding-loose">
           <Stack gap="stack-gap-tight">
             <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
               <GdsTitle order={3}>{component.exportName}</GdsTitle>

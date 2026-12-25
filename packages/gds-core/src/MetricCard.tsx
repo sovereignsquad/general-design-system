@@ -52,14 +52,14 @@ const trendLane: Record<MetricTrendTone, 'success' | 'danger' | 'neutral'> = {
 export function MetricCard({ label, value, labelOrder, description, trend, icon, footer }: MetricCardProps) {
   const labelId = useId();
   return (
-    <Card withBorder radius="lg" padding="card-padding-loose" role="group" aria-labelledby={labelId}>
+    <Card withBorder padding="card-padding-loose" role="group" aria-labelledby={labelId}>
       <Stack gap="stack-gap">
         <Group justify="space-between" align="flex-start" wrap="nowrap">
           <Stack gap="text-gap-tight">
             <GdsStatFigureContent labelId={labelId} label={label} value={value} labelOrder={labelOrder} />
           </Stack>
           {icon ? (
-            <ThemeIcon variant="light" size="xl" radius="xl" aria-hidden>
+            <ThemeIcon variant="light" size="xl" radius="var(--gds-radius-badge)" aria-hidden>
               {icon}
             </ThemeIcon>
           ) : null}

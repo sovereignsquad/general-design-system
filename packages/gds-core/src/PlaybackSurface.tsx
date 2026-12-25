@@ -83,7 +83,7 @@ export function PlaybackSurface({
   }
 
   return (
-    <Paper withBorder radius="xl" p="card-padding-loose" data-playback-mode={mode}>
+    <Paper withBorder p="card-padding-loose" data-playback-mode={mode}>
       <Stack gap="stack-gap">
         {(title || statusMessage || controls) ? (
           <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">

@@ -67,7 +67,6 @@ export function GdsSavedIndicator({
       aria-label={saved ? unsaveLabel : saveLabel}
       disabled={disabled}
       onClick={() => onSaveChange?.(!saved)}
-      radius="xl"
       data-gds-saved-indicator={mode}
       style={{ width: size, height: size, minWidth: size }}
     >

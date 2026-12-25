@@ -120,7 +120,7 @@ export function MediaField({
       description={description}
       error={error}
     >
-      <Paper withBorder radius="xl" p="card-padding-loose">
+      <Paper withBorder p="card-padding-loose">
         <Stack gap="stack-gap">
           <Group justify="flex-end" align="center" gap="inline-gap-tight">
             <Group gap="inline-gap-xtight" justify="flex-end">

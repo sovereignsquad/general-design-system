@@ -80,7 +80,6 @@ export function SectionPanel({
       id={id}
       data-gds-section-panel=""
       withBorder
-      radius="lg"
       p={{ base: 'card-padding-xtight', sm: 'card-padding-tight', md: 'card-padding-loose' }}
       data-gds-surface-tint={toneBackgrounds[tone] ? '' : undefined}
       style={{ background: toneBackgrounds[tone], '--gds-surface-tint': toneBackgrounds[tone] } as CSSProperties}

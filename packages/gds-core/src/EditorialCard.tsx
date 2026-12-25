@@ -128,7 +128,6 @@ export function EditorialCard({
     <Card
       className={classNames?.root}
       withBorder
-      radius="xl"
       padding={0}
       {...contract.dataAttributes}
       {...interactiveProps}

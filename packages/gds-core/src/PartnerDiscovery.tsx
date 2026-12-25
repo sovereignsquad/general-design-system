@@ -178,7 +178,6 @@ export function AmenityChipGrid({
             type="button"
             variant={active ? 'filled' : 'outline'}
             color={active ? 'teal' : 'gray'}
-            radius="md"
             h="auto"
             py="panel-padding-xtight"
             px="panel-padding-xtight"
@@ -302,7 +301,7 @@ export function PartnerDiscoveryFilters({
         </Group>
       ) : null}
 
-      <Modal opened={opened} onClose={onClose ?? (() => {})} title={labels.filters} centered radius="md" trapFocus>
+      <Modal opened={opened} onClose={onClose ?? (() => {})} title={labels.filters} centered trapFocus>
         <Stack gap="stack-gap">
           <Stack gap="stack-gap-xtight">
             <Text fw={700}>{labels.amenities}</Text>
@@ -319,7 +318,6 @@ export function PartnerDiscoveryFilters({
                     type="button"
                     variant={active ? 'filled' : 'outline'}
                     color={active ? 'teal' : 'gray'}
-                    radius="md"
                     aria-pressed={active}
                     onClick={() => onPriceToggle?.(price)}
                   >
@@ -391,7 +389,6 @@ export function PartnerPlaceResultCard({
     <Card
       component="article"
       withBorder
-      radius="md"
       p="card-padding-tight"
       data-active={active || undefined}
       style={{
@@ -412,7 +409,7 @@ export function PartnerPlaceResultCard({
         <Text size="xs" c="dimmed">{[place.category, place.neighborhood, place.price].filter(Boolean).join(' · ')}</Text>
         <Group gap="text-gap-tight" aria-label="Amenities" wrap="wrap">
           {place.amenities.slice(0, 8).map((amenity) => (
-            <Badge key={amenity} variant="light" color="teal" radius="md">
+            <Badge key={amenity} variant="light" color="teal">
               {amenityLabels[amenity] ?? amenity}
             </Badge>
           ))}
@@ -454,7 +451,7 @@ export function PartnerMapPin({
       onClick={onSelect}
       variant="filled"
       color={active ? 'gray' : 'teal'}
-      radius="md"
+      radius="var(--gds-radius-pin)"
       w={28}
       h={28}
       p={0}
@@ -570,7 +567,7 @@ export function PartnerMapListShell({
     <SimpleGrid cols={{ base: 1, md: 2 }} spacing="grid-gap" style={{ alignItems: 'start' }}>
       <Paper
         withBorder
-        radius="md"
+        radius="var(--gds-radius-surface)"
         p="card-padding-tight"
         style={{
           minHeight: 360,
@@ -732,9 +729,9 @@ export function PartnerParentTipPanel({
   children: ReactNode;
 }) {
   return (
-    <Paper withBorder radius="md" p="card-padding">
+    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding">
       <Stack gap="stack-gap-xtight" align="center">
-        <Badge color="teal" radius="md" tt="uppercase" lts={1.5}>{label}</Badge>
+        <Badge color="teal" tt="uppercase" lts={1.5}>{label}</Badge>
         <Text fs="italic" ta="center">{children}</Text>
       </Stack>
     </Paper>
@@ -750,9 +747,9 @@ export function PartnerAmenityBadgeGrid({ amenities }: { amenities: PartnerAmeni
   return (
     <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="grid-gap-xtight">
       {amenities.map((amenity) => (
-        <Paper key={amenity.id} withBorder radius="md" p="card-padding-tight">
+        <Paper key={amenity.id} withBorder radius="var(--gds-radius-surface)" p="card-padding-tight">
           <Stack gap="text-gap-tight" align="center" ta="center">
-            {amenity.icon ? <ThemeIcon variant="light" radius="xl">{amenity.icon}</ThemeIcon> : null}
+            {amenity.icon ? <ThemeIcon variant="light" radius="var(--gds-radius-badge)">{amenity.icon}</ThemeIcon> : null}
             <Text size="sm" fw={600}>{amenity.label}</Text>
           </Stack>
         </Paper>
@@ -808,7 +805,7 @@ export function PartnerNewsletterCapture({
   onEvent,
 }: PartnerNewsletterCaptureProps) {
   return (
-    <Modal opened={opened} onClose={onDismiss ?? (() => {})} centered radius="md" title={labels.title} trapFocus>
+    <Modal opened={opened} onClose={onDismiss ?? (() => {})} centered title={labels.title} trapFocus>
       <PartnerNewsletterForm
         labels={labels}
         visual={visual}
@@ -932,7 +929,7 @@ export function PartnerContactBlock({
   email?: string;
 }) {
   return (
-    <Paper withBorder radius="md" p="card-padding">
+    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding">
       <Stack gap="stack-gap-xtight">
         <GdsTitle order={2}>{title}</GdsTitle>
         {description ? <Text>{description}</Text> : null}
@@ -957,7 +954,7 @@ export function PartnerSubmissionEntry({
   error?: ReactNode;
 }) {
   return (
-    <Paper withBorder radius="md" p="card-padding-loose">
+    <Paper withBorder radius="var(--gds-radius-surface)" p="card-padding-loose">
       <Stack gap="stack-gap">
         <Stack gap="text-gap-tight">
           <GdsPageTitle>{title}</GdsPageTitle>

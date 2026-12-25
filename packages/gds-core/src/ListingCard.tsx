@@ -578,7 +578,6 @@ export function ListingCard({
   return (
     <Card
       withBorder
-      radius="lg"
       padding={cardPadding}
       {...contract.dataAttributes}
       data-gds-listing-card

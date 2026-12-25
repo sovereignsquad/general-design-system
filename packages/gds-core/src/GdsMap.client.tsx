@@ -243,12 +243,12 @@ export function GdsMap({
           const selected = marker.id === selectedMarkerId;
           const stroke = selected ? GDS_PIN_EMPHASIS_STROKE : 1.75;
           const dash = marker.approximate ? ` stroke-dasharray="${GDS_PIN_APPROXIMATE_DASH}"` : '';
-          const strokeColour = marker.approximate ? 'var(--mantine-color-dark-7, #1f2937)' : accentVar;
+          const strokeColour = marker.approximate ? 'var(--mantine-color-dark-7)' : accentVar;
           const scale = selected ? ` transform:scale(${GDS_PIN_SELECTED_SCALE}); transform-origin:50% 100%;` : '';
           const icon = (L as typeof import('leaflet')).divIcon({
             className: 'gds-map-pin',
             // Glyph is aria-hidden; the marker's accessible name carries the meaning.
-            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1, 0 1px 2px rgba(0,0,0,0.2)));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${accentVar}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="var(--gds-text-on-inverse, var(--mantine-color-white, #ffffff))"/></svg>`,
+            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${accentVar}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="var(--gds-text-on-inverse, var(--mantine-color-white))"/></svg>`,
             iconSize: [PIN_ICON_PX, PIN_ICON_PX],
             // Tail tip (12, 21.4 of 24) is the geographic point; anchoring at box centre would
             // offset ~9px north.

@@ -82,7 +82,7 @@ export function GdsViewportFrame({
     <Stack gap="stack-gap-xtight" align="flex-start">
       <Paper
         withBorder
-        radius="md"
+        radius="var(--gds-radius-surface)"
         data-gds-viewport-frame={width}
         style={{
           contain: 'layout paint',

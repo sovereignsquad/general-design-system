@@ -43,7 +43,7 @@ export function GameBoardTile({
     <UnstyledButton w="100%" disabled={disabled} onClick={onPress} aria-pressed={revealed}>
       <Paper
         withBorder
-        radius="md"
+        radius="var(--gds-radius-surface)"
         p="card-padding"
         bg={revealed ? revealBg : 'dark.6'}
         styles={{

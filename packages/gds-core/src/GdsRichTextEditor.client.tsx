@@ -171,7 +171,7 @@ export function GdsRichTextEditor({
         style={{
           minHeight,
           border: '1px solid var(--mantine-color-default-border)',
-          borderRadius: 'var(--mantine-radius-sm)',
+          borderRadius: 'var(--gds-radius-input)',
           padding: 'var(--gds-space-panel-padding-tight)',
           fontSize: 'max(1rem, var(--mantine-font-size-sm))',
         }}

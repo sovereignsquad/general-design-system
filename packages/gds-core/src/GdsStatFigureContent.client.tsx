@@ -26,7 +26,7 @@ export function GdsStatFigureContent({
     ? {
         background: `var(--gds-badge-soft-${toneLane[tone]})`,
         color: `var(--gds-badge-soft-${toneLane[tone]}-fg)`,
-        borderRadius: 'var(--mantine-radius-sm)',
+        borderRadius: 'var(--gds-radius-surface)',
       }
     : undefined;
   const figure = tone ? (

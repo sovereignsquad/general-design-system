@@ -67,14 +67,14 @@ export function ProductCard({
   const contract = resolveGdsCardContract({ size, density, variant });
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <Stack gap={contract.gap}>
         {media}
 
         <Group justify="space-between" align="flex-start" wrap="nowrap" data-gds-card-header="">
           <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap">
             {icon ? (
-              <ThemeIcon variant="light" size="xl" radius="xl" aria-hidden>
+              <ThemeIcon variant="light" size="xl" radius="var(--gds-radius-badge)" aria-hidden>
                 {icon}
               </ThemeIcon>
             ) : null}

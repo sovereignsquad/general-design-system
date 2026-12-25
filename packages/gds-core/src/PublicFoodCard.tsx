@@ -109,19 +109,19 @@ function LoadingFoodCard({ mediaRatio, size, density, variant }: { mediaRatio: F
   const contract = resolveGdsCardContract({ size, density, variant });
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <Stack gap={contract.gap}>
         <AspectRatio ratio={ratioMap[mediaRatio]}>
-          <Skeleton radius="md" />
+          <Skeleton radius="var(--gds-radius-image)" />
         </AspectRatio>
         <Stack gap="stack-gap-xtight">
-          <Skeleton height={20} radius="sm" width="72%" />
-          <Skeleton height={14} radius="sm" width="96%" />
-          <Skeleton height={14} radius="sm" width="78%" />
+          <Skeleton height={20} radius="var(--gds-radius-sm)" width="72%" />
+          <Skeleton height={14} radius="var(--gds-radius-sm)" width="96%" />
+          <Skeleton height={14} radius="var(--gds-radius-sm)" width="78%" />
         </Stack>
         <Group justify="space-between" align="center">
-          <Skeleton height={18} radius="sm" width={96} />
-          <Skeleton height={36} radius="md" width={112} />
+          <Skeleton height={18} radius="var(--gds-radius-sm)" width={96} />
+          <Skeleton height={36} radius="var(--gds-radius-button)" width={112} />
         </Group>
       </Stack>
     </Card>
@@ -168,7 +168,7 @@ export function PublicFoodCard({
   const resolvedSecondaryAction = enhanceAction(secondaryAction, disabled);
 
   return (
-    <Card withBorder radius="lg" padding={contract.padding} {...contract.dataAttributes}>
+    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <Stack gap={contract.gap}>
         {image ?? <FoodImageFallback mediaRatio={mediaRatio} seed={typeof name === 'string' ? name : 'gds-food'} label={typeof name === 'string' ? name : 'Dish'} />}
 

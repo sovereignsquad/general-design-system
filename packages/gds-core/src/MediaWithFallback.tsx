@@ -69,7 +69,7 @@ export function MediaWithFallback({
           width: '100%',
           height: '100%',
           overflow: 'hidden',
-          borderRadius: 'var(--mantine-radius-md)',
+          borderRadius: 'var(--gds-radius-image)',
           background: 'var(--gds-bg-surface, var(--mantine-color-gray-1))',
         }}
       >
@@ -95,7 +95,7 @@ export function MediaWithFallback({
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(90deg, var(--gds-bg-surface, #eee) 25%, color-mix(in srgb, var(--gds-bg-surface, #eee) 80%, #fff) 50%, var(--gds-bg-surface, #eee) 75%)',
+                'linear-gradient(90deg, var(--gds-bg-surface, var(--mantine-color-gray-2)) 25%, color-mix(in srgb, var(--gds-bg-surface, var(--mantine-color-gray-2)) 80%, var(--mantine-color-white)) 50%, var(--gds-bg-surface, var(--mantine-color-gray-2)) 75%)',
             }}
           />
         ) : null}

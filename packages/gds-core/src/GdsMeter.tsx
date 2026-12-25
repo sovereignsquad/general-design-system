@@ -23,7 +23,7 @@ export interface GdsMeterProps {
   valueText?: string;
   /** Track height. Defaults to `'md'`. */
   size?: MantineSize | number;
-  /** Key of `theme.radius` or any valid CSS value. Defaults to `'xl'`. */
+  /** Key of `theme.radius` or any valid CSS value. Defaults to the `pill` radius step. */
   radius?: MantineRadius;
   /** Key of `theme.colors` or any valid CSS color. Defaults to `theme.primaryColor`. */
   color?: MantineColor;
@@ -39,7 +39,7 @@ export interface GdsMeterProps {
  * <GdsMeter value={72} max={100} label="Fit score" />
  * ```
  */
-export function GdsMeter({ value, min = 0, max = 100, label, valueText, size = 'md', radius = 'xl', color, className }: GdsMeterProps) {
+export function GdsMeter({ value, min = 0, max = 100, label, valueText, size = 'md', radius = 'var(--gds-radius-pill)', color, className }: GdsMeterProps) {
   const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
   return (
     <ProgressRoot size={size} radius={radius} className={className}>

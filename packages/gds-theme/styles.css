@@ -37,7 +37,7 @@
      layer" a tour dims the page with. Token-owned so no raw rgba() lands in
      component source, and so light/dark/forced-colors are governed centrally. */
   --gds-overlay-scrim: rgba(2, 6, 23, 0.55);
-  --gds-tour-spotlight-radius: 12px;
+  --gds-tour-spotlight-radius: var(--gds-radius-surface);
   --gds-tour-spotlight-padding: 8px;
   /* PWA safe-area insets (#458): each resolves to 0px on non-notched displays,
      so GDS shells and consumer surfaces read one governed inset source via
@@ -586,7 +586,7 @@ html[data-mantine-color-scheme='dark'] {
   border-width: var(--gds-disclosure-edge-width, 0px) var(--gds-disclosure-edge-width, 0px) var(--gds-disclosure-rule-width, 1px);
   border-style: var(--gds-stroke-style, solid);
   border-color: var(--item-border-color);
-  border-radius: var(--gds-disclosure-radius, 0px);
+  border-radius: var(--gds-disclosure-radius, var(--gds-radius-none));
 }
 .mantine-Accordion-root[data-variant='default'] .mantine-Accordion-item + .mantine-Accordion-item {
   margin-block-start: var(--gds-disclosure-gap, 0px);
@@ -1172,7 +1172,7 @@ html[data-gds-theme-preset] textarea:not(.mantine-Textarea-input):where(:not([da
   color: var(--gds-vibe-control-text);
   background: var(--gds-vibe-control);
   border: 1px solid color-mix(in srgb, var(--gds-vibe-border) 90%, var(--gds-vibe-primary));
-  border-radius: var(--mantine-radius-sm, 4px);
+  border-radius: var(--gds-radius-input);
   padding: 0.5rem var(--mantine-spacing-sm, 0.75rem);
 }
 
@@ -1642,7 +1642,7 @@ html[data-gds-theme-preset] [data-gds-local-contrast]:where(:not([data-gds-fixed
   color: var(--gds-vibe-text) !important;
   background: var(--gds-local-background, var(--gds-vibe-surface)) !important;
   border-color: var(--gds-vibe-border) !important;
-  border-radius: var(--gds-local-radius, var(--mantine-radius-lg)) !important;
+  border-radius: var(--gds-local-radius, var(--gds-radius-panel)) !important;
 }
 
 html[data-gds-theme-preset] [data-gds-owned-contrast] .mantine-Text-root:where(:not([data-gds-fixed-tone])),
@@ -2325,7 +2325,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
 }
 .gds-tour-spotlight__hole {
   position: fixed;
-  border-radius: var(--gds-tour-spotlight-radius, 12px);
+  border-radius: var(--gds-tour-spotlight-radius);
   box-shadow: 0 0 0 9999px var(--gds-overlay-scrim, rgba(2, 6, 23, 0.55));
   transition: top var(--gds-motion-duration-slow) var(--gds-motion-ease-standard), left var(--gds-motion-duration-slow) var(--gds-motion-ease-standard), width var(--gds-motion-duration-slow) var(--gds-motion-ease-standard), height var(--gds-motion-duration-slow) var(--gds-motion-ease-standard);
   pointer-events: none;
@@ -2348,7 +2348,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   max-width: min(360px, calc(100vw - 2rem));
   box-sizing: border-box;
   padding: 1rem 1.125rem 1.125rem;
-  border-radius: var(--mantine-radius-md, 12px);
+  border-radius: var(--gds-radius-modal);
   background: var(--gds-overlay-surface, #ffffff);
   color: var(--gds-text-body, var(--mantine-color-text, #111827));
   border: 1px solid var(--gds-border-card, var(--mantine-color-gray-3, #dee2e6));
@@ -2391,7 +2391,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   font-size: var(--gds-font-size-xs, 0.75rem);
   font-weight: 600;
   padding: var(--gds-space-2xs, 0.25rem) var(--gds-space-sm, 0.75rem);
-  border-radius: var(--mantine-radius-sm, 8px);
+  border-radius: var(--gds-radius-button);
   border: 1px solid transparent;
   background: transparent;
   color: var(--gds-text-body, var(--mantine-color-text, #111827));
@@ -2501,7 +2501,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   align-items: center;
   gap: var(--gds-space-2xs, 0.25rem);
   padding: var(--gds-space-xs, 0.625rem) var(--gds-space-md, 1rem);
-  border-radius: var(--mantine-radius-sm, 8px);
+  border-radius: var(--gds-radius-button);
   border: 1px solid var(--gds-border-card, var(--mantine-color-gray-4, #ced4da));
   background: var(--gds-bg-surface, var(--gds-overlay-surface, #ffffff));
   color: var(--gds-text-body, var(--mantine-color-text, #111827));
@@ -2675,7 +2675,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   display: inline-block;
   inline-size: var(--gds-control-height-sm, 2rem);
   block-size: var(--gds-control-height-sm, 2rem);
-  border-radius: var(--gds-radius-pill, 999px);
+  border-radius: var(--gds-radius-pill);
   border: 1px solid var(--gds-border-card, var(--gds-vibe-border));
   background: var(--gds-vibe-swatch);
 }
@@ -2832,7 +2832,7 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   [data-gds-section-panel] [data-gds-section-panel] {
     padding-inline: 0;
     border-inline-width: 0;
-    border-radius: 0;
+    border-radius: var(--gds-radius-none);
   }
 }
 

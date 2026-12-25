@@ -175,7 +175,7 @@ function ProviderIdentityMark({ provider }: { provider: string }) {
     <ThemeIcon
       variant="light"
       color={meta.brandColor}
-      radius="xl"
+      radius="var(--gds-radius-badge)"
       size="md"
       aria-hidden="true"
     >

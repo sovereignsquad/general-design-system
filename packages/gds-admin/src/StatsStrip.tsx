@@ -19,7 +19,7 @@ export interface StatsStripProps {
 /** Responsive 1/2/3-column grid of stat cards, each showing a label, value, and optional signed delta. */
 export function StatsStrip({ stats }: StatsStripProps) {
   const items = stats.map((stat, index) => (
-    <Paper key={index} p="card-padding-loose" withBorder radius="md">
+    <Paper key={index} p="card-padding-loose" withBorder radius="var(--gds-radius-surface)">
       <Group justify="space-between" align="flex-end" gap="inline-gap-xtight">
         <Box>
           <Text c="dimmed" size="xs" data-gds-text-role="overline">

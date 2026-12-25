@@ -4,6 +4,26 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Corner shapes and colours come from tokens (#1184)
+
+- `gds-core` and `gds-admin` set no corner shape of their own: components take the theme default of the component they render, or a `--gds-radius-<role>` variable. Round dots and discs use `--gds-radius-pill`; `GdsIconBadge` and icon tiles that were fully round use the `badge` role; text-line placeholders and chart bars use a radius step.
+- `gdsTheme` gives `Avatar` the `avatar` role and `ActionIcon` and `CloseButton` the `button` role.
+- `GdsRadiusToken` adds `surface` and `image`.
+- Stylesheet corners in `@sovereignsquad/gds-theme/styles.css` read radius roles, and `--gds-tour-spotlight-radius` defaults to the `surface` role.
+- `gds-core` and `gds-admin` carry no hex colour. Without a theme's semantic tokens, the `MeaningBadge` information and urgency fills and the image placeholder shimmer now fall back to Mantine colours.
+- `verify:shape-token-adoption` also rejects `radius` size props, Mantine radius variables and stylesheet literals. New: `verify:colour-literals`.
+
+Corners that look different under the default theme:
+
+- 32px to 16px (`panel` or `card` role): the panels of `BoundedPreviewSurface`, `BrowseSurface`, `ChartTokenPanel`, `EditorialHero`, `EvidencePanel`, `MapPanel`, `MediaField`, `PlaybackSurface`, `PublicBrandFooter`, `PublicFlowShell`, `ReferenceLinkGrid`, `ReportingSection`, `AdminFormSection` and other admin form panels, `ContentOpsActionBar`, `EditorScaffold` footer, `DetailProfileShell` in drawer mode, `EditorialCard`, `GdsAccessGate`, and two theme reference surfaces.
+- Round to 8px (`avatar` role): every Mantine `Avatar`, including `GdsThreadList` and `GdsMessageThread`, as `GdsGeneratedAvatar` does (#1181).
+- Round to 8px (`button` role): the scope buttons of `BrowseSurface`, `GdsCompareButton`, `GdsNotificationBell`, `GdsSavedIndicator`, the close buttons of `GdsMapPinPreviewCard`, the icon of the admin resource manager empty state.
+- 32px to 8px: the `FilterDrawer` bottom sheet (`sheet` role) and the `EditorialHero` media figure (`image` role).
+- 16px to 8px (`image` role): the `EditorialHero` media placeholder and `GdsSafeMediaFrame`.
+- 8px to 32px (`badge` role): the badges of the partner discovery components. 8px to 16px (`card` role): their location card.
+- 4px to 8px: native `input`, `select` and `textarea` under a preset, tour buttons, the `DocsShell` inline navigation, the data table loading overlay, the toned `GdsStatFigure` and the rich text editor area.
+- 12px to 8px: the tour spotlight.
+
 ### Avatar shape follows the theme (#1181)
 
 - `GdsGeneratedAvatar` takes its corners from the theme's `avatar` radius role (`--gds-radius-avatar`) in place of a fixed circle. With the default theme it is a rounded square; a theme that wants circles sets the role to `9999px`.

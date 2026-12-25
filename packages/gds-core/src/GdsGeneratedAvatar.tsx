@@ -115,7 +115,7 @@ export function GdsGeneratedAvatar({
             fontFamily="var(--mantine-font-family, sans-serif)"
             fontWeight={600}
             fontSize={initials.length > 1 ? 17 : 20}
-            fill="var(--gds-text-on-inverse, var(--mantine-color-white, #ffffff))"
+            fill="var(--gds-text-on-inverse, var(--mantine-color-white))"
           >
             {initials}
           </text>

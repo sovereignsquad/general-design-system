@@ -64,7 +64,7 @@ export function GdsGeneratedMark({
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
       className={className}
-      style={{ display: 'inline-block', width: size, height: size, borderRadius: 'var(--mantine-radius-md, 12px)', overflow: 'hidden', ...style }}
+      style={{ display: 'inline-block', width: size, height: size, borderRadius: 'var(--gds-radius-thumbnail)', overflow: 'hidden', ...style }}
     >
       <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
         <defs>
@@ -86,7 +86,7 @@ export function GdsGeneratedMark({
           height: '100%',
           marginTop: '-100%',
           transform: `rotate(${tilt}deg)`,
-          color: 'var(--gds-text-on-inverse, var(--mantine-color-white, #ffffff))',
+          color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
         }}
       >
         {isIconKey(icon) ? <GdsIcon icon={icon} size="55%" tone="default" /> : icon}

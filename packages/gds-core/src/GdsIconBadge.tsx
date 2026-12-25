@@ -19,7 +19,7 @@ const accentBackground = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade
   `var(--gds-accent-${accent}-${shade}, ${resolvedAccentTokens[`--gds-accent-${accent}-${shade}`]})`;
 
 const accentForeground = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade) =>
-  `var(--gds-accent-${accent}-${shade}-on, var(--gds-accent-${accent}-on, #ffffff))`;
+  `var(--gds-accent-${accent}-${shade}-on, var(--gds-accent-${accent}-on, var(--mantine-color-white)))`;
 
 /** Props for {@link GdsIconBadge}. */
 export interface GdsIconBadgeProps {
@@ -66,7 +66,7 @@ export function GdsIconBadge({ accent, shade = 'base', icon, label, size = '1.5e
         width: size,
         height: size,
         flexShrink: 0,
-        borderRadius: '50%',
+        borderRadius: 'var(--gds-radius-badge)',
         background: accentBackground(accent, shade),
         color: fg,
         ...style,

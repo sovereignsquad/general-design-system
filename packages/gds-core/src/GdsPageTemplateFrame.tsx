@@ -134,7 +134,7 @@ export function PageTemplateFrame({
             </Group>
           )}
         />
-        {metadata ? <Card withBorder radius="lg" padding="card-padding">{metadata}</Card> : null}
+        {metadata ? <Card withBorder padding="card-padding">{metadata}</Card> : null}
         {children}
       </GdsStack>
     </GdsBox>

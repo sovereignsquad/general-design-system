@@ -737,7 +737,7 @@ function RepeatableField({ field, value, setValue, describedBy, invalid, rendere
   return (
     <Stack gap="form-row-gap-tight" ref={containerRef} data-gds-repeatable={field.name} aria-describedby={describedBy} aria-invalid={invalid || undefined}>
       {rows.map((row, index) => (
-        <Paper key={index} withBorder radius="md" p="card-padding-tight" data-gds-repeatable-row={index}>
+        <Paper key={index} withBorder radius="var(--gds-radius-surface)" p="card-padding-tight" data-gds-repeatable-row={index}>
           <Stack gap="form-row-gap-xtight">
             <Group justify="space-between" align="center" wrap="nowrap">
               <Text size="xs" fw={600} c="dimmed">{`${field.label} ${index + 1}`}</Text>

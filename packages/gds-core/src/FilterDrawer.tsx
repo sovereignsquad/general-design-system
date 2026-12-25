@@ -48,7 +48,7 @@ export function FilterDrawer({
       title={title}
       position={mode === 'bottom-sheet' ? 'bottom' : 'right'}
       size={mode === 'bottom-sheet' ? 'auto' : 'md'}
-      radius={mode === 'bottom-sheet' ? 'xl' : undefined}
+      radius={mode === 'bottom-sheet' ? 'var(--gds-radius-sheet)' : undefined}
     >
       <Stack gap="stack-gap">
         {description ? (

@@ -85,7 +85,6 @@ export function ChatMessage({
       </Text>
       <Paper
         p="card-padding-tight"
-        radius="lg"
         style={{
           maxWidth: '85%',
           background: isUser ? 'var(--gds-bg-inverse, var(--mantine-color-dark-7))' : 'var(--gds-bg-surface, var(--mantine-color-white))',
@@ -143,7 +142,7 @@ function dotStyle(index: number): React.CSSProperties {
   return {
     width: 6,
     height: 6,
-    borderRadius: '50%',
+    borderRadius: 'var(--gds-radius-pill)',
     background: 'var(--gds-text-secondary, var(--mantine-color-gray-5))',
     // Duration uses the ambient motion token, not a hardcoded value.
     animation: 'gds-chat-typing var(--gds-motion-duration-ambient, 1000ms) infinite',

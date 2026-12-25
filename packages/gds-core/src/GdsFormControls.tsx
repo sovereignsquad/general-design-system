@@ -216,7 +216,7 @@ export function GdsWizardStepper({
 
   return (
     <Stack gap="form-row-gap" aria-label={ariaLabel}>
-      <Progress value={progress} radius="xl" size="sm" aria-label={`${safeIndex + 1} of ${steps.length} steps complete`} />
+      <Progress value={progress} radius="var(--gds-radius-pill)" size="sm" aria-label={`${safeIndex + 1} of ${steps.length} steps complete`} />
       <Group component="ol" gap="inline-gap-xtight" wrap="nowrap" style={{ overflowX: 'auto', padding: 0, margin: 0 }}>
         {steps.map((step, index) => {
           const active = index === safeIndex;
