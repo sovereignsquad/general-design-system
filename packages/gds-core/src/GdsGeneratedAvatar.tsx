@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import {
   gdsGeneratedPaletteCssRefs,
   gdsSeededRandom,
@@ -27,6 +27,32 @@ const SET_SIZES: Record<GdsAvatarSize, string> = {
   lg: 'var(--gds-control-height-lg)',
   xl: 'var(--gds-control-height-xl)',
 };
+
+/**
+ * Share of each palette colour kept under the initials; the rest is black. At 45% even a white
+ * palette colour leaves white text at 4.74:1, so any theme, category or custom colour passes.
+ */
+export const GDS_AVATAR_FILL_PERCENT = 45;
+
+/** A ring colour: a brand or state role, or a category accent. */
+export type GdsAvatarRingTone = 'brand' | 'brand-accent' | 'success' | 'warning' | 'danger' | 'info' | GdsBadgeAccentName;
+
+const ROLE_RINGS: Partial<Record<GdsAvatarRingTone, string>> = {
+  brand: 'var(--gds-brand-primary)',
+  'brand-accent': 'var(--gds-brand-accent)',
+  success: 'var(--gds-state-success)',
+  warning: 'var(--gds-state-warning)',
+  danger: 'var(--gds-state-danger)',
+  info: 'var(--gds-state-info)',
+};
+
+function ringStyle(tone: GdsAvatarRingTone): CSSProperties {
+  // An outline, not a shadow: it follows the avatar's shape and survives forced colours.
+  return {
+    outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${ROLE_RINGS[tone] ?? `var(--gds-accent-${tone}-base)`}`,
+    outlineOffset: 'var(--gds-avatar-ring-width, 0.125rem)',
+  };
+}
 
 /** Props for {@link GdsGeneratedAvatar}. */
 export interface GdsGeneratedAvatarProps {
@@ -55,6 +81,18 @@ export interface GdsGeneratedAvatarProps {
   shade?: GdsBadgeAccentShade;
   /** Full palette override — the escape hatch the other generated surfaces already share. */
   colors?: GdsGeneratedPaletteColors;
+  /**
+   * Draws a ring around the avatar. Colour is not announced: state what the ring means in text
+   * or in `name`.
+   */
+  ringTone?: GdsAvatarRingTone;
+  /**
+   * Decorative artwork laid over the avatar, such as a wreath or a badge frame. Its box reaches
+   * 12.5% past each edge (`--gds-avatar-frame-overhang`) without changing the layout size. It is
+   * hidden from assistive technology and takes no pointer events; give it `width` and `height`
+   * of 100%.
+   */
+  frame?: ReactNode;
   className?: string;
   style?: CSSProperties;
 }
@@ -71,7 +109,7 @@ export interface GdsGeneratedAvatarProps {
  * ```
  */
 export function GdsGeneratedAvatar({
-  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, className, style,
+  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, ringTone, frame, className, style,
 }: GdsGeneratedAvatarProps) {
   const gradientId = useId();
   // Keyed by URL, so a new `src` is tried again.
@@ -86,23 +124,18 @@ export function GdsGeneratedAvatar({
   // Seed varies the gradient angle only; hue stays theme-controlled.
   const angle = useMemo(() => Math.round(gdsSeededRandom(identity)() * 360), [identity]);
   const initials = gdsAvatarInitials(name);
+  const underText = (color: string) => `color-mix(in srgb, ${color} ${GDS_AVATAR_FILL_PERCENT}%, black)`;
   const rad = (angle * Math.PI) / 180;
   const [x2, y2] = [Math.round(50 + Math.cos(rad) * 50), Math.round(50 + Math.sin(rad) * 50)];
   const [x1, y1] = [100 - x2, 100 - y2];
 
-  return (
-    <span
-      data-gds-generated-avatar=""
-      role="img"
-      aria-label={name}
-      className={className}
-      style={{ display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: 'var(--gds-radius-avatar)', overflow: 'hidden', ...style }}
-    >
+  const content = (
+    <>
       <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
         <defs>
           <linearGradient id={gradientId} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
-            <stop offset="0%" stopColor={palette.primary} />
-            <stop offset="100%" stopColor={palette.accent} />
+            <stop offset="0%" stopColor={underText(palette.primary)} />
+            <stop offset="100%" stopColor={underText(palette.accent)} />
           </linearGradient>
         </defs>
         <rect width="48" height="48" fill={`url(#${gradientId})`} />
@@ -115,7 +148,7 @@ export function GdsGeneratedAvatar({
             fontFamily="var(--mantine-font-family, sans-serif)"
             fontWeight={600}
             fontSize={initials.length > 1 ? 17 : 20}
-            fill="var(--gds-text-on-inverse, var(--mantine-color-white))"
+            fill="var(--mantine-color-white)"
           >
             {initials}
           </text>
@@ -135,6 +168,35 @@ export function GdsGeneratedAvatar({
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
       ) : null}
+    </>
+  );
+  const root = {
+    'data-gds-generated-avatar': '',
+    role: 'img',
+    'aria-label': name,
+    className,
+  };
+  const box: CSSProperties = { display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: 'var(--gds-radius-avatar)' };
+  const ring = ringTone ? ringStyle(ringTone) : undefined;
+
+  if (!frame) {
+    return (
+      <span {...root} style={{ ...box, overflow: 'hidden', ...ring, ...style }}>
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <span {...root} style={{ ...box, ...ring, ...style }}>
+      <span style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', overflow: 'hidden' }}>{content}</span>
+      <span
+        data-gds-avatar-frame=""
+        aria-hidden="true"
+        style={{ position: 'absolute', inset: 'calc(-1 * var(--gds-avatar-frame-overhang, 12.5%))', pointerEvents: 'none' }}
+      >
+        {frame}
+      </span>
     </span>
   );
 }

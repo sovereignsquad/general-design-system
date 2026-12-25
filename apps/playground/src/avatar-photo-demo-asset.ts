@@ -15,3 +15,8 @@ export const GDS_AVATAR_SAMPLE_PHOTO = `data:image/svg+xml;utf8,${encodeURICompo
 
 /** Not a decodable image, so the avatar shows its fallback. */
 export const GDS_AVATAR_BROKEN_PHOTO = 'data:image/png;base64,AAAA';
+
+/** A dashed ring, as artwork for the avatar frame slot. */
+export const GDS_AVATAR_FRAME_ART = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#b8860b" stroke-width="6" stroke-dasharray="10 5"/></svg>',
+)}`;

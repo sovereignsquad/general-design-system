@@ -266,7 +266,7 @@ import {
 import { familyMeta, patternsDefinition, sectionSlug } from './pattern-family-meta';
 import { SiteTourLauncher } from './SiteTourLauncher';
 import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
-import { GDS_AVATAR_BROKEN_PHOTO, GDS_AVATAR_SAMPLE_PHOTO } from './avatar-photo-demo-asset';
+import { GDS_AVATAR_BROKEN_PHOTO, GDS_AVATAR_FRAME_ART, GDS_AVATAR_SAMPLE_PHOTO } from './avatar-photo-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 
 const catalogEntryCount = patternRegistry.length;
@@ -1364,6 +1364,12 @@ function GeneratedIdentityDemo() {
         <GdsGeneratedAvatar name="Alan Turing" size="lg" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" />
       </GdsInline>
+      <GdsInline gap="md" align="center">
+        <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
+        <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<img src={GDS_AVATAR_FRAME_ART} alt="" width="100%" height="100%" />} />
+      </GdsInline>
+      <BodyText>The third row shows two ring colours and artwork around an avatar.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
