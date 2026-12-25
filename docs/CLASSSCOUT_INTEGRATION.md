@@ -1,6 +1,6 @@
 # ClassScout / Class USA Integration Guide
 
-GDS 4.0.0 delivered the first-class `Class USA` theme and the missing ClassScout primitives required to ship on pure GDS with no app-level forks, raw design values, or app-local chart/control shims. The current stable line is **7.5.0**; see B11–B18 below for what shipped since 4.0.0.
+GDS 4.0.0 delivered the first-class `Class USA` theme and the missing ClassScout primitives required to ship on pure GDS with no app-level forks, raw design values, or app-local chart/control shims. The current stable line is **7.6.0**; see B11–B18 below for what shipped since 4.0.0.
 
 Scope: how to install and wire GDS in ClassScout. Why each primitive exists is in [CASE_STUDY_CLASSSCOUT.md](CASE_STUDY_CLASSSCOUT.md).
 
@@ -9,7 +9,7 @@ Scope: how to install and wire GDS in ClassScout. Why each primitive exists is i
 GDS publishes every release from `6.8.0` on to npmjs.com; install with no `.npmrc` entry and no token. The `3.9.0` listings there are a frozen, deprecated snapshot, so do not pin them. The authenticated GitHub Packages mirror is described in [INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md#github-packages-mirror-authenticated).
 
 ```bash
-npm install @sovereignsquad/gds@7.5.0
+npm install @sovereignsquad/gds@7.6.0
 ```
 
 ## Bootstrap

@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.6.0 - 2026-12-25 — Corner shapes and colours from theme tokens, avatar shape by theme, phone bottom bar fit (#1184, #1181, #1182)
 
 ### Corner shapes and colours come from tokens (#1184)
 
