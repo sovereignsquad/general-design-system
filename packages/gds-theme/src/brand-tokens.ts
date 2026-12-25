@@ -69,7 +69,7 @@ import {
 /**
  * @deprecated Use `createBrandTheme({ roles })`. These five map to `primary` and `text` (navy),
  * `accent` (terracotta), `success` (sage), `page` and the dark-scheme `primary` (cream) and
- * `textSecondary` (slate). Deprecated in 7.6.0. Removed in 9.0.0.
+ * `textSecondary` (slate). Deprecated in 7.5.0. Removed in 9.0.0.
  *
  * The five role colours of the generic `createBrandTheme(options)` form, each a 3- or 6-digit hex.
  * Field names are one brand's palette names; read each field by its role. Exact role mapping:
@@ -327,7 +327,7 @@ export function brandContrastRatio(foreground: string, background: string): numb
 
 /**
  * @deprecated The fixed role set the five-colour form emitted up to 7.4.1. `createBrandTheme` no
- * longer uses it. Deprecated in 7.6.0. Removed in 9.0.0.
+ * longer uses it. Deprecated in 7.5.0. Removed in 9.0.0.
  */
 export function deriveBrandSemanticTokens(colors: BrandColorRamps): Record<BrandSemanticRole, SemanticPair> {
   const { navy, terracotta, sage, cream, slate } = colors;
@@ -607,7 +607,7 @@ function collectAccentColorValues(tokens: Record<BrandSemanticRole, SemanticPair
 export function createBrandTheme(id: 'harbor' | 'class-usa', options?: CreateClassUsaBrandThemeOptions): BrandThemeResult;
 /** Overload: the built-in `'ochre'` brand (deprecated id `'gold-athlete'`), optionally customized. */
 export function createBrandTheme(id: 'ochre' | 'gold-athlete', options?: CreateGoldAthleteBrandThemeOptions): BrandThemeResult;
-/** @deprecated Overload: five role colours and two fonts. Use `createBrandTheme({ roles })`. Deprecated in 7.6.0. Removed in 9.0.0. */
+/** @deprecated Overload: five role colours and two fonts. Use `createBrandTheme({ roles })`. Deprecated in 7.5.0. Removed in 9.0.0. */
 export function createBrandTheme(options: CreateBrandThemeOptions): BrandThemeResult;
 /**
  * Overload: a custom brand stated by role. Every colour is an input or derived from one. Unreadable

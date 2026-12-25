@@ -183,7 +183,7 @@ export const siteFacts = {
     {
       "name": "AdminResourceAction.icon",
       "package": "@sovereignsquad/gds-admin",
-      "deprecatedIn": "7.6.0",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
@@ -237,19 +237,19 @@ export const siteFacts = {
     {
       "name": "BrandColorRamps",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.6.0",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
       "name": "deriveBrandSemanticTokens",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.6.0",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {
       "name": "createBrandTheme",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.6.0",
+      "deprecatedIn": "7.5.0",
       "removedIn": "9.0.0"
     },
     {

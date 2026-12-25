@@ -50,7 +50,7 @@ export interface AdminResourceAction<T> {
   semanticAction?: SemanticActionId;
   /**
    * @deprecated Never rendered; set `semanticAction`, with a vocabulary pack for a custom glyph.
-   * Deprecated in 7.6.0. Removed in 9.0.0.
+   * Deprecated in 7.5.0. Removed in 9.0.0.
    */
   icon?: ReactNode;
   /** Invoked with the record when the action is selected. */
