@@ -216,6 +216,8 @@ export const it = {
   'gds.chatSurface.sendLabel': "Inviare",
   'gds.discoveryShell.mobileNavigationLabel': "Attiva/disattiva la navigazione",
   'gds.discoveryShell.desktopNavigationLabel': "Attiva/disattiva la barra laterale",
+  'gds.accessibilityMode.label': "Modalità accessibilità",
+  'gds.accessibilityMode.description': "Testo più grande e zoom con due dita consentito",
   'gds.navigation.openMobile': "Apri la navigazione dei documenti",
   'gds.editorialCard.ctaLabel': "Esplora",
   'gds.featureBand.emptyTitle': "Nessun dettaglio di supporto disponibile",

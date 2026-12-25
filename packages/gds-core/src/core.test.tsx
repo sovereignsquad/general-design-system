@@ -5059,7 +5059,7 @@ describe('BottomTabBar layout token (issue 698)', () => {
     const { container } = renderWithGds(<BottomTabBar items={items} />);
     const nav = container.querySelector('nav');
     expect(nav).toHaveStyle({
-      height: `calc(var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) + env(safe-area-inset-bottom, 0px))`,
+      height: `calc(var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) * var(--gds-text-scale, 1) + env(safe-area-inset-bottom, 0px))`,
     });
   });
 });

@@ -216,6 +216,8 @@ export const fr = {
   'gds.chatSurface.sendLabel': "Envoyer",
   'gds.discoveryShell.mobileNavigationLabel': "Basculer la navigation",
   'gds.discoveryShell.desktopNavigationLabel': "Basculer la barre latérale",
+  'gds.accessibilityMode.label': "Mode accessibilité",
+  'gds.accessibilityMode.description': "Texte agrandi et zoom par pincement autorisé",
   'gds.navigation.openMobile': "Ouvrir la navigation dans les documents",
   'gds.editorialCard.ctaLabel': "Explorer",
   'gds.featureBand.emptyTitle': "Aucun détail à l'appui disponible",

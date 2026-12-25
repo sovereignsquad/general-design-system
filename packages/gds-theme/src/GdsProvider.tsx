@@ -5,6 +5,7 @@ import type { MantineThemeOverride } from '@mantine/core';
 import { MantineProvider, DirectionProvider, Box, useComputedColorScheme } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
+import { GdsAccessibilityModeProvider, type GdsAccessibilityModeSettings } from './accessibility-mode.client';
 import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
 import { GdsI18nContext } from './i18n';
@@ -18,6 +19,11 @@ import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } fr
  */
 export interface GdsProviderProps {
   children: React.ReactNode;
+  /**
+   * Accessibility mode: text at 200% and no viewport zoom lock while on. Off by default; the
+   * reader turns it on with `GdsAccessibilityModeSwitch`, and the choice is remembered on the device.
+   */
+  accessibilityMode?: GdsAccessibilityModeSettings;
   /** Active locale id; drives translations and text direction. Defaults to `'en'`. */
   locale?: string;
   /** Translation dictionary keyed by message id. */
@@ -210,6 +216,7 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
  */
 export function GdsProvider({
   children,
+  accessibilityMode,
   locale = 'en',
   messages = {},
   theme = gdsTheme,
@@ -296,6 +303,7 @@ export function GdsProvider({
   return (
     <DirectionProvider initialDirection={dir}>
       <GdsI18nContext.Provider value={{ locale, messages }}>
+        <GdsAccessibilityModeProvider settings={accessibilityMode} applyDocument={applyDocumentColorScheme}>
         {/*
           The remount does not wrap the whole provider subtree — keying everything under
           GdsProvider would reset the state of any theme control inside it. Full
@@ -325,6 +333,7 @@ export function GdsProvider({
             </ModalsProvider>
           </MantineProvider>
         </GdsIconStyleContext.Provider>
+        </GdsAccessibilityModeProvider>
       </GdsI18nContext.Provider>
     </DirectionProvider>
   );

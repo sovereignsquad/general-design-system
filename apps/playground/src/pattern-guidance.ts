@@ -6,6 +6,16 @@ import type { GdsUsageGuidanceProps } from '@sovereignsquad/gds-core';
  * and holds the number of entries without guidance to a budget that only goes down.
  */
 export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headingOrder'>> = {
+  'accessibility-mode': {
+    whenToUse: 'Offer it in an app that blocks zooming, or that people install on their phone. Put the switch next to the account settings.',
+    whenNotToUse: 'Do not use it in place of a layout that already works with the browser text size.',
+    states: [
+      { name: 'Mode switched off', description: 'This is the default. The app looks and zooms as it did before.' },
+      { name: 'Mode switched on', description: 'The text size doubles, pinch zoom is allowed and the choice is remembered.' },
+    ],
+    dos: ['Place the switch where it can be found without zooming.'],
+    donts: ['Do not size text in pixels, because it does not follow the mode.'],
+  },
   'pull-to-refresh': {
     whenToUse: 'A list that changes on the server and is read on a phone, such as an inbox or a feed.',
     whenNotToUse: 'When new items can appear on their own, add them as they arrive. When one load has failed, offer a retry button.',

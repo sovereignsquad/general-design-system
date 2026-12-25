@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Accessibility mode: zoom and larger text (#1162)
+
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that sets the root text size to 200% and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `storageKey`, `onChange`), and `useGdsAccessibilityMode()` reads and sets the mode.
+- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
+- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
+
 ## 7.6.0 - 2026-12-25 — Corner shapes and colours from theme tokens, avatar shape by theme, phone bottom bar fit (#1184, #1181, #1182)
 
 ### Corner shapes and colours come from tokens (#1184)

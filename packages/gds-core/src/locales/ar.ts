@@ -216,6 +216,8 @@ export const ar = {
   'gds.chatSurface.sendLabel': "يرسل",
   'gds.discoveryShell.mobileNavigationLabel': "تبديل التنقل",
   'gds.discoveryShell.desktopNavigationLabel': "تبديل الشريط الجانبي",
+  'gds.accessibilityMode.label': "وضع تسهيلات الاستخدام",
+  'gds.accessibilityMode.description': "نص أكبر، مع السماح بالتكبير بإصبعين",
   'gds.navigation.openMobile': "افتح التنقل في المستندات",
   'gds.editorialCard.ctaLabel': "استكشف",
   'gds.featureBand.emptyTitle': "لا توجد تفاصيل داعمة متاحة",

@@ -65,8 +65,10 @@ describe('default axis tokens in styles.css (#765)', () => {
     expect(declared['--gds-focus-ring']).toBe(`light-dark(${light}, ${dark})`);
   });
 
-  it('declares no axis key a second time outside the generated block, except the forced-colours mapping', () => {
-    const outside = declarationsIn(withoutForcedColors(stylesCss.replace(block, '')));
+  it('declares no axis key a second time outside the generated block, except the forced-colours and accessibility-mode mappings', () => {
+    const remaps = stylesCss.slice(stylesCss.indexOf('/* gds:accessibility-mode-spacing:start */'), stylesCss.indexOf('/* gds:accessibility-mode-spacing:end */'));
+    expect(remaps).toContain('data-gds-accessibility-mode');
+    const outside = declarationsIn(withoutForcedColors(stylesCss.replace(block, '').replace(remaps, '')));
     for (const name of Object.keys(axisDefaults)) {
       expect(outside[name], name).toBeUndefined();
     }

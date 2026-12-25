@@ -79,6 +79,8 @@ export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSo
 // ── Theme-preset runtime state ──
 export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme, useGdsLayoutStructure } from './theme-runtime';
 export { useGdsLocalePreference } from './locale-preference';
+export { useGdsAccessibilityMode } from './accessibility-mode.client';
+export type { GdsAccessibilityModeSettings, GdsAccessibilityModeState } from './accessibility-mode.client';
 export type { UseGdsLocalePreferenceOptions, UseGdsLocalePreferenceResult } from './locale-preference';
 export type { GdsAmbientTheme } from './theme-runtime';
 export type { GdsStoredThemePresetState, GdsThemePresetSelection, GdsThemeScheme, UseGdsThemePresetStateOptions, UseGdsThemePresetStateResult } from './theme-runtime';

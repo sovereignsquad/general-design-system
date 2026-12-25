@@ -216,6 +216,8 @@ export const ru = {
   'gds.chatSurface.sendLabel': "Отправлять",
   'gds.discoveryShell.mobileNavigationLabel': "Переключить навигацию",
   'gds.discoveryShell.desktopNavigationLabel': "Переключить боковую панель",
+  'gds.accessibilityMode.label': "Режим специальных возможностей",
+  'gds.accessibilityMode.description': "Крупный текст, и разрешено масштабирование щипком",
   'gds.navigation.openMobile': "Открытая навигация по документам",
   'gds.editorialCard.ctaLabel': "Исследовать",
   'gds.featureBand.emptyTitle': "Подтверждающие данные отсутствуют.",
