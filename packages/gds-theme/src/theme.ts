@@ -397,7 +397,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       },
     },
     NavLink: {
-      classNames: { root: 'gds-navlink', description: 'gds-navlink-description' },
+      classNames: { root: 'gds-navlink', section: 'gds-navlink-section', body: 'gds-navlink-body', label: 'gds-navlink-label', description: 'gds-navlink-description' },
       styles: {
         root: {
           minHeight: 'var(--gds-control-height-md)',

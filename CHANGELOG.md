@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Phone bottom bar fit and focus (#1182)
+
+- In the `DiscoveryShell` phone bottom bar, `SidebarNavItem` and `NavLink` items stack the icon and right section over the label and share the width. Three items with icon, label and count fit at 320px; the bar scrolls sideways only when the items do not fit. An item `description` is not shown in the bar. The rules are in `@sovereignsquad/gds-theme/styles.css`.
+- `DiscoveryShell` sets `scroll-padding-bottom` on the document while its bottom bar or footer is shown, so focused controls and `#fragment` targets stop above it (WCAG 2.4.11).
+
 ## 7.5.0 - 2026-12-24 — Counts on bottom tabs, photo avatars, pull to refresh, neutral pictograms, brand themes by role (#1156, #1155, #1161, #984, #756)
 
 ### Counts on bottom tabs (#1156)

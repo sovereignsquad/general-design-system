@@ -2780,6 +2780,47 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   }
 }
 
+/*
+ * DiscoveryShell phone bottom bar (#1182): each item stacks its icon and right section over its label,
+ * and the items share the width. The bar scrolls only when the stacked items do not fit. An
+ * item description does not fit the bar height and is not shown.
+ */
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .mantine-Group-root:has(.gds-navlink) {
+  flex: 1 0 auto;
+  gap: var(--gds-space-3xs);
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: var(--gds-space-3xs);
+  flex: 1 0 0;
+  min-width: max-content;
+  padding: var(--gds-space-3xs);
+  text-align: center;
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-section {
+  grid-row: 1;
+  margin: 0;
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-section[data-position='left'] {
+  grid-column: 2;
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-section[data-position='right'] {
+  grid-column: 3;
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-body {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-label {
+  font-size: var(--gds-font-size-xs);
+}
+[data-gds-bottom-bar] [data-gds-nav-orientation='horizontal'] .gds-navlink-description {
+  display: none;
+}
+
 /* Compact screens: nesting must not compound inline insets. A container directly inside a
    container adds no padding, and a SectionPanel inside a SectionPanel flattens into its
    parent (no side padding or border), keeping its heading and divider. */

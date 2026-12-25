@@ -22,7 +22,15 @@ function emulatePhone() {
 afterEach(() => {
   window.matchMedia = realMatchMedia;
   document.documentElement.style.removeProperty('scroll-padding-top');
+  document.documentElement.style.removeProperty('scroll-padding-bottom');
 });
+
+const bottomPadding = () => document.documentElement.style.getPropertyValue('scroll-padding-bottom');
+const shell = (props: Partial<React.ComponentProps<typeof DiscoveryShell>>) => (
+  <DiscoveryShell header={<span>Brand</span>} sidebar={<a href="/x">Item</a>} {...props}>
+    <p>Body</p>
+  </DiscoveryShell>
+);
 
 describe('DiscoveryShell mobile navigation', () => {
   it('exposes aria-expanded and aria-controls on the toggle, and Escape closes the drawer and refocuses the toggle', () => {
@@ -53,6 +61,28 @@ describe('DiscoveryShell mobile navigation', () => {
     expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toBe('calc(72px + var(--gds-space-xs, 0.5rem))');
     unmount();
     expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toBe('10px');
+  });
+});
+
+describe('DiscoveryShell bottom scroll padding (WCAG 2.4.11)', () => {
+  it('matches the phone bottom bar while it is shown and restores the page value', () => {
+    emulatePhone();
+    document.documentElement.style.setProperty('scroll-padding-bottom', '10px');
+    const { rerender, unmount } = renderWithGds(shell({ phoneNavigation: 'bottom-bar' }));
+    expect(bottomPadding()).toContain('--gds-layout-bottom-bar-height');
+    expect(bottomPadding()).toContain('safe-area-inset-bottom');
+    rerender(shell({ phoneNavigation: 'drawer' }));
+    expect(bottomPadding()).toBe('10px');
+    rerender(shell({ phoneNavigation: 'bottom-bar' }));
+    unmount();
+    expect(bottomPadding()).toBe('10px');
+  });
+
+  it('matches a footer, and is unset when no bar is shown', () => {
+    const { rerender } = renderWithGds(shell({ phoneNavigation: 'bottom-bar' }));
+    expect(bottomPadding()).toBe('');
+    rerender(shell({ footer: <span>Footer</span> }));
+    expect(bottomPadding()).toBe('calc(var(--gds-layout-footer-height, 68px) + var(--gds-space-xs, 0.5rem))');
   });
 });
 
