@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsPullToRefresh`: pinch zoom and child reloads (#1199)
+
+- A pull does nothing while the page is pinch-zoomed.
+- New `useGdsRefreshReload(reload)`: a mounted child adds its own reload, run and awaited with `onRefresh`. `onRefresh` is now optional.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

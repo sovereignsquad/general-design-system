@@ -2,7 +2,7 @@
 
 import { ActionIcon, Box, Group, Loader, Text, VisuallyHidden } from '@mantine/core';
 import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
 
@@ -42,13 +42,46 @@ function isAtTop(target: Element, boundary: Element | null): boolean {
   return true;
 }
 
+/** Whether the page is pinch-zoomed, where a downward drag pans the page. */
+function isZoomed(): boolean {
+  return (window.visualViewport?.scale ?? 1) > 1.01;
+}
+
+type Reload = () => unknown;
+
+const ReloadRegistry = createContext<((reload: { current: Reload }) => () => void) | null>(null);
+
+/**
+ * Adds a reload to the nearest {@link GdsPullToRefresh} for as long as the component is mounted.
+ *
+ * A refresh runs `onRefresh` and every registered reload together, and ends when all of them
+ * have settled. A rejected one is reported as a failed refresh. The latest `reload` of each
+ * render is the one called. Without a `GdsPullToRefresh` above, the hook does nothing.
+ *
+ * @example
+ * ```tsx
+ * function Messages() {
+ *   const { items, reload } = useMessages();
+ *   useGdsRefreshReload(reload);
+ *   return <MessageList items={items} />;
+ * }
+ * ```
+ */
+export function useGdsRefreshReload(reload: () => unknown): void {
+  const register = useContext(ReloadRegistry);
+  const latest = useRef(reload);
+  latest.current = reload;
+  useEffect(() => register?.(latest), [register]);
+}
+
 /** Props for {@link GdsPullToRefresh}. */
 export interface GdsPullToRefreshProps {
   /**
    * Reloads the content. The indicator stays until the returned promise settles, and no second
    * refresh starts before then. A rejection is announced as a failure and passed to `onRefreshError`.
+   * Omit it when the children register their own reloads with `useGdsRefreshReload`.
    */
-  onRefresh: () => unknown;
+  onRefresh?: () => unknown;
   /** The refreshable content, usually a list. */
   children: ReactNode;
   /** Header above the list. A pull that starts here counts even when the list is scrolled. */
@@ -78,8 +111,9 @@ export interface GdsPullToRefreshProps {
  *
  * A pull starts on the header, or on a list whose scroll containers are all at their top. It never
  * starts while a text field has focus, or on a form, field, dialog, menu, listbox, combobox,
- * slider, map or an element marked `data-gds-pull-ignore`. A sideways or upward first movement
- * ends the gesture. Releasing past the threshold calls `onRefresh` once.
+ * slider, map or an element marked `data-gds-pull-ignore`, or while the page is pinch-zoomed. A
+ * sideways or upward first movement ends the gesture. Releasing past the threshold calls
+ * `onRefresh`, and every reload registered with `useGdsRefreshReload`, once.
  *
  * Under `prefers-reduced-motion` the content does not follow the finger and nothing spins.
  *
@@ -100,6 +134,13 @@ export function GdsPullToRefresh({
   const headerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const runningRef = useRef(false);
+  const reloadsRef = useRef(new Set<{ current: Reload }>());
+  const register = useCallback((reload: { current: Reload }) => {
+    reloadsRef.current.add(reload);
+    return () => {
+      reloadsRef.current.delete(reload);
+    };
+  }, []);
   const [offset, setOffset] = useState(0);
   const [running, setRunning] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -117,7 +158,11 @@ export function GdsPullToRefresh({
     setFailed(false);
     setHasRefreshed(true);
     try {
-      await onRefresh();
+      const reloads = [onRefresh, ...[...reloadsRef.current].map((reload) => reload.current)];
+      // Every reload settles before the refresh ends; the first rejection is the reported one.
+      const results = await Promise.allSettled(reloads.map(async (reload) => reload?.()));
+      const rejected = results.find((result) => result.status === 'rejected');
+      if (rejected) throw rejected.reason;
     } catch (error) {
       setFailed(true);
       onRefreshError?.(error);
@@ -145,7 +190,7 @@ export function GdsPullToRefresh({
       endGesture();
       const { busy: isBusy, disabled: isDisabled, bounded } = latest.current;
       const target = event.target;
-      if (isBusy || isDisabled || event.touches.length !== 1 || !(target instanceof Element)) return;
+      if (isBusy || isDisabled || isZoomed() || event.touches.length !== 1 || !(target instanceof Element)) return;
       if (isTyping(document.activeElement) || target.closest(BLOCKED_SURFACES)) return;
       const fromHeader = Boolean(headerRef.current?.contains(target));
       const atTop = () => fromHeader || isAtTop(target, bounded ? bodyRef.current : null);
@@ -158,7 +203,7 @@ export function GdsPullToRefresh({
 
       const move = (moveEvent: Event) => {
         const touch = (moveEvent as TouchEvent).touches;
-        if (touch.length !== 1 || (!pulling && moveEvent.defaultPrevented) || !atTop()) {
+        if (touch.length !== 1 || isZoomed() || (!pulling && moveEvent.defaultPrevented) || !atTop()) {
           endGesture();
           return;
         }
@@ -227,7 +272,9 @@ export function GdsPullToRefresh({
   return (
     <Box ref={rootRef} data-gds-pull-to-refresh={busy ? 'refreshing' : armed ? 'armed' : pulling ? 'pulling' : 'idle'}>
       <Group ref={headerRef} justify="space-between" wrap="nowrap" gap="inline-gap" data-gds-pull-header="">
-        <Box miw={0} flex={1}>{header}</Box>
+        <Box miw={0} flex={1}>
+          <ReloadRegistry.Provider value={register}>{header}</ReloadRegistry.Provider>
+        </Box>
         <ActionIcon
           variant="subtle"
           size="var(--gds-control-height-md)"
@@ -273,7 +320,7 @@ export function GdsPullToRefresh({
         {...(maxBodyHeight === undefined ? {} : { tabIndex: 0, role: 'group', 'aria-label': bodyLabel ?? t('gds.action.list', 'List') })}
         style={maxBodyHeight === undefined ? undefined : { overflowY: 'auto', overscrollBehaviorY: 'contain' }}
       >
-        {children}
+        <ReloadRegistry.Provider value={register}>{children}</ReloadRegistry.Provider>
       </Box>
     </Box>
   );

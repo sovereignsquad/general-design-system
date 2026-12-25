@@ -3,7 +3,7 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { ChatInput } from './ChatSurface';
-import { GdsPullToRefresh, gdsPullOffset, type GdsPullToRefreshProps } from './GdsPullToRefresh.client';
+import { GdsPullToRefresh, gdsPullOffset, useGdsRefreshReload, type GdsPullToRefreshProps } from './GdsPullToRefresh.client';
 import { hu } from './locales/hu';
 
 type Point = [x: number, y: number];
@@ -298,6 +298,76 @@ describe('the refresh control', () => {
     expect(screen.getByRole('status')).toHaveTextContent(hu['gds.pullToRefresh.refreshing']);
     await act(async () => { pending.resolve(); });
     expect(screen.getByRole('status')).toHaveTextContent(hu['gds.pullToRefresh.refreshed']);
+  });
+});
+
+describe('pinch zoom', () => {
+  const zoom = (scale: number) => Object.defineProperty(window, 'visualViewport', { configurable: true, value: { scale } });
+  afterEach(() => { delete (window as { visualViewport?: unknown }).visualViewport; });
+
+  it('does nothing on a zoomed page, and works again at normal size', async () => {
+    zoom(1.6);
+    const { onRefresh, item, root } = setup();
+    start(item());
+    expect(move(item(), [0, 200])).toBe(true);
+    expect(root.dataset.gdsPullToRefresh).toBe('idle');
+    await act(async () => { end(item()); });
+    expect(onRefresh).not.toHaveBeenCalled();
+
+    zoom(1);
+    await swipe(item());
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('ends a pull the page zooms during', async () => {
+    zoom(1);
+    const { onRefresh, item } = setup();
+    start(item());
+    move(item(), [0, 80]);
+    zoom(2);
+    move(item(), [0, 200]);
+    await act(async () => { end(item()); });
+    expect(onRefresh).not.toHaveBeenCalled();
+  });
+});
+
+describe('reloads registered by children', () => {
+  function Panel({ reload }: { reload: () => unknown }) {
+    useGdsRefreshReload(reload);
+    return <p>First item</p>;
+  }
+
+  it('runs the latest reload of each mounted child with onRefresh, and waits for all', async () => {
+    const pending = deferred();
+    const [onRefresh, first, second] = [vi.fn(), vi.fn(), vi.fn(() => pending.promise)];
+    const view = (reload: () => unknown, mounted = true) => (
+      <GdsPullToRefresh onRefresh={onRefresh}>{mounted ? <Panel reload={reload} /> : <p>Gone</p>}</GdsPullToRefresh>
+    );
+    const { rerender } = renderWithGds(view(first));
+    rerender(view(second));
+    await swipe(screen.getByText('First item'));
+    expect([onRefresh, first, second].map((spy) => spy.mock.calls.length)).toEqual([1, 0, 1]);
+    expect(screen.getByRole('status')).toHaveTextContent('Refreshing…');
+    await act(async () => { pending.resolve(); });
+    expect(screen.getByRole('status')).toHaveTextContent('Content refreshed');
+
+    rerender(view(second, false));
+    await swipe(screen.getByText('Gone'));
+    expect(second).toHaveBeenCalledTimes(1);
+  });
+
+  it('works without onRefresh and reports a failed reload, a synchronous throw included', async () => {
+    const failure = new Error('offline');
+    const onRefreshError = vi.fn();
+    renderWithGds(
+      <GdsPullToRefresh onRefreshError={onRefreshError}><Panel reload={() => { throw failure; }} /></GdsPullToRefresh>,
+    );
+    await swipe(screen.getByText('First item'));
+    expect(onRefreshError).toHaveBeenCalledWith(failure);
+  });
+
+  it('is inert outside a pull-to-refresh', () => {
+    expect(() => renderWithGds(<Panel reload={() => {}} />)).not.toThrow();
   });
 });
 
