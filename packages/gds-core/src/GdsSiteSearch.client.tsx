@@ -127,20 +127,17 @@ export function rankGdsSearchItems(items: GdsSearchItem[], query: string, limit 
     .map(({ item }) => item);
 }
 
-/**
- * Site search dialog: type to find pages, components and other destinations, move through the
- * results with the arrow keys, open one with Enter or a click. Results are grouped and ranked by
- * {@link rankGdsSearchItems}. Pair it with {@link GdsSearchButton}.
- */
-export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, groupOrder }: GdsSiteSearchProps) {
-  const { t } = useGdsTranslation();
-  const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0);
-  const listId = useId();
+interface SearchGroup {
+  name: string;
+  entries: Array<{ item: GdsSearchItem; index: number }>;
+}
 
+const optionId = (listId: string, index: number) => `${listId}-option-${index}`;
+
+/** Results are shown grouped; `results` is the displayed order, which the keyboard follows. */
+function useGroupedResults(items: GdsSearchItem[] | undefined, query: string, limit: number, groupOrder: string[] | undefined) {
   const ranked = useMemo(() => (items ? rankGdsSearchItems(items, query, limit) : []), [items, query, limit]);
-  // Results are shown grouped; `results` is the displayed order, which the keyboard follows.
-  const { groups, results } = useMemo(() => {
+  return useMemo(() => {
     const byName: Array<{ name: string; items: GdsSearchItem[] }> = [];
     for (const item of ranked) {
       const name = item.group ?? '';
@@ -159,12 +156,86 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
       .map((group, firstSeen) => ({ ...group, firstSeen }))
       .sort((a, b) => rank(a.name) - rank(b.name) || a.firstSeen - b.firstSeen);
     let index = 0;
-    const displayed = sorted.map((group) => ({
+    const displayed: SearchGroup[] = sorted.map((group) => ({
       name: group.name,
       entries: group.items.map((item) => ({ item, index: index++ })),
     }));
     return { groups: displayed, results: displayed.flatMap((group) => group.entries.map((entry) => entry.item)) };
   }, [ranked, groupOrder]);
+}
+
+interface SearchResultsProps {
+  listId: string;
+  groups: SearchGroup[];
+  active: number;
+  onActiveChange: (index: number) => void;
+  onChoose: (item: GdsSearchItem) => void;
+  optionMinHeight?: string;
+  hidden?: boolean;
+}
+
+function SearchResults({ listId, groups, active, onActiveChange, onChoose, optionMinHeight, hidden }: SearchResultsProps) {
+  const { t } = useGdsTranslation();
+  return (
+    <Box id={listId} role="listbox" aria-label={t('gds.search.results', 'Search results')} hidden={hidden}>
+      {groups.map((group) => (
+        <Box key={group.name} role="group" aria-label={group.name || undefined} mb="section-gap-tight">
+          {group.name ? (
+            <Text size="xs" c="dimmed" mb="text-gap-tight" aria-hidden data-gds-text-role="overline">
+              {group.name}
+            </Text>
+          ) : null}
+          {group.entries.map(({ item, index }) => {
+            const selected = index === active;
+            return (
+              <Box
+                key={item.id}
+                id={optionId(listId, index)}
+                role="option"
+                aria-selected={selected}
+                data-gds-search-href={item.href}
+                onMouseEnter={() => onActiveChange(index)}
+                // Keeps focus in the input while a result is pressed.
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => onChoose(item)}
+                p="panel-padding-xtight"
+                mih={optionMinHeight}
+                style={{
+                  cursor: 'pointer',
+                  borderRadius: 'var(--gds-radius-sm)',
+                  background: selected ? 'var(--gds-nav-active-bg)' : undefined,
+                  color: selected ? 'var(--gds-nav-active-fg)' : undefined,
+                }}
+              >
+                <Text size="sm" fw={600} inherit={selected}>
+                  {item.title}
+                </Text>
+                {item.description ? (
+                  <Text size="xs" c={selected ? undefined : 'dimmed'} lineClamp={2}>
+                    {item.description}
+                  </Text>
+                ) : null}
+              </Box>
+            );
+          })}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+/**
+ * Site search dialog: type to find pages, components and other destinations, move through the
+ * results with the arrow keys, open one with Enter or a click. Results are grouped and ranked by
+ * {@link rankGdsSearchItems}. Pair it with {@link GdsSearchButton}.
+ */
+export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, groupOrder }: GdsSiteSearchProps) {
+  const { t } = useGdsTranslation();
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const listId = useId();
+
+  const { groups, results } = useGroupedResults(items, query, limit, groupOrder);
 
   useEffect(() => setActive(0), [query]);
   useEffect(() => {
@@ -190,7 +261,6 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
     }
   };
 
-  const optionId = (index: number) => `${listId}-option-${index}`;
   const status = !items
     ? t('gds.search.loading', 'Loading the search index…')
     : query.trim() === ''
@@ -213,55 +283,133 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
           aria-autocomplete="list"
           aria-expanded={results.length > 0}
           aria-controls={listId}
-          aria-activedescendant={results.length > 0 ? optionId(active) : undefined}
+          aria-activedescendant={results.length > 0 ? optionId(listId, active) : undefined}
           leftSection={<GdsIcons.Search size="1rem" aria-hidden />}
         />
         <Text size="sm" c="dimmed" aria-live="polite">
           {status ?? t('gds.search.count', '{count} results').replace('{count}', String(results.length))}
         </Text>
-        <Box id={listId} role="listbox" aria-label={t('gds.search.results', 'Search results')}>
-          {groups.map((group) => (
-            <Box key={group.name} role="group" aria-label={group.name || undefined} mb="section-gap-tight">
-              {group.name ? (
-                <Text size="xs" c="dimmed" mb="text-gap-tight" aria-hidden data-gds-text-role="overline">
-                  {group.name}
-                </Text>
-              ) : null}
-              {group.entries.map(({ item, index }) => {
-                const selected = index === active;
-                return (
-                  <Box
-                    key={item.id}
-                    id={optionId(index)}
-                    role="option"
-                    aria-selected={selected}
-                    data-gds-search-href={item.href}
-                    onMouseEnter={() => setActive(index)}
-                    onClick={() => choose(item)}
-                    p="panel-padding-xtight"
-                    style={{
-                      cursor: 'pointer',
-                      borderRadius: 'var(--gds-radius-sm)',
-                      background: selected ? 'var(--gds-nav-active-bg)' : undefined,
-                      color: selected ? 'var(--gds-nav-active-fg)' : undefined,
-                    }}
-                  >
-                    <Text size="sm" fw={600} inherit={selected}>
-                      {item.title}
-                    </Text>
-                    {item.description ? (
-                      <Text size="xs" c={selected ? undefined : 'dimmed'} lineClamp={2}>
-                        {item.description}
-                      </Text>
-                    ) : null}
-                  </Box>
-                );
-              })}
-            </Box>
-          ))}
-        </Box>
+        <SearchResults listId={listId} groups={groups} active={active} onActiveChange={setActive} onChoose={choose} />
       </Stack>
     </Modal>
+  );
+}
+
+/** Props for {@link GdsSearchField}. */
+export interface GdsSearchFieldProps {
+  /** The searchable items; `undefined` while they load. */
+  items: GdsSearchItem[] | undefined;
+  /** Called with the chosen item; the field clears first. */
+  onNavigate: (item: GdsSearchItem) => void;
+  /** Visible label of the field; defaults to the translated "Search". */
+  label?: string;
+  /** Example or hint shown in the empty field; none by default. */
+  placeholder?: string;
+  /** Maximum results shown. Default 8. */
+  limit?: number;
+  /** Groups listed first, in this order; other groups follow in order of their best result. */
+  groupOrder?: string[];
+}
+
+/**
+ * Search field in the page: a combobox that lists ranked destinations below itself as the reader
+ * types. Arrow keys move through them, Enter or a click opens one, Escape closes the list and a
+ * second Escape clears the field. Ranking and result rows are those of {@link GdsSiteSearch}.
+ */
+export function GdsSearchField({ items, onNavigate, label, placeholder, limit = 8, groupOrder }: GdsSearchFieldProps) {
+  const { t } = useGdsTranslation();
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const listId = useId();
+  const { groups, results } = useGroupedResults(items, query, limit, groupOrder);
+
+  const showing = open && query.trim() !== '';
+  const expanded = showing && results.length > 0;
+  const current = Math.min(active, Math.max(results.length - 1, 0));
+
+  const choose = (item: GdsSearchItem) => {
+    setOpen(false);
+    setQuery('');
+    onNavigate(item);
+  };
+
+  const move = (index: number) => {
+    setActive(index);
+    document.getElementById(optionId(listId, index))?.scrollIntoView?.({ block: 'nearest' });
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (query.trim() === '') return;
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      if (!showing) {
+        setOpen(true);
+        setActive(step === 1 ? 0 : Math.max(results.length - 1, 0));
+      } else if (results.length > 0) {
+        move((current + step + results.length) % results.length);
+      }
+    } else if (event.key === 'Enter' && expanded) {
+      event.preventDefault();
+      choose(results[current]);
+    } else if (event.key === 'Escape') {
+      if (showing) {
+        event.preventDefault();
+        setOpen(false);
+      } else if (query !== '') {
+        event.preventDefault();
+        setQuery('');
+      }
+    }
+  };
+
+  const status = !showing
+    ? ''
+    : !items
+      ? t('gds.search.loading', 'Loading the search index…')
+      : results.length === 0
+        ? t('gds.search.empty', 'No results. Try another word.')
+        : t('gds.search.count', '{count} results').replace('{count}', String(results.length));
+
+  return (
+    <Stack gap="stack-gap-tight" data-gds-search-field="">
+      <TextInput
+        value={query}
+        onChange={(event) => {
+          setQuery(event.currentTarget.value);
+          setActive(0);
+          setOpen(true);
+        }}
+        onKeyDown={onKeyDown}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        label={label ?? t('gds.search.title', 'Search')}
+        placeholder={placeholder}
+        autoComplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        aria-activedescendant={expanded ? optionId(listId, current) : undefined}
+        // An enclosing dialog stays open while Escape still has something to dismiss here.
+        data-mantine-stop-propagation={query !== '' ? 'true' : undefined}
+        leftSection={<GdsIcons.Search size="1rem" aria-hidden />}
+      />
+      <Text size="sm" c="dimmed" aria-live="polite">
+        {status}
+      </Text>
+      <SearchResults
+        listId={listId}
+        groups={expanded ? groups : []}
+        active={current}
+        onActiveChange={setActive}
+        onChoose={choose}
+        optionMinHeight="var(--gds-control-height-md)"
+        hidden={!expanded}
+      />
+    </Stack>
   );
 }
 

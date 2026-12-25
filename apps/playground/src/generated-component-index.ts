@@ -1670,6 +1670,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsSearchField",
+    "status": "registered",
+    "home": {
+      "id": "site-search",
+      "family": "public",
+      "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSegmentedControl",
     "status": "registered",
     "home": {

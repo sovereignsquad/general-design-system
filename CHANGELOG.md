@@ -11,6 +11,19 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsPageTemplate` components default to `landmark="none"` inside a GDS shell, and to `main` elsewhere as before.
 - `AuthShell` now renders its form column as `main`.
 
+### `GdsSearchField`: a search field in the page (#1168)
+
+- New `GdsSearchField` in `@sovereignsquad/gds-core`: a combobox that lists ranked `GdsSearchItem` results below itself, with `limit` (default 8), `label`, `placeholder` and `groupOrder`.
+- Arrow keys, Enter and Escape work; the result count, loading and no-results messages are announced.
+- It shares ranking and result rows with `GdsSiteSearch`, which behaves as before.
+
+### `AsyncSurface` retry button (#752)
+
+- The default retry button takes the theme's medium control height.
+- When `onRetry` returns a promise, the button is disabled and shows a loader until it settles.
+- New `retryLabel` prop.
+- `TemplateStateGate` uses the same button.
+
 ## 7.6.0 - 2026-12-25 — Corner shapes and colours from theme tokens, avatar shape by theme, phone bottom bar fit (#1184, #1181, #1182)
 
 ### Corner shapes and colours come from tokens (#1184)
