@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
-import { useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
+import { useGdsAccessibilityMode, useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
@@ -166,10 +166,13 @@ export function PublicShell({
         : 'sheet');
   const resolvedNavigation = navigation ?? (navItems ? <PublicNav items={navItems} activeId={activeNavId} /> : null);
   const containerSize = maxContentWidth ?? (compact ? 'md' : 'var(--gds-layout-content-width, var(--container-size-lg))');
-  const headerHeight =
+  const { enabled: enlarged } = useGdsAccessibilityMode();
+  const scaled = (size: string) => (enlarged ? `calc(${size} * var(--gds-text-scale))` : size);
+  const baseHeaderHeight =
     headerVariant === 'compact' ? 'var(--gds-shell-height-header-compact, 64px)'
       : headerVariant === 'branded-quiet' ? 'var(--gds-shell-height-header-branded-quiet, 88px)'
         : 'var(--gds-layout-header-height-tall, 72px)';
+  const headerHeight = scaled(baseHeaderHeight);
   const mainPadding = headerVariant === 'compact' ? 'section-gap-loose' : 'section-gap-xloose';
   const usesBottomTabNavigation = mobileNavigationMode === 'bottom-tab' && Boolean(navItems?.length);
   const usesInlineMobileNavigation =
@@ -180,12 +183,12 @@ export function PublicShell({
     <AppShell
       className={classNames?.root}
       header={{ height: headerHeight }}
-      footer={usesSheetMobileNavigation ? { height: gdsShellFooterHeight('var(--gds-layout-footer-height, 68px)') } : undefined}
+      footer={usesSheetMobileNavigation ? { height: gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) } : undefined}
       padding={0}
     >
       {landmark.skipLink}
       <AppShell.Header withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
-        <Container size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
+        <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
           <Group
             h="100%"
             justify="space-between"
@@ -229,7 +232,7 @@ export function PublicShell({
           className={classNames?.content}
           style={
             usesBottomTabNavigation
-              ? { paddingBottom: `calc(var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl))) + env(safe-area-inset-bottom, 0px))` }
+              ? { paddingBottom: `calc(${scaled(`var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl)))`)} + env(safe-area-inset-bottom, 0px))` }
               : undefined
           }
         >
