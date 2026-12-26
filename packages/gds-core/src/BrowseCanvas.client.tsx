@@ -17,7 +17,9 @@ export type GdsBrowseViewMode = 'list' | 'split' | 'map';
 
 /** What both panes receive to stay in step. */
 export interface GdsBrowsePaneProps {
+  /** `id` of the selected result, or null. */
   selectedId: string | null;
+  /** Selects a result in both panes. */
   onSelect: (id: string | null) => void;
   /** The mode on screen; `split` becomes `list` on compact widths. */
   renderedMode: GdsBrowseViewMode;
