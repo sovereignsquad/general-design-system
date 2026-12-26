@@ -98,7 +98,7 @@ describe('GdsMessageThread actions and reactions (issue 1153)', () => {
     const heights = { client: 100, scroll: 100 };
     const client = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => heights.client);
     const scroll = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => heights.scroll);
-    renderWithGds(<GdsMessageThread ariaLabel="Room" selfId="me" messages={[{ id: '1', senderId: 'a', senderName: 'Ann', sentAt: '2026-01-01T10:00:00Z', body: 'Long', collapsible: true }]} />);
+    renderWithGds(<GdsMessageThread ariaLabel="Room" selfId="me" messages={[{ id: '1', senderId: 'a', senderName: 'Ann', createdAt: '2026-01-01T10:00:00', content: 'Long', collapsible: true }]} />);
     expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
     heights.scroll = 300;
     act(() => resized());
