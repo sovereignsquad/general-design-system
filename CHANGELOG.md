@@ -2,6 +2,34 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## 7.9.0 - 2026-12-26 — Swipe actions, unsaved-changes guard, skippable wizard steps, chips and colour swatches, sortable list (#1157, #1158, #1159, #1160, #1165)
+
+### Swipe actions on list rows (#1158)
+
+- New `GdsSwipeActions` in `@sovereignsquad/gds-core`: a row with a visible `GdsActionMenu`, and on touch screens a sideways swipe that shows the same actions as buttons.
+- `gds.swipeActions.toggle` is in every locale pack.
+
+### Unsaved-changes guard (#1165)
+
+- New `useGdsUnsavedChangesGuard`, `GdsUnsavedChangesDialog` and `createGdsLinkNavigationAdapter` in `@sovereignsquad/gds-core`: the browser's prompt on unload, and a Stay or Leave dialog for in-app navigation, with any router through a `GdsNavigationAdapter`. A held navigation is performed if the changes are saved while the dialog is open.
+- The `gds.unsavedChanges.*` messages are in every locale pack.
+
+### `GdsWizardStepper`: skip an optional step (#1160)
+
+- Optional steps offer Skip; new `onSkip` and `skipLabel` props. Required steps are unchanged.
+- The "Optional step" note is translated; it was English in every locale.
+
+### Multi-select chips and colour swatches (#1159)
+
+- New `GdsChipMultiSelect` (several of a few options) and `GdsColorSwatchGroup` (one colour, by name) in `@sovereignsquad/gds-core`.
+- `GdsSegmentedControl` segments are at least the medium control height (44px at the default density).
+
+### `GdsSortableList`: a reorderable list (#1157)
+
+- New `GdsSortableList` in `@sovereignsquad/gds-core`: drag by a handle, Move up and Move down buttons on each row, and keyboard pick-up, move, drop and cancel.
+- Moves are announced, dragging autoscrolls, and `onMove` reports `previousId`, `nextId` and the new `order`. `gdsSortableMove` builds the same report from a list of ids.
+- The `gds.sortable.*` messages are in every locale pack.
+
 ## 7.8.0 - 2026-12-26 — Chat components, row menu, Markdown, prose and loading placeholders (#1152, #1153, #1154, #1166, #1167, #819, #1200, #1216)
 
 ### Accessibility mode gutter and footer link wrapping at phone width (#1216)

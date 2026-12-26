@@ -1,7 +1,7 @@
 # Per-Component Accessibility Reference
 
 Status: Active SSOT
-Version: 7.8.0
+Version: 7.9.0
 Last updated: 2026-10-01
 
 Every leading design system (Carbon, Primer, Fluent, Adobe React Aria) ships a per-component **Accessibility** section: a keyboard-interaction table, focus behavior, screen-reader expectations, and an explicit "what the system provides vs. what you must do" split. This is that reference for GDS (issue #448). It is generated against the same package-owned accessibility-evidence registry that gates every release (`apps/playground/src/accessibility-evidence-registry.ts`, enforced by `npm run verify:accessibility-evidence`), so it cannot silently drift from what the components actually do.
@@ -221,6 +221,7 @@ The table lists each public component whose own source file writes its heading, 
 | `ChartTokenPanel` | `gds-core/src/ChartTokenPanel.tsx` | `h4` | `-` |  |
 | `CommandPalette` | `gds-core/src/CommandPalette.client.tsx` | `h2` | `-` | Dialog title |
 | `ConfirmDialog` | `gds-core/src/ConfirmDialog.tsx` | `h2` | `-` | Dialog title |
+| `GdsUnsavedChangesDialog` | `gds-core/src/GdsUnsavedChanges.client.tsx` | `h2` | `-` | Dialog title |
 | `FilterDrawer` | `gds-core/src/FilterDrawer.tsx` | `h2` | `-` | Dialog title |
 | `GdsSiteSearch` | `gds-core/src/GdsSiteSearch.client.tsx` | `h2` | `-` | Dialog title |
 | `GdsModal` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |

@@ -1,6 +1,6 @@
 {
   "name": "@sovereignsquad/gds-compliance",
-  "version": "7.8.0",
+  "version": "7.9.0",
   "description": "Adoption enforcement for apps built on GDS: manifest-driven compliance checks and reports.",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",

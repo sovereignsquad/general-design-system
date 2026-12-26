@@ -1463,6 +1463,46 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:sortable-list",
+    "title": "Sortable List",
+    "href": "/components#entry-sortable-list",
+    "group": "Patterns",
+    "description": "An ordered list rearranged by dragging, with Move up and Move down buttons, or from the keyboard.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
+    "id": "pattern:multi-choice-controls",
+    "title": "Multiple Choice and Colour Choice",
+    "href": "/components#entry-multi-choice-controls",
+    "group": "Patterns",
+    "description": "Buttons for choosing several options and named colour samples for choosing one colour.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
+    "id": "pattern:unsaved-changes",
+    "title": "Unsaved Changes Warning",
+    "href": "/patterns/feedback#entry-unsaved-changes",
+    "group": "Patterns",
+    "description": "A form asks before its unsaved changes are lost to a link, a router navigation, a reload or a closed tab.",
+    "keywords": [
+      "Overlays & Feedback"
+    ]
+  },
+  {
+    "id": "pattern:swipe-actions",
+    "title": "Swipe Actions on List Rows",
+    "href": "/components#entry-swipe-actions",
+    "group": "Patterns",
+    "description": "A list row shows its actions on a sideways swipe on a touch screen.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -2737,9 +2777,25 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsChipMultiSelect",
+    "title": "GdsChipMultiSelect",
+    "href": "/components#entry-multi-choice-controls",
+    "group": "Components",
+    "description": "Multiple Choice and Colour Choice · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsCluster",
     "title": "GdsCluster",
     "href": "/components#component-GdsCluster",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsColorSwatchGroup",
+    "title": "GdsColorSwatchGroup",
+    "href": "/components#component-GdsColorSwatchGroup",
     "group": "Components",
     "description": "Its row on the Components page.",
     "keywords": []
@@ -3607,6 +3663,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsSortableList",
+    "title": "GdsSortableList",
+    "href": "/components#entry-sortable-list",
+    "group": "Components",
+    "description": "Sortable List · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsSparkline",
     "title": "GdsSparkline",
     "href": "/patterns/data#entry-reporting-contracts",
@@ -3652,6 +3716,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/operations#entry-metric-cards",
     "group": "Components",
     "description": "Metric Cards · Dashboard & Panel Surfaces",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSwipeActions",
+    "title": "GdsSwipeActions",
+    "href": "/components#entry-swipe-actions",
+    "group": "Components",
+    "description": "Swipe Actions on List Rows · Controls & Inputs",
     "keywords": []
   },
   {
@@ -3760,6 +3832,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/foundations#entry-typography",
     "group": "Components",
     "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsUnsavedChangesDialog",
+    "title": "GdsUnsavedChangesDialog",
+    "href": "/patterns/feedback#entry-unsaved-changes",
+    "group": "Components",
+    "description": "Unsaved Changes Warning · Overlays & Feedback",
     "keywords": []
   },
   {

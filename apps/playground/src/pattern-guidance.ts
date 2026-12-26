@@ -26,6 +26,46 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Let onRefresh wait for the request, so the indicator lasts as long as the request does.'],
     donts: ['Do not add your own touch handlers around the list.'],
   },
+  'sortable-list': {
+    whenToUse: 'A short list whose order the reader decides, such as a playlist, a set of priorities or the steps of a plan.',
+    whenNotToUse: 'When items move between groups, use KanbanBoard. When the order follows a value such as a date or a name, sort the data instead.',
+    states: [
+      { name: 'While dragging', description: 'A row being moved is raised, and its position is announced as it moves.' },
+      { name: 'Disabled', description: 'The list reads in order and shows no move controls.' },
+    ],
+    dos: ['Store the new sequence that onMove reports, together with the neighbouring items.'],
+    donts: ['Do not hide the move buttons: a drag alone leaves out people who cannot drag.'],
+  },
+  'multi-choice-controls': {
+    whenToUse: 'A few short options where several can apply, or a colour picked from a fixed set.',
+    whenNotToUse: 'For exactly one of a few options use PillBar or GdsSegmentedControl. For a long list use a searchable select.',
+    states: [
+      { name: 'Selected', description: 'A check mark appears together with the fill or ring.' },
+      { name: 'Disabled', description: 'The option is dimmed and cannot be chosen.' },
+    ],
+    dos: ['Give every colour a name that says which colour it is.'],
+    donts: ['Do not rely on colour to say which option is chosen.'],
+  },
+  'unsaved-changes': {
+    whenToUse: 'A form where typed work is lost if the reader leaves before saving.',
+    whenNotToUse: 'When the form saves as the reader types, or holds too little to matter.',
+    states: [
+      { name: 'Nothing changed', description: 'No question is asked and nothing is held.' },
+      { name: 'Waiting for an answer', description: 'The dialog waits for a choice. Closing it keeps the reader on the page.' },
+    ],
+    dos: ['Warn only while the values differ from the saved ones, so that undoing an edit removes the warning.'],
+    donts: ['Do not use it to keep readers on a page for any other reason.'],
+  },
+  'swipe-actions': {
+    whenToUse: 'Rows in a list read on a phone, where the same few actions are used often.',
+    whenNotToUse: 'On content that is itself swiped sideways, such as a map, a carousel or a wide table.',
+    states: [
+      { name: 'Closed', description: 'Only the menu button shows.' },
+      { name: 'Swiped open', description: 'The actions show as buttons under or beside the row.' },
+    ],
+    dos: ['Name the row in label, so that each menu button can be told apart.'],
+    donts: ['Do not run an action from the swipe alone.'],
+  },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',

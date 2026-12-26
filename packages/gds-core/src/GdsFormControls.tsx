@@ -64,7 +64,7 @@ export function GdsSegmentedControl<T extends string = string>({
             '--sc-label-color': 'var(--gds-action-fill-fg, var(--mantine-color-white))',
           },
           label: {
-            minHeight: 36,
+            minHeight: 'var(--gds-control-height-md)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -179,12 +179,16 @@ export interface GdsWizardStepperProps {
   finishLabel?: string;
   loading?: boolean;
   ariaLabel?: string;
+  /** Called when Skip is pressed on an optional step. Without it, Skip moves on through `onStepChange`. */
+  onSkip?: (stepIndex: number) => void;
+  /** Label of the Skip button. Defaults to the translated "Skip". */
+  skipLabel?: string;
 }
 
 /**
  * Governed multi-step wizard: a progress bar, a scrollable ordered list of step
  * buttons (with `aria-current="step"` on the active one), the current step's
- * title/description, and Back / Save&Next (or Finish) controls.
+ * title/description, and Back / Save&Next (or Finish) controls. An optional step also offers Skip.
  */
 export function GdsWizardStepper({
   steps,
@@ -197,6 +201,8 @@ export function GdsWizardStepper({
   finishLabel: finishLabelProp,
   loading = false,
   ariaLabel: ariaLabelProp,
+  onSkip,
+  skipLabel: skipLabelProp,
 }: GdsWizardStepperProps) {
   const { t } = useGdsTranslation();
   const backLabel = backLabelProp ?? t('gds.gdsFormControls.backLabel', "Back");
@@ -213,6 +219,10 @@ export function GdsWizardStepper({
   if (!steps.length) {
     return null;
   }
+
+  const skip = !current.optional ? undefined
+    : onSkip ? () => onSkip(safeIndex)
+      : onStepChange && !atLast ? () => onStepChange(safeIndex + 1) : undefined;
 
   return (
     <Stack gap="form-row-gap" aria-label={ariaLabel}>
@@ -238,15 +248,22 @@ export function GdsWizardStepper({
       <Stack gap="text-gap-tight">
         <GdsTitle order={4}>{current.title}</GdsTitle>
         {current.description ? <Text size="sm" c="dimmed">{current.description}</Text> : null}
-        {current.optional ? <Text size="xs" c="dimmed">Optional step</Text> : null}
+        {current.optional ? <Text size="xs" c="dimmed">{t('gds.wizard.optionalStep', 'Optional step')}</Text> : null}
       </Stack>
       <Group justify="space-between" gap="inline-gap-tight">
         <Button variant="default" onClick={onBack} disabled={loading || atFirst}>
           {backLabel}
         </Button>
-        <Button onClick={() => { void onSaveNext?.(); }} loading={loading}>
-          {atLast ? finishLabel : saveNextLabel}
-        </Button>
+        <Group gap="inline-gap-tight">
+          {skip ? (
+            <Button variant="subtle" onClick={skip} disabled={loading}>
+              {skipLabelProp ?? t('gds.wizard.skip', 'Skip')}
+            </Button>
+          ) : null}
+          <Button onClick={() => { void onSaveNext?.(); }} loading={loading}>
+            {atLast ? finishLabel : saveNextLabel}
+          </Button>
+        </Group>
       </Group>
     </Stack>
   );
