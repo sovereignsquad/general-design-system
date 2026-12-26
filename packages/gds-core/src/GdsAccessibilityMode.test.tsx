@@ -115,4 +115,18 @@ describe('accessibility mode', () => {
     fireEvent.click(toggle());
     expect(styles()).toContain('calc(var(--gds-layout-header-height, 60px) * var(--gds-text-scale))');
   });
+
+  it('leaves root-relative shell sizes alone, since they already follow the text size', () => {
+    const { container } = render(
+      <GdsProvider>
+        <GdsAccessibilityModeSwitch />
+        <DiscoveryShell sidebar="nav" headerHeight="4rem" sidebarWidth="18rem">Body</DiscoveryShell>
+      </GdsProvider>,
+    );
+    fireEvent.click(toggle());
+    const styles = Array.from(container.ownerDocument.querySelectorAll('style')).map((node) => node.textContent).join('');
+    expect(styles).toContain('4rem');
+    expect(styles).not.toContain('calc(4rem * var(--gds-text-scale))');
+    expect(styles).not.toContain('calc(18rem * var(--gds-text-scale))');
+  });
 });

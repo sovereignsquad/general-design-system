@@ -183,14 +183,20 @@ export function DiscoveryShell({
   const phoneNavigation = phoneNavigationProp ?? structure.phoneNavigation;
   const drawerAtEveryWidth = placement === 'drawer';
   const atEnd = placement === 'sidebar-end';
-  // Pixel tokens do not follow the root font size, so the shell scales them with the text.
+  // Pixel sizes do not follow the root font size, so the shell scales them with the text.
+  // `rem` and `em` sizes already follow it and are left as given.
   const { enabled: enlarged } = useGdsAccessibilityMode();
-  const scaled = <T extends number | string>(size: T) => (enlarged ? `calc(${typeof size === 'number' ? `${size}px` : size} * var(--gds-text-scale))` : size);
+  const scaled = <T extends number | string>(size: T) => (enlarged && !/\d(?:r?em)\b/.test(String(size))
+    ? `calc(${typeof size === 'number' ? `${size}px` : size} * var(--gds-text-scale))`
+    : size);
   const baseSidebarWidth = sidebarWidthProp ?? (sidebarStyle === 'rail'
     ? 'var(--gds-layout-rail-width, 72px)'
     : 'var(--gds-layout-sidebar-width, 280px)');
   // The enlarged sidebar leaves at least half the viewport to the content.
-  const sidebarWidth = enlarged ? `min(${scaled(baseSidebarWidth)}, 50%)` : baseSidebarWidth;
+  const scaledSidebarWidth = scaled(baseSidebarWidth);
+  const sidebarWidth = enlarged
+    ? `min(${typeof scaledSidebarWidth === 'number' ? `${scaledSidebarWidth}px` : scaledSidebarWidth}, 50%)`
+    : baseSidebarWidth;
   const headerHeight = scaled(headerHeightProp ?? (headerStyle === 'tall'
     ? 'var(--gds-layout-header-height-tall, 72px)'
     : 'var(--gds-layout-header-height, 60px)'));
