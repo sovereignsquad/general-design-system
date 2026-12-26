@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.10.0 - 2026-12-26 — Browse canvas, viewport fill, chat pieces and release 4 components
 
 ### Browse canvas and viewport fill (#1198, #707)
 
