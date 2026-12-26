@@ -192,6 +192,7 @@ import {
   GdsSavedIndicator,
   GdsSkeleton,
   GdsActionMenu,
+  GdsChatComposer,
   GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -877,6 +878,30 @@ function RowActionMenuDemo() {
       <GdsActionMenu label="Row actions" actions={actions} />
       <BodyText>{chosen}</BodyText>
     </GdsInline>
+  );
+}
+
+function ChatComposerDemo() {
+  const [value, setValue] = useState('');
+  const [attachments, setAttachments] = useState<File[]>([]);
+  const [sent, setSent] = useState('');
+  return (
+    <GdsStack gap="sm">
+      <BodyText>{sent}</BodyText>
+      <GdsChatComposer
+        value={value}
+        onChange={setValue}
+        attachments={attachments}
+        onAttachmentsChange={setAttachments}
+        mentions={[{ id: 'ana', label: 'Ana' }, { id: 'ben', label: 'Ben' }]}
+        maxLength={500}
+        onSend={(message) => {
+          setSent(message.text);
+          setValue('');
+          setAttachments([]);
+        }}
+      />
+    </GdsStack>
   );
 }
 
@@ -3916,16 +3941,19 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <WorkspaceInboxTemplateDemo />;
     case 'message-thread':
       return (
-        <GdsMessageThread
-          ariaLabel="Release planning"
-          selfId="you"
-          messages={[
-            { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
-            { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
-            { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
-            { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
-          ]}
-        />
+        <GdsStack gap="sm">
+          <GdsMessageThread
+            ariaLabel="Release planning"
+            selfId="you"
+            messages={[
+              { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
+              { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
+              { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
+              { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
+            ]}
+          />
+          <ChatComposerDemo />
+        </GdsStack>
       );
     case 'stats-strip':
       return <StatsStrip stats={[{ label: 'Routes', value: 8, diff: 12 }, { label: 'Exports', value: 92, diff: 4 }, { label: 'Mismatches', value: 0, diff: 0 }]} />;

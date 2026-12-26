@@ -105,6 +105,7 @@ Start a full page from a governed page template when one matches the task, befor
   - `GdsProse` — stored or authored HTML (lessons, legal pages, Markdown output), styled from tokens; it does not sanitise. `ArticleShell` is the page layout around it.
   - `GdsMarkdown` — a Markdown string, read-only and safe for untrusted text; `GdsProse` is for sanitised HTML.
   - `GdsActionMenu` — one button with a row's actions; `ActionBar` is for page and form actions.
+  - `GdsChatComposer` — the message field of a conversation between people, with mentions and attachments; `ChatThread` has its own input for assistant chat.
   - `GdsSearchField` — a search field in the page over `GdsSearchItem[]` with ranked results below it; `GdsSiteSearch` is the dialog form. `SearchableSelect` picks a value and matches the label only.
   - `AccentPanel` — `tone` is a decorative color family with no severity meaning, and the panel has no `role`. Severity goes to `InlineAlert` or `BannerNotice` `severity`, with the severity also stated in text.
   - `PublicProductCard` — retail only: it always renders an availability badge (`state` defaults to `'available'`) and labels its helper rows "Pickup" and "Availability". Courses and other progress-bearing items use `ListingCard`; GDS has no progress slot on a listing card.

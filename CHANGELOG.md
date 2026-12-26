@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsChatComposer`: message composer with mentions and attachments (#1152)
+
+- New `GdsChatComposer` in `@sovereignsquad/gds-core`, controlled by `value`/`onChange` and `attachments`/`onAttachmentsChange`.
+- `@` mention suggestions work with arrows, Enter, Tab, Escape and pointer.
+- Images are attached by button or paste and previewed; `accept`, `maxAttachments`, `maxAttachmentBytes` and `maxLength` bound the message.
+- Enter sends and Shift+Enter breaks the line; nothing sends during IME composition. Focus stays in the field after sending.
+
 ### `GdsActionMenu`: the actions of a row behind one button (#1167)
 
 - New `GdsActionMenu` in `@sovereignsquad/gds-core`: a trigger with a required `label` and `actions` with label, icon, `destructive`, `disabled` and `onSelect`.
