@@ -142,13 +142,13 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 335,
-      "value": 334,
+      "measured": 333,
+      "value": 333,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",
       "advisory": false,
-      "status": "EXCEEDED"
+      "status": "OK"
     },
     {
       "key": "designRuleUnclassifiedRate",
