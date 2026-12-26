@@ -10,6 +10,7 @@ export const provenPatternIds: readonly string[] = [
   "access-recovery-panels",
   "access-summaries",
   "accessibility-floor",
+  "accessibility-mode",
   "action-bar",
   "activity-pictograms",
   "admin-app-shell",

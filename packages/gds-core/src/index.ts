@@ -70,6 +70,7 @@ export * from './SocialAuthButtons';
 export * from './ChoiceChip';
 export * from './NumberStepper';
 export * from './ThemeToggle';
+export * from './GdsAccessibilityModeSwitch.client';
 export * from './GdsCompareButton';
 
 // ── Feedback, empty & async states ──

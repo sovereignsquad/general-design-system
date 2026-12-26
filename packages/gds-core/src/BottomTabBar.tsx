@@ -88,7 +88,7 @@ export function BottomTabBar({
         // gate; an inline value here would always win over that media query.
         justifyContent: 'space-around',
         alignItems: 'stretch',
-        height: `calc(var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) + env(safe-area-inset-bottom, 0px))`,
+        height: `calc(var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) * var(--gds-text-scale, 1) + env(safe-area-inset-bottom, 0px))`,
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
         background: 'var(--gds-bg-surface, var(--mantine-color-white))',
         borderTop: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))',

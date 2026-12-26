@@ -27,6 +27,7 @@ export * from './generated-logo-fallback';
 export * from './GdsSportIdentity';
 export * from './GdsSportBadge';
 export * from './ThemeToggle';
+export * from './GdsAccessibilityModeSwitch.client';
 export * from './ReferenceLocaleNotice';
 export * from './ReferenceLinkGrid';
 export * from './ReferenceSection';
