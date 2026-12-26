@@ -532,4 +532,5 @@ export const ko = {
   'gds.unsavedChanges.message': "변경사항이 저장되지 않았습니다. 이 페이지를 벗어나면 사라집니다.",
   'gds.unsavedChanges.stay': "머무르기",
   'gds.unsavedChanges.leave': "나가기",
+  'gds.swipeActions.toggle': "{item} 작업",
 };

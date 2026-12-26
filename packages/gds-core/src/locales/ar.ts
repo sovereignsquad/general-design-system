@@ -532,4 +532,5 @@ export const ar = {
   'gds.unsavedChanges.message': "لم يتم حفظ تغييراتك. إذا غادرت هذه الصفحة، فستفقدها.",
   'gds.unsavedChanges.stay': "البقاء",
   'gds.unsavedChanges.leave': "مغادرة",
+  'gds.swipeActions.toggle': "إجراءات {item}",
 };

@@ -532,4 +532,5 @@ export const ja = {
   'gds.unsavedChanges.message': "変更は保存されていません。このページを離れると、変更内容は失われます。",
   'gds.unsavedChanges.stay': "このページにとどまる",
   'gds.unsavedChanges.leave': "ページを離れる",
+  'gds.swipeActions.toggle': "{item} の操作",
 };

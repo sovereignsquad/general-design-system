@@ -42,6 +42,7 @@ export * from './GdsPullToRefresh.client';
 export * from './GdsSortableList.client';
 export * from './GdsChoiceControls';
 export * from './GdsUnsavedChanges.client';
+export * from './GdsSwipeActions.client';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';

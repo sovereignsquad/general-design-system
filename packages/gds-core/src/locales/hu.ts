@@ -532,4 +532,5 @@ export const hu = {
   'gds.unsavedChanges.message': "A módosítások nincsenek mentve. Ha elhagyja ezt az oldalt, elvesznek.",
   'gds.unsavedChanges.stay': "Maradok",
   'gds.unsavedChanges.leave': "Kilépés",
+  'gds.swipeActions.toggle': "{item} műveletei",
 };

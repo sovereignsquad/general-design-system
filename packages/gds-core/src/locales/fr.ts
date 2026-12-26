@@ -532,4 +532,5 @@ export const fr = {
   'gds.unsavedChanges.message': "Vos modifications ne sont pas enregistrées. Si vous quittez cette page, elles seront perdues.",
   'gds.unsavedChanges.stay': "Rester",
   'gds.unsavedChanges.leave': "Quitter",
+  'gds.swipeActions.toggle': "Actions pour {item}",
 };

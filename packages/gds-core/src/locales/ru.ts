@@ -532,4 +532,5 @@ export const ru = {
   'gds.unsavedChanges.message': "Изменения не сохранены. Если вы покинете эту страницу, они будут потеряны.",
   'gds.unsavedChanges.stay': "Остаться",
   'gds.unsavedChanges.leave': "Уйти",
+  'gds.swipeActions.toggle': "Действия: {item}",
 };

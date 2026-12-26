@@ -532,4 +532,5 @@ export const zh = {
   'gds.unsavedChanges.message': "您的更改尚未保存。如果离开此页面，这些更改将会丢失。",
   'gds.unsavedChanges.stay': "留下",
   'gds.unsavedChanges.leave': "离开",
+  'gds.swipeActions.toggle': "{item}的操作",
 };

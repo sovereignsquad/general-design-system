@@ -532,4 +532,5 @@ export const he = {
   'gds.unsavedChanges.message': "השינויים לא נשמרו. אם תעזבו את הדף הזה, הם יאבדו.",
   'gds.unsavedChanges.stay': "להישאר",
   'gds.unsavedChanges.leave': "לעזוב",
+  'gds.swipeActions.toggle': "פעולות עבור {item}",
 };

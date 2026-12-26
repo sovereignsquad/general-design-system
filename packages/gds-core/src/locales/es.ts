@@ -532,4 +532,5 @@ export const es = {
   'gds.unsavedChanges.message': "Los cambios no están guardados. Si sales de esta página, se perderán.",
   'gds.unsavedChanges.stay': "Quedarse",
   'gds.unsavedChanges.leave': "Salir",
+  'gds.swipeActions.toggle': "Acciones para {item}",
 };
