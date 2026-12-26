@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsPullToRefresh`: pinch zoom and child reloads (#1199)
+
+- A pull does nothing while the page is pinch-zoomed.
+- New `useGdsRefreshReload(reload)`: a mounted child adds its own reload, run and awaited with `onRefresh`. `onRefresh` is now optional.
+
 ### `useGdsBreakpoint` and `Fieldset` (#1202)
 
 - New `useGdsBreakpoint(alias)` in `@sovereignsquad/gds-core`: whether the viewport reaches `theme.breakpoints[alias]`. It returns `false` on the server and on the first client render.
