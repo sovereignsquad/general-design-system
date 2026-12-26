@@ -3,7 +3,7 @@
 // the release policy and the @deprecated notes in packages/*/src. Do not edit; regenerate via artifacts:refresh.
 
 export const siteFacts = {
-  "version": "7.7.0",
+  "version": "7.8.0",
   "releaseDate": "2026-12-26",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",

@@ -2,7 +2,9 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.8.0 - 2026-12-26 — Chat components, row menu, Markdown, prose and loading placeholders (#1152, #1153, #1154, #1166, #1167, #819, #1200, #1216)
+
+### Accessibility mode gutter and footer link wrapping at phone width (#1216)
 
 - Accessibility mode at phone width keeps a page gutter at 125–175%: `--gds-space-md` falls back to `--gds-space-xs` there, no longer `--gds-space-2xs`.
 - `PublicBrandFooter`: a long link label such as an email address wraps and no longer scrolls a narrow page sideways.

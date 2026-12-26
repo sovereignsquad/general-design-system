@@ -1,7 +1,7 @@
 # General Design System
 
 Status: Active SSOT
-Version: 7.7.0
+Version: 7.8.0
 Last updated: 2026-11-17
 
 [![npm](https://img.shields.io/npm/v/@sovereignsquad/gds)](https://www.npmjs.com/package/@sovereignsquad/gds)
