@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Context switcher (#1197)
+
+- `GdsContextSwitcher` shows contexts as a rail on wide screens (`presentation="rail"`) and as a header button opening a sheet on phones (`presentation="button"`), with a second line, an unread mark and arrow-key movement.
+- The shell header's top safe-area inset is covered by #1207.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

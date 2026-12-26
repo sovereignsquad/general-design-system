@@ -85,6 +85,7 @@ export type { GdsNotificationSeverity, GdsNotificationStatus, GdsNotificationPer
 export * from './Notifications.client';
 export * from './GdsNotificationBell';
 export * from './FeedbackRuntime.client';
+export * from './GdsContextSwitcher.client';
 export * from './Telemetry.client';
 
 // ── Cards & content surfaces ──

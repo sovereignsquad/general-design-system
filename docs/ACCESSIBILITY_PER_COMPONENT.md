@@ -138,6 +138,11 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Focus containment | Focus is intentionally bounded inside the open surface (not trapped — it is escapable). Verify in your CI with `expectGdsFocusTrap`. | GDS + consumer (CI assertion) |
 | Reading order | Modal state changes preserve a predictable reading order; non-modal feedback does not steal focus. | GDS |
 
+Context switcher (`GdsContextSwitcher`):
+
+- The entries are buttons in a labelled navigation landmark; the current one has `aria-current`. The list is one tab stop and `ArrowUp`, `ArrowDown`, `Home` and `End` move between entries.
+- The unread mark carries the text "Unread"; the phone button is described as unread when another context is.
+
 ### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
 
 | Interaction | Keys / behavior | Provided by |

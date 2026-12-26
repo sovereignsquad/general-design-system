@@ -1,0 +1,151 @@
+'use client';
+
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Box, Button, NavLink, Stack, VisuallyHidden } from '@mantine/core';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GdsIcons } from './icons';
+import { GdsSheet } from './OverlayManager.client';
+
+/** One context, such as a workspace or a space, in {@link GdsContextSwitcher}. */
+export interface GdsContextSwitcherItem {
+  id: string;
+  label: string;
+  /** Second line under the label. */
+  secondary?: ReactNode;
+  /** Avatar or icon before the label. */
+  mark?: ReactNode;
+  /** Marks the entry as having something unread. */
+  unread?: boolean;
+}
+
+/** Props for {@link GdsContextSwitcher}. */
+export interface GdsContextSwitcherProps {
+  items: readonly GdsContextSwitcherItem[];
+  /** `id` of the current context. */
+  value: string;
+  onChange: (id: string) => void;
+  /**
+   * `rail` lists the contexts in place and is hidden below `breakpoint`; `button` shows the
+   * current one and opens a bottom sheet, and is hidden from `breakpoint` up. Render one of
+   * each: the rail in the sidebar, the button in the header.
+   */
+  presentation: 'rail' | 'button';
+  /** Width at which the rail replaces the button; defaults to `sm`. */
+  breakpoint?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Names the list, the button and the sheet. */
+  label?: string;
+}
+
+function ContextList({ items, value, onSelect, label }: {
+  items: readonly GdsContextSwitcherItem[];
+  value: string;
+  onSelect: (id: string) => void;
+  label: string;
+}) {
+  const { t } = useGdsTranslation();
+  const list = useRef<HTMLDivElement>(null);
+  const current = items.some((item) => item.id === value) ? value : items[0]?.id;
+  const [focused, setFocused] = useState<string>();
+  const tabStop = items.some((item) => item.id === focused) ? focused : current;
+
+  const move = (event: KeyboardEvent) => {
+    const entries = Array.from(list.current?.querySelectorAll<HTMLElement>('[data-gds-context]') ?? []);
+    const index = entries.indexOf(event.target as HTMLElement);
+    const next = {
+      ArrowDown: (index + 1) % entries.length,
+      ArrowUp: (index - 1 + entries.length) % entries.length,
+      Home: 0,
+      End: entries.length - 1,
+    }[event.key];
+    if (index < 0 || next === undefined) return;
+    event.preventDefault();
+    entries[next].focus();
+  };
+
+  return (
+    <Stack ref={list} component="nav" gap="stack-gap-xtight" aria-label={label} onKeyDown={move}>
+      {items.map((item) => (
+        <NavLink
+          key={item.id}
+          component="button"
+          type="button"
+          data-gds-context={item.id}
+          active={item.id === value}
+          aria-current={item.id === value ? 'true' : undefined}
+          tabIndex={item.id === tabStop ? 0 : -1}
+          label={item.label}
+          description={item.secondary}
+          leftSection={item.mark}
+          rightSection={item.unread ? (
+            <Box component="span" data-gds-context-unread="">
+              <VisuallyHidden>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden>
+            </Box>
+          ) : undefined}
+          onFocus={() => setFocused(item.id)}
+          onClick={() => onSelect(item.id)}
+        />
+      ))}
+    </Stack>
+  );
+}
+
+/**
+ * Switches between contexts: a rail of entries on wide screens, a button opening a sheet on
+ * phones. Each entry takes a second line and an unread mark; arrow keys, Home and End move
+ * between entries.
+ *
+ * @example
+ * <GdsContextSwitcher presentation="rail" items={spaces} value={spaceId} onChange={setSpaceId} />
+ */
+export function GdsContextSwitcher({ items, value, onChange, presentation, breakpoint = 'sm', label: labelProp }: GdsContextSwitcherProps) {
+  const { t } = useGdsTranslation();
+  const label = labelProp ?? t('gds.contextSwitcher.label', 'Switch context');
+  const [opened, setOpened] = useState(false);
+  const unreadNoteId = useId();
+
+  if (presentation === 'rail') {
+    return (
+      <Box visibleFrom={breakpoint} data-gds-context-switcher="rail">
+        <ContextList items={items} value={value} onSelect={onChange} label={label} />
+      </Box>
+    );
+  }
+
+  const current = items.find((item) => item.id === value);
+  const unreadElsewhere = items.some((item) => item.unread && item.id !== value);
+
+  return (
+    <Box hiddenFrom={breakpoint} data-gds-context-switcher="button" miw={0}>
+      <Button
+        variant="subtle"
+        maw="100%"
+        leftSection={current?.mark}
+        rightSection={(
+          <>
+            <GdsIcons.ChevronDown size="1rem" aria-hidden />
+            {unreadElsewhere ? <Box component="span" data-gds-context-unread="" aria-hidden /> : null}
+          </>
+        )}
+        aria-haspopup="dialog"
+        aria-expanded={opened}
+        aria-describedby={unreadElsewhere ? unreadNoteId : undefined}
+        onClick={() => setOpened(true)}
+      >
+        <VisuallyHidden>{`${label}: `}</VisuallyHidden>
+        {current?.label}
+      </Button>
+      {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
+      <GdsSheet opened={opened} onClose={() => setOpened(false)} title={label}>
+        <ContextList
+          items={items}
+          value={value}
+          label={label}
+          onSelect={(id) => {
+            setOpened(false);
+            onChange(id);
+          }}
+        />
+      </GdsSheet>
+    </Box>
+  );
+}

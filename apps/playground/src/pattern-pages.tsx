@@ -190,6 +190,7 @@ import {
   GdsMapPinBadge,
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
+  GdsContextSwitcher,
   GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -951,6 +952,41 @@ function OverlayAliasDemo() {
         </GdsSidePanel>
       </SectionPanel>
     </OverlayManagerProvider>
+  );
+}
+
+const DEMO_CONTEXTS = [
+  { id: 'design', label: 'Design', secondary: 'Shared library' },
+  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true },
+];
+
+function DiscoveryShellDemo() {
+  const [context, setContext] = useState('design');
+  return (
+    <BoundedPreviewSurface minHeight="32rem">
+      <DiscoveryShell
+        header={(
+          <GdsInline gap="sm">
+            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+            <BodyText>Catalog workspace</BodyText>
+          </GdsInline>
+        )}
+        sidebar={(
+          <GdsStack gap="sm">
+          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+          <SidebarNav ariaLabel="Reference navigation">
+            <SidebarNavSection label="Primary">
+              <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />
+              <SidebarNavItem action="settings" href="/general-design-system/patterns" />
+            </SidebarNavSection>
+          </SidebarNav>
+          </GdsStack>
+        )}
+      >
+        <PageHeader title="Stable discovery surface" description="Canonical sidebar-first shell for authenticated apps." />
+        <ActionBar primary={{ action: 'save', size: 'sm' }} secondary={[{ action: 'cancel', size: 'sm' }]} />
+      </DiscoveryShell>
+    </BoundedPreviewSurface>
   );
 }
 
@@ -2785,24 +2821,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'stable-shell':
     case 'shell-contracts':
     case 'discovery-shell':
-      return (
-        <BoundedPreviewSurface minHeight="32rem">
-          <DiscoveryShell
-            header={<BodyText>Catalog workspace</BodyText>}
-            sidebar={(
-              <SidebarNav ariaLabel="Reference navigation">
-                <SidebarNavSection label="Primary">
-                  <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />
-                  <SidebarNavItem action="settings" href="/general-design-system/patterns" />
-                </SidebarNavSection>
-              </SidebarNav>
-            )}
-          >
-            <PageHeader title="Stable discovery surface" description="Canonical sidebar-first shell for authenticated apps." />
-            <ActionBar primary={{ action: 'save', size: 'sm' }} secondary={[{ action: 'cancel', size: 'sm' }]} />
-          </DiscoveryShell>
-        </BoundedPreviewSurface>
-      );
+      return <DiscoveryShellDemo />;
     case 'primary-navigation':
       return (
         <PublicNav
