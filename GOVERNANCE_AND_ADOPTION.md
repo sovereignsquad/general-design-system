@@ -1,7 +1,7 @@
 # Governance & Adoption
 
 Status: Active SSOT
-Version: 7.8.0
+Version: 7.9.0
 Last updated: 2026-10-01
 
 This document defines how products adopt the design system, enforce compliance, and migrate legacy UI. 

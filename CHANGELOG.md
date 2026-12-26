@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.9.0 - 2026-12-26 — Swipe actions, unsaved-changes guard, skippable wizard steps, chips and colour swatches, sortable list (#1157, #1158, #1159, #1160, #1165)
 
 ### Swipe actions on list rows (#1158)
 
