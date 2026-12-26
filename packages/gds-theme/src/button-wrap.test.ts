@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const css = readFileSync(resolve(__dirname, '../styles.css'), 'utf8');
+const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]*\[data-gds-button-wrap\][^{}]*)\{([^}]*)\}/g)];
+const body = rules.map((rule) => rule[2]).join('');
+
+describe('[data-gds-button-wrap]', () => {
+  it('lets the label wrap and the button grow from a control-step floor', () => {
+    expect(body).toContain('white-space: normal');
+    expect(body).toContain('height: auto');
+    expect(body).toContain('min-height: max(var(--button-height, 0px), var(--gds-control-height-md, 2.75rem))');
+  });
+
+  it('forces nothing and writes no length outside a token fallback', () => {
+    expect(body).not.toContain('!important');
+    expect(body.replace(/var\([^()]*\)/g, '')).not.toMatch(/\d(px|rem|em)\b/);
+  });
+});

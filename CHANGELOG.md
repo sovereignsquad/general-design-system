@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Multi-line button labels (#864)
+
+- `SemanticButton` takes `wrap`; a plain `Button` takes the `data-gds-button-wrap` attribute. The label wraps and the button grows, never below its size or the medium control step (needs `@sovereignsquad/gds-theme/styles.css`).
+- `GdsCompareButton` uses the same rule instead of its own inline height and label style.
+
 ### `GdsTabNav`: route tabs (#896)
 
 - New `GdsTabNav` in every `@sovereignsquad/gds-core` entry: a named `<nav>` of links, `aria-current="page"` on the one whose `href` equals `activeHref`, `linkComponent` for router links, and `overflow` `scroll` or `wrap`.

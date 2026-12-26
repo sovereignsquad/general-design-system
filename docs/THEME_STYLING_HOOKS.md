@@ -20,11 +20,23 @@ The published stylesheet then keys on the GDS class.
 | `.gds-alert` | `Alert` root | `theme.components.Alert.classNames.root` |
 | `.gds-code` | `Code` root | `theme.components.Code.classNames.root` |
 | `[data-gds-overlay-surface]` | overlay/dropdown surface | overlay rule (#342) |
+| `[data-gds-button-wrap]` | `Button` root | set by the consumer, or by `wrap` on `SemanticButton`; the label wraps and the button grows (#864) |
 | `[data-gds-fixed-tone]` | any element a preset rule repaints | set by the consumer; every preset-gated rule excludes it via `:where(:not(…))` (#724) |
+
+## Wrapping a button label
+
+A button whose label may run to two or three lines, such as a full-width action in a narrow column or a long translation, takes `data-gds-button-wrap`:
+
+```tsx
+<Button data-gds-button-wrap fullWidth>{label}</Button>
+<SemanticButton action="save" wrap />
+```
+
+The button is never shorter than its own size or the medium (44px) control step. It is for one label, not for stacked icon and text.
 
 ## Opting one element out of preset theming
 
-`[data-gds-fixed-tone]` is the one hook consumers set themselves. Every rule gated on
+`[data-gds-fixed-tone]` is a hook consumers set themselves. Every rule gated on
 `html[data-gds-theme-preset]` (outside the forced-colors and reduced-motion blocks, and
 excluding `body`) carries `:where(:not([data-gds-fixed-tone]))` on its subject, at zero
 specificity, so the element keeps its own styling and nothing else in the cascade moves.
