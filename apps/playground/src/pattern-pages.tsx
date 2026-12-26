@@ -1180,6 +1180,7 @@ function MapPanelDemo() {
       <GdsViewportFrame width="expanded" height="36rem" label="GdsBrowseCanvas filling its container">
         <GdsBrowseCanvas
           fill="container"
+          defaultViewMode="split"
           list={({ selectedId, onSelect }) => (
             <GdsStack gap="sm">
               {DEMO_OFFICES.map((office) => (

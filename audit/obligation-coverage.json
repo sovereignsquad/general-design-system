@@ -1,15 +1,15 @@
 {
-  "evaluated": 1521,
-  "gapCount": 334,
+  "evaluated": 1529,
+  "gapCount": 335,
   "excludedCount": 92,
   "byKind": {
     "prop": {
-      "evaluated": 1367,
+      "evaluated": 1373,
       "gaps": 299
     },
     "variant": {
-      "evaluated": 144,
-      "gaps": 35
+      "evaluated": 146,
+      "gaps": 36
     },
     "accent": {
       "evaluated": 10,
@@ -198,6 +198,20 @@
         {
           "obligation": "jsdoc",
           "why": "no JSDoc block above the declaration"
+        }
+      ]
+    },
+    {
+      "atom": "GdsBrowseCanvasMapAdapterProps.renderedMode=split",
+      "kind": "variant",
+      "source": {
+        "file": "packages/gds-core/src/BrowseCanvas.client.tsx",
+        "line": 29
+      },
+      "unmet": [
+        {
+          "obligation": "variationShown",
+          "why": "literal 'split' is rendered by no playground demo"
         }
       ]
     },
@@ -1284,7 +1298,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 132
+        "line": 139
       },
       "unmet": [
         {
