@@ -726,6 +726,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsAccessibilityModeSwitch",
+    "status": "registered",
+    "home": {
+      "id": "accessibility-mode",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsAccessibilitySystemReference",
     "status": "registered",
     "home": {
