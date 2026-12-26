@@ -520,7 +520,7 @@ export const es = {
   'gds.pullToRefresh.refreshed': "Contenido actualizado",
   'gds.pullToRefresh.failed': "No se pudo actualizar",
   'gds.browseCanvas.listModeLabel': "Lista",
-  'gds.browseCanvas.splitModeLabel': "Dividir",
+  'gds.browseCanvas.splitModeLabel': "Dividida",
   'gds.browseCanvas.mapModeLabel': "Mapa",
   'gds.browseCanvas.modeSwitcherLabel': "Vista",
   'gds.browseCanvas.listLabel': "Resultados",

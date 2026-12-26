@@ -520,7 +520,7 @@ export const ru = {
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
   'gds.browseCanvas.listModeLabel': "Список",
-  'gds.browseCanvas.splitModeLabel': "Расколоть",
+  'gds.browseCanvas.splitModeLabel': "Две панели",
   'gds.browseCanvas.mapModeLabel': "Карта",
   'gds.browseCanvas.modeSwitcherLabel': "Вид",
   'gds.browseCanvas.listLabel': "Результаты",
