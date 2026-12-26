@@ -216,6 +216,10 @@ export const hu = {
   'gds.chatSurface.sendLabel': "Elküld",
   'gds.discoveryShell.mobileNavigationLabel': "Kapcsolja be a navigációt",
   'gds.discoveryShell.desktopNavigationLabel': "Oldalsáv váltása",
+  'gds.accessibilityMode.label': "Akadálymentes mód",
+  'gds.accessibilityMode.description': "Nagyobb szöveg, és engedélyezett a csippentéses nagyítás",
+  'gds.accessibilityMode.textSize': "Szövegméret",
+  'gds.shell.skipToContent': "Ugrás a fő tartalomra",
   'gds.navigation.openMobile': "Nyissa meg a dokumentumok navigációját",
   'gds.editorialCard.ctaLabel': "Fedezze fel",
   'gds.featureBand.emptyTitle': "Nem állnak rendelkezésre alátámasztó részletek",
@@ -533,4 +537,5 @@ export const hu = {
   'gds.unsavedChanges.stay': "Maradok",
   'gds.unsavedChanges.leave': "Kilépés",
   'gds.swipeActions.toggle': "{item} műveletei",
+  'gds.skeleton.label': "Betöltés",
 };

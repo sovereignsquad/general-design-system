@@ -74,11 +74,16 @@ export * from './SocialAuthButtons';
 export * from './ChoiceChip';
 export * from './NumberStepper';
 export * from './ThemeToggle';
+export * from './GdsAccessibilityModeSwitch.client';
 export * from './GdsCompareButton';
 
 // ── Feedback, empty & async states ──
 export * from './EmptyState';
 export * from './StateBlock';
+export * from './GdsSkeleton';
+export * from './GdsProse';
+export * from './GdsMarkdown';
+export * from './GdsActionMenu.client';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './PlaceholderPanel';

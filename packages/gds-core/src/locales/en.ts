@@ -216,6 +216,10 @@ export const en = {
   'gds.chatSurface.sendLabel': "Send",
   'gds.discoveryShell.mobileNavigationLabel': "Toggle navigation",
   'gds.discoveryShell.desktopNavigationLabel': "Toggle sidebar",
+  'gds.accessibilityMode.label': "Accessibility mode",
+  'gds.accessibilityMode.description': "Larger text, and pinch zoom is allowed",
+  'gds.accessibilityMode.textSize': "Text size",
+  'gds.shell.skipToContent': "Skip to main content",
   'gds.navigation.openMobile': "Open docs navigation",
   'gds.editorialCard.ctaLabel': "Explore",
   'gds.featureBand.emptyTitle': "No supporting details available",
@@ -533,4 +537,5 @@ export const en = {
   'gds.unsavedChanges.stay': "Stay",
   'gds.unsavedChanges.leave': "Leave",
   'gds.swipeActions.toggle': "Actions for {item}",
+  'gds.skeleton.label': "Loading",
 };

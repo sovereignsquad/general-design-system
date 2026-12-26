@@ -216,6 +216,10 @@ export const he = {
   'gds.chatSurface.sendLabel': "לִשְׁלוֹחַ",
   'gds.discoveryShell.mobileNavigationLabel': "החלף ניווט",
   'gds.discoveryShell.desktopNavigationLabel': "החלף את סרגל הצד",
+  'gds.accessibilityMode.label': "מצב נגישות",
+  'gds.accessibilityMode.description': "טקסט גדול יותר, ואפשר להגדיל בצביטה",
+  'gds.accessibilityMode.textSize': "גודל הטקסט",
+  'gds.shell.skipToContent': "דלג לתוכן הראשי",
   'gds.navigation.openMobile': "פתח ניווט במסמכים",
   'gds.editorialCard.ctaLabel': "גלו",
   'gds.featureBand.emptyTitle': "אין פרטים תומכים זמינים",
@@ -533,4 +537,5 @@ export const he = {
   'gds.unsavedChanges.stay': "להישאר",
   'gds.unsavedChanges.leave': "לעזוב",
   'gds.swipeActions.toggle': "פעולות עבור {item}",
+  'gds.skeleton.label': "טוען",
 };

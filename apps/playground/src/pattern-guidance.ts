@@ -6,6 +6,16 @@ import type { GdsUsageGuidanceProps } from '@sovereignsquad/gds-core';
  * and holds the number of entries without guidance to a budget that only goes down.
  */
 export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headingOrder'>> = {
+  'accessibility-mode': {
+    whenToUse: 'Offer it in an app that blocks zooming, or that people install on their phone. Put the switch next to the account settings.',
+    whenNotToUse: 'Do not use it in place of a layout that already works with the browser text size.',
+    states: [
+      { name: 'Mode switched off', description: 'This is the default. The app looks and zooms as it did before.' },
+      { name: 'Mode switched on', description: 'The text takes the chosen size, pinch zoom is allowed and the choice is remembered.' },
+    ],
+    dos: ['Place the switch where it can be found without zooming.'],
+    donts: ['Do not size text in pixels, because it does not follow the mode.'],
+  },
   'pull-to-refresh': {
     whenToUse: 'A list that changes on the server and is read on a phone, such as an inbox or a feed.',
     whenNotToUse: 'When new items can appear on their own, add them as they arrive. When one load has failed, offer a retry button.',
@@ -45,6 +55,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     ],
     dos: ['Warn only while the values differ from the saved ones, so that undoing an edit removes the warning.'],
     donts: ['Do not use it to keep readers on a page for any other reason.'],
+  },
+  'swipe-actions': {
+    whenToUse: 'Rows in a list read on a phone, where the same few actions are used often.',
+    whenNotToUse: 'On content that is itself swiped sideways, such as a map, a carousel or a wide table.',
+    states: [
+      { name: 'Closed', description: 'Only the menu button shows.' },
+      { name: 'Swiped open', description: 'The actions show as buttons under or beside the row.' },
+    ],
+    dos: ['Name the row in label, so that each menu button can be told apart.'],
+    donts: ['Do not run an action from the swipe alone.'],
   },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',

@@ -148,6 +148,7 @@ Ownership boundary:
 
 - GDS owns app chrome, navigation, shells, shared controls, consent surfaces, legal rows, recovery states, and system messaging. The consent surface GDS ships is `PublicConsentStep`, the `consent` stage of `PublicCaptureFlow` (`@sovereignsquad/gds-core` root and `/client` entry points): a layout that renders consent copy above a control the product supplies, such as a labelled Mantine `Checkbox`. GDS ships no cookie-consent banner, accept-state persistence or consent-gated CTA primitive; those are product-owned under the next point.
 - The adopting product owns storage, moderation, sanitization, and publish flow for creator-authored presentation data.
+- Authored content shown inside the canvas renders through `GdsProse`. It inserts `trustedHtml` as given, so sanitisation stays with the product.
 - Creator-authored overrides may own only the approved experience canvas.
 
 Allowed override modes:

@@ -1,0 +1,45 @@
+import { describe, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { renderWithGds } from '../../../test-utils/render';
+import { GdsActionMenu } from './GdsActionMenu.client';
+
+const actions = (onSelect = vi.fn()) => [
+  { id: 'reply', label: 'Reply', onSelect },
+  { id: 'pin', label: 'Pin', disabled: true, onSelect },
+  { id: 'delete', label: 'Delete', destructive: true, onSelect },
+];
+const trigger = () => screen.getByRole('button', { name: 'Actions for Ana' });
+const open = async () => {
+  trigger().focus();
+  await userEvent.keyboard('{Enter}');
+  await screen.findByRole('menu');
+};
+
+describe('GdsActionMenu (issue 1167)', () => {
+  it('moves with arrows, Home and End, skips disabled, and selects with Enter', async () => {
+    const onSelect = vi.fn();
+    renderWithGds(<GdsActionMenu label="Actions for Ana" actions={actions(onSelect)} />);
+    await open();
+    const item = (name: string) => screen.getByRole('menuitem', { name });
+    await userEvent.keyboard('{End}');
+    expect(document.activeElement).toBe(item('Delete'));
+    await userEvent.keyboard('{Home}');
+    expect(document.activeElement).toBe(item('Reply'));
+    await userEvent.keyboard('{ArrowDown}');
+    expect(document.activeElement).toBe(item('Delete'));
+    await userEvent.keyboard('{Enter}');
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(item('Pin').getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('closes on Escape and returns focus to the trigger', async () => {
+    const onOpenChange = vi.fn();
+    renderWithGds(<GdsActionMenu label="Actions for Ana" actions={actions()} onOpenChange={onOpenChange} />);
+    await open();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(document.activeElement).toBe(trigger());
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+});

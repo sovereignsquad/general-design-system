@@ -216,6 +216,10 @@ export const ar = {
   'gds.chatSurface.sendLabel': "يرسل",
   'gds.discoveryShell.mobileNavigationLabel': "تبديل التنقل",
   'gds.discoveryShell.desktopNavigationLabel': "تبديل الشريط الجانبي",
+  'gds.accessibilityMode.label': "وضع تسهيلات الاستخدام",
+  'gds.accessibilityMode.description': "نص أكبر، مع السماح بالتكبير بإصبعين",
+  'gds.accessibilityMode.textSize': "حجم النص",
+  'gds.shell.skipToContent': "تخطَّ إلى المحتوى الرئيسي",
   'gds.navigation.openMobile': "افتح التنقل في المستندات",
   'gds.editorialCard.ctaLabel': "استكشف",
   'gds.featureBand.emptyTitle': "لا توجد تفاصيل داعمة متاحة",
@@ -533,4 +537,5 @@ export const ar = {
   'gds.unsavedChanges.stay': "البقاء",
   'gds.unsavedChanges.leave': "مغادرة",
   'gds.swipeActions.toggle': "إجراءات {item}",
+  'gds.skeleton.label': "جارٍ التحميل",
 };

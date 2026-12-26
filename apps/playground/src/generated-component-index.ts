@@ -726,12 +726,32 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsAccessibilityModeSwitch",
+    "status": "registered",
+    "home": {
+      "id": "accessibility-mode",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsAccessibilitySystemReference",
     "status": "registered",
     "home": {
       "id": "accessibility-floor",
       "family": "foundations",
       "section": "Accessibility"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsActionMenu",
+    "status": "registered",
+    "home": {
+      "id": "action-bar",
+      "family": "operations",
+      "section": "Workflow Guidance"
     },
     "alsoAppearsIn": []
   },
@@ -1405,6 +1425,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsMarkdown",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsMaturityRadarChart",
     "status": "registered",
     "home": {
@@ -1543,6 +1573,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsPlural",
     "status": "exempt",
     "reason": "i18n runtime surface (GdsI18nRuntime) — pluralization helper."
+  },
+  {
+    "name": "GdsProse",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsPublicEventTemplate",
@@ -1765,6 +1805,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsSkeleton",
+    "status": "registered",
+    "home": {
+      "id": "state-blocks",
+      "family": "feedback",
+      "section": "State & Recovery Components"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSlider",
     "status": "registered",
     "home": {
@@ -1831,6 +1881,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "metric-cards",
       "family": "operations",
       "section": "Dashboard & Panel Surfaces"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsSwipeActions",
+    "status": "registered",
+    "home": {
+      "id": "swipe-actions",
+      "family": "components",
+      "section": "Controls & Inputs"
     },
     "alsoAppearsIn": []
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsSwipeActions } from './GdsSwipeActions.client';
@@ -26,25 +26,34 @@ function setup() {
 const action = () => screen.queryByRole('button', { name: 'Archive' });
 
 describe('GdsSwipeActions', () => {
-  it('opens from the visible button, runs an action and returns focus', async () => {
+  it('offers the actions from the visible menu button, by keyboard', async () => {
     const user = userEvent.setup();
     const { archive, toggle } = setup();
     expect(action()).toBeNull();
     toggle.focus();
     await user.keyboard('{Enter}');
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    await user.tab();
-    expect(document.activeElement).toBe(action());
+    const item = await screen.findByRole('menuitem', { name: 'Archive' });
+    await waitFor(() => expect(document.activeElement).toBe(item));
     await user.keyboard('{Enter}');
+    expect(archive).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(document.activeElement).toBe(toggle));
+  });
+
+  it('runs a swiped-open action, hides the buttons and focuses the menu button', async () => {
+    const user = userEvent.setup();
+    const { archive, toggle, swipe } = setup();
+    swipe(-80);
+    await user.click(action()!);
     expect(archive).toHaveBeenCalledTimes(1);
     expect(action()).toBeNull();
     expect(document.activeElement).toBe(toggle);
   });
 
-  it('closes on Escape', async () => {
+  it('hides the swiped-open buttons on Escape', async () => {
     const user = userEvent.setup();
-    const { toggle } = setup();
-    await user.click(toggle);
+    const { swipe } = setup();
+    swipe(-80);
+    action()!.focus();
     await user.keyboard('{Escape}');
     expect(action()).toBeNull();
   });

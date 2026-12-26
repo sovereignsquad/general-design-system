@@ -190,12 +190,16 @@ import {
   GdsMapPinBadge,
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
+  GdsSkeleton,
+  GdsActionMenu,
+  GdsAccessibilityModeSwitch,
   GdsPullToRefresh,
   GdsChipMultiSelect,
   GdsColorSwatchGroup,
   GdsUnsavedChangesDialog,
   useGdsUnsavedChangesGuard,
   createGdsLinkNavigationAdapter,
+  GdsSwipeActions,
   GdsSortableList,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -865,6 +869,22 @@ function ChartWrapperFamilyDemo() {
         <GdsBenchmarkBarChart title="Loading benchmark" summary="Benchmark data is loading." data={trend} state="loading" />
       </SectionPanel>
     </GdsStack>
+  );
+}
+
+function RowActionMenuDemo() {
+  const [chosen, setChosen] = useState('');
+  const actions = ['Reply', 'Pin', 'Delete'].map((label) => ({
+    id: label,
+    label,
+    destructive: label === 'Delete',
+    onSelect: () => setChosen(label),
+  }));
+  return (
+    <GdsInline gap="sm">
+      <GdsActionMenu label="Row actions" actions={actions} />
+      <BodyText>{chosen}</BodyText>
+    </GdsInline>
   );
 }
 
@@ -2667,6 +2687,27 @@ function UnsavedChangesDemo() {
   );
 }
 
+function SwipeActionsDemo() {
+  const [items, setItems] = useState(['Weekly summary', 'Room booking', 'Supply order']);
+
+  return (
+    <SectionPanel title="Swipe Actions on List Rows" description="On a touch screen, swipe a row sideways. With a keyboard or a mouse, use its menu button.">
+      <GdsStack gap="sm">
+        {items.map((item) => (
+          <GdsSwipeActions
+            key={item}
+            label={item}
+            actions={[{ id: 'archive', label: 'Archive', onSelect: () => setItems((current) => current.filter((entry) => entry !== item)) }]}
+          >
+            <BodyText>{item}</BodyText>
+          </GdsSwipeActions>
+        ))}
+        {items.length === 0 ? <MetadataText>Everything is archived.</MetadataText> : null}
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -2943,6 +2984,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       // description from the registry -- a second, near-duplicate SectionPanel wrapping one
       // small toggle button added a whole bordered card with no content of its own.
       return <ThemeToggle />;
+    case 'accessibility-mode':
+      return <GdsAccessibilityModeSwitch />;
     case 'partner-discovery-system':
       return (
         <PartnerDiscoveryShell
@@ -3350,7 +3393,13 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </ListingProvider>
       );
     case 'state-blocks':
-      return <MissingDataPromptDemo />;
+      return (
+        <GdsStack gap="sm">
+          <MissingDataPromptDemo />
+          <GdsSkeleton count={2} />
+          <GdsSkeleton shape="card" count={2} columns={2} />
+        </GdsStack>
+      );
     case 'surface-presentation':
       return (
         <GdsStack gap="sm">
@@ -3363,7 +3412,12 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </GdsStack>
       );
     case 'action-bar':
-      return <ActionBar primary={{ action: 'save' }} secondary={[{ action: 'cancel' }]} tertiary={[{ action: 'preview' }]} iconOnly={[{ action: 'settings' }]} />;
+      return (
+        <GdsStack gap="sm">
+          <ActionBar primary={{ action: 'save' }} secondary={[{ action: 'cancel' }]} tertiary={[{ action: 'preview' }]} iconOnly={[{ action: 'settings' }]} />
+          <RowActionMenuDemo />
+        </GdsStack>
+      );
     case 'listing-card':
       return (
         <ListingCard
@@ -4276,6 +4330,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <MultiChoiceControlsDemo />;
     case 'unsaved-changes':
       return <UnsavedChangesDemo />;
+    case 'swipe-actions':
+      return <SwipeActionsDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

@@ -1,9 +1,9 @@
 'use client';
 
-import { ActionIcon, Box, Button, Group } from '@mantine/core';
+import { Box, Button, Group } from '@mantine/core';
 import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
-import { GdsIcons } from './icons';
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 
 /** Sideways finger travel in pixels at which releasing opens or closes the actions. */
 export const GDS_SWIPE_THRESHOLD = 48;
@@ -12,32 +12,21 @@ const SWIPE_MAX = 96;
 /** Finger movement in pixels ignored before a gesture's direction is read. */
 const DIRECTION_SLOP = 8;
 
-/** One action of a {@link GdsSwipeActions} row. */
-export interface GdsSwipeAction {
-  id: string;
-  /** Visible name of the action. */
-  label: string;
-  icon?: ReactNode;
-  /** Styles the action as destructive. */
-  destructive?: boolean;
-  disabled?: boolean;
-  onSelect: () => void;
-}
-
 /** Props for {@link GdsSwipeActions}. */
 export interface GdsSwipeActionsProps {
   /** Name of the row, used to name its actions button. */
   label: string;
-  actions: GdsSwipeAction[];
+  /** The actions, in the menu and in the swiped-open row. */
+  actions: GdsActionMenuItem[];
   /** The row. */
   children: ReactNode;
 }
 
 /**
- * A list row whose actions open with a button that is always visible, or with a sideways swipe on
- * a touch screen: toward the start of the line opens, the other way closes. A swipe never runs an
- * action by itself. The row only scrolls vertically, so a sideways swipe does not scroll or start
- * a pull to refresh. Escape closes the actions.
+ * A list row with a {@link GdsActionMenu} that is always visible, and on a touch screen a sideways
+ * swipe that shows the same actions as buttons: toward the start of the line shows them, the other
+ * way hides them. A swipe never runs an action by itself. The row only scrolls vertically, so a
+ * sideways swipe does not scroll or start a pull to refresh. Escape hides the buttons.
  *
  * @example
  * ```tsx
@@ -49,8 +38,7 @@ export interface GdsSwipeActionsProps {
 export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsProps) {
   const { t } = useGdsTranslation();
   const { prefersReducedMotion } = useGdsReducedMotion();
-  const panelId = useId();
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const gesture = useRef<{ id: number; x: number; y: number; sideways: boolean; inward: number } | null>(null);
   const swiped = useRef(false);
   const [open, setOpen] = useState(false);
@@ -107,7 +95,7 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
 
   const close = () => {
     setOpen(false);
-    toggleRef.current?.focus();
+    rootRef.current?.querySelector<HTMLElement>('[data-gds-action-menu]')?.focus();
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -117,7 +105,7 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
   };
 
   return (
-    <Group wrap="wrap" justify="flex-end" gap="inline-gap-xtight" data-gds-swipe-actions={open ? 'open' : 'closed'} onKeyDown={onKeyDown}>
+    <Group ref={rootRef} wrap="wrap" justify="flex-end" gap="inline-gap-xtight" data-gds-swipe-actions={open ? 'open' : 'closed'} onKeyDown={onKeyDown}>
       <Box
         flex={1}
         miw="min(12rem, 60%)"
@@ -134,20 +122,15 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
       >
         {children}
       </Box>
-      <ActionIcon
-        ref={toggleRef}
-        variant="subtle"
-        color="gray"
-        size="var(--gds-control-height-md)"
-        aria-label={t('gds.swipeActions.toggle', 'Actions for {item}').replace('{item}', () => label)}
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <GdsIcons.More size="1.25rem" aria-hidden />
-      </ActionIcon>
+      <GdsActionMenu
+        label={t('gds.swipeActions.toggle', 'Actions for {item}').replace('{item}', () => label)}
+        actions={actions}
+        onOpenChange={(menuOpen) => {
+          if (menuOpen) setOpen(false);
+        }}
+      />
       {open ? (
-        <Group id={panelId} gap="inline-gap-xtight" justify="flex-end">
+        <Group gap="inline-gap-xtight" justify="flex-end" data-gds-swipe-panel="">
           {actions.map((action) => (
             <Button
               key={action.id}

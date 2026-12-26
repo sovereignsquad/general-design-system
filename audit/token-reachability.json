@@ -1,7 +1,7 @@
 {
-  "declared": 657,
-  "referenced": 385,
-  "extensionPoints": 131,
+  "declared": 659,
+  "referenced": 391,
+  "extensionPoints": 127,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -756,21 +756,7 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
-      "token": "--gds-font-size-2xl",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
       "token": "--gds-font-size-2xs",
-      "classification": "extension-point",
-      "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-font-size-3xl",
       "classification": "extension-point",
       "reason": "Typography-axis size step (issue 557). Derived from base x ratio unless overridden; published so a consumer can size text on the governed scale.",
       "reviewBy": "2027-08-01",
@@ -802,20 +788,6 @@
       "classification": "extension-point",
       "reason": "Layout axis (issue 698). Sidebar nav-row height token, declared so a brand lane can set it (and record the 44px-floor exception it needs) ahead of its real consumer. Issue 698 explicitly scopes SidebarNav adoption out of itself; issue 702 (SidebarNav light-surface variant, open) wires it up.",
       "reviewBy": "2027-03-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-line-height-2xl",
-      "classification": "extension-point",
-      "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-line-height-3xl",
-      "classification": "extension-point",
-      "reason": "Typography-axis line height (issue 557), unitless, published per step a theme declares.",
-      "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {

@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Swipe actions on list rows (#1158)
+
+- New `GdsSwipeActions` in `@sovereignsquad/gds-core`: a row with a visible `GdsActionMenu`, and on touch screens a sideways swipe that shows the same actions as buttons.
+- `gds.swipeActions.toggle` is in every locale pack.
+
 ### Unsaved-changes guard (#1165)
 
 - New `useGdsUnsavedChangesGuard`, `GdsUnsavedChangesDialog` and `createGdsLinkNavigationAdapter` in `@sovereignsquad/gds-core`: the browser's prompt on unload, and a Stay or Leave dialog for in-app navigation, with any router through a `GdsNavigationAdapter`.
@@ -24,6 +29,52 @@ All notable policy changes to the General Design System are recorded here.
 - New `GdsSortableList` in `@sovereignsquad/gds-core`: drag by a handle, Move up and Move down buttons on each row, and keyboard pick-up, move, drop and cancel.
 - Moves are announced, dragging autoscrolls, and `onMove` reports `previousId`, `nextId` and the new `order`. `gdsSortableMove` builds the same report from a list of ids.
 - The `gds.sortable.*` messages are in every locale pack.
+
+### `GdsActionMenu`: the actions of a row behind one button (#1167)
+
+- New `GdsActionMenu` in `@sovereignsquad/gds-core`: a trigger with a required `label` and `actions` with label, icon, `destructive`, `disabled` and `onSelect`.
+- Opening focuses the first action; arrows, Home, End, Enter and Escape work and focus returns to the trigger. The trigger and items are at least 44px.
+- The menu stays inside the viewport and follows the writing direction.
+
+### `GdsMarkdown`: read-only Markdown (#1166)
+
+- New server-safe `GdsMarkdown` in `@sovereignsquad/gds-core`: a Markdown string rendered inside `GdsProse`, with paragraphs, headings, lists and task items, emphasis, quotes, code and links.
+- Raw HTML is shown as text. Only `http`, `https`, `mailto`, `tel` and relative addresses become links; images are links.
+- Bare URLs and domains are linked; a long address is cut on screen and kept in full as the link's name.
+- `tokens` renders application tokens such as mentions as React nodes; `lineBreaks` keeps single newlines.
+
+### Accessibility mode: zoom and larger text (#1162)
+
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
+- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
+- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
+
+### Shell footers count the bottom safe area once (#1205)
+
+- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
+- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
+
+### `GdsProse`: long-form content from tokens (#819)
+
+- New server-safe `GdsProse` in `@sovereignsquad/gds-core`: `children` or `trustedHtml`, `lang`, `dir`, `size` and `component`. It does not sanitise.
+- New `.gds-prose` rules in `@sovereignsquad/gds-theme/styles.css`, and a `--gds-text-link` role for links outside presets.
+- Dark `editorial` and `meadow` presets: links are lighter, to reach 4.5:1 on the card.
+- The theme accessibility report also scores links, primary text and meta text on both the page and the card.
+- `@sovereignsquad/gds-theme/server` exports `gdsDevWarnOnce`.
+
+### `GdsSkeleton`: list and card loading placeholders (#1200)
+
+- New `GdsSkeleton` in `@sovereignsquad/gds-core`: `shape="list"` draws rows with an avatar and two lines, `shape="card"` draws cards with media, text and an action.
+- `count` (default 3), `media`, `columns` (cards) and `label`.
+- The group is announced once through a status region and the shapes are hidden from assistive technology. The shimmer stops under reduced motion.
+
+### Shell skip link and main landmark (#1164)
+
+- `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.
+- A shell nested in another GDS shell renders neither. A `main` rendered by the application takes the landmark over.
+- `GdsPageTemplate` components default to `landmark="none"` inside a GDS shell, and to `main` elsewhere as before.
+- `AuthShell` now renders its form column as `main`.
 
 ### `GdsSearchField`: a search field in the page (#1168)
 

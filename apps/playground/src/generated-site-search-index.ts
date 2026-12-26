@@ -382,6 +382,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:accessibility-mode",
+    "title": "Accessibility Mode",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Patterns",
+    "description": "A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:form-field",
     "title": "Form Field",
     "href": "/components#entry-form-field",
@@ -1483,6 +1493,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:swipe-actions",
+    "title": "Swipe Actions on List Rows",
+    "href": "/components#entry-swipe-actions",
+    "group": "Patterns",
+    "description": "A list row shows its actions on a sideways swipe on a touch screen.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -2482,11 +2502,27 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsAccessibilityModeSwitch",
+    "title": "GdsAccessibilityModeSwitch",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Components",
+    "description": "Accessibility Mode · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsAccessibilitySystemReference",
     "title": "GdsAccessibilitySystemReference",
     "href": "/foundations#entry-accessibility-floor",
     "group": "Components",
     "description": "Accessibility Floor · Accessibility",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsActionMenu",
+    "title": "GdsActionMenu",
+    "href": "/patterns/operations#entry-action-bar",
+    "group": "Components",
+    "description": "Action Bar · Workflow Guidance",
     "keywords": []
   },
   {
@@ -3214,6 +3250,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsMarkdown",
+    "title": "GdsMarkdown",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
     "id": "component:GdsMaturityRadarChart",
     "title": "GdsMaturityRadarChart",
     "href": "/patterns/data#entry-reporting-contracts",
@@ -3358,6 +3402,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsPlural",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsProse",
+    "title": "GdsProse",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
     "keywords": []
   },
   {
@@ -3571,6 +3623,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsSkeleton",
+    "title": "GdsSkeleton",
+    "href": "/patterns/feedback#entry-state-blocks",
+    "group": "Components",
+    "description": "State Blocks · State & Recovery Components",
+    "keywords": []
+  },
+  {
     "id": "component:GdsSlider",
     "title": "GdsSlider",
     "href": "/patterns/operations#entry-forms",
@@ -3640,6 +3700,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/operations#entry-metric-cards",
     "group": "Components",
     "description": "Metric Cards · Dashboard & Panel Surfaces",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSwipeActions",
+    "title": "GdsSwipeActions",
+    "href": "/components#entry-swipe-actions",
+    "group": "Components",
+    "description": "Swipe Actions on List Rows · Controls & Inputs",
     "keywords": []
   },
   {

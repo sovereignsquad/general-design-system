@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import {
   Anchor, Badge, Box, Button, Card, Divider, Group, Modal, Paper, SimpleGrid, Stack, Text, TextInput, ThemeIcon, VisuallyHidden } from '@mantine/core';
@@ -74,6 +75,11 @@ export interface PartnerDiscoveryShellProps {
     socialLinks?: PartnerNavItem[];
   };
   children: ReactNode;
+  /**
+   * Renders the "Skip to main content" link as the shell's first focusable element; defaults to
+   * `true`. Set `false` only when the application renders its own skip link.
+   */
+  skipLink?: boolean;
 }
 
 /** Page-level layout for partner discovery: header, main content, and optional footer on a themed surface. */
@@ -82,8 +88,11 @@ export function PartnerDiscoveryShell({
   navItems,
   footer,
   children,
+  skipLink,
 }: PartnerDiscoveryShellProps) {
-  return (
+  const landmark = useGdsShellLandmark({ skipLink });
+
+  return landmark.scope(
     <Box
       style={{
         minHeight: '100vh',
@@ -91,9 +100,10 @@ export function PartnerDiscoveryShell({
         background: partnerSurface.page,
       }}
     >
+      {landmark.skipLink}
       <Stack gap="stack-gap-loose" maw={940} mx="auto" px={{ base: 'panel-padding', sm: 'panel-padding-loose' }} py="panel-padding">
         <PartnerDiscoveryHeader logo={logo} navItems={navItems} />
-        <Box component="main">{children}</Box>
+        <Box {...landmark.mainProps}>{children}</Box>
         {footer ? <PartnerDiscoveryFooter {...footer} /> : null}
       </Stack>
     </Box>
