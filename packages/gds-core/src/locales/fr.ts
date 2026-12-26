@@ -569,4 +569,10 @@ export const fr = {
   'gds.messageThread.showMore': "Afficher plus",
   'gds.messageThread.showLess': "Afficher moins",
   'gds.messageThread.system': "Message système",
+  'gds.confirm.typedHint': "Le bouton est activé lorsque le texte correspond.",
+  'gds.confirm.charactersLeft': "{count} caractères restants",
+  'gds.confirm.validationFailed': "La cible n'a pas pu être validée.",
+  'gds.confirm.timedOut': "L'action a duré trop longtemps.",
+  'gds.contextSwitcher.unread': "Non lu",
+  'gds.contextSwitcher.label': "Changer de contexte",
 };

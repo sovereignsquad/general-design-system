@@ -110,6 +110,12 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
 | Column count / title | `totalCount` badge and a `ReactNode` `title` (set `ariaLabel` when the title is not plain text so move-menu targets keep a meaningful accessible name). | GDS + consumer (`ariaLabel` value) |
 
+### GdsTabNav (`@sovereignsquad/gds-core`)
+
+- A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.
+- These are links, not a `tablist`: Tab moves between them, Enter follows, and there are no arrow-key handlers, because no panel on the page changes.
+- Give each navigation landmark on the page its own `ariaLabel`.
+
 ### FormField (`@sovereignsquad/gds-core`)
 
 | Interaction | Keys / behavior | Provided by |
@@ -137,6 +143,17 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Open / close | `Escape` closes when dismissal is allowed; close returns focus to the trigger. | GDS |
 | Focus containment | Focus is intentionally bounded inside the open surface (not trapped — it is escapable). Verify in your CI with `expectGdsFocusTrap`. | GDS + consumer (CI assertion) |
 | Reading order | Modal state changes preserve a predictable reading order; non-modal feedback does not steal focus. | GDS |
+
+Context switcher (`GdsContextSwitcher`):
+
+- The entries are buttons in a labelled navigation landmark; the current one has `aria-current`. The list is one tab stop and `ArrowUp`, `ArrowDown`, `Home` and `End` move between entries.
+- The unread mark carries the text "Unread"; the phone button is described as unread when another context is.
+
+Confirmation and prompt dialogs:
+
+- The text field is labelled; a typed-target label contains the target name, isolated with `<bdi>`, and its description says the button is enabled when the text matches.
+- Focus starts in the field, Enter submits only while the button is enabled and not during input-method composition, and focus returns to the invoking control.
+- A validation message is tied to the field with `aria-invalid` and `aria-describedby`.
 
 ### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
 

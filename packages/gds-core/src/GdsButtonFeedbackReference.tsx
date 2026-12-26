@@ -277,6 +277,16 @@ export function GdsButtonFeedbackReference() {
         />
       </Stack>
 
+      <Stack gap="text-gap-tight" data-gds-button-wrap-reference="">
+        <Text fw={700}>Long labels — wrap</Text>
+        <Box maw={200}>
+          <SemanticButton action="save" wrap fullWidth label="Save this search and send me an alert when a new session opens" />
+        </Box>
+        <Box maw={200}>
+          <Button data-gds-button-wrap="" variant="light" fullWidth justify="flex-start">Continue without creating an account on this device</Button>
+        </Box>
+      </Stack>
+
       <Stack gap="text-gap-tight">
         <Text fw={700}>Success feedback is per action</Text>
         <Text size="sm">

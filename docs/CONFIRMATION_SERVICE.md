@@ -26,6 +26,9 @@ Existing compatibility APIs remain:
 
 - `confirm(request): Promise<boolean>`
 - `confirmDestructive(request): Promise<boolean>`
+- `prompt(request): Promise<string | null>` ([Text input](#text-input))
+
+Every request takes `confirmLabel` and `cancelLabel` to name its own buttons.
 
 The production action API is:
 
@@ -50,7 +53,7 @@ const result = await confirm.confirmAction({
 
 ## Typed Confirmation
 
-For irreversible deletes, set `requireTypedTarget` with a `targetName`. The confirm button stays disabled until the typed text equals `targetName` exactly, Enter submits once it does, and a mismatch is announced in a status region. It works with `confirm`, `confirmDestructive` and `confirmAction`. `ConfirmDialog` takes the same text as `requireText`.
+For irreversible deletes, set `requireTypedTarget` with a `targetName`. The confirm button stays disabled until the typed text equals `targetName` (both trimmed and Unicode-normalized; `typedTargetMatch: 'case-insensitive'` also ignores case, for email addresses), Enter submits once it does, and a mismatch is announced in a status region. It works with `confirm`, `confirmDestructive` and `confirmAction`. `ConfirmDialog` takes the same text as `requireText`.
 
 ```tsx
 await confirm.confirmDestructive({
@@ -94,6 +97,26 @@ Risk copy must include:
 - recovery path, if any
 - non-retryable reason when retry is not available
 
+## Text input
+
+`prompt` asks for one line of text, such as a new name, in place of `window.prompt`.
+
+```tsx
+const name = await confirm.prompt({
+  title: 'Rename project',
+  label: 'Project name',
+  defaultValue: project.name,
+  maxLength: 80,
+  validate: (value) => (names.includes(value) ? 'A project already has this name.' : true),
+});
+if (name !== null) await rename(project.id, name);
+```
+
+- It resolves to the value, or to `null` on cancel, Escape, overlay close, or when another request replaces it.
+- `required` (default `true`) keeps the button disabled while the field is empty; `trim` (default `true`) removes surrounding spaces.
+- `validate` returns `true` or the message shown under the field; it may be asynchronous.
+- Events carry the request `id`, never the value. Multi-field input belongs in a form inside an overlay.
+
 Do not use vague labels such as "Are you sure?" without target and consequence.
 
 ## Accessibility
@@ -104,7 +127,7 @@ Do not use vague labels such as "Are you sure?" without target and consequence.
 - Failure is announced with an alert inside the dialog.
 - Focus returns to the invoking control after cancel, success, or undoable completion.
 - Undo is exposed as a labelled button inside a status region.
-- Native browser confirmation dialogs are prohibited because they cannot satisfy the GDS copy, focus, retry, undo, and event contract.
+- Native browser dialogs, `window.prompt` included, are prohibited because they cannot satisfy the GDS copy, focus, retry, undo, and event contract.
 
 ## Observability
 

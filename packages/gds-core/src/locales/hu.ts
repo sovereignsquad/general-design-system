@@ -569,4 +569,10 @@ export const hu = {
   'gds.messageThread.showMore': "Több megjelenítése",
   'gds.messageThread.showLess': "Kevesebb megjelenítése",
   'gds.messageThread.system': "Rendszerüzenet",
+  'gds.confirm.typedHint': "A gomb engedélyezve van, ha a szöveg egyezik.",
+  'gds.confirm.charactersLeft': "{count} karakter maradt",
+  'gds.confirm.validationFailed': "A célt nem lehetett érvényesíteni.",
+  'gds.confirm.timedOut': "A művelet túl sokáig tartott.",
+  'gds.contextSwitcher.unread': "Nem olvasott",
+  'gds.contextSwitcher.label': "Kontextus váltása",
 };

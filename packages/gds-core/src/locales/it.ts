@@ -569,4 +569,10 @@ export const it = {
   'gds.messageThread.showMore': "Mostra di più",
   'gds.messageThread.showLess': "Mostra meno",
   'gds.messageThread.system': "Messaggio di sistema",
+  'gds.confirm.typedHint': "Il pulsante è abilitato quando il testo corrisponde.",
+  'gds.confirm.charactersLeft': "{count} caratteri rimasti",
+  'gds.confirm.validationFailed': "Impossibile convalidare l'obiettivo.",
+  'gds.confirm.timedOut': "L'azione è durata troppo a lungo.",
+  'gds.contextSwitcher.unread': "Non letto",
+  'gds.contextSwitcher.label': "Cambia contesto",
 };

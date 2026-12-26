@@ -59,7 +59,9 @@ describe('DiscoveryShell mobile navigation', () => {
         <p>Body</p>
       </DiscoveryShell>,
     );
-    expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toBe('calc(72px + var(--gds-space-xs, 0.5rem))');
+    expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toBe(
+      'calc(calc(calc(4.5rem * var(--mantine-scale)) + var(--gds-safe-area-inset-top, 0px)) + var(--gds-space-xs, 0.5rem))',
+    );
     unmount();
     expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toBe('10px');
   });

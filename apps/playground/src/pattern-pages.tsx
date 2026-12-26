@@ -196,6 +196,7 @@ import {
   GdsChatComposer,
   GdsDecisionCard,
   GdsAccessibilityModeSwitch,
+  GdsContextSwitcher,
   GdsPullToRefresh,
   GdsChipMultiSelect,
   GdsColorSwatchGroup,
@@ -204,6 +205,9 @@ import {
   createGdsLinkNavigationAdapter,
   GdsSwipeActions,
   GdsSortableList,
+  useGdsConfirm,
+  GdsConfirmProvider,
+  GdsTabNav,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -279,7 +283,7 @@ import {
 import { familyMeta, patternsDefinition, sectionSlug } from './pattern-family-meta';
 import { SiteTourLauncher } from './SiteTourLauncher';
 import { GDS_LOGO_LOCKUP_DEMO_MARK } from './logo-lockup-demo-asset';
-import { GDS_AVATAR_BROKEN_PHOTO, GDS_AVATAR_SAMPLE_PHOTO } from './avatar-photo-demo-asset';
+import { GDS_AVATAR_BROKEN_PHOTO, GDS_AVATAR_FRAME_ART, GDS_AVATAR_SAMPLE_PHOTO } from './avatar-photo-demo-asset';
 import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 
 const catalogEntryCount = patternRegistry.length;
@@ -1092,6 +1096,68 @@ function OverlayAliasDemo() {
   );
 }
 
+function ConfirmServiceDemo() {
+  const { prompt, confirmDestructive } = useGdsConfirm();
+  const [name, setName] = useState('Launch plan');
+  return (
+    <GdsStack gap="sm">
+      <BodyText>Project name: {name}</BodyText>
+      <GdsInline gap="sm">
+        <SemanticButton
+          action="edit"
+          label="Rename project"
+          variant="default"
+          onClick={async () => {
+            const next = await prompt({ title: 'Rename project', label: 'Project name', defaultValue: name, maxLength: 40 });
+            if (next !== null) setName(next);
+          }}
+        />
+        <SemanticButton
+          action="delete"
+          label="Delete project"
+          variant="default"
+          onClick={() => void confirmDestructive({ title: 'Delete project', message: 'This removes the project.', targetName: name, requireTypedTarget: true, typedTargetMatch: 'case-insensitive' })}
+        />
+      </GdsInline>
+    </GdsStack>
+  );
+}
+
+const DEMO_CONTEXTS = [
+  { id: 'design', label: 'Design', secondary: 'Shared library' },
+  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true },
+];
+
+function DiscoveryShellDemo() {
+  const [context, setContext] = useState('design');
+  return (
+    <BoundedPreviewSurface minHeight="32rem">
+      <DiscoveryShell
+        header={(
+          <GdsInline gap="sm">
+            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+            <BodyText>Catalog workspace</BodyText>
+          </GdsInline>
+        )}
+        sidebar={(
+          <GdsStack gap="sm">
+          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+          <SidebarNav ariaLabel="Reference navigation">
+            <SidebarNavSection label="Primary">
+              <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />
+              <SidebarNavItem action="settings" href="/general-design-system/patterns" />
+            </SidebarNavSection>
+          </SidebarNav>
+          </GdsStack>
+        )}
+      >
+        <PageHeader title="Stable discovery surface" description="Canonical sidebar-first shell for authenticated apps." />
+        <ActionBar primary={{ action: 'save', size: 'sm' }} secondary={[{ action: 'cancel', size: 'sm' }]} />
+      </DiscoveryShell>
+    </BoundedPreviewSurface>
+  );
+}
+
 function DestructiveActionDemo() {
   const [open, setOpen] = useState(false);
   const [typedOpen, setTypedOpen] = useState(false);
@@ -1120,6 +1186,9 @@ function DestructiveActionDemo() {
       >
         Type the project name to delete it permanently.
       </ConfirmDialog>
+      <GdsConfirmProvider>
+        <ConfirmServiceDemo />
+      </GdsConfirmProvider>
     </SectionPanel>
   );
 }
@@ -1502,6 +1571,12 @@ function GeneratedIdentityDemo() {
         <GdsGeneratedAvatar name="Alan Turing" size="lg" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" />
       </GdsInline>
+      <GdsInline gap="md" align="center">
+        <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
+        <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
+      </GdsInline>
+      <BodyText>The third row shows two ring colours and artwork around an avatar.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
@@ -2820,6 +2895,35 @@ function SwipeActionsDemo() {
   );
 }
 
+function TabNavDemo() {
+  const [hash, setHash] = useState('#route-tabs-venue');
+  const items = [
+    { href: '#route-tabs-venue', label: 'Venue' },
+    { href: '#route-tabs-timetable', label: 'Timetable' },
+    { href: '#route-tabs-bookings', label: 'Bookings' },
+    { href: '#route-tabs-reviews', label: 'Reviews' },
+  ];
+
+  useEffect(() => {
+    const read = () => {
+      if (items.some((item) => item.href === window.location.hash)) setHash(window.location.hash);
+    };
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  });
+
+  return (
+    <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
+      <GdsStack gap="sm">
+        <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
+        {items.map((item) => (
+          <BodyText key={item.href} id={item.href.slice(1)}>{item.label}</BodyText>
+        ))}
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -3035,24 +3139,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'stable-shell':
     case 'shell-contracts':
     case 'discovery-shell':
-      return (
-        <BoundedPreviewSurface minHeight="32rem">
-          <DiscoveryShell
-            header={<BodyText>Catalog workspace</BodyText>}
-            sidebar={(
-              <SidebarNav ariaLabel="Reference navigation">
-                <SidebarNavSection label="Primary">
-                  <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />
-                  <SidebarNavItem action="settings" href="/general-design-system/patterns" />
-                </SidebarNavSection>
-              </SidebarNav>
-            )}
-          >
-            <PageHeader title="Stable discovery surface" description="Canonical sidebar-first shell for authenticated apps." />
-            <ActionBar primary={{ action: 'save', size: 'sm' }} secondary={[{ action: 'cancel', size: 'sm' }]} />
-          </DiscoveryShell>
-        </BoundedPreviewSurface>
-      );
+      return <DiscoveryShellDemo />;
     case 'primary-navigation':
       return (
         <PublicNav
@@ -3602,25 +3689,35 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'public-shells':
       return (
-        <BoundedPreviewSurface minHeight="30rem">
-          <PublicShell
-            brand={<InlineEmphasis>General Design System</InlineEmphasis>}
-            navItems={[
-              { id: 'overview', label: 'Overview', href: '/general-design-system/patterns' },
-              { id: 'docs', label: 'Docs', href: '/general-design-system/themes' },
-            ]}
-            activeNavId="overview"
-            actions={<Button variant="default" size="compact-sm" type="button">Sign in</Button>}
-            mobileNavigationMode="inline-collapse"
-            mobileNavigation={<GdsInlineLink href="/general-design-system/patterns">Patterns</GdsInlineLink>}
-            footer={<PublicBrandFooter brandTitle="GDS" description="Canonical public shell." />}
-            maxContentWidth="lg"
-          >
-            <SectionPanel title="Public content area" description="Bounded public shell for docs and marketing pages.">
-              <BodyText>Public chrome should not be re-implemented locally.</BodyText>
-            </SectionPanel>
-          </PublicShell>
-        </BoundedPreviewSurface>
+        <GdsStack gap="md">
+          <GdsViewportFrame width="medium" height="36rem" label="Content centred between the header and the bottom">
+            <PublicShell brand={<InlineEmphasis>Centred page</InlineEmphasis>} contentVerticalAlign="center" contentFill="container" footer="Footer at the bottom">
+              <SectionPanel title="Request received" description="A short page sits in the middle of the screen.">
+                <BodyText>Nothing else is needed from you.</BodyText>
+              </SectionPanel>
+            </PublicShell>
+          </GdsViewportFrame>
+          <BoundedPreviewSurface minHeight="30rem">
+            <PublicShell
+              brand={<InlineEmphasis>General Design System</InlineEmphasis>}
+              navItems={[
+                { id: 'overview', label: 'Overview', href: '/general-design-system/patterns' },
+                { id: 'docs', label: 'Docs', href: '/general-design-system/themes' },
+              ]}
+              activeNavId="overview"
+              actions={<Button variant="default" size="compact-sm" type="button">Sign in</Button>}
+              mobileNavigationMode="inline-collapse"
+              contentFill="viewport"
+              mobileNavigation={<GdsInlineLink href="/general-design-system/patterns">Patterns</GdsInlineLink>}
+              footer={<PublicBrandFooter brandTitle="GDS" description="Canonical public shell." />}
+              maxContentWidth="lg"
+            >
+              <SectionPanel title="Public content area" description="Bounded public shell for docs and marketing pages.">
+                <BodyText>Public chrome should not be re-implemented locally.</BodyText>
+              </SectionPanel>
+            </PublicShell>
+          </BoundedPreviewSurface>
+        </GdsStack>
       );
     case 'public-nav':
       return <PublicNav activeId="patterns" items={[{ id: 'overview', label: 'Overview', href: '/general-design-system/' }, { id: 'install', label: 'Install', href: '/general-design-system/install' }]} />;
@@ -4441,6 +4538,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <UnsavedChangesDemo />;
     case 'swipe-actions':
       return <SwipeActionsDemo />;
+    case 'tab-nav':
+      return <TabNavDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

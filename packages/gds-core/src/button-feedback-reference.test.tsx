@@ -36,7 +36,7 @@ describe('GdsButtonFeedbackReference', () => {
     // against a number that would go stale when the vocabulary gains a colour. Excludes the
     // outline-accent/gradient brand-intent demo added by issue 700, which renders its own
     // fixed set of buttons unrelated to the vocabulary's colour count.
-    const liveFeedbackButtons = screen.getAllByRole('button').filter((button) => !button.closest('[data-gds-brand-intent-demo], [data-gds-button-variant-reference], [data-gds-button-motion-reference], [data-gds-button-press-reference]'));
+    const liveFeedbackButtons = screen.getAllByRole('button').filter((button) => !button.closest('[data-gds-brand-intent-demo], [data-gds-button-variant-reference], [data-gds-button-motion-reference], [data-gds-button-press-reference], [data-gds-button-wrap-reference]'));
     expect(liveFeedbackButtons).toHaveLength(distinctColors.size * 2);
   });
 

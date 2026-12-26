@@ -569,4 +569,10 @@ export const ja = {
   'gds.messageThread.showMore': "もっと見る",
   'gds.messageThread.showLess': "一部を表示",
   'gds.messageThread.system': "システムメッセージ",
+  'gds.confirm.typedHint': "テキストが一致するとボタンが有効になります。",
+  'gds.confirm.charactersLeft': "残り {count} 文字",
+  'gds.confirm.validationFailed': "ターゲットを検証できませんでした。",
+  'gds.confirm.timedOut': "アクションに時間がかかりすぎました。",
+  'gds.contextSwitcher.unread': "未読",
+  'gds.contextSwitcher.label': "コンテキストを切り替える",
 };

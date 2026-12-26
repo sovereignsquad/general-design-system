@@ -58,6 +58,11 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
    */
   destructive?: boolean;
   loading?: boolean;
+  /**
+   * Lets a long or translated label run to more lines. The button grows with it and is never
+   * shorter than the medium control step, so an `xs` or `sm` button gets taller.
+   */
+  wrap?: boolean;
   /** Triggers a transient success/error feedback treatment (icon, color, label) for ~2s. */
   feedbackState?: 'success' | 'error' | null;
   /**
@@ -222,6 +227,7 @@ export function SemanticButton({
   vocabularyPacks = [],
   label: labelOverride,
   destructive = false,
+  wrap = false,
   ...props
 }: SemanticButtonProps) {
   if ((props as { children?: unknown }).children !== undefined) {
@@ -359,11 +365,12 @@ export function SemanticButton({
   // wins the cascade regardless of feedback, exactly as before this change (issue 700).
   const isStylesheetPaintedBrand = brandVariant === 'outline-accent' || brandVariant === 'gradient';
   const brandButtonAttr = isStylesheetPaintedBrand && showingFeedback ? undefined : brandVariant;
+  const wrapAttr = wrap ? '' : undefined;
 
   if (!mounted) {
     const { leftSection, style, ...prerenderProps } = buttonRest;
     return (
-      <Button {...prerenderProps} onClick={onAction ? undefined : onClick} loading={loading} color={color} data-gds-brand-button={brandButtonAttr} disabled={disabled} aria-busy={loading ? true : undefined} style={{ ...brandStyle, ...style }}>
+      <Button {...prerenderProps} onClick={onAction ? undefined : onClick} loading={loading} color={color} data-gds-button-wrap={wrapAttr} data-gds-brand-button={brandButtonAttr} disabled={disabled} aria-busy={loading ? true : undefined} style={{ ...brandStyle, ...style }}>
         {labelOverride ?? getSemanticActionLabel(action, undefined, vocabularyPacks)}
       </Button>
     );
@@ -400,6 +407,7 @@ export function SemanticButton({
         leftSection={<ButtonIcon key={`${phase}-${cycle}-${pressPhase === phase ? presses : 0}`} phase={phase} motion={motion} Icon={config.icon} SuccessIcon={feedbackConfig.icon} fromRest={fromRest} pressed={pressPhase === phase} />}
         loading={loading}
         color={color}
+        data-gds-button-wrap={wrapAttr}
         data-gds-brand-button={brandButtonAttr}
         data-gds-button-phase={phase === 'idle' ? undefined : phase}
         disabled={disabled}

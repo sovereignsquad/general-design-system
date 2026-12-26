@@ -43,6 +43,7 @@ export * from './GdsSortableList.client';
 export * from './GdsChoiceControls';
 export * from './GdsUnsavedChanges.client';
 export * from './GdsSwipeActions.client';
+export * from './useGdsBreakpoint.client';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';
@@ -96,6 +97,7 @@ export type { GdsNotificationSeverity, GdsNotificationStatus, GdsNotificationPer
 export * from './Notifications.client';
 export * from './GdsNotificationBell';
 export * from './FeedbackRuntime.client';
+export * from './GdsContextSwitcher.client';
 export * from './Telemetry.client';
 
 // ── Cards & content surfaces ──
@@ -147,6 +149,7 @@ export * from './NavPresentation.client';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './GdsBreadcrumbs';
+export * from './GdsTabNav';
 export * from './PageHeader';
 export * from './DocsCodeBlock';
 export * from './DocsCodeDisclosure';

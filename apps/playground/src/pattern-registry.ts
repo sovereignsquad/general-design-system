@@ -124,7 +124,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Shell & Navigation',
     summary: 'Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior. Press Tab on a freshly loaded page to reach the skip link that moves focus to the main content.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'DiscoveryShell / AppShell',
+    sourceComponent: 'DiscoveryShell / AppShell / GdsContextSwitcher',
   },
   {
     id: 'sidebar-navigation',
@@ -1113,6 +1113,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     family: 'feedback',
     section: 'Overlays & Feedback',
     summary: 'Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.',
+  },
+  {
+    id: 'tab-nav',
+    title: 'Route Tabs',
+    docSection: 'Application Shell and Navigation',
+    family: 'components',
+    section: 'Navigation',
+    summary: 'Tabs that are links. Each one opens its own page, and the current page is marked for sight and for screen readers.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsTabNav',
   },
   {
     id: 'pull-to-refresh',

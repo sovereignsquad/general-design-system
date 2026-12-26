@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
-import { GdsGeneratedAvatar } from './GdsGeneratedAvatar';
+import { getGdsContrastRatio } from '@sovereignsquad/gds-theme';
+import { GDS_AVATAR_FILL_PERCENT, GdsGeneratedAvatar } from './GdsGeneratedAvatar';
 import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
 import { GdsGeneratedMark } from './GdsGeneratedMark';
 
@@ -37,6 +38,53 @@ describe('GdsGeneratedAvatar (#565)', () => {
     const stop = (c: HTMLElement) => (c.querySelector('linearGradient stop') as SVGElement).getAttribute('stop-color');
     expect(stop(a1.container)).toBe(stop(b.container));
     expect(stop(a1.container)).toContain('var(');
+  });
+});
+
+describe('GdsGeneratedAvatar initials contrast, ring and frame (#1201)', () => {
+  const avatar = (c: HTMLElement) => c.querySelector('[data-gds-generated-avatar]') as HTMLElement;
+
+  it('keeps white initials at 4.5:1 on the lightest colour a palette can hold', () => {
+    // Mixing with black is monotonic per channel, so white is the worst case for every colour.
+    const channel = Math.round(255 * (GDS_AVATAR_FILL_PERCENT / 100));
+    expect(getGdsContrastRatio('#ffffff', `rgb(${channel}, ${channel}, ${channel})`)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each([
+    ['theme', {}],
+    ['category', { paletteSource: 'category', category: 'teal' }],
+    ['custom', { colors: { primary: '#ffffff', accent: '#ffff00' } }],
+  ] as const)('darkens both %s stops under white initials', (_source, props) => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" {...props} />);
+    const stops = [...container.querySelectorAll('stop')].map((stop) => stop.getAttribute('stop-color'));
+    expect(stops).toHaveLength(2);
+    for (const stop of stops) expect(stop).toMatch(new RegExp(`^color-mix\\(in srgb, .+ ${GDS_AVATAR_FILL_PERCENT}%, black\\)$`));
+    expect(container.querySelector('text')!.getAttribute('fill')).toBe('var(--mantine-color-white)');
+  });
+
+  it('draws no ring or frame unless asked', () => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" />);
+    expect(avatar(container).style.outline).toBe('');
+    expect(container.querySelector('[data-gds-avatar-frame]')).toBeNull();
+  });
+
+  it.each([
+    ['brand', '--gds-brand-primary'],
+    ['success', '--gds-state-success'],
+    ['plum', '--gds-accent-plum-base'],
+  ] as const)('rings in the %s token', (ringTone, token) => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" ringTone={ringTone} />);
+    expect(avatar(container).style.outline).toContain(`var(${token})`);
+  });
+
+  it('lays artwork over an unclipped avatar, hidden and outside the name', () => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" frame={<img src="/wreath.svg" alt="" />} />);
+    const frame = container.querySelector<HTMLElement>('[data-gds-avatar-frame]')!;
+    expect(frame.getAttribute('aria-hidden')).toBe('true');
+    expect(frame.style.pointerEvents).toBe('none');
+    expect(avatar(container).style.overflow).toBe('');
+    expect((avatar(container).firstElementChild as HTMLElement).style.overflow).toBe('hidden');
+    expect(avatar(container).getAttribute('aria-label')).toBe('Ada Lovelace');
   });
 });
 

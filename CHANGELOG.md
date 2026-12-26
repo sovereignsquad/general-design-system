@@ -4,6 +4,66 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Preset state colours (#824)
+
+- `GdsVibeTheme.states` supplies success, warning, danger and info colours per scheme; omitted values are derived as before.
+- New roles `--gds-state-{success,warning,danger,info}-text`. `TrustLayer` status text uses them, so it is darker in light schemes and lighter in dark ones.
+- New blocking floor rule `state-role-surface-contrast`.
+- The `harbor` light warning changes from `#c78a2c` (2.77:1 on its page) to `#a66f1b`.
+
+### Context switcher (#1197)
+
+- `GdsContextSwitcher` shows contexts as a rail on wide screens (`presentation="rail"`) and as a header button opening a sheet on phones (`presentation="button"`), with a second line, an unread mark and arrow-key movement.
+- The shell header's top safe-area inset is covered by #1207.
+
+### Avatar ring, frame and initials contrast (#1201)
+
+- `GdsGeneratedAvatar` takes `ringTone` (brand, state or category token) and `frame` (decorative artwork over the avatar).
+- The initials mark is darker: both palette colours are mixed with black and the initials are white, so they meet 4.5:1 on every palette.
+
+### Multi-line button labels (#864)
+
+- `SemanticButton` takes `wrap`; a plain `Button` takes the `data-gds-button-wrap` attribute. The label wraps and the button grows, never below its size or the medium control step (needs `@sovereignsquad/gds-theme/styles.css`).
+- `GdsCompareButton` uses the same rule instead of its own inline height and label style.
+
+### `GdsTabNav`: route tabs (#896)
+
+- New `GdsTabNav` in every `@sovereignsquad/gds-core` entry: a named `<nav>` of links, `aria-current="page"` on the one whose `href` equals `activeHref`, `linkComponent` for router links, and `overflow` `scroll` or `wrap`.
+- `@sovereignsquad/gds-theme/styles.css` gives `[data-gds-tab-nav-link]` the default tab look, the focus ring, the preset text colour and forced-colours treatment.
+
+### Text prompts and typed confirmations (#826)
+
+- `useGdsConfirm().prompt(request)` resolves to one line of text or `null`.
+- `ConfirmRequest` takes `typedTargetMatch`, `confirmLabel` and `cancelLabel`. Typed text is trimmed and Unicode-normalized before comparison.
+- `ConfirmDialog` takes `confirmDisabled`, `field` and `requireTextMatch`; the typed field explains when the button is enabled.
+- The compliance check no longer hangs on a file with `as const` and a bare `prompt`, `confirm` or `alert` call.
+- A new request settles whatever confirmation or prompt is open. The timeout and validation messages are translated.
+
+### `PublicShell`: centred content (#893)
+
+- New `contentVerticalAlign` (`start`, default, or `center`) and `contentFill` (`viewport` or `container`).
+- The preset main region is `100dvh` high (`100vh` where unsupported), so it no longer reaches under a mobile browser toolbar.
+
+### Top safe-area inset, destructive icon and choice labels (#1207)
+
+- `DiscoveryShell` (and `AppShell`, `DocsShell`) and `PublicShell` add the top safe-area inset to the header, above its content.
+- A destructive `ConfirmDialog` without `confirmAction` shows the delete icon.
+- A long word in a `Checkbox`, `Radio` or `Switch` label wraps.
+
+### UploadDropzone without an idle badge (#1206)
+
+- An untouched `UploadDropzone` shows no state badge; every other state still does.
+
+### `GdsPullToRefresh`: pinch zoom and child reloads (#1199)
+
+- A pull does nothing while the page is pinch-zoomed.
+- New `useGdsRefreshReload(reload)`: a mounted child adds its own reload, run and awaited with `onRefresh`. `onRefresh` is now optional.
+
+### `useGdsBreakpoint` and `Fieldset` (#1202)
+
+- New `useGdsBreakpoint(alias)` in `@sovereignsquad/gds-core`: whether the viewport reaches `theme.breakpoints[alias]`. It returns `false` on the server and on the first client render.
+- `Fieldset` and `FieldsetProps` join the sanctioned Mantine passthroughs. `gdsTheme` gives it the `panel` corner role.
+
 ### Compact chat and decision layouts (#1222)
 
 - `GdsDecisionCard`: `size="compact"`, `titleOrder`, and `submitOnSelect`, where each option is a button that submits it; an option with `requiresText` opens the note first.

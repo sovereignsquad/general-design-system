@@ -40,6 +40,11 @@ produces the same result, on the server and the client alike.
 | `size` | `'xs'` to `'xl'` follow `--gds-control-height-*`; a number or CSS length is used as given. Default `'2.5em'` |
 | `name` | Required. Accessible name and source of the initials |
 | `seed` | Stable identity for the gradient angle; defaults to `name` |
+| `ringTone` | A ring in a token colour: `brand`, `brand-accent`, a state role or a category accent. Not announced, so say what it means in text or in `name` |
+| `frame` | Decorative artwork over the avatar, reaching `--gds-avatar-frame-overhang` (12.5%) past each edge without changing the layout size |
+
+The initials are white on the palette colours mixed with black (`GDS_AVATAR_FILL_PERCENT` of the
+colour), which keeps them at 4.5:1 or more for any theme, category or custom colour.
 
 The photo is loaded from the URL you supply; GDS calls no avatar service. The avatar is not
 focusable. Inside a link or button, the control takes its name from the avatar, so add no second
