@@ -1443,6 +1443,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:tab-nav",
+    "title": "Route Tabs",
+    "href": "/components#entry-tab-nav",
+    "group": "Patterns",
+    "description": "Tabs that are links.",
+    "keywords": [
+      "Navigation"
+    ]
+  },
+  {
     "id": "pattern:pull-to-refresh",
     "title": "Pull to Refresh",
     "href": "/patterns/feedback#entry-pull-to-refresh",
@@ -3602,6 +3612,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/data#entry-simple-data-tables",
     "group": "Components",
     "description": "Simple Data Tables · Search & Data Views",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsTabNav",
+    "title": "GdsTabNav",
+    "href": "/components#entry-tab-nav",
+    "group": "Components",
+    "description": "Route Tabs · Navigation",
     "keywords": []
   },
   {
