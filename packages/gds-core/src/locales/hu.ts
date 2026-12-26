@@ -575,4 +575,12 @@ export const hu = {
   'gds.confirm.timedOut': "A művelet túl sokáig tartott.",
   'gds.contextSwitcher.unread': "Nem olvasott",
   'gds.contextSwitcher.label': "Kontextus váltása",
+  'gds.browseCanvas.listModeLabel': "Lista",
+  'gds.browseCanvas.splitModeLabel': "Osztott",
+  'gds.browseCanvas.mapModeLabel': "Térkép",
+  'gds.browseCanvas.modeSwitcherLabel': "Nézetmód",
+  'gds.browseCanvas.listLabel': "Eredmények",
+  'gds.browseCanvas.mapLabel': "Térkép",
+  'gds.browseCanvas.listOnlyTitle': "A térkép nem elérhető",
+  'gds.browseCanvas.listOnlyDescription': "Használja a listát az eredmények böngészéséhez.",
 };

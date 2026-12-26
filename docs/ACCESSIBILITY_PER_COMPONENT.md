@@ -155,6 +155,10 @@ Confirmation and prompt dialogs:
 - Focus starts in the field, Enter submits only while the button is enabled and not during input-method composition, and focus returns to the invoking control.
 - A validation message is tied to the field with `aria-invalid` and `aria-describedby`.
 
+Browse canvas (`GdsBrowseCanvas`):
+
+- The panes are labelled regions and the mode switcher is a labelled radio group. A hidden pane is removed with `display: none`, and focus held in it moves to the switcher.
+
 ### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
 
 | Interaction | Keys / behavior | Provided by |

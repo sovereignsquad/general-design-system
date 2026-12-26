@@ -575,4 +575,12 @@ export const he = {
   'gds.confirm.timedOut': "הפעולה ארכה יותר מדי זמן.",
   'gds.contextSwitcher.unread': "לא נקרא",
   'gds.contextSwitcher.label': "החלף הקשר",
+  'gds.browseCanvas.listModeLabel': "רשימה",
+  'gds.browseCanvas.splitModeLabel': "מפוצל",
+  'gds.browseCanvas.mapModeLabel': "מפה",
+  'gds.browseCanvas.modeSwitcherLabel': "מצב תצוגה",
+  'gds.browseCanvas.listLabel': "תוצאות",
+  'gds.browseCanvas.mapLabel': "מפה",
+  'gds.browseCanvas.listOnlyTitle': "המפה אינה זמינה",
+  'gds.browseCanvas.listOnlyDescription': "השתמש ברשימה כדי לעיין בתוצאות.",
 };

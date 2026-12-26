@@ -575,4 +575,12 @@ export const ja = {
   'gds.confirm.timedOut': "アクションに時間がかかりすぎました。",
   'gds.contextSwitcher.unread': "未読",
   'gds.contextSwitcher.label': "コンテキストを切り替える",
+  'gds.browseCanvas.listModeLabel': "リスト",
+  'gds.browseCanvas.splitModeLabel': "分割",
+  'gds.browseCanvas.mapModeLabel': "地図",
+  'gds.browseCanvas.modeSwitcherLabel': "表示モード",
+  'gds.browseCanvas.listLabel': "結果",
+  'gds.browseCanvas.mapLabel': "地図",
+  'gds.browseCanvas.listOnlyTitle': "地図は利用できません",
+  'gds.browseCanvas.listOnlyDescription': "リストを使用して結果を参照します。",
 };

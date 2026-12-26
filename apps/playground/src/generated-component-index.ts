@@ -948,6 +948,18 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsBrowseCanvas",
+    "status": "registered",
+    "home": {
+      "id": "embed-surfaces",
+      "family": "public",
+      "section": "Discovery & Listing"
+    },
+    "alsoAppearsIn": [
+      "map-panel"
+    ]
+  },
+  {
     "name": "GdsBulkActionBar",
     "status": "registered",
     "home": {

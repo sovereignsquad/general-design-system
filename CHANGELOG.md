@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Browse canvas and viewport fill (#1198, #707)
+
+- `useGdsViewportFill` measures the height left below a region, following the on-screen keyboard and browser bars.
+- `GdsBrowseCanvas` fills the viewport or its container with list, split and map modes, keeps both panes mounted and shares one selection; `useGdsBrowseCanvasState` controls it. Split shows as list below `md`.
+
 ### Preset state colours (#824)
 
 - `GdsVibeTheme.states` supplies success, warning, danger and info colours per scheme; omitted values are derived as before.

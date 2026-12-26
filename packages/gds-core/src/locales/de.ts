@@ -575,4 +575,12 @@ export const de = {
   'gds.confirm.timedOut': "Die Aktion dauerte zu lange.",
   'gds.contextSwitcher.unread': "Ungelesen",
   'gds.contextSwitcher.label': "Kontext wechseln",
+  'gds.browseCanvas.listModeLabel': "Liste",
+  'gds.browseCanvas.splitModeLabel': "Geteilt",
+  'gds.browseCanvas.mapModeLabel': "Karte",
+  'gds.browseCanvas.modeSwitcherLabel': "Ansichtsmodus",
+  'gds.browseCanvas.listLabel': "Ergebnisse",
+  'gds.browseCanvas.mapLabel': "Karte",
+  'gds.browseCanvas.listOnlyTitle': "Karte nicht verfügbar",
+  'gds.browseCanvas.listOnlyDescription': "Verwenden Sie die Liste, um die Ergebnisse zu durchsuchen.",
 };
