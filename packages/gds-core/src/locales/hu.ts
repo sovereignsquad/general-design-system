@@ -519,4 +519,6 @@ export const hu = {
   'gds.pullToRefresh.refreshing': "Frissítés…",
   'gds.pullToRefresh.refreshed': "Tartalom frissítve",
   'gds.pullToRefresh.failed': "Nem sikerült frissíteni",
+  'gds.contextSwitcher.unread': "Nem olvasott",
+  'gds.contextSwitcher.label': "Kontextus váltása",
 };

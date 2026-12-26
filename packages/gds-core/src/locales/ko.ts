@@ -519,4 +519,6 @@ export const ko = {
   'gds.pullToRefresh.refreshing': "새로 고치는 중…",
   'gds.pullToRefresh.refreshed': "콘텐츠가 새로 고쳐졌습니다.",
   'gds.pullToRefresh.failed': "새로고침할 수 없습니다.",
+  'gds.contextSwitcher.unread': "읽히지 않는",
+  'gds.contextSwitcher.label': "컨텍스트 전환",
 };

@@ -519,4 +519,6 @@ export const es = {
   'gds.pullToRefresh.refreshing': "Actualizando…",
   'gds.pullToRefresh.refreshed': "Contenido actualizado",
   'gds.pullToRefresh.failed': "No se pudo actualizar",
+  'gds.contextSwitcher.unread': "No leído",
+  'gds.contextSwitcher.label': "Cambiar contexto",
 };

@@ -2767,6 +2767,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsContextSwitcher",
+    "title": "GdsContextSwitcher",
+    "href": "/components#entry-discovery-shell",
+    "group": "Components",
+    "description": "Discovery Shell · Shell & Navigation",
+    "keywords": []
+  },
+  {
     "id": "component:GdsCountBadge",
     "title": "GdsCountBadge",
     "href": "/systems#entry-badges",

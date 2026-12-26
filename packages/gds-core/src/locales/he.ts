@@ -519,4 +519,6 @@ export const he = {
   'gds.pullToRefresh.refreshing': "מרענן…",
   'gds.pullToRefresh.refreshed': "תוכן רענן",
   'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
+  'gds.contextSwitcher.unread': "לא נקרא",
+  'gds.contextSwitcher.label': "החלף הקשר",
 };

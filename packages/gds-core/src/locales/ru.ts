@@ -519,4 +519,6 @@ export const ru = {
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
+  'gds.contextSwitcher.unread': "Непрочитано",
+  'gds.contextSwitcher.label': "Переключить контекст",
 };

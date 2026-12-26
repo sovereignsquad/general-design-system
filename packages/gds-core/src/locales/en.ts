@@ -519,4 +519,6 @@ export const en = {
   'gds.pullToRefresh.refreshing': "Refreshing…",
   'gds.pullToRefresh.refreshed': "Content refreshed",
   'gds.pullToRefresh.failed': "Could not refresh",
+  'gds.contextSwitcher.unread': "Unread",
+  'gds.contextSwitcher.label': "Switch context",
 };
