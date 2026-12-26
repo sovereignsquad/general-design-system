@@ -5,7 +5,7 @@ import type { GdsHeaderStyle, GdsNavigationPlacement, GdsPhoneNavigation, GdsSid
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { GdsNavPresentation } from './NavPresentation.client';
-import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea } from '@mantine/core';
+import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea, rem } from '@mantine/core';
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
@@ -220,7 +220,9 @@ export function DiscoveryShell({
   const footerAtThisWidth = bottomBar || (Boolean(footer) && phoneNavigation !== 'bottom-bar');
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
-  const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
+  // The top safe-area inset is added above the header's content.
+  const insetHeaderHeight = `calc(${typeof headerHeight === 'number' ? rem(headerHeight) : headerHeight} + var(--gds-safe-area-inset-top, 0px))`;
+  const scrollOffset = insetHeaderHeight;
   const bottomBarHeight = scaled('var(--gds-layout-bottom-bar-height, 64px)');
   const footerHeight = gdsShellFooterHeight(bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)'));
 
@@ -277,7 +279,7 @@ export function DiscoveryShell({
 
   return landmark.scope(
     <MantineAppShell
-      header={{ height: headerHeight }}
+      header={{ height: insetHeaderHeight }}
       footer={footerAtThisWidth ? { height: footerHeight } : undefined}
       navbar={atEnd || atTop || bottomBar ? undefined : navigationConfig}
       aside={atEnd && !atTop && !bottomBar ? navigationConfig : undefined}
@@ -288,7 +290,7 @@ export function DiscoveryShell({
       data-gds-phone-navigation={phoneNavigation}
     >
       {landmark.skipLink}
-      <MantineAppShell.Header>
+      <MantineAppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }}>
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
           {hideMobileNavigationToggle || bottomBar ? null : (
             <Burger

@@ -182,12 +182,12 @@ export function PublicShell({
   return landmark.scope(
     <AppShell
       className={classNames?.root}
-      header={{ height: headerHeight }}
+      header={{ height: `calc(${headerHeight} + var(--gds-safe-area-inset-top, 0px))` }}
       footer={usesSheetMobileNavigation ? { height: gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) } : undefined}
       padding={0}
     >
       {landmark.skipLink}
-      <AppShell.Header withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
+      <AppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }} withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
         <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
           <Group
             h="100%"

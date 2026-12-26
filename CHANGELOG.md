@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Top safe-area inset, destructive icon and choice labels (#1207)
+
+- `DiscoveryShell` (and `AppShell`, `DocsShell`) and `PublicShell` add the top safe-area inset to the header, above its content.
+- A destructive `ConfirmDialog` without `confirmAction` shows the delete icon.
+- A long word in a `Checkbox`, `Radio` or `Switch` label wraps.
+
 ### UploadDropzone without an idle badge (#1206)
 
 - An untouched `UploadDropzone` shows no state badge; every other state still does.
