@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## 7.7.0 - 2026-12-26 — Accessibility mode, search field in the page, skip link and main landmark (#1162, #1168, #1164, #1205, #752)
 
+### Runtime gates remove their browser profile cleanly (#1210)
+
+- Disposing a gate's Chrome ends its whole process group, so the profile folder is removed without a warning. The group is also ended when the gate exits or is interrupted.
+
 ### Accessibility mode: zoom and larger text (#1162)
 
 - `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
