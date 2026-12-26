@@ -183,7 +183,7 @@ export function PublicShell({
       padding={0}
     >
       {landmark.skipLink}
-      <AppShell.Header pt="var(--gds-safe-area-inset-top, 0px)" withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
+      <AppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }} withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
         <Container size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
           <Group
             h="100%"

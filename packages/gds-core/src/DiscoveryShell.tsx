@@ -279,7 +279,7 @@ export function DiscoveryShell({
       data-gds-phone-navigation={phoneNavigation}
     >
       {landmark.skipLink}
-      <MantineAppShell.Header pt="var(--gds-safe-area-inset-top, 0px)">
+      <MantineAppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }}>
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
           {hideMobileNavigationToggle || bottomBar ? null : (
             <Burger
