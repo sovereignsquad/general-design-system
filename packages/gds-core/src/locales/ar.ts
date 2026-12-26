@@ -519,6 +519,6 @@ export const ar = {
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",
-  'gds.contextSwitcher.unread': "غير مقروءة",
+  'gds.contextSwitcher.unread': "غير مقروء",
   'gds.contextSwitcher.label': "تبديل السياق",
 };
