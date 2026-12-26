@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "9e4bf937a2a8643e2f2b87c49fbe5dea30ba3ca2",
+  "commit": "7020b3bcd65b16ff9b5b9252242493a488c56179",
   "counts": {
     "token-published": 575,
     "token-declared": 489,
@@ -51341,7 +51341,7 @@
       "name": "GdsUnsavedChangesDialogProps.guard",
       "source": {
         "file": "packages/gds-core/src/GdsUnsavedChanges.client.tsx",
-        "line": 142
+        "line": 149
       },
       "type": "GdsUnsavedChangesGuard"
     },
@@ -51351,7 +51351,7 @@
       "name": "GdsUnsavedChangesDialogProps.title",
       "source": {
         "file": "packages/gds-core/src/GdsUnsavedChanges.client.tsx",
-        "line": 142
+        "line": 149
       },
       "type": "string"
     },
@@ -51361,7 +51361,7 @@
       "name": "GdsUnsavedChangesDialogProps.children",
       "source": {
         "file": "packages/gds-core/src/GdsUnsavedChanges.client.tsx",
-        "line": 142
+        "line": 149
       },
       "type": "ReactNode"
     },
@@ -51371,7 +51371,7 @@
       "name": "GdsUnsavedChangesDialogProps.stayLabel",
       "source": {
         "file": "packages/gds-core/src/GdsUnsavedChanges.client.tsx",
-        "line": 142
+        "line": 149
       },
       "type": "string"
     },
@@ -51381,7 +51381,7 @@
       "name": "GdsUnsavedChangesDialogProps.leaveLabel",
       "source": {
         "file": "packages/gds-core/src/GdsUnsavedChanges.client.tsx",
-        "line": 142
+        "line": 149
       },
       "type": "string"
     },

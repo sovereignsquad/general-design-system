@@ -11,7 +11,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Unsaved-changes guard (#1165)
 
-- New `useGdsUnsavedChangesGuard`, `GdsUnsavedChangesDialog` and `createGdsLinkNavigationAdapter` in `@sovereignsquad/gds-core`: the browser's prompt on unload, and a Stay or Leave dialog for in-app navigation, with any router through a `GdsNavigationAdapter`.
+- New `useGdsUnsavedChangesGuard`, `GdsUnsavedChangesDialog` and `createGdsLinkNavigationAdapter` in `@sovereignsquad/gds-core`: the browser's prompt on unload, and a Stay or Leave dialog for in-app navigation, with any router through a `GdsNavigationAdapter`. A held navigation is performed if the changes are saved while the dialog is open.
 - The `gds.unsavedChanges.*` messages are in every locale pack.
 
 ### `GdsWizardStepper`: skip an optional step (#1160)

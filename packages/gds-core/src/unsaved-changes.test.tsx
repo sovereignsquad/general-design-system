@@ -97,6 +97,30 @@ describe('useGdsUnsavedChangesGuard', () => {
     expect(prompted).toBe(false);
   });
 
+  it('asks again about an unload after an accepted navigation within the app', async () => {
+    const user = userEvent.setup();
+    renderWithGds(<App />);
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    const start = window.location.href;
+    act(() => guard.request(() => window.history.pushState({}, '', '/next-step')));
+    await user.click(await screen.findByRole('button', { name: 'Leave' }));
+    expect(unload()).toBe(true);
+    window.history.replaceState({}, '', start);
+  });
+
+  it('closes the dialog and navigates when the changes are saved before an answer', async () => {
+    const user = userEvent.setup();
+    renderWithGds(<App />);
+    const edit = screen.getByRole('button', { name: 'Edit' });
+    await user.click(edit);
+    await user.click(screen.getByRole('link', { name: 'Elsewhere' }));
+    await screen.findByRole('dialog');
+    // A save finishes without a click: the open dialog blocks pointer input to the form.
+    act(() => edit.click());
+    await waitFor(() => expect(guard.pending).toBe(false));
+    expect(path()).toBe('/elsewhere');
+  });
+
   it('cancels a blocked navigation on Escape', async () => {
     const user = userEvent.setup();
     renderWithGds(<App />);

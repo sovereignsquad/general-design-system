@@ -76,6 +76,7 @@ export interface GdsUnsavedChangesGuard {
 /**
  * Warns before unsaved changes are lost: the browser's own prompt on reload, close or leaving the
  * site, and a held navigation inside the app, answered with {@link GdsUnsavedChangesDialog}.
+ * A held navigation is performed, and the dialog closes, when `when` turns `false` before an answer.
  *
  * With a router that can block, forward its blocked state to `request`:
  *
@@ -92,7 +93,8 @@ export interface GdsUnsavedChangesGuard {
 export function useGdsUnsavedChangesGuard({ when, adapter }: GdsUnsavedChangesGuardOptions): GdsUnsavedChangesGuard {
   const [pending, setPending] = useState(false);
   const held = useRef<{ proceed: () => void; cancel?: () => void } | null>(null);
-  const leaving = useRef(false);
+  // The URL an accepted navigation started from, while its document may still be unloading.
+  const leaving = useRef<string | null>(null);
   const dirty = useRef(when);
   dirty.current = when;
 
@@ -114,8 +116,8 @@ export function useGdsUnsavedChangesGuard({ when, adapter }: GdsUnsavedChangesGu
       return;
     }
     // A held navigation that reloads the document must not bring up the browser's prompt too.
-    leaving.current = true;
-    setTimeout(() => { leaving.current = false; }, 1000);
+    leaving.current = window.location.href;
+    setTimeout(() => { leaving.current = null; }, 1000);
     navigation?.proceed();
   }, []);
   const stay = useCallback(() => answer(false), [answer]);
@@ -124,7 +126,8 @@ export function useGdsUnsavedChangesGuard({ when, adapter }: GdsUnsavedChangesGu
   useEffect(() => {
     if (!when) return undefined;
     const warn = (event: BeforeUnloadEvent) => {
-      if (leaving.current) return;
+      // A changed URL means the accepted navigation stayed in this document, so this is another unload.
+      if (leaving.current === window.location.href) return;
       event.preventDefault();
       // Chromium before 119 asks only when `returnValue` is set.
       event.returnValue = '';
@@ -132,6 +135,10 @@ export function useGdsUnsavedChangesGuard({ when, adapter }: GdsUnsavedChangesGu
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [when]);
+
+  useEffect(() => {
+    if (!when && held.current) answer(true);
+  }, [when, answer]);
 
   useEffect(() => (when ? adapter?.(request) : undefined), [when, adapter, request]);
 
