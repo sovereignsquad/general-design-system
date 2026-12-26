@@ -15,7 +15,7 @@ afterEach(() => {
 function manifest({ compliance, ...rest } = {}) {
   return JSON.stringify({
     schemaVersion: 1,
-    gdsVersion: '7.6.0',
+    gdsVersion: '7.7.0',
     productArchetype: 'public',
     requiredContracts: ['PageHeader'],
     localAdapters: [],

@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.7.0 - 2026-12-26 — Accessibility mode, search field in the page, skip link and main landmark (#1162, #1168, #1164, #1205, #752)
 
 ### Runtime gates remove their browser profile cleanly (#1210)
 
