@@ -32,7 +32,7 @@ describe('PublicShell contentVerticalAlign', () => {
     const { main, root } = render({ contentVerticalAlign: 'center', contentFill: 'container' });
     expect(root.style.minHeight).toBe('100%');
     expect(main.style.flex).toBe('1 0 auto');
-    expect(main.style.minHeight).toBe('0px');
+    expect(main.style.minHeight).toMatch(/^0(px)?$/);
   });
 
   it('keeps the bottom tab clearance inside the centred region', () => {
