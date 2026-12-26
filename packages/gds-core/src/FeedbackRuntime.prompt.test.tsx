@@ -129,6 +129,7 @@ describe('typed target matching and per-call labels (#826)', () => {
   it('warns when a typed target is required without a name', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     setup();
+    // @ts-expect-error an untyped caller can still omit targetName
     open(() => api.confirm({ title: 'Delete', message: 'x', requireTypedTarget: true }));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('requireTypedTarget'));
     warn.mockRestore();

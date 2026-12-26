@@ -35,6 +35,13 @@ export interface ConfirmRequest {
   danger?: boolean;
 }
 
+/**
+ * Makes `requireTypedTarget: true` without `targetName` a type error. `TTyped` is inferred from the
+ * request; a value only known as `boolean` is accepted and checked in development instead.
+ */
+export type GdsTypedTargetGuard<TTyped extends boolean> =
+  { requireTypedTarget?: TTyped } & ([TTyped] extends [true] ? { targetName: string } : unknown);
+
 /** A request for one line of text, shown by `useGdsConfirm().prompt`. */
 export interface GdsPromptRequest {
   /** Identifies the dialog in confirmation events. */
@@ -66,11 +73,11 @@ export interface GdsPromptRequest {
 /** Imperative confirmation API provided by `GdsConfirmProvider` and read via `useGdsConfirm`. */
 export interface GdsConfirmApi {
   /** Opens a yes/no confirmation and resolves to whether the user confirmed. */
-  confirm: (request: ConfirmRequest) => Promise<boolean>;
+  confirm: <TTyped extends boolean = false>(request: Omit<ConfirmRequest, 'requireTypedTarget'> & GdsTypedTargetGuard<TTyped>) => Promise<boolean>;
   /** Opens a pre-marked destructive confirmation that requires a target name. */
   confirmDestructive: (request: ConfirmRequest & { targetName: string }) => Promise<boolean>;
   /** Runs a full destructive-action flow (validate, execute, optional undo) and resolves with the result. */
-  confirmAction: <TPayload = unknown>(request: GdsConfirmationRequest<TPayload>) => Promise<GdsDestructiveActionResult<TPayload>>;
+  confirmAction: <TPayload = unknown, TTyped extends boolean = false>(request: Omit<GdsConfirmationRequest<TPayload>, 'requireTypedTarget'> & GdsTypedTargetGuard<TTyped>) => Promise<GdsDestructiveActionResult<TPayload>>;
   /** Asks for one line of text and resolves to it, or to `null` when the user cancels. */
   prompt: (request: GdsPromptRequest) => Promise<string | null>;
 }
@@ -281,6 +288,8 @@ export function GdsConfirmProvider({
   const [promptState, setPromptState] = useState<{ request: GdsPromptRequest; key: number } | null>(null);
   const promptResolver = useRef<((value: string | null) => void) | null>(null);
   const promptCount = useRef(0);
+  /** The validate-and-execute run that owns the open dialog, if one is in progress. */
+  const runningAction = useRef<object | null>(null);
 
   const emit = useCallback((type: GdsConfirmationEventType, request: Pick<ConfirmRequest, 'id' | 'danger'> & { riskLevel?: GdsRiskLevel }, status: GdsConfirmationStatus) => {
     onConfirmationEvent?.(createConfirmationEvent(type, request, status));
@@ -292,13 +301,17 @@ export function GdsConfirmProvider({
     if (target) window.setTimeout(() => target.focus(), 0);
   }, []);
 
-  /** Settles whatever is open as cancelled, and keeps the element focus goes back to. */
+  /**
+   * Settles whatever is open as cancelled, and keeps the element focus goes back to. A running action
+   * cannot be cancelled: it is detached from the dialog and resolves with its own result.
+   */
   const supersede = useCallback(() => {
     if (!activeResolver.current && !actionResolver.current && !promptResolver.current) {
       focusReturnTarget.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
     activeResolver.current?.(false);
-    actionResolver.current?.({ status: 'cancelled' });
+    if (!runningAction.current) actionResolver.current?.({ status: 'cancelled' });
+    runningAction.current = null;
     promptResolver.current?.(null);
     activeResolver.current = null;
     actionResolver.current = null;
@@ -365,6 +378,7 @@ export function GdsConfirmProvider({
   }, [activeRequest, emit, restoreFocus]);
 
   const cancelAction = useCallback(() => {
+    if (runningAction.current) return;
     if (activeRequest?.mode === 'action') {
       emit('cancelled', activeRequest, 'cancelled');
       actionResolver.current?.({ status: 'cancelled', payload: activeRequest.payload });
@@ -377,6 +391,12 @@ export function GdsConfirmProvider({
   const runAction = useCallback(async (retry = false) => {
     if (!activeRequest || activeRequest.mode !== 'action') return;
     const request = activeRequest;
+    const resolve = actionResolver.current;
+    if (!resolve || runningAction.current) return;
+    const run = {};
+    runningAction.current = run;
+    // False once another request has taken over the dialog.
+    const ownsDialog = () => runningAction.current === run;
     if (retry) emit('retry', request, 'executing');
     setActiveRequest({ ...request, status: request.validateTarget ? 'validating' : 'executing', error: undefined });
 
@@ -388,7 +408,7 @@ export function GdsConfirmProvider({
         }
       }
 
-      setActiveRequest({ ...request, status: 'executing', error: undefined });
+      if (ownsDialog()) setActiveRequest({ ...request, status: 'executing', error: undefined });
       if (request.execute) {
         await Promise.race([
           request.execute(request.payload),
@@ -414,17 +434,25 @@ export function GdsConfirmProvider({
         window.setTimeout(() => {
           setUndoState((current) => (current?.expiresAt === expiresAt ? null : current));
         }, request.undo.windowMs);
-        actionResolver.current?.({ status: 'undoable', payload: request.payload, undoUntil: expiresAt });
+        resolve({ status: 'undoable', payload: request.payload, undoUntil: expiresAt });
       } else {
-        actionResolver.current?.({ status: 'succeeded', payload: request.payload });
+        resolve({ status: 'succeeded', payload: request.payload });
       }
-      actionResolver.current = null;
-      setActiveRequest(null);
-      restoreFocus();
+      if (ownsDialog()) {
+        runningAction.current = null;
+        actionResolver.current = null;
+        setActiveRequest(null);
+        restoreFocus();
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : undefined;
       emit('failed', request, 'failed');
-      setActiveRequest({ ...request, status: 'failed', error: message });
+      if (ownsDialog()) {
+        runningAction.current = null;
+        setActiveRequest({ ...request, status: 'failed', error: message });
+      } else {
+        resolve({ status: 'failed', payload: request.payload, error: message });
+      }
     }
   }, [activeRequest, defaultTimeoutMs, emit, restoreFocus, t]);
 
