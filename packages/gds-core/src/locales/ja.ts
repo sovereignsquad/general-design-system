@@ -550,7 +550,7 @@ export const ja = {
   'gds.messageThread.jumpToLatest': "最新へ移動",
   'gds.messageThread.actions': "{name}のメッセージの操作、{time}",
   'gds.messageThread.react': "リアクション: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}件",
+  'gds.messageThread.reactionCount': "{name}、リアクション{count}件",
   'gds.messageThread.showMore': "もっと見る",
   'gds.messageThread.showLess': "一部を表示",
   'gds.messageThread.system': "システムメッセージ",

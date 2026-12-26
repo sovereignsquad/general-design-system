@@ -550,7 +550,7 @@ export const ar = {
   'gds.messageThread.jumpToLatest': "الانتقال إلى الأحدث",
   'gds.messageThread.actions': "إجراءات رسالة {name}، {time}",
   'gds.messageThread.react': "تفاعل: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.reactionCount': "{name}، التفاعلات: {count}",
   'gds.messageThread.showMore': "عرض المزيد",
   'gds.messageThread.showLess': "عرض أقل",
   'gds.messageThread.system': "رسالة النظام",

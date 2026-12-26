@@ -550,7 +550,7 @@ export const de = {
   'gds.messageThread.jumpToLatest': "Zur neuesten Nachricht",
   'gds.messageThread.actions': "Aktionen für die Nachricht von {name}, {time}",
   'gds.messageThread.react': "Reagieren: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.reactionCount': "{name}, Reaktionen: {count}",
   'gds.messageThread.showMore': "Mehr anzeigen",
   'gds.messageThread.showLess': "Weniger anzeigen",
   'gds.messageThread.system': "Systemnachricht",

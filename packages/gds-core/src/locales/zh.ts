@@ -550,7 +550,7 @@ export const zh = {
   'gds.messageThread.jumpToLatest': "跳到最新消息",
   'gds.messageThread.actions': "{name} 的消息操作，{time}",
   'gds.messageThread.react': "回应：{name}",
-  'gds.messageThread.reactionCount': "{name}：{count}",
+  'gds.messageThread.reactionCount': "{name}，{count} 个回应",
   'gds.messageThread.showMore': "展开",
   'gds.messageThread.showLess': "收起",
   'gds.messageThread.system': "系统消息",

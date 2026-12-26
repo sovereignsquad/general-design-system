@@ -550,7 +550,7 @@ export const he = {
   'gds.messageThread.jumpToLatest': "מעבר להודעה האחרונה",
   'gds.messageThread.actions': "פעולות להודעה מאת {name}, {time}",
   'gds.messageThread.react': "תגובה: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.reactionCount': "{name}, תגובות: {count}",
   'gds.messageThread.showMore': "הצגת עוד",
   'gds.messageThread.showLess': "הצגת פחות",
   'gds.messageThread.system': "הודעת מערכת",

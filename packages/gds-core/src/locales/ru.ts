@@ -550,7 +550,7 @@ export const ru = {
   'gds.messageThread.jumpToLatest': "К последнему сообщению",
   'gds.messageThread.actions': "Действия с сообщением: {name}, {time}",
   'gds.messageThread.react': "Реакция: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.reactionCount': "{name}, реакций: {count}",
   'gds.messageThread.showMore': "Показать больше",
   'gds.messageThread.showLess': "Свернуть",
   'gds.messageThread.system': "Системное сообщение",

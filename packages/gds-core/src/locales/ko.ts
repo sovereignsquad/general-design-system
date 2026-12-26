@@ -550,7 +550,7 @@ export const ko = {
   'gds.messageThread.jumpToLatest': "최신 메시지로 이동",
   'gds.messageThread.actions': "{name}님 메시지 작업, {time}",
   'gds.messageThread.react': "반응: {name}",
-  'gds.messageThread.reactionCount': "{name}: {count}개",
+  'gds.messageThread.reactionCount': "{name}, 반응 {count}개",
   'gds.messageThread.showMore': "더 보기",
   'gds.messageThread.showLess': "간략히 보기",
   'gds.messageThread.system': "시스템 메시지",

@@ -57,7 +57,7 @@ describe('GdsMessageThread actions and reactions (issue 1153)', () => {
         }]}
       />,
     );
-    const chip = screen.getByRole('button', { name: 'Thumbs up: 2' });
+    const chip = screen.getByRole('button', { name: 'Thumbs up, reactions: 2' });
     expect(chip.getAttribute('aria-pressed')).toBe('true');
     await userEvent.click(chip);
     screen.getByRole('button', { name: /^Actions for message from Ada/ }).focus();

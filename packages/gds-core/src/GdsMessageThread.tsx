@@ -292,7 +292,7 @@ export function GdsMessageThread({
         {showHeader ? (
           <Group gap="inline-gap-xtight" wrap="nowrap" aria-hidden="true">
             {!isSelf ? message.avatar ?? <Avatar src={message.senderAvatarSrc} name={message.senderName} size="sm" /> : null}
-            <Text size="xs" fw={600} px={isSelf ? undefined : 'xs'} style={isSelf ? undefined : { ...colours, borderRadius: 'var(--gds-radius-sm)' }}>
+            <Text size="xs" fw={600} px={isSelf ? undefined : 'inline-gap-xtight'} style={isSelf ? undefined : { ...colours, borderRadius: 'var(--gds-radius-sm)' }}>
               {sender}
             </Text>
           </Group>
@@ -312,7 +312,7 @@ export function GdsMessageThread({
                 variant={reaction.reacted ? 'filled' : 'default'}
                 mih="var(--gds-control-height-md)"
                 aria-pressed={Boolean(reaction.reacted)}
-                aria-label={t('gds.messageThread.reactionCount', '{name}: {count}').replace('{name}', reaction.name).replace('{count}', String(reaction.count))}
+                aria-label={t('gds.messageThread.reactionCount', '{name}, reactions: {count}').replace('{name}', reaction.name).replace('{count}', String(reaction.count))}
                 disabled={!onReactionToggle}
                 onClick={() => onReactionToggle?.(message.id, reaction.id)}
               >
