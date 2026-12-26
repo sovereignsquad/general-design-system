@@ -4,7 +4,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
-- Accessibility mode at phone width keeps a page gutter: `--gds-space-md` falls back to `--gds-space-xs`, no longer `--gds-space-2xs`.
+- Accessibility mode at phone width keeps a page gutter at 125–175%: `--gds-space-md` falls back to `--gds-space-xs` there, no longer `--gds-space-2xs`.
+- Accessibility mode: a long address in an inline-flex link wraps and no longer scrolls the page sideways.
 
 ### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
 

@@ -76,7 +76,8 @@ describe('default axis tokens in styles.css (#765)', () => {
 
   it('keeps a page gutter in accessibility mode at phone width', () => {
     const remaps = stylesCss.slice(stylesCss.indexOf('/* gds:accessibility-mode-spacing:start */'), stylesCss.indexOf('/* gds:accessibility-mode-spacing:end */'));
-    for (const step of ['md', 'lg', 'xl', '2xl', '3xl']) expect(remaps).toContain(`--gds-space-${step}: var(--gds-space-xs) !important;`);
+    const rule = /:is\(\[data-gds-text-size='125'\], \[data-gds-text-size='150'\], \[data-gds-text-size='175'\]\) \{\s*--gds-space-md: var\(--gds-space-xs\) !important;/;
+    expect(remaps).toMatch(rule);
   });
 
   it('gives the NavLink floor a resolved value: --gds-control-height-md is the minimum target size', () => {
