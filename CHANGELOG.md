@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Browse canvas and viewport fill (#1198, #707)
+
+- `useGdsViewportFill` measures the height left below a region, following the on-screen keyboard and browser bars.
+- `GdsBrowseCanvas` fills the viewport or its container with list, split and map modes, keeps both panes mounted and shares one selection; `useGdsBrowseCanvasState` controls it. Split shows as list below `md`.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

@@ -138,6 +138,10 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Focus containment | Focus is intentionally bounded inside the open surface (not trapped — it is escapable). Verify in your CI with `expectGdsFocusTrap`. | GDS + consumer (CI assertion) |
 | Reading order | Modal state changes preserve a predictable reading order; non-modal feedback does not steal focus. | GDS |
 
+Browse canvas (`GdsBrowseCanvas`):
+
+- The panes are labelled regions and the mode switcher is a labelled radio group. A hidden pane is removed with `display: none`, and focus held in it moves to the switcher.
+
 ### AdminResourceCard actions (`@sovereignsquad/gds-admin`)
 
 | Interaction | Keys / behavior | Provided by |

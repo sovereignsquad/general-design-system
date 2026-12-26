@@ -128,6 +128,8 @@ export * from './GdsDataTable.client';
 export * from './GdsResourceManager.client';
 export * from './OverlayManager.client';
 export * from './FeedbackRuntime.client';
+export * from './BrowseCanvas.client';
+export * from './useGdsViewportFill.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';

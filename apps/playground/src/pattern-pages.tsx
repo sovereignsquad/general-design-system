@@ -13,6 +13,7 @@ import {
   BOTTOM_TAB_MAX_ITEMS,
   BOTTOM_TAB_HEIGHT,
   GdsViewportFrame,
+  GdsBrowseCanvas,
   ChatThread,
   getGdsMaturitySummary,
   getGdsRecommendedMaturityCapabilities,
@@ -951,6 +952,61 @@ function OverlayAliasDemo() {
         </GdsSidePanel>
       </SectionPanel>
     </OverlayManagerProvider>
+  );
+}
+
+const DEMO_OFFICES = [
+  { id: 'hq', position: { lat: 51.5154, lng: -0.0922 }, accent: 'ocean' as const, label: 'Head office' },
+  { id: 'studio', position: { lat: 51.5033, lng: -0.1195 }, accent: 'plum' as const, label: 'Design studio' },
+];
+
+function MapPanelDemo() {
+  return (
+    <GdsStack gap="md">
+      <MapPanel
+        title="Map containment"
+        description="Shared map/iframe contract keeps embed behavior explicit."
+        loading={false}
+        renderMap={() => (
+          <GdsMap
+            label="Office locations"
+            height="240px"
+            markers={DEMO_OFFICES}
+            defaultViewport={{ center: { lat: 51.5094, lng: -0.1058 }, zoom: 13 }}
+          />
+        )}
+      />
+      <GdsViewportFrame width="expanded" label="Browse canvas filling its container">
+        <GdsBrowseCanvas
+          fill="container"
+          list={({ selectedId, onSelect }) => (
+            <GdsStack gap="sm">
+              {DEMO_OFFICES.map((office) => (
+                <SemanticButton
+                  key={office.id}
+                  action="preview"
+                  label={office.label}
+                  variant={office.id === selectedId ? 'filled' : 'default'}
+                  aria-pressed={office.id === selectedId}
+                  data-gds-browse-selected={office.id === selectedId ? '' : undefined}
+                  onClick={() => onSelect(office.id)}
+                />
+              ))}
+            </GdsStack>
+          )}
+          mapAdapter={({ selectedId, onSelect }) => (
+            <GdsMap
+              label="Office locations on the browse canvas"
+              height="100%"
+              markers={DEMO_OFFICES}
+              selectedMarkerId={selectedId ?? undefined}
+              onMarkerSelect={onSelect}
+              defaultViewport={{ center: { lat: 51.5094, lng: -0.1058 }, zoom: 13 }}
+            />
+          )}
+        />
+      </GdsViewportFrame>
+    </GdsStack>
   );
 }
 
@@ -3126,24 +3182,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     }
     case 'embed-surfaces':
     case 'map-panel':
-      return (
-        <MapPanel
-          title="Map containment"
-          description="Shared map/iframe contract keeps embed behavior explicit."
-          loading={false}
-          renderMap={() => (
-            <GdsMap
-              label="Office locations"
-              height="240px"
-              markers={[
-                { id: 'hq', position: { lat: 51.5154, lng: -0.0922 }, accent: 'ocean', label: 'Head office' },
-                { id: 'studio', position: { lat: 51.5033, lng: -0.1195 }, accent: 'plum', label: 'Design studio' },
-              ]}
-              defaultViewport={{ center: { lat: 51.5094, lng: -0.1058 }, zoom: 13 }}
-            />
-          )}
-        />
-      );
+      return <MapPanelDemo />;
     case 'buttons':
       return (
         <CtaButtonGroup
