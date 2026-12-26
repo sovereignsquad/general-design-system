@@ -8,7 +8,7 @@
       "tokenCount": 13884,
       "atmosphereTokenCount": 510,
       "semanticTokenCount": 13374,
-      "globalTokenCount": 35,
+      "globalTokenCount": 38,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
       "cssComputedType": "com.sovereignsquad.gds.cssComputed",
@@ -42,6 +42,42 @@
             "role": "chart-area-opacity-start",
             "lane": "global",
             "cssProperty": "--gds-chart-area-opacity-start"
+          }
+        }
+      },
+      "message-bubble-width-default": {
+        "$type": "com.sovereignsquad.gds.cssPercentage",
+        "$value": "80%",
+        "$description": "Theme-invariant GDS token \"message-bubble-width-default\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "message-bubble-width-default",
+            "lane": "global",
+            "cssProperty": "--gds-message-bubble-width-default"
+          }
+        }
+      },
+      "message-bubble-width-full": {
+        "$type": "com.sovereignsquad.gds.cssPercentage",
+        "$value": "100%",
+        "$description": "Theme-invariant GDS token \"message-bubble-width-full\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "message-bubble-width-full",
+            "lane": "global",
+            "cssProperty": "--gds-message-bubble-width-full"
+          }
+        }
+      },
+      "message-bubble-width-wide": {
+        "$type": "com.sovereignsquad.gds.cssPercentage",
+        "$value": "92%",
+        "$description": "Theme-invariant GDS token \"message-bubble-width-wide\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "message-bubble-width-wide",
+            "lane": "global",
+            "cssProperty": "--gds-message-bubble-width-wide"
           }
         }
       },

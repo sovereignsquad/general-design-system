@@ -116,3 +116,16 @@ describe('GdsChatComposer disabled', () => {
     expect(screen.queryByRole('option')).toBeNull();
   });
 });
+
+describe('GdsChatComposer compact (issue 1222)', () => {
+  it('uses the smaller control height when asked', () => {
+    renderWithGds(<Harness controlSize="md" />);
+    expect(screen.getByRole('button', { name: 'Send' }).style.minBlockSize).toBe('var(--gds-control-height-md)');
+    expect(field().style.minBlockSize).toBe('var(--gds-control-height-md)');
+  });
+
+  it('keeps an empty alert region that the stylesheet takes out of the flow', () => {
+    renderWithGds(<Harness />);
+    expect(screen.getByRole('alert').matches('[data-gds-chat-composer-error]:empty')).toBe(true);
+  });
+});

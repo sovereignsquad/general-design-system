@@ -1470,6 +1470,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Layout primitive (aspect-ratio media frame) — composed into registered patterns."
   },
   {
+    "name": "GdsMention",
+    "status": "registered",
+    "home": {
+      "id": "message-thread",
+      "family": "data",
+      "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsMessageThread",
     "status": "registered",
     "home": {

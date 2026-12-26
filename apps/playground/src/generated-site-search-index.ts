@@ -3290,6 +3290,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsMention",
+    "title": "GdsMention",
+    "href": "/patterns/data#entry-message-thread",
+    "group": "Components",
+    "description": "Message Thread · Search & Data Views",
+    "keywords": []
+  },
+  {
     "id": "component:GdsMessageThread",
     "title": "GdsMessageThread",
     "href": "/patterns/data#entry-message-thread",

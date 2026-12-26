@@ -178,3 +178,53 @@ describe('GdsMessageThread reading position (issue 1153)', () => {
     expect(viewport().scrollTop).toBe(600);
   });
 });
+
+describe('GdsMessageThread presentation (issue 1222)', () => {
+  const bubbles = (container: HTMLElement) => [...container.querySelectorAll<HTMLElement>('[data-gds-message-bubble]')];
+  const notice: GdsThreadMessage = { id: 's', senderId: 'x', senderName: 'X', system: true, content: 'Ada joined', createdAt: '2026-01-01T09:00:00' };
+
+  it('takes a bubble tone, a sender colour and a bubble width', async () => {
+    const { container } = renderWithGds(
+      <GdsMessageThread ariaLabel="Chat" selfId="me" bubbleWidth="full" messages={[{ ...messages[0]!, tone: 'warning', senderAccent: 'forest' }]} />,
+    );
+    const bubble = bubbles(container)[0]!;
+    expect(bubble.getAttribute('data-gds-message-bubble')).toBe('warning');
+    expect(bubble.style.background).toBe('var(--gds-badge-soft-warning)');
+    expect(bubble.style.color).toBe('var(--gds-badge-soft-warning-fg)');
+    expect(bubble.style.maxInlineSize).toBe('var(--gds-message-bubble-width-full)');
+    expect(container.querySelector('[data-gds-message] p[style]')!.getAttribute('style')).toContain('--gds-accent-forest-base');
+    await expectNoAxeViolations(container);
+  });
+
+  it('keeps the earlier width and system bubble without the new props', () => {
+    const { container } = renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={[messages[0]!, notice]} />);
+    expect(bubbles(container)[0]!.style.maxInlineSize).toBe('var(--gds-message-bubble-width-default)');
+    expect(bubbles(container)[1]!.style.padding).not.toBe('');
+    expect(screen.getByText(/^System message, .+:$/).parentElement!.querySelectorAll('p')).toHaveLength(1);
+  });
+
+  it('draws a system message as a compact line', async () => {
+    const { container } = renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" systemVariant="compact" messages={[notice]} />);
+    expect(bubbles(container)[0]!.style.padding).toBe('');
+    expect(bubbles(container)[0]!.querySelector('p')).toBeNull();
+    expect(screen.getByText(/^System message, .+:$/)).toBeTruthy();
+    await expectNoAxeViolations(container);
+  });
+
+  it('puts actions below the bubble and shows the own avatar', async () => {
+    const { container } = renderWithGds(
+      <GdsMessageThread
+        ariaLabel="Chat"
+        selfId="me"
+        actionsPlacement="below"
+        showSelfAvatar
+        messages={[{ ...messages[2]!, avatar: <span data-testid="own" />, actions: [{ id: 'copy', label: 'Copy', onSelect: () => {} }] }]}
+      />,
+    );
+    expect(screen.getByTestId('own')).toBeTruthy();
+    const trigger = screen.getByRole('button', { name: /^Actions for message from You/ });
+    expect(bubbles(container)[0]!.parentElement!.getAttribute('data-gds-message')).toBe('self');
+    expect(bubbles(container)[0]!.compareDocumentPosition(trigger) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await expectNoAxeViolations(container);
+  });
+});

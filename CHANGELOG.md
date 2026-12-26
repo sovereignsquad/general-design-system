@@ -2,6 +2,17 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Compact chat and decision layouts (#1222)
+
+- `GdsDecisionCard`: `size="compact"`, `titleOrder`, and `submitOnSelect`, where each option is a button that submits it; an option with `requiresText` opens the note first.
+- `GdsMessageThread`: per-message `tone` and `senderAccent`; `bubbleWidth`, `actionsPlacement`, `showSelfAvatar` and `systemVariant`.
+- New `GdsMention`: a highlighted `@name` from contrast-checked tokens, with a stronger form for the current user.
+- `GdsChatComposer`: `controlSize="md"`. An empty composer no longer reserves a line for the error message, and a long placeholder no longer makes the empty field taller.
+- `GdsProse` and `GdsMarkdown`: `size="sm"` is styled; new `inheritColor` for content on a tinted background.
+- Text and links in the current user's bubble take the bubble's text colour, and links there are underlined.
+
 ## 7.9.0 - 2026-12-26 — Swipe actions, unsaved-changes guard, skippable wizard steps, chips and colour swatches, sortable list (#1157, #1158, #1159, #1160, #1165)
 
 ### Swipe actions on list rows (#1158)

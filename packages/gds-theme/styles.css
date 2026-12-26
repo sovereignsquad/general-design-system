@@ -72,6 +72,10 @@ html[data-mantine-color-scheme='dark'] {
 }
 
 :root {
+  /* Widest a message bubble gets, per GdsMessageThread `bubbleWidth`. */
+  --gds-message-bubble-width-default: 80%;
+  --gds-message-bubble-width-wide: 92%;
+  --gds-message-bubble-width-full: 100%;
   --gds-vibe-primary: #7c3aed;
   --gds-vibe-accent: #06b6d4;
   --gds-vibe-glow: rgba(124, 58, 237, 0.2);
@@ -2937,6 +2941,7 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   min-inline-size: 0;
 }
 .gds-prose[data-size='lg'] { font-size: var(--gds-font-size-lg); }
+.gds-prose[data-size='sm'] { font-size: var(--gds-font-size-sm); line-height: var(--gds-line-height-sm); }
 
 :where(.gds-prose :is(h1, h2, h3, h4, h5, h6)) {
   margin-block: var(--gds-space-lg) var(--gds-space-xs);
@@ -3010,11 +3015,60 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
 :where(.gds-prose > :first-child) { margin-block-start: 0; }
 :where(.gds-prose > :last-child) { margin-block-end: 0; }
 
+/* sm: a step down for every heading and code, and tighter block spacing. */
+:where(.gds-prose[data-size='sm'] h1) { font-size: var(--gds-font-size-xl); line-height: var(--gds-line-height-sm); }
+:where(.gds-prose[data-size='sm'] h2) { font-size: var(--gds-font-size-lg); line-height: var(--gds-line-height-sm); }
+:where(.gds-prose[data-size='sm'] :is(h3, h4, h5, h6)) { font-size: var(--gds-font-size-sm); line-height: var(--gds-line-height-sm); }
+:where(.gds-prose[data-size='sm'] :is(h1, h2, h3, h4, h5, h6)) { margin-block: var(--gds-space-xs) var(--gds-space-2xs); }
+:where(.gds-prose[data-size='sm'] :is(p, ul, ol, blockquote, pre, table, figure)) { margin-block: 0 var(--gds-space-xs); }
+:where(.gds-prose[data-size='sm'] :is(code, pre)) { font-size: var(--gds-font-size-xs); }
+:where(.gds-prose[data-size='sm'] > :first-child) { margin-block-start: 0; }
+:where(.gds-prose[data-size='sm'] > :last-child) { margin-block-end: 0; }
+
+/* On a tinted background the surrounding text colour is the contrast-checked one. */
+.gds-prose[data-inherit-color],
+.gds-prose[data-inherit-color] :where(h1, h2, h3, h4, h5, h6, a, blockquote, caption, figcaption) {
+  color: inherit;
+}
+
 @media (forced-colors: active) {
   .gds-prose { color: CanvasText; }
-  .gds-prose :where(a) { color: LinkText; }
+  .gds-prose :where(a), .gds-prose[data-inherit-color] :where(a) { color: LinkText; }
 }
 /* gds:prose:end */
+
+/* Tinted message bubbles: text and links take the bubble's contrast-checked text colour. */
+:is([data-gds-message-bubble='self'], [data-gds-message-bubble='info'], [data-gds-message-bubble='success'], [data-gds-message-bubble='warning'], [data-gds-message-bubble='danger']) :where(.gds-prose, .gds-prose :is(h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption), a:not([class])) {
+  color: inherit;
+}
+/* A link in the text colour is told apart by its underline. */
+:where([data-gds-message-bubble]:not([data-gds-message-bubble='other'], [data-gds-message-bubble='system'])) a:not([class]) { text-decoration: underline; }
+
+mark[data-gds-mention] {
+  padding-inline: var(--gds-space-3xs);
+  border-radius: var(--gds-radius-sm);
+  background: var(--gds-badge-soft-info);
+  color: var(--gds-badge-soft-info-fg);
+  font-weight: var(--gds-weight-semibold);
+}
+mark[data-gds-mention='self'] {
+  background: var(--gds-badge-solid-info);
+  color: var(--gds-badge-solid-info-fg);
+}
+
+@media (forced-colors: active) {
+  [data-gds-message-bubble] a:not([class]) { color: LinkText; }
+  mark[data-gds-mention] { background: Mark; color: MarkText; }
+}
+
+/* The placeholder of the chat composer stays on one line. */
+[data-gds-chat-composer] textarea::placeholder {
+  overflow: hidden;
+  white-space: nowrap;
+}
+[data-gds-chat-composer-error]:empty {
+  position: absolute;
+}
 
 /* Compact screens: nesting must not compound inline insets. A container directly inside a
    container adds no padding, and a SectionPanel inside a SectionPanel flattens into its

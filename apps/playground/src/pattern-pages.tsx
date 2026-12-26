@@ -50,6 +50,7 @@ import {
   GdsTreeView,
   GdsBulkActionBar,
   GdsThreadList,
+  GdsMention,
   GdsMessageThread,
   GdsAnalyticsTemplate,
   GdsAssetManagerTemplate,
@@ -892,7 +893,7 @@ function RowActionMenuDemo() {
 
 const THREAD_HISTORY = [
   { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
-  { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
+  { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: <><GdsMention self>@you</GdsMention> Can you check the dark preview?</>, createdAt: '2026-11-13T09:13:00' },
   { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
   { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
 ];
@@ -908,6 +909,7 @@ function MessageThreadDemo() {
       ariaLabel="Release planning"
       selfId="you"
       height={420}
+      actionsPlacement="beside"
       hasOlder={!older}
       onLoadOlder={() => setOlder(true)}
       reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
@@ -926,6 +928,25 @@ function MessageThreadDemo() {
           </GdsStack>
         ), createdAt: '2026-11-14T08:10:00' },
         ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
+      ]}
+    />
+  );
+}
+
+function CompactMessageThreadDemo() {
+  const [pinned, setPinned] = useState(false);
+  return (
+    <GdsMessageThread
+      ariaLabel="Conversation with the design lead"
+      selfId="you"
+      bubbleWidth="wide"
+      actionsPlacement="below"
+      showSelfAvatar
+      systemVariant="compact"
+      messages={[
+        { ...THREAD_HISTORY[2], actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(true) }] },
+        { ...THREAD_HISTORY[3], tone: 'success', senderAccent: 'forest' },
+        ...(pinned ? [{ id: 'm7', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
       ]}
     />
   );
@@ -4134,6 +4155,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <GdsStack gap="sm">
           <MessageThreadDemo />
           <ChatComposerDemo />
+          <CompactMessageThreadDemo />
         </GdsStack>
       );
     case 'stats-strip':

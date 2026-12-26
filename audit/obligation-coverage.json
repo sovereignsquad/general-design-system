@@ -1,15 +1,15 @@
 {
-  "evaluated": 1473,
-  "gapCount": 336,
-  "excludedCount": 91,
+  "evaluated": 1493,
+  "gapCount": 334,
+  "excludedCount": 92,
   "byKind": {
     "prop": {
-      "evaluated": 1340,
+      "evaluated": 1349,
       "gaps": 299
     },
     "variant": {
-      "evaluated": 123,
-      "gaps": 37
+      "evaluated": 134,
+      "gaps": 35
     },
     "accent": {
       "evaluated": 10,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 336,
+  "budget": 334,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -1892,20 +1892,6 @@
         {
           "obligation": "jsdoc",
           "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "GdsMapProps.listPlacement=below",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/GdsMap.client.tsx",
-        "line": 44
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'below' is rendered by no playground demo"
         }
       ]
     },
@@ -4412,20 +4398,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'photo' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "GdsSafeStyleProps.aspectRatio=wide",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/SafeStyles.tsx",
-        "line": 21
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'wide' is rendered by no playground demo"
         }
       ]
     },

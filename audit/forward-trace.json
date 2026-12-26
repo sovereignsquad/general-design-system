@@ -1,12 +1,12 @@
 {
-  "tokenUniverse": 498,
+  "tokenUniverse": 501,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2490,
+  "cellsEvaluated": 2505,
   "obligationsSatisfied": {
-    "listed": 495,
-    "demoed": 366,
+    "listed": 498,
+    "demoed": 369,
     "explained": 219,
-    "variationsShown": 488,
+    "variationsShown": 491,
     "useCase": 115
   },
   "confidence": {
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 110,
-  "tokensWithGaps": 388,
+  "tokensWithGaps": 391,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -2059,6 +2059,54 @@
     {
       "token": "--gds-safe-area-inset-left",
       "role": "safe-area-inset-left",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-message-bubble-width-default",
+      "role": "message-bubble-width-default",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-message-bubble-width-wide",
+      "role": "message-bubble-width-wide",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "explained",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-message-bubble-width-full",
+      "role": "message-bubble-width-full",
       "declaredIn": [
         "styles.css"
       ],
