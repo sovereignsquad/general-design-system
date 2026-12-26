@@ -2416,6 +2416,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "يربط الجدول كل حالة استخدام بجمهورها، والمخاطر، والحزم الموصى بها، والفحوصات التي يجب على مالك المنتج تأكيدها قبل الموافقة على العمل.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "يأخذ النص الحجم المختار، ويُسمح بالتكبير/التصغير ويتم تذكر الاختيار.",
   "The theme sets a value that the component does not use. The row shows both values.": "يقوم السمة بتعيين قيمة لا يستخدمها المكون. يعرض الصف كلتا القيمتين.",
+  "The third row shows two ring colours and artwork around an avatar.": "يعرض الصف الثالث لونين للحلقة وعملًا فنيًا حول الصورة الرمزية.",
   "The whole app is on GitHub": "التطبيق كاملًا على GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "مستكشف السمات وأقسام المستندات والإشعارات المحلية وشبكات الإثبات التي يستخدمها الموقع الرسمي.",
   "Theme Toggle": "تبديل الموضوع",

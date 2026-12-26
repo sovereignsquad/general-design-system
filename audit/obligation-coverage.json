@@ -1,14 +1,14 @@
 {
-  "evaluated": 1418,
+  "evaluated": 1413,
   "gapCount": 337,
   "excludedCount": 89,
   "byKind": {
     "prop": {
-      "evaluated": 1286,
+      "evaluated": 1283,
       "gaps": 299
     },
     "variant": {
-      "evaluated": 122,
+      "evaluated": 120,
       "gaps": 38
     },
     "accent": {

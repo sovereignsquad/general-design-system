@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Avatar ring, frame and initials contrast (#1201)
+
+- `GdsGeneratedAvatar` takes `ringTone` (brand, state or category token) and `frame` (decorative artwork over the avatar).
+- The initials mark is darker: both palette colours are mixed with black and the initials are white, so they meet 4.5:1 on every palette.
+
 ### Multi-line button labels (#864)
 
 - `SemanticButton` takes `wrap`; a plain `Button` takes the `data-gds-button-wrap` attribute. The label wraps and the button grows, never below its size or the medium control step (needs `@sovereignsquad/gds-theme/styles.css`).
