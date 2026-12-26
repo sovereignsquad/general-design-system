@@ -20,9 +20,11 @@ export interface GdsContextSwitcherItem {
 
 /** Props for {@link GdsContextSwitcher}. */
 export interface GdsContextSwitcherProps {
+  /** The contexts, in display order. */
   items: readonly GdsContextSwitcherItem[];
   /** `id` of the current context. */
   value: string;
+  /** Called with the `id` of the chosen context. */
   onChange: (id: string) => void;
   /**
    * `rail` lists the contexts in place and is hidden below `breakpoint`; `button` shows the
@@ -127,12 +129,12 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
             {unreadElsewhere ? <Box component="span" data-gds-context-unread="" aria-hidden /> : null}
           </>
         )}
+        aria-label={current ? `${label}: ${current.label}` : label}
         aria-haspopup="dialog"
         aria-expanded={opened}
         aria-describedby={unreadElsewhere ? unreadNoteId : undefined}
         onClick={() => setOpened(true)}
       >
-        <VisuallyHidden>{`${label}: `}</VisuallyHidden>
         {current?.label}
       </Button>
       {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
