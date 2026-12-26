@@ -148,7 +148,13 @@ function useReadingPosition(enabled: boolean, restoreKey?: string) {
     return () => observer.disconnect();
   }, [enabled]);
 
-  return { viewportRef, contentRef, atEnd, remember, toEnd };
+  /** Stops following, so content that grows under the reader does not move them. */
+  const unpin = () => {
+    const viewport = viewportRef.current;
+    if (viewport) position.current = { atEnd: false, anchor: readAnchor(viewport) };
+  };
+
+  return { viewportRef, contentRef, atEnd, remember, toEnd, unpin };
 }
 
 const accentFor = (senderId: string) => {
@@ -166,14 +172,22 @@ const senderColours = (senderId: string) => {
   };
 };
 
-function CollapsibleContent({ children, more, less }: { children: ReactNode; more: string; less: string }) {
+function CollapsibleContent({ children, more, less, onExpand }: { children: ReactNode; more: string; less: string; onExpand: () => void }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  // Content shorter than the clip needs no button. Without layout the height reads 0.
+  const [clipped, setClipped] = useState(true);
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!open && content) setClipped(content.clientHeight === 0 || content.scrollHeight > content.clientHeight);
+  }, [open, children]);
   const returnTo = useRef<number | null>(null);
   const viewport = () => rootRef.current?.closest<HTMLElement>('[data-gds-message-viewport]') ?? document.scrollingElement;
   const toggle = () => {
     if (!open) returnTo.current = viewport()?.scrollTop ?? null;
+    onExpand();
     setOpen(!open);
   };
   useLayoutEffect(() => {
@@ -186,6 +200,7 @@ function CollapsibleContent({ children, more, less }: { children: ReactNode; mor
   return (
     <Box ref={rootRef}>
       <Box
+        ref={contentRef}
         id={id}
         // Focus reaching clipped content shows it.
         onFocus={() => setOpen(true)}
@@ -193,9 +208,11 @@ function CollapsibleContent({ children, more, less }: { children: ReactNode; mor
       >
         {children}
       </Box>
-      <Button variant="subtle" color="inherit" mih="var(--gds-control-height-md)" px={0} aria-expanded={open} aria-controls={id} onClick={toggle}>
-        {open ? less : more}
-      </Button>
+      {clipped ? (
+        <Button variant="subtle" color="inherit" mih="var(--gds-control-height-md)" px={0} aria-expanded={open} aria-controls={id} onClick={toggle}>
+          {open ? less : more}
+        </Button>
+      ) : null}
     </Box>
   );
 }
@@ -215,7 +232,7 @@ export function GdsMessageThread({
   const { t, locale } = useGdsTranslation();
   const youLabel = t('gds.messageThread.you', 'You');
   const scrolls = height !== undefined;
-  const { viewportRef, contentRef, atEnd, remember, toEnd } = useReadingPosition(scrolls, restoreKey);
+  const { viewportRef, contentRef, atEnd, remember, toEnd, unpin } = useReadingPosition(scrolls, restoreKey);
 
   const rows: ReactNode[] = [];
   let previousDay = '';
@@ -267,7 +284,7 @@ export function GdsMessageThread({
       >
         <VisuallyHidden>{`${sender}, ${time}: `}</VisuallyHidden>
         {message.collapsible ? (
-          <CollapsibleContent more={t('gds.messageThread.showMore', 'Show more')} less={t('gds.messageThread.showLess', 'Show less')}>
+          <CollapsibleContent onExpand={unpin} more={t('gds.messageThread.showMore', 'Show more')} less={t('gds.messageThread.showLess', 'Show less')}>
             {message.content}
           </CollapsibleContent>
         ) : <Box>{message.content}</Box>}

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "fdadbaf25fc6f1cbf58c89de041c218099288312",
+  "commit": "8b2b9be2d2f8dc618c99872ee0314a5390358d29",
   "counts": {
     "token-published": 575,
     "token-declared": 489,
@@ -12779,7 +12779,7 @@
       "name": "--gds-message-self-bg",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.tsx",
-        "line": 205
+        "line": 222
       }
     },
     {
@@ -12788,7 +12788,7 @@
       "name": "--gds-message-other-bg",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.tsx",
-        "line": 206
+        "line": 223
       }
     },
     {

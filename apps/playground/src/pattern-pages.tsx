@@ -890,6 +890,8 @@ const THREAD_HISTORY = [
   { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
 ];
 
+const REPORT_ROUTES = ['/foundations', '/patterns/actions', '/patterns/data', '/patterns/feedback', '/patterns/operations', '/themes'];
+
 function MessageThreadDemo() {
   const [older, setOlder] = useState(false);
   const [liked, setLiked] = useState(false);
@@ -910,7 +912,12 @@ function MessageThreadDemo() {
           actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
           reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
         })),
-        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: 'Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.', createdAt: '2026-11-14T08:10:00' },
+        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
+          <GdsStack gap="xs">
+            <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
+            {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
+          </GdsStack>
+        ), createdAt: '2026-11-14T08:10:00' },
         ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
       ]}
     />

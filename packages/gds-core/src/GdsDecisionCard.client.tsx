@@ -113,7 +113,7 @@ export function GdsDecisionCard({
       <Stack gap="stack-gap-tight">
         <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="nowrap">
           <GdsTitle order={order} id={titleId}>{question}</GdsTitle>
-          <StatusBadge status={status.tone}>{status.label}</StatusBadge>
+          <StatusBadge status={status.tone} style={{ flexShrink: 0 }}>{status.label}</StatusBadge>
         </Group>
         {reasoning ? <Box>{reasoning}</Box> : null}
         {open ? (
