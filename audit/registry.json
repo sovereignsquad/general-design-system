@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "6e21a4c59ead99a105b15e6cbbcd02b9a6ea55ad",
+  "commit": "ad58fe62fb56d998db4f1582c7019f2bee2eac6e",
   "counts": {
     "token-published": 578,
     "token-declared": 495,
@@ -13748,7 +13748,7 @@
       "name": "--gds-layout-bottom-bar-height",
       "source": {
         "file": "packages/gds-core/src/shell-navigation-a11y.test.tsx",
-        "line": 73
+        "line": 75
       }
     },
     {
