@@ -221,9 +221,8 @@ export function DiscoveryShell({
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
-  const footerHeight = gdsShellFooterHeight(
-    scaled(bottomBar ? 'var(--gds-layout-bottom-bar-height, 64px)' : 'var(--gds-layout-footer-height, 68px)'),
-  );
+  const bottomBarHeight = scaled('var(--gds-layout-bottom-bar-height, 64px)');
+  const footerHeight = gdsShellFooterHeight(bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)'));
 
   // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
   useEffect(() => {
