@@ -164,6 +164,7 @@ export * from './GdsSortableList.client';
 export * from './GdsChoiceControls';
 export * from './GdsUnsavedChanges.client';
 export * from './GdsSwipeActions.client';
+export * from './useGdsBreakpoint.client';
 export * from './GdsNotificationBell';
 export * from './Telemetry.client';
 export * from './SurfacePresentation';

@@ -289,6 +289,11 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         withBorder: true,
       },
     },
+    Fieldset: {
+      defaultProps: {
+        radius: 'var(--gds-radius-panel)',
+      },
+    },
     Alert: {
       classNames: { root: 'gds-alert' },
     },

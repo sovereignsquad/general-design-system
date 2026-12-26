@@ -176,6 +176,12 @@ If a deprecation is introduced too early:
   - the `athlete-gold-reference` owned-contrast role.
 - `riskLevel`: medium, because of the CSS selectors.
 
+## Passthrough additions
+
+### `Fieldset` joins the sanctioned Mantine passthroughs (unreleased, #1202)
+
+`Fieldset` and `FieldsetProps` are exported by every `gds-core` entry. Replace a `Fieldset` import from `@mantine/core` with the GDS one and remove its `gds-adoption.json` exception.
+
 ## Registry deprecations
 
 Beyond code contracts, a distribution channel can be deprecated.
