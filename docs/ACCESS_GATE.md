@@ -1,7 +1,7 @@
 # Access Gate and Paywall Runtime
 
 Status: Active SSOT
-Version: 7.8.0
+Version: 7.9.0
 Last updated: 2026-08-24
 Package lane: `@sovereignsquad/gds-core`
 

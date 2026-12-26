@@ -42,6 +42,11 @@ export const REGISTERED_NUMERIC_CLAIMS = {
 };
 
 export const REGISTERED_CLAIMS = {
+  'A list row shows its actions on a sideways swipe on a touch screen. The same actions are in a menu button that is always visible.': {
+    evidence: 'test',
+    ref: 'packages/gds-core/src/swipe-actions.test.tsx ("offers the actions from the visible menu button, by keyboard"; "opens on a swipe toward the start and closes on the way back, without running anything")',
+    note: 'The menu button is exercised without any swipe.',
+  },
   'On a touch screen, pull the list down from its top, or pull its header. The refresh button does the same with a keyboard or a mouse. A scrolled list, a sideways swipe and the search field never start a refresh.': {
     evidence: 'test',
     ref: 'packages/gds-core/src/pull-to-refresh.test.tsx ("does not start from a scrolled list"; "ignores a sideways swipe"; "does not start from a text field"; "is reachable and operable by keyboard")',

@@ -1,7 +1,7 @@
 import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { useHref, useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
 import { patternGuidance } from './pattern-guidance';
@@ -196,6 +196,13 @@ import {
   GdsDecisionCard,
   GdsAccessibilityModeSwitch,
   GdsPullToRefresh,
+  GdsChipMultiSelect,
+  GdsColorSwatchGroup,
+  GdsUnsavedChangesDialog,
+  useGdsUnsavedChangesGuard,
+  createGdsLinkNavigationAdapter,
+  GdsSwipeActions,
+  GdsSortableList,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -2680,6 +2687,118 @@ function SearchableSelectDemo() {
   );
 }
 
+function SortableListDemo() {
+  const [items, setItems] = useState([
+    { id: 'welcome', label: 'Welcome and introductions' },
+    { id: 'tour', label: 'Tour of the workshop' },
+    { id: 'safety', label: 'Safety briefing' },
+    { id: 'build', label: 'First practical exercise' },
+    { id: 'wrap', label: 'Questions and wrap-up' },
+  ]);
+  const [lastMove, setLastMove] = useState('');
+
+  return (
+    <SectionPanel
+      title="Sortable List"
+      description="Drag a row by its handle, press Move up or Move down, or focus a handle and press Space, the arrow keys, then Space again."
+    >
+      <GdsStack gap="sm">
+        <GdsSortableList
+          label="Workshop agenda"
+          items={items}
+          onMove={({ previousId, nextId, order }) => {
+            setLastMove(`after ${previousId ?? '—'}, before ${nextId ?? '—'}`);
+            setItems((current) => order.map((id) => current.find((item) => item.id === id)!));
+          }}
+        />
+        <MetadataText>Latest change: {lastMove || '—'}</MetadataText>
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
+function MultiChoiceControlsDemo() {
+  const [days, setDays] = useState<string[]>(['mon']);
+  const [colour, setColour] = useState<string | null>('ocean');
+  const [status, setStatus] = useState('planned');
+
+  return (
+    <SectionPanel title="Multiple Choice and Colour Choice" description="Choose any number of days, one label colour and one status.">
+      <GdsStack gap="md">
+        <GdsChipMultiSelect
+          label="Meeting days"
+          value={days}
+          onChange={setDays}
+          options={[{ value: 'mon', label: 'Monday' }, { value: 'wed', label: 'Wednesday' }, { value: 'fri', label: 'Friday' }]}
+        />
+        <GdsColorSwatchGroup
+          label="Label colour"
+          value={colour}
+          onChange={setColour}
+          options={[
+            { value: 'ocean', label: 'Ocean blue', color: 'var(--gds-accent-ocean-base)' },
+            { value: 'forest', label: 'Forest green', color: 'var(--gds-accent-forest-base)' },
+            { value: 'terracotta', label: 'Terracotta', color: 'var(--gds-accent-terracotta-base)' },
+          ]}
+        />
+        <GdsSegmentedControl
+          ariaLabel="Project status"
+          value={status}
+          onChange={setStatus}
+          options={[{ value: 'planned', label: 'Planned' }, { value: 'active', label: 'Active' }, { value: 'done', label: 'Done' }]}
+        />
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
+function UnsavedChangesDemo() {
+  const [saved, setSaved] = useState('Open day');
+  const [name, setName] = useState('Open day');
+  const navigate = useNavigate();
+  const base = useHref('/');
+  // The link path includes the site's base path, which the router adds itself.
+  const adapter = useMemo(
+    () => createGdsLinkNavigationAdapter((href) => navigate(href.startsWith(base) ? `/${href.slice(base.length)}` : href)),
+    [navigate, base],
+  );
+  const guard = useGdsUnsavedChangesGuard({ when: name !== saved, adapter });
+
+  return (
+    <SectionPanel title="Unsaved Changes Warning" description="Change the name, then follow the link or reload the page.">
+      <GdsStack gap="sm">
+        <TextInput label="Event name" value={name} onChange={(event) => setName(event.currentTarget.value)} />
+        <GdsInline gap="sm">
+          <Button onClick={() => setSaved(name)} disabled={name === saved}>Save</Button>
+          <GdsInlineLink href={base}>Back to the overview</GdsInlineLink>
+        </GdsInline>
+      </GdsStack>
+      <GdsUnsavedChangesDialog guard={guard} />
+    </SectionPanel>
+  );
+}
+
+function SwipeActionsDemo() {
+  const [items, setItems] = useState(['Weekly summary', 'Room booking', 'Supply order']);
+
+  return (
+    <SectionPanel title="Swipe Actions on List Rows" description="On a touch screen, swipe a row sideways. With a keyboard or a mouse, use its menu button.">
+      <GdsStack gap="sm">
+        {items.map((item) => (
+          <GdsSwipeActions
+            key={item}
+            label={item}
+            actions={[{ id: 'archive', label: 'Archive', onSelect: () => setItems((current) => current.filter((entry) => entry !== item)) }]}
+          >
+            <BodyText>{item}</BodyText>
+          </GdsSwipeActions>
+        ))}
+        {items.length === 0 ? <MetadataText>Everything is archived.</MetadataText> : null}
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4292,6 +4411,14 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SearchableSelectDemo />;
     case 'conversation-surface':
       return <ConversationSurfaceDemo />;
+    case 'sortable-list':
+      return <SortableListDemo />;
+    case 'multi-choice-controls':
+      return <MultiChoiceControlsDemo />;
+    case 'unsaved-changes':
+      return <UnsavedChangesDemo />;
+    case 'swipe-actions':
+      return <SwipeActionsDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

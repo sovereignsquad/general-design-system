@@ -54,6 +54,7 @@ const fixtures: Record<string, ReactElement> = {
   AdminResourceManager: <admin.AdminResourceManager records={[]} title="Title" />,
   KanbanColumn: <core.KanbanColumn column={{ id: 'c', title: 'Column', items: [] }} columns={[]} />,
   MissingDataPrompt: <core.MissingDataPrompt />,
+  GdsUnsavedChangesDialog: <core.GdsUnsavedChangesDialog guard={{ pending: true, request: noop, stay: noop, leave: noop }} />,
   ConfirmDialog: <core.ConfirmDialog opened onClose={noop} onConfirm={noop} title="Title">{body}</core.ConfirmDialog>,
   DocsPageShell: <core.DocsPageShell title="Title">{body}</core.DocsPageShell>,
   EditorialCard: <core.EditorialCard {...card} />,

@@ -1013,9 +1013,24 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsChipMultiSelect",
+    "status": "registered",
+    "home": {
+      "id": "multi-choice-controls",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsCluster",
     "status": "exempt",
     "reason": "Layout primitive (wrapping cluster) — composed into registered patterns."
+  },
+  {
+    "name": "GdsColorSwatchGroup",
+    "status": "exempt",
+    "reason": "Colour half of the multi-choice controls entry, registered under GdsChipMultiSelect and shown in its demo."
   },
   {
     "name": "GdsColorSystemReference",
@@ -1835,6 +1850,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsSortableList",
+    "status": "registered",
+    "home": {
+      "id": "sortable-list",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSparkline",
     "status": "registered",
     "home": {
@@ -1876,6 +1901,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "metric-cards",
       "family": "operations",
       "section": "Dashboard & Panel Surfaces"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsSwipeActions",
+    "status": "registered",
+    "home": {
+      "id": "swipe-actions",
+      "family": "components",
+      "section": "Controls & Inputs"
     },
     "alsoAppearsIn": []
   },
@@ -1981,6 +2016,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "typography",
       "family": "foundations",
       "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsUnsavedChangesDialog",
+    "status": "registered",
+    "home": {
+      "id": "unsaved-changes",
+      "family": "feedback",
+      "section": "Overlays & Feedback"
     },
     "alsoAppearsIn": []
   },
