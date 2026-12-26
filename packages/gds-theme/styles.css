@@ -2472,11 +2472,12 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
   min-width: max-content !important;
 }
 /* gds:accessibility-mode-spacing:start */
-/* At phone width the wide spacing steps fall back to small ones, so the content keeps the screen.
+/* At phone width the wide spacing steps fall back to a small one, so the content keeps the screen.
+   None goes below --gds-space-xs: md is the page gutter.
    !important outranks the theme variables the provider sets inline. */
 @media (max-width: 48em) {
   html:root[data-gds-accessibility-mode='on'] {
-    --gds-space-md: var(--gds-space-2xs) !important;
+    --gds-space-md: var(--gds-space-xs) !important;
     --gds-space-lg: var(--gds-space-xs) !important;
     --gds-space-xl: var(--gds-space-xs) !important;
     --gds-space-2xl: var(--gds-space-xs) !important;

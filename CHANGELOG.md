@@ -4,6 +4,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+- Accessibility mode at phone width keeps a page gutter: `--gds-space-md` falls back to `--gds-space-xs`, no longer `--gds-space-2xs`.
+
 ### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
 
 - Messages take `actions`, `reactions`, `system`, `avatar` and `collapsible`; the thread takes `reactionOptions` and `onReactionToggle`.
