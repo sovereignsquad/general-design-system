@@ -519,4 +519,5 @@ export const ru = {
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
+  'gds.skeleton.label': "Загрузка",
 };

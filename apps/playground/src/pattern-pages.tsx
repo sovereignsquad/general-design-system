@@ -190,6 +190,7 @@ import {
   GdsMapPinBadge,
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
+  GdsSkeleton,
   GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -3253,7 +3254,13 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </ListingProvider>
       );
     case 'state-blocks':
-      return <MissingDataPromptDemo />;
+      return (
+        <GdsStack gap="sm">
+          <MissingDataPromptDemo />
+          <GdsSkeleton count={2} />
+          <GdsSkeleton shape="card" count={2} columns={2} />
+        </GdsStack>
+      );
     case 'surface-presentation':
       return (
         <GdsStack gap="sm">

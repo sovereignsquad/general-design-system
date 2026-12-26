@@ -519,4 +519,5 @@ export const ja = {
   'gds.pullToRefresh.refreshing': "更新中…",
   'gds.pullToRefresh.refreshed': "コンテンツが更新されました",
   'gds.pullToRefresh.failed': "更新できませんでした",
+  'gds.skeleton.label': "読み込み中",
 };

@@ -1750,6 +1750,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsSkeleton",
+    "status": "registered",
+    "home": {
+      "id": "state-blocks",
+      "family": "feedback",
+      "section": "State & Recovery Components"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsSlider",
     "status": "registered",
     "home": {

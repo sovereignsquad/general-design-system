@@ -519,4 +519,5 @@ export const zh = {
   'gds.pullToRefresh.refreshing': "正在刷新…",
   'gds.pullToRefresh.refreshed': "内容已刷新",
   'gds.pullToRefresh.failed': "无法刷新",
+  'gds.skeleton.label': "加载中",
 };

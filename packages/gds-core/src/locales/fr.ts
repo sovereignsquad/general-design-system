@@ -519,4 +519,5 @@ export const fr = {
   'gds.pullToRefresh.refreshing': "Actualisation…",
   'gds.pullToRefresh.refreshed': "Contenu actualisé",
   'gds.pullToRefresh.failed': "Impossible d'actualiser",
+  'gds.skeleton.label': "Chargement",
 };

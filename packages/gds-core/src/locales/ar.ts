@@ -519,4 +519,5 @@ export const ar = {
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",
+  'gds.skeleton.label': "جارٍ التحميل",
 };

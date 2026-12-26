@@ -3525,6 +3525,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsSkeleton",
+    "title": "GdsSkeleton",
+    "href": "/patterns/feedback#entry-state-blocks",
+    "group": "Components",
+    "description": "State Blocks · State & Recovery Components",
+    "keywords": []
+  },
+  {
     "id": "component:GdsSlider",
     "title": "GdsSlider",
     "href": "/patterns/operations#entry-forms",

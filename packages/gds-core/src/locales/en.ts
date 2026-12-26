@@ -519,4 +519,5 @@ export const en = {
   'gds.pullToRefresh.refreshing': "Refreshing…",
   'gds.pullToRefresh.refreshed': "Content refreshed",
   'gds.pullToRefresh.failed': "Could not refresh",
+  'gds.skeleton.label': "Loading",
 };

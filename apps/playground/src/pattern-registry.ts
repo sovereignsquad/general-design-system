@@ -332,9 +332,9 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'feedback',
     section: 'State & Recovery Components',
-    summary: 'Loading, empty, error, permission, disabled, and success states now include shared presentation modes for centered/fill bounded surfaces.',
+    summary: 'Loading, empty, error, permission, disabled, and success states now include shared presentation modes for centered/fill bounded surfaces. List and card skeletons hold the place of content while it loads.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'StateBlock / AsyncSurface / MissingDataPrompt',
+    sourceComponent: 'StateBlock / AsyncSurface / MissingDataPrompt / GdsSkeleton',
   },
   {
     id: 'surface-presentation',

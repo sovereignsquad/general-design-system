@@ -519,4 +519,5 @@ export const he = {
   'gds.pullToRefresh.refreshing': "מרענן…",
   'gds.pullToRefresh.refreshed': "תוכן רענן",
   'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
+  'gds.skeleton.label': "טוען",
 };

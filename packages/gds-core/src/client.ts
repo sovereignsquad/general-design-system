@@ -72,6 +72,7 @@ export * from './DetailFactsTable';
 export { GDS_DETAIL_FACT_IDS, GDS_DETAIL_FACTS_LABEL_COLUMN_PX } from './DetailFactsTable.shared';
 export * from './ProviderCTA';
 export * from './StateBlock';
+export * from './GdsSkeleton';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './DataToolbar';
