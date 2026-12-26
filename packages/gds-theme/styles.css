@@ -643,6 +643,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-state-warning: light-dark(rgb(166, 77, 66), #e0a23c);
   --gds-state-danger: light-dark(#b3261e, #f2786f);
   --gds-state-info: light-dark(#64748b, rgb(154, 164, 179));
+  --gds-state-success-text: light-dark(rgb(54, 118, 116), rgb(132, 191, 157));
+  --gds-state-warning-text: light-dark(rgb(166, 77, 66), #e0a23c);
   --gds-bg-sidebar: light-dark(rgb(254, 254, 254), rgb(15, 23, 42));
   --gds-nav-active-bg: light-dark(rgb(219, 239, 243), rgb(22, 48, 67));
   --gds-nav-active-fg: light-dark(#111827, #f8fafc);

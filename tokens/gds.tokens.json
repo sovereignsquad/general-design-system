@@ -5,9 +5,9 @@
       "generator": "scripts/generate-dtcg-tokens.mjs",
       "source": "createGdsTokenGraph() from @sovereignsquad/gds-theme",
       "themeCount": 30,
-      "tokenCount": 13884,
+      "tokenCount": 14004,
       "atmosphereTokenCount": 510,
-      "semanticTokenCount": 13374,
+      "semanticTokenCount": 13494,
       "globalTokenCount": 34,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
@@ -6687,6 +6687,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "default semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -6694,6 +6709,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "default semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -6717,6 +6747,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(54, 118, 116)",
+          "$description": "default semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(54, 118, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(166, 77, 66)",
@@ -6724,6 +6769,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(166, 77, 66)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(166, 77, 66)",
+          "$description": "default semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(166, 77, 66)",
@@ -13606,6 +13666,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "high-contrast semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#3a3a3a",
@@ -13613,6 +13688,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#3a3a3a",
+                "dark": "rgb(126, 126, 126)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#3a3a3a",
+          "$description": "high-contrast semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#3a3a3a",
@@ -13636,6 +13726,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(26, 119, 93)",
+          "$description": "high-contrast semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(26, 119, 93)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(138, 78, 43)",
@@ -13643,6 +13748,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(138, 78, 43)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(138, 78, 43)",
+          "$description": "high-contrast semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(138, 78, 43)",
@@ -20525,6 +20645,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "colorblind-safe semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#475569",
@@ -20532,6 +20667,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#475569",
+                "dark": "rgb(134, 143, 157)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#475569",
+          "$description": "colorblind-safe semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#475569",
@@ -20555,6 +20705,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(23, 132, 102)",
+          "$description": "colorblind-safe semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(23, 132, 102)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(135, 91, 51)",
@@ -20562,6 +20727,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(135, 91, 51)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(135, 91, 51)",
+          "$description": "colorblind-safe semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(135, 91, 51)",
@@ -27459,6 +27639,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "dark-public semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -27466,6 +27661,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(138, 149, 164)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "dark-public semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -27489,6 +27699,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(58, 127, 119)",
+          "$description": "dark-public semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(58, 127, 119)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(170, 85, 68)",
@@ -27496,6 +27721,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(170, 85, 68)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(170, 85, 68)",
+          "$description": "dark-public semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(170, 85, 68)",
@@ -34378,6 +34618,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "flat-surface semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -34385,6 +34640,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "flat-surface semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -34408,6 +34678,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(33, 128, 116)",
+          "$description": "flat-surface semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(33, 128, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(144, 87, 66)",
@@ -34415,6 +34700,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(144, 87, 66)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(144, 87, 66)",
+          "$description": "flat-surface semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(144, 87, 66)",
@@ -41282,6 +41582,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "editorial semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "rgb(243, 134, 125)"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -41289,6 +41604,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(150, 160, 173)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "editorial semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -41312,6 +41642,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(62, 117, 62)",
+          "$description": "editorial semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(62, 117, 62)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(174, 75, 11)",
@@ -41319,6 +41664,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(174, 75, 11)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(174, 75, 11)",
+          "$description": "editorial semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(174, 75, 11)",
@@ -48186,6 +48546,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "brand semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -48193,6 +48568,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "brand semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -48216,6 +48606,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(54, 118, 116)",
+          "$description": "brand semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(54, 118, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(166, 77, 66)",
@@ -48223,6 +48628,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(166, 77, 66)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(166, 77, 66)",
+          "$description": "brand semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(166, 77, 66)",
@@ -55090,6 +55510,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "partner-discovery semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#333333",
@@ -55097,6 +55532,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#333333",
+                "dark": "rgb(157, 157, 157)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#333333",
+          "$description": "partner-discovery semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#333333",
@@ -55120,6 +55570,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(25, 121, 72)",
+          "$description": "partner-discovery semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(25, 121, 72)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(137, 80, 22)",
@@ -55127,6 +55592,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(137, 80, 22)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(137, 80, 22)",
+          "$description": "partner-discovery semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(137, 80, 22)",
@@ -57511,14 +57991,14 @@
         },
         "badge-soft-warning": {
           "$type": "color",
-          "$value": "rgb(246, 236, 221)",
+          "$value": "rgb(241, 232, 219)",
           "$description": "harbor semantic role \"badge-soft-warning\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "badge-soft-warning",
               "lane": "semantic",
               "scheme": {
-                "light": "rgb(246, 236, 221)",
+                "light": "rgb(241, 232, 219)",
                 "dark": "rgb(66, 60, 48)"
               }
             }
@@ -57661,14 +58141,14 @@
         },
         "badge-solid-warning": {
           "$type": "color",
-          "$value": "#c78a2c",
+          "$value": "#a66f1b",
           "$description": "harbor semantic role \"badge-solid-warning\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "badge-solid-warning",
               "lane": "semantic",
               "scheme": {
-                "light": "#c78a2c",
+                "light": "#a66f1b",
                 "dark": "#e0a23c"
               }
             }
@@ -61994,6 +62474,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "harbor semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#1d6fa5",
@@ -62001,6 +62496,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#1d6fa5",
+                "dark": "#6fb6e8"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#1d6fa5",
+          "$description": "harbor semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#1d6fa5",
@@ -62024,16 +62534,46 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(71, 124, 82)",
+          "$description": "harbor semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(71, 124, 82)",
+                "dark": "#8fc2a0"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
-          "$value": "#c78a2c",
+          "$value": "#a66f1b",
           "$description": "harbor semantic role \"state-warning\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
               "lane": "semantic",
               "scheme": {
-                "light": "#c78a2c",
+                "light": "#a66f1b",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(149, 100, 24)",
+          "$description": "harbor semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(149, 100, 24)",
                 "dark": "#e0a23c"
               }
             }
@@ -68898,6 +69438,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "ochre semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#414b57",
@@ -68905,6 +69460,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#414b57",
+                "dark": "#aab1ba"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#414b57",
+          "$description": "ochre semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#414b57",
@@ -68928,6 +69498,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "#3f6f2a",
+          "$description": "ochre semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#3f6f2a",
+                "dark": "#8fc271"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "#8a5a00",
@@ -68935,6 +69520,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#8a5a00",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "#8a5a00",
+          "$description": "ochre semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#8a5a00",
@@ -75802,6 +76402,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "meadow semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#3f5148",
@@ -75809,6 +76424,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#3f5148",
+                "dark": "rgb(153, 162, 158)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#3f5148",
+          "$description": "meadow semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#3f5148",
@@ -75832,6 +76462,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(23, 128, 68)",
+          "$description": "meadow semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(23, 128, 68)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(138, 101, 25)",
@@ -75839,6 +76484,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(138, 101, 25)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(138, 101, 25)",
+          "$description": "meadow semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(138, 101, 25)",
@@ -82751,6 +83411,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "linen semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#434c59",
@@ -82758,6 +83433,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#434c59",
+                "dark": "rgb(155, 161, 167)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#434c59",
+          "$description": "linen semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#434c59",
@@ -82781,6 +83471,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(26, 112, 73)",
+          "$description": "linen semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(26, 112, 73)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(138, 71, 22)",
@@ -82788,6 +83493,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(138, 71, 22)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(138, 71, 22)",
+          "$description": "linen semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(138, 71, 22)",
@@ -89655,6 +90375,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "sunset semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -89662,6 +90397,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(150, 160, 173)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "sunset semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -89685,6 +90435,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(77, 119, 57)",
+          "$description": "sunset semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(77, 119, 57)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(197, 91, 12)",
@@ -89695,6 +90460,21 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(197, 91, 12)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(177, 82, 11)",
+          "$description": "sunset semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(177, 82, 11)",
                 "dark": "#e0a23c"
               }
             }
@@ -96559,6 +97339,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "oceanic semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -96566,6 +97361,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(143, 154, 170)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "oceanic semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -96589,6 +97399,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(23, 126, 92)",
+          "$description": "oceanic semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(23, 126, 92)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(137, 99, 51)",
@@ -96596,6 +97421,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(137, 99, 51)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(137, 99, 51)",
+          "$description": "oceanic semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(137, 99, 51)",
@@ -103463,6 +104303,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "forest semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -103470,6 +104325,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(143, 154, 170)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "forest semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -103493,6 +104363,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(26, 130, 68)",
+          "$description": "forest semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(26, 130, 68)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(141, 103, 25)",
@@ -103500,6 +104385,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(141, 103, 25)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(141, 103, 25)",
+          "$description": "forest semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(141, 103, 25)",
@@ -110367,6 +111267,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "ruby semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -110374,6 +111289,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(138, 149, 164)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "ruby semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -110397,6 +111327,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(80, 111, 75)",
+          "$description": "ruby semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(80, 111, 75)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(191, 70, 25)",
@@ -110404,6 +111349,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(191, 70, 25)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(191, 70, 25)",
+          "$description": "ruby semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(191, 70, 25)",
@@ -117301,6 +118261,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "amber semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -117308,6 +118283,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "amber semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -117331,6 +118321,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(70, 120, 53)",
+          "$description": "amber semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(70, 120, 53)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(189, 92, 8)",
@@ -117341,6 +118346,21 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(189, 92, 8)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(170, 83, 7)",
+          "$description": "amber semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(170, 83, 7)",
                 "dark": "#e0a23c"
               }
             }
@@ -124250,6 +125270,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "neon-night semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -124257,6 +125292,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(130, 143, 161)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "neon-night semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -124280,6 +125330,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(45, 126, 51)",
+          "$description": "neon-night semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(45, 126, 51)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(168, 113, 12)",
@@ -124290,6 +125355,21 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(168, 113, 12)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(151, 102, 11)",
+          "$description": "neon-night semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(151, 102, 11)",
                 "dark": "#e0a23c"
               }
             }
@@ -131199,6 +132279,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "skyline semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -131206,6 +132301,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(150, 160, 173)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "skyline semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -131229,6 +132339,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(43, 121, 114)",
+          "$description": "skyline semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(43, 121, 114)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(155, 80, 64)",
@@ -131236,6 +132361,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(155, 80, 64)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(155, 80, 64)",
+          "$description": "skyline semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(155, 80, 64)",
@@ -138133,6 +139273,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "aurora semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "rgb(243, 134, 125)"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -138140,6 +139295,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "aurora semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -138163,6 +139333,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(24, 127, 82)",
+          "$description": "aurora semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(24, 127, 82)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(138, 99, 41)",
@@ -138170,6 +139355,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(138, 99, 41)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(138, 99, 41)",
+          "$description": "aurora semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(138, 99, 41)",
@@ -145067,6 +146267,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "coral semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -145074,6 +146289,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(150, 160, 173)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "coral semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -145097,6 +146327,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(78, 113, 87)",
+          "$description": "coral semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(78, 113, 87)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(190, 72, 37)",
@@ -145104,6 +146349,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(190, 72, 37)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(190, 72, 37)",
+          "$description": "coral semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(190, 72, 37)",
@@ -151971,6 +153231,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "mint semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -151978,6 +153253,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(154, 164, 179)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "mint semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -152001,6 +153291,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(23, 127, 75)",
+          "$description": "mint semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(23, 127, 75)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(136, 100, 33)",
@@ -152008,6 +153313,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(136, 100, 33)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(136, 100, 33)",
+          "$description": "mint semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(136, 100, 33)",
@@ -158905,6 +160225,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "orchid semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -158912,6 +160247,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(150, 160, 173)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "orchid semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -158935,6 +160285,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(60, 116, 116)",
+          "$description": "orchid semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(60, 116, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(172, 75, 65)",
@@ -158942,6 +160307,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(172, 75, 65)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(172, 75, 65)",
+          "$description": "orchid semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(172, 75, 65)",
@@ -165839,6 +167219,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "royal semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f6d82",
@@ -165846,6 +167241,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f6d82",
+                "dark": "rgb(138, 149, 164)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f6d82",
+          "$description": "royal semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f6d82",
@@ -165869,6 +167279,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(54, 118, 116)",
+          "$description": "royal semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(54, 118, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(166, 77, 66)",
@@ -165876,6 +167301,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(166, 77, 66)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(166, 77, 66)",
+          "$description": "royal semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(166, 77, 66)",
@@ -172743,6 +174183,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "warm semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -172750,6 +174205,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(143, 154, 170)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "warm semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -172773,6 +174243,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(68, 124, 59)",
+          "$description": "warm semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(68, 124, 59)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(180, 83, 9)",
@@ -172780,6 +174265,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(180, 83, 9)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(180, 83, 9)",
+          "$description": "warm semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(180, 83, 9)",
@@ -179647,6 +181147,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "gilded semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#58442a",
@@ -179654,6 +181169,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#58442a",
+                "dark": "rgb(157, 145, 129)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#58442a",
+          "$description": "gilded semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#58442a",
@@ -179677,6 +181207,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(72, 131, 59)",
+          "$description": "gilded semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(72, 131, 59)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(192, 104, 16)",
@@ -179687,6 +181232,21 @@
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(192, 104, 16)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(173, 94, 14)",
+          "$description": "gilded semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(173, 94, 14)",
                 "dark": "#e0a23c"
               }
             }
@@ -186551,6 +188111,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "cosmic semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#4f4476",
@@ -186558,6 +188133,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#4f4476",
+                "dark": "rgb(140, 133, 165)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#4f4476",
+          "$description": "cosmic semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#4f4476",
@@ -186581,6 +188171,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(54, 119, 121)",
+          "$description": "cosmic semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(54, 119, 121)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(166, 77, 71)",
@@ -186588,6 +188193,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(166, 77, 71)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(166, 77, 71)",
+          "$description": "cosmic semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(166, 77, 71)",
@@ -193455,6 +195075,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "monochrome semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#4a4a4a",
@@ -193462,6 +195097,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#4a4a4a",
+                "dark": "rgb(136, 136, 136)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#4a4a4a",
+          "$description": "monochrome semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#4a4a4a",
@@ -193485,6 +195135,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(28, 108, 61)",
+          "$description": "monochrome semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(28, 108, 61)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(139, 67, 11)",
@@ -193492,6 +195157,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(139, 67, 11)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(139, 67, 11)",
+          "$description": "monochrome semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(139, 67, 11)",
@@ -200359,6 +202039,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "wireframe semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "rgb(243, 134, 125)"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#5f5f5f",
@@ -200366,6 +202061,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#5f5f5f",
+                "dark": "rgb(161, 161, 161)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#5f5f5f",
+          "$description": "wireframe semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#5f5f5f",
@@ -200389,6 +202099,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(39, 119, 72)",
+          "$description": "wireframe semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(39, 119, 72)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(150, 78, 22)",
@@ -200396,6 +202121,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(150, 78, 22)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(150, 78, 22)",
+          "$description": "wireframe semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(150, 78, 22)",
@@ -207263,6 +209003,21 @@
             }
           }
         },
+        "state-danger-text": {
+          "$type": "color",
+          "$value": "#b3261e",
+          "$description": "cobalt semantic role \"state-danger-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-danger-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#b3261e",
+                "dark": "#f2786f"
+              }
+            }
+          }
+        },
         "state-info": {
           "$type": "color",
           "$value": "#64748b",
@@ -207270,6 +209025,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-info",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#64748b",
+                "dark": "rgb(130, 143, 161)"
+              }
+            }
+          }
+        },
+        "state-info-text": {
+          "$type": "color",
+          "$value": "#64748b",
+          "$description": "cobalt semantic role \"state-info-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-info-text",
               "lane": "semantic",
               "scheme": {
                 "light": "#64748b",
@@ -207293,6 +209063,21 @@
             }
           }
         },
+        "state-success-text": {
+          "$type": "color",
+          "$value": "rgb(33, 128, 116)",
+          "$description": "cobalt semantic role \"state-success-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-success-text",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(33, 128, 116)",
+                "dark": "rgb(132, 191, 157)"
+              }
+            }
+          }
+        },
         "state-warning": {
           "$type": "color",
           "$value": "rgb(144, 87, 66)",
@@ -207300,6 +209085,21 @@
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "state-warning",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(144, 87, 66)",
+                "dark": "#e0a23c"
+              }
+            }
+          }
+        },
+        "state-warning-text": {
+          "$type": "color",
+          "$value": "rgb(144, 87, 66)",
+          "$description": "cobalt semantic role \"state-warning-text\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "state-warning-text",
               "lane": "semantic",
               "scheme": {
                 "light": "rgb(144, 87, 66)",

@@ -1,7 +1,7 @@
 {
-  "declared": 657,
-  "referenced": 382,
-  "extensionPoints": 134,
+  "declared": 665,
+  "referenced": 384,
+  "extensionPoints": 136,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -899,6 +899,20 @@
       "token": "--gds-reaction-pressed",
       "classification": "extension-point",
       "reason": "Reaction-axis token (issue 558). Emitted for every preset so a component reads interaction feedback and focus geometry from the theme rather than deciding it locally.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-state-danger-text",
+      "classification": "extension-point",
+      "reason": "State text pair (issue 824). Emitted beside success and warning so every state role has a readable text colour; the accessibility floor verifies it.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-state-info-text",
+      "classification": "extension-point",
+      "reason": "State text pair (issue 824). Emitted beside success and warning so every state role has a readable text colour; the accessibility floor verifies it.",
       "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
