@@ -89,6 +89,7 @@ const fixtures: Record<string, ReactElement> = {
   GdsWizardStepper: <core.GdsWizardStepper steps={[{ id: 'a', title: 'Step', children: body } as never]} activeStep={0} />,
   GdsWorkspaceInboxTemplate: <core.GdsWorkspaceInboxTemplate title="Inbox" threadList={body} detail={body} detailTitle="Thread" hasSelection />,
   KanbanBoard: <core.KanbanBoard title="Board" columns={[{ id: 'c', title: 'Column', items: [] }]} />,
+  GdsTypographySystemReference: <core.GdsTypographySystemReference />,
   ListingCard: <core.ListingCard {...card} />,
   MapPanel: <core.MapPanel title="Title" />,
   MediaCard: <core.MediaCard title="Title" image={body} />,
