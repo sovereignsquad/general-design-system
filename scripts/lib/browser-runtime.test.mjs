@@ -2,8 +2,9 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { disposeBrowser, pickDevToolsPort, waitForCondition } from './browser-runtime.mjs';
+import { EventEmitter } from 'node:events';
+import { describe, expect, it, vi } from 'vitest';
+import { disposeBrowser, pickDevToolsPort, stopWithProcess, waitForCondition } from './browser-runtime.mjs';
 
 describe('pickDevToolsPort (#967)', () => {
   it('never returns a port Node fetch() refuses', () => {
@@ -46,5 +47,31 @@ describe.skipIf(process.platform === 'win32')('disposeBrowser', () => {
     await disposeBrowser(browser, userDataDir);
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(existsSync(userDataDir)).toBe(false);
+  });
+});
+
+describe('stopWithProcess', () => {
+  const host = () => Object.assign(new EventEmitter(), { pid: 1, kill: vi.fn() });
+
+  it('stops the browser on an interrupt and then re-raises it', () => {
+    const process_ = host();
+    const stop = vi.fn();
+    stopWithProcess(stop, process_);
+    process_.emit('SIGINT', 'SIGINT');
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(process_.kill).toHaveBeenCalledWith(1, 'SIGINT');
+    expect(process_.listenerCount('exit')).toBe(0);
+  });
+
+  it('leaves a signal to the script that handles it, and listens no more once released', () => {
+    const process_ = host();
+    const stop = vi.fn();
+    process_.on('SIGTERM', () => {});
+    stopWithProcess(stop, process_);
+    process_.emit('SIGTERM', 'SIGTERM');
+    expect(process_.kill).not.toHaveBeenCalled();
+    stopWithProcess(stop, process_)();
+    process_.emit('exit');
+    expect(stop).toHaveBeenCalledTimes(1);
   });
 });

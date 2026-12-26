@@ -76,6 +76,23 @@ function endBrowserHelpers(browser) {
   }
 }
 
+/** Runs `stop` when this process exits or is signalled, then lets the signal take its course. */
+export function stopWithProcess(stop, host = process) {
+  const onSignal = (signal) => {
+    release();
+    stop();
+    if (host.listenerCount(signal) === 0) host.kill(host.pid, signal);
+  };
+  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
+  const release = () => {
+    host.off('exit', stop);
+    for (const signal of signals) host.off(signal, onSignal);
+  };
+  host.once('exit', stop);
+  for (const signal of signals) host.on(signal, onSignal);
+  return release;
+}
+
 export async function disposeBrowser(browser, userDataDir) {
   // Wait for Chrome to actually exit before removing its profile dir, otherwise
   // the still-live process holds handles under Default/ and rmSync throws ENOTEMPTY.
@@ -137,10 +154,9 @@ export async function launchBrowser({
     // A group of its own, so disposal reaches the helper processes.
     detached: process.platform !== 'win32',
   });
-  // A detached browser would survive a gate that exits without disposing it.
-  const stopOnExit = () => endBrowserHelpers(browser);
-  process.once('exit', stopOnExit);
-  browser.once('exit', () => { endBrowserHelpers(browser); process.off('exit', stopOnExit); });
+  // A detached browser misses the terminal's signals and would outlive a gate that is interrupted or exits early.
+  const release = stopWithProcess(() => endBrowserHelpers(browser));
+  browser.once('exit', () => { endBrowserHelpers(browser); release(); });
   if (unrefBrowser) {
     browser.unref();
   }
