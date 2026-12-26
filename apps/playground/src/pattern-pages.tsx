@@ -883,6 +883,40 @@ function RowActionMenuDemo() {
   );
 }
 
+const THREAD_HISTORY = [
+  { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
+  { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
+  { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
+  { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
+];
+
+function MessageThreadDemo() {
+  const [older, setOlder] = useState(false);
+  const [liked, setLiked] = useState(false);
+  const [pinned, setPinned] = useState('');
+  return (
+    <GdsMessageThread
+      ariaLabel="Release planning"
+      selfId="you"
+      height={420}
+      hasOlder={!older}
+      onLoadOlder={() => setOlder(true)}
+      reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
+      onReactionToggle={() => setLiked(!liked)}
+      messages={[
+        ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
+        ...THREAD_HISTORY.map((message) => ({
+          ...message,
+          actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
+          reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
+        })),
+        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: 'Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.', createdAt: '2026-11-14T08:10:00' },
+        ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
+      ]}
+    />
+  );
+}
+
 function ChatComposerDemo() {
   const [value, setValue] = useState('');
   const [attachments, setAttachments] = useState<File[]>([]);
@@ -3972,16 +4006,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'message-thread':
       return (
         <GdsStack gap="sm">
-          <GdsMessageThread
-            ariaLabel="Release planning"
-            selfId="you"
-            messages={[
-              { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
-              { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
-              { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
-              { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
-            ]}
-          />
+          <MessageThreadDemo />
           <ChatComposerDemo />
         </GdsStack>
       );

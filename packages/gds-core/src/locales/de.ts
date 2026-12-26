@@ -546,4 +546,12 @@ export const de = {
   'gds.decisionCard.chosen': "Gewählt",
   'gds.decisionCard.decidedBy': "Entschieden von {name}",
   'gds.decisionCard.readOnly': "Sie können diese Entscheidung lesen, aber nicht treffen",
+  'gds.messageThread.loadOlder': "Ältere Nachrichten laden",
+  'gds.messageThread.jumpToLatest': "Zur neuesten Nachricht",
+  'gds.messageThread.actions': "Aktionen für die Nachricht von {name}, {time}",
+  'gds.messageThread.react': "Reagieren: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.showMore': "Mehr anzeigen",
+  'gds.messageThread.showLess': "Weniger anzeigen",
+  'gds.messageThread.system': "Systemnachricht",
 };

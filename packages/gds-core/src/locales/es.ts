@@ -546,4 +546,12 @@ export const es = {
   'gds.decisionCard.chosen': "Elegida",
   'gds.decisionCard.decidedBy': "Decidido por {name}",
   'gds.decisionCard.readOnly': "Puedes leer esta decisión, pero no tomarla",
+  'gds.messageThread.loadOlder': "Cargar mensajes anteriores",
+  'gds.messageThread.jumpToLatest': "Ir al último mensaje",
+  'gds.messageThread.actions': "Acciones del mensaje de {name}, {time}",
+  'gds.messageThread.react': "Reaccionar: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.showMore': "Mostrar más",
+  'gds.messageThread.showLess': "Mostrar menos",
+  'gds.messageThread.system': "Mensaje del sistema",
 };

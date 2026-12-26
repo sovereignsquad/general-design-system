@@ -546,4 +546,12 @@ export const ru = {
   'gds.decisionCard.chosen': "Выбрано",
   'gds.decisionCard.decidedBy': "Решение принято: {name}",
   'gds.decisionCard.readOnly': "Вы можете прочитать это решение, но не принять его",
+  'gds.messageThread.loadOlder': "Загрузить более ранние сообщения",
+  'gds.messageThread.jumpToLatest': "К последнему сообщению",
+  'gds.messageThread.actions': "Действия с сообщением: {name}, {time}",
+  'gds.messageThread.react': "Реакция: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.showMore': "Показать больше",
+  'gds.messageThread.showLess': "Свернуть",
+  'gds.messageThread.system': "Системное сообщение",
 };

@@ -1052,7 +1052,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'data',
     section: 'Search & Data Views',
-    summary: 'Conversations between people separate your messages from others, group consecutive messages and mark each day. The composer sends on Enter, suggests mentions and attaches images.',
+    summary: 'Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsMessageThread / GdsChatComposer',
   },

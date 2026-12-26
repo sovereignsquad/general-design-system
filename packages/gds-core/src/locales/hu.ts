@@ -546,4 +546,12 @@ export const hu = {
   'gds.decisionCard.chosen': "Kiválasztva",
   'gds.decisionCard.decidedBy': "Döntött: {name}",
   'gds.decisionCard.readOnly': "Ezt a döntést olvashatja, de nem hozhatja meg",
+  'gds.messageThread.loadOlder': "Régebbi üzenetek betöltése",
+  'gds.messageThread.jumpToLatest': "Ugrás a legfrissebbhez",
+  'gds.messageThread.actions': "{name} üzenetének műveletei, {time}",
+  'gds.messageThread.react': "Reakció: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.showMore': "Több megjelenítése",
+  'gds.messageThread.showLess': "Kevesebb megjelenítése",
+  'gds.messageThread.system': "Rendszerüzenet",
 };

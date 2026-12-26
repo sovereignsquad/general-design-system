@@ -546,4 +546,12 @@ export const ja = {
   'gds.decisionCard.chosen': "選択済み",
   'gds.decisionCard.decidedBy': "決定者: {name}",
   'gds.decisionCard.readOnly': "この決定は閲覧できますが、判断はできません",
+  'gds.messageThread.loadOlder': "以前のメッセージを読み込む",
+  'gds.messageThread.jumpToLatest': "最新へ移動",
+  'gds.messageThread.actions': "{name}のメッセージの操作、{time}",
+  'gds.messageThread.react': "リアクション: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}件",
+  'gds.messageThread.showMore': "もっと見る",
+  'gds.messageThread.showLess': "一部を表示",
+  'gds.messageThread.system': "システムメッセージ",
 };

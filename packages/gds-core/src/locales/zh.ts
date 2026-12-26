@@ -546,4 +546,12 @@ export const zh = {
   'gds.decisionCard.chosen': "已选择",
   'gds.decisionCard.decidedBy': "决定人：{name}",
   'gds.decisionCard.readOnly': "你可以查看此决定，但不能作出决定",
+  'gds.messageThread.loadOlder': "加载更早的消息",
+  'gds.messageThread.jumpToLatest': "跳到最新消息",
+  'gds.messageThread.actions': "{name} 的消息操作，{time}",
+  'gds.messageThread.react': "回应：{name}",
+  'gds.messageThread.reactionCount': "{name}：{count}",
+  'gds.messageThread.showMore': "展开",
+  'gds.messageThread.showLess': "收起",
+  'gds.messageThread.system': "系统消息",
 };

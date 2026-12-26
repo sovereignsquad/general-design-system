@@ -546,4 +546,12 @@ export const ko = {
   'gds.decisionCard.chosen': "선택됨",
   'gds.decisionCard.decidedBy': "결정자: {name}",
   'gds.decisionCard.readOnly': "이 결정은 볼 수만 있고 내릴 수는 없습니다",
+  'gds.messageThread.loadOlder': "이전 메시지 불러오기",
+  'gds.messageThread.jumpToLatest': "최신 메시지로 이동",
+  'gds.messageThread.actions': "{name}님 메시지 작업, {time}",
+  'gds.messageThread.react': "반응: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}개",
+  'gds.messageThread.showMore': "더 보기",
+  'gds.messageThread.showLess': "간략히 보기",
+  'gds.messageThread.system': "시스템 메시지",
 };

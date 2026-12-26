@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
+
+- Messages take `actions`, `reactions`, `system`, `avatar` and `collapsible`; the thread takes `reactionOptions` and `onReactionToggle`.
+- Other people's names carry a stable colour per sender.
+- With `height` the thread scrolls itself: it follows the newest message only when the reader is at the end, keeps the reader's place through re-renders and older messages, and offers "Jump to latest".
+- `hasOlder`, `loadingOlder` and `onLoadOlder` load history; `restoreKey` restores the reading position.
+
 ### `GdsDecisionCard`: a question, its options and the outcome (#1154)
 
 - New `GdsDecisionCard` in `@sovereignsquad/gds-core` with `question`, `reasoning` and `options`; an option can be `recommended` and can require a note.

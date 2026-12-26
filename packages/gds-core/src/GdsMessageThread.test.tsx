@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
 import { GdsMessageThread, type GdsThreadMessage } from './GdsMessageThread';
@@ -36,5 +37,127 @@ describe('GdsMessageThread (#957)', () => {
     renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={messages} />);
     expect(screen.getByText(/^You, .+:$/)).toBeTruthy();
     expect(screen.getAllByText(/^Ada, .+:$/)).toHaveLength(3);
+  });
+});
+
+describe('GdsMessageThread actions and reactions (issue 1153)', () => {
+  it('offers message actions and reactions by keyboard and pointer', async () => {
+    const onToggle = vi.fn();
+    const onSelect = vi.fn();
+    const { container } = renderWithGds(
+      <GdsMessageThread
+        ariaLabel="Chat"
+        selfId="me"
+        reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '+1' }]}
+        onReactionToggle={onToggle}
+        messages={[{
+          ...messages[0]!,
+          actions: [{ id: 'reply', label: 'Reply', onSelect }],
+          reactions: [{ id: 'up', name: 'Thumbs up', symbol: '+1', count: 2, reacted: true }],
+        }]}
+      />,
+    );
+    const chip = screen.getByRole('button', { name: 'Thumbs up: 2' });
+    expect(chip.getAttribute('aria-pressed')).toBe('true');
+    await userEvent.click(chip);
+    screen.getByRole('button', { name: /^Actions for message from Ada/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'React: Thumbs up' }));
+    expect(onToggle.mock.calls).toEqual([['1', 'up'], ['1', 'up']]);
+    await expectNoAxeViolations(container);
+  });
+
+  it('sets system messages apart and gives a sender one colour', () => {
+    const { container } = renderWithGds(
+      <GdsMessageThread
+        ariaLabel="Chat"
+        selfId="me"
+        messages={[messages[0]!, { ...messages[1]!, id: 's', system: true, content: 'Ada joined' }, messages[1]!]}
+      />,
+    );
+    expect(container.querySelector('[data-gds-message="system"]')!.textContent).toContain('System message');
+    const names = [...container.querySelectorAll<HTMLElement>('[data-gds-message] > [aria-hidden="true"] p')];
+    // The notice breaks the group, so the sender is named again in the same colour.
+    expect(names).toHaveLength(2);
+    expect(names[0]!.getAttribute('style')).toContain('--gds-accent-');
+    expect(names[1]!.getAttribute('style')).toBe(names[0]!.getAttribute('style'));
+  });
+
+  it('opens and closes long content', async () => {
+    renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={[{ ...messages[0]!, collapsible: true }]} />);
+    const more = screen.getByRole('button', { name: 'Show more' });
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    await userEvent.click(more);
+    expect(screen.getByRole('button', { name: 'Show less' }).getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('asks for older messages', async () => {
+    const onLoadOlder = vi.fn();
+    renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={messages} hasOlder onLoadOlder={onLoadOlder} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Load older messages' }));
+    expect(onLoadOlder).toHaveBeenCalledOnce();
+  });
+});
+
+/** jsdom has no layout: every message is 100px tall in a 200px scroll area. */
+function fakeLayout() {
+  const viewportOf = (element: Element) => element.closest<HTMLElement>('[data-gds-message-viewport]');
+  const messagesIn = (viewport: Element) => [...viewport.querySelectorAll('[data-gds-message-id]')];
+  const tops = new WeakMap<Element, number>();
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+  vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    return messagesIn(this).length * 100;
+  });
+  vi.spyOn(HTMLElement.prototype, 'scrollTop', 'get').mockImplementation(function (this: HTMLElement) {
+    return tops.get(this) ?? 0;
+  });
+  vi.spyOn(HTMLElement.prototype, 'scrollTop', 'set').mockImplementation(function (this: HTMLElement, value: number) {
+    tops.set(this, Math.max(0, Math.min(value, messagesIn(this).length * 100 - 200)));
+  });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    const viewport = viewportOf(this);
+    const at = viewport && this !== viewport ? messagesIn(viewport).indexOf(this) * 100 - viewport.scrollTop : 0;
+    return { top: at, bottom: at + (this === viewport ? 200 : 100) } as DOMRect;
+  });
+}
+
+describe('GdsMessageThread reading position (issue 1153)', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const many = (from: number, to: number): GdsThreadMessage[] => Array.from({ length: to - from }, (_, index) => ({
+    id: `m${from + index}`, senderId: 'ada', senderName: 'Ada', content: `Message ${from + index}`, createdAt: '2026-01-01T09:00:00',
+  }));
+  const thread = (list: GdsThreadMessage[], restoreKey?: string) => (
+    <GdsMessageThread ariaLabel="Chat" selfId="me" messages={list} height={200} restoreKey={restoreKey} />
+  );
+  const viewport = () => screen.getByRole('group', { name: 'Chat' });
+  const scrollTo = (top: number) => {
+    viewport().scrollTop = top;
+    fireEvent.scroll(viewport());
+  };
+
+  it('follows the newest message only at the end and jumps back to it', async () => {
+    fakeLayout();
+    const { rerender } = renderWithGds(thread(many(0, 6)));
+    expect(viewport().scrollTop).toBe(400);
+    rerender(thread(many(0, 7)));
+    expect(viewport().scrollTop).toBe(500);
+    scrollTo(100);
+    rerender(thread(many(0, 8)));
+    expect(viewport().scrollTop).toBe(100);
+    await userEvent.click(screen.getByRole('button', { name: 'Jump to latest' }));
+    expect(viewport().scrollTop).toBe(600);
+    expect(screen.queryByRole('button', { name: 'Jump to latest' })).toBeNull();
+  });
+
+  it('keeps the place when older messages arrive and when the thread is shown again', () => {
+    fakeLayout();
+    const first = renderWithGds(thread(many(5, 11), 'room'));
+    scrollTo(100);
+    first.rerender(thread(many(0, 11), 'room'));
+    expect(viewport().scrollTop).toBe(600);
+    first.unmount();
+    renderWithGds(thread(many(0, 11), 'room'));
+    expect(viewport().scrollTop).toBe(600);
   });
 });

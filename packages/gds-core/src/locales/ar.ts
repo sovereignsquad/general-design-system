@@ -546,4 +546,12 @@ export const ar = {
   'gds.decisionCard.chosen': "المختار",
   'gds.decisionCard.decidedBy': "صاحب القرار: {name}",
   'gds.decisionCard.readOnly': "يمكنك قراءة هذا القرار لكن لا يمكنك اتخاذه",
+  'gds.messageThread.loadOlder': "تحميل الرسائل الأقدم",
+  'gds.messageThread.jumpToLatest': "الانتقال إلى الأحدث",
+  'gds.messageThread.actions': "إجراءات رسالة {name}، {time}",
+  'gds.messageThread.react': "تفاعل: {name}",
+  'gds.messageThread.reactionCount': "{name}: {count}",
+  'gds.messageThread.showMore': "عرض المزيد",
+  'gds.messageThread.showLess': "عرض أقل",
+  'gds.messageThread.system': "رسالة النظام",
 };
