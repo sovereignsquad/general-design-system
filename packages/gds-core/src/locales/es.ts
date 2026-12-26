@@ -569,4 +569,8 @@ export const es = {
   'gds.messageThread.showMore': "Mostrar más",
   'gds.messageThread.showLess': "Mostrar menos",
   'gds.messageThread.system': "Mensaje del sistema",
+  'gds.confirm.typedHint': "El botón se habilita cuando el texto coincide.",
+  'gds.confirm.charactersLeft': "Quedan {count} caracteres",
+  'gds.confirm.validationFailed': "El objetivo no se pudo validar.",
+  'gds.confirm.timedOut': "La acción tomó demasiado tiempo.",
 };

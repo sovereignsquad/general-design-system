@@ -569,4 +569,8 @@ export const he = {
   'gds.messageThread.showMore': "הצגת עוד",
   'gds.messageThread.showLess': "הצגת פחות",
   'gds.messageThread.system': "הודעת מערכת",
+  'gds.confirm.typedHint': "הכפתור מופעל כאשר הטקסט תואם.",
+  'gds.confirm.charactersLeft': "נותרו {count} תווים",
+  'gds.confirm.validationFailed': "לא ניתן היה לאמת את היעד.",
+  'gds.confirm.timedOut': "הפעולה ארכה יותר מדי זמן.",
 };

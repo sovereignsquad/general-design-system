@@ -569,4 +569,8 @@ export const ar = {
   'gds.messageThread.showMore': "عرض المزيد",
   'gds.messageThread.showLess': "عرض أقل",
   'gds.messageThread.system': "رسالة النظام",
+  'gds.confirm.typedHint': "يتم تمكين الزر عندما يتطابق النص.",
+  'gds.confirm.charactersLeft': "متبقي {count} حرف",
+  'gds.confirm.validationFailed': "لا يمكن التحقق من صحة الهدف.",
+  'gds.confirm.timedOut': "استغرق الإجراء وقتا طويلا.",
 };
