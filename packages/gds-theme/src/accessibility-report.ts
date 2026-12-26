@@ -214,10 +214,16 @@ function checkRole(
  * 47 of 50 cells, but WCAG 1.4.11 governs UI components and meaningful graphics, and a
  * decorative card boundary is neither.
  */
+/** Dark presets whose 56% accent mix is under 4.5:1 on the card. */
+const LOWER_DARK_LINK_SHARE = new Set<string>(['editorial', 'meadow']);
+
 const SEMANTIC_CONTRAST_PAIRS: { role: string; foreground: string; background: string; minimumRatio?: number }[] = [
   { role: 'semantic body text on page', foreground: '--gds-text-body', background: '--gds-bg-page' },
   { role: 'semantic body text on card', foreground: '--gds-text-body', background: '--gds-bg-card' },
   { role: 'semantic meta text on card', foreground: '--gds-text-meta', background: '--gds-bg-card' },
+  { role: 'semantic meta text on page', foreground: '--gds-text-meta', background: '--gds-bg-page' },
+  { role: 'semantic primary text on page', foreground: '--gds-text-primary', background: '--gds-bg-page' },
+  { role: 'semantic primary text on card', foreground: '--gds-text-primary', background: '--gds-bg-card' },
   { role: 'semantic primary text on surface', foreground: '--gds-text-primary', background: '--gds-bg-surface' },
   { role: 'semantic secondary text on card', foreground: '--gds-text-secondary', background: '--gds-bg-card' },
   { role: 'semantic text on inverse', foreground: '--gds-text-on-inverse', background: '--gds-bg-inverse' },
@@ -242,9 +248,9 @@ export function createGdsThemeAccessibilityReport(): GdsThemeAccessibilityReport
       const shell = dark ? vibe.shellDark : vibe.shellLight;
       const text = dark ? vibe.textDark : vibe.textLight;
       const muted = dark ? vibe.mutedDark : vibe.mutedLight;
-      const link = dark
-        ? mixCssColors(vibe.accent, text, 0.56, canvas)
-        : mixCssColors(vibe.primary, text, 0.56, canvas);
+      // The share of the mix in `--gds-vibe-link`; styles.css sets the same per preset.
+      const linkShare = dark && LOWER_DARK_LINK_SHARE.has(vibe.id) ? 0.5 : 0.56;
+      const link = mixCssColors(dark ? vibe.accent : vibe.primary, text, linkShare, canvas);
 
       const roleChecks: ReturnType<typeof checkRole>[] = [
         checkRole(vibe, mode, 'page text', text, canvas),
@@ -258,6 +264,10 @@ export function createGdsThemeAccessibilityReport(): GdsThemeAccessibilityReport
       // Score the roles that actually paint components, not only the atmosphere palette
       // they were derived from.
       const resolved = getGdsVibeThemeCssVariables(vibe.id, mode);
+      for (const background of ['--gds-bg-page', '--gds-bg-card']) {
+        const value = resolveGdsCssVariable(resolved, background);
+        if (value) roleChecks.push(checkRole(vibe, mode, `link text on ${background.slice('--gds-bg-'.length)}` as GdsContrastRole, link, value));
+      }
       for (const pair of SEMANTIC_CONTRAST_PAIRS) {
         const foreground = resolveGdsCssVariable(resolved, pair.foreground);
         const background = resolveGdsCssVariable(resolved, pair.background);

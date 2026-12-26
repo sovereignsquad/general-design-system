@@ -1530,6 +1530,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "i18n runtime surface (GdsI18nRuntime) — pluralization helper."
   },
   {
+    "name": "GdsProse",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsPublicEventTemplate",
     "status": "registered",
     "home": {

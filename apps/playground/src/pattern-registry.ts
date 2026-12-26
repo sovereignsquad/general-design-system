@@ -1192,7 +1192,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Typography',
     summary: 'A modular text-size scale, an ascending weight scale validated at construction, and the display/body/mono font-lane roles a theme assigns — every specimen rendered at its own resolved size, live from resolveGdsTypographyTokens().',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsTypographySystemReference',
+    sourceComponent: 'GdsTypographySystemReference / GdsProse',
   },
   {
     id: 'color-theming',

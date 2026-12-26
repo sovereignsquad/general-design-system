@@ -76,6 +76,7 @@ export * from './GdsCompareButton';
 export * from './EmptyState';
 export * from './StateBlock';
 export * from './GdsSkeleton';
+export * from './GdsProse';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './PlaceholderPanel';

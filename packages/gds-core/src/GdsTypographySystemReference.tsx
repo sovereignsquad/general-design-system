@@ -2,7 +2,17 @@ import { Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@
 import {
   GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
+import { GdsProse } from './GdsProse';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
+
+const PROSE_SPECIMEN = [
+  '<h4>Release checklist</h4>',
+  '<p>Long-form content takes its type from the tokens. A <a href="#prose-specimen">link</a> is underlined, and <code>inline code</code> keeps its own face.</p>',
+  '<ul><li>Lists keep their markers</li><li><input type="checkbox" checked disabled aria-label="Done"> Task items drop theirs</li></ul>',
+  '<blockquote><p>Quotes use the secondary text colour.</p></blockquote>',
+  '<pre><code>npm run build</code></pre>',
+  '<table><thead><tr><th>Role</th><th>Token</th></tr></thead><tbody><tr><td>Body</td><td>--gds-text-body</td></tr></tbody></table>',
+].join('');
 
 /** Reference for the typography axis: sizes, weights, and font lanes read from resolveGdsTypographyTokens(). */
 export function GdsTypographySystemReference() {
@@ -71,6 +81,15 @@ export function GdsTypographySystemReference() {
           </TableTbody>
         </Table>
 </GdsTableScrollContainer>
+      </Stack>
+
+      <Stack gap="text-gap-tight" id="prose-specimen">
+        <Text fw={700}>Long-form content — GdsProse</Text>
+        <Text size="sm">
+          Headings, lists, links, quotes, code and tables in stored or authored HTML.
+          GdsProse does not sanitise: the product sanitises HTML before passing it.
+        </Text>
+        <GdsProse trustedHtml={PROSE_SPECIMEN} />
       </Stack>
     </Stack>
   );

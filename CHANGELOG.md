@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsProse`: long-form content from tokens (#819)
+
+- New server-safe `GdsProse` in `@sovereignsquad/gds-core`: `children` or `trustedHtml`, `lang`, `dir`, `size` and `component`. It does not sanitise.
+- New `.gds-prose` rules in `@sovereignsquad/gds-theme/styles.css`, and a `--gds-text-link` role for links outside presets.
+- Dark `editorial` and `meadow` presets: links are lighter, to reach 4.5:1 on the card.
+- The theme accessibility report also scores links, primary text and meta text on both the page and the card.
+- `@sovereignsquad/gds-theme/server` exports `gdsDevWarnOnce`.
+
 ### `GdsSkeleton`: list and card loading placeholders (#1200)
 
 - New `GdsSkeleton` in `@sovereignsquad/gds-core`: `shape="list"` draws rows with an avatar and two lines, `shape="card"` draws cards with media, text and an action.

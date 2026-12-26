@@ -946,6 +946,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "GdsProvider already renders MantineProvider, ModalsProvider and Notifications. Mount exactly one GdsProvider per React root and none of those three yourself.": "GdsProvider 已经渲染了 MantineProvider、ModalsProvider 和 Notifications。每个 React 根节点只挂载一个 GdsProvider，不要自行挂载这三者中的任何一个。",
   "GdsShapeElevationSystemReference / GdsShapeScope": "GdsShape高程系统参考 / GdsShapeScope",
   "GdsSiteSearch, GdsSearchButton, GdsSearchField": "GdsSiteSearch, GdsSearchButton, GdsSearchField",
+  "GdsTypographySystemReference / GdsProse": "GdsTypographySystemReference / GdsProse",
   "General Design System": "总体设计系统",
   "General Design System live proofs": "通用设计系统现场样张",
   "General settings": "常规设置",

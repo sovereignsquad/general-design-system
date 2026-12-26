@@ -3315,6 +3315,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsProse",
+    "title": "GdsProse",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
     "id": "component:GdsPublicEventTemplate",
     "title": "GdsPublicEventTemplate",
     "href": "/patterns/operations#entry-page-templates",

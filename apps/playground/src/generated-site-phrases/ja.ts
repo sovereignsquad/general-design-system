@@ -946,6 +946,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "GdsProvider already renders MantineProvider, ModalsProvider and Notifications. Mount exactly one GdsProvider per React root and none of those three yourself.": "GdsProvider はすでに MantineProvider、ModalsProvider、Notifications をレンダリングします。React のルートごとに GdsProvider をちょうど 1 つマウントし、この 3 つは自分でマウントしないでください。",
   "GdsShapeElevationSystemReference / GdsShapeScope": "GdsShapeElevationSystemReference / GdsShapeScope",
   "GdsSiteSearch, GdsSearchButton, GdsSearchField": "GdsSiteSearch、GdsSearchButton、GdsSearchField",
+  "GdsTypographySystemReference / GdsProse": "GdsTypographySystemReference / GdsProse",
   "General Design System": "総合設計システム",
   "General Design System live proofs": "一般設計システムのライブプルーフ",
   "General settings": "一般設定",
