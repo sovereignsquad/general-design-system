@@ -1,15 +1,15 @@
 {
-  "evaluated": 1423,
-  "gapCount": 337,
-  "excludedCount": 89,
+  "evaluated": 1521,
+  "gapCount": 334,
+  "excludedCount": 92,
   "byKind": {
     "prop": {
-      "evaluated": 1287,
+      "evaluated": 1367,
       "gaps": 299
     },
     "variant": {
-      "evaluated": 126,
-      "gaps": 38
+      "evaluated": 144,
+      "gaps": 35
     },
     "accent": {
       "evaluated": 10,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 337,
+  "budget": 334,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -114,20 +114,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'forbidden' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "AccessSummaryProps.state=expired",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/AccessSummary.tsx",
-        "line": 7
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'expired' is rendered by no playground demo"
         }
       ]
     },
@@ -724,7 +710,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ConfirmDialog.tsx",
-        "line": 10
+        "line": 11
       },
       "unmet": [
         {
@@ -738,7 +724,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ConfirmDialog.tsx",
-        "line": 10
+        "line": 11
       },
       "unmet": [
         {
@@ -752,7 +738,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ConfirmDialog.tsx",
-        "line": 10
+        "line": 11
       },
       "unmet": [
         {
@@ -766,7 +752,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ConfirmDialog.tsx",
-        "line": 10
+        "line": 11
       },
       "unmet": [
         {
@@ -892,7 +878,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -906,7 +892,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -920,7 +906,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -934,7 +920,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -948,7 +934,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -962,7 +948,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "unmet": [
         {
@@ -1298,7 +1284,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 95
+        "line": 132
       },
       "unmet": [
         {
@@ -1906,20 +1892,6 @@
         {
           "obligation": "jsdoc",
           "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "GdsMapProps.listPlacement=below",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/GdsMap.client.tsx",
-        "line": 44
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'below' is rendered by no playground demo"
         }
       ]
     },
@@ -4112,7 +4084,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4126,7 +4098,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4140,7 +4112,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4154,7 +4126,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4168,7 +4140,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4182,7 +4154,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4196,7 +4168,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4210,7 +4182,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 43
       },
       "unmet": [
         {
@@ -4426,20 +4398,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'photo' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "GdsSafeStyleProps.aspectRatio=wide",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/SafeStyles.tsx",
-        "line": 21
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'wide' is rendered by no playground demo"
         }
       ]
     },
