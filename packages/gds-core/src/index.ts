@@ -81,6 +81,7 @@ export * from './GdsProse';
 export * from './GdsMarkdown';
 export * from './GdsActionMenu.client';
 export * from './GdsChatComposer.client';
+export * from './GdsDecisionCard.client';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './PlaceholderPanel';

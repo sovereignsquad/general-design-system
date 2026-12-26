@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsDecisionCard`: a question, its options and the outcome (#1154)
+
+- New `GdsDecisionCard` in `@sovereignsquad/gds-core` with `question`, `reasoning` and `options`; an option can be `recommended` and can require a note.
+- `state` is `pending`, `decided` or `expired`, and `readOnly` shows a pending decision without controls.
+- The button or Ctrl/Cmd+Enter submits through `onSubmit`.
+
 ### `GdsChatComposer`: message composer with mentions and attachments (#1152)
 
 - New `GdsChatComposer` in `@sovereignsquad/gds-core`, controlled by `value`/`onChange` and `attachments`/`onAttachmentsChange`.

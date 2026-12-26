@@ -1118,6 +1118,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsDecisionCard",
+    "status": "registered",
+    "home": {
+      "id": "forms",
+      "family": "operations",
+      "section": "Workflow Guidance"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsDensityProvider",
     "status": "exempt",
     "reason": "Provider/context (global density mode) — non-visual; density-aware cards are registered via ProductCard."

@@ -150,9 +150,9 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Common Workflows & Patterns',
     family: 'operations',
     section: 'Workflow Guidance',
-    summary: 'Forms should validate without punishing typing and must expose grouped fields and loading submit states. Includes a live GdsSchemaForm exercising the themed checkbox-group and repeatable field types.',
+    summary: 'Forms should validate without punishing typing and must expose grouped fields and loading submit states. Includes a live GdsSchemaForm exercising the themed checkbox-group and repeatable field types. A decision card asks one question with options and keeps the outcome.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'useGdsForm / useGdsFormOrchestration / GdsValidationSummary / FormErrorSummary / ValidatedFieldMessage / GdsSegmentedControl / GdsSlider / GdsRatingScale / GdsWizardStepper / GdsDateInput / GdsDateTimeInput / GdsDateRangeInput / GdsSchemaForm',
+    sourceComponent: 'useGdsForm / useGdsFormOrchestration / GdsValidationSummary / FormErrorSummary / ValidatedFieldMessage / GdsSegmentedControl / GdsSlider / GdsRatingScale / GdsWizardStepper / GdsDateInput / GdsDateTimeInput / GdsDateRangeInput / GdsSchemaForm / GdsDecisionCard',
   },
   {
     id: 'admin-editor-flows',

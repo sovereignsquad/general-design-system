@@ -193,6 +193,7 @@ import {
   GdsSkeleton,
   GdsActionMenu,
   GdsChatComposer,
+  GdsDecisionCard,
   GdsAccessibilityModeSwitch,
   GdsPullToRefresh,
   GdsCompareButton,
@@ -902,6 +903,30 @@ function ChatComposerDemo() {
           setAttachments([]);
         }}
       />
+    </GdsStack>
+  );
+}
+
+const DECISION_OPTIONS = [
+  { id: 'ship', label: 'Release this week', recommended: true },
+  { id: 'wait', label: 'Release later', requiresText: true },
+];
+
+function DecisionCardDemo() {
+  const [decision, setDecision] = useState<{ optionId: string; text?: string }>();
+  return (
+    <GdsStack gap="sm">
+      <GdsDecisionCard
+        question="When should the release go out?"
+        reasoning={<BodyText>The checks pass and the notes are ready.</BodyText>}
+        options={DECISION_OPTIONS}
+        state={decision ? 'decided' : 'pending'}
+        decision={decision}
+        onSubmit={setDecision}
+      />
+      <GdsDecisionCard question="Who owns the rollback plan?" options={DECISION_OPTIONS} state="decided" decision={{ optionId: 'ship' }} />
+      <GdsDecisionCard question="Should the preview stay open?" options={DECISION_OPTIONS} state="expired" />
+      <GdsDecisionCard question="Should the archive move?" options={DECISION_OPTIONS} state="pending" readOnly />
     </GdsStack>
   );
 }
@@ -3009,6 +3034,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           <FormControlFamilyDemo />
           <br />
           <SchemaFormDemo />
+          <br />
+          <DecisionCardDemo />
         </GdsStack>
       );
     case 'inputs':

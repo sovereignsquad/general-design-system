@@ -2862,6 +2862,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "component:GdsDecisionCard",
+    "title": "GdsDecisionCard",
+    "href": "/patterns/operations#entry-forms",
+    "group": "Components",
+    "description": "Forms · Workflow Guidance",
+    "keywords": []
+  },
+  {
     "id": "component:GdsDensityProvider",
     "title": "GdsDensityProvider",
     "href": "/components#component-GdsDensityProvider",

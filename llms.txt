@@ -1,6 +1,6 @@
 # General Design System (GDS)
 
-> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->362<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
+> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->363<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
 
 This file is the entry point for AI coding agents (any LLM-powered coding tool). It tells you what GDS is, how to install it, the non-negotiable rules, and where to read more. When building UI for a project that uses GDS, follow these rules and compose the shipped components — do not author parallel primitives or raw CSS.
 
@@ -106,6 +106,7 @@ Start a full page from a governed page template when one matches the task, befor
   - `GdsMarkdown` — a Markdown string, read-only and safe for untrusted text; `GdsProse` is for sanitised HTML.
   - `GdsActionMenu` — one button with a row's actions; `ActionBar` is for page and form actions.
   - `GdsChatComposer` — the message field of a conversation between people, with mentions and attachments; `ChatThread` has its own input for assistant chat.
+  - `GdsDecisionCard` — a question with options and its outcome; `ConfirmDialog` confirms an action just requested.
   - `GdsSearchField` — a search field in the page over `GdsSearchItem[]` with ranked results below it; `GdsSiteSearch` is the dialog form. `SearchableSelect` picks a value and matches the label only.
   - `AccentPanel` — `tone` is a decorative color family with no severity meaning, and the panel has no `role`. Severity goes to `InlineAlert` or `BannerNotice` `severity`, with the severity also stated in text.
   - `PublicProductCard` — retail only: it always renders an availability badge (`state` defaults to `'available'`) and labels its helper rows "Pickup" and "Availability". Courses and other progress-bearing items use `ListingCard`; GDS has no progress slot on a listing card.
