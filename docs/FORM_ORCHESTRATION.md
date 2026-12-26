@@ -1,7 +1,7 @@
 # Form Orchestration
 
 Status: Active SSOT
-Version: 7.7.0
+Version: 7.8.0
 Last updated: 2026-10-01
 
 `useGdsFormOrchestration` is the canonical runtime contract for advanced GDS forms. It extends the existing `useGdsForm` field/summary model with autosave, optimistic submit, retry, server error mapping, and draft restore behavior.

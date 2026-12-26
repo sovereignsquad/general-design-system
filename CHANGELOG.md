@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.8.0 - 2026-12-26 — Chat components, row menu, Markdown, prose and loading placeholders (#1152, #1153, #1154, #1166, #1167, #819, #1200)
 
 ### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
 

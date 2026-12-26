@@ -1,7 +1,7 @@
 # Dependency Audit Policy
 
 Status: Active SSOT
-Version: 7.7.0
+Version: 7.8.0
 Last updated: 2026-11-25
 
 This repository treats published runtime package dependencies and local reference/tooling dependencies differently.
