@@ -37,18 +37,6 @@ All notable policy changes to the General Design System are recorded here.
 - Bare URLs and domains are linked; a long address is cut on screen and kept in full as the link's name.
 - `tokens` renders application tokens such as mentions as React nodes; `lineBreaks` keeps single newlines.
 
-### Accessibility mode: zoom and larger text (#1162)
-
-- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
-- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
-- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
-- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
-
-### Shell footers count the bottom safe area once (#1205)
-
-- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
-- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
-
 ### `GdsProse`: long-form content from tokens (#819)
 
 - New server-safe `GdsProse` in `@sovereignsquad/gds-core`: `children` or `trustedHtml`, `lang`, `dir`, `size` and `component`. It does not sanitise.
@@ -62,6 +50,24 @@ All notable policy changes to the General Design System are recorded here.
 - New `GdsSkeleton` in `@sovereignsquad/gds-core`: `shape="list"` draws rows with an avatar and two lines, `shape="card"` draws cards with media, text and an action.
 - `count` (default 3), `media`, `columns` (cards) and `label`.
 - The group is announced once through a status region and the shapes are hidden from assistive technology. The shimmer stops under reduced motion.
+
+## 7.7.0 - 2026-12-26 — Accessibility mode, search field in the page, skip link and main landmark (#1162, #1168, #1164, #1205, #752)
+
+### Runtime gates remove their browser profile cleanly (#1210)
+
+- Disposing a gate's Chrome ends its whole process group, so the profile folder is removed without a warning. The group is also ended when the gate exits or is interrupted.
+
+### Accessibility mode: zoom and larger text (#1162)
+
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
+- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
+- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
+
+### Shell footers count the bottom safe area once (#1205)
+
+- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
+- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
 
 ### Shell skip link and main landmark (#1164)
 
