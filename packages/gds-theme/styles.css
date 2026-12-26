@@ -72,6 +72,10 @@ html[data-mantine-color-scheme='dark'] {
 }
 
 :root {
+  /* Widest a message bubble gets, per GdsMessageThread `bubbleWidth`. */
+  --gds-message-bubble-width-default: 80%;
+  --gds-message-bubble-width-wide: 92%;
+  --gds-message-bubble-width-full: 100%;
   --gds-vibe-primary: #7c3aed;
   --gds-vibe-accent: #06b6d4;
   --gds-vibe-glow: rgba(124, 58, 237, 0.2);

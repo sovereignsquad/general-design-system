@@ -191,14 +191,14 @@ describe('GdsMessageThread presentation (issue 1222)', () => {
     expect(bubble.getAttribute('data-gds-message-bubble')).toBe('warning');
     expect(bubble.style.background).toBe('var(--gds-badge-soft-warning)');
     expect(bubble.style.color).toBe('var(--gds-badge-soft-warning-fg)');
-    expect(bubble.style.maxInlineSize).toBe('100%');
+    expect(bubble.style.maxInlineSize).toBe('var(--gds-message-bubble-width-full)');
     expect(container.querySelector('[data-gds-message] p[style]')!.getAttribute('style')).toContain('--gds-accent-forest-base');
     await expectNoAxeViolations(container);
   });
 
   it('keeps the earlier width and system bubble without the new props', () => {
     const { container } = renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={[messages[0]!, notice]} />);
-    expect(bubbles(container)[0]!.style.maxInlineSize).toBe('80%');
+    expect(bubbles(container)[0]!.style.maxInlineSize).toBe('var(--gds-message-bubble-width-default)');
     expect(bubbles(container)[1]!.style.padding).not.toBe('');
     expect(screen.getByText(/^System message, .+:$/).parentElement!.querySelectorAll('p')).toHaveLength(1);
   });

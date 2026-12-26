@@ -83,7 +83,7 @@ export interface GdsMessageThreadProps {
   loadingOlder?: boolean;
   /** Called to fetch older messages. */
   onLoadOlder?: () => void;
-  /** Widest a bubble gets: `default` 80% of the thread, `wide` 92%, `full` all of it. */
+  /** Widest a bubble gets, from the `--gds-message-bubble-width-*` tokens. */
   bubbleWidth?: 'default' | 'wide' | 'full';
   /**
    * Where the action button sits: `beside` the bubble, or `below` it in the row of reactions,
@@ -96,7 +96,11 @@ export interface GdsMessageThreadProps {
   systemVariant?: 'bubble' | 'compact';
 }
 
-const BUBBLE_WIDTHS = { default: '80%', wide: '92%', full: '100%' } as const;
+const BUBBLE_WIDTHS = {
+  default: 'var(--gds-message-bubble-width-default)',
+  wide: 'var(--gds-message-bubble-width-wide)',
+  full: 'var(--gds-message-bubble-width-full)',
+} as const;
 
 // Named in full so the token reachability gate sees each one.
 const BUBBLE_COLOURS = {
