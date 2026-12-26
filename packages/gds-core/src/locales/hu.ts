@@ -528,4 +528,8 @@ export const hu = {
   'gds.sortable.cancelled': "Az áthelyezés megszakítva. {item} visszakerült a(z) {total}/{position}. pozícióba",
   'gds.wizard.optionalStep': "Nem kötelező lépés",
   'gds.wizard.skip': "Kihagyás",
+  'gds.unsavedChanges.title': "Nem mentett módosítások",
+  'gds.unsavedChanges.message': "A módosítások nincsenek mentve. Ha elhagyja ezt az oldalt, elvesznek.",
+  'gds.unsavedChanges.stay': "Maradok",
+  'gds.unsavedChanges.leave': "Kilépés",
 };

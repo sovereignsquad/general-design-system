@@ -528,4 +528,8 @@ export const en = {
   'gds.sortable.cancelled': "Reordering cancelled. {item} is back at position {position} of {total}",
   'gds.wizard.optionalStep': "Optional step",
   'gds.wizard.skip': "Skip",
+  'gds.unsavedChanges.title': "Unsaved changes",
+  'gds.unsavedChanges.message': "Your changes are not saved. If you leave this page, they are lost.",
+  'gds.unsavedChanges.stay': "Stay",
+  'gds.unsavedChanges.leave': "Leave",
 };

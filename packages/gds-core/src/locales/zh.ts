@@ -528,4 +528,8 @@ export const zh = {
   'gds.sortable.cancelled': "已取消移动。{item}回到第 {position} 位（共 {total} 位）",
   'gds.wizard.optionalStep': "可选步骤",
   'gds.wizard.skip': "跳过",
+  'gds.unsavedChanges.title': "未保存的更改",
+  'gds.unsavedChanges.message': "您的更改尚未保存。如果离开此页面，这些更改将会丢失。",
+  'gds.unsavedChanges.stay': "留下",
+  'gds.unsavedChanges.leave': "离开",
 };

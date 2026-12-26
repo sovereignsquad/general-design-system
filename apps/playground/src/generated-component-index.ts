@@ -1940,6 +1940,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsUnsavedChangesDialog",
+    "status": "registered",
+    "home": {
+      "id": "unsaved-changes",
+      "family": "feedback",
+      "section": "Overlays & Feedback"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsUsageGuidance",
     "status": "registered",
     "home": {

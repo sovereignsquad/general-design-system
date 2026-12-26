@@ -36,6 +36,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Give every colour a name that says which colour it is.'],
     donts: ['Do not rely on colour to say which option is chosen.'],
   },
+  'unsaved-changes': {
+    whenToUse: 'A form where typed work is lost if the reader leaves before saving.',
+    whenNotToUse: 'When the form saves as the reader types, or holds too little to matter.',
+    states: [
+      { name: 'Nothing changed', description: 'No question is asked and nothing is held.' },
+      { name: 'Waiting for an answer', description: 'The dialog waits for a choice. Closing it keeps the reader on the page.' },
+    ],
+    dos: ['Warn only while the values differ from the saved ones, so that undoing an edit removes the warning.'],
+    donts: ['Do not use it to keep readers on a page for any other reason.'],
+  },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',

@@ -528,4 +528,8 @@ export const ru = {
   'gds.sortable.cancelled': "Перемещение отменено. {item}: снова позиция {position} из {total}",
   'gds.wizard.optionalStep': "Необязательный шаг",
   'gds.wizard.skip': "Пропустить",
+  'gds.unsavedChanges.title': "Несохранённые изменения",
+  'gds.unsavedChanges.message': "Изменения не сохранены. Если вы покинете эту страницу, они будут потеряны.",
+  'gds.unsavedChanges.stay': "Остаться",
+  'gds.unsavedChanges.leave': "Уйти",
 };

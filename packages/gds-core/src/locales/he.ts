@@ -528,4 +528,8 @@ export const he = {
   'gds.sortable.cancelled': "ההזזה בוטלה. {item} חזר למיקום {position} מתוך {total}",
   'gds.wizard.optionalStep': "שלב אופציונלי",
   'gds.wizard.skip': "דלג",
+  'gds.unsavedChanges.title': "שינויים שלא נשמרו",
+  'gds.unsavedChanges.message': "השינויים לא נשמרו. אם תעזבו את הדף הזה, הם יאבדו.",
+  'gds.unsavedChanges.stay': "להישאר",
+  'gds.unsavedChanges.leave': "לעזוב",
 };

@@ -528,4 +528,8 @@ export const ar = {
   'gds.sortable.cancelled': "تم إلغاء النقل. عاد {item} إلى الموضع {position} من {total}",
   'gds.wizard.optionalStep': "خطوة اختيارية",
   'gds.wizard.skip': "تخطي",
+  'gds.unsavedChanges.title': "تغييرات غير محفوظة",
+  'gds.unsavedChanges.message': "لم يتم حفظ تغييراتك. إذا غادرت هذه الصفحة، فستفقدها.",
+  'gds.unsavedChanges.stay': "البقاء",
+  'gds.unsavedChanges.leave': "مغادرة",
 };

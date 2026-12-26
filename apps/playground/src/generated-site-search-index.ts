@@ -1473,6 +1473,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:unsaved-changes",
+    "title": "Unsaved Changes Warning",
+    "href": "/patterns/feedback#entry-unsaved-changes",
+    "group": "Patterns",
+    "description": "A form asks before its unsaved changes are lost to a link, a router navigation, a reload or a closed tab.",
+    "keywords": [
+      "Overlays & Feedback"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -3738,6 +3748,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/foundations#entry-typography",
     "group": "Components",
     "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsUnsavedChangesDialog",
+    "title": "GdsUnsavedChangesDialog",
+    "href": "/patterns/feedback#entry-unsaved-changes",
+    "group": "Components",
+    "description": "Unsaved Changes Warning · Overlays & Feedback",
     "keywords": []
   },
   {

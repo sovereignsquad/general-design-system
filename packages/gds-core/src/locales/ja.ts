@@ -528,4 +528,8 @@ export const ja = {
   'gds.sortable.cancelled': "移動をキャンセルしました。{item} は {position}/{total} の位置に戻りました",
   'gds.wizard.optionalStep': "任意のステップ",
   'gds.wizard.skip': "スキップ",
+  'gds.unsavedChanges.title': "未保存の変更",
+  'gds.unsavedChanges.message': "変更は保存されていません。このページを離れると、変更内容は失われます。",
+  'gds.unsavedChanges.stay': "このページにとどまる",
+  'gds.unsavedChanges.leave': "ページを離れる",
 };

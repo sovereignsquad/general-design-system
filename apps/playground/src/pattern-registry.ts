@@ -1135,6 +1135,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsChipMultiSelect',
   },
   {
+    id: 'unsaved-changes',
+    title: 'Unsaved Changes Warning',
+    docSection: 'Feedback & Messaging',
+    family: 'feedback',
+    section: 'Overlays & Feedback',
+    summary: 'A form asks before its unsaved changes are lost to a link, a router navigation, a reload or a closed tab.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsUnsavedChangesDialog',
+  },
+  {
     id: 'notifications',
     title: 'Notifications',
     docSection: 'Feedback & Messaging',

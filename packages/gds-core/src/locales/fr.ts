@@ -528,4 +528,8 @@ export const fr = {
   'gds.sortable.cancelled': "Déplacement annulé. {item} est de retour à la position {position} sur {total}",
   'gds.wizard.optionalStep': "Étape facultative",
   'gds.wizard.skip': "Ignorer",
+  'gds.unsavedChanges.title': "Modifications non enregistrées",
+  'gds.unsavedChanges.message': "Vos modifications ne sont pas enregistrées. Si vous quittez cette page, elles seront perdues.",
+  'gds.unsavedChanges.stay': "Rester",
+  'gds.unsavedChanges.leave': "Quitter",
 };

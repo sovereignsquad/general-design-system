@@ -142,6 +142,7 @@ export const provenPatternIds: readonly string[] = [
   "tree-view",
   "trust-layer",
   "typography",
+  "unsaved-changes",
   "upload-surfaces",
   "usage-guidance",
   "vocabulary-extension-lane",

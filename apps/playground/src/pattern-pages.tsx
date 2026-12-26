@@ -1,7 +1,7 @@
 import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { useHref, useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
 import { patternGuidance } from './pattern-guidance';
@@ -193,6 +193,9 @@ import {
   GdsPullToRefresh,
   GdsChipMultiSelect,
   GdsColorSwatchGroup,
+  GdsUnsavedChangesDialog,
+  useGdsUnsavedChangesGuard,
+  createGdsLinkNavigationAdapter,
   GdsSortableList,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -2638,6 +2641,32 @@ function MultiChoiceControlsDemo() {
   );
 }
 
+function UnsavedChangesDemo() {
+  const [saved, setSaved] = useState('Open day');
+  const [name, setName] = useState('Open day');
+  const navigate = useNavigate();
+  const base = useHref('/');
+  // The link path includes the site's base path, which the router adds itself.
+  const adapter = useMemo(
+    () => createGdsLinkNavigationAdapter((href) => navigate(href.startsWith(base) ? `/${href.slice(base.length)}` : href)),
+    [navigate, base],
+  );
+  const guard = useGdsUnsavedChangesGuard({ when: name !== saved, adapter });
+
+  return (
+    <SectionPanel title="Unsaved Changes Warning" description="Change the name, then follow the link or reload the page.">
+      <GdsStack gap="sm">
+        <TextInput label="Event name" value={name} onChange={(event) => setName(event.currentTarget.value)} />
+        <GdsInline gap="sm">
+          <Button onClick={() => setSaved(name)} disabled={name === saved}>Save</Button>
+          <GdsInlineLink href={base}>Back to the overview</GdsInlineLink>
+        </GdsInline>
+      </GdsStack>
+      <GdsUnsavedChangesDialog guard={guard} />
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4245,6 +4274,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SortableListDemo />;
     case 'multi-choice-controls':
       return <MultiChoiceControlsDemo />;
+    case 'unsaved-changes':
+      return <UnsavedChangesDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

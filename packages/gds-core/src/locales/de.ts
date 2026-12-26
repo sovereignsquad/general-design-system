@@ -528,4 +528,8 @@ export const de = {
   'gds.sortable.cancelled': "Verschieben abgebrochen. {item} ist wieder an Position {position} von {total}",
   'gds.wizard.optionalStep': "Optionaler Schritt",
   'gds.wizard.skip': "Überspringen",
+  'gds.unsavedChanges.title': "Nicht gespeicherte Änderungen",
+  'gds.unsavedChanges.message': "Ihre Änderungen sind nicht gespeichert. Wenn Sie diese Seite verlassen, gehen sie verloren.",
+  'gds.unsavedChanges.stay': "Bleiben",
+  'gds.unsavedChanges.leave': "Verlassen",
 };
