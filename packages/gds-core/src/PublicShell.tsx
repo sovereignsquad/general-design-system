@@ -8,6 +8,7 @@ import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
+import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 
 /** Header presentation variant for {@link PublicShell}. */
 export type PublicShellHeaderVariant = 'default' | 'branded-quiet' | 'compact';
@@ -182,7 +183,7 @@ export function PublicShell({
     <AppShell
       className={classNames?.root}
       header={{ height: headerHeight }}
-      footer={usesSheetMobileNavigation ? { height: scaled('var(--gds-layout-footer-height, 68px)') } : undefined}
+      footer={usesSheetMobileNavigation ? { height: gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) } : undefined}
       padding={0}
     >
       {landmark.skipLink}
@@ -215,7 +216,7 @@ export function PublicShell({
       </AppShell.Header>
 
       {usesSheetMobileNavigation ? (
-        <AppShell.Footer withBorder>
+        <AppShell.Footer withBorder style={GDS_SHELL_FOOTER_STYLE}>
           <Container size={containerSize} h="100%">
             <Group h="100%" justify="space-around" wrap="nowrap">
               {mobileNavigation}
