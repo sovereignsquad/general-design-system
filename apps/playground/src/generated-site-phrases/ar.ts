@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "مقاس",
   "Sizes and Shapes per Theme": "الأحجام والأشكال لكل سمة",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "تنتمي الهياكل العظمية إلى تخطيطات معروفة، بينما تنتمي أدوات التحميل إلى الإجراءات وتحتاج العمليات الأطول إلى حالة نصية واضحة.",
+  "Skip": "تخطي",
   "Skyline indigo": "نيلي الأفق",
   "Slider": "المنزلق",
   "Slider and rating": "المنزلق والتقييم",

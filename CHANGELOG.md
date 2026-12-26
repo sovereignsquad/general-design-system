@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsWizardStepper`: skip an optional step (#1160)
+
+- Optional steps offer Skip; new `onSkip` and `skipLabel` props. Required steps are unchanged.
+- The "Optional step" note is translated; it was English in every locale.
+
 ### Multi-select chips and colour swatches (#1159)
 
 - New `GdsChipMultiSelect` (several of a few options) and `GdsColorSwatchGroup` (one colour, by name) in `@sovereignsquad/gds-core`.

@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "גוֹדֶל",
   "Sizes and Shapes per Theme": "גדלים וצורות לכל ערכת נושא",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "שלדים שייכים לפריסות ידועות, בעוד שמעמיסים שייכים לפעולות ופעולות ארוכות יותר זקוקות לסטטוס טקסט מפורש.",
+  "Skip": "דלג",
   "Skyline indigo": "אינדיגו קו רקיע",
   "Slider": "מחוון",
   "Slider and rating": "סליידר ודירוג",

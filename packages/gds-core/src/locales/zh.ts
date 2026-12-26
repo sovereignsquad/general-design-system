@@ -526,4 +526,6 @@ export const zh = {
   'gds.sortable.pickedUp': "已拾取 {item}，位置为 {position}（共 {total}）",
   'gds.sortable.over': "{item}位于第 {position} 位（共 {total} 位）",
   'gds.sortable.cancelled': "已取消移动。{item}回到第 {position} 位（共 {total} 位）",
+  'gds.wizard.optionalStep': "可选步骤",
+  'gds.wizard.skip': "跳过",
 };

@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "Размер",
   "Sizes and Shapes per Theme": "Размеры и формы для каждой темы",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "Скелеты принадлежат известным макетам, тогда как загрузчики принадлежат действиям, а для более длительных операций требуется явный текстовый статус.",
+  "Skip": "Пропустить",
   "Skyline indigo": "Горизонт индиго",
   "Slider": "Слайдер",
   "Slider and rating": "Слайдер и рейтинг",

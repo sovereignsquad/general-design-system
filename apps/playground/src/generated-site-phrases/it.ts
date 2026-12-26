@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "Misurare",
   "Sizes and Shapes per Theme": "Dimensioni e forme per tema",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "Gli scheletri appartengono a layout noti, mentre i caricatori appartengono ad azioni e le operazioni più lunghe necessitano di uno stato di testo esplicito.",
+  "Skip": "Salta",
   "Skyline indigo": "Indaco dell'orizzonte",
   "Slider": "Dispositivo di scorrimento",
   "Slider and rating": "Dispositivo di scorrimento e valutazione",

@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "尺寸",
   "Sizes and Shapes per Theme": "每个主题的尺寸和形状",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "骨架属于已知布局，而加载程序属于操作，较长的操作需要明确的文本状态。",
+  "Skip": "跳过",
   "Skyline indigo": "天际线靛蓝",
   "Slider": "滑块",
   "Slider and rating": "滑块和评级",

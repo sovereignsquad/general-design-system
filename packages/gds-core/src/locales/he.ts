@@ -526,4 +526,6 @@ export const he = {
   'gds.sortable.pickedUp': "{item} נבחר, מיקום {position} מתוך {total}",
   'gds.sortable.over': "{item} נמצא במיקום {position} מתוך {total}",
   'gds.sortable.cancelled': "ההזזה בוטלה. {item} חזר למיקום {position} מתוך {total}",
+  'gds.wizard.optionalStep': "שלב אופציונלי",
+  'gds.wizard.skip': "דלג",
 };

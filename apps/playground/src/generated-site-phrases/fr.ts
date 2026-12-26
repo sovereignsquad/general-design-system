@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "Taille",
   "Sizes and Shapes per Theme": "Tailles et formes par thème",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "Les squelettes appartiennent à des mises en page connues, tandis que les chargeurs appartiennent à des actions et que les opérations plus longues nécessitent un statut de texte explicite.",
+  "Skip": "Ignorer",
   "Skyline indigo": "Horizon indigo",
   "Slider": "Curseur",
   "Slider and rating": "Curseur et note",

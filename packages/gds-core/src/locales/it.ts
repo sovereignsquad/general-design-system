@@ -526,4 +526,6 @@ export const it = {
   'gds.sortable.pickedUp': "Prelevato {item}, posizione {position} di {total}",
   'gds.sortable.over': "{item} è nella posizione {position} di {total}",
   'gds.sortable.cancelled': "Spostamento annullato. {item} è tornato alla posizione {position} di {total}",
+  'gds.wizard.optionalStep': "Passaggio facoltativo",
+  'gds.wizard.skip': "Salta",
 };

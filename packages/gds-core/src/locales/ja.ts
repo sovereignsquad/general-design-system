@@ -526,4 +526,6 @@ export const ja = {
   'gds.sortable.pickedUp': "{item} を選択しました。位置 {position}/{total}",
   'gds.sortable.over': "{item} は {position}/{total} の位置にあります",
   'gds.sortable.cancelled': "移動をキャンセルしました。{item} は {position}/{total} の位置に戻りました",
+  'gds.wizard.optionalStep': "任意のステップ",
+  'gds.wizard.skip': "スキップ",
 };

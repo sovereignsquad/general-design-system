@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "크기",
   "Sizes and Shapes per Theme": "테마별 크기 및 모양",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "스켈레톤은 알려진 레이아웃에 속하지만 로더는 액션에 속하고 더 긴 작업에는 명시적인 텍스트 상태가 필요합니다.",
+  "Skip": "건너뛰기",
   "Skyline indigo": "스카이라인 인디고",
   "Slider": "슬라이더",
   "Slider and rating": "슬라이더 및 등급",

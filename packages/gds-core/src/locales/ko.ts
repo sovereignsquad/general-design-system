@@ -526,4 +526,6 @@ export const ko = {
   'gds.sortable.pickedUp': "{total} 중 {position} 위치에서 {item}을(를) 선택했습니다.",
   'gds.sortable.over': "{item}은(는) {total}의 {position} 위치에 있습니다.",
   'gds.sortable.cancelled': "이동이 취소되었습니다. {item}이(가) {total}개 중 {position}번째 위치로 돌아왔습니다.",
+  'gds.wizard.optionalStep': "선택 단계",
+  'gds.wizard.skip': "건너뛰기",
 };

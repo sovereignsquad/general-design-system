@@ -2134,6 +2134,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Size": "Méret",
   "Sizes and Shapes per Theme": "Méretek és formák témánként",
   "Skeletons belong to known layouts, while loaders belong to actions and longer operations need explicit text status.": "A csontvázak az ismert elrendezésekhez tartoznak, míg a betöltők a műveletekhez tartoznak, és a hosszabb műveletekhez explicit szövegállapot szükséges.",
+  "Skip": "Kihagyás",
   "Skyline indigo": "Skyline indigó",
   "Slider": "Csúszka",
   "Slider and rating": "Csúszka és értékelés",
