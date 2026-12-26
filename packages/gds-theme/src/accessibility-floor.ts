@@ -222,6 +222,34 @@ export const gdsAccessibilityFloorRules: readonly GdsFloorRule[] = [
     },
   },
   {
+    id: 'state-role-surface-contrast',
+    axis: 'color',
+    wcag: '1.4.11 Non-text Contrast (AA)',
+    rationale: 'State colours paint meters, chart series, dots and borders, and state text reads as body copy, so both have to be seen on the page and the card.',
+    evaluate(ctx) {
+      const out: GdsFloorViolation[] = [];
+      for (const role of ['success', 'warning', 'danger', 'info'] as const) {
+        for (const [token, surfaces, minimum] of [
+          [`--gds-state-${role}`, ['--gds-bg-page', '--gds-bg-card'], 3],
+          [`--gds-state-${role}-text`, ['--gds-bg-card'], 4.5],
+        ] as const) {
+          const colour = ctx.tokens[token];
+          if (!colour) continue;
+          for (const surface of surfaces) {
+            const background = ctx.tokens[surface];
+            if (!background) continue;
+            const ratio = contrastRatio(colour, background, background);
+            if (ratio === null || ratio < minimum) {
+              out.push(violation(ctx, this, `${token} ${colour} on ${surface} ${background} = ${shown(ratio, minimum)}:1`, `>= ${minimum}:1`,
+                'Supply a darker (light scheme) or lighter (dark scheme) state colour.'));
+            }
+          }
+        }
+      }
+      return out;
+    },
+  },
+  {
     id: 'brand-fill-not-text-colour',
     axis: 'color',
     wcag: '1.4.11 Non-text Contrast (AA)',

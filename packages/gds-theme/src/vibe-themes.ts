@@ -7,6 +7,8 @@ import {
   deriveVibeSemanticCssVariables,
   getGdsVibeCardSurface,
   applyGdsGreyWhenText,
+  resolveGdsStateRoles,
+  type GdsStateHues,
   type SemanticPair,
 } from './semantic-token-source';
 import { gdsThemePresetRegistry } from './presets';
@@ -58,6 +60,8 @@ export interface GdsVibeActionGradient {
 
 /** Atmosphere fields of a {@link GdsVibeTheme}; a preset definition declares these plus its id. */
 export interface GdsVibeThemeFields {
+  /** State colours of the brand; omitted roles and schemes are derived. */
+  states?: GdsStateHues;
   /** Human-readable theme name. */
   label: string;
   /** Primary brand color. */
@@ -243,7 +247,7 @@ function resolveVibeSemanticCssVariables(id: GdsThemePresetId, vibe: GdsVibeThem
     // A hand-authored brand primary or state info equal to the body text colour takes the
     // readable grey, as in the derived presets. Chart roles are measured against the card and
     // seeded from the accent, both of which the hand-authored layer may replace.
-    const greyed = applyGdsGreyWhenText(merged);
+    const greyed = resolveGdsStateRoles(applyGdsGreyWhenText(merged), vibe.states, id);
     return { ...greyed, ...emitChartCssVariables(greyed), ...emitSurfaceHierarchyCssVariables(greyed, { light: vibe.shellLight, dark: vibe.shellDark }) };
   }
 

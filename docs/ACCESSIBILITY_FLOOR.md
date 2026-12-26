@@ -16,7 +16,7 @@ is not enforced yet. Severity is set per finding inside each rule's `evaluate`, 
 This file is GENERATED from `packages/gds-theme/src/accessibility-floor.ts`. A floor described
 differently from how it is checked is a floor nobody can rely on — run `npm run docs:a11y-floor`.
 
-## Rules (20)
+## Rules (21)
 
 - **focus-ring-min-width** (reaction axis, 2.4.11 Focus Appearance (AA)) — Below 2px a focus ring is not reliably visible, and a keyboard user has no other indication of where they are.
 - **focus-ring-is-not-removed** (reaction axis, 2.4.7 Focus Visible (AA)) — A theme must not be able to erase focus indication by setting the ring to none or transparent, directly or through a var() reference, or by pointing it at a role that does not exist. `--gds-focus-ring-color`, with `--gds-focus-ring-width`, `-offset` and `-style`, is the canonical focus role that every GDS focus indicator renders; its colour is held to 3:1 on the page and on the card by the contrast report.
@@ -25,6 +25,7 @@ differently from how it is checked is a floor nobody can rely on — run `npm ru
 - **motion-duration-bounded** (motion axis, 2.2.2 Pause, Stop, Hide (A)) — A transition longer than two seconds is an animation the user cannot skip.
 - **reduced-motion-not-overridden** (motion axis, 2.3.3 Animation from Interactions (AAA)) — A theme may make motion calmer than the user asked for; it may never make it louder.
 - **badge-tone-pairs-legible** (color axis, 1.4.3 Contrast (Minimum) (AA)) — A status badge is often the only signal that something needs attention, so an illegible one is a functional failure rather than a cosmetic one.
+- **state-role-surface-contrast** (color axis, 1.4.11 Non-text Contrast (AA)) — State colours paint meters, chart series, dots and borders, and state text reads as body copy, so both have to be seen on the page and the card.
 - **brand-fill-not-text-colour** (color axis, 1.4.11 Non-text Contrast (AA)) — A primary control or info badge filled with the body text colour reads as text, not as a control.
 - **surface-hierarchy-legible** (color axis, 1.4.3 Contrast (Minimum) (AA); 1.4.11 Non-text Contrast (AA)) — Text on the sidebar and on raised panels is still text, and a strong border exists to be seen.
 - **nav-states-legible** (color axis, 1.4.3 Contrast (Minimum) (AA); 1.4.11 Non-text Contrast (AA)) — The active navigation item is where the user is; its label must be readable and its indicator visible against the sidebar.

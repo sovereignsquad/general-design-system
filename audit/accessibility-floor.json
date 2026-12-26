@@ -1,6 +1,6 @@
 {
   "presetsChecked": 60,
-  "rulesEvaluated": 20,
+  "rulesEvaluated": 21,
   "violationCount": 0,
   "reportCount": 10,
   "rules": [
@@ -45,6 +45,12 @@
       "axis": "color",
       "wcag": "1.4.3 Contrast (Minimum) (AA)",
       "rationale": "A status badge is often the only signal that something needs attention, so an illegible one is a functional failure rather than a cosmetic one."
+    },
+    {
+      "id": "state-role-surface-contrast",
+      "axis": "color",
+      "wcag": "1.4.11 Non-text Contrast (AA)",
+      "rationale": "State colours paint meters, chart series, dots and borders, and state text reads as body copy, so both have to be seen on the page and the card."
     },
     {
       "id": "brand-fill-not-text-colour",

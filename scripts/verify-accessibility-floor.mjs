@@ -32,6 +32,8 @@ const canaryTokens = {
   '--gds-badge-soft-info': '#ffffff',
   '--gds-badge-soft-info-fg': '#fefefe',
   // A near-white series on the white card: chart-roles-legible.
+  // A state colour that cannot be seen on the page: state-role-surface-contrast.
+  '--gds-state-warning': '#ffffff',
   // Brand primary in the body text colour: brand-fill-not-text-colour.
   // Body text on a dark raised panel: surface-hierarchy-legible. Page, sidebar and card all
   // white: surface-separation.

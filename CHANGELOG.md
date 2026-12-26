@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Preset state colours (#824)
+
+- `GdsVibeTheme.states` supplies success, warning, danger and info colours per scheme; omitted values are derived as before.
+- New roles `--gds-state-{success,warning,danger,info}-text`. `TrustLayer` status text uses them, so it is darker in light schemes and lighter in dark ones.
+- New blocking floor rule `state-role-surface-contrast`.
+- The `harbor` light warning changes from `#c78a2c` (2.77:1 on its page) to `#a66f1b`.
+
 ### Context switcher (#1197)
 
 - `GdsContextSwitcher` shows contexts as a rail on wide screens (`presentation="rail"`) and as a header button opening a sheet on phones (`presentation="button"`), with a second line, an unread mark and arrow-key movement.
