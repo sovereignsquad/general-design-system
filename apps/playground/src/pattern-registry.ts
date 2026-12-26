@@ -214,7 +214,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Discovery & Listing',
     summary: 'Third-party embeds and maps must render inside the sanctioned GDS containment surface.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'MapPanel',
+    sourceComponent: 'MapPanel / GdsBrowseCanvas',
   },
   {
     id: 'buttons',
@@ -404,7 +404,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Map System',
     summary: 'Embeds and third-party maps must live inside sanctioned panel chrome with governed states.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'MapPanel',
+    sourceComponent: 'MapPanel / GdsBrowseCanvas',
   },
   {
     id: 'detail-profile-shell',
