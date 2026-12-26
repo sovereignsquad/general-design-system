@@ -1,6 +1,6 @@
 # General Design System (GDS)
 
-> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->356<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
+> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->357<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
 
 This file is the entry point for AI coding agents (any LLM-powered coding tool). It tells you what GDS is, how to install it, the non-negotiable rules, and where to read more. When building UI for a project that uses GDS, follow these rules and compose the shipped components — do not author parallel primitives or raw CSS.
 
@@ -109,6 +109,7 @@ Start a full page from a governed page template when one matches the task, befor
   - `MetricCard` — one numeric KPI (a count, amount, ratio or duration) and its trend. Not for identifiers, addresses, selections, categorical labels or `-` placeholders; label/value text goes to `DetailFactsTable`.
   - `ProgressCard` — an operation in flight (`role="progressbar"`). A static measurement is a `GdsMeter`.
   - `GdsMeter` — a static measurement within a known range (score, completion %, quota usage) with `role="meter"`; not a progress bar.
+- Accessibility mode (125 to 200% text, default 200%, zoom lock lifted, off by default): `GdsAccessibilityModeSwitch`, `useGdsAccessibilityMode()`, `GdsProvider` `accessibilityMode`; see docs/PWA_VIEWPORT_POLICY.md
 - `DiscoveryShell` phone bottom bar (`phoneNavigation="bottom-bar"`): `SidebarNavItem`s stack icon over label and share the width; the document gets `scroll-padding-bottom` while the bar is shown; shell footers and the bar count the bottom safe-area inset once
 - Bottom navigation counts: `BottomTabBar` items take `count`, `countLabel` and `countCap` (capped `GdsCountBadge`, part of the tab's accessible name)
 - People: `GdsGeneratedAvatar` (person avatar: `src` photo with initials fallback, `size` `xs`-`xl`; `name` is the accessible name)
