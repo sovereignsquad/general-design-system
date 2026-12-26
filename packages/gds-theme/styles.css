@@ -2419,6 +2419,79 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   z-index: calc(var(--mantine-z-index-overlay, 200) + 1);
 }
 
+/* Accessibility mode: type and rem-based sizes follow the root; shells scale their pixel tokens.
+   --gds-text-scale carries the chosen step. */
+html[data-gds-accessibility-mode='on'] {
+  --gds-text-scale: 2;
+  font-size: calc(var(--gds-text-scale) * 100%);
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='125'] {
+  --gds-text-scale: 1.25;
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='150'] {
+  --gds-text-scale: 1.5;
+}
+html[data-gds-accessibility-mode='on'][data-gds-text-size='175'] {
+  --gds-text-scale: 1.75;
+}
+html[data-gds-accessibility-mode='on'] * {
+  overflow-wrap: break-word !important;
+  hyphens: auto;
+}
+/* Capped at their container, a long address, URL or heading word has a line to break on. */
+html[data-gds-accessibility-mode='on'] :is(a, h1, h2, h3, h4, h5, h6) {
+  max-width: 100% !important;
+  min-width: 0;
+}
+html[data-gds-accessibility-mode='on'] main p {
+  white-space: normal !important;
+}
+html[data-gds-accessibility-mode='on'] .mantine-Button-root {
+  height: auto;
+  min-height: var(--button-height);
+}
+html[data-gds-accessibility-mode='on'] .mantine-Button-label {
+  white-space: normal;
+}
+/* The gradient brand button's pixel label floor does not follow the root; the type token does. */
+html[data-gds-accessibility-mode='on'] .mantine-Button-root[data-gds-brand-button='gradient'] {
+  font-size: var(--gds-font-size-sm) !important;
+}
+/* A header row wider than the screen scrolls, so no control is squeezed or cut off. */
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content {
+  overflow-x: auto;
+}
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
+  min-width: max-content !important;
+}
+/* gds:accessibility-mode-spacing:start */
+/* At phone width the wide spacing steps fall back to small ones, so the content keeps the screen.
+   !important outranks the theme variables the provider sets inline. */
+@media (max-width: 48em) {
+  html:root[data-gds-accessibility-mode='on'] {
+    --gds-space-md: var(--gds-space-2xs) !important;
+    --gds-space-lg: var(--gds-space-xs) !important;
+    --gds-space-xl: var(--gds-space-xs) !important;
+    --gds-space-2xl: var(--gds-space-xs) !important;
+    --gds-space-3xl: var(--gds-space-xs) !important;
+  }
+  /* Rows of content wrap instead of running off the screen. */
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root {
+    flex-wrap: wrap;
+  }
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root > *,
+  html[data-gds-accessibility-mode='on'] main .mantine-Stack-root > * {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+/* gds:accessibility-mode-spacing:end */
+.gds-accessibility-switch__body,
+.gds-accessibility-size__body {
+  align-items: center;
+  min-block-size: var(--gds-control-height-md);
+}
+
 /* Shell skip link: parked above the viewport until it takes focus. */
 .gds-skip-link {
   position: fixed;
@@ -2863,4 +2936,10 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
    .gds-paper/.gds-card rule, including the !important ones, so the tint is never dropped. */
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
+}
+
+/* A long word in a checkbox, radio or switch label breaks instead of widening the control. */
+.gds-choice-label {
+  min-width: 0;
+  overflow-wrap: break-word;
 }

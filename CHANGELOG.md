@@ -9,6 +9,24 @@ All notable policy changes to the General Design System are recorded here.
 - New `contentVerticalAlign` (`start`, default, or `center`) and `contentFill` (`viewport` or `container`).
 - The preset main region is `100dvh` high (`100vh` where unsupported), so it no longer reaches under a mobile browser toolbar.
 
+### Top safe-area inset, destructive icon and choice labels (#1207)
+
+- `DiscoveryShell` (and `AppShell`, `DocsShell`) and `PublicShell` add the top safe-area inset to the header, above its content.
+- A destructive `ConfirmDialog` without `confirmAction` shows the delete icon.
+- A long word in a `Checkbox`, `Radio` or `Switch` label wraps.
+
+### Accessibility mode: zoom and larger text (#1162)
+
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
+- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
+- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
+
+### Shell footers count the bottom safe area once (#1205)
+
+- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
+- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

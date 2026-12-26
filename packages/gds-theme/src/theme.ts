@@ -226,16 +226,19 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       }),
     },
     Checkbox: {
+      classNames: { labelWrapper: 'gds-choice-label' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('checkbox', ['size'], controlStep(props.size, 'sm')) ?? {},
       }),
     },
     Radio: {
+      classNames: { labelWrapper: 'gds-choice-label' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('radio', ['size', 'icon-size'], controlStep(props.size, 'sm')) ?? {},
       }),
     },
     Switch: {
+      classNames: { labelWrapper: 'gds-choice-label' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('switch', ['height', 'width', 'thumb-size', 'track-label-padding', 'label-font-size'], controlStep(props.size, 'sm')) ?? {},
       }),

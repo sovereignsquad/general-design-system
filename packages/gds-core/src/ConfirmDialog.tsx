@@ -13,7 +13,7 @@ export interface ConfirmDialogProps {
   onConfirm: () => void;
   title: string;
   children: ReactNode;
-  /** Semantic action id for the confirm button; defaults to `confirm`. */
+  /** Semantic action id for the confirm button; a destructive dialog without one shows the delete icon. */
   confirmAction?: SemanticAction;
   /** Semantic action id for the cancel button; defaults to `cancel`. */
   cancelAction?: SemanticAction;
@@ -41,7 +41,7 @@ export function ConfirmDialog({
   onConfirm,
   title,
   children,
-  confirmAction = 'confirm',
+  confirmAction: confirmActionProp,
   cancelAction = 'cancel',
   isDanger = true,
   loading = false,
@@ -50,6 +50,9 @@ export function ConfirmDialog({
   requireText,
 }: ConfirmDialogProps) {
   const { t } = useGdsTranslation();
+  // A destructive dialog with no named action keeps the "Confirm" label under the delete icon.
+  const destructiveDefault = isDanger && !confirmActionProp;
+  const confirmAction = confirmActionProp ?? (isDanger ? 'delete' : 'confirm');
   const [typed, setTyped] = useState('');
   useEffect(() => setTyped(''), [opened, requireText]);
   const matches = !requireText || typed === requireText;
@@ -90,7 +93,7 @@ export function ConfirmDialog({
       ) : null}
       <Group justify="flex-end">
         <SemanticButton action={cancelAction} label={cancelLabel} variant="default" onClick={onClose} disabled={loading} />
-        <SemanticButton action={confirmAction} label={confirmLabel} destructive={isDanger} onClick={onConfirm} loading={loading} disabled={!matches} />
+        <SemanticButton action={confirmAction} label={confirmLabel ?? (destructiveDefault ? t('gds.action.confirm', 'Confirm') : undefined)} destructive={isDanger} onClick={onConfirm} loading={loading} disabled={!matches} />
       </Group>
     </Modal>
   );

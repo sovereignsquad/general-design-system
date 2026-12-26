@@ -56,6 +56,7 @@ export { createBrandTheme, deriveBrandSemanticTokens, brandContrastRatio, GdsBra
 export type { CreateRoleBrandThemeOptions, RoleBrandThemeResult, GdsBrandContrastFinding, GdsBrandRoles, GdsBrandRoleValue } from './brand-tokens';
 export type { BrandColorRamp, BrandColorRamps, BrandFonts, ClassUsaColorRampName, ClassUsaColorRamps, CreateBrandThemeOptions, GdsBrandGeometryOptions, CreateClassUsaBrandThemeOptions, GoldAthleteColorRampName, GoldAthleteColorRamps, CreateGoldAthleteBrandThemeOptions, BrandSemanticRole, BrandThemeResult } from './brand-tokens';
 export { getGdsPwaViewportMetaContent } from './viewport';
+export type { GdsAccessibilityModeSettings, GdsAccessibilityModeState, GdsAccessibilityTextSize } from './accessibility-mode.client';
 export type { GdsPwaViewportOptions, GdsViewportZoomPolicy } from './viewport';
 export { getGdsWebAppManifest, gdsSafeAreaInset } from './pwa';
 export type { GdsWebAppManifest, GdsWebAppManifestOptions, GdsWebAppManifestIcon, GdsWebAppManifestDisplay } from './pwa';
