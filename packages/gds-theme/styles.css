@@ -2863,3 +2863,9 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
 }
+
+/* A long word in a checkbox, radio or switch label breaks instead of widening the control. */
+.gds-choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
