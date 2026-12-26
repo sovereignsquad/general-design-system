@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Alert, Button, Group, Paper, Stack, Text, TextInput } from '@mantine/core';
-import { ConfirmDialog, holdComposingEnter, type GdsTypedTextMatch } from './ConfirmDialog';
+import { ConfirmDialog, type GdsTypedTextMatch } from './ConfirmDialog';
+import { holdComposingEnter } from './composingEnter';
 import { GdsNotificationProvider, GdsToastViewport, useGdsNotifications, type GdsToastViewportProps } from './Notifications.client';
 import type { GdsNotificationMessage } from './Notifications.shared';
 import type { SemanticAction } from './vocabulary';

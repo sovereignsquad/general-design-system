@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Modal, Group, Stack, Text, TextInput } from '@mantine/core';
 import { gdsZIndexToken, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { SemanticButton } from './SemanticButton';
 import type { SemanticAction } from './vocabulary';
+import { holdComposingEnter } from './composingEnter';
 
 /** Props for `ConfirmDialog`. */
 export interface ConfirmDialogProps {
@@ -52,10 +53,6 @@ function comparable(text: string, match: GdsTypedTextMatch) {
   return match === 'case-insensitive' ? normalized.toLowerCase() : normalized;
 }
 
-/** Keeps the Enter that accepts an input-method composition from submitting the form. */
-export function holdComposingEnter(event: KeyboardEvent) {
-  if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault();
-}
 
 /**
  * Standardized destructive/confirmation dialog.
