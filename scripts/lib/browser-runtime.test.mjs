@@ -1,5 +1,9 @@
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { pickDevToolsPort, waitForCondition } from './browser-runtime.mjs';
+import { disposeBrowser, pickDevToolsPort, waitForCondition } from './browser-runtime.mjs';
 
 describe('pickDevToolsPort (#967)', () => {
   it('never returns a port Node fetch() refuses', () => {
@@ -29,5 +33,18 @@ describe('waitForCondition (#1140)', () => {
 
   it('resolves false when the deadline passes', async () => {
     await expect(waitForCondition(clientReturning([]), 'ready', { timeout: 5, interval: 1 })).resolves.toBe(false);
+  });
+});
+
+describe.skipIf(process.platform === 'win32')('disposeBrowser', () => {
+  it('ends the helper processes before removing the profile', async () => {
+    const userDataDir = mkdtempSync(join(tmpdir(), 'gds-dispose-'));
+    // The parent exits on SIGTERM; its helper ignores it and keeps writing into the profile.
+    const script = `(trap '' TERM; while :; do mkdir -p "$0/Default"; sleep 0.01; done) & echo ready; wait`;
+    const browser = spawn('sh', ['-c', script, userDataDir], { detached: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    await new Promise((resolve) => browser.stdout.once('data', resolve));
+    await disposeBrowser(browser, userDataDir);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(existsSync(userDataDir)).toBe(false);
   });
 });

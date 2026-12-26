@@ -66,6 +66,16 @@ export async function requestJson(url) {
   return response.json();
 }
 
+/** Chrome's helper processes can outlive the main one, so the whole process group is ended. */
+function endBrowserHelpers(browser) {
+  if (process.platform === 'win32' || !browser.pid) return;
+  try {
+    process.kill(-browser.pid, 'SIGKILL');
+  } catch (error) {
+    if (error.code !== 'ESRCH') throw error;
+  }
+}
+
 export async function disposeBrowser(browser, userDataDir) {
   // Wait for Chrome to actually exit before removing its profile dir, otherwise
   // the still-live process holds handles under Default/ and rmSync throws ENOTEMPTY.
@@ -77,6 +87,7 @@ export async function disposeBrowser(browser, userDataDir) {
       browser.kill('SIGTERM');
     });
   }
+  endBrowserHelpers(browser);
   try {
     rmSync(userDataDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 125 });
   } catch (error) {
@@ -123,7 +134,13 @@ export async function launchBrowser({
     'about:blank',
   ], {
     stdio: ['ignore', 'ignore', 'pipe'],
+    // A group of its own, so disposal reaches the helper processes.
+    detached: process.platform !== 'win32',
   });
+  // A detached browser would survive a gate that exits without disposing it.
+  const stopOnExit = () => endBrowserHelpers(browser);
+  process.once('exit', stopOnExit);
+  browser.once('exit', () => { endBrowserHelpers(browser); process.off('exit', stopOnExit); });
   if (unrefBrowser) {
     browser.unref();
   }
