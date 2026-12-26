@@ -382,6 +382,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:accessibility-mode",
+    "title": "Accessibility Mode",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Patterns",
+    "description": "A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:form-field",
     "title": "Form Field",
     "href": "/components#entry-form-field",
@@ -2452,11 +2462,27 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsAccessibilityModeSwitch",
+    "title": "GdsAccessibilityModeSwitch",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Components",
+    "description": "Accessibility Mode · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsAccessibilitySystemReference",
     "title": "GdsAccessibilitySystemReference",
     "href": "/foundations#entry-accessibility-floor",
     "group": "Components",
     "description": "Accessibility Floor · Accessibility",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsActionMenu",
+    "title": "GdsActionMenu",
+    "href": "/patterns/operations#entry-action-bar",
+    "group": "Components",
+    "description": "Action Bar · Workflow Guidance",
     "keywords": []
   },
   {
