@@ -1,6 +1,6 @@
 {
   "evaluated": 1529,
-  "gapCount": 335,
+  "gapCount": 333,
   "excludedCount": 92,
   "byKind": {
     "prop": {
@@ -9,7 +9,7 @@
     },
     "variant": {
       "evaluated": 146,
-      "gaps": 36
+      "gaps": 34
     },
     "accent": {
       "evaluated": 10,
@@ -198,20 +198,6 @@
         {
           "obligation": "jsdoc",
           "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "GdsBrowseCanvasMapAdapterProps.renderedMode=split",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/BrowseCanvas.client.tsx",
-        "line": 29
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'split' is rendered by no playground demo"
         }
       ]
     },
@@ -2872,20 +2858,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'stacked' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "MediaFieldProps.mode=split",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/MediaField.tsx",
-        "line": 22
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'split' is rendered by no playground demo"
         }
       ]
     },
