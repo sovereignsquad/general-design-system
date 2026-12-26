@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsTabNav`: route tabs (#896)
+
+- New `GdsTabNav` in every `@sovereignsquad/gds-core` entry: a named `<nav>` of links, `aria-current="page"` on the one whose `href` equals `activeHref`, `linkComponent` for router links, and `overflow` `scroll` or `wrap`.
+- `@sovereignsquad/gds-theme/styles.css` gives `[data-gds-tab-nav-link]` the default tab look, the focus ring, the preset text colour and forced-colours treatment.
+
 ### Text prompts and typed confirmations (#826)
 
 - `useGdsConfirm().prompt(request)` resolves to one line of text or `null`.

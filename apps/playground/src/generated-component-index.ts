@@ -1940,6 +1940,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsTabNav",
+    "status": "registered",
+    "home": {
+      "id": "tab-nav",
+      "family": "components",
+      "section": "Navigation"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsTelemetryProvider",
     "status": "registered",
     "home": {

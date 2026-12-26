@@ -97,7 +97,7 @@ Start a full page from a governed page template when one matches the task, befor
 ## Component families
 
 - Layout: `GdsBox`, `GdsStack`, `GdsInline`, `GdsCluster`, `GdsGrid`, `GdsColumnGrid`/`GdsColumnGridItem` (named 12-column track-span grid), `GdsSplit`, `GdsSidebar`, `GdsContainer`, `GdsBleed`
-- Shells: `AppShell`, `PublicShell`, `AuthShell`, `ArticleShell`, `DiscoveryShell`, `WorkspaceHeader`, `PageHeader`, `GdsBreadcrumbs`. Page shells render the skip link and the `main` landmark; do not add your own
+- Shells: `AppShell`, `PublicShell`, `AuthShell`, `ArticleShell`, `DiscoveryShell`, `WorkspaceHeader`, `PageHeader`, `GdsBreadcrumbs`, `GdsTabNav` (route tabs as links; `Tabs` is for panels in one page). Page shells render the skip link and the `main` landmark; do not add your own
 - Cards/surfaces: `MetricCard`, `GdsStatFigure`, `ProgressCard`, `GdsMeter`, `ProductCard`, `PublicProductCard`, `EditorialCard`, `EditorialHero`, `InfoCard`, `SectionPanel`, `ReportingSection`, `AccentPanel`, `StatsStrip`
 - Component selection (full rules: COMPONENTS_AND_PATTERNS.md "Component Selection Rules"):
   - `SectionPanel` — the titled panel for dashboards, detail pages and settings groups. `tone="warning"`/`"critical"` sets only the background, so the title states the severity.

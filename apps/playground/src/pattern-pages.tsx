@@ -206,6 +206,7 @@ import {
   GdsSortableList,
   useGdsConfirm,
   GdsConfirmProvider,
+  GdsTabNav,
   GdsCompareButton,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
@@ -2852,6 +2853,30 @@ function SwipeActionsDemo() {
   );
 }
 
+function TabNavDemo() {
+  const [hash, setHash] = useState('#venue');
+  const items = [
+    { href: '#venue', label: 'Venue' },
+    { href: '#timetable', label: 'Timetable' },
+    { href: '#bookings', label: 'Bookings' },
+    { href: '#reviews', label: 'Reviews' },
+  ];
+
+  useEffect(() => {
+    const read = () => {
+      if (items.some((item) => item.href === window.location.hash)) setHash(window.location.hash);
+    };
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  });
+
+  return (
+    <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
+      <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4483,6 +4508,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <UnsavedChangesDemo />;
     case 'swipe-actions':
       return <SwipeActionsDemo />;
+    case 'tab-nav':
+      return <TabNavDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':
