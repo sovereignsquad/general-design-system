@@ -191,6 +191,8 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsPullToRefresh,
+  GdsChipMultiSelect,
+  GdsColorSwatchGroup,
   GdsSortableList,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -2601,6 +2603,41 @@ function SortableListDemo() {
   );
 }
 
+function MultiChoiceControlsDemo() {
+  const [days, setDays] = useState<string[]>(['mon']);
+  const [colour, setColour] = useState<string | null>('ocean');
+  const [status, setStatus] = useState('planned');
+
+  return (
+    <SectionPanel title="Multiple Choice and Colour Choice" description="Choose any number of days, one label colour and one status.">
+      <GdsStack gap="md">
+        <GdsChipMultiSelect
+          label="Meeting days"
+          value={days}
+          onChange={setDays}
+          options={[{ value: 'mon', label: 'Monday' }, { value: 'wed', label: 'Wednesday' }, { value: 'fri', label: 'Friday' }]}
+        />
+        <GdsColorSwatchGroup
+          label="Label colour"
+          value={colour}
+          onChange={setColour}
+          options={[
+            { value: 'ocean', label: 'Ocean blue', color: 'var(--gds-accent-ocean-base)' },
+            { value: 'forest', label: 'Forest green', color: 'var(--gds-accent-forest-base)' },
+            { value: 'terracotta', label: 'Terracotta', color: 'var(--gds-accent-terracotta-base)' },
+          ]}
+        />
+        <GdsSegmentedControl
+          ariaLabel="Project status"
+          value={status}
+          onChange={setStatus}
+          options={[{ value: 'planned', label: 'Planned' }, { value: 'active', label: 'Active' }, { value: 'done', label: 'Done' }]}
+        />
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
 
@@ -4206,6 +4243,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <ConversationSurfaceDemo />;
     case 'sortable-list':
       return <SortableListDemo />;
+    case 'multi-choice-controls':
+      return <MultiChoiceControlsDemo />;
     case 'pull-to-refresh':
       return <PullToRefreshDemo />;
     case 'media-with-fallback':

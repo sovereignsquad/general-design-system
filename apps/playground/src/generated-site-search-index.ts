@@ -1463,6 +1463,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:multi-choice-controls",
+    "title": "Multiple Choice and Colour Choice",
+    "href": "/components#entry-multi-choice-controls",
+    "group": "Patterns",
+    "description": "Buttons for choosing several options and named colour samples for choosing one colour.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:notifications",
     "title": "Notifications",
     "href": "/patterns/feedback#entry-notifications",
@@ -2713,9 +2723,25 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsChipMultiSelect",
+    "title": "GdsChipMultiSelect",
+    "href": "/components#entry-multi-choice-controls",
+    "group": "Components",
+    "description": "Multiple Choice and Colour Choice · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsCluster",
     "title": "GdsCluster",
     "href": "/components#component-GdsCluster",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsColorSwatchGroup",
+    "title": "GdsColorSwatchGroup",
+    "href": "/components#component-GdsColorSwatchGroup",
     "group": "Components",
     "description": "Its row on the Components page.",
     "keywords": []

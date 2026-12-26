@@ -618,6 +618,8 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'gdsPullOffset', status: 'support-api', registryId: 'pull-to-refresh', rationale: 'Finger distance to indicator travel.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsSortableList', status: 'live-proof', registryId: 'sortable-list', rationale: 'Reorderable list proven on a live agenda with drag, move buttons and keyboard pick-up.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'gdsSortableMove', status: 'support-api', registryId: 'sortable-list', rationale: 'The move report for one position change.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsChipMultiSelect', status: 'live-proof', registryId: 'multi-choice-controls', rationale: 'Multi-select chips proven on a live day picker.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsColorSwatchGroup', status: 'support-api', registryId: 'multi-choice-controls', rationale: 'Named colour swatch radio group proven on a live cover colour choice.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'InlineAlert', status: 'live-proof', registryId: 'alerts', rationale: 'Canonical inline alert primitive for local contextual messaging.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'BannerNotice', status: 'live-proof', registryId: 'notifications', rationale: 'Canonical banner-style notification surface.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'PageHeader', status: 'live-proof', registryId: 'page-headers', rationale: 'Core page-header contract for public/shared surfaces.' },

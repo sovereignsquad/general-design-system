@@ -84,6 +84,7 @@ export const provenPatternIds: readonly string[] = [
   "mobile-navigation",
   "modals",
   "motion-system",
+  "multi-choice-controls",
   "notifications",
   "number-stepper",
   "page-headers",

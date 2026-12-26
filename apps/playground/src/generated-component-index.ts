@@ -983,9 +983,24 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart sub-part (GdsChart) — composed inside registered chart wrappers."
   },
   {
+    "name": "GdsChipMultiSelect",
+    "status": "registered",
+    "home": {
+      "id": "multi-choice-controls",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsCluster",
     "status": "exempt",
     "reason": "Layout primitive (wrapping cluster) — composed into registered patterns."
+  },
+  {
+    "name": "GdsColorSwatchGroup",
+    "status": "exempt",
+    "reason": "Colour half of the multi-choice controls entry, registered under GdsChipMultiSelect and shown in its demo."
   },
   {
     "name": "GdsColorSystemReference",

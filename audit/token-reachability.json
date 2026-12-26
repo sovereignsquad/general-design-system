@@ -1,7 +1,7 @@
 {
   "declared": 657,
-  "referenced": 382,
-  "extensionPoints": 134,
+  "referenced": 385,
+  "extensionPoints": 131,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -64,13 +64,6 @@
     },
     {
       "token": "--gds-accent-bronze-on",
-      "classification": "extension-point",
-      "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-accent-forest-base",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
       "reviewBy": "2027-08-01",
@@ -322,13 +315,6 @@
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {
-      "token": "--gds-accent-ocean-base",
-      "classification": "extension-point",
-      "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
       "token": "--gds-accent-ocean-base-on",
       "classification": "extension-point",
       "reason": "Accent-axis glyph colour per shade (issue 1095). GdsIconBadge, GdsBadge and GdsLogoFallback read it through a template-built var() name; verify:accent-contrast proves it reaches 4.5:1 on its shade in every preset and scheme.",
@@ -568,13 +554,6 @@
     },
     {
       "token": "--gds-accent-teal-on",
-      "classification": "extension-point",
-      "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-accent-terracotta-base",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
       "reviewBy": "2027-08-01",

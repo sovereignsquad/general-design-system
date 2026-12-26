@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "082d3f944e5fb1293236ca54e95e8bd212c8160c",
+  "commit": "03c8ec4455b2180b05299770aca7e12ae0956185",
   "counts": {
     "token-published": 574,
     "token-declared": 487,
@@ -17,7 +17,7 @@
     "locale-pack-package": 12,
     "locale-pack-site": 11,
     "route": 28,
-    "pattern": 142,
+    "pattern": 143,
     "theme": 30,
     "accent": 10
   },
@@ -25391,7 +25391,7 @@
       "name": "createGdsNotificationId",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 84
+        "line": 85
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25402,7 +25402,7 @@
       "name": "getGdsNotificationLivePolicy",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 84
+        "line": 85
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25413,7 +25413,7 @@
       "name": "createGdsNotificationAuditEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 84
+        "line": 85
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25424,7 +25424,7 @@
       "name": "GdsNotificationSeverity",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25435,7 +25435,7 @@
       "name": "GdsNotificationStatus",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25446,7 +25446,7 @@
       "name": "GdsNotificationPersistence",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25457,7 +25457,7 @@
       "name": "GdsNotificationLivePolicy",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25468,7 +25468,7 @@
       "name": "GdsNotificationAuditEventType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25479,7 +25479,7 @@
       "name": "GdsNotificationAction",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25490,7 +25490,7 @@
       "name": "GdsNotificationRetryPolicy",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25501,7 +25501,7 @@
       "name": "GdsNotificationMessage",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25512,7 +25512,7 @@
       "name": "GdsNotificationAuditEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 85
+        "line": 86
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25523,7 +25523,7 @@
       "name": "GdsStatFigure",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 93
+        "line": 94
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25534,7 +25534,7 @@
       "name": "GdsStatFigureProps",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 94
+        "line": 95
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25545,7 +25545,7 @@
       "name": "GdsStatFigureTone",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 94
+        "line": 95
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25556,7 +25556,7 @@
       "name": "MAX_LISTING_CARD_ACTIONS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25567,7 +25567,7 @@
       "name": "GDS_LISTING_TILE_SIZE_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25578,7 +25578,7 @@
       "name": "GDS_LISTING_PICK_BADGE_INSET_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25589,7 +25589,7 @@
       "name": "GDS_LISTING_PICK_BADGE_ICON_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25600,7 +25600,7 @@
       "name": "GDS_LISTING_PICK_BADGE_FONT_SIZE_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25611,7 +25611,7 @@
       "name": "GDS_LISTING_PICK_BADGE_LINE_HEIGHT_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25622,7 +25622,7 @@
       "name": "GDS_LISTING_PICK_BADGE_PADDING_BLOCK_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25633,7 +25633,7 @@
       "name": "GDS_LISTING_PICK_BADGE_PADDING_INLINE_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 107
+        "line": 108
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25644,7 +25644,7 @@
       "name": "GDS_DETAIL_FACT_IDS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 113
+        "line": 114
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25655,7 +25655,7 @@
       "name": "GDS_DETAIL_FACTS_LABEL_COLUMN_PX",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 113
+        "line": 114
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25666,7 +25666,7 @@
       "name": "TRUST_BADGE_DEFINITIONS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 118
+        "line": 119
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25677,7 +25677,7 @@
       "name": "GdsTrustLabel",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 119
+        "line": 120
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25688,7 +25688,7 @@
       "name": "BOTTOM_TAB_MAX_ITEMS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 134
+        "line": 135
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25699,7 +25699,7 @@
       "name": "BOTTOM_TAB_HEIGHT",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 134
+        "line": 135
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25710,7 +25710,7 @@
       "name": "gdsChartTypeRegistry",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25721,7 +25721,7 @@
       "name": "gdsDefaultChartLegend",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25732,7 +25732,7 @@
       "name": "gdsChartSetATypeRegistry",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25743,7 +25743,7 @@
       "name": "gdsChartSetBTypeRegistry",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25754,7 +25754,7 @@
       "name": "gdsChartSetCTypeRegistry",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25765,7 +25765,7 @@
       "name": "isGdsChartSetAType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25776,7 +25776,7 @@
       "name": "isGdsChartSetBType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25787,7 +25787,7 @@
       "name": "isGdsChartSetCType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25798,7 +25798,7 @@
       "name": "validateGdsChartData",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25809,7 +25809,7 @@
       "name": "GdsChartType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25820,7 +25820,7 @@
       "name": "GdsChartSetAType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25831,7 +25831,7 @@
       "name": "GdsChartSetBType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25842,7 +25842,7 @@
       "name": "GdsChartSetCType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25853,7 +25853,7 @@
       "name": "GdsChartDatum",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25864,7 +25864,7 @@
       "name": "GdsChartTypeDefinition",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25875,7 +25875,7 @@
       "name": "GdsChartLegendItem",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25886,7 +25886,7 @@
       "name": "GdsChartBaseConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25897,7 +25897,7 @@
       "name": "GdsCartesianChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25908,7 +25908,7 @@
       "name": "GdsPartToWholeChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25919,7 +25919,7 @@
       "name": "GdsRadarChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25930,7 +25930,7 @@
       "name": "GdsScatterChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25941,7 +25941,7 @@
       "name": "GdsBubbleChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25952,7 +25952,7 @@
       "name": "GdsHeatmapChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25963,7 +25963,7 @@
       "name": "GdsFunnelChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25974,7 +25974,7 @@
       "name": "GdsTreemapChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25985,7 +25985,7 @@
       "name": "GdsCandlestickChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -25996,7 +25996,7 @@
       "name": "GdsSankeyChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26007,7 +26007,7 @@
       "name": "GdsChartConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26018,7 +26018,7 @@
       "name": "GdsChartValidationResult",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26029,7 +26029,7 @@
       "name": "gdsSeriesPalette",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26040,7 +26040,7 @@
       "name": "getGdsSeriesColor",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26051,7 +26051,7 @@
       "name": "getGdsChartSeriesColor",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26062,7 +26062,7 @@
       "name": "resolveGdsChartTokenColor",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26073,7 +26073,7 @@
       "name": "GDS_CHART_SERIES_SLOTS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26084,7 +26084,7 @@
       "name": "GDS_CHART_SERIES_COLORS",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 181
+        "line": 182
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26095,7 +26095,7 @@
       "name": "GdsSeriesTone",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 182
+        "line": 183
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26106,7 +26106,7 @@
       "name": "resolveGdsLocale",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26117,7 +26117,7 @@
       "name": "formatGdsNumber",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26128,7 +26128,7 @@
       "name": "formatGdsCurrency",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26139,7 +26139,7 @@
       "name": "formatGdsDate",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26150,7 +26150,7 @@
       "name": "formatGdsRelativeTime",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26161,7 +26161,7 @@
       "name": "formatGdsPlural",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26172,7 +26172,7 @@
       "name": "compareGdsLocaleString",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26183,7 +26183,7 @@
       "name": "sortGdsLocaleStrings",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26194,7 +26194,7 @@
       "name": "createGdsMissingKeyTracker",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26205,7 +26205,7 @@
       "name": "resolveGdsMessage",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26216,7 +26216,7 @@
       "name": "createGdsTextExpansionFixture",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 201
+        "line": 202
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26227,7 +26227,7 @@
       "name": "GdsI18nRuntimeEventType",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26238,7 +26238,7 @@
       "name": "GdsI18nRuntimeEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26249,7 +26249,7 @@
       "name": "GdsFormatOptions",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26260,7 +26260,7 @@
       "name": "GdsPluralMessage",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26271,7 +26271,7 @@
       "name": "GdsTextExpansionFixture",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26282,7 +26282,7 @@
       "name": "GdsMissingKeyTracker",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26293,7 +26293,7 @@
       "name": "GdsLocaleTextProps",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 202
+        "line": 203
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26304,7 +26304,7 @@
       "name": "getGdsPageTemplates",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 206
+        "line": 207
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26315,7 +26315,7 @@
       "name": "getGdsPageTemplate",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 206
+        "line": 207
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26326,7 +26326,7 @@
       "name": "validateGdsPageTemplates",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 206
+        "line": 207
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26337,7 +26337,7 @@
       "name": "createGdsPageTemplateEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 206
+        "line": 207
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26348,7 +26348,7 @@
       "name": "GdsPageTemplateId",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26359,7 +26359,7 @@
       "name": "GdsPageTemplateState",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26370,7 +26370,7 @@
       "name": "GdsPageTemplateTelemetryEventName",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26381,7 +26381,7 @@
       "name": "GdsPageTemplateTelemetryEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26392,7 +26392,7 @@
       "name": "GdsPageTemplateConfig",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26403,7 +26403,7 @@
       "name": "GdsPageTemplateGuidance",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 207
+        "line": 208
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26414,7 +26414,7 @@
       "name": "gdsAvatarInitials",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 232
+        "line": 233
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26425,7 +26425,7 @@
       "name": "gdsLogoInitial",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 236
+        "line": 237
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26436,7 +26436,7 @@
       "name": "GdsLogoFallbackShape",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 237
+        "line": 238
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26447,7 +26447,7 @@
       "name": "partnerDiscoveryDefaultAmenities",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26458,7 +26458,7 @@
       "name": "partnerDiscoveryFamilyAmenities",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26469,7 +26469,7 @@
       "name": "partnerDiscoveryDefaultFilterState",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26480,7 +26480,7 @@
       "name": "redactPartnerDiscoveryEventMetadata",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26491,7 +26491,7 @@
       "name": "emitPartnerDiscoveryEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26502,7 +26502,7 @@
       "name": "togglePartnerAmenity",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26513,7 +26513,7 @@
       "name": "togglePartnerPrice",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26524,7 +26524,7 @@
       "name": "resetPartnerDiscoveryFilters",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26535,7 +26535,7 @@
       "name": "filterPartnerPlaces",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 261
+        "line": 262
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26546,7 +26546,7 @@
       "name": "PartnerPriceLevel",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26557,7 +26557,7 @@
       "name": "PartnerAmenityOption",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26568,7 +26568,7 @@
       "name": "PartnerDiscoveryFilterState",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26579,7 +26579,7 @@
       "name": "PartnerPlaceResult",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26590,7 +26590,7 @@
       "name": "PartnerMapViewport",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26601,7 +26601,7 @@
       "name": "PartnerDiscoveryEventName",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26612,7 +26612,7 @@
       "name": "PartnerDiscoveryEvent",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -26623,7 +26623,7 @@
       "name": "PartnerDiscoveryEventHandler",
       "source": {
         "file": "packages/gds-core/src/index.ts",
-        "line": 262
+        "line": 263
       },
       "package": "gds-core",
       "entry": "index.ts"
@@ -27734,7 +27734,7 @@
       "name": "getGdsPageTemplates",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 166
+        "line": 167
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27745,7 +27745,7 @@
       "name": "getGdsPageTemplate",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 166
+        "line": 167
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27756,7 +27756,7 @@
       "name": "validateGdsPageTemplates",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 166
+        "line": 167
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27767,7 +27767,7 @@
       "name": "createGdsPageTemplateEvent",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 166
+        "line": 167
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27778,7 +27778,7 @@
       "name": "GdsPageTemplateId",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27789,7 +27789,7 @@
       "name": "GdsPageTemplateState",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27800,7 +27800,7 @@
       "name": "GdsPageTemplateTelemetryEventName",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27811,7 +27811,7 @@
       "name": "GdsPageTemplateTelemetryEvent",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27822,7 +27822,7 @@
       "name": "GdsPageTemplateConfig",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27833,7 +27833,7 @@
       "name": "GdsPageTemplateGuidance",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 167
+        "line": 168
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27844,7 +27844,7 @@
       "name": "resolveGdsLocale",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27855,7 +27855,7 @@
       "name": "formatGdsNumber",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27866,7 +27866,7 @@
       "name": "formatGdsCurrency",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27877,7 +27877,7 @@
       "name": "formatGdsDate",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27888,7 +27888,7 @@
       "name": "formatGdsRelativeTime",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27899,7 +27899,7 @@
       "name": "formatGdsPlural",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27910,7 +27910,7 @@
       "name": "compareGdsLocaleString",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27921,7 +27921,7 @@
       "name": "sortGdsLocaleStrings",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27932,7 +27932,7 @@
       "name": "createGdsMissingKeyTracker",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27943,7 +27943,7 @@
       "name": "resolveGdsMessage",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27954,7 +27954,7 @@
       "name": "createGdsTextExpansionFixture",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 170
+        "line": 171
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27965,7 +27965,7 @@
       "name": "GdsI18nRuntimeEventType",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27976,7 +27976,7 @@
       "name": "GdsI18nRuntimeEvent",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27987,7 +27987,7 @@
       "name": "GdsFormatOptions",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -27998,7 +27998,7 @@
       "name": "GdsPluralMessage",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -28009,7 +28009,7 @@
       "name": "GdsTextExpansionFixture",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -28020,7 +28020,7 @@
       "name": "GdsMissingKeyTracker",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -28031,7 +28031,7 @@
       "name": "GdsLocaleTextProps",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 171
+        "line": 172
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -28042,7 +28042,7 @@
       "name": "TRUST_BADGE_DEFINITIONS",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 178
+        "line": 179
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -28053,7 +28053,7 @@
       "name": "GdsTrustLabel",
       "source": {
         "file": "packages/gds-core/src/client.ts",
-        "line": 179
+        "line": 180
       },
       "package": "gds-core",
       "entry": "client.ts"
@@ -58480,7 +58480,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:de#5830",
@@ -58490,7 +58490,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:es#5831",
@@ -58500,7 +58500,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:fr#5832",
@@ -58510,7 +58510,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:he#5833",
@@ -58520,7 +58520,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:hu#5834",
@@ -58530,7 +58530,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:it#5835",
@@ -58540,7 +58540,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:ja#5836",
@@ -58550,7 +58550,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:ko#5837",
@@ -58560,7 +58560,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:ru#5838",
@@ -58570,7 +58570,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "locale-pack-site:zh#5839",
@@ -58580,7 +58580,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2549
+      "keyCount": 2568
     },
     {
       "id": "route:/#5840",
@@ -59843,277 +59843,286 @@
       }
     },
     {
-      "id": "pattern:notifications#5980",
+      "id": "pattern:multi-choice-controls#5980",
       "kind": "pattern",
-      "name": "notifications",
+      "name": "multi-choice-controls",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1128
       }
     },
     {
-      "id": "pattern:motion-system#5981",
+      "id": "pattern:notifications#5981",
       "kind": "pattern",
-      "name": "motion-system",
+      "name": "notifications",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1138
       }
     },
     {
-      "id": "pattern:shape-elevation#5982",
+      "id": "pattern:motion-system#5982",
       "kind": "pattern",
-      "name": "shape-elevation",
+      "name": "motion-system",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1148
       }
     },
     {
-      "id": "pattern:density-spacing#5983",
+      "id": "pattern:shape-elevation#5983",
       "kind": "pattern",
-      "name": "density-spacing",
+      "name": "shape-elevation",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1158
       }
     },
     {
-      "id": "pattern:theme-geometry#5984",
+      "id": "pattern:density-spacing#5984",
       "kind": "pattern",
-      "name": "theme-geometry",
+      "name": "density-spacing",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1168
       }
     },
     {
-      "id": "pattern:icon-system#5985",
+      "id": "pattern:theme-geometry#5985",
       "kind": "pattern",
-      "name": "icon-system",
+      "name": "theme-geometry",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1178
       }
     },
     {
-      "id": "pattern:activity-pictograms#5986",
+      "id": "pattern:icon-system#5986",
       "kind": "pattern",
-      "name": "activity-pictograms",
+      "name": "icon-system",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1188
       }
     },
     {
-      "id": "pattern:typography#5987",
+      "id": "pattern:activity-pictograms#5987",
       "kind": "pattern",
-      "name": "typography",
+      "name": "activity-pictograms",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1198
       }
     },
     {
-      "id": "pattern:color-theming#5988",
+      "id": "pattern:typography#5988",
       "kind": "pattern",
-      "name": "color-theming",
+      "name": "typography",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1208
       }
     },
     {
-      "id": "pattern:accessibility-floor#5989",
+      "id": "pattern:color-theming#5989",
       "kind": "pattern",
-      "name": "accessibility-floor",
+      "name": "color-theming",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1218
       }
     },
     {
-      "id": "pattern:button-feedback#5990",
+      "id": "pattern:accessibility-floor#5990",
       "kind": "pattern",
-      "name": "button-feedback",
+      "name": "accessibility-floor",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1228
       }
     },
     {
-      "id": "pattern:badges#5991",
+      "id": "pattern:button-feedback#5991",
       "kind": "pattern",
-      "name": "badges",
+      "name": "button-feedback",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1238
       }
     },
     {
-      "id": "pattern:modals#5992",
+      "id": "pattern:badges#5992",
       "kind": "pattern",
-      "name": "modals",
+      "name": "badges",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1248
       }
     },
     {
-      "id": "pattern:drawers#5993",
+      "id": "pattern:modals#5993",
       "kind": "pattern",
-      "name": "drawers",
+      "name": "modals",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1258
       }
     },
     {
-      "id": "pattern:small-screen-priority#5994",
+      "id": "pattern:drawers#5994",
       "kind": "pattern",
-      "name": "small-screen-priority",
+      "name": "drawers",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1268
       }
     },
     {
-      "id": "pattern:table-responsive-strategies#5995",
+      "id": "pattern:small-screen-priority#5995",
+      "kind": "pattern",
+      "name": "small-screen-priority",
+      "source": {
+        "file": "apps/playground/src/pattern-registry.ts",
+        "line": 1278
+      }
+    },
+    {
+      "id": "pattern:table-responsive-strategies#5996",
       "kind": "pattern",
       "name": "table-responsive-strategies",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
-        "line": 1276
+        "line": 1286
       }
     },
     {
-      "id": "pattern:mobile-action-density#5996",
+      "id": "pattern:mobile-action-density#5997",
       "kind": "pattern",
       "name": "mobile-action-density",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
-        "line": 1284
+        "line": 1294
       }
     },
     {
-      "id": "pattern:searchable-selection#5997",
+      "id": "pattern:searchable-selection#5998",
       "kind": "pattern",
       "name": "searchable-selection",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
-        "line": 1292
+        "line": 1302
       }
     },
     {
-      "id": "pattern:vocabulary-extension-lane#5998",
+      "id": "pattern:vocabulary-extension-lane#5999",
       "kind": "pattern",
       "name": "vocabulary-extension-lane",
-      "source": {
-        "file": "apps/playground/src/pattern-registry.ts",
-        "line": 1300
-      }
-    },
-    {
-      "id": "pattern:partner-discovery-system#5999",
-      "kind": "pattern",
-      "name": "partner-discovery-system",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1310
       }
     },
     {
-      "id": "pattern:bottom-tab-navigation#6000",
+      "id": "pattern:partner-discovery-system#6000",
       "kind": "pattern",
-      "name": "bottom-tab-navigation",
+      "name": "partner-discovery-system",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1320
       }
     },
     {
-      "id": "pattern:searchable-select#6001",
+      "id": "pattern:bottom-tab-navigation#6001",
       "kind": "pattern",
-      "name": "searchable-select",
+      "name": "bottom-tab-navigation",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1330
       }
     },
     {
-      "id": "pattern:fit-score-chip#6002",
+      "id": "pattern:searchable-select#6002",
       "kind": "pattern",
-      "name": "fit-score-chip",
+      "name": "searchable-select",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1340
       }
     },
     {
-      "id": "pattern:conversation-surface#6003",
+      "id": "pattern:fit-score-chip#6003",
       "kind": "pattern",
-      "name": "conversation-surface",
+      "name": "fit-score-chip",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1350
       }
     },
     {
-      "id": "pattern:meaning-badge#6004",
+      "id": "pattern:conversation-surface#6004",
       "kind": "pattern",
-      "name": "meaning-badge",
+      "name": "conversation-surface",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1360
       }
     },
     {
-      "id": "pattern:media-with-fallback#6005",
+      "id": "pattern:meaning-badge#6005",
       "kind": "pattern",
-      "name": "media-with-fallback",
+      "name": "meaning-badge",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1370
       }
     },
     {
-      "id": "pattern:number-stepper#6006",
+      "id": "pattern:media-with-fallback#6006",
       "kind": "pattern",
-      "name": "number-stepper",
+      "name": "media-with-fallback",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1380
       }
     },
     {
-      "id": "pattern:ai-search-card#6007",
+      "id": "pattern:number-stepper#6007",
       "kind": "pattern",
-      "name": "ai-search-card",
+      "name": "number-stepper",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1390
       }
     },
     {
-      "id": "pattern:hero-search-panel#6008",
+      "id": "pattern:ai-search-card#6008",
       "kind": "pattern",
-      "name": "hero-search-panel",
+      "name": "ai-search-card",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1400
       }
     },
     {
-      "id": "pattern:quick-start-card#6009",
+      "id": "pattern:hero-search-panel#6009",
       "kind": "pattern",
-      "name": "quick-start-card",
+      "name": "hero-search-panel",
       "source": {
         "file": "apps/playground/src/pattern-registry.ts",
         "line": 1410
       }
     },
     {
-      "id": "theme:amber#6010",
+      "id": "pattern:quick-start-card#6010",
+      "kind": "pattern",
+      "name": "quick-start-card",
+      "source": {
+        "file": "apps/playground/src/pattern-registry.ts",
+        "line": 1420
+      }
+    },
+    {
+      "id": "theme:amber#6011",
       "kind": "theme",
       "name": "amber",
       "source": {
@@ -60122,7 +60131,7 @@
       }
     },
     {
-      "id": "theme:gilded#6011",
+      "id": "theme:gilded#6012",
       "kind": "theme",
       "name": "gilded",
       "source": {
@@ -60131,7 +60140,7 @@
       }
     },
     {
-      "id": "theme:aurora#6012",
+      "id": "theme:aurora#6013",
       "kind": "theme",
       "name": "aurora",
       "source": {
@@ -60140,7 +60149,7 @@
       }
     },
     {
-      "id": "theme:brand#6013",
+      "id": "theme:brand#6014",
       "kind": "theme",
       "name": "brand",
       "source": {
@@ -60149,7 +60158,7 @@
       }
     },
     {
-      "id": "theme:harbor#6014",
+      "id": "theme:harbor#6015",
       "kind": "theme",
       "name": "harbor",
       "source": {
@@ -60158,7 +60167,7 @@
       }
     },
     {
-      "id": "theme:cobalt#6015",
+      "id": "theme:cobalt#6016",
       "kind": "theme",
       "name": "cobalt",
       "source": {
@@ -60167,7 +60176,7 @@
       }
     },
     {
-      "id": "theme:colorblind-safe#6016",
+      "id": "theme:colorblind-safe#6017",
       "kind": "theme",
       "name": "colorblind-safe",
       "source": {
@@ -60176,7 +60185,7 @@
       }
     },
     {
-      "id": "theme:coral#6017",
+      "id": "theme:coral#6018",
       "kind": "theme",
       "name": "coral",
       "source": {
@@ -60185,7 +60194,7 @@
       }
     },
     {
-      "id": "theme:cosmic#6018",
+      "id": "theme:cosmic#6019",
       "kind": "theme",
       "name": "cosmic",
       "source": {
@@ -60194,7 +60203,7 @@
       }
     },
     {
-      "id": "theme:dark-public#6019",
+      "id": "theme:dark-public#6020",
       "kind": "theme",
       "name": "dark-public",
       "source": {
@@ -60203,7 +60212,7 @@
       }
     },
     {
-      "id": "theme:default#6020",
+      "id": "theme:default#6021",
       "kind": "theme",
       "name": "default",
       "source": {
@@ -60212,7 +60221,7 @@
       }
     },
     {
-      "id": "theme:editorial#6021",
+      "id": "theme:editorial#6022",
       "kind": "theme",
       "name": "editorial",
       "source": {
@@ -60221,7 +60230,7 @@
       }
     },
     {
-      "id": "theme:flat-surface#6022",
+      "id": "theme:flat-surface#6023",
       "kind": "theme",
       "name": "flat-surface",
       "source": {
@@ -60230,7 +60239,7 @@
       }
     },
     {
-      "id": "theme:forest#6023",
+      "id": "theme:forest#6024",
       "kind": "theme",
       "name": "forest",
       "source": {
@@ -60239,7 +60248,7 @@
       }
     },
     {
-      "id": "theme:ochre#6024",
+      "id": "theme:ochre#6025",
       "kind": "theme",
       "name": "ochre",
       "source": {
@@ -60248,7 +60257,7 @@
       }
     },
     {
-      "id": "theme:high-contrast#6025",
+      "id": "theme:high-contrast#6026",
       "kind": "theme",
       "name": "high-contrast",
       "source": {
@@ -60257,7 +60266,7 @@
       }
     },
     {
-      "id": "theme:mint#6026",
+      "id": "theme:mint#6027",
       "kind": "theme",
       "name": "mint",
       "source": {
@@ -60266,7 +60275,7 @@
       }
     },
     {
-      "id": "theme:monochrome#6027",
+      "id": "theme:monochrome#6028",
       "kind": "theme",
       "name": "monochrome",
       "source": {
@@ -60275,7 +60284,7 @@
       }
     },
     {
-      "id": "theme:neon-night#6028",
+      "id": "theme:neon-night#6029",
       "kind": "theme",
       "name": "neon-night",
       "source": {
@@ -60284,7 +60293,7 @@
       }
     },
     {
-      "id": "theme:oceanic#6029",
+      "id": "theme:oceanic#6030",
       "kind": "theme",
       "name": "oceanic",
       "source": {
@@ -60293,7 +60302,7 @@
       }
     },
     {
-      "id": "theme:orchid#6030",
+      "id": "theme:orchid#6031",
       "kind": "theme",
       "name": "orchid",
       "source": {
@@ -60302,7 +60311,7 @@
       }
     },
     {
-      "id": "theme:meadow#6031",
+      "id": "theme:meadow#6032",
       "kind": "theme",
       "name": "meadow",
       "source": {
@@ -60311,7 +60320,7 @@
       }
     },
     {
-      "id": "theme:partner-discovery#6032",
+      "id": "theme:partner-discovery#6033",
       "kind": "theme",
       "name": "partner-discovery",
       "source": {
@@ -60320,7 +60329,7 @@
       }
     },
     {
-      "id": "theme:royal#6033",
+      "id": "theme:royal#6034",
       "kind": "theme",
       "name": "royal",
       "source": {
@@ -60329,7 +60338,7 @@
       }
     },
     {
-      "id": "theme:ruby#6034",
+      "id": "theme:ruby#6035",
       "kind": "theme",
       "name": "ruby",
       "source": {
@@ -60338,7 +60347,7 @@
       }
     },
     {
-      "id": "theme:skyline#6035",
+      "id": "theme:skyline#6036",
       "kind": "theme",
       "name": "skyline",
       "source": {
@@ -60347,7 +60356,7 @@
       }
     },
     {
-      "id": "theme:sunset#6036",
+      "id": "theme:sunset#6037",
       "kind": "theme",
       "name": "sunset",
       "source": {
@@ -60356,7 +60365,7 @@
       }
     },
     {
-      "id": "theme:warm#6037",
+      "id": "theme:warm#6038",
       "kind": "theme",
       "name": "warm",
       "source": {
@@ -60365,7 +60374,7 @@
       }
     },
     {
-      "id": "theme:wireframe#6038",
+      "id": "theme:wireframe#6039",
       "kind": "theme",
       "name": "wireframe",
       "source": {
@@ -60374,7 +60383,7 @@
       }
     },
     {
-      "id": "theme:linen#6039",
+      "id": "theme:linen#6040",
       "kind": "theme",
       "name": "linen",
       "source": {
@@ -60383,7 +60392,7 @@
       }
     },
     {
-      "id": "accent:plum#6040",
+      "id": "accent:plum#6041",
       "kind": "accent",
       "name": "plum",
       "source": {
@@ -60393,7 +60402,7 @@
       "value": "#7c3a6e"
     },
     {
-      "id": "accent:indigo#6041",
+      "id": "accent:indigo#6042",
       "kind": "accent",
       "name": "indigo",
       "source": {
@@ -60403,7 +60412,7 @@
       "value": "#3f4d9e"
     },
     {
-      "id": "accent:ocean#6042",
+      "id": "accent:ocean#6043",
       "kind": "accent",
       "name": "ocean",
       "source": {
@@ -60413,7 +60422,7 @@
       "value": "#1f6e8c"
     },
     {
-      "id": "accent:teal#6043",
+      "id": "accent:teal#6044",
       "kind": "accent",
       "name": "teal",
       "source": {
@@ -60423,7 +60432,7 @@
       "value": "#0f766e"
     },
     {
-      "id": "accent:forest#6044",
+      "id": "accent:forest#6045",
       "kind": "accent",
       "name": "forest",
       "source": {
@@ -60433,7 +60442,7 @@
       "value": "#2f6b3a"
     },
     {
-      "id": "accent:bronze#6045",
+      "id": "accent:bronze#6046",
       "kind": "accent",
       "name": "bronze",
       "source": {
@@ -60443,7 +60452,7 @@
       "value": "#8a5a00"
     },
     {
-      "id": "accent:terracotta#6046",
+      "id": "accent:terracotta#6047",
       "kind": "accent",
       "name": "terracotta",
       "source": {
@@ -60453,7 +60462,7 @@
       "value": "#b04a2f"
     },
     {
-      "id": "accent:magenta#6047",
+      "id": "accent:magenta#6048",
       "kind": "accent",
       "name": "magenta",
       "source": {
@@ -60463,7 +60472,7 @@
       "value": "#a52a6c"
     },
     {
-      "id": "accent:slate#6048",
+      "id": "accent:slate#6049",
       "kind": "accent",
       "name": "slate",
       "source": {
@@ -60473,7 +60482,7 @@
       "value": "#52606d"
     },
     {
-      "id": "accent:grape#6049",
+      "id": "accent:grape#6050",
       "kind": "accent",
       "name": "grape",
       "source": {

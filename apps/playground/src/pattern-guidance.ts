@@ -26,6 +26,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Store the new sequence that onMove reports, together with the neighbouring items.'],
     donts: ['Do not hide the move buttons: a drag alone leaves out people who cannot drag.'],
   },
+  'multi-choice-controls': {
+    whenToUse: 'A few short options where several can apply, or a colour picked from a fixed set.',
+    whenNotToUse: 'For exactly one of a few options use PillBar or GdsSegmentedControl. For a long list use a searchable select.',
+    states: [
+      { name: 'Selected', description: 'A check mark appears together with the fill or ring.' },
+      { name: 'Disabled', description: 'The option is dimmed and cannot be chosen.' },
+    ],
+    dos: ['Give every colour a name that says which colour it is.'],
+    donts: ['Do not rely on colour to say which option is chosen.'],
+  },
   forms: {
     whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',

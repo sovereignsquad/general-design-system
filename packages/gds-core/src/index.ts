@@ -40,6 +40,7 @@ export * from './GdsRemovableTag';
 export * from './GdsSavedIndicator';
 export * from './GdsPullToRefresh.client';
 export * from './GdsSortableList.client';
+export * from './GdsChoiceControls';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';

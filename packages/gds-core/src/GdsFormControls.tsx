@@ -64,7 +64,7 @@ export function GdsSegmentedControl<T extends string = string>({
             '--sc-label-color': 'var(--gds-action-fill-fg, var(--mantine-color-white))',
           },
           label: {
-            minHeight: 36,
+            minHeight: 'var(--gds-control-height-md)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',

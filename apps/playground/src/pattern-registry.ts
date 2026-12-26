@@ -1125,6 +1125,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsSortableList',
   },
   {
+    id: 'multi-choice-controls',
+    title: 'Multiple Choice and Colour Choice',
+    docSection: 'Core Component Contracts',
+    family: 'components',
+    section: 'Controls & Inputs',
+    summary: 'Buttons for choosing several options and named colour samples for choosing one colour. A chosen option carries a check mark as well as colour.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsChipMultiSelect',
+  },
+  {
     id: 'notifications',
     title: 'Notifications',
     docSection: 'Feedback & Messaging',

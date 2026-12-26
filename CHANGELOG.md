@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Multi-select chips and colour swatches (#1159)
+
+- New `GdsChipMultiSelect` (several of a few options) and `GdsColorSwatchGroup` (one colour, by name) in `@sovereignsquad/gds-core`.
+- `GdsSegmentedControl` segments are at least the medium control height (44px at the default density).
+
 ### `GdsSortableList`: a reorderable list (#1157)
 
 - New `GdsSortableList` in `@sovereignsquad/gds-core`: drag by a handle, Move up and Move down buttons on each row, and keyboard pick-up, move, drop and cancel.

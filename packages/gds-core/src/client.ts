@@ -154,6 +154,7 @@ export type { GdsNotificationSeverity, GdsNotificationStatus, GdsNotificationPer
 export * from './Notifications.client';
 export * from './GdsPullToRefresh.client';
 export * from './GdsSortableList.client';
+export * from './GdsChoiceControls';
 export * from './GdsNotificationBell';
 export * from './Telemetry.client';
 export * from './SurfacePresentation';

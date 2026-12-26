@@ -88,6 +88,7 @@
         "packages/gds-core/src/BoundedPreviewSurface.tsx",
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/EditorialCard.tsx",
+        "packages/gds-core/src/GdsChoiceControls.tsx",
         "packages/gds-core/src/HeroSearchPanel.client.tsx",
         "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/PublicShell.tsx",
@@ -186,6 +187,7 @@
         "packages/gds-core/src/ChatSurface.tsx",
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/EditorialHero.tsx",
+        "packages/gds-core/src/GdsChoiceControls.tsx",
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
         "packages/gds-core/src/GdsThemeGeometryReference.tsx",
         "packages/gds-core/src/HeroSearchPanel.client.tsx",
@@ -568,6 +570,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/GdsChoiceControls.tsx",
         "packages/gds-core/src/PublicNav.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-theme/src/GdsProvider.tsx",
