@@ -3577,7 +3577,7 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
       />,
     );
 
-    expect(screen.getByText('idle')).toBeInTheDocument();
+    expect(screen.queryByText('idle')).not.toBeInTheDocument();
     expect(screen.getByText('PDF or image')).toBeInTheDocument();
     expect(screen.getByText('5 MB max')).toBeInTheDocument();
     expect(screen.getByText('Selected: first.txt')).toBeInTheDocument();
