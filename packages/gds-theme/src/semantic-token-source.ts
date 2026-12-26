@@ -629,9 +629,18 @@ export type GdsStateHues = Partial<Record<GdsStateRole, GdsStateHue>>;
 
 /** A supplied state colour that is not a measurable literal, or names an unknown role or scheme. */
 export class GdsStateHueError extends Error {
-  constructor(readonly presetId: string, readonly role: string, readonly scheme: string, readonly value: unknown) {
+  readonly presetId: string;
+  readonly role: string;
+  readonly scheme: string;
+  readonly value: unknown;
+
+  constructor(presetId: string, role: string, scheme: string, value: unknown) {
     super(`Preset "${presetId}" supplies an invalid ${scheme} ${role} state colour: "${String(value)}". Use a literal colour for success, warning, danger or info, in light or dark.`);
     this.name = 'GdsStateHueError';
+    this.presetId = presetId;
+    this.role = role;
+    this.scheme = scheme;
+    this.value = value;
   }
 }
 
