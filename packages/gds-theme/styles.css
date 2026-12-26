@@ -2449,8 +2449,6 @@ html[data-gds-accessibility-mode='on'] * {
 html[data-gds-accessibility-mode='on'] :is(a, h1, h2, h3, h4, h5, h6) {
   max-width: 100% !important;
   min-width: 0;
-  /* Unlike break-word, this also shrinks a flex item's minimum width. */
-  overflow-wrap: anywhere !important;
 }
 html[data-gds-accessibility-mode='on'] main p {
   white-space: normal !important;
