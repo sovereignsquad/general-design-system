@@ -82,4 +82,12 @@ describe('GdsButtonFeedbackReference', () => {
       expect(screen.getAllByText(action).length).toBeGreaterThan(0);
     }
   });
+
+  it('shows wrapped labels with an icon and while loading (#864)', () => {
+    renderReference();
+    const wrapped = [...document.querySelectorAll('[data-gds-button-wrap-reference] [data-gds-button-wrap]')];
+    expect(wrapped.length).toBeGreaterThanOrEqual(4);
+    expect(wrapped.some((button) => button.querySelector('.mantine-Button-section svg'))).toBe(true);
+    expect(wrapped.some((button) => button.hasAttribute('data-loading'))).toBe(true);
+  });
 });

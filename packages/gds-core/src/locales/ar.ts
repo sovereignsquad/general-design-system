@@ -575,4 +575,12 @@ export const ar = {
   'gds.confirm.timedOut': "استغرق الإجراء وقتا طويلا.",
   'gds.contextSwitcher.unread': "غير مقروء",
   'gds.contextSwitcher.label': "تبديل السياق",
+  'gds.browseCanvas.listModeLabel': "قائمة",
+  'gds.browseCanvas.splitModeLabel': "مقسوم",
+  'gds.browseCanvas.mapModeLabel': "خريطة",
+  'gds.browseCanvas.modeSwitcherLabel': "وضع العرض",
+  'gds.browseCanvas.listLabel': "نتائج",
+  'gds.browseCanvas.mapLabel': "خريطة",
+  'gds.browseCanvas.listOnlyTitle': "الخريطة غير متوفرة",
+  'gds.browseCanvas.listOnlyDescription': "استخدم القائمة لتصفح النتائج.",
 };

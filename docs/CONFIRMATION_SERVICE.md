@@ -53,7 +53,7 @@ const result = await confirm.confirmAction({
 
 ## Typed Confirmation
 
-For irreversible deletes, set `requireTypedTarget` with a `targetName`. The confirm button stays disabled until the typed text equals `targetName` (both trimmed and Unicode-normalized; `typedTargetMatch: 'case-insensitive'` also ignores case, for email addresses), Enter submits once it does, and a mismatch is announced in a status region. It works with `confirm`, `confirmDestructive` and `confirmAction`. `ConfirmDialog` takes the same text as `requireText`.
+For irreversible deletes, set `requireTypedTarget` with a `targetName`. The confirm button stays disabled until the typed text equals `targetName` (both trimmed and Unicode-normalized; `typedTargetMatch: 'case-insensitive'` also ignores case, for email addresses), Enter submits once it does, and a mismatch is announced in a status region. It works with `confirm`, `confirmDestructive` and `confirmAction`. `ConfirmDialog` takes the same text as `requireText`. In TypeScript, `requireTypedTarget: true` without `targetName` is a type error; a value typed only as `boolean` is checked in development with a warning.
 
 ```tsx
 await confirm.confirmDestructive({
@@ -142,6 +142,10 @@ Do not use vague labels such as "Are you sure?" without target and consequence.
 - `undo_completed`
 
 Events include request `id`, risk level, status, timestamp, and `privacy: "metadata-only"`. Do not attach payload content, secrets, credentials, or private form values.
+
+## Running Actions
+
+While `confirmAction` validates or executes, the action cannot be cancelled: Escape and the close button do nothing. A new `confirm`, `prompt` or `confirmAction` takes over the dialog at once, and the running action resolves later with its own result (`succeeded`, `undoable` or `failed`); it is never reported as `cancelled`. A failed action that was replaced cannot be retried from the dialog.
 
 ## Retries And Timeouts
 

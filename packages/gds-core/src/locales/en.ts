@@ -575,4 +575,12 @@ export const en = {
   'gds.confirm.timedOut': "The action took too long.",
   'gds.contextSwitcher.unread': "Unread",
   'gds.contextSwitcher.label': "Switch context",
+  'gds.browseCanvas.listModeLabel': "List",
+  'gds.browseCanvas.splitModeLabel': "Split",
+  'gds.browseCanvas.mapModeLabel': "Map",
+  'gds.browseCanvas.modeSwitcherLabel': "View mode",
+  'gds.browseCanvas.listLabel': "Results",
+  'gds.browseCanvas.mapLabel': "Map",
+  'gds.browseCanvas.listOnlyTitle': "Map not available",
+  'gds.browseCanvas.listOnlyDescription': "Use the list to browse the results.",
 };

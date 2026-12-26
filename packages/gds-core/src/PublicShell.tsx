@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
 import { useGdsAccessibilityMode, useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
@@ -196,16 +196,40 @@ export function PublicShell({
 
   const centered = contentVerticalAlign === 'center';
   const fillsContainer = centered && contentFill === 'container';
-  const bottomTabPadding = usesBottomTabNavigation
-    ? { paddingBottom: `calc(${scaled(`var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl)))`)} + env(safe-area-inset-bottom, 0px))` }
+  const headerSize = `calc(${headerHeight} + var(--gds-safe-area-inset-top, 0px))`;
+  const footerSize = usesSheetMobileNavigation ? gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) : undefined;
+  // `AppShell` writes its offsets to the document root, where an enclosing shell's values win. A
+  // bounded shell therefore declares its own on its root element.
+  const containerStyle = fillsContainer
+    ? {
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100%',
+        '--app-shell-padding': '0px',
+        '--app-shell-header-height': headerSize,
+        '--app-shell-header-offset': headerSize,
+        '--app-shell-footer-height': footerSize ?? '0px',
+        '--app-shell-footer-offset': footerSize ?? '0px',
+      } as CSSProperties
     : undefined;
+  // The tab bar shows below `sm` only, and the last block of the main region clears it. Responsive
+  // style props are used because a `py` prop overrides a `paddingBottom` in `style`.
+  const tabBarClearance = usesBottomTabNavigation
+    ? `calc(${scaled(`var(--gds-layout-content-bottom-padding, calc(${BOTTOM_TAB_HEIGHT}px + var(--mantine-spacing-xl)))`)} + env(safe-area-inset-bottom, 0px))`
+    : undefined;
+  const clearingPadding = (padding: string) => (tabBarClearance ? { base: tabBarClearance, sm: padding } : padding);
+  // Centred content without a footer takes the clearance's margin above as well, so that it sits
+  // midway between the header and the tab bar.
+  const centredTopPadding = centered && !footer && tabBarClearance
+    ? { base: `calc(${tabBarClearance} - var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) - env(safe-area-inset-bottom, 0px))`, sm: mainPadding }
+    : mainPadding;
 
   return landmark.scope(
     <AppShell
-      style={fillsContainer ? { display: 'flex', flexDirection: 'column', minHeight: '100%' } : undefined}
+      style={containerStyle}
       className={classNames?.root}
-      header={{ height: `calc(${headerHeight} + var(--gds-safe-area-inset-top, 0px))` }}
-      footer={usesSheetMobileNavigation ? { height: gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) } : undefined}
+      header={{ height: headerSize }}
+      footer={footerSize ? { height: footerSize } : undefined}
       padding={0}
     >
       {landmark.skipLink}
@@ -256,24 +280,21 @@ export function PublicShell({
           style: {
             display: 'flex',
             flexDirection: 'column' as const,
-            ...(fillsContainer ? { flex: '1 0 auto', minHeight: 0 } : { minHeight: '100dvh' }),
+            ...(fillsContainer ? { flex: '1 0 auto', minHeight: 0 } : { minHeight: 'var(--gds-viewport-height, 100dvh)' }),
           },
         } : undefined)}
       >
         <Container
           size={containerSize}
-          py={mainPadding}
+          pt={centredTopPadding}
+          pb={footer ? mainPadding : clearingPadding(mainPadding)}
           className={classNames?.content}
-          style={
-            centered
-              ? { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: '1 0 auto', width: '100%', ...bottomTabPadding }
-              : bottomTabPadding
-          }
+          style={centered ? { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: '1 0 auto', width: '100%' } : undefined}
         >
           <Stack gap="stack-gap-xloose">{children}</Stack>
         </Container>
         {footer ? (
-          <Box component={typeof footer === 'string' ? 'footer' : 'div'} py="panel-padding-xloose">
+          <Box component={typeof footer === 'string' ? 'footer' : 'div'} pt="panel-padding-xloose" pb={clearingPadding('panel-padding-xloose')}>
             <Container size={containerSize}>
               {typeof footer === 'string' ? (
                 <Text size="sm" c="dimmed">

@@ -9,7 +9,7 @@ import {
 
 const baseUrl = process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system';
 const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
-const routes = ['/themes', '/patterns/public', '/install'];
+const routes = ['/themes', '/patterns/public', '/components', '/install'];
 const localizedHeaderRoutes = ['/?locale=ru', '/?locale=de', '/?locale=he', '/?locale=ar'];
 const cases = [
   { preset: 'default', scheme: 'light' },

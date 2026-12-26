@@ -193,6 +193,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Page Templates** | Whole-page layouts with loading, empty, error and permission states built in: `GdsAdminDashboardTemplate`, `GdsSettingsTemplate`, `GdsResourceManagerTemplate`, `GdsCrudEditorTemplate`, `GdsPublicEventTemplate`, `GdsErrorPageTemplate` and `GdsEmptyStateTemplate`. Each takes a `title` and a `state`; `GdsPageTemplateCatalog` lists their contracts. | `xl` |
 | **Context Switcher** | Use `GdsContextSwitcher` to move between workspaces or spaces: `presentation="rail"` in the shell sidebar and `presentation="button"` in the header, which opens a bottom sheet on phones. Entries take a second line and an unread mark. | Implemented |
 | **Public Shells** | Public marketing/discovery/docs shells must define brand slot, navigation rhythm, readability width, CTA hierarchy, footer slot, and mobile nav behavior, including branded header variants and non-hook mobile nav patterns. `contentVerticalAlign="center"` fills the area below the header and centres the content, with the footer at the bottom; `contentFill="container"` fills a sized parent instead of the viewport. | `md` |
+| **Browse Canvas** | Use `GdsBrowseCanvas` for a result list beside a map: it fills the viewport or its container (`fill`), keeps both panes mounted across list, split and map modes, and shares one selection. Contract under Browse Canvas Rules. Use `useGdsViewportFill` for other regions that must follow the on-screen keyboard. | `md` |
 | **Public Nav** | Primary public navigation uses explicit nav items, an explicit active item, and semantic `aria-current` handling. | `md` |
 | **Auth Shells** | Auth entry surfaces must define intent, inline error/helper placement, guest/support lanes, provider-brand exception handling, safe action hierarchy, and canonical social-auth placement. | `md` |
 | **Social Auth Buttons** | Provider-button cluster for Google, Apple, GitHub, and similar identity lanes with governed wording, spacing, loading/error/tenant-disabled states, and provider-brand treatment. Use `ProviderIdentityButton` / `ProviderIdentityButtonGroup`; `SocialAuthButtons` is a compatibility façade. | `md` |
@@ -452,6 +453,17 @@ interface LeadColumn extends KanbanColumnData<LeadItem> {
 ```
 
 The type parameters are inferred from `columns` + `renderItem`, so the explicit `<LeadItem, LeadColumn>` arguments are optional. Because both default to the base contracts, existing non-generic usages compile unchanged, and `onMoveItem` keeps its string-id signature (`(itemId, fromColumnId, toColumnId, toIndex?)`) — no vendor drag-engine types are exposed on the public surface.
+
+### Browse Canvas Rules (#707, #1198)
+
+- **Height.** `fill="viewport"` is `calc(var(--gds-viewport-height, 100dvh) - topOffset - bottomOffset)` with a floor of `--gds-layout-browse-canvas-min-height` (360px). While the on-screen keyboard covers the viewport it shrinks to the visible height. `fill="container"` fills a parent of definite height; use it inside `GdsViewportFrame` and panels, because a viewport unit measures the window.
+- **No maximum height.** Do not cap the canvas with `max-height` or a `clamp()` upper bound: a cap leaves dead space on tall screens.
+- **Offsets.** Below a `DiscoveryShell` header: `topOffset="var(--gds-layout-header-height, 60px)"`. Above a `BottomTabBar`: `bottomOffset="calc(var(--gds-layout-bottom-bar-height, 64px) + var(--gds-safe-area-inset-bottom, 0px))"`.
+- **Panes.** In split mode the list is `--gds-layout-list-rail-width` (480px) wide and scrolls on its own; the map pane never scrolls. Below `md`, split shows as list and returns when the viewport widens. Hidden panes stay mounted with `display: none`.
+- **Map adapter.** The pane has a definite height, so size the map to it (`GdsMap` with `height="100%"`). The adapter receives `selectedId`, `onSelect` and `renderedMode`. A map engine must re-measure when its container is resized; `GdsMap` does, and another engine needs its own resize observer. Without an adapter the switcher offers the list only and the map pane says so.
+- **Selection.** Mark the selected result's element with `data-gds-browse-selected`. When the selection changes, the list scrolls that element into view, without animation under reduced motion. Control it with `useGdsBrowseCanvasState`, or `selectedId` and `onSelectedIdChange`.
+- **Switcher and names.** `showModeSwitcher={false}` leaves the mode to the application. `listLabel` and `mapLabel` name the two regions.
+- **States.** Loading, empty and error states belong to the list content, for example through `AsyncSurface`.
 
 ### Tree, Bulk Action and View Toggle Rules (#956)
 

@@ -575,4 +575,12 @@ export const ru = {
   'gds.confirm.timedOut': "Действие заняло слишком много времени.",
   'gds.contextSwitcher.unread': "Непрочитано",
   'gds.contextSwitcher.label': "Переключить контекст",
+  'gds.browseCanvas.listModeLabel': "Список",
+  'gds.browseCanvas.splitModeLabel': "Две панели",
+  'gds.browseCanvas.mapModeLabel': "Карта",
+  'gds.browseCanvas.modeSwitcherLabel': "Режим просмотра",
+  'gds.browseCanvas.listLabel': "Результаты",
+  'gds.browseCanvas.mapLabel': "Карта",
+  'gds.browseCanvas.listOnlyTitle': "Карта недоступна",
+  'gds.browseCanvas.listOnlyDescription': "Используйте список для просмотра результатов.",
 };

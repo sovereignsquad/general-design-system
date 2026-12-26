@@ -1,15 +1,15 @@
 {
-  "evaluated": 1521,
-  "gapCount": 334,
+  "evaluated": 1529,
+  "gapCount": 333,
   "excludedCount": 92,
   "byKind": {
     "prop": {
-      "evaluated": 1367,
+      "evaluated": 1373,
       "gaps": 299
     },
     "variant": {
-      "evaluated": 144,
-      "gaps": 35
+      "evaluated": 146,
+      "gaps": 34
     },
     "accent": {
       "evaluated": 10,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 334,
+  "budget": 333,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -1284,7 +1284,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 132
+        "line": 139
       },
       "unmet": [
         {
@@ -2858,20 +2858,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'stacked' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "MediaFieldProps.mode=split",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/MediaField.tsx",
-        "line": 22
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'split' is rendered by no playground demo"
         }
       ]
     },

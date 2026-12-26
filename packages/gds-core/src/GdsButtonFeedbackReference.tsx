@@ -280,6 +280,19 @@ export function GdsButtonFeedbackReference() {
       <Stack gap="text-gap-tight" data-gds-button-wrap-reference="">
         <Text fw={700}>Long labels — wrap</Text>
         <Box maw={200}>
+          <Button
+            data-gds-button-wrap=""
+            variant="default"
+            fullWidth
+            leftSection={<GdsVocabulary.download.icon size="1rem" />}
+          >
+            Download the full timetable for everyone in your household
+          </Button>
+        </Box>
+        <Box maw={200}>
+          <SemanticButton action="save" wrap fullWidth loading label="Saving your search and setting up the alert for new sessions" />
+        </Box>
+        <Box maw={200}>
           <SemanticButton action="save" wrap fullWidth label="Save this search and send me an alert when a new session opens" />
         </Box>
         <Box maw={200}>

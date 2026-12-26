@@ -52,7 +52,7 @@
     },
     {
       "key": "publishedGraphOverlap",
-      "measured": 457,
+      "measured": 458,
       "value": 452,
       "direction": "min",
       "unit": "count",
@@ -142,8 +142,8 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 334,
-      "value": 334,
+      "measured": 333,
+      "value": 333,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",

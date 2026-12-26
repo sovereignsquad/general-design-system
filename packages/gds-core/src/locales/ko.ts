@@ -575,4 +575,12 @@ export const ko = {
   'gds.confirm.timedOut': "작업이 너무 오래 걸렸습니다.",
   'gds.contextSwitcher.unread': "읽지 않음",
   'gds.contextSwitcher.label': "컨텍스트 전환",
+  'gds.browseCanvas.listModeLabel': "목록",
+  'gds.browseCanvas.splitModeLabel': "분할",
+  'gds.browseCanvas.mapModeLabel': "지도",
+  'gds.browseCanvas.modeSwitcherLabel': "보기 모드",
+  'gds.browseCanvas.listLabel': "결과",
+  'gds.browseCanvas.mapLabel': "지도",
+  'gds.browseCanvas.listOnlyTitle': "지도를 사용할 수 없습니다.",
+  'gds.browseCanvas.listOnlyDescription': "목록을 사용하여 결과를 찾아보세요.",
 };

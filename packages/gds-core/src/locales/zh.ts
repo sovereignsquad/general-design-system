@@ -575,4 +575,12 @@ export const zh = {
   'gds.confirm.timedOut': "操作耗时过长。",
   'gds.contextSwitcher.unread': "未读",
   'gds.contextSwitcher.label': "切换上下文",
+  'gds.browseCanvas.listModeLabel': "列表",
+  'gds.browseCanvas.splitModeLabel': "分屏",
+  'gds.browseCanvas.mapModeLabel': "地图",
+  'gds.browseCanvas.modeSwitcherLabel': "视图模式",
+  'gds.browseCanvas.listLabel': "结果",
+  'gds.browseCanvas.mapLabel': "地图",
+  'gds.browseCanvas.listOnlyTitle': "地图不可用",
+  'gds.browseCanvas.listOnlyDescription': "使用列表浏览结果。",
 };

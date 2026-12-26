@@ -15,6 +15,15 @@ describe('GdsMap (issues 566, 567)', () => {
     expect(screen.getByRole('region', { name: 'Venues near you' })).toBeInTheDocument();
   });
 
+  it('fills its parent with a percentage height, list included (#707)', () => {
+    const { container } = renderWithGds(<GdsMap markers={MARKERS} label="Venues" height="100%" />);
+    const map = container.querySelector('[data-gds-map]') as HTMLElement;
+    expect(map.style.height).toBe('');
+    expect(map.getAttribute('style')).toContain('flex: 1 1 0%');
+    expect((map.parentElement!.parentElement as HTMLElement).style.height).toBe('100%');
+    expect((screen.getByRole('region', { name: /list view/ }).parentElement as HTMLElement).style.overflowY).toBe('auto');
+  });
+
   it('announces its state instead of only styling it', () => {
     // Two polite live regions exist (state line and announcer); query by id="-state" to
     // avoid matching the wrong one.

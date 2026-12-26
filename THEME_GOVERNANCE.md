@@ -517,6 +517,9 @@ Contract:
   apply to every element regardless of the attribute.
 - Contrast on an opted-out element is the consumer's responsibility, as for any consumer styling.
 
+A long button label is handled by a second element-level hook, `data-gds-button-wrap` (or `wrap` on
+`SemanticButton`); see ["Wrapping a button label"](docs/THEME_STYLING_HOOKS.md#wrapping-a-button-label).
+
 `data-gds-badge-fixed-tone` (`GdsBadge`, `StatusBadge`, `GdsCountBadge`, `GdsRemovableTag`) is
 the component-specific precedent and keeps working; the Badge rule honours both attributes.
 `data-gds-local-contrast` is a different contract: package-owned, set only by

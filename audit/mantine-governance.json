@@ -186,6 +186,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/BrowseCanvas.client.tsx",
         "packages/gds-core/src/ChatSurface.tsx",
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/EditorialHero.tsx",

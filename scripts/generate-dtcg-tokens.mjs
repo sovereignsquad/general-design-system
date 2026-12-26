@@ -28,6 +28,8 @@ const CSS_KEYWORD_TYPE = `${GDS_EXT}.cssKeyword`;
 const CSS_SHADOW_TYPE = `${GDS_EXT}.cssShadow`;
 // A percentage (`100%`) is relative to its containing block; DTCG dimensions are px/rem only.
 const CSS_PERCENTAGE_TYPE = `${GDS_EXT}.cssPercentage`;
+// A viewport unit (`100vh`) is relative to the window; DTCG dimensions are px/rem only.
+const CSS_VIEWPORT_TYPE = `${GDS_EXT}.cssViewport`;
 
 /**
  * DTCG type for a value, or a thrown error.
@@ -42,6 +44,7 @@ function inferDtcgType(id, value) {
   if (/^-?[\d.]+(px|rem|em)$/.test(v)) return 'dimension';
   if (/^-?[\d.]+m?s$/.test(v)) return 'duration';
   if (/^-?[\d.]+%$/.test(v)) return CSS_PERCENTAGE_TYPE;
+  if (/^-?[\d.]+[dsl]?v[hw]$/.test(v)) return CSS_VIEWPORT_TYPE;
   if (/^(cubic-bezier\([^)]*\)|linear|ease|ease-in|ease-out|ease-in-out|steps\([^)]*\))$/.test(v)) return 'cubicBezier';
   if (/gradient\(/.test(v)) return CSS_GRADIENT_TYPE;
   if (/^env\(/.test(v)) return CSS_ENV_TYPE;
@@ -190,6 +193,7 @@ function buildDtcgDocument() {
         cssKeywordType: CSS_KEYWORD_TYPE,
         cssShadowType: CSS_SHADOW_TYPE,
         cssPercentageType: CSS_PERCENTAGE_TYPE,
+        cssViewportType: CSS_VIEWPORT_TYPE,
         note: 'Regenerated and drift-checked in CI (verify:tokens-dtcg). The code tokens remain the single source of truth.',
       },
     },
