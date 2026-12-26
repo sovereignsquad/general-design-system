@@ -74,6 +74,7 @@ export * from './ProviderCTA';
 export * from './StateBlock';
 export * from './GdsSkeleton';
 export * from './GdsProse';
+export * from './GdsMarkdown';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './DataToolbar';

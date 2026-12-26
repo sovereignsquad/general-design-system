@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsMarkdown`: read-only Markdown (#1166)
+
+- New server-safe `GdsMarkdown` in `@sovereignsquad/gds-core`: a Markdown string rendered inside `GdsProse`, with paragraphs, headings, lists and task items, emphasis, quotes, code and links.
+- Raw HTML is shown as text. Only `http`, `https`, `mailto`, `tel` and relative addresses become links; images are links.
+- Bare URLs and domains are linked; a long address is cut on screen and kept in full as the link's name.
+- `tokens` renders application tokens such as mentions as React nodes; `lineBreaks` keeps single newlines.
+
 ### Shell footers count the bottom safe area once (#1205)
 
 - The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.

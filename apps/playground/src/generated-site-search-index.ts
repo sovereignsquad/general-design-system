@@ -3168,6 +3168,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsMarkdown",
+    "title": "GdsMarkdown",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
     "id": "component:GdsMaturityRadarChart",
     "title": "GdsMaturityRadarChart",
     "href": "/patterns/data#entry-reporting-contracts",

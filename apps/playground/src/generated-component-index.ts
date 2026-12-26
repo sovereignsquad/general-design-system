@@ -1390,6 +1390,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsMarkdown",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsMaturityRadarChart",
     "status": "registered",
     "home": {

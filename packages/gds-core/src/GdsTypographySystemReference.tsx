@@ -2,6 +2,7 @@ import { Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@
 import {
   GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
+import { GdsMarkdown } from './GdsMarkdown';
 import { GdsProse } from './GdsProse';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
@@ -13,6 +14,13 @@ const PROSE_SPECIMEN = [
   '<pre><code>npm run build</code></pre>',
   '<table><thead><tr><th>Role</th><th>Token</th></tr></thead><tbody><tr><td>Body</td><td>--gds-text-body</td></tr></tbody></table>',
 ].join('');
+
+const MARKDOWN_SPECIMEN = [
+  '**Markdown** from a message or a note, with a domain such as example.com linked.',
+  '',
+  '- [x] Raw HTML such as <b>this</b> stays text',
+  '- [ ] A [link](#prose-specimen) keeps its label',
+].join('\n');
 
 /** Reference for the typography axis: sizes, weights, and font lanes read from resolveGdsTypographyTokens(). */
 export function GdsTypographySystemReference() {
@@ -90,6 +98,10 @@ export function GdsTypographySystemReference() {
           GdsProse does not sanitise: the product sanitises HTML before passing it.
         </Text>
         <GdsProse trustedHtml={PROSE_SPECIMEN} />
+        <Text size="sm">
+          GdsMarkdown takes a Markdown string instead and needs no sanitiser.
+        </Text>
+        <GdsMarkdown value={MARKDOWN_SPECIMEN} />
       </Stack>
     </Stack>
   );

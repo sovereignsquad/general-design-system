@@ -205,7 +205,7 @@ These have no governed fix on this version:
 
 ### Special cases
 
-- **User-generated HTML** (CMS output, rendered Markdown): render it in `GdsProse`, which styles headings, lists, links, quotes, code, tables and media from tokens. Add no element rules of your own. GdsProse does not sanitise; sanitise untrusted HTML first.
+- **User-generated HTML** (CMS output, rendered Markdown): render it in `GdsProse`, which styles headings, lists, links, quotes, code, tables and media from tokens. Add no element rules of your own. GdsProse does not sanitise; sanitise untrusted HTML first. For a Markdown string use `GdsMarkdown`, which shows raw HTML as text.
 - **Third-party widgets that need global CSS**: scope the rules to the widget's root element, and declare the stylesheet as an `approvedExceptions` entry in `gds-adoption.json`.
 - **Reading a Mantine variable** (a z-index tier, a scheme color) is allowed; `global-css.mantine-variables` forbids assignment only.
 
