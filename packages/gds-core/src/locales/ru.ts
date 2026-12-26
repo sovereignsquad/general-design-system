@@ -519,4 +519,12 @@ export const ru = {
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
+  'gds.browseCanvas.listModeLabel': "Список",
+  'gds.browseCanvas.splitModeLabel': "Расколоть",
+  'gds.browseCanvas.mapModeLabel': "Карта",
+  'gds.browseCanvas.modeSwitcherLabel': "Вид",
+  'gds.browseCanvas.listLabel': "Результаты",
+  'gds.browseCanvas.mapLabel': "Карта",
+  'gds.browseCanvas.listOnlyTitle': "Карта недоступна",
+  'gds.browseCanvas.listOnlyDescription': "Используйте список для просмотра результатов.",
 };

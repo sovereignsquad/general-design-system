@@ -519,4 +519,12 @@ export const he = {
   'gds.pullToRefresh.refreshing': "מרענן…",
   'gds.pullToRefresh.refreshed': "תוכן רענן",
   'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
+  'gds.browseCanvas.listModeLabel': "רְשִׁימָה",
+  'gds.browseCanvas.splitModeLabel': "לְפַצֵל",
+  'gds.browseCanvas.mapModeLabel': "מַפָּה",
+  'gds.browseCanvas.modeSwitcherLabel': "נוֹף",
+  'gds.browseCanvas.listLabel': "תוצאות",
+  'gds.browseCanvas.mapLabel': "מַפָּה",
+  'gds.browseCanvas.listOnlyTitle': "המפה אינה זמינה",
+  'gds.browseCanvas.listOnlyDescription': "השתמש ברשימה כדי לעיין בתוצאות.",
 };

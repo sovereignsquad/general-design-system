@@ -519,4 +519,12 @@ export const ar = {
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",
+  'gds.browseCanvas.listModeLabel': "قائمة",
+  'gds.browseCanvas.splitModeLabel': "ينقسم",
+  'gds.browseCanvas.mapModeLabel': "رسم خريطة",
+  'gds.browseCanvas.modeSwitcherLabel': "منظر",
+  'gds.browseCanvas.listLabel': "نتائج",
+  'gds.browseCanvas.mapLabel': "رسم خريطة",
+  'gds.browseCanvas.listOnlyTitle': "الخريطة غير متوفرة",
+  'gds.browseCanvas.listOnlyDescription': "استخدم القائمة لتصفح النتائج.",
 };

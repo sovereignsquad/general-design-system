@@ -519,4 +519,12 @@ export const hu = {
   'gds.pullToRefresh.refreshing': "Frissítés…",
   'gds.pullToRefresh.refreshed': "Tartalom frissítve",
   'gds.pullToRefresh.failed': "Nem sikerült frissíteni",
+  'gds.browseCanvas.listModeLabel': "Lista",
+  'gds.browseCanvas.splitModeLabel': "Hasított",
+  'gds.browseCanvas.mapModeLabel': "Térkép",
+  'gds.browseCanvas.modeSwitcherLabel': "Kilátás",
+  'gds.browseCanvas.listLabel': "Eredmények",
+  'gds.browseCanvas.mapLabel': "Térkép",
+  'gds.browseCanvas.listOnlyTitle': "A térkép nem elérhető",
+  'gds.browseCanvas.listOnlyDescription': "Használja a listát az eredmények böngészéséhez.",
 };

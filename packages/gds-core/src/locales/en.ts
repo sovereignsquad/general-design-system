@@ -519,4 +519,12 @@ export const en = {
   'gds.pullToRefresh.refreshing': "Refreshing…",
   'gds.pullToRefresh.refreshed': "Content refreshed",
   'gds.pullToRefresh.failed': "Could not refresh",
+  'gds.browseCanvas.listModeLabel': "List",
+  'gds.browseCanvas.splitModeLabel': "Split",
+  'gds.browseCanvas.mapModeLabel': "Map",
+  'gds.browseCanvas.modeSwitcherLabel': "View",
+  'gds.browseCanvas.listLabel': "Results",
+  'gds.browseCanvas.mapLabel': "Map",
+  'gds.browseCanvas.listOnlyTitle': "Map not available",
+  'gds.browseCanvas.listOnlyDescription': "Use the list to browse the results.",
 };

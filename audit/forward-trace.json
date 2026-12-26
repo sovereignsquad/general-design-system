@@ -4,7 +4,7 @@
   "cellsEvaluated": 2480,
   "obligationsSatisfied": {
     "listed": 493,
-    "demoed": 360,
+    "demoed": 361,
     "explained": 215,
     "variationsShown": 487,
     "useCase": 114
@@ -4231,23 +4231,6 @@
       ]
     },
     {
-      "token": "--gds-layout-list-rail-width",
-      "role": "layout-list-rail-width",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-font-size-xs",
       "role": "font-size-xs",
       "declaredIn": [
@@ -5509,6 +5492,22 @@
     {
       "token": "--gds-layout-footer-height",
       "role": "layout-footer-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-layout-list-rail-width",
+      "role": "layout-list-rail-width",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

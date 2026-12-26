@@ -519,4 +519,12 @@ export const ja = {
   'gds.pullToRefresh.refreshing': "更新中…",
   'gds.pullToRefresh.refreshed': "コンテンツが更新されました",
   'gds.pullToRefresh.failed': "更新できませんでした",
+  'gds.browseCanvas.listModeLabel': "リスト",
+  'gds.browseCanvas.splitModeLabel': "スプリット",
+  'gds.browseCanvas.mapModeLabel': "地図",
+  'gds.browseCanvas.modeSwitcherLabel': "ビュー",
+  'gds.browseCanvas.listLabel': "結果",
+  'gds.browseCanvas.mapLabel': "地図",
+  'gds.browseCanvas.listOnlyTitle': "地図は利用できません",
+  'gds.browseCanvas.listOnlyDescription': "リストを使用して結果を参照します。",
 };

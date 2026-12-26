@@ -3,7 +3,7 @@
     "site": [
       {
         "locale": "ar",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -11,7 +11,7 @@
       },
       {
         "locale": "de",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -19,7 +19,7 @@
       },
       {
         "locale": "es",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -27,7 +27,7 @@
       },
       {
         "locale": "fr",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -35,7 +35,7 @@
       },
       {
         "locale": "he",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -43,7 +43,7 @@
       },
       {
         "locale": "hu",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -51,7 +51,7 @@
       },
       {
         "locale": "it",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -59,7 +59,7 @@
       },
       {
         "locale": "ja",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -67,7 +67,7 @@
       },
       {
         "locale": "ko",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -75,7 +75,7 @@
       },
       {
         "locale": "ru",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -83,7 +83,7 @@
       },
       {
         "locale": "zh",
-        "total": 2532,
+        "total": 2535,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -93,7 +93,7 @@
     "package": [
       {
         "locale": "ar",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -101,7 +101,7 @@
       },
       {
         "locale": "de",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -109,7 +109,7 @@
       },
       {
         "locale": "es",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -117,7 +117,7 @@
       },
       {
         "locale": "fr",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -125,7 +125,7 @@
       },
       {
         "locale": "he",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -133,7 +133,7 @@
       },
       {
         "locale": "hu",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -141,7 +141,7 @@
       },
       {
         "locale": "it",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -149,7 +149,7 @@
       },
       {
         "locale": "ja",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -157,7 +157,7 @@
       },
       {
         "locale": "ko",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -165,7 +165,7 @@
       },
       {
         "locale": "ru",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,
@@ -173,7 +173,7 @@
       },
       {
         "locale": "zh",
-        "total": 519,
+        "total": 527,
         "leaked": 0,
         "rate": 0,
         "budget": 0,

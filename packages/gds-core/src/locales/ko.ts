@@ -519,4 +519,12 @@ export const ko = {
   'gds.pullToRefresh.refreshing': "새로 고치는 중…",
   'gds.pullToRefresh.refreshed': "콘텐츠가 새로 고쳐졌습니다.",
   'gds.pullToRefresh.failed': "새로고침할 수 없습니다.",
+  'gds.browseCanvas.listModeLabel': "목록",
+  'gds.browseCanvas.splitModeLabel': "나뉘다",
+  'gds.browseCanvas.mapModeLabel': "지도",
+  'gds.browseCanvas.modeSwitcherLabel': "보다",
+  'gds.browseCanvas.listLabel': "결과",
+  'gds.browseCanvas.mapLabel': "지도",
+  'gds.browseCanvas.listOnlyTitle': "지도를 사용할 수 없습니다.",
+  'gds.browseCanvas.listOnlyDescription': "목록을 사용하여 결과를 찾아보세요.",
 };

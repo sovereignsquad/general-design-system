@@ -1,7 +1,7 @@
 {
   "declared": 657,
-  "referenced": 382,
-  "extensionPoints": 134,
+  "referenced": 383,
+  "extensionPoints": 133,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -808,13 +808,6 @@
       "token": "--gds-layout-content-max-width",
       "classification": "extension-point",
       "reason": "Layout axis (issue 698). Main-content max-width token; wiring it into DiscoveryShell now would silently constrain every existing consumer's content area, an unrequested behavior change outside issue 698's scope. Issue 707 (browse canvas, open) is the real consumer.",
-      "reviewBy": "2027-03-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-layout-list-rail-width",
-      "classification": "extension-point",
-      "reason": "Layout axis (issue 698). List-rail width for the list+map browse split; the split view does not exist yet. Issue 707 (browse canvas, open) wires it up.",
       "reviewBy": "2027-03-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },

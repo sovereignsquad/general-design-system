@@ -519,4 +519,12 @@ export const zh = {
   'gds.pullToRefresh.refreshing': "正在刷新…",
   'gds.pullToRefresh.refreshed': "内容已刷新",
   'gds.pullToRefresh.failed': "无法刷新",
+  'gds.browseCanvas.listModeLabel': "列表",
+  'gds.browseCanvas.splitModeLabel': "分裂",
+  'gds.browseCanvas.mapModeLabel': "地图",
+  'gds.browseCanvas.modeSwitcherLabel': "看法",
+  'gds.browseCanvas.listLabel': "结果",
+  'gds.browseCanvas.mapLabel': "地图",
+  'gds.browseCanvas.listOnlyTitle': "地图不可用",
+  'gds.browseCanvas.listOnlyDescription': "使用列表浏览结果。",
 };

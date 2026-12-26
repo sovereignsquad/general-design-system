@@ -2636,6 +2636,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsBrowseCanvas",
+    "title": "GdsBrowseCanvas",
+    "href": "/patterns/public#entry-embed-surfaces",
+    "group": "Components",
+    "description": "Embed Surfaces · Discovery & Listing",
+    "keywords": []
+  },
+  {
     "id": "component:GdsBulkActionBar",
     "title": "GdsBulkActionBar",
     "href": "/patterns/data#entry-bulk-action-bar",

@@ -519,4 +519,12 @@ export const de = {
   'gds.pullToRefresh.refreshing': "Wird aktualisiert…",
   'gds.pullToRefresh.refreshed': "Inhalt aktualisiert",
   'gds.pullToRefresh.failed': "Konnte nicht aktualisiert werden",
+  'gds.browseCanvas.listModeLabel': "Liste",
+  'gds.browseCanvas.splitModeLabel': "Teilt",
+  'gds.browseCanvas.mapModeLabel': "Karte",
+  'gds.browseCanvas.modeSwitcherLabel': "Sicht",
+  'gds.browseCanvas.listLabel': "Ergebnisse",
+  'gds.browseCanvas.mapLabel': "Karte",
+  'gds.browseCanvas.listOnlyTitle': "Karte nicht verfügbar",
+  'gds.browseCanvas.listOnlyDescription': "Verwenden Sie die Liste, um die Ergebnisse zu durchsuchen.",
 };
