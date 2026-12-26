@@ -89,6 +89,7 @@
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/EditorialCard.tsx",
         "packages/gds-core/src/GdsChoiceControls.tsx",
+        "packages/gds-core/src/GdsSortableList.client.tsx",
         "packages/gds-core/src/HeroSearchPanel.client.tsx",
         "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/PublicShell.tsx",
