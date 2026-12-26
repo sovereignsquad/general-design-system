@@ -4,7 +4,7 @@ import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, Group, Paper, Radio, Stack, Text, Textarea, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
-import { GdsTitle, useGdsHeadingOrder } from './GdsExampleScope.client';
+import { GdsTitle, useGdsHeadingOrder, type GdsHeadingOrder } from './GdsExampleScope.client';
 import { GdsIcons } from './icons';
 import { StatusBadge } from './StatusBadge';
 
@@ -47,21 +47,33 @@ export interface GdsDecisionCardProps {
     /** When it was decided. */
     decidedAt?: Date | number | string;
   };
-  /** Called with the chosen option, from the button or Ctrl/Cmd+Enter. */
+  /** Called with the chosen option, from the button, Ctrl/Cmd+Enter, or the option itself with `submitOnSelect`. */
   onSubmit?: (decision: GdsDecision) => void;
   /** The choice is being saved: sending again is off. */
   submitting?: boolean;
+  /** `compact` has less padding and a smaller title, for narrow screens and chat. Defaults to `md`. */
+  size?: 'md' | 'compact';
+  /** Heading level of the question, to fit the page outline. Defaults to 3. */
+  titleOrder?: GdsHeadingOrder;
+  /**
+   * The options are buttons and choosing one submits it, without a separate submit button.
+   * An option with `requiresText` opens the note first.
+   */
+  submitOnSelect?: boolean;
 }
 
 /**
  * A question with its reasoning, options and outcome. A pending card is a radio group with a
- * submit button; decided, expired and read-only cards list the options without controls.
+ * submit button, or with `submitOnSelect` a group of buttons; decided, expired and read-only
+ * cards list the options without controls.
  */
 export function GdsDecisionCard({
   question, reasoning, options, state = 'pending', readOnly = false, decision, onSubmit, submitting = false,
+  size = 'md', titleOrder = 3, submitOnSelect = false,
 }: GdsDecisionCardProps) {
   const { t, locale } = useGdsTranslation();
-  const order = useGdsHeadingOrder(3);
+  const order = useGdsHeadingOrder(titleOrder);
+  const compact = size === 'compact';
   const titleId = useId();
   const [optionId, setOptionId] = useState<string | null>(null);
   const [text, setText] = useState('');
@@ -72,6 +84,10 @@ export function GdsDecisionCard({
   const submit = () => {
     if (!canSubmit || !selected) return;
     onSubmit?.({ optionId: selected.id, ...(selected.requiresText ? { text: text.trim() } : {}) });
+  };
+  const choose = (option: GdsDecisionOption) => {
+    setOptionId(option.id);
+    if (!option.requiresText && !submitting) onSubmit?.({ optionId: option.id });
   };
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.nativeEvent.isComposing) return;
@@ -104,35 +120,64 @@ export function GdsDecisionCard({
     <Paper
       component="section"
       withBorder
-      p="card-padding"
+      p={compact ? 'card-padding-tight' : 'card-padding'}
       radius="var(--gds-radius-card)"
       aria-labelledby={titleId}
       data-gds-decision-card={state}
+      data-size={size}
       onKeyDown={onKeyDown}
     >
       <Stack gap="stack-gap-tight">
         <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="nowrap">
-          <GdsTitle order={order} id={titleId}>{question}</GdsTitle>
+          <GdsTitle order={order} size={compact ? 'h5' : undefined} id={titleId}>{question}</GdsTitle>
           <StatusBadge status={status.tone} style={{ flexShrink: 0 }}>{status.label}</StatusBadge>
         </Group>
         {reasoning ? <Box>{reasoning}</Box> : null}
         {open ? (
           <>
-            <Radio.Group value={optionId ?? ''} onChange={setOptionId} label={<VisuallyHidden>{question}</VisuallyHidden>}>
-              <Stack gap="stack-gap-tight">
+            {submitOnSelect ? (
+              <Stack gap="stack-gap-xtight" role="group" aria-label={question}>
                 {options.map((option) => (
-                  <Radio
+                  <Button
                     key={option.id}
-                    value={option.id}
-                    label={optionText(option)}
+                    variant="default"
+                    fullWidth
+                    justify="flex-start"
+                    aria-pressed={option.requiresText ? option.id === optionId : undefined}
+                    disabled={submitting}
+                    loading={submitting && option.id === optionId}
+                    onClick={() => choose(option)}
                     styles={{
-                      body: { alignItems: 'flex-start' },
-                      label: { display: 'block', minBlockSize: 'var(--gds-control-height-md)', cursor: 'pointer' },
+                      root: {
+                        blockSize: 'auto',
+                        minBlockSize: 'var(--gds-control-height-md)',
+                        paddingBlock: 'var(--gds-space-card-padding-2xtight)',
+                        paddingInline: 'var(--gds-space-card-padding-tight)',
+                      },
+                      label: { whiteSpace: 'normal', textAlign: 'start', overflow: 'visible' },
                     }}
-                  />
+                  >
+                    {optionText(option)}
+                  </Button>
                 ))}
               </Stack>
-            </Radio.Group>
+            ) : (
+              <Radio.Group value={optionId ?? ''} onChange={setOptionId} label={<VisuallyHidden>{question}</VisuallyHidden>}>
+                <Stack gap="stack-gap-tight">
+                  {options.map((option) => (
+                    <Radio
+                      key={option.id}
+                      value={option.id}
+                      label={optionText(option)}
+                      styles={{
+                        body: { alignItems: 'flex-start' },
+                        label: { display: 'block', minBlockSize: 'var(--gds-control-height-md)', cursor: 'pointer' },
+                      }}
+                    />
+                  ))}
+                </Stack>
+              </Radio.Group>
+            )}
             {selected?.requiresText ? (
               <Textarea
                 label={t('gds.decisionCard.note', 'Note')}
@@ -144,11 +189,13 @@ export function GdsDecisionCard({
                 onChange={(event) => setText(event.currentTarget.value)}
               />
             ) : null}
-            <Group justify="flex-end">
-              <Button mih="var(--gds-control-height-md)" disabled={!canSubmit} loading={submitting} onClick={submit}>
-                {t('gds.decisionCard.submit', 'Submit decision')}
-              </Button>
-            </Group>
+            {submitOnSelect && !selected?.requiresText ? null : (
+              <Group justify="flex-end">
+                <Button mih="var(--gds-control-height-md)" disabled={!canSubmit} loading={submitting} onClick={submit}>
+                  {t('gds.decisionCard.submit', 'Submit decision')}
+                </Button>
+              </Group>
+            )}
           </>
         ) : (
           <Stack component="ul" gap="stack-gap-tight" m={0} p={0} style={{ listStyle: 'none' }} aria-label={t('gds.decisionCard.options', 'Options')}>

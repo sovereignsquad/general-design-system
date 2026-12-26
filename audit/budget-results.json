@@ -142,8 +142,8 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 336,
-      "value": 336,
+      "measured": 334,
+      "value": 334,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",

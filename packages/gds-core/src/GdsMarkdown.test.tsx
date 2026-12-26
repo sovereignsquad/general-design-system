@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
-import { GdsMarkdown } from './GdsMarkdown';
+import { GdsMarkdown, GdsMention } from './GdsMarkdown';
 import { parseGdsMarkdown } from './markdown.shared';
 
 const root = () => document.querySelector('[data-gds-prose]')!;
@@ -101,5 +101,12 @@ describe('parseGdsMarkdown fences', () => {
     expect(blocks[0]).toEqual({ type: 'code', value: 'before\n```not-a-closer\nafter' });
     expect(blocks).toHaveLength(2);
     expect(blocks[1]?.type).toBe('paragraph');
+  });
+});
+
+describe('GdsMention (issue 1222)', () => {
+  it('highlights a mention token and marks the own one', () => {
+    draw('hi @ana and @me', { tokens: [{ pattern: /@(\w+)/, render: (match: RegExpMatchArray) => <GdsMention self={match[1] === 'me'}>{match[0]}</GdsMention> }] });
+    expect([...root().querySelectorAll('mark')].map((mark) => [mark.textContent, mark.getAttribute('data-gds-mention')])).toEqual([['@ana', 'other'], ['@me', 'self']]);
   });
 });

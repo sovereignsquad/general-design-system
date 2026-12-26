@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden } from '@mantine/core';
-import { GDS_ACCENT_NAMES, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GDS_ACCENT_NAMES, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { gdsResolvedAccentTokens } from './GdsBadge.shared';
@@ -23,6 +23,9 @@ export interface GdsThreadReaction extends GdsThreadReactionOption {
   /** The current user is one of them. */
   reacted?: boolean;
 }
+
+/** A bubble colour: the sender sides, or a state, each a contrast-checked background and text pair. */
+export type GdsThreadBubbleTone = 'self' | 'other' | 'info' | 'success' | 'warning' | 'danger';
 
 /** One message in a {@link GdsMessageThread}. */
 export interface GdsThreadMessage {
@@ -48,6 +51,10 @@ export interface GdsThreadMessage {
   reactions?: GdsThreadReaction[];
   /** Clips long content, such as a report, behind a "Show more" button. */
   collapsible?: boolean;
+  /** Bubble colour. Defaults to the side: `self` or `other`. System messages have none. */
+  tone?: GdsThreadBubbleTone;
+  /** Colour of the sender's name. Defaults to a colour derived from `senderId`. */
+  senderAccent?: GdsAccentName;
 }
 
 /** Props for {@link GdsMessageThread}. */
@@ -76,7 +83,30 @@ export interface GdsMessageThreadProps {
   loadingOlder?: boolean;
   /** Called to fetch older messages. */
   onLoadOlder?: () => void;
+  /** Widest a bubble gets: `default` 80% of the thread, `wide` 92%, `full` all of it. */
+  bubbleWidth?: 'default' | 'wide' | 'full';
+  /**
+   * Where the action button sits: `beside` the bubble, or `below` it in the row of reactions,
+   * which leaves the bubble the full width. Defaults to `beside`.
+   */
+  actionsPlacement?: 'beside' | 'below';
+  /** Shows the current user's avatar in their message header. */
+  showSelfAvatar?: boolean;
+  /** `compact` draws system messages as one small line of muted text. Defaults to `bubble`. */
+  systemVariant?: 'bubble' | 'compact';
 }
+
+const BUBBLE_WIDTHS = { default: '80%', wide: '92%', full: '100%' } as const;
+
+// Named in full so the token reachability gate sees each one.
+const BUBBLE_COLOURS = {
+  self: { background: 'var(--gds-message-self-bg)', color: 'var(--gds-message-self-fg)' },
+  other: { background: 'var(--gds-message-other-bg)', color: 'var(--gds-message-other-fg)' },
+  info: { background: 'var(--gds-badge-soft-info)', color: 'var(--gds-badge-soft-info-fg)' },
+  success: { background: 'var(--gds-badge-soft-success)', color: 'var(--gds-badge-soft-success-fg)' },
+  warning: { background: 'var(--gds-badge-soft-warning)', color: 'var(--gds-badge-soft-warning-fg)' },
+  danger: { background: 'var(--gds-badge-soft-danger)', color: 'var(--gds-badge-soft-danger-fg)' },
+} as const;
 
 const dayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 
@@ -164,8 +194,8 @@ const accentFor = (senderId: string) => {
 };
 
 /** Background and text of a sender's colour, from a contrast-checked accent pair. */
-const senderColours = (senderId: string) => {
-  const accent = accentFor(senderId);
+const senderColours = (senderId: string, chosen?: GdsAccentName) => {
+  const accent = chosen ?? accentFor(senderId);
   return {
     background: `var(--gds-accent-${accent}-base, ${gdsResolvedAccentTokens[`--gds-accent-${accent}-base`]})`,
     color: `var(--gds-accent-${accent}-base-on, var(--gds-accent-${accent}-on, var(--mantine-color-white)))`,
@@ -230,12 +260,15 @@ function CollapsibleContent({ children, more, less, onExpand }: { children: Reac
  * the end on `--gds-message-self-bg`; other people's align to the start on
  * `--gds-message-other-bg` with the sender's name, in that sender's colour, and avatar.
  * Consecutive messages from one sender share one header. A separator with the locale-formatted
- * date starts each day. Every message carries the sender and time for assistive technology. For
+ * date starts each day. A message's `tone` and `senderAccent` change its colours; links and
+ * Markdown in a tinted bubble take the bubble's text colour. Every message carries the sender
+ * and time for assistive technology. For
  * user and assistant chat use `ChatThread`, which this does not change.
  */
 export function GdsMessageThread({
   messages, selfId, ariaLabel, height, restoreKey, reactionOptions = [], onReactionToggle,
   hasOlder = false, loadingOlder = false, onLoadOlder,
+  bubbleWidth = 'default', actionsPlacement = 'beside', showSelfAvatar = false, systemVariant = 'bubble',
 }: GdsMessageThreadProps) {
   const { t, locale } = useGdsTranslation();
   const youLabel = t('gds.messageThread.you', 'You');
@@ -266,7 +299,9 @@ export function GdsMessageThread({
     previousSender = message.system ? '' : message.senderId;
     const time = formatGdsDate(date, { locale, timeStyle: 'short' });
     const sender = message.system ? t('gds.messageThread.system', 'System message') : isSelf ? youLabel : message.senderName;
-    const colours = senderColours(message.senderId);
+    const colours = senderColours(message.senderId, message.senderAccent);
+    const notice = Boolean(message.system) && systemVariant === 'compact';
+    const tone = message.system ? undefined : message.tone ?? (isSelf ? 'self' : 'other');
     const actions: GdsActionMenuItem[] = [
       ...(onReactionToggle ? reactionOptions.map((option) => ({
         id: `gds-reaction-${option.id}`,
@@ -279,15 +314,18 @@ export function GdsMessageThread({
 
     const bubble = (
       <Box
+        data-gds-message-bubble={tone ?? 'system'}
+        fz={notice ? 'xs' : undefined}
+        ta={notice ? 'center' : undefined}
+        c={notice ? 'dimmed' : undefined}
         style={{
           minInlineSize: 0,
-          maxInlineSize: message.system ? '100%' : '80%',
+          maxInlineSize: message.system ? '100%' : BUBBLE_WIDTHS[bubbleWidth],
           overflowWrap: 'break-word',
-          padding: 'var(--gds-space-card-padding-xtight) var(--gds-space-card-padding-tight)',
+          padding: notice ? undefined : 'var(--gds-space-card-padding-xtight) var(--gds-space-card-padding-tight)',
           borderRadius: 'var(--gds-radius-card)',
-          background: isSelf ? 'var(--gds-message-self-bg)' : message.system ? undefined : 'var(--gds-message-other-bg)',
-          color: isSelf ? 'var(--gds-message-self-fg)' : message.system ? undefined : 'var(--gds-message-other-fg)',
-          border: isSelf ? undefined : 'calc(var(--gds-focus-ring-width) / 2) solid var(--gds-border-subtle)',
+          ...(tone ? BUBBLE_COLOURS[tone] : undefined),
+          border: notice || (tone && tone !== 'other') ? undefined : 'calc(var(--gds-focus-ring-width) / 2) solid var(--gds-border-subtle)',
         }}
       >
         <VisuallyHidden>{`${sender}, ${time}: `}</VisuallyHidden>
@@ -296,7 +334,7 @@ export function GdsMessageThread({
             {message.content}
           </CollapsibleContent>
         ) : <Box>{message.content}</Box>}
-        <Text size="xs" aria-hidden="true" ta={isSelf ? 'end' : 'start'}>{time}</Text>
+        {notice ? null : <Text size="xs" aria-hidden="true" ta={isSelf ? 'end' : 'start'}>{time}</Text>}
       </Box>
     );
     const menu = actions.length > 0 ? (
@@ -305,6 +343,10 @@ export function GdsMessageThread({
         actions={actions}
       />
     ) : null;
+    const besideMenu = actionsPlacement === 'beside' ? menu : null;
+    const belowMenu = actionsPlacement === 'below' ? menu : null;
+
+    const avatar = message.avatar ?? <Avatar src={message.senderAvatarSrc} name={message.senderName} size="sm" />;
 
     rows.push(
       <Stack
@@ -316,22 +358,23 @@ export function GdsMessageThread({
       >
         {showHeader ? (
           <Group gap="inline-gap-xtight" wrap="nowrap" aria-hidden="true">
-            {!isSelf ? message.avatar ?? <Avatar src={message.senderAvatarSrc} name={message.senderName} size="sm" /> : null}
+            {isSelf ? null : avatar}
             <Text size="xs" fw={600} px={isSelf ? undefined : 'inline-gap-xtight'} style={isSelf ? undefined : { ...colours, borderRadius: 'var(--gds-radius-sm)' }}>
               {sender}
             </Text>
+            {isSelf && showSelfAvatar ? avatar : null}
           </Group>
         ) : null}
-        {menu ? (
+        {besideMenu ? (
           <Group gap="inline-gap-xtight" wrap="nowrap" align="flex-start" justify={message.system ? 'center' : isSelf ? 'flex-end' : 'flex-start'} w="100%">
-            {isSelf ? menu : null}
+            {isSelf ? besideMenu : null}
             {bubble}
-            {isSelf ? null : menu}
+            {isSelf ? null : besideMenu}
           </Group>
         ) : bubble}
-        {message.reactions?.length ? (
+        {message.reactions?.length || belowMenu ? (
           <Group gap="inline-gap-xtight">
-            {message.reactions.map((reaction) => (
+            {message.reactions?.map((reaction) => (
               <Button
                 key={reaction.id}
                 variant={reaction.reacted ? 'filled' : 'default'}
@@ -344,6 +387,7 @@ export function GdsMessageThread({
                 <span aria-hidden="true">{reaction.symbol} {reaction.count}</span>
               </Button>
             ))}
+            {belowMenu}
           </Group>
         ) : null}
       </Stack>,

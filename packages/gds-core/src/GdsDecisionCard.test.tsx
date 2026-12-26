@@ -53,3 +53,31 @@ describe('GdsDecisionCard (issue 1154)', () => {
     await expectNoAxeViolations(container);
   });
 });
+
+describe('GdsDecisionCard compact and one-tap (issue 1222)', () => {
+  it('submits an option on choosing it and asks for a note first when one is required', async () => {
+    const onSubmit = vi.fn();
+    const { container } = renderWithGds(<GdsDecisionCard question="Release?" options={options} onSubmit={onSubmit} submitOnSelect />);
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Submit decision' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /Ship now/ }));
+    expect(onSubmit.mock.calls).toEqual([[{ optionId: 'ship' }]]);
+    await userEvent.click(screen.getByRole('button', { name: /Wait/ }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+    await userEvent.type(screen.getByRole('textbox', { name: /Note/ }), 'Friday');
+    await userEvent.click(submitButton());
+    expect(onSubmit).toHaveBeenLastCalledWith({ optionId: 'wait', text: 'Friday' });
+    await expectNoAxeViolations(container);
+  });
+
+  it('takes no tap while a choice is being saved', () => {
+    renderWithGds(<GdsDecisionCard question="Release?" options={options} submitOnSelect submitting />);
+    expect((screen.getByRole('button', { name: /Ship now/ }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('keeps the heading level apart from the compact size', () => {
+    renderWithGds(<GdsDecisionCard question="Release?" options={options} size="compact" titleOrder={4} />);
+    expect(screen.getByRole('heading', { level: 4, name: 'Release?' })).toBeTruthy();
+    expect(document.querySelector('[data-gds-decision-card]')!.getAttribute('data-size')).toBe('compact');
+  });
+});

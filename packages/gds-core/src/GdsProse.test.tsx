@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { render } from '@testing-library/react';
 import { resetGdsDevWarnings } from '@sovereignsquad/gds-theme';
@@ -31,5 +33,17 @@ describe('GdsProse (issue 819)', () => {
     render(<GdsProse {...both} />);
     expect(document.body.textContent).toBe('kept');
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('GdsProse compact and tinted (issue 1222)', () => {
+  it('marks the small size and inherited colour, which the stylesheet styles', () => {
+    render(<GdsProse size="sm" inheritColor><p>Text</p></GdsProse>);
+    const root = document.querySelector('[data-gds-prose]')!;
+    expect(root.getAttribute('data-size')).toBe('sm');
+    expect(root.getAttribute('data-inherit-color')).toBe('true');
+    const css = readFileSync(resolve(process.cwd(), 'packages/gds-theme/styles.css'), 'utf8');
+    expect(css).toContain(".gds-prose[data-size='sm']");
+    expect(css).toContain('.gds-prose[data-inherit-color]');
   });
 });

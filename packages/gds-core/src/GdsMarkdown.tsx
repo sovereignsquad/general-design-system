@@ -14,8 +14,23 @@ export interface GdsMarkdownToken {
   render: (match: RegExpMatchArray) => ReactNode;
 }
 
+/** Props for {@link GdsMention}. */
+export interface GdsMentionProps {
+  children: ReactNode;
+  /** The mention is of the current user, and stands out more. */
+  self?: boolean;
+}
+
+/**
+ * A highlighted `@name`, from contrast-checked tokens. Return it from a
+ * {@link GdsMarkdownToken} or place it in any message content. Server-safe.
+ */
+export function GdsMention({ children, self = false }: GdsMentionProps) {
+  return <mark data-gds-mention={self ? 'self' : 'other'}>{children}</mark>;
+}
+
 /** Props for {@link GdsMarkdown}. */
-export interface GdsMarkdownProps extends Pick<GdsProseProps, 'lang' | 'dir' | 'size' | 'component' | 'id' | 'aria-label' | 'aria-labelledby'> {
+export interface GdsMarkdownProps extends Pick<GdsProseProps, 'lang' | 'dir' | 'size' | 'inheritColor' | 'component' | 'id' | 'aria-label' | 'aria-labelledby'> {
   /** Markdown source. Raw HTML in it is shown as text. */
   value: string;
   /** Show single newlines as line breaks, as in a chat message. */

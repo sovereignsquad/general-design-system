@@ -62,6 +62,8 @@ export interface GdsChatComposerProps {
   sendLabel?: string;
   /** Content above the field, such as the message being replied to. */
   header?: ReactNode;
+  /** Height of the field and its buttons: `lg` or the smaller touch-target size `md`. Defaults to `lg`. */
+  controlSize?: 'md' | 'lg';
 }
 
 const MENTION = /(?:^|\s)@([^\s@]{0,50})$/;
@@ -125,6 +127,7 @@ export function GdsChatComposer({
   placeholder,
   sendLabel,
   header,
+  controlSize = 'lg',
 }: GdsChatComposerProps) {
   const { t } = useGdsTranslation();
   const listId = useId();
@@ -261,7 +264,8 @@ export function GdsChatComposer({
   const counter = maxLength === undefined ? null : t('gds.chatComposer.count', '{count} of {max} characters')
     .replace('{count}', String(value.length))
     .replace('{max}', String(maxLength));
-  const touchTarget = { minInlineSize: 'var(--gds-control-height-lg)', minBlockSize: 'var(--gds-control-height-lg)' };
+  const controlHeight = `var(--gds-control-height-${controlSize})`;
+  const touchTarget = { minInlineSize: controlHeight, minBlockSize: controlHeight };
 
   return (
     <Stack ref={rootRef} gap="stack-gap-xtight" data-gds-chat-composer="" data-gds-pull-ignore="">
@@ -355,7 +359,9 @@ export function GdsChatComposer({
           disabled={disabled}
           autosize
           minRows={1}
-          maxRows={5}
+          // An empty field measures its placeholder, which would wrap it to a second line.
+          maxRows={value ? 5 : 1}
+          styles={controlSize === 'md' ? { input: { minBlockSize: controlHeight, paddingBlock: `calc((${controlHeight} - 1lh - 2 * var(--gds-stroke-width, 0.0625rem)) / 2)` } } : undefined}
           style={{ flex: 1, minWidth: 0 }}
         />
         <ActionIcon
@@ -371,7 +377,8 @@ export function GdsChatComposer({
         </ActionIcon>
       </Group>
       {counter ? <Text id={countId} size="xs" c="dimmed" ta="end">{counter}</Text> : null}
-      <Text role="alert" size="xs" c={GDS_ERROR_TEXT_COLOR}>{error}</Text>
+      {/* The alert region stays mounted so it is announced; empty, it takes no space. */}
+      <Text role="alert" size="xs" c={GDS_ERROR_TEXT_COLOR} data-gds-chat-composer-error="">{error}</Text>
       <VisuallyHidden role="status">
         {open ? t('gds.chatComposer.suggestionCount', 'Suggestions: {count}').replace('{count}', String(suggestions.length)) : ''}
       </VisuallyHidden>
