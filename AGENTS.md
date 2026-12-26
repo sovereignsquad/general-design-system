@@ -319,6 +319,18 @@ packs, is machine-translated and ships as is.
 - **Check the meaning, not only the words.** After regenerating translated copy, read it back in
   every locale and confirm it says what the English says, before shipping.
 
+## 19. One-off tasks are scripts, never screens
+
+Migrations, data copies, backfills, clean-ups, repairs and any other task run once are scripts the
+agent runs itself, in the background, in this repository and in every product built on it.
+
+- **No UI for them.** No screen, section, button or confirm dialog for a one-time task, unless the
+  user asks for that screen.
+- **No manual steps for the user** that a script can do. Never make the user press through a task, or
+  keep a window open for it.
+- **A script that needs access** gets the narrowest temporary credential, removed when the task ends.
+  If only the user can grant it, ask for that one thing.
+
 ## Portable lesson: a framework silently picking one of two ambiguous configs is a real failure mode
 
 A production outage in a sibling project (the `management` engine repo, built on Next.js, 2026-08-20)
