@@ -133,7 +133,7 @@ As of 4.0.0, every preset defines the full decorative/state/accent role set — 
 
 `GdsVibeTheme.states` takes `success`, `warning`, `danger` and `info`, each with a `light` and a `dark` value of `{ base, text? }`. A supplied `base` is emitted verbatim and drives the badge and chart pairs; anything omitted keeps the derivation above. A value that is not a literal colour throws `GdsStateHueError`.
 
-`--gds-state-{role}-text` is the colour of text in a state: the supplied `text`, or the role moved only as far as 4.5:1 against the card needs. Components never paint text in the raw role. The floor rule `state-role-surface-contrast` requires every role at 3:1 against the page and the card, and every state-text role at 4.5:1 against the card.
+Use `--gds-state-success-text`, `--gds-state-warning-text`, `--gds-state-danger-text` and `--gds-state-info-text` for words that report a state. `--gds-state-{role}-text` is the colour of text in a state: the supplied `text`, or the role moved only as far as 4.5:1 against the card needs. Components never paint text in the raw role. The floor rule `state-role-surface-contrast` requires every role at 3:1 against the page and the card, and every state-text role at 4.5:1 against the card.
 
 This was a deliberate scope decision for the badge-system epic (#484): badges need a real per-preset color everywhere, not a shared fallback chain, so the semantic role gap was closed at the token layer instead of inside the badge components.
 
