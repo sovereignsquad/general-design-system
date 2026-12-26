@@ -1003,6 +1003,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart sub-part (GdsChart) — composed inside registered chart wrappers."
   },
   {
+    "name": "GdsChatComposer",
+    "status": "registered",
+    "home": {
+      "id": "message-thread",
+      "family": "data",
+      "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsCluster",
     "status": "exempt",
     "reason": "Layout primitive (wrapping cluster) — composed into registered patterns."
