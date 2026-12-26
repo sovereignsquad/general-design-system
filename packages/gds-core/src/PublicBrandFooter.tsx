@@ -89,7 +89,8 @@ export function PublicBrandFooter({
                         href={link.href}
                         style={{ display: 'inline-flex', alignItems: 'center', minHeight: 'var(--gds-control-height-md)' }}
                       >
-                        {link.label}
+                        {/* Lets a long address shrink and wrap inside the flex link. */}
+                        <Box component="span" miw={0}>{link.label}</Box>
                       </Anchor>
                     </li>
                   ))}
