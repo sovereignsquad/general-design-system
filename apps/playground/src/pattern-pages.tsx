@@ -3340,7 +3340,9 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         <GdsStack gap="md">
           <GdsViewportFrame width="medium" height="24rem" label="Content centred between the header and the bottom">
             <PublicShell brand={<InlineEmphasis>Centred page</InlineEmphasis>} contentVerticalAlign="center" contentFill="container" footer="Footer at the bottom">
-              <SectionPanel title="Request received" description="A short page sits in the middle of the screen." />
+              <SectionPanel title="Request received" description="A short page sits in the middle of the screen.">
+                <BodyText>Nothing else is needed from you.</BodyText>
+              </SectionPanel>
             </PublicShell>
           </GdsViewportFrame>
           <BoundedPreviewSurface minHeight="30rem">

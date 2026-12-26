@@ -7,7 +7,7 @@ All notable policy changes to the General Design System are recorded here.
 ### `PublicShell`: centred content (#893)
 
 - New `contentVerticalAlign` (`start`, default, or `center`) and `contentFill` (`viewport` or `container`).
-- `@sovereignsquad/gds-theme/styles.css` defines `--gds-viewport-height` (`100dvh`, `100vh` where unsupported). The preset main region reads it instead of `100vh`, so it no longer reaches under a mobile browser toolbar.
+- The preset main region is `100dvh` high (`100vh` where unsupported), so it no longer reaches under a mobile browser toolbar.
 
 ### Shell skip link and main landmark (#1164)
 

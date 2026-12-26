@@ -59,7 +59,7 @@ The accepted values are the types in `packages/gds-core/src/LayoutPrimitives.tsx
 How these steps compare with Mantine props, `safeStyle` and the axis variables, and which values have no step, is in [`SAFE_STYLING.md`](SAFE_STYLING.md#spacing-size-and-type-steps-by-prop).
 
 Raw pixel strings, viewport-unit hacks, visual reordering, and arbitrary CSS values are not part of the public contract. Use a component prop, token, or a reviewed exception instead.
-- For a public page whose content sits in the middle of the screen, use `PublicShell contentVerticalAlign="center"`; do not subtract header heights from viewport units. `--gds-viewport-height` (`@sovereignsquad/gds-theme/styles.css`) is the visible viewport height.
+- For a public page whose content sits in the middle of the screen, use `PublicShell contentVerticalAlign="center"`; do not subtract header heights from viewport units.
 
 ## Cookbook
 

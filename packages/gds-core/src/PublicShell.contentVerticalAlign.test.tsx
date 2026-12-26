@@ -21,7 +21,7 @@ describe('PublicShell contentVerticalAlign', () => {
   it('fills the viewport and centres the content, the footer after it', () => {
     const { main, container } = render({ contentVerticalAlign: 'center' });
     expect(main).toHaveAttribute('data-gds-content-align', 'center');
-    expect(main.style.minHeight).toBe('var(--gds-viewport-height, 100dvh)');
+    expect(main.style.minHeight).toBe('100dvh');
     expect(container.style.justifyContent).toBe('center');
     expect(container.style.flex).toBe('1 0 auto');
     expect(container.style.width).toBe('100%');
@@ -45,9 +45,8 @@ describe('PublicShell contentVerticalAlign', () => {
     expect(container.style.paddingBottom).toContain('--gds-layout-content-bottom-padding');
   });
 
-  it('takes the viewport height from one token, in preset lanes too', () => {
+  it('keeps the preset main region within the visible viewport', () => {
     const css = readFileSync(resolve(__dirname, '../../gds-theme/styles.css'), 'utf8');
-    expect(css).toContain('--gds-viewport-height: 100dvh;');
-    expect(css).toContain('min-height: var(--gds-viewport-height, 100vh);');
+    expect(css).toContain('min-height: 100vh;\n  min-height: 100dvh;');
   });
 });

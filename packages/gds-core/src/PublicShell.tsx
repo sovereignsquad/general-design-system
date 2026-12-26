@@ -252,7 +252,7 @@ export function PublicShell({
           style: {
             display: 'flex',
             flexDirection: 'column' as const,
-            ...(fillsContainer ? { flex: '1 0 auto', minHeight: 0 } : { minHeight: 'var(--gds-viewport-height, 100dvh)' }),
+            ...(fillsContainer ? { flex: '1 0 auto', minHeight: 0 } : { minHeight: '100dvh' }),
           },
         } : undefined)}
       >
