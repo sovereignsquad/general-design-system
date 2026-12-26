@@ -9,6 +9,7 @@ All notable policy changes to the General Design System are recorded here.
 - `useGdsConfirm().prompt(request)` resolves to one line of text or `null`.
 - `ConfirmRequest` takes `typedTargetMatch`, `confirmLabel` and `cancelLabel`. Typed text is trimmed and Unicode-normalized before comparison.
 - `ConfirmDialog` takes `confirmDisabled`, `field` and `requireTextMatch`; the typed field explains when the button is enabled.
+- The compliance check no longer hangs on a file with `as const` and a bare `prompt`, `confirm` or `alert` call.
 - A new request settles whatever confirmation or prompt is open. The timeout and validation messages are translated.
 
 ### Shell skip link and main landmark (#1164)

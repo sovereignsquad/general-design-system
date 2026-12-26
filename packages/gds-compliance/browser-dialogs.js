@@ -153,7 +153,7 @@ function findBindings(parsed, content) {
     const [from, to] = block === undefined ? [0, tokens.length] : [block, partners.get(block) ?? tokens.length];
     if (value === '{' && type === 'punct') blocks.push(i);
     else if (value === '}' && type === 'punct') blocks.pop();
-    else if (type === 'id' && (value === 'const' || value === 'let' || value === 'var')) {
+    else if (type === 'id' && (value === 'const' || value === 'let' || value === 'var') && tokens[i - 1]?.value !== 'as') {
       const keyword = tokens[i - 2]?.value === 'await' ? i - 3 : i - 2;
       const inForHeader = value !== 'var' && tokens[i - 1]?.value === '(' && tokens[keyword]?.value === 'for';
       const [first, last] = inForHeader ? [i, statementEnd(parsed, (partners.get(i - 1) ?? tokens.length) + 1)] : [from, to];

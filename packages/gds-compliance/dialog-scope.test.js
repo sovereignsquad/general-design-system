@@ -74,6 +74,11 @@ describe('quotes that are escaped, or are not string delimiters (#779)', () => {
     expect(hasBrowserDialog('function f(){return"confirm("}')).toBe(false);
   });
 
+  it('finishes on a const assertion', () => {
+    expect(hasBrowserDialog("const a = [{ level: 'x' as const }]; const { prompt } = useService(); prompt({});")).toBe(false);
+    expect(hasBrowserDialog("const a = [{ level: 'x' as const }]; prompt('name');")).toBe(true);
+  });
+
   it('reads a JSX attribute that spans lines', () => {
     expect(hasBrowserDialog('const a = <p title="one\ntwo" />; alert(1);')).toBe(true);
   });
