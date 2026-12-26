@@ -51,6 +51,28 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 6. **Testing** — verify at OS text-size 200% (or the platform-equivalent "Larger Text" setting) that the shell remains usable before shipping.
 7. **Exit condition** — revert to `'browser-default'` if the product later grows reading-heavy content (articles, long-form tables, dense forms) that the standalone shell was not scoped for.
 
+## Accessibility mode
+
+A product that locks zoom offers its reader the accessibility mode: render `GdsAccessibilityModeSwitch` in the settings or account surface.
+
+```tsx
+<GdsProvider accessibilityMode={{ defaultEnabled: false }}>
+  <GdsAccessibilityModeSwitch />
+</GdsProvider>
+```
+
+| State | Viewport meta | Text |
+|---|---|---|
+| Off (default) | Untouched: an `app-shell-fixed` app keeps its zoom lock | The reader's browser or OS size |
+| On | `maximum-scale` and `user-scalable` are removed, and stay removed if the app rewrites the tag | The chosen step of the reader's size |
+
+- The text size steps are 125, 150, 175 and 200% (`GDS_ACCESSIBILITY_TEXT_SIZES`); the default is 200%, or `accessibilityMode.defaultTextSize`. The switch offers them, and `useGdsAccessibilityMode()` returns `textSize` and `setTextSize`.
+- The mode is stored in `localStorage` (`gds-accessibility-mode`, or `accessibilityMode.storageKey`) and the size under the same key with `-text-size`; `onChange` and `onTextSizeChange` report changes.
+- The outermost `GdsProvider` applies it to the document; nested providers share it.
+- The scale is the root font size (`--gds-text-scale` on `html[data-gds-accessibility-mode='on']`, one value per step), so `rem` sizes follow. Shells scale their pixel header, sidebar and bar sizes by the same value. Sizes an application sets in pixels do not follow.
+- Up to 48em wide, `--gds-space-md` and `--gds-space-lg` to `--gds-space-3xl` take the small steps, and rows inside `main` wrap. A shell header row wider than the screen scrolls sideways.
+- The mode is applied after the page loads, and media queries keep the reader's browser text size, so layout breakpoints do not move.
+
 ## Input-focus auto-zoom — a separate mechanism, guarded by default
 
 The two lanes above (`zoomPolicy`) only ever control **pinch-zoom** (`user-scalable`). Mobile Safari and Chrome have an entirely separate zoom behavior: the browser force-zooms the whole page when a focused text input's *computed* font-size is under 16px, regardless of `zoomPolicy` or any viewport meta content. This is not something `getGdsPwaViewportMetaContent(...)` can affect at all.

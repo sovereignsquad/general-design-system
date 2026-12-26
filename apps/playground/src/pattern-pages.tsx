@@ -191,6 +191,7 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsSkeleton,
+  GdsAccessibilityModeSwitch,
   GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -2847,6 +2848,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       // description from the registry -- a second, near-duplicate SectionPanel wrapping one
       // small toggle button added a whole bordered card with no content of its own.
       return <ThemeToggle />;
+    case 'accessibility-mode':
+      return <GdsAccessibilityModeSwitch />;
     case 'partner-discovery-system':
       return (
         <PartnerDiscoveryShell

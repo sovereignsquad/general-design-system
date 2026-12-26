@@ -1,11 +1,11 @@
 {
-  "tokenUniverse": 497,
+  "tokenUniverse": 498,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2485,
+  "cellsEvaluated": 2490,
   "obligationsSatisfied": {
-    "listed": 494,
-    "demoed": 365,
-    "explained": 216,
+    "listed": 495,
+    "demoed": 366,
+    "explained": 218,
     "variationsShown": 488,
     "useCase": 115
   },
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 110,
-  "tokensWithGaps": 387,
+  "tokensWithGaps": 388,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -2389,22 +2389,6 @@
     {
       "token": "--gds-space-2xs",
       "role": "space-2xs",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-lg",
-      "role": "space-lg",
       "declaredIn": [
         "styles.css"
       ],
@@ -4808,6 +4792,22 @@
       ]
     },
     {
+      "token": "--gds-text-scale",
+      "role": "text-scale",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-surface-tint",
       "role": "surface-tint",
       "declaredIn": [
@@ -5431,6 +5431,21 @@
     {
       "token": "--gds-space-md",
       "role": "space-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-space-lg",
+      "role": "space-lg",
       "declaredIn": [
         "styles.css"
       ],

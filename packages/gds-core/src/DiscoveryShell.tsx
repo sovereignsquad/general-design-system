@@ -1,5 +1,5 @@
 'use client';
-import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsHeaderStyle, GdsNavigationPlacement, GdsPhoneNavigation, GdsSidebarStyle } from '@sovereignsquad/gds-theme';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -184,12 +184,23 @@ export function DiscoveryShell({
   const phoneNavigation = phoneNavigationProp ?? structure.phoneNavigation;
   const drawerAtEveryWidth = placement === 'drawer';
   const atEnd = placement === 'sidebar-end';
-  const sidebarWidth = sidebarWidthProp ?? (sidebarStyle === 'rail'
+  // Pixel sizes do not follow the root font size, so the shell scales them with the text.
+  // `rem` and `em` sizes already follow it and are left as given.
+  const { enabled: enlarged } = useGdsAccessibilityMode();
+  const scaled = <T extends number | string>(size: T) => (enlarged && !/\d(?:r?em)\b/.test(String(size))
+    ? `calc(${typeof size === 'number' ? `${size}px` : size} * var(--gds-text-scale))`
+    : size);
+  const baseSidebarWidth = sidebarWidthProp ?? (sidebarStyle === 'rail'
     ? 'var(--gds-layout-rail-width, 72px)'
     : 'var(--gds-layout-sidebar-width, 280px)');
-  const headerHeight = headerHeightProp ?? (headerStyle === 'tall'
+  // The enlarged sidebar leaves at least half the viewport to the content.
+  const scaledSidebarWidth = scaled(baseSidebarWidth);
+  const sidebarWidth = enlarged
+    ? `min(${typeof scaledSidebarWidth === 'number' ? `${scaledSidebarWidth}px` : scaledSidebarWidth}, 50%)`
+    : baseSidebarWidth;
+  const headerHeight = scaled(headerHeightProp ?? (headerStyle === 'tall'
     ? 'var(--gds-layout-header-height-tall, 72px)'
-    : 'var(--gds-layout-header-height, 60px)');
+    : 'var(--gds-layout-header-height, 60px)'));
   const { t } = useGdsTranslation();
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");
@@ -210,9 +221,8 @@ export function DiscoveryShell({
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
-  const footerHeight = gdsShellFooterHeight(
-    bottomBar ? 'var(--gds-layout-bottom-bar-height, 64px)' : 'var(--gds-layout-footer-height, 68px)',
-  );
+  const bottomBarHeight = scaled('var(--gds-layout-bottom-bar-height, 64px)');
+  const footerHeight = gdsShellFooterHeight(bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)'));
 
   // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
   useEffect(() => {
@@ -303,7 +313,7 @@ export function DiscoveryShell({
               aria-controls={navbarId}
             />
           ) : null}
-          <Box style={{ flex: 1, minWidth: 0 }}>
+          <Box className="gds-shell-header-content" style={{ flex: 1, minWidth: 0 }}>
             {header}
           </Box>
         </Group>
@@ -346,7 +356,7 @@ export function DiscoveryShell({
         >
           {bottomBar && !footer ? (
             <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" data-gds-nav-orientation="horizontal">
-              <Group h="var(--gds-layout-bottom-bar-height, 64px)" wrap="nowrap">
+              <Group h={bottomBarHeight} wrap="nowrap">
                 <GdsNavPresentationProvider value={HORIZONTAL_NAV}>{sidebar}</GdsNavPresentationProvider>
               </Group>
             </ScrollArea>

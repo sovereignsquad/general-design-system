@@ -382,6 +382,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:accessibility-mode",
+    "title": "Accessibility Mode",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Patterns",
+    "description": "A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:form-field",
     "title": "Form Field",
     "href": "/components#entry-form-field",
@@ -2449,6 +2459,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/access#entry-access-gates",
     "group": "Components",
     "description": "Access Gates · Auth, Share, & Access",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsAccessibilityModeSwitch",
+    "title": "GdsAccessibilityModeSwitch",
+    "href": "/components#entry-accessibility-mode",
+    "group": "Components",
+    "description": "Accessibility Mode · Controls & Inputs",
     "keywords": []
   },
   {
