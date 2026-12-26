@@ -573,4 +573,6 @@ export const ar = {
   'gds.confirm.charactersLeft': "متبقي {count} حرف",
   'gds.confirm.validationFailed': "لا يمكن التحقق من صحة الهدف.",
   'gds.confirm.timedOut': "استغرق الإجراء وقتا طويلا.",
+  'gds.contextSwitcher.unread': "غير مقروء",
+  'gds.contextSwitcher.label': "تبديل السياق",
 };

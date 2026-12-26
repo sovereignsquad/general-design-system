@@ -573,4 +573,6 @@ export const ja = {
   'gds.confirm.charactersLeft': "残り {count} 文字",
   'gds.confirm.validationFailed': "ターゲットを検証できませんでした。",
   'gds.confirm.timedOut': "アクションに時間がかかりすぎました。",
+  'gds.contextSwitcher.unread': "未読",
+  'gds.contextSwitcher.label': "コンテキストを切り替える",
 };

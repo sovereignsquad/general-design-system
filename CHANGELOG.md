@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Context switcher (#1197)
+
+- `GdsContextSwitcher` shows contexts as a rail on wide screens (`presentation="rail"`) and as a header button opening a sheet on phones (`presentation="button"`), with a second line, an unread mark and arrow-key movement.
+- The shell header's top safe-area inset is covered by #1207.
+
 ### Avatar ring, frame and initials contrast (#1201)
 
 - `GdsGeneratedAvatar` takes `ringTone` (brand, state or category token) and `frame` (decorative artwork over the avatar).

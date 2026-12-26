@@ -573,4 +573,6 @@ export const hu = {
   'gds.confirm.charactersLeft': "{count} karakter maradt",
   'gds.confirm.validationFailed': "A célt nem lehetett érvényesíteni.",
   'gds.confirm.timedOut': "A művelet túl sokáig tartott.",
+  'gds.contextSwitcher.unread': "Nem olvasott",
+  'gds.contextSwitcher.label': "Kontextus váltása",
 };

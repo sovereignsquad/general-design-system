@@ -573,4 +573,6 @@ export const es = {
   'gds.confirm.charactersLeft': "Quedan {count} caracteres",
   'gds.confirm.validationFailed': "El objetivo no se pudo validar.",
   'gds.confirm.timedOut': "La acción tomó demasiado tiempo.",
+  'gds.contextSwitcher.unread': "No leído",
+  'gds.contextSwitcher.label': "Cambiar contexto",
 };

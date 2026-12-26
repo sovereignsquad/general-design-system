@@ -1078,6 +1078,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Catalog component (GdsContentDesign) — content-pattern index, not a catalog pattern."
   },
   {
+    "name": "GdsContextSwitcher",
+    "status": "registered",
+    "home": {
+      "id": "discovery-shell",
+      "family": "components",
+      "section": "Shell & Navigation"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsCountBadge",
     "status": "registered",
     "home": {

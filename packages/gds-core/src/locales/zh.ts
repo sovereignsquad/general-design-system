@@ -573,4 +573,6 @@ export const zh = {
   'gds.confirm.charactersLeft': "还剩 {count} 个字符",
   'gds.confirm.validationFailed': "无法验证目标。",
   'gds.confirm.timedOut': "行动花费了太长时间。",
+  'gds.contextSwitcher.unread': "未读",
+  'gds.contextSwitcher.label': "切换上下文",
 };

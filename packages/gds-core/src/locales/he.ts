@@ -573,4 +573,6 @@ export const he = {
   'gds.confirm.charactersLeft': "נותרו {count} תווים",
   'gds.confirm.validationFailed': "לא ניתן היה לאמת את היעד.",
   'gds.confirm.timedOut': "הפעולה ארכה יותר מדי זמן.",
+  'gds.contextSwitcher.unread': "לא נקרא",
+  'gds.contextSwitcher.label': "החלף הקשר",
 };

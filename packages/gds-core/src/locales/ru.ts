@@ -573,4 +573,6 @@ export const ru = {
   'gds.confirm.charactersLeft': "осталось {count} символов",
   'gds.confirm.validationFailed': "Цель не может быть проверена.",
   'gds.confirm.timedOut': "Действие заняло слишком много времени.",
+  'gds.contextSwitcher.unread': "Непрочитано",
+  'gds.contextSwitcher.label': "Переключить контекст",
 };

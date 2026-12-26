@@ -573,4 +573,6 @@ export const ko = {
   'gds.confirm.charactersLeft': "{count}자 남음",
   'gds.confirm.validationFailed': "대상을 확인할 수 없습니다.",
   'gds.confirm.timedOut': "작업이 너무 오래 걸렸습니다.",
+  'gds.contextSwitcher.unread': "읽지 않음",
+  'gds.contextSwitcher.label': "컨텍스트 전환",
 };
