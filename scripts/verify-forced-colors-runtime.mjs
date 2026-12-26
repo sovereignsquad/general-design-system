@@ -90,6 +90,8 @@ const routeConfigs = [
   { route: '/systems', cases: baseCases, components: badgeShapeComponents },
   { route: '/patterns/feedback', cases: baseCases, components: brandIntentComponents },
   { route: '/patterns/data', cases: widenedCases, components: [...chartComponents, ...resourceStatusComponents] },
+  // Route tabs (`GdsTabNav`) are proven on the components page.
+  { route: '/components', cases: baseCases, components: [{ selector: '[data-gds-tab-nav-link]', label: 'GdsTabNav link' }] },
 ];
 
 async function launchBrowser() {

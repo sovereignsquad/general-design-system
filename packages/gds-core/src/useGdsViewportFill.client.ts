@@ -12,7 +12,9 @@ export interface UseGdsViewportFillOptions {
  * Measures the height left between an element's top and the bottom of the visible viewport,
  * following the on-screen keyboard and the browser bars through `visualViewport`. Attach `ref`
  * to the region and apply `height` to it; `height` is undefined on the server and until measured,
- * so give the region a `dvh` height as its starting value. A pinch zoom keeps the last value.
+ * so give the region a `dvh` height as its starting value. `keyboardInset` is how much of the
+ * layout viewport is covered from below, usually by the on-screen keyboard. A pinch zoom keeps the
+ * last values.
  *
  * @example
  * const { ref, height } = useGdsViewportFill();
@@ -21,11 +23,13 @@ export interface UseGdsViewportFillOptions {
 export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ enabled = true }: UseGdsViewportFillOptions = {}) {
   const [node, setNode] = useState<T | null>(null);
   const [height, setHeight] = useState<number>();
+  const [keyboardInset, setKeyboardInset] = useState(0);
   const ref = useCallback((element: T | null) => setNode(element), []);
 
   useEffect(() => {
     if (!enabled || !node) {
       setHeight(undefined);
+      setKeyboardInset(0);
       return undefined;
     }
     const viewport = window.visualViewport;
@@ -33,6 +37,7 @@ export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ ena
       if (viewport && viewport.scale > 1.01) return;
       const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
       setHeight(Math.max(0, Math.round(bottom - Math.max(0, node.getBoundingClientRect().top))));
+      setKeyboardInset(Math.max(0, Math.round(window.innerHeight - bottom)));
     };
     measure();
     const targets: Array<[EventTarget | null | undefined, string]> = [
@@ -42,5 +47,5 @@ export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ ena
     return () => targets.forEach(([target, type]) => target?.removeEventListener(type, measure));
   }, [enabled, node]);
 
-  return { ref, height };
+  return { ref, height, keyboardInset };
 }

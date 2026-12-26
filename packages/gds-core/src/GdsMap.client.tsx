@@ -75,7 +75,10 @@ export interface GdsMapProps {
   label: string;
   /** Reports lifecycle transitions, so a consumer can render its own loading or error affordance. */
   onStateChange?: (state: GdsMapState) => void;
-  /** Height of the map surface. Defaults to a governed token. */
+  /**
+   * Height of the map surface. Defaults to a governed token. A percentage is the height of the
+   * whole component, place list included, within a parent of definite height.
+   */
   height?: string;
   /** Tile source. Defaults to OpenStreetMap; any replacement must carry its own attribution. */
   tileSource?: GdsMapTileSource;
@@ -404,10 +407,17 @@ export function GdsMap({
     </Stack>
   );
 
+  // A percentage height is the height of the whole component: the map takes what the place list
+  // and status leave, and a long list scrolls on its own.
+  const fills = height.endsWith('%');
+  const placedList = fills
+    ? <Box style={{ flex: '0 1 auto', minHeight: 0, maxHeight: '40%', overflowY: 'auto' }}>{list}</Box>
+    : list;
+
   return (
-    <Stack gap="stack-gap-xtight">
-      {listPlacement === 'above' ? list : null}
-      <Box style={{ position: 'relative' }}>
+    <Stack gap="stack-gap-xtight" style={fills ? { height, minHeight: 0 } : undefined}>
+      {listPlacement === 'above' ? placedList : null}
+      <Box style={fills ? { position: 'relative', flex: '1 1 0%', minHeight: 0, display: 'flex', flexDirection: 'column' } : { position: 'relative' }}>
         <Box
           ref={containerRef}
           role="region"
@@ -417,7 +427,9 @@ export function GdsMap({
           data-gds-map-state={state}
           data-gds-theme-identity={themeIdentity}
           style={{
-            height,
+            ...(fills ? { flex: '1 1 0%', minHeight: 0 } : { height }),
+            // Keeps Leaflet's pane z-indexes inside the map, below sticky page chrome.
+            isolation: 'isolate',
             borderRadius: 'var(--gds-radius-panel)',
             overflow: 'hidden',
             background: 'var(--gds-bg-surface)',
@@ -475,7 +487,7 @@ export function GdsMap({
             : `${label} is loading.`}
       </Text>
       {/* ODbL attribution, required whenever a map renders; not configurable away. */}
-      {listPlacement === 'below' ? list : null}
+      {listPlacement === 'below' ? placedList : null}
       {/* Single live region for both selection and count changes. */}
       <Text
         data-gds-map-announcer=""

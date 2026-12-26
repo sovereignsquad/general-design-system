@@ -8,13 +8,14 @@
       "tokenCount": 14004,
       "atmosphereTokenCount": 510,
       "semanticTokenCount": 13494,
-      "globalTokenCount": 38,
+      "globalTokenCount": 39,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
       "cssComputedType": "com.sovereignsquad.gds.cssComputed",
       "cssKeywordType": "com.sovereignsquad.gds.cssKeyword",
       "cssShadowType": "com.sovereignsquad.gds.cssShadow",
       "cssPercentageType": "com.sovereignsquad.gds.cssPercentage",
+      "cssViewportType": "com.sovereignsquad.gds.cssViewport",
       "note": "Regenerated and drift-checked in CI (verify:tokens-dtcg). The code tokens remain the single source of truth."
     }
   },
@@ -474,6 +475,18 @@
             "role": "vibe-warning",
             "lane": "global",
             "cssProperty": "--gds-vibe-warning"
+          }
+        }
+      },
+      "viewport-height": {
+        "$type": "com.sovereignsquad.gds.cssViewport",
+        "$value": "100vh",
+        "$description": "Theme-invariant GDS token \"viewport-height\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "viewport-height",
+            "lane": "global",
+            "cssProperty": "--gds-viewport-height"
           }
         }
       }

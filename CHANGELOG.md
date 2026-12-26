@@ -7,7 +7,9 @@ All notable policy changes to the General Design System are recorded here.
 ### Browse canvas and viewport fill (#1198, #707)
 
 - `useGdsViewportFill` measures the height left below a region, following the on-screen keyboard and browser bars.
-- `GdsBrowseCanvas` fills the viewport or its container with list, split and map modes, keeps both panes mounted and shares one selection; `useGdsBrowseCanvasState` controls it. Split shows as list below `md`.
+- `GdsBrowseCanvas` fills the viewport or its container with list, split and map modes, keeps both panes mounted (the list keeps its scroll position) and shares one selection; `useGdsBrowseCanvasState` controls it. The height has a 360px floor and no maximum. Split shows as list below `md`.
+- `@sovereignsquad/gds-theme/styles.css` defines `--gds-viewport-height` (`100dvh`, `100vh` where unsupported).
+- `GdsMap` with a percentage `height` fills its parent with the place list and status included, so the map no longer collapses. Its layers no longer paint over sticky page chrome.
 
 ### Preset state colours (#824)
 
@@ -30,11 +32,13 @@ All notable policy changes to the General Design System are recorded here.
 
 - `SemanticButton` takes `wrap`; a plain `Button` takes the `data-gds-button-wrap` attribute. The label wraps and the button grows, never below its size or the medium control step (needs `@sovereignsquad/gds-theme/styles.css`).
 - `GdsCompareButton` uses the same rule instead of its own inline height and label style.
+- The button feedback reference shows wrapped labels with an icon and while loading.
 
 ### `GdsTabNav`: route tabs (#896)
 
 - New `GdsTabNav` in every `@sovereignsquad/gds-core` entry: a named `<nav>` of links, `aria-current="page"` on the one whose `href` equals `activeHref`, `linkComponent` for router links, and `overflow` `scroll` or `wrap`.
 - `@sovereignsquad/gds-theme/styles.css` gives `[data-gds-tab-nav-link]` the default tab look, the focus ring, the preset text colour and forced-colours treatment.
+- The accessibility, forced-colours and focus-ring runtime gates cover the tab links.
 
 ### Text prompts and typed confirmations (#826)
 
@@ -42,12 +46,16 @@ All notable policy changes to the General Design System are recorded here.
 - `ConfirmRequest` takes `typedTargetMatch`, `confirmLabel` and `cancelLabel`. Typed text is trimmed and Unicode-normalized before comparison.
 - `ConfirmDialog` takes `confirmDisabled`, `field` and `requireTextMatch`; the typed field explains when the button is enabled.
 - The compliance check no longer hangs on a file with `as const` and a bare `prompt`, `confirm` or `alert` call.
-- A new request settles whatever confirmation or prompt is open. The timeout and validation messages are translated.
+- A new request takes over whatever confirmation or prompt is open. The timeout and validation messages are translated.
+- `requireTypedTarget: true` without `targetName` is a type error.
+- An action that is validating or executing is no longer reported as `cancelled` when another request arrives or Escape is pressed: it resolves with its own result and cannot bring its dialog back.
 
 ### `PublicShell`: centred content (#893)
 
 - New `contentVerticalAlign` (`start`, default, or `center`) and `contentFill` (`viewport` or `container`).
-- The preset main region is `100dvh` high (`100vh` where unsupported), so it no longer reaches under a mobile browser toolbar.
+- The preset main region and the centred shell are `--gds-viewport-height` high, so they no longer reach under a mobile browser toolbar.
+- A `contentFill="container"` shell keeps its own header, footer and padding offsets inside another shell, so its footer meets the bottom of the frame.
+- With bottom-tab navigation the clearance for the tab bar applies below `sm` (the content padding had overridden it): the footer, or without one the content, stays above the bar.
 
 ### Top safe-area inset, destructive icon and choice labels (#1207)
 

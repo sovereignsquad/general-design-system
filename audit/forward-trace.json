@@ -1,12 +1,12 @@
 {
-  "tokenUniverse": 503,
+  "tokenUniverse": 504,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2515,
+  "cellsEvaluated": 2520,
   "obligationsSatisfied": {
-    "listed": 500,
-    "demoed": 371,
-    "explained": 221,
-    "variationsShown": 493,
+    "listed": 501,
+    "demoed": 373,
+    "explained": 222,
+    "variationsShown": 494,
     "useCase": 117
   },
   "confidence": {
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 112,
-  "tokensWithGaps": 391,
+  "tokensWithGaps": 392,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -4213,23 +4213,6 @@
       ]
     },
     {
-      "token": "--gds-layout-list-rail-width",
-      "role": "layout-list-rail-width",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-font-size-xs",
       "role": "font-size-xs",
       "declaredIn": [
@@ -5045,6 +5028,21 @@
       ]
     },
     {
+      "token": "--gds-viewport-height",
+      "role": "viewport-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-safe-area-inset-bottom",
       "role": "safe-area-inset-bottom",
       "declaredIn": [
@@ -5569,6 +5567,22 @@
     {
       "token": "--gds-layout-footer-height",
       "role": "layout-footer-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-layout-list-rail-width",
+      "role": "layout-list-rail-width",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

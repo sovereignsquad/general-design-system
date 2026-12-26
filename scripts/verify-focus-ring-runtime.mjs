@@ -3,7 +3,7 @@
 //
 // Fixture: plain HTML linking only the published stylesheet, no data-gds-theme-preset, no JS.
 // Tabs through a native a/button/input, the two Mantine classes in the coverage contract
-// (.mantine-NavLink-root, .mantine-Tabs-tab) and a guided-tour button. Each must compute the width,
+// (.mantine-NavLink-root, .mantine-Tabs-tab), a guided-tour button and a route tab. Each must compute the width,
 // offset and style of GDS_DEFAULT_FOCUS_RING, in the colour `var(--gds-focus-ring-color)` resolves
 // to, which with no preset is the body text colour (`--gds-vibe-focus` -> `--gds-vibe-text`).
 //
@@ -37,10 +37,11 @@ const FIXTURE = `<!doctype html>
   <a id="navlink" class="mantine-NavLink-root" href="#y">nav link</a>
   <button id="tab" class="mantine-Tabs-tab">tab</button>
   <button id="tour" class="gds-tour-btn">tour</button>
+  <a id="tab-nav-link" data-gds-tab-nav-link href="#z">route tab</a>
 </body>
 </html>`;
 
-const EXPECTED_IDS = ['plain-a', 'plain-button', 'plain-input', 'navlink', 'tab', 'tour'];
+const EXPECTED_IDS = ['plain-a', 'plain-button', 'plain-input', 'navlink', 'tab', 'tour', 'tab-nav-link'];
 
 const dir = mkdtempSync(join(tmpdir(), 'gds-focus-fixture-'));
 const fixturePath = join(dir, 'fixture.html');
