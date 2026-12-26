@@ -774,6 +774,7 @@ html[data-gds-theme-preset] .mantine-AppShell-main:where(:not([data-gds-fixed-to
   --mantine-color-text: var(--gds-vibe-text);
   --mantine-color-dimmed: var(--gds-vibe-muted);
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--gds-vibe-text);
   background:
     radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--gds-vibe-accent) 18%, transparent), transparent 24rem),

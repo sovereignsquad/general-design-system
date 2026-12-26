@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `PublicShell`: centred content (#893)
+
+- New `contentVerticalAlign` (`start`, default, or `center`) and `contentFill` (`viewport` or `container`).
+- The preset main region is `100dvh` high (`100vh` where unsupported), so it no longer reaches under a mobile browser toolbar.
+
 ### Top safe-area inset, destructive icon and choice labels (#1207)
 
 - `DiscoveryShell` (and `AppShell`, `DocsShell`) and `PublicShell` add the top safe-area inset to the header, above its content.
