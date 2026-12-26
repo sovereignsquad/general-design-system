@@ -2,6 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
+import { PublicShell } from './PublicShell';
 import { DiscoveryShell } from './DiscoveryShell';
 import { DocsShell } from './DocsShell';
 
@@ -82,7 +83,36 @@ describe('DiscoveryShell bottom scroll padding (WCAG 2.4.11)', () => {
     const { rerender } = renderWithGds(shell({ phoneNavigation: 'bottom-bar' }));
     expect(bottomPadding()).toBe('');
     rerender(shell({ footer: <span>Footer</span> }));
-    expect(bottomPadding()).toBe('calc(var(--gds-layout-footer-height, 68px) + var(--gds-space-xs, 0.5rem))');
+    expect(bottomPadding()).toBe(
+      'calc(calc(var(--gds-layout-footer-height, 68px) + env(safe-area-inset-bottom, 0px)) + var(--gds-space-xs, 0.5rem))',
+    );
+  });
+});
+
+describe('shell footer safe area', () => {
+  const footerElement = () => document.querySelector<HTMLElement>('.mantine-AppShell-footer');
+  const reservedHeights = () => Array.from(document.querySelectorAll('style'), (tag) => tag.textContent).join('');
+  const expectOneInset = (barHeight: string) => {
+    expect(reservedHeights()).toContain(`--app-shell-footer-height:calc(${barHeight} + env(safe-area-inset-bottom, 0px))`);
+    expect(footerElement()?.style.height).toBe('var(--app-shell-footer-height)');
+  };
+
+  it('counts the inset once for the phone bottom bar and a footer', () => {
+    emulatePhone();
+    const { rerender } = renderWithGds(shell({ phoneNavigation: 'bottom-bar' }));
+    expectOneInset('var(--gds-layout-bottom-bar-height, 64px)');
+    rerender(shell({ footer: <span>Footer</span> }));
+    expectOneInset('var(--gds-layout-footer-height, 68px)');
+  });
+
+  it('counts the inset once for the public shell footer', () => {
+    emulatePhone();
+    renderWithGds(
+      <PublicShell brand="Brand" mobileNavigation={<a href="/x">Item</a>} mobileNavigationMode="sheet">
+        <p>Body</p>
+      </PublicShell>,
+    );
+    expectOneInset('var(--gds-layout-footer-height, 68px)');
   });
 });
 
