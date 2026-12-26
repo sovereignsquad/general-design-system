@@ -10,6 +10,7 @@ export interface GdsTabNavItem {
 
 /** Props for {@link GdsTabNav}. */
 export interface GdsTabNavProps {
+  /** One tab per destination; each `href` is unique. */
   items: GdsTabNavItem[];
   /**
    * `href` of the current page, compared exactly. A trailing slash, query or hash makes a

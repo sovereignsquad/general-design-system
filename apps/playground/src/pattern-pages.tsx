@@ -2572,7 +2572,7 @@ function SearchableSelectDemo() {
 }
 
 function TabNavDemo() {
-  const [current, setCurrent] = useState('#venue');
+  const [hash, setHash] = useState('#venue');
   const items = [
     { href: '#venue', label: 'Venue' },
     { href: '#timetable', label: 'Timetable' },
@@ -2580,16 +2580,17 @@ function TabNavDemo() {
     { href: '#reviews', label: 'Reviews' },
   ];
 
+  useEffect(() => {
+    const read = () => {
+      if (items.some((item) => item.href === window.location.hash)) setHash(window.location.hash);
+    };
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  });
+
   return (
     <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
-      <div onClick={(event) => {
-        const link = (event.target as Element).closest('a');
-        if (!link) return;
-        event.preventDefault();
-        setCurrent(link.getAttribute('href') ?? current);
-      }}>
-        <GdsTabNav ariaLabel="Venue pages" activeHref={current} items={items} />
-      </div>
+      <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
     </SectionPanel>
   );
 }

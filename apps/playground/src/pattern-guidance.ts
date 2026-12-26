@@ -6,6 +6,16 @@ import type { GdsUsageGuidanceProps } from '@sovereignsquad/gds-core';
  * and holds the number of entries without guidance to a budget that only goes down.
  */
 export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headingOrder'>> = {
+  'tab-nav': {
+    whenToUse: 'Sections that are each their own page with their own address, so a reader can open, share or bookmark one.',
+    whenNotToUse: 'When the sections are panels of one page, use SegmentedPanel. For the primary destinations of the app, use the shell navigation.',
+    states: [
+      { name: 'Current page', description: 'The tab whose href equals activeHref is marked with aria-current.' },
+      { name: 'Overflow', description: 'Tabs that do not fit scroll sideways or wrap, and the current tab is scrolled into view.' },
+    ],
+    dos: ['Give each navigation on a page its own accessible name.'],
+    donts: ['Do not use tabs for actions.'],
+  },
   'pull-to-refresh': {
     whenToUse: 'A list that changes on the server and is read on a phone, such as an inbox or a feed.',
     whenNotToUse: 'When new items can appear on their own, add them as they arrive. When one load has failed, offer a retry button.',
