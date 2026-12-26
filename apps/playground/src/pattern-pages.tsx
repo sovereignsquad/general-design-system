@@ -1367,7 +1367,7 @@ function GeneratedIdentityDemo() {
       <GdsInline gap="md" align="center">
         <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
         <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
-        <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<img src={GDS_AVATAR_FRAME_ART} alt="" width="100%" height="100%" />} />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
       </GdsInline>
       <BodyText>The third row shows two ring colours and artwork around an avatar.</BodyText>
       <BodyText>
