@@ -2473,6 +2473,7 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
 }
 /* gds:accessibility-mode-spacing:start */
 /* At phone width the wide spacing steps fall back to small ones, so the content keeps the screen.
+   md is the page gutter: below 200% the root is small enough for it to stay at --gds-space-xs.
    !important outranks the theme variables the provider sets inline. */
 @media (max-width: 48em) {
   html:root[data-gds-accessibility-mode='on'] {
@@ -2481,6 +2482,9 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
     --gds-space-xl: var(--gds-space-xs) !important;
     --gds-space-2xl: var(--gds-space-xs) !important;
     --gds-space-3xl: var(--gds-space-xs) !important;
+  }
+  html:root[data-gds-accessibility-mode='on']:is([data-gds-text-size='125'], [data-gds-text-size='150'], [data-gds-text-size='175']) {
+    --gds-space-md: var(--gds-space-xs) !important;
   }
   /* Rows of content wrap instead of running off the screen. */
   html[data-gds-accessibility-mode='on'] main .mantine-Group-root {

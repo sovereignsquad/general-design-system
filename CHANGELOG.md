@@ -4,6 +4,9 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+- Accessibility mode at phone width keeps a page gutter at 125–175%: `--gds-space-md` falls back to `--gds-space-xs` there, no longer `--gds-space-2xs`.
+- `PublicBrandFooter`: a long link label such as an email address wraps and no longer scrolls a narrow page sideways.
+
 ### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
 
 - Messages take `actions`, `reactions`, `system`, `avatar` and `collapsible`; the thread takes `reactionOptions` and `onReactionToggle`.
