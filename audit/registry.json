@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "ad58fe62fb56d998db4f1582c7019f2bee2eac6e",
+  "commit": "a2f7ca2f8ff236fbaa96002e0a9be9385c38345c",
   "counts": {
     "token-published": 578,
     "token-declared": 495,
@@ -12591,9 +12591,9 @@
       }
     },
     {
-      "id": "token-referenced:--mantine-line-height#1268",
+      "id": "token-referenced:--mantine-line-height-md#1268",
       "kind": "token-referenced",
-      "name": "--mantine-line-height",
+      "name": "--mantine-line-height-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3201

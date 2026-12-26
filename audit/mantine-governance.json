@@ -1,6 +1,6 @@
 {
-  "consumed": 90,
-  "governed": 12,
+  "consumed": 91,
+  "governed": 13,
   "delegated": 7,
   "dynamic": 1,
   "laneGoverned": 8,
@@ -207,7 +207,8 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
-        "packages/gds-core/src/ListingCard.tsx"
+        "packages/gds-core/src/ListingCard.tsx",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -375,8 +376,6 @@
       "classification": "ungoverned",
       "why": "GDS does not change gdsTheme.colors.green.7 from Mantine's default",
       "files": [
-        "packages/gds-core/src/TrustLayer.client.tsx",
-        "packages/gds-core/src/TrustLayer.tsx",
         "packages/gds-core/src/icons.ts"
       ]
     },
@@ -386,7 +385,9 @@
       "why": "GDS does not change gdsTheme.colors.green.9 from Mantine's default",
       "files": [
         "packages/gds-core/src/AccentPanel.tsx",
-        "packages/gds-core/src/SafeStyles.tsx"
+        "packages/gds-core/src/SafeStyles.tsx",
+        "packages/gds-core/src/TrustLayer.client.tsx",
+        "packages/gds-core/src/TrustLayer.tsx"
       ]
     },
     {
@@ -725,8 +726,6 @@
       "why": "GDS does not change gdsTheme.colors.yellow.8 from Mantine's default",
       "files": [
         "packages/gds-core/src/AccentPanel.tsx",
-        "packages/gds-core/src/TrustLayer.client.tsx",
-        "packages/gds-core/src/TrustLayer.tsx",
         "packages/gds-core/src/icons.ts",
         "packages/gds-theme/styles.css"
       ]
@@ -739,7 +738,8 @@
         "packages/gds-core/src/AccentPanel.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-core/src/SectionPanel.tsx",
-        "packages/gds-core/src/TrustLayer.client.tsx"
+        "packages/gds-core/src/TrustLayer.client.tsx",
+        "packages/gds-core/src/TrustLayer.tsx"
       ]
     },
     {
@@ -767,7 +767,17 @@
       "declaredIn": "gdsTheme.fontSizes.sm",
       "value": "var(--gds-font-size-sm)",
       "files": [
-        "packages/gds-core/src/GdsRichTextEditor.client.tsx"
+        "packages/gds-core/src/GdsRichTextEditor.client.tsx",
+        "packages/gds-theme/styles.css"
+      ]
+    },
+    {
+      "variable": "--mantine-line-height-md",
+      "classification": "governed",
+      "declaredIn": "gdsTheme.lineHeights.md",
+      "value": "var(--gds-line-height-md)",
+      "files": [
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -870,7 +880,8 @@
       "value": "var(--gds-space-md)",
       "files": [
         "packages/gds-core/src/LayoutPrimitives.tsx",
-        "packages/gds-core/src/SafeStyles.tsx"
+        "packages/gds-core/src/SafeStyles.tsx",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -904,7 +915,8 @@
         "packages/gds-core/src/GdsMapPinPreviewCard.tsx",
         "packages/gds-core/src/LayoutPrimitives.tsx",
         "packages/gds-core/src/ListingCard.tsx",
-        "packages/gds-core/src/SafeStyles.tsx"
+        "packages/gds-core/src/SafeStyles.tsx",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
