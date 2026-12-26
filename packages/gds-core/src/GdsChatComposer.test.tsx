@@ -109,3 +109,10 @@ describe('GdsChatComposer (issue 1152)', () => {
     expect(screen.getByText('3 of 3 characters')).toBeTruthy();
   });
 });
+
+describe('GdsChatComposer disabled', () => {
+  it('offers no mention to pick', () => {
+    renderWithGds(<GdsChatComposer value="@An" onChange={vi.fn()} onSend={vi.fn()} mentions={mentions} disabled />);
+    expect(screen.queryByRole('option')).toBeNull();
+  });
+});

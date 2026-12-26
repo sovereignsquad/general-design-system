@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
@@ -89,6 +89,23 @@ describe('GdsMessageThread actions and reactions (issue 1153)', () => {
     expect(more.getAttribute('aria-expanded')).toBe('false');
     await userEvent.click(more);
     expect(screen.getByRole('button', { name: 'Show less' }).getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('offers to open content that grows after it was drawn', () => {
+    let resized = () => {};
+    const Observer = window.ResizeObserver;
+    window.ResizeObserver = class { constructor(callback: () => void) { resized = callback; } observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver;
+    const heights = { client: 100, scroll: 100 };
+    const client = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => heights.client);
+    const scroll = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => heights.scroll);
+    renderWithGds(<GdsMessageThread ariaLabel="Room" selfId="me" messages={[{ id: '1', senderId: 'a', senderName: 'Ann', sentAt: '2026-01-01T10:00:00Z', body: 'Long', collapsible: true }]} />);
+    expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
+    heights.scroll = 300;
+    act(() => resized());
+    expect(screen.getByRole('button', { name: 'Show more' })).toBeTruthy();
+    client.mockRestore();
+    scroll.mockRestore();
+    window.ResizeObserver = Observer;
   });
 
   it('asks for older messages', async () => {

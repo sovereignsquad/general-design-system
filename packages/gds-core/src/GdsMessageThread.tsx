@@ -179,9 +179,17 @@ function CollapsibleContent({ children, more, less, onExpand }: { children: Reac
   const contentRef = useRef<HTMLDivElement>(null);
   // Content shorter than the clip needs no button. Without layout the height reads 0.
   const [clipped, setClipped] = useState(true);
+  const bodyRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const content = contentRef.current;
-    if (!open && content) setClipped(content.clientHeight === 0 || content.scrollHeight > content.clientHeight);
+    if (open || !content) return undefined;
+    const measure = () => setClipped(content.clientHeight === 0 || content.scrollHeight > content.clientHeight);
+    measure();
+    // An image that loads or a narrower viewport changes the height without a new render.
+    if (typeof ResizeObserver === 'undefined' || !bodyRef.current) return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(bodyRef.current);
+    return () => observer.disconnect();
   }, [open, children]);
   const returnTo = useRef<number | null>(null);
   const viewport = () => rootRef.current?.closest<HTMLElement>('[data-gds-message-viewport]') ?? document.scrollingElement;
@@ -206,7 +214,7 @@ function CollapsibleContent({ children, more, less, onExpand }: { children: Reac
         onFocus={() => setOpen(true)}
         style={open ? undefined : { maxBlockSize: '8lh', overflow: 'hidden' }}
       >
-        {children}
+        <Box ref={bodyRef}>{children}</Box>
       </Box>
       {clipped ? (
         <Button variant="subtle" color="inherit" mih="var(--gds-control-height-md)" px={0} aria-expanded={open} aria-controls={id} onClick={toggle}>

@@ -242,7 +242,9 @@ export function parseGdsMarkdown(source: string, options: GdsMarkdownParseOption
     if (fence) {
       const body: string[] = [];
       i += 1;
-      while (i < lines.length && !lines[i].trim().startsWith(fence[1])) body.push(lines[i++]);
+      // A closing fence is the opening character only, at least as many as opened the block.
+      const closes = (value: string) => value.startsWith(fence[1]) && value === fence[1][0].repeat(value.length);
+      while (i < lines.length && !closes(lines[i].trim())) body.push(lines[i++]);
       i += 1;
       blocks.push({ type: 'code', value: body.join('\n') });
       continue;

@@ -146,7 +146,7 @@ export function GdsChatComposer({
   const suggestions = query === null || dismissed === start
     ? []
     : (mentions ?? []).filter((mention) => mention.label.toLocaleLowerCase().includes(lowered)).slice(0, MAX_SUGGESTIONS);
-  const open = suggestions.length > 0;
+  const open = !disabled && suggestions.length > 0;
   const current = Math.min(active, suggestions.length - 1);
   const optionId = (index: number) => `${listId}-option-${index}`;
 

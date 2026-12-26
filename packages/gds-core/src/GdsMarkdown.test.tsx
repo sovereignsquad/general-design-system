@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { GdsMarkdown } from './GdsMarkdown';
+import { parseGdsMarkdown } from './markdown.shared';
 
 const root = () => document.querySelector('[data-gds-prose]')!;
 const draw = (value: string, props = {}) => render(<GdsMarkdown value={value} {...props} />);
@@ -91,5 +92,14 @@ describe('GdsMarkdown (issue 1166)', () => {
       renderToString(<GdsMarkdown value={value} />);
     }
     expect(Date.now() - started).toBeLessThan(10000);
+  });
+});
+
+describe('parseGdsMarkdown fences', () => {
+  it('closes a code block only on a bare fence', () => {
+    const blocks = parseGdsMarkdown('```text\nbefore\n```not-a-closer\nafter\n```\n\nNext');
+    expect(blocks[0]).toEqual({ type: 'code', value: 'before\n```not-a-closer\nafter' });
+    expect(blocks).toHaveLength(2);
+    expect(blocks[1]?.type).toBe('paragraph');
   });
 });
