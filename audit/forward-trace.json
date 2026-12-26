@@ -7,7 +7,7 @@
     "demoed": 373,
     "explained": 222,
     "variationsShown": 494,
-    "useCase": 117
+    "useCase": 118
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 112,
-  "tokensWithGaps": 392,
+  "tokensSatisfyingAll": 113,
+  "tokensWithGaps": 391,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -5028,21 +5028,6 @@
       ]
     },
     {
-      "token": "--gds-viewport-height",
-      "role": "viewport-height",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-safe-area-inset-bottom",
       "role": "safe-area-inset-bottom",
       "declaredIn": [
@@ -6388,6 +6373,19 @@
       "gaps": [
         "useCase"
       ]
+    },
+    {
+      "token": "--gds-viewport-height",
+      "role": "viewport-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
     },
     {
       "token": "--gds-vibe-primary",

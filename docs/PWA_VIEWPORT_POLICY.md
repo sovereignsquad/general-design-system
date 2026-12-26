@@ -51,6 +51,10 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 6. **Testing** — verify at OS text-size 200% (or the platform-equivalent "Larger Text" setting) that the shell remains usable before shipping.
 7. **Exit condition** — revert to `'browser-default'` if the product later grows reading-heavy content (articles, long-form tables, dense forms) that the standalone shell was not scoped for.
 
+## Viewport height
+
+`@sovereignsquad/gds-theme/styles.css` defines `--gds-viewport-height`: `100dvh`, or `100vh` where dynamic viewport units are unsupported. Use it to size a region to the visible viewport, as `var(--gds-viewport-height, 100dvh)`, so it does not reach under a mobile browser toolbar. For a region that must also follow the on-screen keyboard, use `useGdsViewportFill`.
+
 ## Accessibility mode
 
 A product that locks zoom offers its reader the accessibility mode: render `GdsAccessibilityModeSwitch` in the settings or account surface.
