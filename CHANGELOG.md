@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Shell footers count the bottom safe area once (#1205)
+
+- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
+- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
+
 ### `GdsProse`: long-form content from tokens (#819)
 
 - New server-safe `GdsProse` in `@sovereignsquad/gds-core`: `children` or `trustedHtml`, `lang`, `dir`, `size` and `component`. It does not sanitise.

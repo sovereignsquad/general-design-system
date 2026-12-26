@@ -9,6 +9,7 @@ import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea } from '@ma
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
+import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 
@@ -209,9 +210,9 @@ export function DiscoveryShell({
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const scrollOffset = typeof headerHeight === 'number' ? `${headerHeight}px` : headerHeight;
-  const footerHeight = bottomBar
-    ? 'calc(var(--gds-layout-bottom-bar-height, 64px) + env(safe-area-inset-bottom, 0px))'
-    : 'var(--gds-layout-footer-height, 68px)';
+  const footerHeight = gdsShellFooterHeight(
+    bottomBar ? 'var(--gds-layout-bottom-bar-height, 64px)' : 'var(--gds-layout-footer-height, 68px)',
+  );
 
   // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
   useEffect(() => {
@@ -341,7 +342,7 @@ export function DiscoveryShell({
       {footerAtThisWidth ? (
         <MantineAppShell.Footer
           data-gds-bottom-bar={bottomBar ? '' : undefined}
-          style={bottomBar ? { paddingBottom: 'env(safe-area-inset-bottom, 0px)' } : undefined}
+          style={GDS_SHELL_FOOTER_STYLE}
         >
           {bottomBar && !footer ? (
             <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" data-gds-nav-orientation="horizontal">

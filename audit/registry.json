@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "fff0db7ee5f65e5dea0235442f88df4ba392524b",
+  "commit": "04d2bf4591c9cbaa3f13936cf7c291a6af70c730",
   "counts": {
     "token-published": 575,
     "token-declared": 488,
@@ -13256,7 +13256,7 @@
       "name": "--gds-layout-header-height-tall",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 59
+        "line": 60
       }
     },
     {
@@ -13490,7 +13490,7 @@
       "name": "--gds-layout-bottom-bar-height",
       "source": {
         "file": "packages/gds-core/src/shell-navigation-a11y.test.tsx",
-        "line": 72
+        "line": 73
       }
     },
     {
@@ -45089,7 +45089,7 @@
       "name": "DiscoveryShellProps.header",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "ReactNode"
     },
@@ -45099,7 +45099,7 @@
       "name": "DiscoveryShellProps.sidebar",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "ReactNode"
     },
@@ -45109,7 +45109,7 @@
       "name": "DiscoveryShellProps.footer",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "ReactNode"
     },
@@ -45119,7 +45119,7 @@
       "name": "DiscoveryShellProps.children",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "ReactNode"
     },
@@ -45129,7 +45129,7 @@
       "name": "DiscoveryShellProps.mobileNavigationLabel",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "string"
     },
@@ -45139,7 +45139,7 @@
       "name": "DiscoveryShellProps.hideMobileNavigationToggle",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45149,7 +45149,7 @@
       "name": "DiscoveryShellProps.defaultSidebarOpen",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45159,7 +45159,7 @@
       "name": "DiscoveryShellProps.sidebarStorageKey",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "string"
     },
@@ -45169,7 +45169,7 @@
       "name": "DiscoveryShellProps.sidebarOpened",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45179,7 +45179,7 @@
       "name": "DiscoveryShellProps.onSidebarOpenedChange",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "(opened: boolean) => void"
     },
@@ -45189,7 +45189,7 @@
       "name": "DiscoveryShellProps.stickySidebar",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45199,7 +45199,7 @@
       "name": "DiscoveryShellProps.desktopCollapsible",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45209,7 +45209,7 @@
       "name": "DiscoveryShellProps.desktopNavigationLabel",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "string"
     },
@@ -45219,7 +45219,7 @@
       "name": "DiscoveryShellProps.sidebarWidth",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "number | string"
     },
@@ -45229,7 +45229,7 @@
       "name": "DiscoveryShellProps.headerHeight",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "number | string"
     },
@@ -45239,7 +45239,7 @@
       "name": "DiscoveryShellProps.shellPadding",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "MantineSpacing | number"
     },
@@ -45249,7 +45249,7 @@
       "name": "DiscoveryShellProps.collapseBreakpoint",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "MantineBreakpoint"
     },
@@ -45259,7 +45259,7 @@
       "name": "DiscoveryShellProps.closeMobileNavigationOnItemSelect",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -45269,7 +45269,7 @@
       "name": "DiscoveryShellProps.navigation",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "GdsNavigationPlacement"
     },
@@ -45279,7 +45279,7 @@
       "name": "DiscoveryShellProps.sidebarStyle",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "GdsSidebarStyle"
     },
@@ -45289,7 +45289,7 @@
       "name": "DiscoveryShellProps.headerStyle",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "GdsHeaderStyle"
     },
@@ -45299,7 +45299,7 @@
       "name": "DiscoveryShellProps.phoneNavigation",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "GdsPhoneNavigation"
     },
@@ -45309,7 +45309,7 @@
       "name": "DiscoveryShellProps.skipLink",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 84
+        "line": 85
       },
       "type": "boolean"
     },
@@ -54829,7 +54829,7 @@
       "name": "PublicShellProps.brand",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54839,7 +54839,7 @@
       "name": "PublicShellProps.navItems",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "PublicNavItem[]"
     },
@@ -54849,7 +54849,7 @@
       "name": "PublicShellProps.activeNavId",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "string"
     },
@@ -54859,7 +54859,7 @@
       "name": "PublicShellProps.navigation",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54869,7 +54869,7 @@
       "name": "PublicShellProps.actions",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54879,7 +54879,7 @@
       "name": "PublicShellProps.footer",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54889,7 +54889,7 @@
       "name": "PublicShellProps.mobileNavigation",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54899,7 +54899,7 @@
       "name": "PublicShellProps.children",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "ReactNode"
     },
@@ -54909,7 +54909,7 @@
       "name": "PublicShellProps.headerBordered",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "boolean"
     },
@@ -54919,7 +54919,7 @@
       "name": "PublicShellProps.compact",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "boolean"
     },
@@ -54929,7 +54929,7 @@
       "name": "PublicShellProps.maxContentWidth",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "number | 'sm' | 'md' | 'lg'"
     },
@@ -54939,7 +54939,7 @@
       "name": "PublicShellProps.maxContentWidth=sm",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       }
     },
     {
@@ -54948,7 +54948,7 @@
       "name": "PublicShellProps.maxContentWidth=md",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       }
     },
     {
@@ -54957,7 +54957,7 @@
       "name": "PublicShellProps.maxContentWidth=lg",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       }
     },
     {
@@ -54966,7 +54966,7 @@
       "name": "PublicShellProps.headerVariant",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "PublicShellHeaderVariant"
     },
@@ -54976,7 +54976,7 @@
       "name": "PublicShellProps.mobileNavigationMode",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "PublicShellMobileNavigationMode"
     },
@@ -54986,7 +54986,7 @@
       "name": "PublicShellProps.bottomTab",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "PublicShellBottomTabOptions"
     },
@@ -54996,7 +54996,7 @@
       "name": "PublicShellProps.skipLink",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "boolean"
     },
@@ -55006,7 +55006,7 @@
       "name": "PublicShellProps.classNames",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 39
+        "line": 40
       },
       "type": "PublicShellClassNames"
     },
