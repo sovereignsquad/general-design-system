@@ -219,6 +219,7 @@ The table lists each public component whose own source file writes its heading, 
 | `ChartTokenPanel` | `gds-core/src/ChartTokenPanel.tsx` | `h4` | `-` |  |
 | `CommandPalette` | `gds-core/src/CommandPalette.client.tsx` | `h2` | `-` | Dialog title |
 | `ConfirmDialog` | `gds-core/src/ConfirmDialog.tsx` | `h2` | `-` | Dialog title |
+| `GdsUnsavedChangesDialog` | `gds-core/src/GdsUnsavedChanges.client.tsx` | `h2` | `-` | Dialog title |
 | `FilterDrawer` | `gds-core/src/FilterDrawer.tsx` | `h2` | `-` | Dialog title |
 | `GdsSiteSearch` | `gds-core/src/GdsSiteSearch.client.tsx` | `h2` | `-` | Dialog title |
 | `GdsModal` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
