@@ -2875,7 +2875,7 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
   padding-block: var(--mantine-spacing-xs);
 }
 
-[data-gds-button-wrap] .mantine-Button-inner,
+[data-gds-button-wrap] > span,
 [data-gds-button-wrap] .mantine-Button-label {
   min-width: 0;
 }
