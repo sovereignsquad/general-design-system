@@ -28,11 +28,13 @@ export interface GdsChatComposerMessage {
 export interface GdsChatComposerProps {
   /** Text of the field. The composer is controlled: clear it after sending. */
   value: string;
+  /** Called with the text on every edit. */
   onChange: (value: string) => void;
   /** Called on Enter or the send button. */
   onSend: (message: GdsChatComposerMessage) => void;
   /** Attached files. Attaching is offered when `onAttachmentsChange` is set. */
   attachments?: File[];
+  /** Called when files are attached or removed. */
   onAttachmentsChange?: (files: File[]) => void;
   /** File types offered and accepted, as an `accept` attribute. Defaults to `image/*`. */
   accept?: string;
@@ -44,15 +46,19 @@ export interface GdsChatComposerProps {
   mentions?: GdsChatMention[];
   /** Called with the text after `@`, or `null` when no mention is being typed, to load `mentions`. */
   onMentionQuery?: (query: string | null) => void;
+  /** Called after a suggestion is inserted. */
   onMentionSelect?: (mention: GdsChatMention) => void;
   /** Longest message, in UTF-16 code units; shows a counter. */
   maxLength?: number;
+  /** Disables the whole composer. */
   disabled?: boolean;
   /** A message is being sent: the field stays usable and sending is off. */
   sending?: boolean;
   /** Accessible name of the field. */
   label?: string;
+  /** Replaces the translated placeholder. */
   placeholder?: string;
+  /** Replaces the translated name of the send button. */
   sendLabel?: string;
   /** Content above the field, such as the message being replied to. */
   header?: ReactNode;
