@@ -746,6 +746,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsActionMenu",
+    "status": "registered",
+    "home": {
+      "id": "action-bar",
+      "family": "operations",
+      "section": "Workflow Guidance"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsAdminDashboardTemplate",
     "status": "registered",
     "home": {
@@ -993,6 +1003,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart sub-part (GdsChart) — composed inside registered chart wrappers."
   },
   {
+    "name": "GdsChatComposer",
+    "status": "registered",
+    "home": {
+      "id": "message-thread",
+      "family": "data",
+      "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsCluster",
     "status": "exempt",
     "reason": "Layout primitive (wrapping cluster) — composed into registered patterns."
@@ -1089,6 +1109,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsDateTimeInput",
+    "status": "registered",
+    "home": {
+      "id": "forms",
+      "family": "operations",
+      "section": "Workflow Guidance"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsDecisionCard",
     "status": "registered",
     "home": {
       "id": "forms",
@@ -1400,6 +1430,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsMarkdown",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsMaturityRadarChart",
     "status": "registered",
     "home": {
@@ -1538,6 +1578,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsPlural",
     "status": "exempt",
     "reason": "i18n runtime surface (GdsI18nRuntime) — pluralization helper."
+  },
+  {
+    "name": "GdsProse",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsPublicEventTemplate",
@@ -1756,6 +1806,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "site-search",
       "family": "public",
       "section": "Public Shells & Docs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsSkeleton",
+    "status": "registered",
+    "home": {
+      "id": "state-blocks",
+      "family": "feedback",
+      "section": "State & Recovery Components"
     },
     "alsoAppearsIn": []
   },

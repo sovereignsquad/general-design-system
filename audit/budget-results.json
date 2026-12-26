@@ -32,7 +32,7 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 390,
+      "measured": 388,
       "value": 391,
       "direction": "max",
       "unit": "count",
@@ -142,8 +142,8 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 337,
-      "value": 337,
+      "measured": 336,
+      "value": 336,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",

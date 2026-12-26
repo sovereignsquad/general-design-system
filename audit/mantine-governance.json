@@ -651,6 +651,7 @@
         "packages/gds-core/src/GdsIconBadge.tsx",
         "packages/gds-core/src/GdsMap.client.tsx",
         "packages/gds-core/src/GdsMapPinBadge.tsx",
+        "packages/gds-core/src/GdsMessageThread.tsx",
         "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/MeaningBadge.tsx",
         "packages/gds-core/src/MediaWithFallback.tsx",

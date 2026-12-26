@@ -19,7 +19,7 @@ const GDS_EXT = 'com.sovereignsquad.gds';
 const CSS_GRADIENT_TYPE = `${GDS_EXT}.cssGradient`;
 // `env(safe-area-inset-*)` is an environment function, not a static dimension; DTCG has no type for it.
 const CSS_ENV_TYPE = `${GDS_EXT}.cssEnv`;
-// `color-mix()`/`var()` values resolve only in a browser, so they are not a static DTCG color.
+// `color-mix()`/`var()`/`light-dark()` values resolve only in a browser, so they are not a static DTCG color.
 const CSS_COMPUTED_TYPE = `${GDS_EXT}.cssComputed`;
 // A mode keyword (`comfortable`) is one of a closed set of names, not a colour/length/duration.
 const CSS_KEYWORD_TYPE = `${GDS_EXT}.cssKeyword`;
@@ -47,7 +47,7 @@ function inferDtcgType(id, value) {
   if (/^env\(/.test(v)) return CSS_ENV_TYPE;
   // Any calc() is computed, whether or not it references a var() — a derived modular-scale
   // step is no more a static dimension than one referencing --mantine-scale is.
-  if (/^calc\(|var\(|color-mix\(/.test(v)) return CSS_COMPUTED_TYPE;
+  if (/^(calc|light-dark)\(|var\(|color-mix\(/.test(v)) return CSS_COMPUTED_TYPE;
   if (/^(transparent|none|currentColor)$/.test(v)) return 'color';
   if (/^(compact|comfortable|spacious)$/.test(v)) return CSS_KEYWORD_TYPE;
   // A length plus a colour, with the gradient case already returned above: a shadow list.

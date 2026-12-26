@@ -8,7 +8,7 @@
       "tokenCount": 13884,
       "atmosphereTokenCount": 510,
       "semanticTokenCount": 13374,
-      "globalTokenCount": 34,
+      "globalTokenCount": 35,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
       "cssComputedType": "com.sovereignsquad.gds.cssComputed",
@@ -186,6 +186,18 @@
             "role": "text-danger",
             "lane": "global",
             "cssProperty": "--gds-text-danger"
+          }
+        }
+      },
+      "text-link": {
+        "$type": "com.sovereignsquad.gds.cssComputed",
+        "$value": "light-dark(#1d4ed8, #93c5fd)",
+        "$description": "Theme-invariant GDS token \"text-link\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "text-link",
+            "lane": "global",
+            "cssProperty": "--gds-text-link"
           }
         }
       },

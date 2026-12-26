@@ -76,6 +76,12 @@ export * from './GdsCompareButton';
 // ── Feedback, empty & async states ──
 export * from './EmptyState';
 export * from './StateBlock';
+export * from './GdsSkeleton';
+export * from './GdsProse';
+export * from './GdsMarkdown';
+export * from './GdsActionMenu.client';
+export * from './GdsChatComposer.client';
+export * from './GdsDecisionCard.client';
 export * from './GdsUsageGuidance';
 export * from './AsyncSurface';
 export * from './PlaceholderPanel';

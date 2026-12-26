@@ -2478,6 +2478,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsActionMenu",
+    "title": "GdsActionMenu",
+    "href": "/patterns/operations#entry-action-bar",
+    "group": "Components",
+    "description": "Action Bar · Workflow Guidance",
+    "keywords": []
+  },
+  {
     "id": "component:GdsAdminDashboardTemplate",
     "title": "GdsAdminDashboardTemplate",
     "href": "/patterns/operations#entry-page-templates",
@@ -2721,6 +2729,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsChatComposer",
+    "title": "GdsChatComposer",
+    "href": "/patterns/data#entry-message-thread",
+    "group": "Components",
+    "description": "Message Thread · Search & Data Views",
+    "keywords": []
+  },
+  {
     "id": "component:GdsCluster",
     "title": "GdsCluster",
     "href": "/components#component-GdsCluster",
@@ -2844,6 +2860,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
       "date time picker",
       "datetime"
     ]
+  },
+  {
+    "id": "component:GdsDecisionCard",
+    "title": "GdsDecisionCard",
+    "href": "/patterns/operations#entry-forms",
+    "group": "Components",
+    "description": "Forms · Workflow Guidance",
+    "keywords": []
   },
   {
     "id": "component:GdsDensityProvider",
@@ -3186,6 +3210,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsMarkdown",
+    "title": "GdsMarkdown",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
     "id": "component:GdsMaturityRadarChart",
     "title": "GdsMaturityRadarChart",
     "href": "/patterns/data#entry-reporting-contracts",
@@ -3330,6 +3362,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsPlural",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsProse",
+    "title": "GdsProse",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
     "keywords": []
   },
   {
@@ -3540,6 +3580,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/public#entry-site-search",
     "group": "Components",
     "description": "Site Search · Public Shells & Docs",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsSkeleton",
+    "title": "GdsSkeleton",
+    "href": "/patterns/feedback#entry-state-blocks",
+    "group": "Components",
+    "description": "State Blocks · State & Recovery Components",
     "keywords": []
   },
   {

@@ -2,6 +2,55 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
+
+- Messages take `actions`, `reactions`, `system`, `avatar` and `collapsible`; the thread takes `reactionOptions` and `onReactionToggle`.
+- Other people's names carry a stable colour per sender.
+- With `height` the thread scrolls itself: it follows the newest message only when the reader is at the end, keeps the reader's place through re-renders and older messages, and offers "Jump to latest".
+- `hasOlder`, `loadingOlder` and `onLoadOlder` load history; `restoreKey` restores the reading position.
+
+### `GdsDecisionCard`: a question, its options and the outcome (#1154)
+
+- New `GdsDecisionCard` in `@sovereignsquad/gds-core` with `question`, `reasoning` and `options`; an option can be `recommended` and can require a note.
+- `state` is `pending`, `decided` or `expired`, and `readOnly` shows a pending decision without controls.
+- The button or Ctrl/Cmd+Enter submits through `onSubmit`.
+
+### `GdsChatComposer`: message composer with mentions and attachments (#1152)
+
+- New `GdsChatComposer` in `@sovereignsquad/gds-core`, controlled by `value`/`onChange` and `attachments`/`onAttachmentsChange`.
+- `@` mention suggestions work with arrows, Enter, Tab, Escape and pointer.
+- Images are attached by button or paste and previewed; `accept`, `maxAttachments`, `maxAttachmentBytes` and `maxLength` bound the message.
+- Enter sends and Shift+Enter breaks the line; nothing sends during IME composition. Focus stays in the field after sending.
+
+### `GdsActionMenu`: the actions of a row behind one button (#1167)
+
+- New `GdsActionMenu` in `@sovereignsquad/gds-core`: a trigger with a required `label` and `actions` with label, icon, `destructive`, `disabled` and `onSelect`.
+- Opening focuses the first action; arrows, Home, End, Enter and Escape work and focus returns to the trigger. The trigger and items are at least 44px.
+- The menu stays inside the viewport and follows the writing direction.
+
+### `GdsMarkdown`: read-only Markdown (#1166)
+
+- New server-safe `GdsMarkdown` in `@sovereignsquad/gds-core`: a Markdown string rendered inside `GdsProse`, with paragraphs, headings, lists and task items, emphasis, quotes, code and links.
+- Raw HTML is shown as text. Only `http`, `https`, `mailto`, `tel` and relative addresses become links; images are links.
+- Bare URLs and domains are linked; a long address is cut on screen and kept in full as the link's name.
+- `tokens` renders application tokens such as mentions as React nodes; `lineBreaks` keeps single newlines.
+
+### `GdsProse`: long-form content from tokens (#819)
+
+- New server-safe `GdsProse` in `@sovereignsquad/gds-core`: `children` or `trustedHtml`, `lang`, `dir`, `size` and `component`. It does not sanitise.
+- New `.gds-prose` rules in `@sovereignsquad/gds-theme/styles.css`, and a `--gds-text-link` role for links outside presets.
+- Dark `editorial` and `meadow` presets: links are lighter, to reach 4.5:1 on the card.
+- The theme accessibility report also scores links, primary text and meta text on both the page and the card.
+- `@sovereignsquad/gds-theme/server` exports `gdsDevWarnOnce`.
+
+### `GdsSkeleton`: list and card loading placeholders (#1200)
+
+- New `GdsSkeleton` in `@sovereignsquad/gds-core`: `shape="list"` draws rows with an avatar and two lines, `shape="card"` draws cards with media, text and an action.
+- `count` (default 3), `media`, `columns` (cards) and `label`.
+- The group is announced once through a status region and the shapes are hidden from assistive technology. The shimmer stops under reduced motion.
+
 ## 7.7.0 - 2026-12-26 — Accessibility mode, search field in the page, skip link and main landmark (#1162, #1168, #1164, #1205, #752)
 
 ### Runtime gates remove their browser profile cleanly (#1210)
