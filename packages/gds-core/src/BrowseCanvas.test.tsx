@@ -147,6 +147,19 @@ describe('GdsBrowseCanvas selection', () => {
     expect(reveal).toHaveBeenCalledTimes(1);
   });
 
+  it('reveals a selected card that arrives after the selection', async () => {
+    let load = () => {};
+    function Late() {
+      const [ready, setReady] = useState(false);
+      load = () => setReady(true);
+      return ready ? <div data-gds-browse-selected="">Late</div> : <div>Loading</div>;
+    }
+    renderWithGds(<GdsBrowseCanvas list={<Late />} mapAdapter={map} selectedId="late" />);
+    expect(reveal).not.toHaveBeenCalled();
+    act(() => load());
+    await waitFor(() => expect(reveal).toHaveBeenCalledTimes(1));
+  });
+
   it('does not animate the reveal under reduced motion', async () => {
     reduced = true;
     renderWithGds(<GdsBrowseCanvas list={list} mapAdapter={map} defaultSelectedId="a" />);
@@ -222,7 +235,7 @@ describe('GdsBrowseCanvas focus, height and content', () => {
   it('is the viewport less the offsets, with a floor and no maximum', () => {
     renderWithGds(<GdsBrowseCanvas list={list} topOffset="var(--gds-layout-header-height, 60px)" />);
     expect(canvas().style.height).toBe('calc(var(--gds-viewport-height, 100dvh) - var(--gds-layout-header-height, 60px) - var(--gds-safe-area-inset-bottom, 0px))');
-    expect(canvas().style.minHeight).toBe('360px');
+    expect(canvas().style.minHeight).toBe('var(--gds-layout-browse-canvas-min-height, 360px)');
     expect(canvas().getAttribute('style')).not.toMatch(/max-height|clamp/);
   });
 

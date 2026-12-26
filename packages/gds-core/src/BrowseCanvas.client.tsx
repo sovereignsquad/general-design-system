@@ -9,9 +9,6 @@ import { GdsSegmentedControl } from './GdsFormControls';
 import { StateBlock } from './StateBlock';
 import { useGdsViewportFill } from './useGdsViewportFill.client';
 
-/** Smallest height of the canvas, in pixels. The canvas has no maximum height. */
-export const GDS_BROWSE_CANVAS_MIN_HEIGHT_PX = 360;
-
 /** Which panes of {@link GdsBrowseCanvas} are shown. */
 export type GdsBrowseViewMode = 'list' | 'split' | 'map';
 
@@ -162,11 +159,27 @@ export function GdsBrowseCanvas({
     target?.focus();
   }, [listVisible, mapVisible]);
 
+  // Results can arrive after the selection, so an unmatched selection stays pending.
   useEffect(() => {
-    if (!listVisible || revealed.current === selectedId) return;
-    revealed.current = selectedId;
-    if (selectedId === undefined) return;
-    listPane.current?.querySelector('[data-gds-browse-selected]')?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (!listVisible || revealed.current === selectedId) return undefined;
+    const pane = listPane.current;
+    if (selectedId === undefined || !pane) {
+      revealed.current = selectedId;
+      return undefined;
+    }
+    const reveal = () => {
+      const card = pane.querySelector('[data-gds-browse-selected]');
+      if (!card) return false;
+      revealed.current = selectedId;
+      card.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return true;
+    };
+    if (reveal()) return undefined;
+    const observer = new MutationObserver(() => {
+      if (reveal()) observer.disconnect();
+    });
+    observer.observe(pane, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-gds-browse-selected'] });
+    return () => observer.disconnect();
   }, [selectedId, listVisible]);
 
   const modes: Array<{ value: GdsBrowseViewMode; label: string }> = [
@@ -184,7 +197,7 @@ export function GdsBrowseCanvas({
   const rail = renderedMode === 'split';
 
   return (
-    <Stack ref={ref} gap="stack-gap-xtight" data-gds-browse-canvas={renderedMode} style={{ ...size, minHeight: GDS_BROWSE_CANVAS_MIN_HEIGHT_PX }}>
+    <Stack ref={ref} gap="stack-gap-xtight" data-gds-browse-canvas={renderedMode} style={{ ...size, minHeight: 'var(--gds-layout-browse-canvas-min-height, 360px)' }}>
       {showModeSwitcher ? (
         <Box ref={switcher} style={{ flexShrink: 0 }}>
           <GdsSegmentedControl

@@ -456,7 +456,7 @@ The type parameters are inferred from `columns` + `renderItem`, so the explicit 
 
 ### Browse Canvas Rules (#707, #1198)
 
-- **Height.** `fill="viewport"` is `calc(var(--gds-viewport-height, 100dvh) - topOffset - bottomOffset)` with a floor of `GDS_BROWSE_CANVAS_MIN_HEIGHT_PX` (360px). While the on-screen keyboard covers the viewport it shrinks to the visible height. `fill="container"` fills a parent of definite height; use it inside `GdsViewportFrame` and panels, because a viewport unit measures the window.
+- **Height.** `fill="viewport"` is `calc(var(--gds-viewport-height, 100dvh) - topOffset - bottomOffset)` with a floor of `--gds-layout-browse-canvas-min-height` (360px). While the on-screen keyboard covers the viewport it shrinks to the visible height. `fill="container"` fills a parent of definite height; use it inside `GdsViewportFrame` and panels, because a viewport unit measures the window.
 - **No maximum height.** Do not cap the canvas with `max-height` or a `clamp()` upper bound: a cap leaves dead space on tall screens.
 - **Offsets.** Below a `DiscoveryShell` header: `topOffset="var(--gds-layout-header-height, 60px)"`. Above a `BottomTabBar`: `bottomOffset="calc(var(--gds-layout-bottom-bar-height, 64px) + var(--gds-safe-area-inset-bottom, 0px))"`.
 - **Panes.** In split mode the list is `--gds-layout-list-rail-width` (480px) wide and scrolls on its own; the map pane never scrolls. Below `md`, split shows as list and returns when the viewport widens. Hidden panes stay mounted with `display: none`.

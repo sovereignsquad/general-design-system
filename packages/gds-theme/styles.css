@@ -286,6 +286,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-nav-item-height: 44px;
   --gds-layout-content-max-width: 1400px;
   --gds-layout-list-rail-width: 480px;
+  --gds-layout-browse-canvas-min-height: 360px;
   --gds-layout-bottom-bar-height: 64px;
   --gds-layout-content-bottom-padding: calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl));
   --gds-layout-sheet-top-radius: var(--gds-radius-sheet);

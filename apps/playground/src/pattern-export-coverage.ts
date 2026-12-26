@@ -163,7 +163,6 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_PIN_APPROXIMATE_DASH', status: 'support-api', registryId: 'pin-system', rationale: 'The approximate-location dash pattern, same single-source reason.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsBrowseCanvas', status: 'live-proof', registryId: 'map-panel', rationale: 'Full-height list, split and map browse surface.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsBrowseCanvasState', status: 'support-api', registryId: 'map-panel', rationale: 'View mode and selection state of the browse canvas.' },
-  { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_BROWSE_CANVAS_MIN_HEIGHT_PX', status: 'support-api', registryId: 'map-panel', rationale: 'Smallest height of the browse canvas.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsViewportFill', status: 'support-api', registryId: 'map-panel', rationale: 'Measures the height left below a region, following the on-screen keyboard.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsMap', status: 'support-api', registryId: 'gds-map', rationale: 'Governed map surface; Leaflet is an implementation detail and never exposed.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_OSM_TILE_SOURCE', status: 'support-api', registryId: 'gds-map', rationale: 'The default OpenStreetMap tile source with its ODbL credit attached, frozen so the attribution cannot be stripped.' },

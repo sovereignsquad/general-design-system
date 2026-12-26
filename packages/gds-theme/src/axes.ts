@@ -141,6 +141,8 @@ export interface GdsLayoutAxis {
   contentMaxWidth?: string;
   /** Width of the list rail in a list+map (or list+detail) browse split. */
   listRailWidth?: string;
+  /** Smallest height of `GdsBrowseCanvas`. */
+  browseCanvasMinHeight?: string;
   /** Mobile bottom-tab-bar height, excluding the safe-area inset. */
   bottomBarHeight?: string;
   /** Bottom padding owed to content stacked above a fixed bottom bar, so nothing hides behind it. */
@@ -680,6 +682,7 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   navItemHeight: '44px',
   contentMaxWidth: '1400px',
   listRailWidth: '480px',
+  browseCanvasMinHeight: '360px',
   bottomBarHeight: '64px',
   contentBottomPadding: 'calc(var(--gds-layout-bottom-bar-height) + var(--gds-space-xl))',
   sheetTopRadius: 'var(--gds-radius-sheet)',
@@ -1153,6 +1156,7 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-nav-item-height': merged.navItemHeight,
     '--gds-layout-content-max-width': merged.contentMaxWidth,
     '--gds-layout-list-rail-width': merged.listRailWidth,
+    '--gds-layout-browse-canvas-min-height': merged.browseCanvasMinHeight,
     '--gds-layout-bottom-bar-height': merged.bottomBarHeight,
     '--gds-layout-content-bottom-padding': merged.contentBottomPadding,
     '--gds-layout-sheet-top-radius': sheetTopRadius,
