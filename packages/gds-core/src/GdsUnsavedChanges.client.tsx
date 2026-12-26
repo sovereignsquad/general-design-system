@@ -142,10 +142,13 @@ export function useGdsUnsavedChangesGuard({ when, adapter }: GdsUnsavedChangesGu
 export interface GdsUnsavedChangesDialogProps {
   /** The guard from {@link useGdsUnsavedChangesGuard}. */
   guard: GdsUnsavedChangesGuard;
+  /** Dialog heading. Defaults to the translated "Unsaved changes". */
   title?: string;
   /** Body text. */
   children?: ReactNode;
+  /** Label of the button that keeps the page. Defaults to the translated "Stay". */
   stayLabel?: string;
+  /** Label of the button that discards the changes and leaves. Defaults to the translated "Leave". */
   leaveLabel?: string;
 }
 

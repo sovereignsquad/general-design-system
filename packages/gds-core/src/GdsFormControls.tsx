@@ -181,6 +181,7 @@ export interface GdsWizardStepperProps {
   ariaLabel?: string;
   /** Called when Skip is pressed on an optional step. Without it, Skip moves on through `onStepChange`. */
   onSkip?: (stepIndex: number) => void;
+  /** Label of the Skip button. Defaults to the translated "Skip". */
   skipLabel?: string;
 }
 
