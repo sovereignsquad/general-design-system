@@ -404,12 +404,6 @@ export const EXTENSION_POINTS = {
       + 'change outside issue 698\'s scope. Issue 707 (browse canvas, open) is the real consumer.',
     reviewBy: '2027-03-01',
   },
-  '--gds-layout-list-rail-width': {
-    reason:
-      'Layout axis (issue 698). List-rail width for the list+map browse split; the split view does '
-      + 'not exist yet. Issue 707 (browse canvas, open) wires it up.',
-    reviewBy: '2027-03-01',
-  },
   '--gds-layout-content-bottom-padding': {
     reason:
       'Layout axis (issue 698). Bottom-clearance padding for content stacked above the fixed bottom '
