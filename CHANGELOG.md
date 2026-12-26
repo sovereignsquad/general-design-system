@@ -30,6 +30,26 @@ All notable policy changes to the General Design System are recorded here.
 - Moves are announced, dragging autoscrolls, and `onMove` reports `previousId`, `nextId` and the new `order`. `gdsSortableMove` builds the same report from a list of ids.
 - The `gds.sortable.*` messages are in every locale pack.
 
+### `GdsMessageThread`: actions, reactions, system messages and a stable scroll (#1153)
+
+- Messages take `actions`, `reactions`, `system`, `avatar` and `collapsible`; the thread takes `reactionOptions` and `onReactionToggle`.
+- Other people's names carry a stable colour per sender.
+- With `height` the thread scrolls itself: it follows the newest message only when the reader is at the end, keeps the reader's place through re-renders and older messages, and offers "Jump to latest".
+- `hasOlder`, `loadingOlder` and `onLoadOlder` load history; `restoreKey` restores the reading position.
+
+### `GdsDecisionCard`: a question, its options and the outcome (#1154)
+
+- New `GdsDecisionCard` in `@sovereignsquad/gds-core` with `question`, `reasoning` and `options`; an option can be `recommended` and can require a note.
+- `state` is `pending`, `decided` or `expired`, and `readOnly` shows a pending decision without controls.
+- The button or Ctrl/Cmd+Enter submits through `onSubmit`.
+
+### `GdsChatComposer`: message composer with mentions and attachments (#1152)
+
+- New `GdsChatComposer` in `@sovereignsquad/gds-core`, controlled by `value`/`onChange` and `attachments`/`onAttachmentsChange`.
+- `@` mention suggestions work with arrows, Enter, Tab, Escape and pointer.
+- Images are attached by button or paste and previewed; `accept`, `maxAttachments`, `maxAttachmentBytes` and `maxLength` bound the message.
+- Enter sends and Shift+Enter breaks the line; nothing sends during IME composition. Focus stays in the field after sending.
+
 ### `GdsActionMenu`: the actions of a row behind one button (#1167)
 
 - New `GdsActionMenu` in `@sovereignsquad/gds-core`: a trigger with a required `label` and `actions` with label, icon, `destructive`, `disabled` and `onSelect`.
@@ -42,18 +62,6 @@ All notable policy changes to the General Design System are recorded here.
 - Raw HTML is shown as text. Only `http`, `https`, `mailto`, `tel` and relative addresses become links; images are links.
 - Bare URLs and domains are linked; a long address is cut on screen and kept in full as the link's name.
 - `tokens` renders application tokens such as mentions as React nodes; `lineBreaks` keeps single newlines.
-
-### Accessibility mode: zoom and larger text (#1162)
-
-- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
-- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
-- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
-- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
-
-### Shell footers count the bottom safe area once (#1205)
-
-- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
-- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
 
 ### `GdsProse`: long-form content from tokens (#819)
 
@@ -68,6 +76,24 @@ All notable policy changes to the General Design System are recorded here.
 - New `GdsSkeleton` in `@sovereignsquad/gds-core`: `shape="list"` draws rows with an avatar and two lines, `shape="card"` draws cards with media, text and an action.
 - `count` (default 3), `media`, `columns` (cards) and `label`.
 - The group is announced once through a status region and the shapes are hidden from assistive technology. The shimmer stops under reduced motion.
+
+## 7.7.0 - 2026-12-26 — Accessibility mode, search field in the page, skip link and main landmark (#1162, #1168, #1164, #1205, #752)
+
+### Runtime gates remove their browser profile cleanly (#1210)
+
+- Disposing a gate's Chrome ends its whole process group, so the profile folder is removed without a warning. The group is also ended when the gate exits or is interrupted.
+
+### Accessibility mode: zoom and larger text (#1162)
+
+- `GdsAccessibilityModeSwitch` turns on an accessibility mode that enlarges the root text size to 125, 150, 175 or 200% (default 200%) and removes `maximum-scale` and `user-scalable` from the viewport meta, so an app that locks zoom in app mode allows pinch zoom. Off by default; the choice is remembered on the device.
+- `GdsProvider` adds the `accessibilityMode` setting (`defaultEnabled`, `defaultTextSize`, `storageKey`, `onChange`, `onTextSizeChange`), and `useGdsAccessibilityMode()` reads and sets the mode and the text size. The switch offers the sizes, which `GDS_ACCESSIBILITY_TEXT_SIZES` lists.
+- While on, `DiscoveryShell`, `PublicShell` and `BottomTabBar` scale their header, sidebar, footer and bottom-bar sizes with `--gds-text-scale`. With the mode off, nothing changes.
+- While on, the gradient brand button label follows the `sm` type token, buttons wrap long labels, and at phone width the wide spacing steps take the small ones and content rows wrap. A header row wider than the screen scrolls.
+
+### Shell footers count the bottom safe area once (#1205)
+
+- The `DiscoveryShell` phone bottom bar is its bar height plus one safe-area inset, without the blank strip below its items or the covered end of the page.
+- `DiscoveryShell` and `PublicShell` footers reserve the inset below the page content.
 
 ### Shell skip link and main landmark (#1164)
 

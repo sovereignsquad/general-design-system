@@ -2769,6 +2769,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsChatComposer",
+    "title": "GdsChatComposer",
+    "href": "/patterns/data#entry-message-thread",
+    "group": "Components",
+    "description": "Message Thread · Search & Data Views",
+    "keywords": []
+  },
+  {
     "id": "component:GdsChipMultiSelect",
     "title": "GdsChipMultiSelect",
     "href": "/components#entry-multi-choice-controls",
@@ -2908,6 +2916,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
       "date time picker",
       "datetime"
     ]
+  },
+  {
+    "id": "component:GdsDecisionCard",
+    "title": "GdsDecisionCard",
+    "href": "/patterns/operations#entry-forms",
+    "group": "Components",
+    "description": "Forms · Workflow Guidance",
+    "keywords": []
   },
   {
     "id": "component:GdsDensityProvider",

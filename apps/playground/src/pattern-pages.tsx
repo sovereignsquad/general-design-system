@@ -192,6 +192,8 @@ import {
   GdsSavedIndicator,
   GdsSkeleton,
   GdsActionMenu,
+  GdsChatComposer,
+  GdsDecisionCard,
   GdsAccessibilityModeSwitch,
   GdsPullToRefresh,
   GdsChipMultiSelect,
@@ -885,6 +887,95 @@ function RowActionMenuDemo() {
       <GdsActionMenu label="Row actions" actions={actions} />
       <BodyText>{chosen}</BodyText>
     </GdsInline>
+  );
+}
+
+const THREAD_HISTORY = [
+  { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
+  { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
+  { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
+  { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
+];
+
+const REPORT_ROUTES = ['/foundations', '/patterns/actions', '/patterns/data', '/patterns/feedback', '/patterns/operations', '/themes'];
+
+function MessageThreadDemo() {
+  const [older, setOlder] = useState(false);
+  const [liked, setLiked] = useState(false);
+  const [pinned, setPinned] = useState('');
+  return (
+    <GdsMessageThread
+      ariaLabel="Release planning"
+      selfId="you"
+      height={420}
+      hasOlder={!older}
+      onLoadOlder={() => setOlder(true)}
+      reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
+      onReactionToggle={() => setLiked(!liked)}
+      messages={[
+        ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
+        ...THREAD_HISTORY.map((message) => ({
+          ...message,
+          actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
+          reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
+        })),
+        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
+          <GdsStack gap="xs">
+            <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
+            {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
+          </GdsStack>
+        ), createdAt: '2026-11-14T08:10:00' },
+        ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
+      ]}
+    />
+  );
+}
+
+function ChatComposerDemo() {
+  const [value, setValue] = useState('');
+  const [attachments, setAttachments] = useState<File[]>([]);
+  const [sent, setSent] = useState('');
+  return (
+    <GdsStack gap="sm">
+      <BodyText>{sent}</BodyText>
+      <GdsChatComposer
+        value={value}
+        onChange={setValue}
+        attachments={attachments}
+        onAttachmentsChange={setAttachments}
+        mentions={[{ id: 'ana', label: 'Ana' }, { id: 'ben', label: 'Ben' }]}
+        maxLength={500}
+        onSend={(message) => {
+          setSent(message.text);
+          setValue('');
+          setAttachments([]);
+        }}
+      />
+    </GdsStack>
+  );
+}
+
+const DECISION_OPTIONS = [
+  { id: 'ship', label: 'Release this week', recommended: true },
+  { id: 'wait', label: 'Release later', requiresText: true },
+];
+
+function DecisionCardDemo() {
+  const [decision, setDecision] = useState<{ optionId: string; text?: string }>();
+  return (
+    <GdsStack gap="sm">
+      <GdsDecisionCard
+        question="When should the release go out?"
+        reasoning={<BodyText>The checks pass and the notes are ready.</BodyText>}
+        options={DECISION_OPTIONS}
+        state={decision ? 'decided' : 'pending'}
+        decision={decision}
+        onSubmit={setDecision}
+      />
+      <GdsDecisionCard question="Who owns the rollback plan?" options={DECISION_OPTIONS} state="decided" decision={{ optionId: 'ship' }} />
+      <GdsDecisionCard question="Should the preview stay open?" options={DECISION_OPTIONS} state="expired" />
+      <GdsDecisionCard question="Should the archive move?" options={DECISION_OPTIONS} state="pending" readOnly />
+    </GdsStack>
   );
 }
 
@@ -3103,6 +3194,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           <FormControlFamilyDemo />
           <br />
           <SchemaFormDemo />
+          <br />
+          <DecisionCardDemo />
         </GdsStack>
       );
     case 'inputs':
@@ -4038,16 +4131,10 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <WorkspaceInboxTemplateDemo />;
     case 'message-thread':
       return (
-        <GdsMessageThread
-          ariaLabel="Release planning"
-          selfId="you"
-          messages={[
-            { id: 'm1', senderId: 'ada', senderName: 'Design lead', content: 'The chart tokens are on main.', createdAt: '2026-11-13T09:12:00' },
-            { id: 'm2', senderId: 'ada', senderName: 'Design lead', content: 'Can you check the dark preview?', createdAt: '2026-11-13T09:13:00' },
-            { id: 'm3', senderId: 'you', senderName: 'You', content: 'I checked it, and every series is easy to read.', createdAt: '2026-11-13T09:20:00' },
-            { id: 'm4', senderId: 'lee', senderName: 'Engineering lead', content: 'Shipping the nav states next.', createdAt: '2026-11-14T08:05:00' },
-          ]}
-        />
+        <GdsStack gap="sm">
+          <MessageThreadDemo />
+          <ChatComposerDemo />
+        </GdsStack>
       );
     case 'stats-strip':
       return <StatsStrip stats={[{ label: 'Routes', value: 8, diff: 12 }, { label: 'Exports', value: 92, diff: 4 }, { label: 'Mismatches', value: 0, diff: 0 }]} />;

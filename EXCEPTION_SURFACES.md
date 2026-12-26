@@ -1,7 +1,7 @@
 # Exception Surfaces
 
 Status: Active SSOT
-Version: 7.6.0
+Version: 7.7.0
 Last updated: 2026-10-01
 
 This document defines which surfaces stay outside first-class GDS component ownership, how they must still integrate with the system, and how they must be documented through the canonical exception contract.

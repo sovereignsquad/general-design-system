@@ -66,6 +66,33 @@ export async function requestJson(url) {
   return response.json();
 }
 
+/** Chrome's helper processes can outlive the main one, so the whole process group is ended. */
+function endBrowserHelpers(browser) {
+  if (process.platform === 'win32' || !browser.pid) return;
+  try {
+    process.kill(-browser.pid, 'SIGKILL');
+  } catch (error) {
+    if (error.code !== 'ESRCH') throw error;
+  }
+}
+
+/** Runs `stop` when this process exits or is signalled, then lets the signal take its course. */
+export function stopWithProcess(stop, host = process) {
+  const onSignal = (signal) => {
+    release();
+    stop();
+    if (host.listenerCount(signal) === 0) host.kill(host.pid, signal);
+  };
+  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
+  const release = () => {
+    host.off('exit', stop);
+    for (const signal of signals) host.off(signal, onSignal);
+  };
+  host.once('exit', stop);
+  for (const signal of signals) host.on(signal, onSignal);
+  return release;
+}
+
 export async function disposeBrowser(browser, userDataDir) {
   // Wait for Chrome to actually exit before removing its profile dir, otherwise
   // the still-live process holds handles under Default/ and rmSync throws ENOTEMPTY.
@@ -77,6 +104,7 @@ export async function disposeBrowser(browser, userDataDir) {
       browser.kill('SIGTERM');
     });
   }
+  endBrowserHelpers(browser);
   try {
     rmSync(userDataDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 125 });
   } catch (error) {
@@ -123,7 +151,12 @@ export async function launchBrowser({
     'about:blank',
   ], {
     stdio: ['ignore', 'ignore', 'pipe'],
+    // A group of its own, so disposal reaches the helper processes.
+    detached: process.platform !== 'win32',
   });
+  // A detached browser misses the terminal's signals and would outlive a gate that is interrupted or exits early.
+  const release = stopWithProcess(() => endBrowserHelpers(browser));
+  browser.once('exit', () => { endBrowserHelpers(browser); release(); });
   if (unrefBrowser) {
     browser.unref();
   }

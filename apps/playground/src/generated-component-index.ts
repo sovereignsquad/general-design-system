@@ -1003,6 +1003,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart sub-part (GdsChart) — composed inside registered chart wrappers."
   },
   {
+    "name": "GdsChatComposer",
+    "status": "registered",
+    "home": {
+      "id": "message-thread",
+      "family": "data",
+      "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsChipMultiSelect",
     "status": "registered",
     "home": {
@@ -1114,6 +1124,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsDateTimeInput",
+    "status": "registered",
+    "home": {
+      "id": "forms",
+      "family": "operations",
+      "section": "Workflow Guidance"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsDecisionCard",
     "status": "registered",
     "home": {
       "id": "forms",

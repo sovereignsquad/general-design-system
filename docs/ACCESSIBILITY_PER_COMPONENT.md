@@ -1,7 +1,7 @@
 # Per-Component Accessibility Reference
 
 Status: Active SSOT
-Version: 7.6.0
+Version: 7.7.0
 Last updated: 2026-10-01
 
 Every leading design system (Carbon, Primer, Fluent, Adobe React Aria) ships a per-component **Accessibility** section: a keyboard-interaction table, focus behavior, screen-reader expectations, and an explicit "what the system provides vs. what you must do" split. This is that reference for GDS (issue #448). It is generated against the same package-owned accessibility-evidence registry that gates every release (`apps/playground/src/accessibility-evidence-registry.ts`, enforced by `npm run verify:accessibility-evidence`), so it cannot silently drift from what the components actually do.
@@ -209,6 +209,8 @@ The table lists each public component whose own source file writes its heading, 
 | `MetricCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `GdsStatFigure` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `ProgressCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
+| `GdsTypographySystemReference` | `gds-core/src/GdsTypographySystemReference.tsx` | `h4` | `-` | The long-form specimen's own heading |
+| `GdsDecisionCard` | `gds-core/src/GdsDecisionCard.client.tsx` | `h3` | `-` | The question |
 | `AccentPanel` | `gds-core/src/AccentPanel.tsx` | `h4` | `-` |  |
 | `AccessSummary` | `gds-core/src/AccessSummary.tsx` | `h4` | `-` |  |
 | `AdminModal` | `gds-admin/src/AdminOverlays.tsx` | `h3` | `-` | String `title` |
