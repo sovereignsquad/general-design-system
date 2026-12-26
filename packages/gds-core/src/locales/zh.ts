@@ -519,4 +519,8 @@ export const zh = {
   'gds.pullToRefresh.refreshing': "正在刷新…",
   'gds.pullToRefresh.refreshed': "内容已刷新",
   'gds.pullToRefresh.failed': "无法刷新",
+  'gds.confirm.typedHint': "当文本匹配时该按钮被启用。",
+  'gds.confirm.charactersLeft': "还剩 {count} 个字符",
+  'gds.confirm.validationFailed': "无法验证目标。",
+  'gds.confirm.timedOut': "行动花费了太长时间。",
 };

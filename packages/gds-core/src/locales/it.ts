@@ -519,4 +519,8 @@ export const it = {
   'gds.pullToRefresh.refreshing': "Aggiornamento…",
   'gds.pullToRefresh.refreshed': "Contenuto aggiornato",
   'gds.pullToRefresh.failed': "Impossibile aggiornare",
+  'gds.confirm.typedHint': "Il pulsante è abilitato quando il testo corrisponde.",
+  'gds.confirm.charactersLeft': "{count} caratteri rimasti",
+  'gds.confirm.validationFailed': "Impossibile convalidare l'obiettivo.",
+  'gds.confirm.timedOut': "L'azione è durata troppo a lungo.",
 };

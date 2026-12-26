@@ -519,4 +519,8 @@ export const ru = {
   'gds.pullToRefresh.refreshing': "Обновление…",
   'gds.pullToRefresh.refreshed': "Содержимое обновлено",
   'gds.pullToRefresh.failed': "Не удалось обновить",
+  'gds.confirm.typedHint': "Кнопка активируется, когда текст совпадает.",
+  'gds.confirm.charactersLeft': "осталось {count} символов",
+  'gds.confirm.validationFailed': "Цель не может быть проверена.",
+  'gds.confirm.timedOut': "Действие заняло слишком много времени.",
 };

@@ -519,4 +519,8 @@ export const ja = {
   'gds.pullToRefresh.refreshing': "更新中…",
   'gds.pullToRefresh.refreshed': "コンテンツが更新されました",
   'gds.pullToRefresh.failed': "更新できませんでした",
+  'gds.confirm.typedHint': "テキストが一致するとボタンが有効になります。",
+  'gds.confirm.charactersLeft': "残り {count} 文字",
+  'gds.confirm.validationFailed': "ターゲットを検証できませんでした。",
+  'gds.confirm.timedOut': "アクションに時間がかかりすぎました。",
 };

@@ -519,4 +519,8 @@ export const hu = {
   'gds.pullToRefresh.refreshing': "Frissítés…",
   'gds.pullToRefresh.refreshed': "Tartalom frissítve",
   'gds.pullToRefresh.failed': "Nem sikerült frissíteni",
+  'gds.confirm.typedHint': "A gomb engedélyezve van, ha a szöveg egyezik.",
+  'gds.confirm.charactersLeft': "{count} karakter maradt",
+  'gds.confirm.validationFailed': "A célt nem lehetett érvényesíteni.",
+  'gds.confirm.timedOut': "A művelet túl sokáig tartott.",
 };

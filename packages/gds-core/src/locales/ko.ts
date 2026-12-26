@@ -519,4 +519,8 @@ export const ko = {
   'gds.pullToRefresh.refreshing': "새로 고치는 중…",
   'gds.pullToRefresh.refreshed': "콘텐츠가 새로 고쳐졌습니다.",
   'gds.pullToRefresh.failed': "새로고침할 수 없습니다.",
+  'gds.confirm.typedHint': "텍스트가 일치하면 버튼이 활성화됩니다.",
+  'gds.confirm.charactersLeft': "{count}자 남음",
+  'gds.confirm.validationFailed': "대상을 확인할 수 없습니다.",
+  'gds.confirm.timedOut': "작업이 너무 오래 걸렸습니다.",
 };

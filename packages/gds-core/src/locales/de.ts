@@ -519,4 +519,8 @@ export const de = {
   'gds.pullToRefresh.refreshing': "Wird aktualisiert…",
   'gds.pullToRefresh.refreshed': "Inhalt aktualisiert",
   'gds.pullToRefresh.failed': "Konnte nicht aktualisiert werden",
+  'gds.confirm.typedHint': "Die Schaltfläche wird aktiviert, wenn der Text übereinstimmt.",
+  'gds.confirm.charactersLeft': "{count} Zeichen übrig",
+  'gds.confirm.validationFailed': "Das Ziel konnte nicht validiert werden.",
+  'gds.confirm.timedOut': "Die Aktion dauerte zu lange.",
 };

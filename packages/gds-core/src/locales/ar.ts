@@ -519,4 +519,8 @@ export const ar = {
   'gds.pullToRefresh.refreshing': "جارٍ التحديث…",
   'gds.pullToRefresh.refreshed': "تم تحديث المحتوى",
   'gds.pullToRefresh.failed': "تعذر التحديث",
+  'gds.confirm.typedHint': "يتم تمكين الزر عندما يتطابق النص.",
+  'gds.confirm.charactersLeft': "متبقي {count} حرف",
+  'gds.confirm.validationFailed': "لا يمكن التحقق من صحة الهدف.",
+  'gds.confirm.timedOut': "استغرق الإجراء وقتا طويلا.",
 };

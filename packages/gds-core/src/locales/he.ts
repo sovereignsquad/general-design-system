@@ -519,4 +519,8 @@ export const he = {
   'gds.pullToRefresh.refreshing': "מרענן…",
   'gds.pullToRefresh.refreshed': "תוכן רענן",
   'gds.pullToRefresh.failed': "לא ניתן היה לרענן",
+  'gds.confirm.typedHint': "הכפתור מופעל כאשר הטקסט תואם.",
+  'gds.confirm.charactersLeft': "נותרו {count} תווים",
+  'gds.confirm.validationFailed': "לא ניתן היה לאמת את היעד.",
+  'gds.confirm.timedOut': "הפעולה ארכה יותר מדי זמן.",
 };
