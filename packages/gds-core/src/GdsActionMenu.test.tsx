@@ -21,7 +21,8 @@ describe('GdsActionMenu (issue 1167)', () => {
     const onSelect = vi.fn();
     renderWithGds(<GdsActionMenu label="Actions for Ana" actions={actions(onSelect)} />);
     await open();
-    const item = (name: string) => screen.getByRole('menuitem', { name });
+    // jsdom has no layout, so Mantine 9 sets `display: none` on the positioned menu.
+    const item = (name: string) => screen.getByRole('menuitem', { name, hidden: true });
     await userEvent.keyboard('{End}');
     expect(document.activeElement).toBe(item('Delete'));
     await userEvent.keyboard('{Home}');
