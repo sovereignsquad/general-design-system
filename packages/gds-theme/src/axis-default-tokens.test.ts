@@ -74,6 +74,12 @@ describe('default axis tokens in styles.css (#765)', () => {
     }
   });
 
+  it('keeps a page gutter in accessibility mode at phone width', () => {
+    const remaps = stylesCss.slice(stylesCss.indexOf('/* gds:accessibility-mode-spacing:start */'), stylesCss.indexOf('/* gds:accessibility-mode-spacing:end */'));
+    const rule = /:is\(\[data-gds-text-size='125'\], \[data-gds-text-size='150'\], \[data-gds-text-size='175'\]\) \{\s*--gds-space-md: var\(--gds-space-xs\) !important;/;
+    expect(remaps).toMatch(rule);
+  });
+
   it('gives the NavLink floor a resolved value: --gds-control-height-md is the minimum target size', () => {
     expect(gdsTheme.components.NavLink.styles.root.minHeight).toBe('var(--gds-control-height-md)');
     expect(declared['--gds-control-height-md']).toBe(`${GDS_MIN_TARGET_PX}px`);
