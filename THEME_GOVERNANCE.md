@@ -238,6 +238,10 @@ Styling authored at runtime by a creator, tenant or admin never writes to `:root
 - Report styling that also feeds a print or PDF path scopes its variables to the report root element.
 - `<meta name="theme-color">` is browser chrome outside any canvas. GDS ships no API for it; it is product-owned.
 
+## State colours
+
+A brand's status colours are a preset decision, set through `GdsVibeTheme.states` and held to the contrast floor. See [`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md#supplying-state-colours).
+
 ## Atmosphere has a scale
 
 A preset's atmosphere is published at **two** scales; using the wrong one is a defect.

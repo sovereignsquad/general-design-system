@@ -142,7 +142,7 @@ export function deriveClassUsaSemanticTokens(ramps: ClassUsaColorRamps): Record<
     price: { light: '#c78a2c', dark: '#e0a23c' },
     star: { light: actionLight, dark: brandDark },
     'state.success': { light: trustLight, dark: '#8fc2a0' },
-    'state.warning': { light: '#c78a2c', dark: '#e0a23c' },
+    'state.warning': { light: '#a66f1b', dark: '#e0a23c' },
     'state.danger': { light: '#b3261e', dark: '#f2786f' },
     'state.info': { light: '#1d6fa5', dark: '#6fb6e8' },
     'badge.attention': { light: actionLight, dark: brandDark },
@@ -606,7 +606,7 @@ export function deriveVibeSemanticCssVariables(vibe: GdsVibeTheme): Record<strin
   // Badge tone pairs are derived from the state colours above, so they cannot disagree
   // with them and no lane can forget to emit them.
   Object.assign(derived, emitBadgeToneCssVariables(derived), emitChartCssVariables(derived), emitSurfaceHierarchyCssVariables(derived, { light: vibe.shellLight, dark: vibe.shellDark }));
-  return derived;
+  return resolveGdsStateRoles(derived, vibe.states, (vibe as { id?: string }).id ?? vibe.label);
 }
 
 
@@ -617,6 +617,47 @@ export function deriveVibeSemanticCssVariables(vibe: GdsVibeTheme): Record<strin
  * against the background it actually lands on, per preset, per scheme.
  */
 const BADGE_TONES = ['success', 'warning', 'danger', 'info'] as const;
+
+/** A state role a preset can colour. */
+export type GdsStateRole = (typeof BADGE_TONES)[number];
+
+/** A supplied state colour per scheme: the fill colour and, optionally, the colour of text in that state. */
+export type GdsStateHue = Partial<Record<'light' | 'dark', { base: string; text?: string }>>;
+
+/** The state colours a preset supplies; an omitted role or scheme keeps the derived value. */
+export type GdsStateHues = Partial<Record<GdsStateRole, GdsStateHue>>;
+
+/** A supplied state colour that is not a measurable literal, or names an unknown role or scheme. */
+export class GdsStateHueError extends Error {
+  constructor(readonly presetId: string, readonly role: string, readonly scheme: string, readonly value: unknown) {
+    super(`Preset "${presetId}" supplies an invalid ${scheme} ${role} state colour: "${String(value)}". Use a literal colour for success, warning, danger or info, in light or dark.`);
+    this.name = 'GdsStateHueError';
+  }
+}
+
+/**
+ * Applies supplied state colours to a lane's roles: each supplied value is used verbatim, and the
+ * badge, chart and state-text roles are derived from the result.
+ */
+export function resolveGdsStateRoles(vars: Record<string, string>, states: GdsStateHues | undefined, presetId: string): Record<string, string> {
+  if (!states) return vars;
+  const supplied: Record<string, string> = {};
+  const text: Record<string, string> = {};
+  for (const [role, hue] of Object.entries(states)) {
+    for (const [scheme, value] of Object.entries(hue ?? {})) {
+      const known = (BADGE_TONES as readonly string[]).includes(role) && (scheme === 'light' || scheme === 'dark');
+      for (const colour of [value?.base, ...(value?.text === undefined ? [] : [value.text])]) {
+        if (!known || typeof colour !== 'string' || !parseCssColor(colour)) throw new GdsStateHueError(presetId, role, scheme, colour);
+      }
+      const suffix = scheme === 'dark' ? '-dark' : '';
+      supplied[`--gds-state-${role}${suffix}`] = value!.base;
+      if (role === 'success') supplied[`--gds-badge-validation${suffix}`] = value!.base;
+      if (value!.text !== undefined) text[`--gds-state-${role}-text${suffix}`] = value!.text;
+    }
+  }
+  const merged = { ...vars, ...supplied };
+  return { ...merged, ...emitBadgeToneCssVariables(merged), ...emitChartCssVariables(merged), ...text };
+}
 
 export function emitBadgeToneCssVariables(base: Record<string, string>): Record<string, string> {
   const vars: Record<string, string> = {};
@@ -631,6 +672,9 @@ export function emitBadgeToneCssVariables(base: Record<string, string>): Record<
       if (!solid) continue;
 
       // SOLID lane: the badge is filled with the state colour.
+      // STATE TEXT: the state colour moved only as far as text on the card needs.
+      vars[`--gds-state-${tone}-text${suffix}`] = ensureContrast(solid, surface, 4.5, suffix === '-dark', surface);
+
       vars[`--gds-badge-solid-${tone}${suffix}`] = solid;
       vars[`--gds-badge-solid-${tone}-fg${suffix}`] = readableForeground(solid, 4.5, surface);
 

@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Preset state colours (#824)
+
+- `GdsVibeTheme.states` supplies success, warning, danger and info colours per scheme; omitted values are derived as before.
+- New roles `--gds-state-{success,warning,danger,info}-text`. `TrustLayer` status text uses them, so it is darker in light schemes and lighter in dark ones.
+- New blocking floor rule `state-role-surface-contrast`.
+- The `harbor` light warning changes from `#c78a2c` (2.77:1 on its page) to `#a66f1b`.
+
 ### Shell skip link and main landmark (#1164)
 
 - `PublicShell`, `DiscoveryShell`, `DocsShell`, `AuthShell`, `PartnerDiscoveryShell`, `AppShell` and `ReferenceSiteShell` render a translated "Skip to main content" link as their first focusable element and one `main` landmark. The link appears on focus and moves focus to the main content. `skipLink={false}` omits it.

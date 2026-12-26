@@ -127,7 +127,13 @@ A preset's declared card surface (`surfaceLight` / `surfaceDark` on `GdsVibeThem
 
 ### Every preset now defines the full role set (badge-system foundation, #485)
 
-As of 4.0.0, every preset defines the full decorative/state/accent role set — not just `harbor`/`ochre`. `harbor` and `ochre` keep their existing hand-authored values (`classUsaSemanticCssVariables`/`goldAthleteSemanticCssVariables` in `packages/gds-theme/src/vibe-themes.ts`); every other registered preset gets them from `deriveVibeSemanticCssVariables()`, mixed from each preset's own `GdsVibeTheme` palette in sRGB (matching the runtime `color-mix(in srgb, ...)`) and pushed toward black/white until each pair clears WCAG AA (normal text) or non-text AA (3:1) against its background — verified for every preset, both modes, in `vibe-themes.test.ts`. `--gds-state-danger`/`--gds-state-danger-dark` and `--gds-state-warning-dark` are fixed, non-preset-tinted anchors (`#b3261e`/`#f2786f`/`#e0a23c`) rather than derived, since those exact values were already identical between the two hand-authored presets.
+As of 4.0.0, every preset defines the full decorative/state/accent role set — not just `harbor`/`ochre`. `harbor` and `ochre` keep their existing hand-authored values (`classUsaSemanticCssVariables`/`goldAthleteSemanticCssVariables` in `packages/gds-theme/src/vibe-themes.ts`); every other registered preset gets them from `deriveVibeSemanticCssVariables()`, mixed from each preset's own `GdsVibeTheme` palette in sRGB (matching the runtime `color-mix(in srgb, ...)`) and pushed toward black/white until each pair clears WCAG AA (normal text) or non-text AA (3:1) against its background — verified for every preset, both modes, in `vibe-themes.test.ts`. Where a preset supplies no state colour, `--gds-state-danger`/`--gds-state-danger-dark` and `--gds-state-warning-dark` are fixed, non-preset-tinted anchors (`#b3261e`/`#f2786f`/`#e0a23c`).
+
+### Supplying state colours
+
+`GdsVibeTheme.states` takes `success`, `warning`, `danger` and `info`, each with a `light` and a `dark` value of `{ base, text? }`. A supplied `base` is emitted verbatim and drives the badge and chart pairs; anything omitted keeps the derivation above. A value that is not a literal colour throws `GdsStateHueError`.
+
+`--gds-state-{role}-text` is the colour of text in a state: the supplied `text`, or the role moved only as far as 4.5:1 against the card needs. Components never paint text in the raw role. The floor rule `state-role-surface-contrast` requires every role at 3:1 against the page and the card, and every state-text role at 4.5:1 against the card.
 
 This was a deliberate scope decision for the badge-system epic (#484): badges need a real per-preset color everywhere, not a shared fallback chain, so the semantic role gap was closed at the token layer instead of inside the badge components.
 

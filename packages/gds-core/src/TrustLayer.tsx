@@ -16,8 +16,8 @@ import { TRUST_BADGE_DEFINITIONS, type GdsTrustLabel } from './TrustLayer.shared
  * `ConfirmChecklist`, `SourceBlock`) lives in `TrustLayer.client.tsx`.
  */
 
-const ROLE_SUCCESS = 'var(--gds-state-success, var(--mantine-color-green-7))';
-const ROLE_WARNING = 'var(--gds-state-warning, var(--mantine-color-yellow-8))';
+const ROLE_SUCCESS_TEXT = 'var(--gds-state-success-text, var(--mantine-color-green-9))';
+const ROLE_WARNING_TEXT = 'var(--gds-state-warning-text, var(--mantine-color-yellow-9))';
 const ROLE_META = 'var(--gds-text-meta, var(--gds-vibe-muted, var(--mantine-color-gray-7)))';
 const ROLE_PRIMARY = 'var(--gds-text-primary, var(--mantine-color-dark-7))';
 
@@ -84,7 +84,7 @@ export function PriceEstimateLabel({ price, currency = 'USD', unit, status = 'es
 
   if (price === 0) {
     return (
-      <Text component="span" fw={600} c={ROLE_SUCCESS}>
+      <Text component="span" fw={600} c={ROLE_SUCCESS_TEXT}>
         {t('gds.trust.price.free', 'Free')}
       </Text>
     );
@@ -112,7 +112,7 @@ export function PriceEstimateLabel({ price, currency = 'USD', unit, status = 'es
   }
 
   return (
-    <Text component="span" c={ROLE_WARNING}>
+    <Text component="span" c={ROLE_WARNING_TEXT}>
       {t('gds.trust.price.estimatedFrom', 'Estimated from {price}').replace('{price}', priceWithUnit)}
     </Text>
   );
@@ -138,7 +138,7 @@ export function LastCheckedLabel({ date, stale = false }: LastCheckedLabelProps)
     return (
       <Group gap="text-gap-tight" wrap="nowrap">
         <GdsIcon icon="Stale" size="xs" tone="warning" />
-        <Text component="span" size="sm" c={ROLE_WARNING}>
+        <Text component="span" size="sm" c={ROLE_WARNING_TEXT}>
           {t('gds.trust.lastChecked.stale', 'Details may have changed. Please confirm with provider.')}
         </Text>
       </Group>

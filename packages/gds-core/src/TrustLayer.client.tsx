@@ -13,8 +13,8 @@ import { LastCheckedLabel } from './TrustLayer';
  * `ReportOutdatedLink`). The stateless half lives in `TrustLayer.tsx`.
  */
 
-const ROLE_SUCCESS = 'var(--gds-state-success, var(--mantine-color-green-7))';
-const ROLE_WARNING = 'var(--gds-state-warning, var(--mantine-color-yellow-8))';
+const ROLE_SUCCESS_TEXT = 'var(--gds-state-success-text, var(--mantine-color-green-9))';
+const ROLE_WARNING_TEXT = 'var(--gds-state-warning-text, var(--mantine-color-yellow-9))';
 const ROLE_META = 'var(--gds-text-meta, var(--gds-vibe-muted, var(--mantine-color-gray-7)))';
 const ROLE_WARNING_TINT_BG = 'var(--gds-badge-soft-warning, var(--mantine-color-yellow-0))';
 const ROLE_WARNING_TINT_FG = 'var(--gds-badge-soft-warning-fg, var(--mantine-color-yellow-9))';
@@ -51,7 +51,7 @@ export function ReportOutdatedLink({ onReport, label }: ReportOutdatedLinkProps)
   return (
     <>
       {sent ? (
-        <Text component="span" size="sm" fw={600} c={ROLE_SUCCESS}>
+        <Text component="span" size="sm" fw={600} c={ROLE_SUCCESS_TEXT}>
           {thanksText}
         </Text>
       ) : (
@@ -105,7 +105,7 @@ function useSourceRowStatusLabels(): Record<SourceRowStatus, string> {
 }
 
 function sourceRowStatusRole(status: SourceRowStatus) {
-  return status === 'confirmed' ? ROLE_SUCCESS : ROLE_WARNING;
+  return status === 'confirmed' ? ROLE_SUCCESS_TEXT : ROLE_WARNING_TEXT;
 }
 
 function SourceBlockRow({ label, children }: { label: ReactNode; children: ReactNode }) {
