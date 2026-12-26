@@ -210,6 +210,7 @@ The table lists each public component whose own source file writes its heading, 
 | `GdsStatFigure` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `ProgressCard` | `gds-core/src/GdsStatFigureContent.client.tsx` | `none` | `labelOrder` | Label heading at 2 to 6; the value is never a heading |
 | `GdsTypographySystemReference` | `gds-core/src/GdsTypographySystemReference.tsx` | `h4` | `-` | The long-form specimen's own heading |
+| `GdsDecisionCard` | `gds-core/src/GdsDecisionCard.client.tsx` | `h3` | `-` | The question |
 | `AccentPanel` | `gds-core/src/AccentPanel.tsx` | `h4` | `-` |  |
 | `AccessSummary` | `gds-core/src/AccessSummary.tsx` | `h4` | `-` |  |
 | `AdminModal` | `gds-admin/src/AdminOverlays.tsx` | `h3` | `-` | String `title` |

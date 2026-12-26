@@ -90,6 +90,7 @@ const fixtures: Record<string, ReactElement> = {
   GdsWorkspaceInboxTemplate: <core.GdsWorkspaceInboxTemplate title="Inbox" threadList={body} detail={body} detailTitle="Thread" hasSelection />,
   KanbanBoard: <core.KanbanBoard title="Board" columns={[{ id: 'c', title: 'Column', items: [] }]} />,
   GdsTypographySystemReference: <core.GdsTypographySystemReference />,
+  GdsDecisionCard: <core.GdsDecisionCard question="Question?" options={[{ id: 'a', label: 'Option' }]} />,
   ListingCard: <core.ListingCard {...card} />,
   MapPanel: <core.MapPanel title="Title" />,
   MediaCard: <core.MediaCard title="Title" image={body} />,
