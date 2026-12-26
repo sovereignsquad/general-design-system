@@ -122,6 +122,30 @@ describe('GdsSortableList', () => {
     expect(announced()).toContain('Reordering cancelled. Alpha is back at position 1 of 3');
   });
 
+  it('gives the lifted row an opaque surface', async () => {
+    layoutRows();
+    const user = userEvent.setup();
+    setup();
+    const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
+    const row = handle.closest<HTMLElement>('[data-gds-sortable-item]')!;
+    handle.focus();
+    expect(row.style.backgroundColor).toBe('');
+
+    await user.keyboard(' ');
+    await tick();
+    expect(row.style.backgroundColor).toBe('var(--gds-bg-card, var(--mantine-color-body))');
+
+    await user.keyboard('{Escape}');
+    await tick();
+    expect(row.style.backgroundColor).toBe('');
+  });
+
+  it('lets a row wrap its move buttons under a name that large text squeezes', () => {
+    setup();
+    const row = screen.getByRole('button', { name: 'Reorder Alpha' }).closest<HTMLElement>('[data-gds-sortable-item]')!;
+    expect(row.querySelector<HTMLElement>('.mantine-Group-root')!.style.getPropertyValue('--group-wrap')).toBe('wrap');
+  });
+
   it('shows no move controls when disabled', () => {
     setup({ disabled: true });
     expect(screen.queryAllByRole('button')).toEqual([]);

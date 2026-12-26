@@ -111,12 +111,14 @@ function SortableRow({ item, index, total, disabled, reducedMotion, onStep }: Ro
       pos="relative"
       shadow={sortable.isDragging ? 'md' : undefined}
       style={{
+        // Card surfaces can be translucent; the lifted row must hide the rows it passes over.
+        backgroundColor: sortable.isDragging ? 'var(--gds-bg-card, var(--mantine-color-body))' : undefined,
         transform: CSS.Translate.toString(sortable.transform),
         transition: reducedMotion ? undefined : sortable.transition,
         zIndex: sortable.isDragging ? 1 : undefined,
       }}
     >
-      <Group gap="inline-gap-xtight" wrap="nowrap">
+      <Group gap="inline-gap-xtight" wrap="wrap">
         {disabled ? null : (
           <ActionIcon
             variant="subtle"
@@ -132,9 +134,10 @@ function SortableRow({ item, index, total, disabled, reducedMotion, onStep }: Ro
             <GdsIcons.DragHandle size="1.25rem" aria-hidden />
           </ActionIcon>
         )}
-        <Box flex={1} miw={0}>{item.content ?? <Text>{item.label}</Text>}</Box>
+        {/* A rem minimum moves the buttons to their own line when large text would squeeze the name. */}
+        <Box flex={1} miw="min(6rem, 60%)">{item.content ?? <Text>{item.label}</Text>}</Box>
         {disabled ? null : (
-          <Group gap={0} wrap="nowrap">
+          <Group gap={0} wrap="nowrap" ml="auto">
             {step(index - 1, 'up', named(t('gds.sortable.moveUp', 'Move {item} up')))}
             {step(index + 1, 'down', named(t('gds.sortable.moveDown', 'Move {item} down')))}
           </Group>
