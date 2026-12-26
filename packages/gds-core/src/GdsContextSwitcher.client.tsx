@@ -102,6 +102,7 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
   const label = labelProp ?? t('gds.contextSwitcher.label', 'Switch context');
   const [opened, setOpened] = useState(false);
   const unreadNoteId = useId();
+  const sheetId = useId();
 
   if (presentation === 'rail') {
     return (
@@ -135,7 +136,7 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
         {current?.label}
       </Button>
       {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
-      <GdsSheet opened={opened} onClose={() => setOpened(false)} title={label}>
+      <GdsSheet id={`gds-context-sheet-${sheetId}`} opened={opened} onClose={() => setOpened(false)} title={label}>
         <ContextList
           items={items}
           value={value}
