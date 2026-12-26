@@ -5,7 +5,7 @@
   "obligationsSatisfied": {
     "listed": 495,
     "demoed": 366,
-    "explained": 218,
+    "explained": 219,
     "variationsShown": 488,
     "useCase": 115
   },
@@ -2373,22 +2373,6 @@
     {
       "token": "--gds-space-3xs",
       "role": "space-3xs",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-2xs",
-      "role": "space-2xs",
       "declaredIn": [
         "styles.css"
       ],
@@ -5401,6 +5385,21 @@
     {
       "token": "--gds-radius-avatar",
       "role": "radius-avatar",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-space-2xs",
+      "role": "space-2xs",
       "declaredIn": [
         "styles.css"
       ],
