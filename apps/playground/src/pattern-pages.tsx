@@ -2896,12 +2896,12 @@ function SwipeActionsDemo() {
 }
 
 function TabNavDemo() {
-  const [hash, setHash] = useState('#venue');
+  const [hash, setHash] = useState('#route-tabs-venue');
   const items = [
-    { href: '#venue', label: 'Venue' },
-    { href: '#timetable', label: 'Timetable' },
-    { href: '#bookings', label: 'Bookings' },
-    { href: '#reviews', label: 'Reviews' },
+    { href: '#route-tabs-venue', label: 'Venue' },
+    { href: '#route-tabs-timetable', label: 'Timetable' },
+    { href: '#route-tabs-bookings', label: 'Bookings' },
+    { href: '#route-tabs-reviews', label: 'Reviews' },
   ];
 
   useEffect(() => {
@@ -2914,7 +2914,12 @@ function TabNavDemo() {
 
   return (
     <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
-      <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
+      <GdsStack gap="sm">
+        <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
+        {items.map((item) => (
+          <BodyText key={item.href} id={item.href.slice(1)}>{item.label}</BodyText>
+        ))}
+      </GdsStack>
     </SectionPanel>
   );
 }
