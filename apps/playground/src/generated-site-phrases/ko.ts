@@ -2313,6 +2313,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The systems": "시스템",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "표는 각 사용 사례를 대상, 위험, 권장 패키지 및 제품 소유자가 작업을 승인하기 전에 확인해야 하는 확인 사항과 연결합니다.",
   "The theme sets a value that the component does not use. The row shows both values.": "테마는 구성 요소가 사용하지 않는 값을 설정합니다. 행에는 두 값이 모두 표시됩니다.",
+  "The third row shows two ring colours and artwork around an avatar.": "세 번째 행에는 두 가지 링 색상과 아바타 주변의 아트워크가 표시됩니다.",
   "The whole app is on GitHub": "전체 앱은 GitHub에 있습니다",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "공식 사이트에서 사용하는 테마 탐색기, 문서 섹션, 로케일 공지 및 교정 그리드입니다.",
   "Theme Toggle": "테마 토글",

@@ -2313,6 +2313,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The systems": "The systems",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "Le tableau associe chaque cas d'utilisation à son public, ses risques, les packages recommandés et les vérifications qu'un propriétaire de produit doit confirmer avant d'approuver le travail.",
   "The theme sets a value that the component does not use. The row shows both values.": "Le thème définit une valeur que le composant n'utilise pas. La ligne affiche les deux valeurs.",
+  "The third row shows two ring colours and artwork around an avatar.": "La troisième rangée montre deux couleurs de bague et des illustrations autour d'un avatar.",
   "The whole app is on GitHub": "Toute l’application est sur GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "Explorateur de thèmes, sections de documentation, avis de paramètres régionaux et grilles de preuves utilisés par le site officiel.",
   "Theme Toggle": "Basculer le thème",

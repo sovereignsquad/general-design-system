@@ -2313,6 +2313,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The systems": "系统",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "该表将每个用例与其受众、风险、推荐的软件包以及产品所有者在批准工作之前应确认的检查配对。",
   "The theme sets a value that the component does not use. The row shows both values.": "主题设置了组件不使用的值。该行显示两个值。",
+  "The third row shows two ring colours and artwork around an avatar.": "第三行显示了两个环的颜色和围绕头像的艺术品。",
   "The whole app is on GitHub": "完整应用在 GitHub 上",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "官方网站使用的主题浏览器、文档部分、区域设置通知和校样网格。",
   "Theme Toggle": "主题切换",

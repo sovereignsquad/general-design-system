@@ -2313,6 +2313,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The systems": "The systems",
   "The table pairs each use case with its audience, risk, recommended packages, and the checks a product owner should confirm before approving work.": "A táblázat párosítja az egyes használati eseteket a célközönségével, a kockázattal, az ajánlott csomagokkal és azokkal az ellenőrzésekkel, amelyeket a terméktulajdonosnak meg kell erősítenie a munka jóváhagyása előtt.",
   "The theme sets a value that the component does not use. The row shows both values.": "A téma olyan értéket állít be, amelyet az összetevő nem használ. A sorban mindkét érték látható.",
+  "The third row shows two ring colours and artwork around an avatar.": "A harmadik sor két gyűrűszínt és egy avatar körüli grafikát mutat.",
   "The whole app is on GitHub": "A teljes alkalmazás a GitHubon van",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "A hivatalos webhely által használt témaböngésző, dokumentumszakaszok, területi beállításokra vonatkozó megjegyzések és próbarácsok.",
   "Theme Toggle": "Témaváltás",
