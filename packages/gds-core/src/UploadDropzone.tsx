@@ -148,9 +148,11 @@ export function UploadDropzone({
       />
       <Stack align={mode === 'inline' ? 'flex-start' : 'center'} ta={mode === 'inline' ? 'left' : 'center'} gap="stack-gap-tight">
         <UploadIcon size="1.5rem" />
-        <Badge variant="light" color={isError ? 'red' : effectiveState === 'selected' ? 'blue' : effectiveState === 'upload-pending' ? 'violet' : 'gray'}>
-          {effectiveState.replace('-', ' ')}
-        </Badge>
+        {effectiveState === 'idle' ? null : (
+          <Badge data-gds-upload-state={effectiveState} variant="light" color={isError ? 'red' : effectiveState === 'selected' ? 'blue' : effectiveState === 'upload-pending' ? 'violet' : 'gray'}>
+            {effectiveState.replace('-', ' ')}
+          </Badge>
+        )}
         <Text fw={600}>{title}</Text>
         {description ? (
           <Text size="sm" c="dimmed">

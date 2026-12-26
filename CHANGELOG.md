@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### UploadDropzone without an idle badge (#1206)
+
+- An untouched `UploadDropzone` shows no state badge; every other state still does.
+
 ### `GdsPullToRefresh`: pinch zoom and child reloads (#1199)
 
 - A pull does nothing while the page is pinch-zoomed.
