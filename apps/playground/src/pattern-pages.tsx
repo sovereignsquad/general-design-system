@@ -191,6 +191,7 @@ import {
   GdsMapPinPreviewCard,
   GdsSavedIndicator,
   GdsSkeleton,
+  GdsActionMenu,
   GdsPullToRefresh,
   GdsCompareButton,
   GdsGeneratedThumbnail,
@@ -860,6 +861,22 @@ function ChartWrapperFamilyDemo() {
         <GdsBenchmarkBarChart title="Loading benchmark" summary="Benchmark data is loading." data={trend} state="loading" />
       </SectionPanel>
     </GdsStack>
+  );
+}
+
+function RowActionMenuDemo() {
+  const [chosen, setChosen] = useState('');
+  const actions = ['Reply', 'Pin', 'Delete'].map((label) => ({
+    id: label,
+    label,
+    destructive: label === 'Delete',
+    onSelect: () => setChosen(label),
+  }));
+  return (
+    <GdsInline gap="sm">
+      <GdsActionMenu label="Row actions" actions={actions} />
+      <BodyText>{chosen}</BodyText>
+    </GdsInline>
   );
 }
 
@@ -3273,7 +3290,12 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
         </GdsStack>
       );
     case 'action-bar':
-      return <ActionBar primary={{ action: 'save' }} secondary={[{ action: 'cancel' }]} tertiary={[{ action: 'preview' }]} iconOnly={[{ action: 'settings' }]} />;
+      return (
+        <GdsStack gap="sm">
+          <ActionBar primary={{ action: 'save' }} secondary={[{ action: 'cancel' }]} tertiary={[{ action: 'preview' }]} iconOnly={[{ action: 'settings' }]} />
+          <RowActionMenuDemo />
+        </GdsStack>
+      );
     case 'listing-card':
       return (
         <ListingCard

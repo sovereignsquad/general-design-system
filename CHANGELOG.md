@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### `GdsActionMenu`: the actions of a row behind one button (#1167)
+
+- New `GdsActionMenu` in `@sovereignsquad/gds-core`: a trigger with a required `label` and `actions` with label, icon, `destructive`, `disabled` and `onSelect`.
+- Opening focuses the first action; arrows, Home, End, Enter and Escape work and focus returns to the trigger. The trigger and items are at least 44px.
+- The menu stays inside the viewport and follows the writing direction.
+
 ### `GdsMarkdown`: read-only Markdown (#1166)
 
 - New server-safe `GdsMarkdown` in `@sovereignsquad/gds-core`: a Markdown string rendered inside `GdsProse`, with paragraphs, headings, lists and task items, emphasis, quotes, code and links.

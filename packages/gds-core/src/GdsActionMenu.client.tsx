@@ -1,0 +1,67 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { ActionIcon, Menu } from '@mantine/core';
+import { GDS_ERROR_TEXT_COLOR } from './error-text';
+import { GdsIcons } from './icons';
+
+/** One entry of a {@link GdsActionMenu}. */
+export interface GdsActionMenuItem {
+  /** Unique, stable id. */
+  id: string;
+  label: string;
+  /** Decorative icon before the label. */
+  icon?: ReactNode;
+  /** Marks an action that removes or cannot be undone. Say so in the label too. */
+  destructive?: boolean;
+  disabled?: boolean;
+  onSelect: () => void;
+}
+
+/** Props for {@link GdsActionMenu}. */
+export interface GdsActionMenuProps {
+  /** Accessible name of the trigger. Name the row, for example "Actions for Ana". */
+  label: string;
+  actions: GdsActionMenuItem[];
+  /** Trigger icon; defaults to the "more" icon. */
+  icon?: ReactNode;
+  disabled?: boolean;
+  /** Called when the menu opens or closes. */
+  onOpenChange?: (open: boolean) => void;
+}
+
+const target = { minInlineSize: 'var(--gds-control-height-md)', minBlockSize: 'var(--gds-control-height-md)' };
+
+/**
+ * One button that opens a row's actions. Arrow keys, Home, End, Enter and Escape work, focus
+ * returns to the button, and the menu flips and shifts to stay inside the viewport.
+ */
+export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange }: GdsActionMenuProps) {
+  // Opening moves focus to the first action that can be chosen.
+  const first = actions.find((action) => !action.disabled)?.id;
+  return (
+    <Menu withinPortal position="bottom-end" shadow="md" returnFocus withInitialFocusPlaceholder={false} onChange={onOpenChange} disabled={disabled}>
+      <Menu.Target>
+        <ActionIcon variant="subtle" aria-label={label} disabled={disabled} style={target} data-gds-action-menu="">
+          {icon ?? <GdsIcons.More size="1.1rem" />}
+        </ActionIcon>
+      </Menu.Target>
+      <Menu.Dropdown style={{ maxInlineSize: 'calc(100vw - 2 * var(--gds-space-xs))' }}>
+        {actions.map((action) => (
+          <Menu.Item
+            key={action.id}
+            data-autofocus={action.id === first || undefined}
+            leftSection={action.icon ? <span aria-hidden="true">{action.icon}</span> : undefined}
+            disabled={action.disabled}
+            c={action.destructive ? GDS_ERROR_TEXT_COLOR : undefined}
+            data-destructive={action.destructive || undefined}
+            onClick={action.onSelect}
+            style={{ minBlockSize: 'var(--gds-control-height-md)' }}
+          >
+            {action.label}
+          </Menu.Item>
+        ))}
+      </Menu.Dropdown>
+    </Menu>
+  );
+}

@@ -352,9 +352,9 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'operations',
     section: 'Workflow Guidance',
-    summary: 'Priority-driven CTA orchestration belongs to the semantic ActionBar contract.',
+    summary: 'Priority-driven CTA orchestration belongs to the semantic ActionBar contract. A list row or message keeps its own actions behind one menu button.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'ActionBar',
+    sourceComponent: 'ActionBar / GdsActionMenu',
   },
   {
     id: 'listing-card',
