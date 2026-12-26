@@ -3355,6 +3355,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
               activeNavId="overview"
               actions={<Button variant="default" size="compact-sm" type="button">Sign in</Button>}
               mobileNavigationMode="inline-collapse"
+              contentFill="viewport"
               mobileNavigation={<GdsInlineLink href="/general-design-system/patterns">Patterns</GdsInlineLink>}
               footer={<PublicBrandFooter brandTitle="GDS" description="Canonical public shell." />}
               maxContentWidth="lg"
