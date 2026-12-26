@@ -22,9 +22,11 @@ export interface GdsActionMenuItem {
 export interface GdsActionMenuProps {
   /** Accessible name of the trigger. Name the row, for example "Actions for Ana". */
   label: string;
+  /** Actions in the order shown. */
   actions: GdsActionMenuItem[];
   /** Trigger icon; defaults to the "more" icon. */
   icon?: ReactNode;
+  /** Disables the trigger. */
   disabled?: boolean;
   /** Called when the menu opens or closes. */
   onOpenChange?: (open: boolean) => void;
