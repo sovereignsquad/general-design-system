@@ -78,6 +78,7 @@ export function BottomTabBar({
       // Resolved by the stylesheet against an enclosing data-gds-viewport-frame, if any.
       // Plain attribute, not a React context read, keeps this component server-renderable.
       data-gds-viewport-gated="sm"
+      data-gds-tab-bar=""
       className={className}
       style={{
         position: 'fixed',

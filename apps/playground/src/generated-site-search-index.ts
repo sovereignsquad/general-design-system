@@ -1751,7 +1751,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Conversation Surface",
     "href": "/patterns/public#entry-conversation-surface",
     "group": "Patterns",
-    "description": "Assistant chat surface: an auto-scrolling live-region thread, role-styled bubbles with embedded result cards, streaming indicator, and an Enter-to-send input.",
+    "description": "Assistant chat surface: an auto-scrolling live-region thread, role-styled bubbles with embedded result cards, streaming indicator, and a message input.",
     "keywords": [
       "Public Product Surfaces"
     ]

@@ -3038,7 +3038,7 @@ function ConversationSurfaceDemo() {
   return (
     <SectionPanel
       title="Conversation surface"
-      description="An auto-scrolling thread that stays pinned to the newest message unless the reader has scrolled away, role-styled bubbles for user and assistant, and an input that sends on Enter and inserts a newline on Shift+Enter. The thread is an ARIA live region, so arriving replies are announced. The second thread is the same component with streaming set, which is what reveals the typing indicator."
+      description="An auto-scrolling thread that stays pinned to the newest message unless the reader has scrolled away, role-styled bubbles for user and assistant, and an input that sends on Enter and inserts a newline on Shift+Enter; on a touch screen Return inserts a newline and the send button sends. The thread is an ARIA live region, so arriving replies are announced. The second thread is the same component with streaming set, which is what reveals the typing indicator."
     >
       <ChatThread messages={messages} onSend={send} placeholder="Ask about a space…" />
       <ChatThread

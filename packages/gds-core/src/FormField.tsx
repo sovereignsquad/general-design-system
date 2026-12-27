@@ -163,21 +163,21 @@ export function FormField({ label, description, error, children }: FormFieldProp
   });
 
   return (
-    <Stack ref={rootRef} gap="text-gap-tight" role={grouped ? 'group' : undefined} aria-labelledby={grouped ? labelId : undefined} aria-describedby={grouped ? joinIds(...messageIds) : undefined}>
+    <Stack ref={rootRef} data-gds-form-field="" gap="text-gap-tight" role={grouped ? 'group' : undefined} aria-labelledby={grouped ? labelId : undefined} aria-describedby={grouped ? joinIds(...messageIds) : undefined}>
       {typeof label === 'string' ? (
         grouped ? (
-          <Text component="div" id={labelId} size="xs" fw={600} c="dimmed">
+          <Text component="div" id={labelId} data-gds-form-field-label="" size="xs" fw={600} c="dimmed">
             {label}
           </Text>
         ) : (
-          <Text component="label" htmlFor={controlId} size="xs" fw={600} c="dimmed">
+          <Text component="label" htmlFor={controlId} data-gds-form-field-label="" size="xs" fw={600} c="dimmed">
             {label}
           </Text>
         )
       ) : grouped ? (
-        <Box id={labelId}>{label}</Box>
+        <Box id={labelId} data-gds-form-field-label="">{label}</Box>
       ) : (
-        <Box component="label" htmlFor={controlId}>{label}</Box>
+        <Box component="label" htmlFor={controlId} data-gds-form-field-label="">{label}</Box>
       )}
       {descriptionMessage.element}
       {control

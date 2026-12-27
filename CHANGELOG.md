@@ -2,6 +2,18 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## 7.12.0 - 2026-12-27 — Chat composer and phone layout fixes
+
+### Chat and phone layout fixes
+
+- On a touch screen (coarse pointer) Return inserts a new line in `GdsChatComposer` and `ChatInput`, and the send button sends. With a fine pointer Enter still sends. (#1235)
+- A `GdsActionMenu` longer than the room beside its button scrolls. (#1236)
+- The `GdsChatComposer` mention list is as tall as the whole rows that fit the visible viewport, instead of 12rem, and keeps the active option in view. (#1237)
+- A long word in a form field label or fieldset legend breaks instead of widening the page. In accessibility mode flex and grid items in the main region may shrink below their longest word, and buttons stay within their container. (#1238)
+- Bottom toasts sit above a `BottomTabBar` or a `DiscoveryShell` phone bottom bar. (#1239)
+- In a top or bottom bar the current navigation item is underlined instead of marked with a side stripe. (#1240)
+- `GdsMessageThread` bubbles are positioned, so the hidden sender label no longer lengthens the page. (#1234)
+
 ## 7.11.0 - 2026-12-27 — Neutral paint tokens for themes
 
 ### Neutral paint tokens

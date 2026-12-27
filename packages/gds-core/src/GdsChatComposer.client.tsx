@@ -1,13 +1,14 @@
 'use client';
 
 import {
-  useCallback, useEffect, useId, useRef, useState,
+  useCallback, useEffect, useId, useLayoutEffect, useRef, useState,
   type ClipboardEvent, type KeyboardEvent, type ReactNode,
 } from 'react';
 import { ActionIcon, Box, Group, Paper, Stack, Text, Textarea, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
+import { useCoarsePointer } from './useCoarsePointer.client';
 
 /** A person or thing that can be mentioned. */
 export interface GdsChatMention {
@@ -30,7 +31,7 @@ export interface GdsChatComposerProps {
   value: string;
   /** Called with the text on every edit. */
   onChange: (value: string) => void;
-  /** Called on Enter or the send button. */
+  /** Called on the send button, and on Enter where the pointer is fine. */
   onSend: (message: GdsChatComposerMessage) => void;
   /** Attached files. Attaching is offered when `onAttachmentsChange` is set. */
   attachments?: File[];
@@ -104,8 +105,9 @@ function AttachmentPreview({ file, removeLabel, onRemove, disabled }: { file: Fi
 
 /**
  * Message composer: a controlled field with `@` mention suggestions and image attachments by
- * button or paste. Enter sends, Shift+Enter breaks the line, and nothing sends while an input
- * method is composing. It needs no form element, keeps focus in the field after sending, and
+ * button or paste. With a mouse or trackpad Enter sends and Shift+Enter breaks the line; on a
+ * touch screen (coarse pointer) Return breaks the line and the send button sends. Nothing sends
+ * while an input method is composing. It needs no form element, keeps focus in the field after sending, and
  * stays in view when the on-screen keyboard opens.
  */
 export function GdsChatComposer({
@@ -130,11 +132,14 @@ export function GdsChatComposer({
   controlSize = 'lg',
 }: GdsChatComposerProps) {
   const { t } = useGdsTranslation();
+  const coarse = useCoarsePointer();
   const listId = useId();
   const countId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [listHeight, setListHeight] = useState<number>();
   const caretAfterInsert = useRef<number | null>(null);
   const [caret, setCaret] = useState(value.length);
   const [active, setActive] = useState(0);
@@ -182,6 +187,37 @@ export function GdsChatComposer({
     viewport.addEventListener('resize', reveal);
     return () => viewport.removeEventListener('resize', reveal);
   }, []);
+
+  // The list is as tall as the whole rows that fit beside the rest of the composer on screen.
+  const fitList = useCallback(() => {
+    const root = rootRef.current;
+    const list = listRef.current;
+    if (!root || !list) return;
+    const visible = window.visualViewport?.height ?? window.innerHeight;
+    const room = visible - (root.offsetHeight - list.offsetHeight);
+    let height = 0;
+    for (const row of Array.from(list.children) as HTMLElement[]) {
+      const rowHeight = row.getBoundingClientRect().height;
+      if (height > 0 && height + rowHeight > room) break;
+      height += rowHeight;
+    }
+    setListHeight(height || undefined);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (open) fitList();
+  });
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const target: EventTarget = window.visualViewport ?? window;
+    target.addEventListener('resize', fitList);
+    return () => target.removeEventListener('resize', fitList);
+  }, [open, fitList]);
+
+  useEffect(() => {
+    if (open) listRef.current?.children[current]?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, current, listHeight]);
 
   const canAttach = Boolean(onAttachmentsChange);
   const overLimit = maxLength !== undefined && value.length > maxLength;
@@ -254,7 +290,7 @@ export function GdsChatComposer({
         return;
       }
     }
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !coarse) {
       event.preventDefault();
       send();
     }
@@ -288,7 +324,7 @@ export function GdsChatComposer({
       ) : null}
       {open ? (
         <Paper withBorder p="card-padding-2xtight" radius="var(--gds-radius-surface)">
-          <Box id={listId} role="listbox" aria-label={t('gds.chatComposer.suggestions', 'Mention suggestions')} style={{ maxBlockSize: '12rem', overflowY: 'auto' }}>
+          <Box ref={listRef} id={listId} role="listbox" aria-label={t('gds.chatComposer.suggestions', 'Mention suggestions')} style={{ maxBlockSize: listHeight, overflowY: 'auto', overscrollBehavior: 'contain', scrollSnapType: 'y mandatory' }}>
             {suggestions.map((mention, index) => (
               <UnstyledButton
                 key={mention.id}
@@ -302,6 +338,7 @@ export function GdsChatComposer({
                 onMouseEnter={() => setActive(index)}
                 style={{
                   display: 'block',
+                  scrollSnapAlign: 'start',
                   inlineSize: '100%',
                   minBlockSize: 'var(--gds-control-height-lg)',
                   padding: 'var(--gds-space-list-item-padding) var(--gds-space-panel-padding-tight)',
@@ -354,7 +391,7 @@ export function GdsChatComposer({
           aria-controls={open ? listId : undefined}
           aria-activedescendant={open ? optionId(current) : undefined}
           aria-invalid={overLimit || undefined}
-          enterKeyHint="send"
+          enterKeyHint={coarse ? 'enter' : 'send'}
           maxLength={maxLength}
           disabled={disabled}
           autosize

@@ -42,3 +42,29 @@ describe('DiscoveryShell phone bottom bar rules in styles.css (#1182)', () => {
     expect(rule('.mantine-Group-root:has(.gds-navlink)')).toMatch(/flex: 1 0 auto;/);
   });
 });
+
+describe('long words in form fields', () => {
+  it('breaks field labels and lets fields shrink to their container', () => {
+    expect(stylesCss).toMatch(/\[data-gds-form-field-label\],\s*:where\(legend\) \{\s*overflow-wrap: break-word;\s*max-width: 100%;/);
+    expect(stylesCss).toMatch(/\[data-gds-form-field\],\s*:where\(fieldset\) \{\s*min-width: 0;/);
+  });
+
+  it('drops the automatic minimum width in accessibility mode without outranking any rule', () => {
+    expect(stylesCss).toMatch(/:where\(html\[data-gds-accessibility-mode='on'\] main \*\) \{\s*min-width: 0;/);
+  });
+});
+
+describe('bottom toasts and a phone bottom bar', () => {
+  it('lifts the toasts by the bar height while a bar is on screen', () => {
+    const lifted = /\[data-gds-toast-viewport\^='bottom'\] \{\s*margin-bottom: calc\(var\(--gds-layout-bottom-bar-height, 64px\)/g;
+    expect(stylesCss.match(lifted)).toHaveLength(2);
+    expect(stylesCss).toMatch(/html:has\(\[data-gds-bottom-bar\]\) \[data-gds-toast-viewport/);
+    expect(stylesCss).toMatch(/@media \(max-width: 47\.99em\) \{\s*html:has\(\[data-gds-tab-bar\]:not\(\[data-gds-viewport-frame\] \*\)\)/);
+  });
+});
+
+describe('current item in a horizontal navigation', () => {
+  it('is underlined', () => {
+    expect(stylesCss).toMatch(/\[data-gds-nav-orientation='horizontal'\] \.gds-navlink:where\(\[data-active\], \[aria-current='page'\]\) \{\s*box-shadow: inset 0 calc\(-1 \* var\(--gds-focus-ring-width\)\) 0 var\(--gds-nav-active-indicator\);/);
+  });
+});

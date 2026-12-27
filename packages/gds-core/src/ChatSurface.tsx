@@ -5,6 +5,7 @@ import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ActionIcon, Box, Group, Paper, Stack, Text, Textarea } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
+import { useCoarsePointer } from './useCoarsePointer.client';
 
 /**
  * `ChatThread` renders an auto-scrolling (pin-aware) message list as an ARIA
@@ -151,7 +152,10 @@ function dotStyle(index: number): React.CSSProperties {
   };
 }
 
-/** Auto-sizing message composer that sends on Enter and inserts a newline on Shift+Enter. */
+/**
+ * Auto-sizing message composer. With a mouse or trackpad Enter sends and Shift+Enter breaks the
+ * line; on a touch screen (coarse pointer) Return breaks the line and the send button sends.
+ */
 export function ChatInput({
   onSend,
   disabled = false,
@@ -168,6 +172,7 @@ export function ChatInput({
   const sendLabel = sendLabelProp ?? t('gds.chatSurface.sendLabel', "Send");
 
   const [value, setValue] = useState('');
+  const coarse = useCoarsePointer();
 
   const submit = () => {
     const trimmed = value.trim();
@@ -182,7 +187,7 @@ export function ChatInput({
         value={value}
         onChange={(event) => setValue(event.currentTarget.value)}
         onKeyDown={(event) => {
-          if (event.key === 'Enter' && !event.shiftKey) {
+          if (event.key === 'Enter' && !event.shiftKey && !coarse) {
             event.preventDefault();
             submit();
           }
@@ -193,6 +198,7 @@ export function ChatInput({
         minRows={1}
         maxRows={5}
         aria-label={placeholder}
+        enterKeyHint={coarse ? 'enter' : 'send'}
         style={{ flex: 1 }}
       />
       <ActionIcon size="lg" aria-label={sendLabel} disabled={disabled || !value.trim()} onClick={submit}>

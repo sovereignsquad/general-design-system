@@ -1402,7 +1402,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'public',
     section: 'Public Product Surfaces',
-    summary: 'Assistant chat surface: an auto-scrolling live-region thread, role-styled bubbles with embedded result cards, streaming indicator, and an Enter-to-send input.',
+    summary: 'Assistant chat surface: an auto-scrolling live-region thread, role-styled bubbles with embedded result cards, streaming indicator, and a message input.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'ChatThread, ChatMessage, ChatInput, StreamingIndicator',
   },
