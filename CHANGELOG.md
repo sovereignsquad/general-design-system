@@ -2,6 +2,12 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Neutral paint tokens
+
+- A theme can set the page, panel, control and input, ink, muted, placeholder, border, divider, soft, hover and disabled colours with `--gds-neutral-*` entries in `theme.other.gdsCssVariables`, per colour scheme (`-dark` suffix). `GdsProvider` maps them onto the Mantine variables; `Paper` and `Card` take the panel colour. Themes without these entries are unchanged. (#1230)
+
 ## 7.10.0 - 2026-12-26 — Browse canvas, viewport fill, chat pieces and release 4 components
 
 ### Browse canvas and viewport fill (#1198, #707)

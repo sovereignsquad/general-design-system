@@ -74,6 +74,26 @@ The channel that puts brand `--gds-*` role values on the page.
 - **Precedence.** Inline values win over the `:root` default layer in `styles.css`.
 - **Populated by.** Every `createBrandTheme(...)` overload, and so the `harbor` and `ochre` presets. `gdsTheme`, the other lanes and `createPublicBrandTheme(...)` set no entries. Any theme that carries the key gets the same treatment; the provider derives nothing from it.
 
+### Neutral paint tokens
+
+`theme.other.gdsCssVariables` entries named `--gds-neutral-*` replace Mantine's neutral variables, which the role tokens do not reach. A base name applies to the light scheme and its `-dark` twin to the dark scheme; an unset scheme keeps the Mantine default. The values are not contrast-checked: the consumer measures them.
+
+Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps.
+
+| Token | Paints |
+| --- | --- |
+| `--gds-neutral-page` | The page, header and bars (`--mantine-color-body`) |
+| `--gds-neutral-panel` | `Paper` and `Card` (a preset's surface takes precedence) |
+| `--gds-neutral-white` | `--mantine-color-white`: input backgrounds and labels on filled controls |
+| `--gds-neutral-control`, `--gds-neutral-control-hover` | Default buttons and their hover |
+| `--gds-neutral-ink` | Body, bright and default-control text |
+| `--gds-neutral-muted` | Dimmed text and grey icon buttons |
+| `--gds-neutral-placeholder` | Input placeholders |
+| `--gds-neutral-border` | Input and default-button borders |
+| `--gds-neutral-divider` | Grey dividers (`gray-3`) |
+| `--gds-neutral-soft`, `--gds-neutral-soft-hover` | Grey light-variant fills |
+| `--gds-neutral-disabled`, `--gds-neutral-disabled-text`, `--gds-neutral-disabled-border` | Disabled controls |
+
 ### `createBrandTheme` contrast scope
 
 `createBrandTheme` throws `GdsBrandThemeError` when a pair it checks falls below its minimum. The checked pairs are `assertContrast` in `packages/gds-theme/src/brand-tokens.ts`, plus one filled-button label check in each named overload. This list is written from that source, not generated from it; the source is authoritative.
