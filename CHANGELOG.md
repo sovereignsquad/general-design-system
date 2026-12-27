@@ -6,7 +6,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Neutral paint tokens
 
-- A theme can set the page, panel, control and input, ink, muted, placeholder, border, divider, soft, hover and disabled colours with `--gds-neutral-*` entries in `theme.other.gdsCssVariables`, per colour scheme (`-dark` suffix). `GdsProvider` maps them onto the Mantine variables; `Paper` and `Card` take the panel colour. Themes without these entries are unchanged. (#1230)
+- A theme can set the page, panel, control and input, ink, muted, placeholder, border, divider, soft, hover and disabled colours with `--gds-neutral-*` entries in `theme.other.gdsCssVariables`, per colour scheme (`-dark` suffix). `GdsProvider` maps them onto the Mantine variables; `Paper` and `Card` take the panel colour. Themes without these entries are unchanged. `GDS_NEUTRAL_TOKENS` lists the tokens and `GdsColorSystemReference` shows each one. (#1230)
+
+## 7.10.1 - 2026-12-27 — Pull to refresh takes no row on touch screens
+
+### Pull to refresh on touch screens (#1229)
+
+- `GdsPullToRefresh` no longer shows its refresh button as a row on touch-only pointers. The button stays available to screen readers and appears when focused from a keyboard.
 
 ## 7.10.0 - 2026-12-26 — Browse canvas, viewport fill, chat pieces and release 4 components
 

@@ -3241,3 +3241,16 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
     background: CanvasText;
   }
 }
+
+/* Where the pull gesture is the way to refresh, the control takes no room but stays reachable. */
+@media (hover: none) and (pointer: coarse) {
+  [data-gds-pull-control]:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

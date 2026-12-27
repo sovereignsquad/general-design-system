@@ -108,6 +108,7 @@ export interface GdsPullToRefreshProps {
 
 /**
  * Pull to refresh for touch screens, with a refresh button for keyboard, mouse and screen readers.
+ * On touch-only pointers the button is visually hidden until it is focused from a keyboard.
  *
  * A pull starts on the header, or on a list whose scroll containers are all at their top. It never
  * starts while a text field has focus, or on a form, field, dialog, menu, listbox, combobox,
@@ -276,6 +277,7 @@ export function GdsPullToRefresh({
           <ReloadRegistry.Provider value={register}>{header}</ReloadRegistry.Provider>
         </Box>
         <ActionIcon
+          data-gds-pull-control=""
           variant="subtle"
           size="var(--gds-control-height-md)"
           aria-label={controlLabel}
