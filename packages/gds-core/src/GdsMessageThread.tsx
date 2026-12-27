@@ -323,6 +323,8 @@ export function GdsMessageThread({
         ta={notice ? 'center' : undefined}
         c={notice ? 'dimmed' : undefined}
         style={{
+          // Contains the absolutely positioned sender label within the scrolling thread.
+          position: 'relative',
           minInlineSize: 0,
           maxInlineSize: message.system ? '100%' : BUBBLE_WIDTHS[bubbleWidth],
           overflowWrap: 'break-word',

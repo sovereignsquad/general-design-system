@@ -49,6 +49,16 @@
   --gds-safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --gds-safe-area-inset-left: env(safe-area-inset-left, 0px);
 }
+/* Bottom toasts sit above a phone bottom bar while one is on screen. */
+html:has([data-gds-bottom-bar]) [data-gds-toast-viewport^='bottom'] {
+  margin-bottom: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
+}
+/* BottomTabBar is shown below this width. One inside a viewport frame is not at the screen edge. */
+@media (max-width: 47.99em) {
+  html:has([data-gds-tab-bar]:not([data-gds-viewport-frame] *)) [data-gds-toast-viewport^='bottom'] {
+    margin-bottom: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
+  }
+}
 @supports (height: 100dvh) {
   :root {
     --gds-viewport-height: 100dvh;
@@ -1356,6 +1366,18 @@ html[data-gds-theme-preset] .mantine-Anchor-root:where(:not([data-gds-fixed-tone
   max-width: 100%;
 }
 
+/* A field label or legend longer than its line breaks inside the word, so it does not widen the
+   page. A fieldset is otherwise never narrower than its longest word. */
+[data-gds-form-field-label],
+:where(legend) {
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+[data-gds-form-field],
+:where(fieldset) {
+  min-width: 0;
+}
+
 /* A child of a stack or group is never wider than it: under `align-items: flex-start` a
    child sizes to its content, so one long token would otherwise set the container's width. */
 .mantine-Stack-root > *,
@@ -2469,6 +2491,11 @@ html[data-gds-accessibility-mode='on'] * {
   overflow-wrap: break-word !important;
   hyphens: auto;
 }
+/* A flex or grid item otherwise stays as wide as its longest word. Zero specificity: any rule
+   that sets a minimum width wins. */
+:where(html[data-gds-accessibility-mode='on'] main *) {
+  min-width: 0;
+}
 /* Capped at their container, a long address, URL or heading word has a line to break on. */
 html[data-gds-accessibility-mode='on'] :is(a, h1, h2, h3, h4, h5, h6) {
   max-width: 100% !important;
@@ -2479,6 +2506,7 @@ html[data-gds-accessibility-mode='on'] main p {
 }
 html[data-gds-accessibility-mode='on'] .mantine-Button-root {
   height: auto;
+  max-width: 100%;
   min-height: var(--button-height);
 }
 html[data-gds-accessibility-mode='on'] .mantine-Button-label {
@@ -2894,6 +2922,12 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   background-color: var(--gds-nav-active-bg);
   color: var(--gds-nav-active-fg);
   box-shadow: inset var(--gds-focus-ring-width) 0 0 var(--gds-nav-active-indicator);
+}
+/* In a top or bottom bar the current item is underlined. */
+@media (forced-colors: none) {
+  html [data-gds-nav-orientation='horizontal'] .gds-navlink:where([data-active], [aria-current='page']) {
+    box-shadow: inset 0 calc(-1 * var(--gds-focus-ring-width)) 0 var(--gds-nav-active-indicator);
+  }
 }
 .gds-navlink:where([data-active], [aria-current='page']) .gds-navlink-description {
   --description-color: var(--gds-nav-active-fg);

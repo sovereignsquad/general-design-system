@@ -228,3 +228,12 @@ describe('GdsMessageThread presentation (issue 1222)', () => {
     await expectNoAxeViolations(container);
   });
 });
+
+describe('GdsMessageThread bubble (issue 1234)', () => {
+  it('is positioned, so the hidden sender label stays inside the scrolling thread', () => {
+    const { container } = renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={messages} />);
+    container.querySelectorAll<HTMLElement>('[data-gds-message-bubble]').forEach((bubble) => {
+      expect(bubble.style.position).toBe('relative');
+    });
+  });
+});

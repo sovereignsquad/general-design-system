@@ -44,3 +44,13 @@ describe('GdsActionMenu (issue 1167)', () => {
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 });
+
+describe('GdsActionMenu height', () => {
+  it('scrolls when it is longer than the room beside the button', async () => {
+    renderWithGds(<GdsActionMenu label="Actions for Ana" actions={actions()} />);
+    await open();
+    const menu = screen.getByRole('menu', { hidden: true });
+    expect(menu.style.overflowY).toBe('auto');
+    await waitFor(() => expect(menu.style.maxHeight).toMatch(/^calc\(.+px - var\(--gds-space-xs\)\)$/));
+  });
+});

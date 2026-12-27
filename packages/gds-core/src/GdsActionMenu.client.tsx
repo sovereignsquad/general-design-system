@@ -36,19 +36,37 @@ const target = { minInlineSize: 'var(--gds-control-height-md)', minBlockSize: 'v
 
 /**
  * One button that opens a row's actions. Arrow keys, Home, End, Enter and Escape work, focus
- * returns to the button, and the menu flips and shifts to stay inside the viewport.
+ * returns to the button, and the menu flips and shifts to stay inside the viewport. A menu longer
+ * than the room on its side of the button scrolls.
  */
 export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange }: GdsActionMenuProps) {
   // Opening moves focus to the first action that can be chosen.
   const first = actions.find((action) => !action.disabled)?.id;
   return (
-    <Menu withinPortal position="bottom-end" shadow="md" returnFocus withInitialFocusPlaceholder={false} onChange={onOpenChange} disabled={disabled}>
+    <Menu
+      withinPortal
+      position="bottom-end"
+      shadow="md"
+      returnFocus
+      withInitialFocusPlaceholder={false}
+      onChange={onOpenChange}
+      disabled={disabled}
+      middlewares={{
+        flip: true,
+        shift: true,
+        size: {
+          apply: ({ availableHeight, elements }) => {
+            elements.floating.style.maxHeight = `calc(${Math.max(0, availableHeight)}px - var(--gds-space-xs))`;
+          },
+        },
+      }}
+    >
       <Menu.Target>
         <ActionIcon variant="subtle" aria-label={label} disabled={disabled} style={target} data-gds-action-menu="">
           {icon ?? <GdsIcons.More size="1.1rem" />}
         </ActionIcon>
       </Menu.Target>
-      <Menu.Dropdown style={{ maxInlineSize: 'calc(100vw - 2 * var(--gds-space-xs))' }}>
+      <Menu.Dropdown style={{ maxInlineSize: 'calc(100vw - 2 * var(--gds-space-xs))', overflowY: 'auto', overscrollBehavior: 'contain' }}>
         {actions.map((action) => (
           <Menu.Item
             key={action.id}

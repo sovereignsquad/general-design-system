@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
+import { mockPointer } from '../../../test-utils/pointer';
 import { GdsChatComposer, type GdsChatComposerProps } from './GdsChatComposer.client';
 
 const mentions = [{ id: '1', label: 'Ana' }, { id: '2', label: 'Anders' }];
@@ -127,5 +128,52 @@ describe('GdsChatComposer compact (issue 1222)', () => {
   it('keeps an empty alert region that the stylesheet takes out of the flow', () => {
     renderWithGds(<Harness />);
     expect(screen.getByRole('alert').matches('[data-gds-chat-composer-error]:empty')).toBe(true);
+  });
+});
+
+describe('GdsChatComposer on a touch screen', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('breaks the line on Return and sends with the button', async () => {
+    mockPointer('coarse');
+    const onSend = vi.fn();
+    renderWithGds(<Harness onSend={onSend} />);
+    await userEvent.type(field(), 'one{Enter}two');
+    expect(onSend).not.toHaveBeenCalled();
+    expect(field().getAttribute('enterkeyhint')).toBe('enter');
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(onSend).toHaveBeenCalledExactlyOnceWith({ text: 'one\ntwo', attachments: [] });
+  });
+});
+
+describe('GdsChatComposer suggestion list height', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const many = Array.from({ length: 8 }, (_, index) => ({ id: String(index), label: `Person ${index}` }));
+  // jsdom has no layout: each row is 50px and the rest of the composer is 80px.
+  const layout = (viewportHeight: number) => {
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(viewportHeight);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 50 } as DOMRect);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function offsetHeight(this: HTMLElement) {
+      return this.hasAttribute('data-gds-chat-composer') ? 80 : 0;
+    });
+  };
+
+  it.each([[800, '400px'], [260, '150px'], [90, '50px']])('holds whole rows in a %ipx viewport', async (viewportHeight, height) => {
+    layout(viewportHeight);
+    renderWithGds(<Harness mentions={many} />);
+    await userEvent.type(field(), '@');
+    expect(screen.getByRole('listbox').style.maxBlockSize).toBe(height);
+  });
+
+  it('scrolls the active suggestion into view', async () => {
+    const scrolled: Element[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) { scrolled.push(this); };
+    renderWithGds(<Harness mentions={many} />);
+    await userEvent.type(field(), '@');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(scrolled.at(-1)).toBe(screen.getAllByRole('option')[7]);
+    Element.prototype.scrollIntoView = original;
   });
 });

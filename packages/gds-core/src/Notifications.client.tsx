@@ -291,7 +291,8 @@ export interface GdsToastViewportProps {
 
 /**
  * Visible stack of the active notifications from {@link GdsNotificationProvider}, fixed to a
- * viewport corner above overlays (`gdsZIndexToken.max`) and clear of device safe areas. Items are
+ * viewport corner above overlays (`gdsZIndexToken.max`), clear of device safe areas, and at the
+ * bottom above a `BottomTabBar` or a `DiscoveryShell` phone bottom bar. Items are
  * not live regions: the provider already announces each notification once. Each toast offers its
  * actions, retry and dismiss. `GdsToastProvider` renders one unless `viewport={false}`.
  */
