@@ -702,8 +702,8 @@ export const GATE_MUTANTS = [
         claim: 'Detects an extension-point allowlist entry whose reviewBy date has passed',
         // Anchored on one whole entry of a token that nothing consumes; a consumed token's entry is never read.
         file: 'scripts/token-reachability.config.mjs',
-        find: "  '--gds-accent-bronze-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2027-08-01' },",
-        replace: "  '--gds-accent-bronze-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2020-01-01' },",
+        find: "  '--gds-accent-plum-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2027-08-01' },",
+        replace: "  '--gds-accent-plum-base': { reason: 'Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.', reviewBy: '2020-01-01' },",
         once: true,
       },
     ],
