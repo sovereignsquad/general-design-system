@@ -281,7 +281,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       styles: {
         root: {
           // A preset's opaque declared surface (#865); otherwise the body colour.
-          background: 'var(--gds-vibe-card, var(--mantine-color-body))',
+          background: 'var(--gds-vibe-card, var(--gds-panel-paint, var(--mantine-color-body)))',
         }
       }
     },

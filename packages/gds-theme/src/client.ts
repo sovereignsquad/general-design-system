@@ -81,3 +81,5 @@ export { getGdsWebAppManifest, gdsSafeAreaInset } from './pwa';
 export type { GdsWebAppManifest, GdsWebAppManifestOptions, GdsWebAppManifestIcon, GdsWebAppManifestDisplay } from './pwa';
 export { useGdsStandaloneDisplayMode } from './pwa.client';
 export type { GdsStandaloneDisplayModeState } from './pwa.client';
+export { GDS_NEUTRAL_TOKENS } from './neutral-tokens';
+export type { GdsNeutralToken } from './neutral-tokens';

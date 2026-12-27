@@ -1,7 +1,7 @@
 # Theme Governance
 
 Status: Active SSOT
-Version: 7.10.1
+Version: 7.11.0
 Last updated: 2026-11-13
 
 This document defines the approved adopter-facing theme lanes for products that need branding without creating a second design authority.
@@ -73,6 +73,32 @@ The channel that puts brand `--gds-*` role values on the page.
 - **Write targets.** `GdsProvider` writes every entry, base and `-dark` keys alike, as an inline custom property on the colour-scheme root (`colorSchemeRootElement()`, default `<html>`), and removes them when the theme changes or the provider unmounts. It also writes the entries to its wrapper element resolved for the computed scheme, so under the dark scheme each base name takes its `-dark` value there. Content rendered outside the wrapper, such as a Mantine portal attached to `body`, inherits the root values, where each base name holds the light value.
 - **Precedence.** Inline values win over the `:root` default layer in `styles.css`.
 - **Populated by.** Every `createBrandTheme(...)` overload, and so the `harbor` and `ochre` presets. `gdsTheme`, the other lanes and `createPublicBrandTheme(...)` set no entries. Any theme that carries the key gets the same treatment; the provider derives nothing from it.
+
+### Neutral paint tokens
+
+`theme.other.gdsCssVariables` entries named `--gds-neutral-*` replace Mantine's neutral variables, which the role tokens do not reach. A base name applies to the light scheme and its `-dark` twin to the dark scheme; an unset scheme keeps the Mantine default. The values are not contrast-checked: the consumer measures them.
+
+Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps.
+
+| Token | Use |
+| --- | --- |
+| `--gds-neutral-page` | Used for the page, header and bars (`--mantine-color-body`) |
+| `--gds-neutral-panel` | Used for `Paper` and `Card` (a preset's surface takes precedence) |
+| `--gds-neutral-white` | Used for input backgrounds and labels on filled controls (`--mantine-color-white`) |
+| `--gds-neutral-control` | Used for default buttons |
+| `--gds-neutral-control-hover` | Used for the hover of default buttons |
+| `--gds-neutral-ink` | Used for body, bright and default-control text |
+| `--gds-neutral-muted` | Used for dimmed text and grey icon buttons |
+| `--gds-neutral-placeholder` | Used for input placeholders |
+| `--gds-neutral-border` | Used for input and default-button borders |
+| `--gds-neutral-divider` | Used for grey dividers (`gray-3`) |
+| `--gds-neutral-soft` | Used for grey light-variant fills |
+| `--gds-neutral-soft-hover` | Used for the hover of grey light-variant fills |
+| `--gds-neutral-disabled` | Used for disabled control fills |
+| `--gds-neutral-disabled-text` | Used for disabled control labels |
+| `--gds-neutral-disabled-border` | Used for disabled control borders |
+
+The colour and theming page of the reference site shows each token's paint. Mantine 7 does not read the three disabled variables, so those tokens have no effect there.
 
 ### `createBrandTheme` contrast scope
 

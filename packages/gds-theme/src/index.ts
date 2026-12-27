@@ -129,3 +129,5 @@ export type { GdsStandaloneDisplayModeState } from './pwa.client';
 
 // ── Development diagnostics ──
 export { gdsDevWarnOnce, resetGdsDevWarnings } from './dev-warnings';
+export { GDS_NEUTRAL_TOKENS } from './neutral-tokens';
+export type { GdsNeutralToken } from './neutral-tokens';

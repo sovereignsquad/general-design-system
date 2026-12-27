@@ -10,6 +10,7 @@ import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
 import { GdsI18nContext } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
+import { GDS_NEUTRAL_TOKENS, resolveGdsNeutralVariables } from './neutral-tokens';
 import { GdsIconStyleContext, type GdsBadgeIconStyle } from './icon-style';
 import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } from './overlay-adapter';
 
@@ -49,7 +50,8 @@ export interface GdsProviderProps {
    * dark-scheme value uses the same name with a `-dark` suffix. Only string values whose key starts
    * with `--gds-` are applied. They are set inline on the colour-scheme root and, resolved for the
    * computed scheme, on the provider's wrapper element. `createBrandTheme` populates it; `gdsTheme`,
-   * the other lanes and `createPublicBrandTheme` do not.
+   * the other lanes and `createPublicBrandTheme` do not. The `--gds-neutral-*` entries also replace Mantine's neutral
+   * variables (page, panel, control, ink, border, placeholder, disabled), per scheme.
    *
    * See THEME_GOVERNANCE.md, "What `GdsProvider` does with `theme`" and
    * "`theme.other.gdsCssVariables`".
@@ -159,6 +161,10 @@ function resolveSchemeCssVariables(variables: Record<string, string>, colorSchem
       resolved[property.slice(0, -'-dark'.length)] = value;
     }
   });
+  // A neutral token without a dark value leaves the dark scheme at its default.
+  Object.keys(GDS_NEUTRAL_TOKENS).forEach((token) => {
+    if (!(`${token}-dark` in variables)) delete resolved[token];
+  });
   return resolved;
 }
 
@@ -176,9 +182,13 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
     const root = rootElement?.() ?? document.documentElement;
     const entries = Object.entries(resolvedVariables);
     entries.forEach(([property, value]) => root.style.setProperty(property, value));
+    // styles.css paints Paper from the panel token only under this attribute.
+    const paintsPanels = '--gds-neutral-panel' in resolvedVariables;
+    if (paintsPanels) root.setAttribute('data-gds-panel-paint', '');
 
     return () => {
       entries.forEach(([property]) => root.style.removeProperty(property));
+      if (paintsPanels) root.removeAttribute('data-gds-panel-paint');
     };
   }, [rootElement, resolvedVariables]);
 
@@ -279,6 +289,7 @@ export function GdsProvider({
     };
   }, [appliesLanguage, locale, dir]);
   const themeCssVariables = useMemo(() => getThemeOwnedCssVariables(theme), [theme]);
+  const neutralResolver = useMemo(() => resolveGdsNeutralVariables(themeCssVariables), [themeCssVariables]);
   const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => ({
     get: (fallback) => forceColorScheme ?? defaultColorScheme ?? fallback,
     set: (value) => {
@@ -312,6 +323,7 @@ export function GdsProvider({
         */}
         <GdsIconStyleContext.Provider value={{ badgeIconStyle: defaultBadgeIconStyle }}>
           <MantineProvider
+            cssVariablesResolver={neutralResolver}
             /* Light variant governed here, not on the theme object — a caller-supplied
                theme would otherwise drop it silently. */
             theme={withGdsGovernedVariants(theme)}

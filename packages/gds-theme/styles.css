@@ -532,6 +532,11 @@ html[data-mantine-color-scheme='dark'] {
   font-style: var(--gds-type-overline-style, normal);
 }
 
+/* Panel paint from the `--gds-neutral-panel` theme token; preset rules take precedence. */
+[data-gds-panel-paint] .gds-paper {
+  background-color: var(--gds-panel-paint, var(--mantine-color-body));
+}
+
 /* Surface treatment (#1079): stroke, card accents and disclosure framing from --gds-stroke-*, --gds-surface-* and --gds-disclosure-*. */
 .gds-card[data-with-border], .gds-paper[data-with-border] {
   border-width: var(--gds-stroke-width, 1px);

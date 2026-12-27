@@ -290,6 +290,26 @@ import { loadPatternUsage, patternUsageIds } from './generated-pattern-usage';
 const catalogEntryCount = patternRegistry.length;
 
 // The demo renders the latest real release from CHANGELOG.md, loaded like the Releases page.
+// A sample warm theme for the neutral paint swatches, mixed from the bronze accent.
+const warm = (percent: number) => `color-mix(in srgb, var(--gds-accent-bronze-base) ${percent}%, var(--mantine-color-white))`;
+const NEUTRAL_PAINT_SAMPLE = {
+  '--gds-neutral-page': warm(8),
+  '--gds-neutral-panel': warm(4),
+  '--gds-neutral-white': warm(4),
+  '--gds-neutral-control': warm(4),
+  '--gds-neutral-control-hover': warm(14),
+  '--gds-neutral-ink': 'var(--gds-accent-bronze-deepest)',
+  '--gds-neutral-muted': 'var(--gds-accent-bronze-deeper)',
+  '--gds-neutral-placeholder': 'var(--gds-accent-bronze-deep)',
+  '--gds-neutral-border': warm(70),
+  '--gds-neutral-divider': warm(22),
+  '--gds-neutral-soft': warm(14),
+  '--gds-neutral-soft-hover': warm(22),
+  '--gds-neutral-disabled': warm(16),
+  '--gds-neutral-disabled-text': warm(50),
+  '--gds-neutral-disabled-border': warm(24),
+};
+
 function ReleaseNotesDemo() {
   const [releases, setReleases] = useState<GdsRelease[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -4552,7 +4572,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'typography':
       return <GdsTypographySystemReference />;
     case 'color-theming':
-      return <GdsColorSystemReference />;
+      return <GdsColorSystemReference neutralSample={NEUTRAL_PAINT_SAMPLE} />;
     case 'accessibility-floor':
       return <GdsAccessibilitySystemReference />;
     case 'button-feedback':

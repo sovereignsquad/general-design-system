@@ -1,7 +1,7 @@
 # Guided Onboarding Tour
 
 Status: Active SSOT
-Version: 7.10.1
+Version: 7.11.0
 Last updated: 2026-08-08
 
 A governed, accessible **guided tour** (spotlight coach-marks): it dims the
