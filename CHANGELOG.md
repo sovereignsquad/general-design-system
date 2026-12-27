@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.12.0 - 2026-12-27 — Chat composer and phone layout fixes
 
 ### Chat and phone layout fixes
 
