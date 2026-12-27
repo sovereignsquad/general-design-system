@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "ec6a396f35fb2fe75f92db77caa4f6715f85a1f9",
+  "commit": "cc4e39cb91c89323de0e220f2933814cc275e99c",
   "counts": {
     "token-published": 579,
     "token-declared": 497,
@@ -13,7 +13,7 @@
     "motion-shipped": 93,
     "motion-keyframes": 48,
     "motion-reduced-guard": 3,
-    "interaction-state": 49,
+    "interaction-state": 50,
     "locale-pack-package": 12,
     "locale-pack-site": 11,
     "route": 28,
@@ -60607,7 +60607,16 @@
       }
     },
     {
-      "id": "locale-pack-package:ar#6049",
+      "id": "interaction-state:focus-visible#6049",
+      "kind": "interaction-state",
+      "name": "focus-visible",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3242
+      }
+    },
+    {
+      "id": "locale-pack-package:ar#6050",
       "kind": "locale-pack-package",
       "name": "ar",
       "source": {
@@ -60617,7 +60626,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:de#6050",
+      "id": "locale-pack-package:de#6051",
       "kind": "locale-pack-package",
       "name": "de",
       "source": {
@@ -60627,7 +60636,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:en#6051",
+      "id": "locale-pack-package:en#6052",
       "kind": "locale-pack-package",
       "name": "en",
       "source": {
@@ -60637,7 +60646,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:es#6052",
+      "id": "locale-pack-package:es#6053",
       "kind": "locale-pack-package",
       "name": "es",
       "source": {
@@ -60647,7 +60656,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:fr#6053",
+      "id": "locale-pack-package:fr#6054",
       "kind": "locale-pack-package",
       "name": "fr",
       "source": {
@@ -60657,7 +60666,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:he#6054",
+      "id": "locale-pack-package:he#6055",
       "kind": "locale-pack-package",
       "name": "he",
       "source": {
@@ -60667,7 +60676,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:hu#6055",
+      "id": "locale-pack-package:hu#6056",
       "kind": "locale-pack-package",
       "name": "hu",
       "source": {
@@ -60677,7 +60686,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:it#6056",
+      "id": "locale-pack-package:it#6057",
       "kind": "locale-pack-package",
       "name": "it",
       "source": {
@@ -60687,7 +60696,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:ja#6057",
+      "id": "locale-pack-package:ja#6058",
       "kind": "locale-pack-package",
       "name": "ja",
       "source": {
@@ -60697,7 +60706,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:ko#6058",
+      "id": "locale-pack-package:ko#6059",
       "kind": "locale-pack-package",
       "name": "ko",
       "source": {
@@ -60707,7 +60716,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:ru#6059",
+      "id": "locale-pack-package:ru#6060",
       "kind": "locale-pack-package",
       "name": "ru",
       "source": {
@@ -60717,7 +60726,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-package:zh#6060",
+      "id": "locale-pack-package:zh#6061",
       "kind": "locale-pack-package",
       "name": "zh",
       "source": {
@@ -60727,7 +60736,7 @@
       "keyCount": 583
     },
     {
-      "id": "locale-pack-site:ar#6061",
+      "id": "locale-pack-site:ar#6062",
       "kind": "locale-pack-site",
       "name": "ar",
       "source": {
@@ -60737,7 +60746,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:de#6062",
+      "id": "locale-pack-site:de#6063",
       "kind": "locale-pack-site",
       "name": "de",
       "source": {
@@ -60747,7 +60756,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:es#6063",
+      "id": "locale-pack-site:es#6064",
       "kind": "locale-pack-site",
       "name": "es",
       "source": {
@@ -60757,7 +60766,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:fr#6064",
+      "id": "locale-pack-site:fr#6065",
       "kind": "locale-pack-site",
       "name": "fr",
       "source": {
@@ -60767,7 +60776,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:he#6065",
+      "id": "locale-pack-site:he#6066",
       "kind": "locale-pack-site",
       "name": "he",
       "source": {
@@ -60777,7 +60786,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:hu#6066",
+      "id": "locale-pack-site:hu#6067",
       "kind": "locale-pack-site",
       "name": "hu",
       "source": {
@@ -60787,7 +60796,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:it#6067",
+      "id": "locale-pack-site:it#6068",
       "kind": "locale-pack-site",
       "name": "it",
       "source": {
@@ -60797,7 +60806,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ja#6068",
+      "id": "locale-pack-site:ja#6069",
       "kind": "locale-pack-site",
       "name": "ja",
       "source": {
@@ -60807,7 +60816,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ko#6069",
+      "id": "locale-pack-site:ko#6070",
       "kind": "locale-pack-site",
       "name": "ko",
       "source": {
@@ -60817,7 +60826,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ru#6070",
+      "id": "locale-pack-site:ru#6071",
       "kind": "locale-pack-site",
       "name": "ru",
       "source": {
@@ -60827,7 +60836,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:zh#6071",
+      "id": "locale-pack-site:zh#6072",
       "kind": "locale-pack-site",
       "name": "zh",
       "source": {
@@ -60837,7 +60846,7 @@
       "keyCount": 2664
     },
     {
-      "id": "route:/#6072",
+      "id": "route:/#6073",
       "kind": "route",
       "name": "/",
       "source": {
@@ -60846,7 +60855,7 @@
       }
     },
     {
-      "id": "route:/patterns#6073",
+      "id": "route:/patterns#6074",
       "kind": "route",
       "name": "/patterns",
       "source": {
@@ -60855,7 +60864,7 @@
       }
     },
     {
-      "id": "route:/foundations#6074",
+      "id": "route:/foundations#6075",
       "kind": "route",
       "name": "/foundations",
       "source": {
@@ -60864,7 +60873,7 @@
       }
     },
     {
-      "id": "route:/patterns/public#6075",
+      "id": "route:/patterns/public#6076",
       "kind": "route",
       "name": "/patterns/public",
       "source": {
@@ -60873,7 +60882,7 @@
       }
     },
     {
-      "id": "route:/patterns/operations#6076",
+      "id": "route:/patterns/operations#6077",
       "kind": "route",
       "name": "/patterns/operations",
       "source": {
@@ -60882,7 +60891,7 @@
       }
     },
     {
-      "id": "route:/patterns/data#6077",
+      "id": "route:/patterns/data#6078",
       "kind": "route",
       "name": "/patterns/data",
       "source": {
@@ -60891,7 +60900,7 @@
       }
     },
     {
-      "id": "route:/patterns/access#6078",
+      "id": "route:/patterns/access#6079",
       "kind": "route",
       "name": "/patterns/access",
       "source": {
@@ -60900,7 +60909,7 @@
       }
     },
     {
-      "id": "route:/patterns/feedback#6079",
+      "id": "route:/patterns/feedback#6080",
       "kind": "route",
       "name": "/patterns/feedback",
       "source": {
@@ -60909,7 +60918,7 @@
       }
     },
     {
-      "id": "route:/components#6080",
+      "id": "route:/components#6081",
       "kind": "route",
       "name": "/components",
       "source": {
@@ -60918,7 +60927,7 @@
       }
     },
     {
-      "id": "route:/systems#6081",
+      "id": "route:/systems#6082",
       "kind": "route",
       "name": "/systems",
       "source": {
@@ -60927,7 +60936,7 @@
       }
     },
     {
-      "id": "route:/coverage#6082",
+      "id": "route:/coverage#6083",
       "kind": "route",
       "name": "/coverage",
       "source": {
@@ -60936,7 +60945,7 @@
       }
     },
     {
-      "id": "route:/api#6083",
+      "id": "route:/api#6084",
       "kind": "route",
       "name": "/api",
       "source": {
@@ -60945,7 +60954,7 @@
       }
     },
     {
-      "id": "route:/maturity#6084",
+      "id": "route:/maturity#6085",
       "kind": "route",
       "name": "/maturity",
       "source": {
@@ -60954,7 +60963,7 @@
       }
     },
     {
-      "id": "route:/use-cases#6085",
+      "id": "route:/use-cases#6086",
       "kind": "route",
       "name": "/use-cases",
       "source": {
@@ -60963,7 +60972,7 @@
       }
     },
     {
-      "id": "route:/install#6086",
+      "id": "route:/install#6087",
       "kind": "route",
       "name": "/install",
       "source": {
@@ -60972,7 +60981,7 @@
       }
     },
     {
-      "id": "route:/governance#6087",
+      "id": "route:/governance#6088",
       "kind": "route",
       "name": "/governance",
       "source": {
@@ -60981,7 +60990,7 @@
       }
     },
     {
-      "id": "route:/themes#6088",
+      "id": "route:/themes#6089",
       "kind": "route",
       "name": "/themes",
       "source": {
@@ -60990,7 +60999,7 @@
       }
     },
     {
-      "id": "route:/live-proofs#6089",
+      "id": "route:/live-proofs#6090",
       "kind": "route",
       "name": "/live-proofs",
       "source": {
@@ -60999,7 +61008,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/surfaces#6090",
+      "id": "route:/live-proofs/surfaces#6091",
       "kind": "route",
       "name": "/live-proofs/surfaces",
       "source": {
@@ -61008,7 +61017,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/layouts#6091",
+      "id": "route:/live-proofs/layouts#6092",
       "kind": "route",
       "name": "/live-proofs/layouts",
       "source": {
@@ -61017,7 +61026,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/semantics#6092",
+      "id": "route:/live-proofs/semantics#6093",
       "kind": "route",
       "name": "/live-proofs/semantics",
       "source": {
@@ -61026,7 +61035,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/food#6093",
+      "id": "route:/live-proofs/food#6094",
       "kind": "route",
       "name": "/live-proofs/food",
       "source": {
@@ -61035,7 +61044,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/playback#6094",
+      "id": "route:/live-proofs/playback#6095",
       "kind": "route",
       "name": "/live-proofs/playback",
       "source": {
@@ -61044,7 +61053,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/analytics#6095",
+      "id": "route:/live-proofs/analytics#6096",
       "kind": "route",
       "name": "/live-proofs/analytics",
       "source": {
@@ -61053,7 +61062,7 @@
       }
     },
     {
-      "id": "route:/request-feature#6096",
+      "id": "route:/request-feature#6097",
       "kind": "route",
       "name": "/request-feature",
       "source": {
@@ -61062,7 +61071,7 @@
       }
     },
     {
-      "id": "route:/ai#6097",
+      "id": "route:/ai#6098",
       "kind": "route",
       "name": "/ai",
       "source": {
@@ -61071,7 +61080,7 @@
       }
     },
     {
-      "id": "route:/releases#6098",
+      "id": "route:/releases#6099",
       "kind": "route",
       "name": "/releases",
       "source": {
@@ -61080,7 +61089,7 @@
       }
     },
     {
-      "id": "route:/style-profiles#6099",
+      "id": "route:/style-profiles#6100",
       "kind": "route",
       "name": "/style-profiles",
       "source": {
@@ -61089,7 +61098,7 @@
       }
     },
     {
-      "id": "pattern:stable-shell#6100",
+      "id": "pattern:stable-shell#6101",
       "kind": "pattern",
       "name": "stable-shell",
       "source": {
@@ -61098,7 +61107,7 @@
       }
     },
     {
-      "id": "pattern:primary-navigation#6101",
+      "id": "pattern:primary-navigation#6102",
       "kind": "pattern",
       "name": "primary-navigation",
       "source": {
@@ -61107,7 +61116,7 @@
       }
     },
     {
-      "id": "pattern:mobile-navigation#6102",
+      "id": "pattern:mobile-navigation#6103",
       "kind": "pattern",
       "name": "mobile-navigation",
       "source": {
@@ -61116,7 +61125,7 @@
       }
     },
     {
-      "id": "pattern:page-headers#6103",
+      "id": "pattern:page-headers#6104",
       "kind": "pattern",
       "name": "page-headers",
       "source": {
@@ -61125,7 +61134,7 @@
       }
     },
     {
-      "id": "pattern:theme-toggle#6104",
+      "id": "pattern:theme-toggle#6105",
       "kind": "pattern",
       "name": "theme-toggle",
       "source": {
@@ -61134,7 +61143,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-mode#6105",
+      "id": "pattern:accessibility-mode#6106",
       "kind": "pattern",
       "name": "accessibility-mode",
       "source": {
@@ -61143,7 +61152,7 @@
       }
     },
     {
-      "id": "pattern:form-field#6106",
+      "id": "pattern:form-field#6107",
       "kind": "pattern",
       "name": "form-field",
       "source": {
@@ -61152,7 +61161,7 @@
       }
     },
     {
-      "id": "pattern:game-board-tile#6107",
+      "id": "pattern:game-board-tile#6108",
       "kind": "pattern",
       "name": "game-board-tile",
       "source": {
@@ -61161,7 +61170,7 @@
       }
     },
     {
-      "id": "pattern:shell-contracts#6108",
+      "id": "pattern:shell-contracts#6109",
       "kind": "pattern",
       "name": "shell-contracts",
       "source": {
@@ -61170,7 +61179,7 @@
       }
     },
     {
-      "id": "pattern:discovery-shell#6109",
+      "id": "pattern:discovery-shell#6110",
       "kind": "pattern",
       "name": "discovery-shell",
       "source": {
@@ -61179,7 +61188,7 @@
       }
     },
     {
-      "id": "pattern:sidebar-navigation#6110",
+      "id": "pattern:sidebar-navigation#6111",
       "kind": "pattern",
       "name": "sidebar-navigation",
       "source": {
@@ -61188,7 +61197,7 @@
       }
     },
     {
-      "id": "pattern:dashboards#6111",
+      "id": "pattern:dashboards#6112",
       "kind": "pattern",
       "name": "dashboards",
       "source": {
@@ -61197,7 +61206,7 @@
       }
     },
     {
-      "id": "pattern:forms#6112",
+      "id": "pattern:forms#6113",
       "kind": "pattern",
       "name": "forms",
       "source": {
@@ -61206,7 +61215,7 @@
       }
     },
     {
-      "id": "pattern:admin-editor-flows#6113",
+      "id": "pattern:admin-editor-flows#6114",
       "kind": "pattern",
       "name": "admin-editor-flows",
       "source": {
@@ -61215,7 +61224,7 @@
       }
     },
     {
-      "id": "pattern:search-filters-lists#6114",
+      "id": "pattern:search-filters-lists#6115",
       "kind": "pattern",
       "name": "search-filters-lists",
       "source": {
@@ -61224,7 +61233,7 @@
       }
     },
     {
-      "id": "pattern:destructive-actions#6115",
+      "id": "pattern:destructive-actions#6116",
       "kind": "pattern",
       "name": "destructive-actions",
       "source": {
@@ -61233,7 +61242,7 @@
       }
     },
     {
-      "id": "pattern:pattern-service-reuse#6116",
+      "id": "pattern:pattern-service-reuse#6117",
       "kind": "pattern",
       "name": "pattern-service-reuse",
       "source": {
@@ -61242,7 +61251,7 @@
       }
     },
     {
-      "id": "pattern:maturity-capabilities#6117",
+      "id": "pattern:maturity-capabilities#6118",
       "kind": "pattern",
       "name": "maturity-capabilities",
       "source": {
@@ -61251,7 +61260,7 @@
       }
     },
     {
-      "id": "pattern:semantic-actions#6118",
+      "id": "pattern:semantic-actions#6119",
       "kind": "pattern",
       "name": "semantic-actions",
       "source": {
@@ -61260,7 +61269,7 @@
       }
     },
     {
-      "id": "pattern:detail-surfaces#6119",
+      "id": "pattern:detail-surfaces#6120",
       "kind": "pattern",
       "name": "detail-surfaces",
       "source": {
@@ -61269,7 +61278,7 @@
       }
     },
     {
-      "id": "pattern:embed-surfaces#6120",
+      "id": "pattern:embed-surfaces#6121",
       "kind": "pattern",
       "name": "embed-surfaces",
       "source": {
@@ -61278,7 +61287,7 @@
       }
     },
     {
-      "id": "pattern:buttons#6121",
+      "id": "pattern:buttons#6122",
       "kind": "pattern",
       "name": "buttons",
       "source": {
@@ -61287,7 +61296,7 @@
       }
     },
     {
-      "id": "pattern:choice-chips#6122",
+      "id": "pattern:choice-chips#6123",
       "kind": "pattern",
       "name": "choice-chips",
       "source": {
@@ -61296,7 +61305,7 @@
       }
     },
     {
-      "id": "pattern:icon-buttons#6123",
+      "id": "pattern:icon-buttons#6124",
       "kind": "pattern",
       "name": "icon-buttons",
       "source": {
@@ -61305,7 +61314,7 @@
       }
     },
     {
-      "id": "pattern:inputs#6124",
+      "id": "pattern:inputs#6125",
       "kind": "pattern",
       "name": "inputs",
       "source": {
@@ -61314,7 +61323,7 @@
       }
     },
     {
-      "id": "pattern:selects-combobox#6125",
+      "id": "pattern:selects-combobox#6126",
       "kind": "pattern",
       "name": "selects-combobox",
       "source": {
@@ -61323,7 +61332,7 @@
       }
     },
     {
-      "id": "pattern:checkboxes-radios#6126",
+      "id": "pattern:checkboxes-radios#6127",
       "kind": "pattern",
       "name": "checkboxes-radios",
       "source": {
@@ -61332,7 +61341,7 @@
       }
     },
     {
-      "id": "pattern:product-cards#6127",
+      "id": "pattern:product-cards#6128",
       "kind": "pattern",
       "name": "product-cards",
       "source": {
@@ -61341,7 +61350,7 @@
       }
     },
     {
-      "id": "pattern:public-product-cards#6128",
+      "id": "pattern:public-product-cards#6129",
       "kind": "pattern",
       "name": "public-product-cards",
       "source": {
@@ -61350,7 +61359,7 @@
       }
     },
     {
-      "id": "pattern:media-card#6129",
+      "id": "pattern:media-card#6130",
       "kind": "pattern",
       "name": "media-card",
       "source": {
@@ -61359,7 +61368,7 @@
       }
     },
     {
-      "id": "pattern:accent-panels#6130",
+      "id": "pattern:accent-panels#6131",
       "kind": "pattern",
       "name": "accent-panels",
       "source": {
@@ -61368,7 +61377,7 @@
       }
     },
     {
-      "id": "pattern:metric-cards#6131",
+      "id": "pattern:metric-cards#6132",
       "kind": "pattern",
       "name": "metric-cards",
       "source": {
@@ -61377,7 +61386,7 @@
       }
     },
     {
-      "id": "pattern:data-toolbars#6132",
+      "id": "pattern:data-toolbars#6133",
       "kind": "pattern",
       "name": "data-toolbars",
       "source": {
@@ -61386,7 +61395,7 @@
       }
     },
     {
-      "id": "pattern:state-blocks#6133",
+      "id": "pattern:state-blocks#6134",
       "kind": "pattern",
       "name": "state-blocks",
       "source": {
@@ -61395,7 +61404,7 @@
       }
     },
     {
-      "id": "pattern:surface-presentation#6134",
+      "id": "pattern:surface-presentation#6135",
       "kind": "pattern",
       "name": "surface-presentation",
       "source": {
@@ -61404,7 +61413,7 @@
       }
     },
     {
-      "id": "pattern:action-bar#6135",
+      "id": "pattern:action-bar#6136",
       "kind": "pattern",
       "name": "action-bar",
       "source": {
@@ -61413,7 +61422,7 @@
       }
     },
     {
-      "id": "pattern:listing-card#6136",
+      "id": "pattern:listing-card#6137",
       "kind": "pattern",
       "name": "listing-card",
       "source": {
@@ -61422,7 +61431,7 @@
       }
     },
     {
-      "id": "pattern:share-button-group#6137",
+      "id": "pattern:share-button-group#6138",
       "kind": "pattern",
       "name": "share-button-group",
       "source": {
@@ -61431,7 +61440,7 @@
       }
     },
     {
-      "id": "pattern:public-food-card#6138",
+      "id": "pattern:public-food-card#6139",
       "kind": "pattern",
       "name": "public-food-card",
       "source": {
@@ -61440,7 +61449,7 @@
       }
     },
     {
-      "id": "pattern:food-menu-section#6139",
+      "id": "pattern:food-menu-section#6140",
       "kind": "pattern",
       "name": "food-menu-section",
       "source": {
@@ -61449,7 +61458,7 @@
       }
     },
     {
-      "id": "pattern:map-panel#6140",
+      "id": "pattern:map-panel#6141",
       "kind": "pattern",
       "name": "map-panel",
       "source": {
@@ -61458,7 +61467,7 @@
       }
     },
     {
-      "id": "pattern:detail-profile-shell#6141",
+      "id": "pattern:detail-profile-shell#6142",
       "kind": "pattern",
       "name": "detail-profile-shell",
       "source": {
@@ -61467,7 +61476,7 @@
       }
     },
     {
-      "id": "pattern:detail-facts-provider-cta#6142",
+      "id": "pattern:detail-facts-provider-cta#6143",
       "kind": "pattern",
       "name": "detail-facts-provider-cta",
       "source": {
@@ -61476,7 +61485,7 @@
       }
     },
     {
-      "id": "pattern:trust-layer#6143",
+      "id": "pattern:trust-layer#6144",
       "kind": "pattern",
       "name": "trust-layer",
       "source": {
@@ -61485,7 +61494,7 @@
       }
     },
     {
-      "id": "pattern:public-flow-shell#6144",
+      "id": "pattern:public-flow-shell#6145",
       "kind": "pattern",
       "name": "public-flow-shell",
       "source": {
@@ -61494,7 +61503,7 @@
       }
     },
     {
-      "id": "pattern:playback-surface#6145",
+      "id": "pattern:playback-surface#6146",
       "kind": "pattern",
       "name": "playback-surface",
       "source": {
@@ -61503,7 +61512,7 @@
       }
     },
     {
-      "id": "pattern:public-shells#6146",
+      "id": "pattern:public-shells#6147",
       "kind": "pattern",
       "name": "public-shells",
       "source": {
@@ -61512,7 +61521,7 @@
       }
     },
     {
-      "id": "pattern:public-nav#6147",
+      "id": "pattern:public-nav#6148",
       "kind": "pattern",
       "name": "public-nav",
       "source": {
@@ -61521,7 +61530,7 @@
       }
     },
     {
-      "id": "pattern:auth-shells#6148",
+      "id": "pattern:auth-shells#6149",
       "kind": "pattern",
       "name": "auth-shells",
       "source": {
@@ -61530,7 +61539,7 @@
       }
     },
     {
-      "id": "pattern:social-auth-buttons#6149",
+      "id": "pattern:social-auth-buttons#6150",
       "kind": "pattern",
       "name": "social-auth-buttons",
       "source": {
@@ -61539,7 +61548,7 @@
       }
     },
     {
-      "id": "pattern:provider-identity-buttons#6150",
+      "id": "pattern:provider-identity-buttons#6151",
       "kind": "pattern",
       "name": "provider-identity-buttons",
       "source": {
@@ -61548,7 +61557,7 @@
       }
     },
     {
-      "id": "pattern:article-shells#6151",
+      "id": "pattern:article-shells#6152",
       "kind": "pattern",
       "name": "article-shells",
       "source": {
@@ -61557,7 +61566,7 @@
       }
     },
     {
-      "id": "pattern:docs-page-shell#6152",
+      "id": "pattern:docs-page-shell#6153",
       "kind": "pattern",
       "name": "docs-page-shell",
       "source": {
@@ -61566,7 +61575,7 @@
       }
     },
     {
-      "id": "pattern:docs-shell#6153",
+      "id": "pattern:docs-shell#6154",
       "kind": "pattern",
       "name": "docs-shell",
       "source": {
@@ -61575,7 +61584,7 @@
       }
     },
     {
-      "id": "pattern:page-templates#6154",
+      "id": "pattern:page-templates#6155",
       "kind": "pattern",
       "name": "page-templates",
       "source": {
@@ -61584,7 +61593,7 @@
       }
     },
     {
-      "id": "pattern:usage-guidance#6155",
+      "id": "pattern:usage-guidance#6156",
       "kind": "pattern",
       "name": "usage-guidance",
       "source": {
@@ -61593,7 +61602,7 @@
       }
     },
     {
-      "id": "pattern:site-search#6156",
+      "id": "pattern:site-search#6157",
       "kind": "pattern",
       "name": "site-search",
       "source": {
@@ -61602,7 +61611,7 @@
       }
     },
     {
-      "id": "pattern:reference-section#6157",
+      "id": "pattern:reference-section#6158",
       "kind": "pattern",
       "name": "reference-section",
       "source": {
@@ -61611,7 +61620,7 @@
       }
     },
     {
-      "id": "pattern:reference-link-grid#6158",
+      "id": "pattern:reference-link-grid#6159",
       "kind": "pattern",
       "name": "reference-link-grid",
       "source": {
@@ -61620,7 +61629,7 @@
       }
     },
     {
-      "id": "pattern:reference-locale-notice#6159",
+      "id": "pattern:reference-locale-notice#6160",
       "kind": "pattern",
       "name": "reference-locale-notice",
       "source": {
@@ -61629,7 +61638,7 @@
       }
     },
     {
-      "id": "pattern:reference-theme-explorer#6160",
+      "id": "pattern:reference-theme-explorer#6161",
       "kind": "pattern",
       "name": "reference-theme-explorer",
       "source": {
@@ -61638,7 +61647,7 @@
       }
     },
     {
-      "id": "pattern:pin-system#6161",
+      "id": "pattern:pin-system#6162",
       "kind": "pattern",
       "name": "pin-system",
       "source": {
@@ -61647,7 +61656,7 @@
       }
     },
     {
-      "id": "pattern:gds-map#6162",
+      "id": "pattern:gds-map#6163",
       "kind": "pattern",
       "name": "gds-map",
       "source": {
@@ -61656,7 +61665,7 @@
       }
     },
     {
-      "id": "pattern:accent-contrast-matrix#6163",
+      "id": "pattern:accent-contrast-matrix#6164",
       "kind": "pattern",
       "name": "accent-contrast-matrix",
       "source": {
@@ -61665,7 +61674,7 @@
       }
     },
     {
-      "id": "pattern:design-rule-profile-panel#6164",
+      "id": "pattern:design-rule-profile-panel#6165",
       "kind": "pattern",
       "name": "design-rule-profile-panel",
       "source": {
@@ -61674,7 +61683,7 @@
       }
     },
     {
-      "id": "pattern:reference-site-shell#6165",
+      "id": "pattern:reference-site-shell#6166",
       "kind": "pattern",
       "name": "reference-site-shell",
       "source": {
@@ -61683,7 +61692,7 @@
       }
     },
     {
-      "id": "pattern:editorial-hero#6166",
+      "id": "pattern:editorial-hero#6167",
       "kind": "pattern",
       "name": "editorial-hero",
       "source": {
@@ -61692,7 +61701,7 @@
       }
     },
     {
-      "id": "pattern:feature-band#6167",
+      "id": "pattern:feature-band#6168",
       "kind": "pattern",
       "name": "feature-band",
       "source": {
@@ -61701,7 +61710,7 @@
       }
     },
     {
-      "id": "pattern:browse-surface#6168",
+      "id": "pattern:browse-surface#6169",
       "kind": "pattern",
       "name": "browse-surface",
       "source": {
@@ -61710,7 +61719,7 @@
       }
     },
     {
-      "id": "pattern:editorial-cards#6169",
+      "id": "pattern:editorial-cards#6170",
       "kind": "pattern",
       "name": "editorial-cards",
       "source": {
@@ -61719,7 +61728,7 @@
       }
     },
     {
-      "id": "pattern:generated-imagery#6170",
+      "id": "pattern:generated-imagery#6171",
       "kind": "pattern",
       "name": "generated-imagery",
       "source": {
@@ -61728,7 +61737,7 @@
       }
     },
     {
-      "id": "pattern:logo-lockup#6171",
+      "id": "pattern:logo-lockup#6172",
       "kind": "pattern",
       "name": "logo-lockup",
       "source": {
@@ -61737,7 +61746,7 @@
       }
     },
     {
-      "id": "pattern:consumer-sections#6172",
+      "id": "pattern:consumer-sections#6173",
       "kind": "pattern",
       "name": "consumer-sections",
       "source": {
@@ -61746,7 +61755,7 @@
       }
     },
     {
-      "id": "pattern:consumer-dashboard-grid#6173",
+      "id": "pattern:consumer-dashboard-grid#6174",
       "kind": "pattern",
       "name": "consumer-dashboard-grid",
       "source": {
@@ -61755,7 +61764,7 @@
       }
     },
     {
-      "id": "pattern:media-fields#6174",
+      "id": "pattern:media-fields#6175",
       "kind": "pattern",
       "name": "media-fields",
       "source": {
@@ -61764,7 +61773,7 @@
       }
     },
     {
-      "id": "pattern:content-operations-editor#6175",
+      "id": "pattern:content-operations-editor#6176",
       "kind": "pattern",
       "name": "content-operations-editor",
       "source": {
@@ -61773,7 +61782,7 @@
       }
     },
     {
-      "id": "pattern:admin-app-shell#6176",
+      "id": "pattern:admin-app-shell#6177",
       "kind": "pattern",
       "name": "admin-app-shell",
       "source": {
@@ -61782,7 +61791,7 @@
       }
     },
     {
-      "id": "pattern:editor-scaffold#6177",
+      "id": "pattern:editor-scaffold#6178",
       "kind": "pattern",
       "name": "editor-scaffold",
       "source": {
@@ -61791,7 +61800,7 @@
       }
     },
     {
-      "id": "pattern:kanban-board#6178",
+      "id": "pattern:kanban-board#6179",
       "kind": "pattern",
       "name": "kanban-board",
       "source": {
@@ -61800,7 +61809,7 @@
       }
     },
     {
-      "id": "pattern:form-section#6179",
+      "id": "pattern:form-section#6180",
       "kind": "pattern",
       "name": "form-section",
       "source": {
@@ -61809,7 +61818,7 @@
       }
     },
     {
-      "id": "pattern:workspace-header#6180",
+      "id": "pattern:workspace-header#6181",
       "kind": "pattern",
       "name": "workspace-header",
       "source": {
@@ -61818,7 +61827,7 @@
       }
     },
     {
-      "id": "pattern:section-panels#6181",
+      "id": "pattern:section-panels#6182",
       "kind": "pattern",
       "name": "section-panels",
       "source": {
@@ -61827,7 +61836,7 @@
       }
     },
     {
-      "id": "pattern:public-brand-footer#6182",
+      "id": "pattern:public-brand-footer#6183",
       "kind": "pattern",
       "name": "public-brand-footer",
       "source": {
@@ -61836,7 +61845,7 @@
       }
     },
     {
-      "id": "pattern:public-site-footer#6183",
+      "id": "pattern:public-site-footer#6184",
       "kind": "pattern",
       "name": "public-site-footer",
       "source": {
@@ -61845,7 +61854,7 @@
       }
     },
     {
-      "id": "pattern:filter-drawer#6184",
+      "id": "pattern:filter-drawer#6185",
       "kind": "pattern",
       "name": "filter-drawer",
       "source": {
@@ -61854,7 +61863,7 @@
       }
     },
     {
-      "id": "pattern:docs-code-blocks#6185",
+      "id": "pattern:docs-code-blocks#6186",
       "kind": "pattern",
       "name": "docs-code-blocks",
       "source": {
@@ -61863,7 +61872,7 @@
       }
     },
     {
-      "id": "pattern:release-notes#6186",
+      "id": "pattern:release-notes#6187",
       "kind": "pattern",
       "name": "release-notes",
       "source": {
@@ -61872,7 +61881,7 @@
       }
     },
     {
-      "id": "pattern:cta-button-groups#6187",
+      "id": "pattern:cta-button-groups#6188",
       "kind": "pattern",
       "name": "cta-button-groups",
       "source": {
@@ -61881,7 +61890,7 @@
       }
     },
     {
-      "id": "pattern:upload-surfaces#6188",
+      "id": "pattern:upload-surfaces#6189",
       "kind": "pattern",
       "name": "upload-surfaces",
       "source": {
@@ -61890,7 +61899,7 @@
       }
     },
     {
-      "id": "pattern:access-summaries#6189",
+      "id": "pattern:access-summaries#6190",
       "kind": "pattern",
       "name": "access-summaries",
       "source": {
@@ -61899,7 +61908,7 @@
       }
     },
     {
-      "id": "pattern:access-recovery-panels#6190",
+      "id": "pattern:access-recovery-panels#6191",
       "kind": "pattern",
       "name": "access-recovery-panels",
       "source": {
@@ -61908,7 +61917,7 @@
       }
     },
     {
-      "id": "pattern:access-gates#6191",
+      "id": "pattern:access-gates#6192",
       "kind": "pattern",
       "name": "access-gates",
       "source": {
@@ -61917,7 +61926,7 @@
       }
     },
     {
-      "id": "pattern:placeholder-panels#6192",
+      "id": "pattern:placeholder-panels#6193",
       "kind": "pattern",
       "name": "placeholder-panels",
       "source": {
@@ -61926,7 +61935,7 @@
       }
     },
     {
-      "id": "pattern:simple-data-tables#6193",
+      "id": "pattern:simple-data-tables#6194",
       "kind": "pattern",
       "name": "simple-data-tables",
       "source": {
@@ -61935,7 +61944,7 @@
       }
     },
     {
-      "id": "pattern:admin-data-table#6194",
+      "id": "pattern:admin-data-table#6195",
       "kind": "pattern",
       "name": "admin-data-table",
       "source": {
@@ -61944,7 +61953,7 @@
       }
     },
     {
-      "id": "pattern:responsive-data-view#6195",
+      "id": "pattern:responsive-data-view#6196",
       "kind": "pattern",
       "name": "responsive-data-view",
       "source": {
@@ -61953,7 +61962,7 @@
       }
     },
     {
-      "id": "pattern:stats-strip#6196",
+      "id": "pattern:stats-strip#6197",
       "kind": "pattern",
       "name": "stats-strip",
       "source": {
@@ -61962,7 +61971,7 @@
       }
     },
     {
-      "id": "pattern:info-card#6197",
+      "id": "pattern:info-card#6198",
       "kind": "pattern",
       "name": "info-card",
       "source": {
@@ -61971,7 +61980,7 @@
       }
     },
     {
-      "id": "pattern:semantic-nav-link#6198",
+      "id": "pattern:semantic-nav-link#6199",
       "kind": "pattern",
       "name": "semantic-nav-link",
       "source": {
@@ -61980,7 +61989,7 @@
       }
     },
     {
-      "id": "pattern:empty-state#6199",
+      "id": "pattern:empty-state#6200",
       "kind": "pattern",
       "name": "empty-state",
       "source": {
@@ -61989,7 +61998,7 @@
       }
     },
     {
-      "id": "pattern:stats-sections#6200",
+      "id": "pattern:stats-sections#6201",
       "kind": "pattern",
       "name": "stats-sections",
       "source": {
@@ -61998,7 +62007,7 @@
       }
     },
     {
-      "id": "pattern:tree-view#6201",
+      "id": "pattern:tree-view#6202",
       "kind": "pattern",
       "name": "tree-view",
       "source": {
@@ -62007,7 +62016,7 @@
       }
     },
     {
-      "id": "pattern:bulk-action-bar#6202",
+      "id": "pattern:bulk-action-bar#6203",
       "kind": "pattern",
       "name": "bulk-action-bar",
       "source": {
@@ -62016,7 +62025,7 @@
       }
     },
     {
-      "id": "pattern:thread-list#6203",
+      "id": "pattern:thread-list#6204",
       "kind": "pattern",
       "name": "thread-list",
       "source": {
@@ -62025,7 +62034,7 @@
       }
     },
     {
-      "id": "pattern:message-thread#6204",
+      "id": "pattern:message-thread#6205",
       "kind": "pattern",
       "name": "message-thread",
       "source": {
@@ -62034,7 +62043,7 @@
       }
     },
     {
-      "id": "pattern:analytics-template#6205",
+      "id": "pattern:analytics-template#6206",
       "kind": "pattern",
       "name": "analytics-template",
       "source": {
@@ -62043,7 +62052,7 @@
       }
     },
     {
-      "id": "pattern:asset-manager-template#6206",
+      "id": "pattern:asset-manager-template#6207",
       "kind": "pattern",
       "name": "asset-manager-template",
       "source": {
@@ -62052,7 +62061,7 @@
       }
     },
     {
-      "id": "pattern:workspace-inbox-template#6207",
+      "id": "pattern:workspace-inbox-template#6208",
       "kind": "pattern",
       "name": "workspace-inbox-template",
       "source": {
@@ -62061,7 +62070,7 @@
       }
     },
     {
-      "id": "pattern:reporting-contracts#6208",
+      "id": "pattern:reporting-contracts#6209",
       "kind": "pattern",
       "name": "reporting-contracts",
       "source": {
@@ -62070,7 +62079,7 @@
       }
     },
     {
-      "id": "pattern:alerts#6209",
+      "id": "pattern:alerts#6210",
       "kind": "pattern",
       "name": "alerts",
       "source": {
@@ -62079,7 +62088,7 @@
       }
     },
     {
-      "id": "pattern:loaders-skeletons#6210",
+      "id": "pattern:loaders-skeletons#6211",
       "kind": "pattern",
       "name": "loaders-skeletons",
       "source": {
@@ -62088,7 +62097,7 @@
       }
     },
     {
-      "id": "pattern:tab-nav#6211",
+      "id": "pattern:tab-nav#6212",
       "kind": "pattern",
       "name": "tab-nav",
       "source": {
@@ -62097,7 +62106,7 @@
       }
     },
     {
-      "id": "pattern:pull-to-refresh#6212",
+      "id": "pattern:pull-to-refresh#6213",
       "kind": "pattern",
       "name": "pull-to-refresh",
       "source": {
@@ -62106,7 +62115,7 @@
       }
     },
     {
-      "id": "pattern:sortable-list#6213",
+      "id": "pattern:sortable-list#6214",
       "kind": "pattern",
       "name": "sortable-list",
       "source": {
@@ -62115,7 +62124,7 @@
       }
     },
     {
-      "id": "pattern:multi-choice-controls#6214",
+      "id": "pattern:multi-choice-controls#6215",
       "kind": "pattern",
       "name": "multi-choice-controls",
       "source": {
@@ -62124,7 +62133,7 @@
       }
     },
     {
-      "id": "pattern:unsaved-changes#6215",
+      "id": "pattern:unsaved-changes#6216",
       "kind": "pattern",
       "name": "unsaved-changes",
       "source": {
@@ -62133,7 +62142,7 @@
       }
     },
     {
-      "id": "pattern:swipe-actions#6216",
+      "id": "pattern:swipe-actions#6217",
       "kind": "pattern",
       "name": "swipe-actions",
       "source": {
@@ -62142,7 +62151,7 @@
       }
     },
     {
-      "id": "pattern:notifications#6217",
+      "id": "pattern:notifications#6218",
       "kind": "pattern",
       "name": "notifications",
       "source": {
@@ -62151,7 +62160,7 @@
       }
     },
     {
-      "id": "pattern:motion-system#6218",
+      "id": "pattern:motion-system#6219",
       "kind": "pattern",
       "name": "motion-system",
       "source": {
@@ -62160,7 +62169,7 @@
       }
     },
     {
-      "id": "pattern:shape-elevation#6219",
+      "id": "pattern:shape-elevation#6220",
       "kind": "pattern",
       "name": "shape-elevation",
       "source": {
@@ -62169,7 +62178,7 @@
       }
     },
     {
-      "id": "pattern:density-spacing#6220",
+      "id": "pattern:density-spacing#6221",
       "kind": "pattern",
       "name": "density-spacing",
       "source": {
@@ -62178,7 +62187,7 @@
       }
     },
     {
-      "id": "pattern:theme-geometry#6221",
+      "id": "pattern:theme-geometry#6222",
       "kind": "pattern",
       "name": "theme-geometry",
       "source": {
@@ -62187,7 +62196,7 @@
       }
     },
     {
-      "id": "pattern:icon-system#6222",
+      "id": "pattern:icon-system#6223",
       "kind": "pattern",
       "name": "icon-system",
       "source": {
@@ -62196,7 +62205,7 @@
       }
     },
     {
-      "id": "pattern:activity-pictograms#6223",
+      "id": "pattern:activity-pictograms#6224",
       "kind": "pattern",
       "name": "activity-pictograms",
       "source": {
@@ -62205,7 +62214,7 @@
       }
     },
     {
-      "id": "pattern:typography#6224",
+      "id": "pattern:typography#6225",
       "kind": "pattern",
       "name": "typography",
       "source": {
@@ -62214,7 +62223,7 @@
       }
     },
     {
-      "id": "pattern:color-theming#6225",
+      "id": "pattern:color-theming#6226",
       "kind": "pattern",
       "name": "color-theming",
       "source": {
@@ -62223,7 +62232,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-floor#6226",
+      "id": "pattern:accessibility-floor#6227",
       "kind": "pattern",
       "name": "accessibility-floor",
       "source": {
@@ -62232,7 +62241,7 @@
       }
     },
     {
-      "id": "pattern:button-feedback#6227",
+      "id": "pattern:button-feedback#6228",
       "kind": "pattern",
       "name": "button-feedback",
       "source": {
@@ -62241,7 +62250,7 @@
       }
     },
     {
-      "id": "pattern:badges#6228",
+      "id": "pattern:badges#6229",
       "kind": "pattern",
       "name": "badges",
       "source": {
@@ -62250,7 +62259,7 @@
       }
     },
     {
-      "id": "pattern:modals#6229",
+      "id": "pattern:modals#6230",
       "kind": "pattern",
       "name": "modals",
       "source": {
@@ -62259,7 +62268,7 @@
       }
     },
     {
-      "id": "pattern:drawers#6230",
+      "id": "pattern:drawers#6231",
       "kind": "pattern",
       "name": "drawers",
       "source": {
@@ -62268,7 +62277,7 @@
       }
     },
     {
-      "id": "pattern:small-screen-priority#6231",
+      "id": "pattern:small-screen-priority#6232",
       "kind": "pattern",
       "name": "small-screen-priority",
       "source": {
@@ -62277,7 +62286,7 @@
       }
     },
     {
-      "id": "pattern:table-responsive-strategies#6232",
+      "id": "pattern:table-responsive-strategies#6233",
       "kind": "pattern",
       "name": "table-responsive-strategies",
       "source": {
@@ -62286,7 +62295,7 @@
       }
     },
     {
-      "id": "pattern:mobile-action-density#6233",
+      "id": "pattern:mobile-action-density#6234",
       "kind": "pattern",
       "name": "mobile-action-density",
       "source": {
@@ -62295,7 +62304,7 @@
       }
     },
     {
-      "id": "pattern:searchable-selection#6234",
+      "id": "pattern:searchable-selection#6235",
       "kind": "pattern",
       "name": "searchable-selection",
       "source": {
@@ -62304,7 +62313,7 @@
       }
     },
     {
-      "id": "pattern:vocabulary-extension-lane#6235",
+      "id": "pattern:vocabulary-extension-lane#6236",
       "kind": "pattern",
       "name": "vocabulary-extension-lane",
       "source": {
@@ -62313,7 +62322,7 @@
       }
     },
     {
-      "id": "pattern:partner-discovery-system#6236",
+      "id": "pattern:partner-discovery-system#6237",
       "kind": "pattern",
       "name": "partner-discovery-system",
       "source": {
@@ -62322,7 +62331,7 @@
       }
     },
     {
-      "id": "pattern:bottom-tab-navigation#6237",
+      "id": "pattern:bottom-tab-navigation#6238",
       "kind": "pattern",
       "name": "bottom-tab-navigation",
       "source": {
@@ -62331,7 +62340,7 @@
       }
     },
     {
-      "id": "pattern:searchable-select#6238",
+      "id": "pattern:searchable-select#6239",
       "kind": "pattern",
       "name": "searchable-select",
       "source": {
@@ -62340,7 +62349,7 @@
       }
     },
     {
-      "id": "pattern:fit-score-chip#6239",
+      "id": "pattern:fit-score-chip#6240",
       "kind": "pattern",
       "name": "fit-score-chip",
       "source": {
@@ -62349,7 +62358,7 @@
       }
     },
     {
-      "id": "pattern:conversation-surface#6240",
+      "id": "pattern:conversation-surface#6241",
       "kind": "pattern",
       "name": "conversation-surface",
       "source": {
@@ -62358,7 +62367,7 @@
       }
     },
     {
-      "id": "pattern:meaning-badge#6241",
+      "id": "pattern:meaning-badge#6242",
       "kind": "pattern",
       "name": "meaning-badge",
       "source": {
@@ -62367,7 +62376,7 @@
       }
     },
     {
-      "id": "pattern:media-with-fallback#6242",
+      "id": "pattern:media-with-fallback#6243",
       "kind": "pattern",
       "name": "media-with-fallback",
       "source": {
@@ -62376,7 +62385,7 @@
       }
     },
     {
-      "id": "pattern:number-stepper#6243",
+      "id": "pattern:number-stepper#6244",
       "kind": "pattern",
       "name": "number-stepper",
       "source": {
@@ -62385,7 +62394,7 @@
       }
     },
     {
-      "id": "pattern:ai-search-card#6244",
+      "id": "pattern:ai-search-card#6245",
       "kind": "pattern",
       "name": "ai-search-card",
       "source": {
@@ -62394,7 +62403,7 @@
       }
     },
     {
-      "id": "pattern:hero-search-panel#6245",
+      "id": "pattern:hero-search-panel#6246",
       "kind": "pattern",
       "name": "hero-search-panel",
       "source": {
@@ -62403,7 +62412,7 @@
       }
     },
     {
-      "id": "pattern:quick-start-card#6246",
+      "id": "pattern:quick-start-card#6247",
       "kind": "pattern",
       "name": "quick-start-card",
       "source": {
@@ -62412,7 +62421,7 @@
       }
     },
     {
-      "id": "theme:amber#6247",
+      "id": "theme:amber#6248",
       "kind": "theme",
       "name": "amber",
       "source": {
@@ -62421,7 +62430,7 @@
       }
     },
     {
-      "id": "theme:gilded#6248",
+      "id": "theme:gilded#6249",
       "kind": "theme",
       "name": "gilded",
       "source": {
@@ -62430,7 +62439,7 @@
       }
     },
     {
-      "id": "theme:aurora#6249",
+      "id": "theme:aurora#6250",
       "kind": "theme",
       "name": "aurora",
       "source": {
@@ -62439,7 +62448,7 @@
       }
     },
     {
-      "id": "theme:brand#6250",
+      "id": "theme:brand#6251",
       "kind": "theme",
       "name": "brand",
       "source": {
@@ -62448,7 +62457,7 @@
       }
     },
     {
-      "id": "theme:harbor#6251",
+      "id": "theme:harbor#6252",
       "kind": "theme",
       "name": "harbor",
       "source": {
@@ -62457,7 +62466,7 @@
       }
     },
     {
-      "id": "theme:cobalt#6252",
+      "id": "theme:cobalt#6253",
       "kind": "theme",
       "name": "cobalt",
       "source": {
@@ -62466,7 +62475,7 @@
       }
     },
     {
-      "id": "theme:colorblind-safe#6253",
+      "id": "theme:colorblind-safe#6254",
       "kind": "theme",
       "name": "colorblind-safe",
       "source": {
@@ -62475,7 +62484,7 @@
       }
     },
     {
-      "id": "theme:coral#6254",
+      "id": "theme:coral#6255",
       "kind": "theme",
       "name": "coral",
       "source": {
@@ -62484,7 +62493,7 @@
       }
     },
     {
-      "id": "theme:cosmic#6255",
+      "id": "theme:cosmic#6256",
       "kind": "theme",
       "name": "cosmic",
       "source": {
@@ -62493,7 +62502,7 @@
       }
     },
     {
-      "id": "theme:dark-public#6256",
+      "id": "theme:dark-public#6257",
       "kind": "theme",
       "name": "dark-public",
       "source": {
@@ -62502,7 +62511,7 @@
       }
     },
     {
-      "id": "theme:default#6257",
+      "id": "theme:default#6258",
       "kind": "theme",
       "name": "default",
       "source": {
@@ -62511,7 +62520,7 @@
       }
     },
     {
-      "id": "theme:editorial#6258",
+      "id": "theme:editorial#6259",
       "kind": "theme",
       "name": "editorial",
       "source": {
@@ -62520,7 +62529,7 @@
       }
     },
     {
-      "id": "theme:flat-surface#6259",
+      "id": "theme:flat-surface#6260",
       "kind": "theme",
       "name": "flat-surface",
       "source": {
@@ -62529,7 +62538,7 @@
       }
     },
     {
-      "id": "theme:forest#6260",
+      "id": "theme:forest#6261",
       "kind": "theme",
       "name": "forest",
       "source": {
@@ -62538,7 +62547,7 @@
       }
     },
     {
-      "id": "theme:ochre#6261",
+      "id": "theme:ochre#6262",
       "kind": "theme",
       "name": "ochre",
       "source": {
@@ -62547,7 +62556,7 @@
       }
     },
     {
-      "id": "theme:high-contrast#6262",
+      "id": "theme:high-contrast#6263",
       "kind": "theme",
       "name": "high-contrast",
       "source": {
@@ -62556,7 +62565,7 @@
       }
     },
     {
-      "id": "theme:mint#6263",
+      "id": "theme:mint#6264",
       "kind": "theme",
       "name": "mint",
       "source": {
@@ -62565,7 +62574,7 @@
       }
     },
     {
-      "id": "theme:monochrome#6264",
+      "id": "theme:monochrome#6265",
       "kind": "theme",
       "name": "monochrome",
       "source": {
@@ -62574,7 +62583,7 @@
       }
     },
     {
-      "id": "theme:neon-night#6265",
+      "id": "theme:neon-night#6266",
       "kind": "theme",
       "name": "neon-night",
       "source": {
@@ -62583,7 +62592,7 @@
       }
     },
     {
-      "id": "theme:oceanic#6266",
+      "id": "theme:oceanic#6267",
       "kind": "theme",
       "name": "oceanic",
       "source": {
@@ -62592,7 +62601,7 @@
       }
     },
     {
-      "id": "theme:orchid#6267",
+      "id": "theme:orchid#6268",
       "kind": "theme",
       "name": "orchid",
       "source": {
@@ -62601,7 +62610,7 @@
       }
     },
     {
-      "id": "theme:meadow#6268",
+      "id": "theme:meadow#6269",
       "kind": "theme",
       "name": "meadow",
       "source": {
@@ -62610,7 +62619,7 @@
       }
     },
     {
-      "id": "theme:partner-discovery#6269",
+      "id": "theme:partner-discovery#6270",
       "kind": "theme",
       "name": "partner-discovery",
       "source": {
@@ -62619,7 +62628,7 @@
       }
     },
     {
-      "id": "theme:royal#6270",
+      "id": "theme:royal#6271",
       "kind": "theme",
       "name": "royal",
       "source": {
@@ -62628,7 +62637,7 @@
       }
     },
     {
-      "id": "theme:ruby#6271",
+      "id": "theme:ruby#6272",
       "kind": "theme",
       "name": "ruby",
       "source": {
@@ -62637,7 +62646,7 @@
       }
     },
     {
-      "id": "theme:skyline#6272",
+      "id": "theme:skyline#6273",
       "kind": "theme",
       "name": "skyline",
       "source": {
@@ -62646,7 +62655,7 @@
       }
     },
     {
-      "id": "theme:sunset#6273",
+      "id": "theme:sunset#6274",
       "kind": "theme",
       "name": "sunset",
       "source": {
@@ -62655,7 +62664,7 @@
       }
     },
     {
-      "id": "theme:warm#6274",
+      "id": "theme:warm#6275",
       "kind": "theme",
       "name": "warm",
       "source": {
@@ -62664,7 +62673,7 @@
       }
     },
     {
-      "id": "theme:wireframe#6275",
+      "id": "theme:wireframe#6276",
       "kind": "theme",
       "name": "wireframe",
       "source": {
@@ -62673,7 +62682,7 @@
       }
     },
     {
-      "id": "theme:linen#6276",
+      "id": "theme:linen#6277",
       "kind": "theme",
       "name": "linen",
       "source": {
@@ -62682,7 +62691,7 @@
       }
     },
     {
-      "id": "accent:plum#6277",
+      "id": "accent:plum#6278",
       "kind": "accent",
       "name": "plum",
       "source": {
@@ -62692,7 +62701,7 @@
       "value": "#7c3a6e"
     },
     {
-      "id": "accent:indigo#6278",
+      "id": "accent:indigo#6279",
       "kind": "accent",
       "name": "indigo",
       "source": {
@@ -62702,7 +62711,7 @@
       "value": "#3f4d9e"
     },
     {
-      "id": "accent:ocean#6279",
+      "id": "accent:ocean#6280",
       "kind": "accent",
       "name": "ocean",
       "source": {
@@ -62712,7 +62721,7 @@
       "value": "#1f6e8c"
     },
     {
-      "id": "accent:teal#6280",
+      "id": "accent:teal#6281",
       "kind": "accent",
       "name": "teal",
       "source": {
@@ -62722,7 +62731,7 @@
       "value": "#0f766e"
     },
     {
-      "id": "accent:forest#6281",
+      "id": "accent:forest#6282",
       "kind": "accent",
       "name": "forest",
       "source": {
@@ -62732,7 +62741,7 @@
       "value": "#2f6b3a"
     },
     {
-      "id": "accent:bronze#6282",
+      "id": "accent:bronze#6283",
       "kind": "accent",
       "name": "bronze",
       "source": {
@@ -62742,7 +62751,7 @@
       "value": "#8a5a00"
     },
     {
-      "id": "accent:terracotta#6283",
+      "id": "accent:terracotta#6284",
       "kind": "accent",
       "name": "terracotta",
       "source": {
@@ -62752,7 +62761,7 @@
       "value": "#b04a2f"
     },
     {
-      "id": "accent:magenta#6284",
+      "id": "accent:magenta#6285",
       "kind": "accent",
       "name": "magenta",
       "source": {
@@ -62762,7 +62771,7 @@
       "value": "#a52a6c"
     },
     {
-      "id": "accent:slate#6285",
+      "id": "accent:slate#6286",
       "kind": "accent",
       "name": "slate",
       "source": {
@@ -62772,7 +62781,7 @@
       "value": "#52606d"
     },
     {
-      "id": "accent:grape#6286",
+      "id": "accent:grape#6287",
       "kind": "accent",
       "name": "grape",
       "source": {
