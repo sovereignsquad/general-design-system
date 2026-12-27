@@ -10,7 +10,7 @@ import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
 import { GdsI18nContext } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
-import { resolveGdsNeutralVariables } from './neutral-tokens';
+import { GDS_NEUTRAL_TOKENS, resolveGdsNeutralVariables } from './neutral-tokens';
 import { GdsIconStyleContext, type GdsBadgeIconStyle } from './icon-style';
 import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } from './overlay-adapter';
 
@@ -161,6 +161,10 @@ function resolveSchemeCssVariables(variables: Record<string, string>, colorSchem
       resolved[property.slice(0, -'-dark'.length)] = value;
     }
   });
+  // A neutral token without a dark value leaves the dark scheme at its default.
+  Object.keys(GDS_NEUTRAL_TOKENS).forEach((token) => {
+    if (!(`${token}-dark` in variables)) delete resolved[token];
+  });
   return resolved;
 }
 
@@ -179,14 +183,14 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
     const entries = Object.entries(resolvedVariables);
     entries.forEach(([property, value]) => root.style.setProperty(property, value));
     // styles.css paints Paper from the panel token only under this attribute.
-    const paintsPanels = (computedColorScheme === 'dark' ? '--gds-neutral-panel-dark' : '--gds-neutral-panel') in resolvedVariables;
+    const paintsPanels = '--gds-neutral-panel' in resolvedVariables;
     if (paintsPanels) root.setAttribute('data-gds-panel-paint', '');
 
     return () => {
       entries.forEach(([property]) => root.style.removeProperty(property));
       if (paintsPanels) root.removeAttribute('data-gds-panel-paint');
     };
-  }, [rootElement, resolvedVariables, computedColorScheme]);
+  }, [rootElement, resolvedVariables]);
 
   return (
     <Box

@@ -3,10 +3,11 @@
 import { Box, Group, Stack, Text, useComputedColorScheme } from '@mantine/core';
 import {
   ACCENT_ROLES, DOMINANT_ROLES, SECONDARY_ROLES,
-  GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_NAMES,
+  GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_NAMES, GDS_NEUTRAL_TOKENS,
   getGdsVibeThemeCssVariables,
   resolveGdsVibeTheme,
   type BrandSemanticRole,
+  type GdsNeutralToken,
 } from '@sovereignsquad/gds-theme';
 import { GdsAccentContrastMatrix } from './GdsAccentContrastMatrix';
 
@@ -16,20 +17,48 @@ import { GdsAccentContrastMatrix } from './GdsAccentContrastMatrix';
 // classUsaDark['--gds-bg-canvas'] against the same base key, never a '-dark'-suffixed one.
 const roleVarName = (role: BrandSemanticRole) => `--gds-${role.replace('.', '-')}`;
 
-function Swatch({ value, label }: { value: string | undefined; label: string }) {
+// Each token's own value; unset, the swatch shows the Mantine paint behind it.
+const NEUTRAL_PAINT: Record<GdsNeutralToken, string> = {
+  '--gds-neutral-page': 'var(--gds-neutral-page)',
+  '--gds-neutral-panel': 'var(--gds-neutral-panel)',
+  '--gds-neutral-white': 'var(--gds-neutral-white)',
+  '--gds-neutral-control': 'var(--gds-neutral-control)',
+  '--gds-neutral-control-hover': 'var(--gds-neutral-control-hover)',
+  '--gds-neutral-ink': 'var(--gds-neutral-ink)',
+  '--gds-neutral-muted': 'var(--gds-neutral-muted)',
+  '--gds-neutral-placeholder': 'var(--gds-neutral-placeholder)',
+  '--gds-neutral-border': 'var(--gds-neutral-border)',
+  '--gds-neutral-divider': 'var(--gds-neutral-divider)',
+  '--gds-neutral-soft': 'var(--gds-neutral-soft)',
+  '--gds-neutral-soft-hover': 'var(--gds-neutral-soft-hover)',
+  '--gds-neutral-disabled': 'var(--gds-neutral-disabled)',
+  '--gds-neutral-disabled-text': 'var(--gds-neutral-disabled-text)',
+  '--gds-neutral-disabled-border': 'var(--gds-neutral-disabled-border)',
+};
+
+/** Props for `GdsColorSystemReference`. */
+export interface GdsColorSystemReferenceProps {
+  /** Sample theme values shown beside the current neutral paint. */
+  neutralSample?: Record<GdsNeutralToken, string>;
+}
+
+function Swatch({ value, label, behind, showValue = true }: { value: string | undefined; label: string; behind?: string; showValue?: boolean }) {
   return (
     <Stack gap="text-gap-xtight" align="center">
       <Box
         style={{
           width: 40,
           height: 40,
-          background: value,
+          background: behind ?? value,
           border: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))',
           borderRadius: 'var(--gds-radius-sm)',
+          overflow: 'hidden',
         }}
-      />
+      >
+        {behind ? <Box w="100%" h="100%" bg={value} /> : null}
+      </Box>
       <Text size="xs" c="dimmed">{label}</Text>
-      <Text size="xs" c="dimmed" ff="monospace">{value ?? 'unset'}</Text>
+      {showValue ? <Text size="xs" c="dimmed" ff="monospace">{value ?? 'unset'}</Text> : null}
     </Stack>
   );
 }
@@ -67,7 +96,7 @@ function RoleGroup({ title, description, roles, light, dark }: {
  * embedding GdsAccentContrastMatrix rather than re-deriving contrast, so this page can never
  * disagree with the gate that checks it.
  */
-export function GdsColorSystemReference() {
+export function GdsColorSystemReference({ neutralSample }: GdsColorSystemReferenceProps = {}) {
   const light = getGdsVibeThemeCssVariables('default', 'light');
   const dark = getGdsVibeThemeCssVariables('default', 'dark');
   const colorScheme = useComputedColorScheme('light');
@@ -115,6 +144,30 @@ export function GdsColorSystemReference() {
           is a different colour on purpose: the preset&apos;s readable grey, for control and status
           fills, so chrome never reads as body text or as a call to action.
         </Text>
+      </Stack>
+
+      <Stack gap="text-gap-tight">
+        <Text fw={700}>Neutral paint tokens</Text>
+        <Text size="sm">
+          A theme sets these to repaint the page, panels, controls and text in one colour scheme.
+          Each swatch shows the paint in effect.
+        </Text>
+        <Group gap="inline-gap-tight" wrap="wrap" align="flex-start">
+          {(Object.keys(GDS_NEUTRAL_TOKENS) as GdsNeutralToken[]).map((token) => (
+            <Stack key={token} gap="text-gap-tight" align="center" miw={96} data-gds-neutral-token={token}>
+              <Text size="xs" fw={600} ff="monospace">{token}</Text>
+              <Group gap="inline-gap-xtight" wrap="nowrap" align="flex-start">
+                <Swatch
+                  value={NEUTRAL_PAINT[token]}
+                  behind={`var(${GDS_NEUTRAL_TOKENS[token][0]}, var(--mantine-color-body))`}
+                  label="Current"
+                  showValue={false}
+                />
+                {neutralSample ? <Swatch value={neutralSample[token]} label="Sample" showValue={false} /> : null}
+              </Group>
+            </Stack>
+          ))}
+        </Group>
       </Stack>
 
       <Stack gap="text-gap-tight">

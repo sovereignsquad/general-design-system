@@ -80,19 +80,25 @@ The channel that puts brand `--gds-*` role values on the page.
 
 Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps.
 
-| Token | Paints |
+| Token | Use |
 | --- | --- |
-| `--gds-neutral-page` | The page, header and bars (`--mantine-color-body`) |
-| `--gds-neutral-panel` | `Paper` and `Card` (a preset's surface takes precedence) |
-| `--gds-neutral-white` | `--mantine-color-white`: input backgrounds and labels on filled controls |
-| `--gds-neutral-control`, `--gds-neutral-control-hover` | Default buttons and their hover |
-| `--gds-neutral-ink` | Body, bright and default-control text |
-| `--gds-neutral-muted` | Dimmed text and grey icon buttons |
-| `--gds-neutral-placeholder` | Input placeholders |
-| `--gds-neutral-border` | Input and default-button borders |
-| `--gds-neutral-divider` | Grey dividers (`gray-3`) |
-| `--gds-neutral-soft`, `--gds-neutral-soft-hover` | Grey light-variant fills |
-| `--gds-neutral-disabled`, `--gds-neutral-disabled-text`, `--gds-neutral-disabled-border` | Disabled controls |
+| `--gds-neutral-page` | Used for the page, header and bars (`--mantine-color-body`) |
+| `--gds-neutral-panel` | Used for `Paper` and `Card` (a preset's surface takes precedence) |
+| `--gds-neutral-white` | Used for input backgrounds and labels on filled controls (`--mantine-color-white`) |
+| `--gds-neutral-control` | Used for default buttons |
+| `--gds-neutral-control-hover` | Used for the hover of default buttons |
+| `--gds-neutral-ink` | Used for body, bright and default-control text |
+| `--gds-neutral-muted` | Used for dimmed text and grey icon buttons |
+| `--gds-neutral-placeholder` | Used for input placeholders |
+| `--gds-neutral-border` | Used for input and default-button borders |
+| `--gds-neutral-divider` | Used for grey dividers (`gray-3`) |
+| `--gds-neutral-soft` | Used for grey light-variant fills |
+| `--gds-neutral-soft-hover` | Used for the hover of grey light-variant fills |
+| `--gds-neutral-disabled` | Used for disabled control fills |
+| `--gds-neutral-disabled-text` | Used for disabled control labels |
+| `--gds-neutral-disabled-border` | Used for disabled control borders |
+
+The colour and theming page of the reference site shows each token's paint. Mantine 7 does not read the three disabled variables, so those tokens have no effect there.
 
 ### `createBrandTheme` contrast scope
 

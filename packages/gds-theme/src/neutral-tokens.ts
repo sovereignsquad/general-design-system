@@ -5,7 +5,7 @@ import type { CSSVariablesResolver } from '@mantine/core';
  * `-dark` twin, and the Mantine variables each one replaces in that scheme. An unset token leaves
  * its Mantine variables at their defaults.
  */
-const GDS_NEUTRAL_TOKENS = {
+export const GDS_NEUTRAL_TOKENS = {
   '--gds-neutral-page': ['--mantine-color-body'],
   '--gds-neutral-panel': ['--gds-panel-paint'],
   '--gds-neutral-white': ['--mantine-color-white'],
@@ -22,6 +22,9 @@ const GDS_NEUTRAL_TOKENS = {
   '--gds-neutral-disabled-text': ['--mantine-color-disabled-color'],
   '--gds-neutral-disabled-border': ['--mantine-color-disabled-border'],
 } as const satisfies Record<`--gds-neutral-${string}`, readonly string[]>;
+
+/** A neutral paint token name. */
+export type GdsNeutralToken = keyof typeof GDS_NEUTRAL_TOKENS;
 
 /** The Mantine variable resolver for a theme's neutral tokens, or `undefined` when it sets none. */
 export function resolveGdsNeutralVariables(variables: Record<string, string>): CSSVariablesResolver | undefined {

@@ -32,8 +32,8 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 406,
-      "value": 406,
+      "measured": 391,
+      "value": 391,
       "direction": "max",
       "unit": "count",
       "finding": "F11",

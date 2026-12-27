@@ -41,6 +41,7 @@ describe('neutral tokens', () => {
   it('does not mark the dark scheme for a light panel paint', () => {
     render(<GdsProvider theme={themed({ '--gds-neutral-panel': '#f7f4ea' })} forceColorScheme="dark"><Paper>panel</Paper></GdsProvider>);
     expect(document.documentElement.hasAttribute('data-gds-panel-paint')).toBe(false);
+    expect(document.documentElement.style.getPropertyValue('--gds-neutral-panel')).toBe('');
   });
 
   it('leaves the default theme unmarked', () => {
