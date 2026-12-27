@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.10.1 - 2026-12-27 — Pull to refresh takes no row on touch screens
 
 ### Pull to refresh on touch screens (#1229)
 
