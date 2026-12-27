@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.11.0 - 2026-12-27 — Neutral paint tokens for themes
 
 ### Neutral paint tokens
 
