@@ -133,6 +133,10 @@ The pairs resolve in every lane: theme presets and brand themes set them, and `s
 
 Status, priority and time labels use `GdsBadge` with a `tone` (or `StatusBadge`); there is no separate priority or time-label component.
 
+### Long labels
+
+A badge is one line. `GdsBadge` `wrap`, or `data-gds-badge-wrap` on any badge, lets the label wrap and the badge grow; accessibility mode does this for every badge except circle ones.
+
 ### Badge type tokens
 
 Badge text weight and case come from two optional tokens:

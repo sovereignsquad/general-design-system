@@ -108,6 +108,24 @@ The colour and theming page of the reference site shows each token's paint. Mant
 - `'harbor'` and `'ochre'` check primary and secondary text on the page, primary text on the surface, on-inverse text, the on-support label, and white on the action colour (`harbor`) or primary (`ochre`).
 - No form checks the focus ring or `info`, `success`, `warning` and `danger` against the page. [`docs/CONTRAST_CHECKER.md`, Checking a brand theme](docs/CONTRAST_CHECKER.md#checking-a-brand-theme) scores further pairs.
 
+### `createBrandTheme` CSS variables
+
+Every `createBrandTheme` form takes `cssVariables`, a map of `--gds-*` names to values:
+
+```ts
+createBrandTheme({
+  roles,
+  cssVariables: { '--gds-bg-surface': '#fafafa', '--gds-bg-surface-dark': '#101820' },
+});
+```
+
+- The values are applied after derivation and after `overrides`, are returned in `cssVariables`, and reach the page through `GdsProvider`. A name without the `-dark` suffix sets the light value; the `-dark` name sets the dark one.
+- A name outside `--gds-*` or an empty value throws `GdsBrandThemeError`.
+- A checked pair with a replaced side is measured again in each scheme. Replaced text on the page or surface that falls below 4.5:1, or a replaced colour that is not a literal, throws. Other pairs are reported on `contrast` by the role and five-colour forms, and throw under `strict: true`.
+- The filled button's label is measured against the primary role that paints the button, and also against a replaced `--gds-vibe-primary`, which a theme preset paints. `--gds-brand-primary` does not paint that button.
+- Where two variables paint one side (`--gds-text-primary` and `--gds-text-body`, for example), the derived colour stays measured until both are replaced.
+- Only the pairs of the contrast scope above are measured. Component tokens derived from a replaced colour keep their derived value.
+
 ## White-label and tenant theming
 
 White-label or tenant theming is allowed only when:

@@ -290,6 +290,18 @@ html[data-mantine-color-scheme='dark'] {
   --gds-control-scale-xl: 1;
   --gds-shell-height-header-compact: 64px;
   --gds-shell-height-header-branded-quiet: 88px;
+  --gds-avatar-size-2xs: 24px;
+  --gds-avatar-size-xs: var(--gds-control-height-xs);
+  --gds-avatar-size-sm: var(--gds-control-height-sm);
+  --gds-avatar-size-md: var(--gds-control-height-md);
+  --gds-avatar-size-lg: var(--gds-control-height-lg);
+  --gds-avatar-size-xl: var(--gds-control-height-xl);
+  --gds-avatar-size-2xl: 96px;
+  --gds-icon-size-xs: 0.875rem;
+  --gds-icon-size-sm: 1rem;
+  --gds-icon-size-md: 1.125rem;
+  --gds-icon-size-lg: 1.35rem;
+  --gds-icon-size-action: 1.25rem;
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
   --gds-layout-footer-height: 68px;
@@ -306,6 +318,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-rail-width: 72px;
   --gds-layout-lede-max-width: 640px;
   --gds-layout-form-max-width: 540px;
+  --gds-layout-sheet-height: min(calc(var(--gds-viewport-height, 100vh) * 0.8), 37.5rem);
+  --gds-layout-notice-max-height: calc(var(--gds-viewport-height, 100vh) * 0.4);
   --gds-layout-grid-columns: 12;
   --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
@@ -3258,6 +3272,45 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 [data-gds-button-wrap][style*='--button-justify: flex-end'] .mantine-Button-label {
   text-align: end;
 }
+
+/*
+ * Multi-line badge labels: every badge in accessibility mode, and `data-gds-badge-wrap` (or
+ * `wrap` on GdsBadge) outside it. A circle badge holds a count and keeps its shape.
+ */
+html[data-gds-accessibility-mode='on'] .mantine-Badge-root:not([data-circle]),
+[data-gds-badge-wrap].mantine-Badge-root:not([data-circle]) {
+  height: auto;
+  min-height: var(--badge-height);
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  align-content: center;
+  /* A pill radius on a tall badge would cut into the text. */
+  border-radius: min(var(--badge-radius, var(--badge-height)), calc(var(--badge-height) / 2));
+  line-height: var(--gds-line-height-xs, 1.4);
+  padding-block: var(--gds-space-3xs, 0.125rem);
+}
+
+html[data-gds-accessibility-mode='on'] .mantine-Badge-root:not([data-circle]) .mantine-Badge-label,
+[data-gds-badge-wrap].mantine-Badge-root:not([data-circle]) .mantine-Badge-label {
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-overflow: clip;
+}
+
+/* A long label must not squeeze the checkbox or radio box under its own text. */
+html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Radio-inner) {
+  flex-shrink: 0;
+}
+
+/* Named icon sizes. Zero specificity: a rule that sizes an icon in its container wins. */
+:where(svg[data-gds-icon-size='xs']) { width: var(--gds-icon-size-xs, 0.875rem); height: var(--gds-icon-size-xs, 0.875rem); }
+:where(svg[data-gds-icon-size='sm']) { width: var(--gds-icon-size-sm, 1rem); height: var(--gds-icon-size-sm, 1rem); }
+:where(svg[data-gds-icon-size='md']) { width: var(--gds-icon-size-md, 1.125rem); height: var(--gds-icon-size-md, 1.125rem); }
+:where(svg[data-gds-icon-size='lg']) { width: var(--gds-icon-size-lg, 1.35rem); height: var(--gds-icon-size-lg, 1.35rem); }
+:where(svg[data-gds-icon-size='action']) { width: var(--gds-icon-size-action, 1.25rem); height: var(--gds-icon-size-action, 1.25rem); }
 
 /* Unread mark of a context switcher entry. */
 [data-gds-context-unread] {

@@ -379,6 +379,8 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-rail-width',
     '--gds-layout-lede-max-width',
     '--gds-layout-form-max-width',
+    '--gds-layout-sheet-height',
+    '--gds-layout-notice-max-height',
     '--gds-layout-grid-columns',
     '--gds-layout-content-width',
   ] as const;
@@ -452,6 +454,8 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-rail-width': '72px',
       '--gds-layout-lede-max-width': '640px',
       '--gds-layout-form-max-width': '540px',
+      '--gds-layout-sheet-height': GDS_DEFAULT_LAYOUT_AXIS.sheetHeight,
+      '--gds-layout-notice-max-height': GDS_DEFAULT_LAYOUT_AXIS.noticeMaxHeight,
       '--gds-layout-grid-columns': '12',
       '--gds-layout-content-width': 'initial',
     });
@@ -474,6 +478,26 @@ describe('layout axis (issue 698)', () => {
     for (const { id } of getGdsVibeThemes()) {
       expect(() => getGdsThemeLayoutStructure(id)).not.toThrow();
     }
+  });
+
+  it('bounds the sheet and notice heights by the visible viewport', () => {
+    const tokens = resolveGdsLayoutTokens();
+    expect(tokens['--gds-layout-sheet-height']).toBe('min(calc(var(--gds-viewport-height, 100vh) * 0.8), 37.5rem)');
+    expect(tokens['--gds-layout-notice-max-height']).toBe('calc(var(--gds-viewport-height, 100vh) * 0.4)');
+  });
+
+  it('emits the named avatar and icon sizes on every lane', () => {
+    const tokens = resolveGdsAxisTokens(undefined);
+    expect(tokens).toMatchObject({
+      '--gds-avatar-size-2xs': '24px',
+      '--gds-avatar-size-md': 'var(--gds-control-height-md)',
+      '--gds-avatar-size-2xl': '96px',
+      '--gds-icon-size-xs': '0.875rem',
+      '--gds-icon-size-sm': '1rem',
+      '--gds-icon-size-md': '1.125rem',
+      '--gds-icon-size-lg': '1.35rem',
+      '--gds-icon-size-action': '1.25rem',
+    });
   });
 
   it('emits the structure lengths, the grid column count and the content width (#1072)', () => {

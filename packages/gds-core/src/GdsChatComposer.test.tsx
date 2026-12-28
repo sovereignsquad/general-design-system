@@ -150,10 +150,15 @@ describe('GdsChatComposer suggestion list height', () => {
   afterEach(() => vi.restoreAllMocks());
 
   const many = Array.from({ length: 8 }, (_, index) => ({ id: String(index), label: `Person ${index}` }));
-  // jsdom has no layout: each row is 50px and the rest of the composer is 80px.
-  const layout = (viewportHeight: number) => {
+  // jsdom has no layout: each row is 50px and the rest of the composer is 80px. `cap` is the
+  // height the list takes under `--gds-chat-mention-list-max-height` alone.
+  const layout = (viewportHeight: number, cap = 0) => {
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(viewportHeight);
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 50 } as DOMRect);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function rect(this: HTMLElement) {
+      const list = this.getAttribute('role') === 'listbox';
+      if (list && this.style.maxBlockSize.includes('--gds-chat-mention-list-max-height')) return { height: cap } as DOMRect;
+      return { height: 50 } as DOMRect;
+    });
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function offsetHeight(this: HTMLElement) {
       return this.hasAttribute('data-gds-chat-composer') ? 80 : 0;
     });
@@ -162,6 +167,20 @@ describe('GdsChatComposer suggestion list height', () => {
   it.each([[800, '400px'], [260, '150px'], [90, '50px']])('holds whole rows in a %ipx viewport', async (viewportHeight, height) => {
     layout(viewportHeight);
     renderWithGds(<Harness mentions={many} />);
+    await userEvent.type(field(), '@');
+    expect(screen.getByRole('listbox').style.maxBlockSize).toBe(height);
+  });
+
+  it.each([[120, '100px'], [200, '200px'], [30, '50px'], [1000, '400px']])('keeps whole rows under a %ipx height token', async (cap, height) => {
+    layout(800, cap);
+    renderWithGds(<Harness mentions={many} />);
+    await userEvent.type(field(), '@');
+    expect(screen.getByRole('listbox').style.maxBlockSize).toBe(height);
+  });
+
+  it.each([[800, 3, '150px'], [190, 5, '100px'], [800, 0, '50px'], [800, 20, '400px']])('shows at most the capped rows (%ipx viewport, %i rows)', async (viewportHeight, rows, height) => {
+    layout(viewportHeight);
+    renderWithGds(<Harness mentions={many} mentionListMaxRows={rows} />);
     await userEvent.type(field(), '@');
     expect(screen.getByRole('listbox').style.maxBlockSize).toBe(height);
   });

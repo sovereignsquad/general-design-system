@@ -467,3 +467,13 @@ describe('emoji-mode pin disc is never the accent', () => {
     expect(strokes.some((s) => /--gds-accent-terracotta/.test(s))).toBe(true);
   });
 });
+
+describe('GdsBadge wrap', () => {
+  const root = (wrap?: boolean) =>
+    renderWithGds(<GdsBadge label="A long label" wrap={wrap} />).container.querySelector('.mantine-Badge-root') as HTMLElement;
+
+  it('marks the badge only when asked', () => {
+    expect(root(true).hasAttribute('data-gds-badge-wrap')).toBe(true);
+    expect(root().hasAttribute('data-gds-badge-wrap')).toBe(false);
+  });
+});

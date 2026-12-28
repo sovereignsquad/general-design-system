@@ -9,6 +9,15 @@ All notable policy changes to the General Design System are recorded here.
 - `PageTitle`, `SectionTitle`, `CardTitle`, `BodyText`, `MetadataText` and `LabelText` take `lineClamp` (1 to 6 lines) and `ta` (`start`, `center`, `end`). (#1250)
 - The text roles type `size`, `fw`, `c`, `lh` and `truncate` as `never`, so a spread object that carries one fails to type-check instead of being dropped. `InlineText` and `InlineEmphasis` also reject `lineClamp` and `ta`; their props type is `GdsInlineTextRoleProps`. (#1250)
 
+### Named sizes, a mention list cap, brand theme variables and label wrapping
+
+- `GdsChatComposer` takes `mentionListMaxRows`, and `--gds-chat-mention-list-max-height` caps the mention list's height. Both keep whole rows.
+- Avatar size tokens `--gds-avatar-size-2xs` to `-2xl`. `GdsGeneratedAvatar` gains the sizes `2xs` (24px) and `2xl` (96px); `xs` to `xl` still follow the control heights. They are not the sizes of Mantine `Avatar`.
+- Icon size tokens `--gds-icon-size-xs`, `sm`, `md`, `lg` and `action` (1.25rem). `GdsIcon` gains `size="action"`; the other named sizes are unchanged.
+- `--gds-layout-sheet-height` and `--gds-layout-notice-max-height`, both measured against the visible viewport, for a `GdsSheet` `size` and a notice's `mah`.
+- The `createBrandTheme` forms take `cssVariables`, `--gds-*` values applied last. Contrast is measured again for a checked pair they replace.
+- In accessibility mode badge labels wrap and the badge grows, and a long checkbox or radio label no longer squeezes its box. Outside the mode, `GdsBadge` `wrap` or `data-gds-badge-wrap` opts a badge in.
+
 ## 7.13.0 - 2026-12-28 — Wide-screen task boards and panels
 
 ### Wide-screen boards and panels

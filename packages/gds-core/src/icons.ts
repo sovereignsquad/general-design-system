@@ -490,6 +490,9 @@ export function getGdsIconMetadata(name: GdsIconName | string): GdsIconMetadata 
   return gdsIconRegistry[resolveGdsIconKey(name)];
 }
 
+/** Named {@link GdsIcon} sizes, from `--gds-icon-size-*`. `action` is the 20px size for action buttons. */
+export type GdsIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'action';
+
 /** Props for {@link GdsIcon}. */
 export interface GdsIconProps {
   /** Icon to render (key, lowercase, or alias). */
@@ -497,7 +500,7 @@ export interface GdsIconProps {
   /** Alternative to `icon`; used when `icon` is not provided. */
   name?: GdsIconName;
   /** Named size token, or an explicit number/string CSS size. Defaults to "md". */
-  size?: 'xs' | 'sm' | 'md' | 'lg' | number | string;
+  size?: GdsIconSize | number | string;
   /** Accessible label; supplying it makes the icon informative rather than decorative. */
   label?: string;
   /** Forces decorative (aria-hidden) rendering. Defaults to true when no `label` is given. */
@@ -527,11 +530,13 @@ export function getGdsIconToneColor(tone: GdsIconTone = 'default') {
   return gdsIconToneColor[tone];
 }
 
-const iconSizes: Record<'xs' | 'sm' | 'md' | 'lg', string> = {
+// Attribute fallbacks; `--gds-icon-size-*` applies through styles.css.
+const iconSizes: Record<GdsIconSize, string> = {
   xs: '0.875rem',
   sm: '1rem',
   md: '1.125rem',
   lg: '1.35rem',
+  action: '1.25rem',
 };
 
 /**
@@ -552,8 +557,10 @@ export function GdsIcon({
   const metadata = getGdsIconMetadata(iconKey);
   const Icon = GdsIcons[iconKey] ?? GdsIcons.Help;
   const isDecorative = decorative ?? !label;
+  const named = typeof size === 'string' && Object.hasOwn(iconSizes, size) ? (size as GdsIconSize) : undefined;
   return createElement(Icon, {
-    size: typeof size === 'number' ? `${size}px` : iconSizes[size as keyof typeof iconSizes] ?? size,
+    size: typeof size === 'number' ? `${size}px` : named ? iconSizes[named] : size,
+    'data-gds-icon-size': named,
     stroke,
     color: getGdsIconToneColor(tone),
     'data-gds-icon': iconKey,

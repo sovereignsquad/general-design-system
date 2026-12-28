@@ -95,6 +95,11 @@ interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'var
    * every badge follow it.
    */
   iconStyle?: GdsBadgeIconStyle;
+  /**
+   * Lets a long or translated label run to more lines; the badge grows with it. Badges always
+   * wrap in accessibility mode.
+   */
+  wrap?: boolean;
 }
 
 /**
@@ -151,7 +156,7 @@ export type GdsBadgeProps =
  * ```
  */
 export function GdsBadge(props: GdsBadgeProps) {
-  const { label, icon, shape, tone, accent, emoji, iconStyle, style, ...rest } = props as GdsBadgeBaseProps & {
+  const { label, icon, shape, tone, accent, emoji, iconStyle, style, wrap, ...rest } = props as GdsBadgeBaseProps & {
     tone?: GdsBadgeTone;
     accent?: GdsBadgeAccentName;
   };
@@ -212,6 +217,7 @@ export function GdsBadge(props: GdsBadgeProps) {
     <Badge
       data-gds-badge=""
       data-gds-badge-fixed-tone="true"
+      data-gds-badge-wrap={wrap ? '' : undefined}
       variant="filled"
       leftSection={leading}
       {...rest}

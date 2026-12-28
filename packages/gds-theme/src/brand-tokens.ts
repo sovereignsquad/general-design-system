@@ -120,6 +120,17 @@ export interface GdsBrandGeometryOptions {
   axes?: GdsGeometryDeviations;
 }
 
+/** Variables of the app's own, accepted by every `createBrandTheme` form. */
+export interface GdsBrandCssVariableOptions {
+  /**
+   * `--gds-*` variables added to the brand's, or replacing them: applied last, over derived values
+   * and `overrides`. A dark-scheme value uses the name with a `-dark` suffix; replacing only the base
+   * name leaves a derived dark value in place. A replaced colour in a contrast-checked pair is
+   * measured again, and must then be a literal colour.
+   */
+  cssVariables?: Record<`--gds-${string}`, string>;
+}
+
 /** `other.gdsLayoutStructure` when the brand declares geometry; a preset built on a lane declares none and keeps the preset's structure. */
 function brandLayoutStructure(axes: GdsThemeAxes, options: GdsBrandGeometryOptions, id: string) {
   return options.archetype || options.axes ? { gdsLayoutStructure: resolveGdsLayoutStructure(axes.layout, id) } : {};
@@ -132,7 +143,7 @@ function resolveBrandAxes(laneAxes: GdsThemeAxes, options: GdsBrandGeometryOptio
 }
 
 /** Options for `createBrandTheme('harbor', ...)`; every field is optional and falls back to the built-in Harbor defaults. */
-export interface CreateClassUsaBrandThemeOptions extends GdsBrandGeometryOptions {
+export interface CreateClassUsaBrandThemeOptions extends GdsBrandGeometryOptions, GdsBrandCssVariableOptions {
   /** Override any subset of the Harbor color ramps. */
   colorRamps?: Partial<ClassUsaColorRamps>;
   /** Override the display and/or body font. */
@@ -150,7 +161,7 @@ export interface CreateClassUsaBrandThemeOptions extends GdsBrandGeometryOptions
 }
 
 /** Options for `createBrandTheme('ochre', ...)`; every field is optional and falls back to the built-in Ochre defaults. */
-export interface CreateGoldAthleteBrandThemeOptions extends GdsBrandGeometryOptions {
+export interface CreateGoldAthleteBrandThemeOptions extends GdsBrandGeometryOptions, GdsBrandCssVariableOptions {
   /** Override any subset of the Ochre color ramps. */
   colorRamps?: Partial<GoldAthleteColorRamps>;
   /** Override the display and/or body font. */
@@ -168,7 +179,7 @@ export interface CreateGoldAthleteBrandThemeOptions extends GdsBrandGeometryOpti
 }
 
 /** Options for the legacy `createBrandTheme(options)` entry point (five role colours plus two fonts). */
-export interface CreateBrandThemeOptions extends GdsBrandGeometryOptions {
+export interface CreateBrandThemeOptions extends GdsBrandGeometryOptions, GdsBrandCssVariableOptions {
   /** Five brand role colours (required); see `BrandColorRamps` for the role of each field. */
   brandColors: BrandColorRamps;
   /** Display and body fonts (required). */
@@ -207,7 +218,7 @@ export interface BrandThemeResult {
 }
 
 /** Options for the role-keyed `createBrandTheme({ roles })` form. */
-export interface CreateRoleBrandThemeOptions extends GdsBrandGeometryOptions {
+export interface CreateRoleBrandThemeOptions extends GdsBrandGeometryOptions, GdsBrandCssVariableOptions {
   /** The brand's colours by role. Each must be a literal colour; `var()` cannot be measured. */
   roles: GdsBrandRoles;
   /** Ramp step that is painted. Defaults to 6, and `{ light: 6, dark: 8 }` when `primary` differs per scheme. */
@@ -701,6 +712,124 @@ function contrastOver(foreground: string, background: string, page: string): num
   return wcagRatio(wcagLuminance(flatten(foreground, bg)), wcagLuminance(bg));
 }
 
+function readCssVariableOptions(variables: Record<string, string> | undefined): Record<string, string> {
+  const findings: GdsTokenValidationFinding[] = [];
+  for (const [name, value] of Object.entries(variables ?? {})) {
+    if (!name.startsWith('--gds-') || typeof value !== 'string' || !value.trim()) {
+      findings.push({ severity: 'error', rule: 'token.unknown-role', tokenId: `cssVariables.${name}`, message: `cssVariables.${name} must be a --gds-* name with a non-empty string value.` });
+    }
+  }
+  if (findings.length > 0) {
+    throw new GdsBrandThemeError('Invalid brand theme input.', findings);
+  }
+  return { ...variables };
+}
+
+/** The result fields carrying `extra`, both in `cssVariables` and on the theme. */
+function withCssVariables(mantineTheme: MantineTheme, cssVariables: Record<string, string>, extra: Record<string, string>) {
+  if (Object.keys(extra).length === 0) return { mantineTheme, cssVariables };
+  const other = mantineTheme.other as { gdsCssVariables?: Record<string, string> };
+  return {
+    mantineTheme: { ...mantineTheme, other: { ...mantineTheme.other, gdsCssVariables: { ...other.gdsCssVariables, ...extra } } },
+    cssVariables: { ...cssVariables, ...extra },
+  };
+}
+
+/**
+ * The filled primary button's fill: the primary ramp at the scheme's shade, which no `--gds-*`
+ * variable sets. A theme preset paints `--gds-vibe-primary` instead.
+ */
+const ROLE_FILL = 'fill:primary';
+
+/** A checked colour pair by the variables that paint it, one name per painter. */
+interface GdsBrandVariablePair {
+  pair: string;
+  foreground: string[];
+  background: string[];
+  min: number;
+  /** Text that cannot be read at all when it fails; other misses are reported. */
+  text: boolean;
+}
+
+const textPair = (pair: string, foreground: string[], background: string[]): GdsBrandVariablePair => ({ pair, foreground, background, min: 4.5, text: true });
+const PRIMARY_TEXT = ['--gds-text-primary', '--gds-text-body'];
+const SECONDARY_TEXT = ['--gds-text-secondary', '--gds-text-meta'];
+const PAGE = ['--gds-bg-page'];
+const SURFACE = ['--gds-bg-surface', '--gds-bg-card'];
+
+const ROLE_PAIRS: GdsBrandVariablePair[] = [
+  textPair('text.primary on bg.page', PRIMARY_TEXT, PAGE),
+  textPair('text.primary on bg.surface', PRIMARY_TEXT, SURFACE),
+  textPair('text.secondary on bg.page', SECONDARY_TEXT, PAGE),
+  textPair('text.secondary on bg.surface', SECONDARY_TEXT, SURFACE),
+  { pair: 'button label on brand.primary', foreground: ['--gds-action-fill-fg'], background: [ROLE_FILL, '--gds-vibe-primary'], min: 4.5, text: false },
+  { pair: 'brand.accent on bg.page', foreground: ['--gds-brand-accent'], background: PAGE, min: 3, text: false },
+];
+
+const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
+  textPair('text.primary on bg.page', PRIMARY_TEXT, PAGE),
+  textPair('text.primary on bg.surface', PRIMARY_TEXT, SURFACE),
+  textPair('text.onInverse on bg.inverse', ['--gds-text-on-inverse'], ['--gds-bg-inverse']),
+  textPair('text.secondary on bg.page', SECONDARY_TEXT, PAGE),
+  textPair('text.onSupport on support', ['--gds-text-on-support'], ['--gds-support']),
+];
+
+/**
+ * Measures the pairs with a side in `extra`, per scheme. `covered` names the pairs with every
+ * painter of one side replaced, so their derived measurement no longer applies.
+ */
+function measureReplacedPairs(pairs: GdsBrandVariablePair[], variables: Record<string, string>, extra: Record<string, string>) {
+  const text: GdsBrandContrastFinding[] = [];
+  const other: GdsBrandContrastFinding[] = [];
+  const covered = new Set<string>();
+  for (const scheme of ['light', 'dark'] as const) {
+    const painted = (name: string) => (scheme === 'dark' && variables[`${name}-dark`] !== undefined ? `${name}-dark` : name);
+    const isReplaced = (name: string) => extra[painted(name)] !== undefined;
+    const colour = (name: string) => {
+      const value = variables[painted(name)];
+      if (value !== undefined && !parseCssColor(value)) {
+        throw new GdsBrandThemeError('Invalid brand theme input.', [{ severity: 'error', rule: 'token.invalid-color', tokenId: `cssVariables.${painted(name)}`, message: `${painted(name)} takes part in a contrast check and must be a literal colour, received "${value}".` }]);
+      }
+      return value;
+    };
+    for (const { pair, foreground, background, min, text: isText } of pairs) {
+      if (![...foreground, ...background].some(isReplaced)) continue;
+      if (foreground.every(isReplaced) || background.every(isReplaced)) covered.add(`${pair} ${scheme}`);
+      const measured = new Set<string>();
+      for (const fgName of foreground) {
+        for (const bgName of background) {
+          if (!isReplaced(fgName) && !isReplaced(bgName)) continue;
+          const fg = colour(fgName);
+          const bg = colour(bgName);
+          const page = colour('--gds-bg-page');
+          if (fg === undefined || bg === undefined || page === undefined || measured.has(`${fg} ${bg}`)) continue;
+          measured.add(`${fg} ${bg}`);
+          const exact = contrastOver(fg, bg, page);
+          if (exact < min) (isText ? text : other).push({ pair, scheme, foreground: fg, background: bg, ratio: displayContrastRatio(exact, min), min });
+        }
+      }
+    }
+  }
+  return { text, other, covered };
+}
+
+/** The named brands throw on every pair they check, replaced ones included. */
+function assertReplacedContrast(lane: string, variables: Record<string, string>, extra: Record<string, string>) {
+  const { text } = measureReplacedPairs(NAMED_LANE_PAIRS, variables, extra);
+  if (text.length > 0) {
+    throw new GdsBrandThemeError(`${lane} brand theme failed WCAG contrast requirements.`, contrastErrors(text));
+  }
+}
+
+function contrastErrors(findings: GdsBrandContrastFinding[]): GdsTokenValidationFinding[] {
+  return findings.map((finding) => ({
+    severity: 'error',
+    rule: 'token.invalid-color',
+    tokenId: `${finding.pair} (${finding.scheme})`,
+    message: `${finding.pair} contrast is ${finding.ratio}:1${finding.scheme === 'dark' ? ' in the dark scheme' : ''}; expected at least ${finding.min}:1.`,
+  }));
+}
+
 function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'brand'): RoleBrandThemeResult {
   const inputFindings = validateRoles(opts.roles);
   if (inputFindings.length > 0) {
@@ -719,16 +848,17 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
     ...deriveRoleSemanticCssVariables(schemes.light, schemes.dark),
   };
 
+  const extra = readCssVariableOptions(opts.cssVariables);
+  const variables = { ...cssVariables, ...extra };
   const measured = measureRoleContrast(schemes, cssVariables);
-  const findings = [...measured.text, ...measured.other];
-  const fatal = opts.strict ? findings : measured.text;
+  const fills = { [ROLE_FILL]: schemes.light.primary, [`${ROLE_FILL}-dark`]: schemes.dark.primary };
+  const replaced = measureReplacedPairs(ROLE_PAIRS, { ...variables, ...fills }, extra);
+  const stillDerived = (finding: GdsBrandContrastFinding) => !replaced.covered.has(`${finding.pair} ${finding.scheme}`);
+  const text = [...measured.text.filter(stillDerived), ...replaced.text];
+  const findings = [...text, ...measured.other.filter(stillDerived), ...replaced.other];
+  const fatal = opts.strict ? findings : text;
   if (fatal.length > 0) {
-    throw new GdsBrandThemeError('Brand theme failed WCAG contrast requirements.', fatal.map((finding) => ({
-      severity: 'error',
-      rule: 'token.invalid-color',
-      tokenId: `${finding.pair} (${finding.scheme})`,
-      message: `${finding.pair} contrast is ${finding.ratio}:1${finding.scheme === 'dark' ? ' in the dark scheme' : ''}; expected at least ${finding.min}:1.`,
-    })));
+    throw new GdsBrandThemeError('Brand theme failed WCAG contrast requirements.', contrastErrors(fatal));
   }
 
   const ramp = (role: GdsBrandRoleValue | undefined, light: string, dark: string): MantineColorsTuple => {
@@ -770,7 +900,7 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
     new Set([schemes.light.accent, schemes.dark.accent].map(normalizeColorLiteral)));
 
   const tokenGraph = buildRoleTokenGraph(schemes, cssVariables);
-  return { mantineTheme, cssVariables, tokenGraph, designRuleProfile, contrast: { ok: findings.length === 0, findings } };
+  return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile, contrast: { ok: findings.length === 0, findings } };
 }
 
 function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {}): BrandThemeResult {
@@ -924,7 +1054,10 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
   const designRuleProfile = resolveEffectiveDesignRuleProfile('harbor', options.designRuleProfile);
   checkOverridesAgainstDesignRuleProfile(options.overrides, designRuleProfile, collectAccentColorValues(tokens));
 
-  return { mantineTheme, cssVariables, tokenGraph, designRuleProfile };
+  const extra = readCssVariableOptions(options.cssVariables);
+  assertReplacedContrast('Harbor', { ...cssVariables, ...extra }, extra);
+
+  return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile };
 }
 
 function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions = {}): BrandThemeResult {
@@ -1069,5 +1202,8 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
   const designRuleProfile = resolveEffectiveDesignRuleProfile('ochre', options.designRuleProfile);
   checkOverridesAgainstDesignRuleProfile(options.overrides, designRuleProfile, collectAccentColorValues(tokens));
 
-  return { mantineTheme, cssVariables, tokenGraph, designRuleProfile };
+  const extra = readCssVariableOptions(options.cssVariables);
+  assertReplacedContrast('Ochre', { ...cssVariables, ...extra }, extra);
+
+  return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile };
 }

@@ -41,6 +41,15 @@ describe('GdsGeneratedAvatar (#565)', () => {
   });
 });
 
+describe('GdsGeneratedAvatar set sizes', () => {
+  it.each(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const)('takes %s from its size token', (size) => {
+    const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" size={size} />);
+    const box = container.querySelector('[data-gds-generated-avatar]') as HTMLElement;
+    expect(box.style.width).toContain(`var(--gds-avatar-size-${size}, `);
+    expect(box.style.height).toBe(box.style.width);
+  });
+});
+
 describe('GdsGeneratedAvatar initials contrast, ring and frame (#1201)', () => {
   const avatar = (c: HTMLElement) => c.querySelector('[data-gds-generated-avatar]') as HTMLElement;
 
@@ -120,11 +129,11 @@ describe('GdsGeneratedAvatar photo and set sizes (#1155)', () => {
     expect(container.querySelector('img')).toBeNull();
   });
 
-  it('maps set sizes to control-height tokens and passes other sizes through', () => {
+  it('maps set sizes to size tokens and passes other sizes through', () => {
     for (const size of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
       const { container, unmount } = renderWithGds(<GdsGeneratedAvatar name="Ada" size={size} />);
-      expect(avatar(container).style.width).toBe(`var(--gds-control-height-${size})`);
-      expect(avatar(container).style.height).toBe(`var(--gds-control-height-${size})`);
+      expect(avatar(container).style.width).toBe(`var(--gds-avatar-size-${size}, var(--gds-control-height-${size}))`);
+      expect(avatar(container).style.height).toBe(`var(--gds-avatar-size-${size}, var(--gds-control-height-${size}))`);
       unmount();
     }
     const custom = renderWithGds(<GdsGeneratedAvatar name="Ada" size={56} />);

@@ -49,6 +49,11 @@ export interface GdsChatComposerProps {
   onMentionQuery?: (query: string | null) => void;
   /** Called after a suggestion is inserted. */
   onMentionSelect?: (mention: GdsChatMention) => void;
+  /**
+   * Most suggestion rows shown at once; further rows scroll. A cap in CSS length is set with
+   * `--gds-chat-mention-list-max-height`, which also shows whole rows.
+   */
+  mentionListMaxRows?: number;
   /** Longest message, in UTF-16 code units; shows a counter. */
   maxLength?: number;
   /** Disables the whole composer. */
@@ -122,6 +127,7 @@ export function GdsChatComposer({
   mentions,
   onMentionQuery,
   onMentionSelect,
+  mentionListMaxRows,
   maxLength,
   disabled = false,
   sending = false,
@@ -188,21 +194,31 @@ export function GdsChatComposer({
     return () => viewport.removeEventListener('resize', reveal);
   }, []);
 
-  // The list is as tall as the whole rows that fit beside the rest of the composer on screen.
+  // The list is as tall as the whole rows that fit beside the rest of the composer on screen,
+  // within the app's height and row limits.
   const fitList = useCallback(() => {
     const root = rootRef.current;
     const list = listRef.current;
     if (!root || !list) return;
     const visible = window.visualViewport?.height ?? window.innerHeight;
-    const room = visible - (root.offsetHeight - list.offsetHeight);
+    let room = visible - (root.offsetHeight - list.offsetHeight);
+    // The browser resolves the token's length: apply it alone, then read the list's height.
+    const applied = list.style.maxBlockSize;
+    list.style.maxBlockSize = 'var(--gds-chat-mention-list-max-height, none)';
+    const capped = list.getBoundingClientRect().height;
+    list.style.maxBlockSize = applied;
+    if (capped > 0) room = Math.min(room, capped);
+    const rows = Array.from(list.children) as HTMLElement[];
+    const limit = mentionListMaxRows === undefined ? rows.length : Math.max(1, Math.floor(mentionListMaxRows));
     let height = 0;
-    for (const row of Array.from(list.children) as HTMLElement[]) {
+    for (const row of rows.slice(0, limit)) {
       const rowHeight = row.getBoundingClientRect().height;
-      if (height > 0 && height + rowHeight > room) break;
+      // Half a pixel absorbs the rounding of fractional row heights.
+      if (height > 0 && height + rowHeight > room + 0.5) break;
       height += rowHeight;
     }
     setListHeight(height || undefined);
-  }, []);
+  }, [mentionListMaxRows]);
 
   useLayoutEffect(() => {
     if (open) fitList();

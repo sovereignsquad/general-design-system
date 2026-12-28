@@ -1,10 +1,21 @@
 import { Badge, Code, Group, Stack, Text } from '@mantine/core';
-import { GdsIcon, getGdsIconKeys, getGdsIconMetadata, gdsIconToneColor, type GdsIconCategory, type GdsIconTone } from './icons';
+import { resolveGdsAxisTokens } from '@sovereignsquad/gds-theme';
+import { GdsGeneratedAvatar, type GdsAvatarSize } from './GdsGeneratedAvatar';
+import { GdsIcon, getGdsIconKeys, getGdsIconMetadata, gdsIconToneColor, type GdsIconCategory, type GdsIconSize, type GdsIconTone } from './icons';
 
 const CATEGORIES: GdsIconCategory[] = [
   'action', 'status', 'resource', 'navigation', 'media', 'feedback', 'system', 'content', 'commerce', 'security',
 ];
 const TONES: GdsIconTone[] = ['default', 'primary', 'success', 'warning', 'danger', 'info', 'muted'];
+const ICON_SIZES: GdsIconSize[] = ['xs', 'sm', 'md', 'lg', 'action'];
+const AVATAR_SIZES: GdsAvatarSize[] = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'];
+const SIZE_TOKENS = resolveGdsAxisTokens(undefined);
+
+/** The avatar token of the default theme, following its one reference to a control height. */
+function avatarSizeValue(size: GdsAvatarSize) {
+  const value = SIZE_TOKENS[`--gds-avatar-size-${size}`];
+  return SIZE_TOKENS[/^var\((--[\w-]+)\)$/.exec(value)?.[1] ?? ''] ?? value;
+}
 
 /** Reference for the icon system: dictionary, categories, tones, and the decorative/informative contract. */
 export function GdsIconSystemReference() {
@@ -42,6 +53,28 @@ export function GdsIconSystemReference() {
             </Group>
           </Stack>
         ))}
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-named-size-reference="">
+        <Text fw={700}>Named icon and avatar sizes</Text>
+        <Group gap="inline-gap-loose" align="flex-end">
+          {ICON_SIZES.map((size) => (
+            <Stack key={size} gap="text-gap-xtight" align="center">
+              <GdsIcon icon="Star" size={size} />
+              <Text size="xs">{size}</Text>
+              <Code>{SIZE_TOKENS[`--gds-icon-size-${size}`]}</Code>
+            </Stack>
+          ))}
+        </Group>
+        <Group gap="inline-gap-loose" align="flex-end">
+          {AVATAR_SIZES.map((size) => (
+            <Stack key={size} gap="text-gap-xtight" align="center">
+              <GdsGeneratedAvatar name="Ada Lovelace" size={size} />
+              <Text size="xs">{size}</Text>
+              <Code>{avatarSizeValue(size)}</Code>
+            </Stack>
+          ))}
+        </Group>
       </Stack>
 
       <Stack gap="text-gap-tight">
