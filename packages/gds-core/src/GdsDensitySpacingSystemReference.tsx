@@ -1,9 +1,14 @@
 import { Box, Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTh, TableThead, TableTr } from '@mantine/core';
 import {
   GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
-  resolveGdsDensityTokens, formatGdsLengthPx, gdsSpaceRoleKey,
+  resolveGdsDensityTokens, resolveGdsAxisTokens, formatGdsLengthPx, gdsSpaceRoleKey,
 } from '@sovereignsquad/gds-theme';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
+
+const SURFACE_HEIGHTS = [
+  { name: '--gds-layout-sheet-height', value: 'var(--gds-layout-sheet-height)' },
+  { name: '--gds-layout-notice-max-height', value: 'var(--gds-layout-notice-max-height)' },
+] as const;
 
 /** Reference for the density/spacing axis: spacing steps, space roles and control heights read from resolveGdsDensityTokens(). */
 export function GdsDensitySpacingSystemReference() {
@@ -98,6 +103,27 @@ export function GdsDensitySpacingSystemReference() {
           </TableTbody>
         </Table>
 </GdsTableScrollContainer>
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-surface-height-reference="">
+        <Text fw={700}>Surface heights — bounded by the visible viewport</Text>
+        <Text size="sm">
+          A product passes one of these as the <Code>size</Code> of a bottom sheet or the <Code>mah</Code> of
+          a notice. Each box below is held to its token and scrolls.
+        </Text>
+        <Group gap="inline-gap" align="flex-start" grow preventGrowOverflow={false}>
+          {SURFACE_HEIGHTS.map(({ name, value }) => (
+            <Stack key={name} gap="text-gap-tight">
+              <Code>{name}</Code>
+              <Code>{resolveGdsAxisTokens(undefined)[name]}</Code>
+              <Box mah={value} style={{ overflowY: 'auto' }} tabIndex={0} role="region" aria-label={name}>
+                {GDS_SPACE_STEPS.flatMap((step) => GDS_CONTROL_SIZES.map((size) => (
+                  <Text key={`${step}-${size}`} size="sm">{step} / {size}</Text>
+                )))}
+              </Box>
+            </Stack>
+          ))}
+        </Group>
       </Stack>
     </Stack>
   );

@@ -95,7 +95,7 @@ function SortableRow({ item, index, total, disabled, reducedMotion, onStep }: Ro
         data-gds-sortable-step={direction}
         onClick={() => onStep(index, to)}
       >
-        <Icon size="1.25rem" aria-hidden />
+        <Icon size="1.25rem" data-gds-icon-size="action" aria-hidden />
       </ActionIcon>
     );
   };
@@ -131,7 +131,7 @@ function SortableRow({ item, index, total, disabled, reducedMotion, onStep }: Ro
             {...sortable.listeners}
             aria-label={named(t('gds.sortable.reorder', 'Reorder {item}'))}
           >
-            <GdsIcons.DragHandle size="1.25rem" aria-hidden />
+            <GdsIcons.DragHandle size="1.25rem" data-gds-icon-size="action" aria-hidden />
           </ActionIcon>
         )}
         {/* A rem minimum moves the buttons to their own line when large text would squeeze the name. */}

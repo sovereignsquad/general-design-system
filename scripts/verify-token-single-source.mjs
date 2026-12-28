@@ -31,7 +31,7 @@ const AXIS_PREFIXES = [
   '--gds-elevation-', '--gds-reaction-', '--gds-focus-ring-w', '--gds-focus-ring-o',
   '--gds-focus-ring-s', '--gds-focus-ring-c', '--gds-transition-scope', '--gds-motion-',
   '--gds-layout-', '--gds-stroke-', '--gds-surface-stripe-', '--gds-surface-header-', '--gds-disclosure-',
-  '--gds-heading-', '--gds-primary-action-',
+  '--gds-heading-', '--gds-primary-action-', '--gds-avatar-size-', '--gds-icon-size-',
 ];
 const isAxisToken = (name) => AXIS_PREFIXES.some((p) => name.startsWith(p));
 

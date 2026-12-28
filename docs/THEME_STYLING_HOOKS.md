@@ -34,6 +34,39 @@ A button whose label may run to two or three lines, such as a full-width action 
 
 The button is never shorter than its own size or the medium (44px) control step. It is for one label, not for stacked icon and text.
 
+## Named sizes
+
+| Token | Purpose |
+|---|---|
+| `--gds-avatar-size-2xs` | Used for `GdsGeneratedAvatar` `size="2xs"` (24px) |
+| `--gds-avatar-size-xs` | Used for `size="xs"`; follows `--gds-control-height-xs`, so it moves with density |
+| `--gds-avatar-size-sm` | Used for `size="sm"`; follows `--gds-control-height-sm`, so it moves with density |
+| `--gds-avatar-size-md` | Used for `size="md"`; follows `--gds-control-height-md`, so it moves with density |
+| `--gds-avatar-size-lg` | Used for `size="lg"`; follows `--gds-control-height-lg`, so it moves with density |
+| `--gds-avatar-size-xl` | Used for `size="xl"`; follows `--gds-control-height-xl`, so it moves with density |
+| `--gds-avatar-size-2xl` | Used for `size="2xl"` (96px) |
+| `--gds-icon-size-xs` | Used for `GdsIcon` `size="xs"` (0.875rem) |
+| `--gds-icon-size-sm` | Used for `GdsIcon` `size="sm"` (1rem) |
+| `--gds-icon-size-md` | Used for `GdsIcon` `size="md"` (1.125rem) |
+| `--gds-icon-size-lg` | Used for `GdsIcon` `size="lg"` (1.35rem) |
+| `--gds-icon-size-action` | Used for `GdsIcon` `size="action"` and the `GdsSortableList` move buttons (1.25rem) |
+
+Mantine `Avatar` has its own size scale; these tokens do not change it. An avatar that can be clicked needs a 44px target, so give a smaller one a larger button around it.
+
+A sheet or notice takes a height token from the product:
+
+```tsx
+<GdsSheet opened={opened} onClose={close} size="var(--gds-layout-sheet-height)" policy={{ mobileFullscreen: false }}>
+```
+
+`GdsSheet` is full screen on a phone by default and then ignores `size`.
+
+`--gds-chat-mention-list-max-height`, set on or above a `GdsChatComposer`, caps its mention list. The list still shows whole rows, never more than fit the visible viewport. `mentionListMaxRows` caps the row count.
+
+## Wrapping a badge label
+
+In accessibility mode a badge wraps its label and grows; a circle badge keeps its shape. Outside the mode, `GdsBadge` takes `wrap`, and any other badge takes `data-gds-badge-wrap`.
+
 ## Opting one element out of preset theming
 
 `[data-gds-fixed-tone]` is a hook consumers set themselves. Every rule gated on
@@ -142,6 +175,8 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-rail-width` | Used for width of an icon-only `rail` sidebar in `DiscoveryShell` |
 | `--gds-layout-lede-max-width` | Used for maximum width of the lede under a page title in `GdsPageTemplates` and the gds-admin `WorkspaceHeader` |
 | `--gds-layout-form-max-width` | Used for width of the `AuthShell` form column |
+| `--gds-layout-sheet-height` | Offered for the `size` of a bottom sheet: 80% of the visible viewport, at most 37.5rem |
+| `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
 | `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |
 | `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |

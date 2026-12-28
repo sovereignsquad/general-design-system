@@ -232,7 +232,7 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   // Each axis owns a token prefix, so the prefix is the category — a new axis must add a
   // branch here, or its tokens validate as colour and fail loudly rather than shipping
   // unvalidated.
-  if (/^(radius|space|control-(height|padding-x|font-size|icon-size|gap)|font-size|shell-height|layout)-/.test(role)) return 'dimension';
+  if (/^(radius|space|control-(height|padding-x|font-size|icon-size|gap)|font-size|shell-height|layout|avatar-size|icon-size)-/.test(role)) return 'dimension';
   if (/^focus-ring-(width|offset)$/.test(role)) return 'dimension';
   if (/^(stroke-width|surface-stripe-|surface-header-rule-width$|disclosure-(edge-width|rule-width|joined-edge-width)$)/.test(role)) return 'dimension';
   if (/^stroke-style(-control|-divider)?$/.test(role)) return 'keyword';

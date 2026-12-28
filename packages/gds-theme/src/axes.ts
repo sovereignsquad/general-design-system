@@ -163,6 +163,10 @@ export interface GdsLayoutAxis {
   ledeMaxWidth?: string;
   /** Max width of a single form column, such as a sign-in card. */
   formMaxWidth?: string;
+  /** Height of a bottom sheet, for a drawer `size`. */
+  sheetHeight?: string;
+  /** Tallest a notice fixed over content may grow before it scrolls. */
+  noticeMaxHeight?: string;
   /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
   structure?: Partial<GdsLayoutStructure>;
 }
@@ -691,6 +695,8 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   railWidth: '72px',
   ledeMaxWidth: '640px',
   formMaxWidth: '540px',
+  sheetHeight: 'min(calc(var(--gds-viewport-height, 100vh) * 0.8), 37.5rem)',
+  noticeMaxHeight: 'calc(var(--gds-viewport-height, 100vh) * 0.4)',
   structure: {
     navigation: 'sidebar',
     sidebarStyle: 'full',
@@ -1132,6 +1138,28 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
 }
 
 /**
+ * Resolves the named avatar and icon sizes into `--gds-avatar-size-*` and `--gds-icon-size-*`.
+ * `xs` to `xl` avatars reference the control height of the same step, so they follow density.
+ * A theme replaces a value through its CSS variables.
+ */
+export function resolveGdsSizeTokens(): Record<string, string> {
+  return {
+    '--gds-avatar-size-2xs': '24px',
+    '--gds-avatar-size-xs': 'var(--gds-control-height-xs)',
+    '--gds-avatar-size-sm': 'var(--gds-control-height-sm)',
+    '--gds-avatar-size-md': 'var(--gds-control-height-md)',
+    '--gds-avatar-size-lg': 'var(--gds-control-height-lg)',
+    '--gds-avatar-size-xl': 'var(--gds-control-height-xl)',
+    '--gds-avatar-size-2xl': '96px',
+    '--gds-icon-size-xs': '0.875rem',
+    '--gds-icon-size-sm': '1rem',
+    '--gds-icon-size-md': '1.125rem',
+    '--gds-icon-size-lg': '1.35rem',
+    '--gds-icon-size-action': '1.25rem',
+  };
+}
+
+/**
  * Resolves a layout axis into `--gds-layout-*` custom properties.
  *
  * Emitted unconditionally, like shape and density: every preset gets the full `--gds-layout-*`
@@ -1166,6 +1194,8 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-rail-width': merged.railWidth,
     '--gds-layout-lede-max-width': merged.ledeMaxWidth,
     '--gds-layout-form-max-width': merged.formMaxWidth,
+    '--gds-layout-sheet-height': merged.sheetHeight,
+    '--gds-layout-notice-max-height': merged.noticeMaxHeight,
     '--gds-layout-grid-columns': String(structure.gridColumns),
     // `initial` leaves the property guaranteed-invalid, so each shell's own fallback width applies.
     '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[structure.contentWidth],
@@ -1601,6 +1631,7 @@ export function resolveGdsAxisTokens(
     ...resolveGdsDensityTokens(axes?.density ?? GDS_DEFAULT_DENSITY_AXIS, String(themeId)),
     // Fixed, not per-theme — see resolveGdsShellHeightTokens.
     ...resolveGdsShellHeightTokens(),
+    ...resolveGdsSizeTokens(),
     // Shell geometry (issue 698): unconditional, like shape/density above — every preset gets
     // the full `--gds-layout-*` namespace even with no layout axis declared.
     ...resolveGdsLayoutTokens(axes?.layout ?? GDS_DEFAULT_LAYOUT_AXIS, String(themeId)),

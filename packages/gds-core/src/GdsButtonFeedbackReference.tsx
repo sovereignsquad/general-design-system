@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Badge, Box, Button, Group, SegmentedControl, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Badge, Box, Button, Group, SegmentedControl, SimpleGrid, Stack, Switch, Text } from '@mantine/core';
+import { GdsBadge } from './GdsBadge';
 import { GdsVocabulary } from './vocabulary';
 import type { SemanticActionDefinition } from './vocabulary';
 import {
@@ -297,6 +298,17 @@ export function GdsButtonFeedbackReference() {
         </Box>
         <Box maw={200}>
           <Button data-gds-button-wrap="" variant="light" fullWidth justify="flex-start">Continue without creating an account on this device</Button>
+        </Box>
+        <Box maw={200}>
+          <GdsBadge tone="info" icon="Info" wrap label="Save this search and send me an alert when a new session opens" />
+        </Box>
+        <Box maw={200}>
+          <Badge variant="light">Download the full timetable for everyone in your household</Badge>
+        </Box>
+        <Box maw={200}>
+          <Switch label="Save this search and send me an alert when a new session opens" />
+        </Box>
+        <Box maw={200}>
         </Box>
       </Stack>
 

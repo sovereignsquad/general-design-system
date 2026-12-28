@@ -1372,6 +1372,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '  overflow-wrap: break-word;\n  word-break: break-all;\n',
       once: true,
       requiresBuild: ['playground'],
+    }, {
+      id: 'word-wrap-detects-clipped-badge-labels',
+      claim: 'Detects a badge label cut off in accessibility mode',
+      file: 'packages/gds-theme/styles.css',
+      find: '  white-space: normal;\n  overflow-wrap: break-word;\n  text-overflow: clip;\n',
+      replace: '  white-space: nowrap;\n  overflow-wrap: break-word;\n  text-overflow: clip;\n',
+      once: true,
+      requiresBuild: ['playground'],
     }],
   },
   {

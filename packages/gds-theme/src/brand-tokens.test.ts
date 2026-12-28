@@ -282,3 +282,62 @@ describe('createBrandTheme contrast boundary', () => {
     );
   });
 });
+
+describe('createBrandTheme cssVariables', () => {
+  const roles = { primary: '#1d4ed8', page: '#ffffff', text: '#111827' };
+  const provided = (theme: { other: unknown }) => (theme.other as { gdsCssVariables: Record<string, string> }).gdsCssVariables;
+
+  it('adds and replaces variables, over derived values and overrides', () => {
+    const result = createBrandTheme({
+      roles,
+      cssVariables: { '--gds-app-gutter': '1.5rem', '--gds-radius-card': '2px' },
+      overrides: { other: { gdsCssVariables: { '--gds-radius-card': '9px', '--gds-app-other': '1px' } } },
+    });
+    for (const variables of [result.cssVariables, provided(result.mantineTheme)]) {
+      expect(variables['--gds-app-gutter']).toBe('1.5rem');
+      expect(variables['--gds-radius-card']).toBe('2px');
+    }
+    expect(provided(result.mantineTheme)['--gds-app-other']).toBe('1px');
+    expect(result.contrast.findings).toEqual(createBrandTheme({ roles }).contrast.findings);
+  });
+
+  it('takes a dark value through the -dark name and keeps the derived one otherwise', () => {
+    const derived = createBrandTheme({ roles }).cssVariables;
+    const light = createBrandTheme({ roles, cssVariables: { '--gds-bg-surface': '#fafafa' } }).cssVariables;
+    expect(light['--gds-bg-surface-dark']).toBe(derived['--gds-bg-surface-dark']);
+    const dark = createBrandTheme({ roles, cssVariables: { '--gds-bg-surface-dark': '#101820' } }).cssVariables;
+    expect(dark['--gds-bg-surface']).toBe(derived['--gds-bg-surface']);
+    expect(dark['--gds-bg-surface-dark']).toBe('#101820');
+  });
+
+  it('throws when replaced text cannot be read, in either scheme', () => {
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-text-body': '#eeeeee' } })).toThrow(GdsBrandThemeError);
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-bg-page-dark': '#ffffff' } })).toThrow(/WCAG/);
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-text-primary': 'var(--app-ink)' } })).toThrow(GdsBrandThemeError);
+  });
+
+  it('reports a replaced non-text pair and throws it only under strict', () => {
+    const cssVariables = { '--gds-brand-accent': '#f4f4f4' } as const;
+    const result = createBrandTheme({ roles, cssVariables });
+    expect(result.contrast.findings.map((finding) => `${finding.pair} ${finding.scheme}`)).toContain('brand.accent on bg.page light');
+    expect(() => createBrandTheme({ roles, cssVariables, strict: true })).toThrow(GdsBrandThemeError);
+  });
+
+  it('judges a replaced pair by its replacement', () => {
+    const failing = { ...roles, accent: '#f4f4f4' };
+    const result = createBrandTheme({ roles: failing, cssVariables: { '--gds-brand-accent': '#1d4ed8', '--gds-brand-accent-dark': '#93c5fd' } });
+    expect(result.contrast.findings.filter((finding) => finding.pair === 'brand.accent on bg.page')).toEqual([]);
+  });
+
+  it.each(['harbor', 'ochre'] as const)('applies to %s and rejects unreadable replaced text', (id) => {
+    const result = createBrandTheme(id, { cssVariables: { '--gds-app-gutter': '1.5rem' } });
+    expect(result.cssVariables['--gds-app-gutter']).toBe('1.5rem');
+    expect(provided(result.mantineTheme)['--gds-app-gutter']).toBe('1.5rem');
+    expect(() => createBrandTheme(id, { cssVariables: { '--gds-text-on-inverse': result.cssVariables['--gds-bg-inverse'] as string } })).toThrow(GdsBrandThemeError);
+  });
+
+  it('rejects a name outside --gds-* and an empty value', () => {
+    expect(() => createBrandTheme({ roles, cssVariables: { '--app-x': '1px' } as never })).toThrow(GdsBrandThemeError);
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-x': ' ' } })).toThrow(GdsBrandThemeError);
+  });
+});

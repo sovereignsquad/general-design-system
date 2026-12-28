@@ -17,15 +17,20 @@ import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
  * sets the shape.
  */
 
-/** The set avatar sizes; each follows the theme's control height of the same step. */
-export type GdsAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+/**
+ * The set avatar sizes, from `--gds-avatar-size-*`: `xs` to `xl` follow the theme's control height
+ * of the same step, `2xs` is 24px and `2xl` is 96px. These are not Mantine's `Avatar` sizes.
+ */
+export type GdsAvatarSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 const SET_SIZES: Record<GdsAvatarSize, string> = {
-  xs: 'var(--gds-control-height-xs)',
-  sm: 'var(--gds-control-height-sm)',
-  md: 'var(--gds-control-height-md)',
-  lg: 'var(--gds-control-height-lg)',
-  xl: 'var(--gds-control-height-xl)',
+  '2xs': 'var(--gds-avatar-size-2xs, 24px)',
+  xs: 'var(--gds-avatar-size-xs, var(--gds-control-height-xs))',
+  sm: 'var(--gds-avatar-size-sm, var(--gds-control-height-sm))',
+  md: 'var(--gds-avatar-size-md, var(--gds-control-height-md))',
+  lg: 'var(--gds-avatar-size-lg, var(--gds-control-height-lg))',
+  xl: 'var(--gds-avatar-size-xl, var(--gds-control-height-xl))',
+  '2xl': 'var(--gds-avatar-size-2xl, 96px)',
 };
 
 /**
@@ -69,8 +74,9 @@ export interface GdsGeneratedAvatarProps {
    */
   src?: string;
   /**
-   * Rendered size (width = height): a set size (`'xs'`-`'xl'`), a number in pixels, or a CSS
-   * length. Defaults to `'2.5em'`.
+   * Rendered size (width = height): a set size (`'2xs'`-`'2xl'`), a number in pixels, or a CSS
+   * length. Defaults to `'2.5em'`. A clickable avatar smaller than 44px needs a 44px target
+   * around it.
    */
   size?: GdsAvatarSize | number | string;
   /** Defaults to `'theme'` — the mark follows the active theme like every generated surface. */

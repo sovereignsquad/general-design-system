@@ -37,7 +37,7 @@ produces the same result, on the server and the client alike.
 | Prop | Behaviour |
 |---|---|
 | `src` | Photo, cropped to the avatar's shape. The initials mark shows while it is absent, loading, or failed to load; a new URL is tried again |
-| `size` | `'xs'` to `'xl'` follow `--gds-control-height-*`; a number or CSS length is used as given. Default `'2.5em'` |
+| `size` | `'2xs'` to `'2xl'` follow `--gds-avatar-size-*` (24px, the control heights `xs` to `xl`, 96px); a number or CSS length is used as given. Default `'2.5em'`. A clickable avatar under 44px needs a 44px target |
 | `name` | Required. Accessible name and source of the initials |
 | `seed` | Stable identity for the gradient angle; defaults to `name` |
 | `ringTone` | A ring in a token colour: `brand`, `brand-accent`, a state role or a category accent. Not announced, so say what it means in text or in `name` |
