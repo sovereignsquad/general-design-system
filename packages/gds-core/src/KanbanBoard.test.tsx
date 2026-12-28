@@ -3,6 +3,7 @@ import { createEvent, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { KanbanBoard, KanbanColumn, type KanbanColumnData, type KanbanItem } from './KanbanBoard.client';
+import { columnLaneAt } from './kanbanLanes';
 
 // jsdom does not implement real layout (getBoundingClientRect returns 0-rects), so a
 // genuine pointer/keyboard dnd-kit drag gesture cannot be reliably simulated here —
@@ -438,5 +439,26 @@ describe('KanbanBoard drop rules', () => {
       <KanbanBoard columns={columns} onMoveItem={vi.fn()} enableDrag canMoveItem={() => false} />,
     );
     expect(container.querySelector('[data-gds-kanban-drop-blocked]')).toBeNull();
+  });
+});
+
+describe('columnLaneAt', () => {
+  const rect = (left: number, top: number, width: number, height: number) => ({ left, top, right: left + width, bottom: top + height });
+  const board = rect(0, 0, 600, 800);
+  const sideBySide = [rect(0, 0, 200, 800), rect(200, 0, 200, 120)];
+
+  it('takes a point below a shorter column in its lane', () => {
+    expect(columnLaneAt({ x: 300, y: 700 }, board, sideBySide, false)).toBe(1);
+  });
+
+  it('takes no point outside the board or between lanes', () => {
+    expect(columnLaneAt({ x: 300, y: 900 }, board, sideBySide, false)).toBe(-1);
+    expect(columnLaneAt({ x: 500, y: 100 }, board, sideBySide, false)).toBe(-1);
+  });
+
+  it('uses the height of each column when stacked', () => {
+    const stacked = [rect(0, 0, 300, 200), rect(0, 220, 600, 100)];
+    expect(columnLaneAt({ x: 500, y: 250 }, board, stacked, true)).toBe(1);
+    expect(columnLaneAt({ x: 500, y: 100 }, board, stacked, true)).toBe(0);
   });
 });

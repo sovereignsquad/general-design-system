@@ -19,6 +19,7 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
+import { columnLaneAt } from './kanbanLanes';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GdsIcon } from './icons';
@@ -661,17 +662,23 @@ export function KanbanBoard<
     return !canMoveItem(activeItem.item, activeItem.column, column);
   }
 
-  // With drop rules, a release resolves only inside the column under the card, so a closed
-  // column never hands the card to its neighbour.
+  // With drop rules, a release resolves only within the lane of the column under the card, so a
+  // closed column never hands the card to its neighbour.
   const collisionWithinColumn: CollisionDetection = (args) => {
     const point = args.pointerCoordinates ?? {
       x: args.collisionRect.left + args.collisionRect.width / 2,
       y: args.collisionRect.top + args.collisionRect.height / 2,
     };
-    const element = Array.from(boardRef.current?.querySelectorAll('[data-gds-kanban-column]') ?? []).find((candidate) => {
-      const rect = candidate.getBoundingClientRect();
-      return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
-    });
+    const board = boardRef.current;
+    if (!board) return [];
+    const elements = Array.from(board.querySelectorAll('[data-gds-kanban-column]'));
+    const index = columnLaneAt(
+      point,
+      board.getBoundingClientRect(),
+      elements.map((candidate) => candidate.getBoundingClientRect()),
+      resolvedOrientation === 'stacked',
+    );
+    const element = elements[index];
     const column = columns.find((candidate) => candidate.id === element?.getAttribute('data-gds-kanban-column'));
     if (!column) return [];
     const ids = new Set([column.id, ...column.items.map((item) => item.id)]);
