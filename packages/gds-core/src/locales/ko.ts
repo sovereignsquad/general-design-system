@@ -584,4 +584,8 @@ export const ko = {
   'gds.browseCanvas.mapLabel': "지도",
   'gds.browseCanvas.listOnlyTitle': "지도를 사용할 수 없습니다.",
   'gds.browseCanvas.listOnlyDescription': "목록을 사용하여 결과를 찾아보세요.",
+  'gds.kanban.moveUp': "위로 이동",
+  'gds.kanban.moveDown': "아래로 이동",
+  'gds.kanban.moveToTop': "맨 위로 이동",
+  'gds.kanban.moveToBottom': "맨 아래로 이동",
 };

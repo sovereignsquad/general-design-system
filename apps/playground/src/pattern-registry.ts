@@ -792,7 +792,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'operations',
     section: 'Editing & Content Ops',
-    summary: 'Governed responsive kanban board: portrait mobile stacks columns vertically, landscape/tablet/desktop render multi-column with horizontal scroll. Cards always offer a keyboard-accessible move menu, plus an opt-in pointer/touch/keyboard drag handle (enableDrag) built on accessible sensors rather than native drag-and-drop. Columns support server-pagination counts (totalCount), a per-column footer for load-more/pagination (renderColumnFooter), and controlled collapse/expand (collapsible + collapsedColumnIds).',
+    summary: 'Governed responsive kanban board: portrait mobile stacks columns vertically, landscape/tablet/desktop render multi-column with horizontal scroll. Cards always offer a keyboard-accessible move menu, plus an opt-in pointer/touch/keyboard drag handle (enableDrag) built on accessible sensors rather than native drag-and-drop. Columns support server-pagination counts (totalCount), a per-column footer for load-more/pagination (renderColumnFooter), and controlled collapse/expand (collapsible + collapsedColumnIds). reorderable adds moves within a column to the card menu, and dropOnCollapsed lets a folded column accept a dragged card.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'KanbanBoard',
   },

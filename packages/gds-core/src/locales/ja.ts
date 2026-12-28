@@ -584,4 +584,8 @@ export const ja = {
   'gds.browseCanvas.mapLabel': "地図",
   'gds.browseCanvas.listOnlyTitle': "地図は利用できません",
   'gds.browseCanvas.listOnlyDescription': "リストを使用して結果を参照します。",
+  'gds.kanban.moveUp': "上へ移動",
+  'gds.kanban.moveDown': "下へ移動",
+  'gds.kanban.moveToTop': "一番上へ移動",
+  'gds.kanban.moveToBottom': "一番下へ移動",
 };

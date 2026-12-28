@@ -105,8 +105,10 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Interaction | Keys / behavior | Provided by |
 |---|---|---|
 | Move a card to another column | Each card exposes a **"Move to column" menu** trigger (a labeled button, `"Move: {item}"`); `Enter`/`Space` opens it, arrow keys + `Enter` pick the target column. This is the guaranteed keyboard/SR path and is **always present**. | GDS |
-| Optional pointer/keyboard drag (`enableDrag`) | Adds a separate, labeled, keyboard-focusable drag handle built on `@dnd-kit` keyboard/pointer sensors (no native HTML5 drag). It never replaces the move menu. Verified by `verify:kanban-drag-accessibility-runtime`. | GDS |
-| Collapse / expand a column (`collapsible`) | The disclosure toggle is a `button` with `aria-expanded` + `aria-controls`; `Enter`/`Space` folds the column to its title + count. A collapsed column is not a drop target. | GDS |
+| Optional pointer/keyboard drag (`enableDrag`) | Adds a separate, labeled, keyboard-focusable drag handle built on `@dnd-kit` keyboard/pointer sensors (no native HTML5 drag). Space or Enter picks up and drops, each arrow press moves one place or one column, Escape cancels. It never replaces the move menu. Verified by `verify:kanban-drag-accessibility-runtime`. | GDS |
+| Collapse / expand a column (`collapsible`) | The disclosure toggle is a `button` with `aria-expanded` + `aria-controls`; `Enter`/`Space` folds the column to its title + count. A collapsed column is a drop target only with `dropOnCollapsed`; focus then moves to its toggle. | GDS |
+| Reorder (`reorderable`) | The card menu gains Move up, Move down, Move to top and Move to bottom. Focus stays with the card and the new position is announced. | GDS |
+| Target size | Drag, menu and fold buttons are 44px on touch screens. | GDS |
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
 | Equal columns (`columnSizing="equal"`) | A collapsed column keeps its toggle, count and heading; the heading is set vertically. | GDS |
 | Drop rules (`canMoveItem`) | Disallowed columns are absent from the move menu. A drag over one is announced as not allowed and the card returns on release. | GDS |

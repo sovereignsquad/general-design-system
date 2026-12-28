@@ -584,4 +584,8 @@ export const he = {
   'gds.browseCanvas.mapLabel': "מפה",
   'gds.browseCanvas.listOnlyTitle': "המפה אינה זמינה",
   'gds.browseCanvas.listOnlyDescription': "השתמש ברשימה כדי לעיין בתוצאות.",
+  'gds.kanban.moveUp': "הזזה למעלה",
+  'gds.kanban.moveDown': "הזזה למטה",
+  'gds.kanban.moveToTop': "העברה לראש",
+  'gds.kanban.moveToBottom': "העברה לתחתית",
 };

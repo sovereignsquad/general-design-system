@@ -2349,11 +2349,11 @@ function KanbanBoardDemo() {
           return { ...column, items: [...withoutItem.slice(0, insertAt), item, ...withoutItem.slice(insertAt)] };
         }
         if (column.id === fromColumnId) {
-          return { ...column, items: column.items.filter((candidate) => candidate.id !== itemId) };
+          return { ...column, totalCount: (column.totalCount ?? column.items.length) - 1, items: column.items.filter((candidate) => candidate.id !== itemId) };
         }
         if (column.id === toColumnId) {
           const insertAt = toIndex ?? column.items.length;
-          return { ...column, items: [...column.items.slice(0, insertAt), item, ...column.items.slice(insertAt)] };
+          return { ...column, totalCount: (column.totalCount ?? column.items.length) + 1, items: [...column.items.slice(0, insertAt), item, ...column.items.slice(insertAt)] };
         }
         return column;
       });
@@ -2390,6 +2390,8 @@ function KanbanBoardDemo() {
         columns={columns}
         onMoveItem={handleMoveItem}
         enableDrag
+        reorderable
+        dropOnCollapsed
         collapsible
         columnPanZone="header"
         collapsedColumnIds={collapsedColumnIds}

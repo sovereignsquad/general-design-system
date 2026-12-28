@@ -584,4 +584,8 @@ export const zh = {
   'gds.browseCanvas.mapLabel': "地图",
   'gds.browseCanvas.listOnlyTitle': "地图不可用",
   'gds.browseCanvas.listOnlyDescription': "使用列表浏览结果。",
+  'gds.kanban.moveUp': "上移",
+  'gds.kanban.moveDown': "下移",
+  'gds.kanban.moveToTop': "移到顶部",
+  'gds.kanban.moveToBottom': "移到底部",
 };
