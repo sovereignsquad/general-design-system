@@ -82,7 +82,13 @@ try {
           failures.push(`${label}: the preset never applied on ${overlay.route}.`);
           continue;
         }
-        if (!(await evaluate(client, overlay.open))) {
+        // The demo entry can mount after the page reports ready.
+        let opened = false;
+        for (let i = 0; i < 50 && !opened; i += 1) {
+          opened = await evaluate(client, overlay.open);
+          if (!opened) await wait(100);
+        }
+        if (!opened) {
           failures.push(`${label}: could not find the control that opens it on ${overlay.route}.`);
           continue;
         }

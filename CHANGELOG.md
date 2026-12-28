@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.13.0 - 2026-12-28 — Wide-screen task boards and panels
 
 ### Wide-screen boards and panels
 

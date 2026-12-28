@@ -1334,7 +1334,7 @@ export const RUNTIME_GATE_MUTANTS = [
       id: 'card-surface-detects-ignored-declared-surface',
       claim: 'Detects Card painting the body colour over a preset\'s declared opaque surface (#865)',
       file: 'packages/gds-theme/src/theme.ts',
-      find: "          background: 'var(--gds-vibe-card, var(--mantine-color-body))',",
+      find: "          background: 'var(--gds-vibe-card, var(--gds-panel-paint, var(--mantine-color-body)))',",
       replace: "          background: 'var(--mantine-color-body)',",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
