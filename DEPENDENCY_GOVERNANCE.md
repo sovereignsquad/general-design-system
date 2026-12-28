@@ -83,7 +83,7 @@ This section is the canonical rule for using Mantine components in a consumer. O
 
 ### Mantine style props
 
-Mantine style props (`c`, `p*`, `m*`, `variant`, `color`, `size`, `radius` and the rest) work on the passthroughs, because the passthroughs are Mantine components. GDS-owned components accept only the props their own types declare; for example, the typography roles take no `c`, `size`, `truncate` or `lineClamp`. Using a style prop is not permission to import `@mantine/core`.
+Mantine style props (`c`, `p*`, `m*`, `variant`, `color`, `size`, `radius` and the rest) work on the passthroughs, because the passthroughs are Mantine components. GDS-owned components accept only the props their own types declare; for example, the typography roles take `lineClamp` and `ta` but no `c`, `size`, `fw`, `lh` or `truncate`. Using a style prop is not permission to import `@mantine/core`.
 
 ### Direct `@mantine/core` imports
 
@@ -119,7 +119,7 @@ Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets a
 | `NavLink` | `SidebarNavItem`, `SemanticNavLink` (`@sovereignsquad/gds-admin`) | |
 | `Paper` | `SectionPanel` | |
 | `Skeleton` | No GDS export | `StateBlock` with `variant="loading"` covers a loading state; `MediaWithFallback` shows a shimmer while its image loads. |
-| `Text` | `BodyText`, `MetadataText`, `LabelText`, `InlineText` | These take only `children`, `id`, `className` and `component`. Colour, size, `truncate` and `lineClamp` have no GDS replacement. |
+| `Text` | `BodyText`, `MetadataText`, `LabelText`, `InlineText` | These take `children`, `id`, `className`, `role` and `component`. `BodyText`, `MetadataText` and `LabelText` also take `lineClamp` (1 to 6 lines; `lineClamp={1}` replaces `truncate`) and `ta` (`start`, `center`, `end`). Size, weight, colour and line height belong to the role and have no prop. |
 | `Title` | `PageTitle`, `SectionTitle`, `CardTitle` | `order` sets the heading level (defaults 1, 2 and 3); there is no `size` prop. |
 | `UnstyledButton` | No GDS export | Use `SemanticButton`, or the `Button` or `ActionIcon` passthrough. |
 
