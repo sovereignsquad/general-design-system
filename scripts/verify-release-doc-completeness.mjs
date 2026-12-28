@@ -33,6 +33,10 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'dates.css', since: '3.14.0', surface: 'opt-in @sovereignsquad/gds-theme/dates.css import for date field types' },
   // 6.8.0 — element-level opt-out from the theme-preset repaint (#724)
   { marker: 'data-gds-fixed-tone', since: '6.8.0', surface: 'element-level opt-out from the theme-preset repaint' },
+  // 7.13.0 — wide-screen task boards and docked panels (#1246)
+  { marker: 'columnSizing', since: '7.13.0', surface: 'KanbanBoard equal column sizing' },
+  { marker: 'canMoveItem', since: '7.13.0', surface: 'KanbanBoard per-card drop rules' },
+  { marker: 'GdsSidePanelLayout', since: '7.13.0', surface: 'side panel docked beside the content' },
 ];
 
 const contentsByFile = Object.fromEntries(
