@@ -97,6 +97,7 @@ Start a full page from a governed page template when one matches the task, befor
 ## Component families
 
 - Layout: `GdsBox`, `GdsStack`, `GdsInline`, `GdsCluster`, `GdsGrid`, `GdsColumnGrid`/`GdsColumnGridItem` (named 12-column track-span grid), `GdsSplit`, `GdsSidebar`, `GdsContainer`, `GdsBleed`
+- Text roles: `PageTitle`, `SectionTitle`, `CardTitle`, `BodyText`, `MetadataText`, `LabelText`, `InlineText`, `InlineEmphasis`. The role sets size, weight, colour and line height (no `size`, `fw`, `c`, `lh` or `truncate`). All but the two inline roles take `lineClamp` (1 to 6) and `ta` (`start`, `center`, `end`)
 - Shells: `AppShell`, `PublicShell`, `AuthShell`, `ArticleShell`, `DiscoveryShell`, `WorkspaceHeader`, `PageHeader`, `GdsBreadcrumbs`, `GdsTabNav` (route tabs as links; `Tabs` is for panels in one page). Page shells render the skip link and the `main` landmark; do not add your own
 - Cards/surfaces: `MetricCard`, `GdsStatFigure`, `ProgressCard`, `GdsMeter`, `ProductCard`, `PublicProductCard`, `EditorialCard`, `EditorialHero`, `InfoCard`, `SectionPanel`, `ReportingSection`, `AccentPanel`, `StatsStrip`
 - Component selection (full rules: COMPONENTS_AND_PATTERNS.md "Component Selection Rules"):

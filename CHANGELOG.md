@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Text role clamping and alignment
+
+- `PageTitle`, `SectionTitle`, `CardTitle`, `BodyText`, `MetadataText` and `LabelText` take `lineClamp` (1 to 6 lines) and `ta` (`start`, `center`, `end`). (#1250)
+- The text roles type `size`, `fw`, `c`, `lh` and `truncate` as `never`, so a spread object that carries one fails to type-check instead of being dropped. `InlineText` and `InlineEmphasis` also reject `lineClamp` and `ta`; their props type is `GdsInlineTextRoleProps`. (#1250)
+
 ## 7.13.0 - 2026-12-28 — Wide-screen task boards and panels
 
 ### Wide-screen boards and panels

@@ -1,13 +1,13 @@
 {
   "generatedAt": null,
-  "commit": "d033616939b111f9acf8329ddfdc9fc6b96478ed",
+  "commit": "78e7e71d36e1e5483cfc74f2e4b6fa58a3b1e4a9",
   "counts": {
     "token-published": 579,
     "token-declared": 497,
     "token-referenced": 198,
     "token-emitted": 1240,
     "export": 1766,
-    "prop": 1472,
+    "prop": 1479,
     "variant": 150,
     "motion-token": 11,
     "motion-shipped": 93,
@@ -58549,7 +58549,7 @@
       "name": "GdsTypographyProps.children",
       "source": {
         "file": "packages/gds-core/src/Typography.tsx",
-        "line": 9
+        "line": 19
       },
       "type": "ReactNode"
     },
@@ -58559,7 +58559,7 @@
       "name": "GdsTypographyProps.id",
       "source": {
         "file": "packages/gds-core/src/Typography.tsx",
-        "line": 9
+        "line": 19
       },
       "type": "string"
     },
@@ -58569,7 +58569,7 @@
       "name": "GdsTypographyProps.className",
       "source": {
         "file": "packages/gds-core/src/Typography.tsx",
-        "line": 9
+        "line": 19
       },
       "type": "string"
     },
@@ -58579,12 +58579,82 @@
       "name": "GdsTypographyProps.role",
       "source": {
         "file": "packages/gds-core/src/Typography.tsx",
-        "line": 9
+        "line": 19
       },
       "type": "AriaRole"
     },
     {
-      "id": "prop:UploadDropzoneProps.title#5829",
+      "id": "prop:GdsTypographyProps.size#5829",
+      "kind": "prop",
+      "name": "GdsTypographyProps.size",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 19
+      },
+      "type": "never"
+    },
+    {
+      "id": "prop:GdsTypographyProps.fw#5830",
+      "kind": "prop",
+      "name": "GdsTypographyProps.fw",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 19
+      },
+      "type": "never"
+    },
+    {
+      "id": "prop:GdsTypographyProps.c#5831",
+      "kind": "prop",
+      "name": "GdsTypographyProps.c",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 19
+      },
+      "type": "never"
+    },
+    {
+      "id": "prop:GdsTypographyProps.lh#5832",
+      "kind": "prop",
+      "name": "GdsTypographyProps.lh",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 19
+      },
+      "type": "never"
+    },
+    {
+      "id": "prop:GdsTypographyProps.truncate#5833",
+      "kind": "prop",
+      "name": "GdsTypographyProps.truncate",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 19
+      },
+      "type": "never"
+    },
+    {
+      "id": "prop:GdsTextBlockProps.lineClamp#5834",
+      "kind": "prop",
+      "name": "GdsTextBlockProps.lineClamp",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 38
+      },
+      "type": "GdsLineClamp"
+    },
+    {
+      "id": "prop:GdsTextBlockProps.ta#5835",
+      "kind": "prop",
+      "name": "GdsTextBlockProps.ta",
+      "source": {
+        "file": "packages/gds-core/src/Typography.tsx",
+        "line": 38
+      },
+      "type": "GdsTextAlign"
+    },
+    {
+      "id": "prop:UploadDropzoneProps.title#5836",
       "kind": "prop",
       "name": "UploadDropzoneProps.title",
       "source": {
@@ -58594,7 +58664,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.description#5830",
+      "id": "prop:UploadDropzoneProps.description#5837",
       "kind": "prop",
       "name": "UploadDropzoneProps.description",
       "source": {
@@ -58604,7 +58674,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.onFilesSelected#5831",
+      "id": "prop:UploadDropzoneProps.onFilesSelected#5838",
       "kind": "prop",
       "name": "UploadDropzoneProps.onFilesSelected",
       "source": {
@@ -58614,7 +58684,7 @@
       "type": "(files: File[]) => void"
     },
     {
-      "id": "prop:UploadDropzoneProps.accept#5832",
+      "id": "prop:UploadDropzoneProps.accept#5839",
       "kind": "prop",
       "name": "UploadDropzoneProps.accept",
       "source": {
@@ -58624,7 +58694,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.acceptedTypesLabel#5833",
+      "id": "prop:UploadDropzoneProps.acceptedTypesLabel#5840",
       "kind": "prop",
       "name": "UploadDropzoneProps.acceptedTypesLabel",
       "source": {
@@ -58634,7 +58704,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.maxSizeLabel#5834",
+      "id": "prop:UploadDropzoneProps.maxSizeLabel#5841",
       "kind": "prop",
       "name": "UploadDropzoneProps.maxSizeLabel",
       "source": {
@@ -58644,7 +58714,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.multiple#5835",
+      "id": "prop:UploadDropzoneProps.multiple#5842",
       "kind": "prop",
       "name": "UploadDropzoneProps.multiple",
       "source": {
@@ -58654,7 +58724,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:UploadDropzoneProps.actionLabel#5836",
+      "id": "prop:UploadDropzoneProps.actionLabel#5843",
       "kind": "prop",
       "name": "UploadDropzoneProps.actionLabel",
       "source": {
@@ -58664,7 +58734,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.mode#5837",
+      "id": "prop:UploadDropzoneProps.mode#5844",
       "kind": "prop",
       "name": "UploadDropzoneProps.mode",
       "source": {
@@ -58674,7 +58744,7 @@
       "type": "'panel' | 'inline'"
     },
     {
-      "id": "variant:UploadDropzoneProps.mode=panel#5838",
+      "id": "variant:UploadDropzoneProps.mode=panel#5845",
       "kind": "variant",
       "name": "UploadDropzoneProps.mode=panel",
       "source": {
@@ -58683,7 +58753,7 @@
       }
     },
     {
-      "id": "variant:UploadDropzoneProps.mode=inline#5839",
+      "id": "variant:UploadDropzoneProps.mode=inline#5846",
       "kind": "variant",
       "name": "UploadDropzoneProps.mode=inline",
       "source": {
@@ -58692,7 +58762,7 @@
       }
     },
     {
-      "id": "prop:UploadDropzoneProps.state#5840",
+      "id": "prop:UploadDropzoneProps.state#5847",
       "kind": "prop",
       "name": "UploadDropzoneProps.state",
       "source": {
@@ -58702,7 +58772,7 @@
       "type": "UploadDropzoneState"
     },
     {
-      "id": "prop:UploadDropzoneProps.selectedFiles#5841",
+      "id": "prop:UploadDropzoneProps.selectedFiles#5848",
       "kind": "prop",
       "name": "UploadDropzoneProps.selectedFiles",
       "source": {
@@ -58712,7 +58782,7 @@
       "type": "string[]"
     },
     {
-      "id": "prop:UploadDropzoneProps.error#5842",
+      "id": "prop:UploadDropzoneProps.error#5849",
       "kind": "prop",
       "name": "UploadDropzoneProps.error",
       "source": {
@@ -58722,7 +58792,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.policyText#5843",
+      "id": "prop:UploadDropzoneProps.policyText#5850",
       "kind": "prop",
       "name": "UploadDropzoneProps.policyText",
       "source": {
@@ -58732,7 +58802,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.progressValue#5844",
+      "id": "prop:UploadDropzoneProps.progressValue#5851",
       "kind": "prop",
       "name": "UploadDropzoneProps.progressValue",
       "source": {
@@ -58742,7 +58812,7 @@
       "type": "number"
     },
     {
-      "id": "prop:UploadDropzoneProps.inputId#5845",
+      "id": "prop:UploadDropzoneProps.inputId#5852",
       "kind": "prop",
       "name": "UploadDropzoneProps.inputId",
       "source": {
@@ -58752,7 +58822,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.describedBy#5846",
+      "id": "prop:UploadDropzoneProps.describedBy#5853",
       "kind": "prop",
       "name": "UploadDropzoneProps.describedBy",
       "source": {
@@ -58762,7 +58832,7 @@
       "type": "string"
     },
     {
-      "id": "prop:UploadDropzoneProps.invalid#5847",
+      "id": "prop:UploadDropzoneProps.invalid#5854",
       "kind": "prop",
       "name": "UploadDropzoneProps.invalid",
       "source": {
@@ -58772,7 +58842,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:UploadDropzoneProps.required#5848",
+      "id": "prop:UploadDropzoneProps.required#5855",
       "kind": "prop",
       "name": "UploadDropzoneProps.required",
       "source": {
@@ -58782,7 +58852,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:UploadDropzoneProps.retryAction#5849",
+      "id": "prop:UploadDropzoneProps.retryAction#5856",
       "kind": "prop",
       "name": "UploadDropzoneProps.retryAction",
       "source": {
@@ -58792,7 +58862,7 @@
       "type": "ReactNode"
     },
     {
-      "id": "prop:UploadDropzoneProps.removeAction#5850",
+      "id": "prop:UploadDropzoneProps.removeAction#5857",
       "kind": "prop",
       "name": "UploadDropzoneProps.removeAction",
       "source": {
@@ -58802,7 +58872,7 @@
       "type": "ReactNode"
     },
     {
-      "id": "prop:UploadDropzoneProps.readonly#5851",
+      "id": "prop:UploadDropzoneProps.readonly#5858",
       "kind": "prop",
       "name": "UploadDropzoneProps.readonly",
       "source": {
@@ -58812,7 +58882,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:SemanticChartFrameProps.title#5852",
+      "id": "prop:SemanticChartFrameProps.title#5859",
       "kind": "prop",
       "name": "SemanticChartFrameProps.title",
       "source": {
@@ -58822,7 +58892,7 @@
       "type": "string"
     },
     {
-      "id": "prop:SemanticChartFrameProps.summary#5853",
+      "id": "prop:SemanticChartFrameProps.summary#5860",
       "kind": "prop",
       "name": "SemanticChartFrameProps.summary",
       "source": {
@@ -58832,7 +58902,7 @@
       "type": "string"
     },
     {
-      "id": "prop:SemanticChartFrameProps.children#5854",
+      "id": "prop:SemanticChartFrameProps.children#5861",
       "kind": "prop",
       "name": "SemanticChartFrameProps.children",
       "source": {
@@ -58842,7 +58912,7 @@
       "type": "ReactNode"
     },
     {
-      "id": "prop:SemanticChartFrameProps.labelledBy#5855",
+      "id": "prop:SemanticChartFrameProps.labelledBy#5862",
       "kind": "prop",
       "name": "SemanticChartFrameProps.labelledBy",
       "source": {
@@ -58852,7 +58922,7 @@
       "type": "string"
     },
     {
-      "id": "prop:SemanticChartFrameProps.describedBy#5856",
+      "id": "prop:SemanticChartFrameProps.describedBy#5863",
       "kind": "prop",
       "name": "SemanticChartFrameProps.describedBy",
       "source": {
@@ -58862,7 +58932,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsPictogramProps.family#5857",
+      "id": "prop:GdsPictogramProps.family#5864",
       "kind": "prop",
       "name": "GdsPictogramProps.family",
       "source": {
@@ -58872,7 +58942,7 @@
       "type": "GdsPictogramFamily"
     },
     {
-      "id": "prop:GdsPictogramProps.pictogram#5858",
+      "id": "prop:GdsPictogramProps.pictogram#5865",
       "kind": "prop",
       "name": "GdsPictogramProps.pictogram",
       "source": {
@@ -58882,7 +58952,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsPictogramProps.treatment#5859",
+      "id": "prop:GdsPictogramProps.treatment#5866",
       "kind": "prop",
       "name": "GdsPictogramProps.treatment",
       "source": {
@@ -58892,7 +58962,7 @@
       "type": "GdsPictogramTreatment"
     },
     {
-      "id": "prop:GdsPictogramProps.scale#5860",
+      "id": "prop:GdsPictogramProps.scale#5867",
       "kind": "prop",
       "name": "GdsPictogramProps.scale",
       "source": {
@@ -58902,7 +58972,7 @@
       "type": "GdsPictogramScale"
     },
     {
-      "id": "prop:GdsPictogramProps.state#5861",
+      "id": "prop:GdsPictogramProps.state#5868",
       "kind": "prop",
       "name": "GdsPictogramProps.state",
       "source": {
@@ -58912,7 +58982,7 @@
       "type": "GdsPictogramState"
     },
     {
-      "id": "prop:GdsPictogramProps.label#5862",
+      "id": "prop:GdsPictogramProps.label#5869",
       "kind": "prop",
       "name": "GdsPictogramProps.label",
       "source": {
@@ -58922,7 +58992,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsPictogramProps.decorative#5863",
+      "id": "prop:GdsPictogramProps.decorative#5870",
       "kind": "prop",
       "name": "GdsPictogramProps.decorative",
       "source": {
@@ -58932,7 +59002,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:GdsProviderProps.children#5864",
+      "id": "prop:GdsProviderProps.children#5871",
       "kind": "prop",
       "name": "GdsProviderProps.children",
       "source": {
@@ -58942,7 +59012,7 @@
       "type": "React.ReactNode"
     },
     {
-      "id": "prop:GdsProviderProps.accessibilityMode#5865",
+      "id": "prop:GdsProviderProps.accessibilityMode#5872",
       "kind": "prop",
       "name": "GdsProviderProps.accessibilityMode",
       "source": {
@@ -58952,7 +59022,7 @@
       "type": "GdsAccessibilityModeSettings"
     },
     {
-      "id": "prop:GdsProviderProps.locale#5866",
+      "id": "prop:GdsProviderProps.locale#5873",
       "kind": "prop",
       "name": "GdsProviderProps.locale",
       "source": {
@@ -58962,7 +59032,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsProviderProps.messages#5867",
+      "id": "prop:GdsProviderProps.messages#5874",
       "kind": "prop",
       "name": "GdsProviderProps.messages",
       "source": {
@@ -58972,7 +59042,7 @@
       "type": "Record<string, string>"
     },
     {
-      "id": "prop:GdsProviderProps.theme#5868",
+      "id": "prop:GdsProviderProps.theme#5875",
       "kind": "prop",
       "name": "GdsProviderProps.theme",
       "source": {
@@ -58982,7 +59052,7 @@
       "type": "MantineThemeOverride"
     },
     {
-      "id": "prop:GdsProviderProps.defaultColorScheme#5869",
+      "id": "prop:GdsProviderProps.defaultColorScheme#5876",
       "kind": "prop",
       "name": "GdsProviderProps.defaultColorScheme",
       "source": {
@@ -58992,7 +59062,7 @@
       "type": "'light' | 'dark' | 'auto'"
     },
     {
-      "id": "variant:GdsProviderProps.defaultColorScheme=light#5870",
+      "id": "variant:GdsProviderProps.defaultColorScheme=light#5877",
       "kind": "variant",
       "name": "GdsProviderProps.defaultColorScheme=light",
       "source": {
@@ -59001,7 +59071,7 @@
       }
     },
     {
-      "id": "variant:GdsProviderProps.defaultColorScheme=dark#5871",
+      "id": "variant:GdsProviderProps.defaultColorScheme=dark#5878",
       "kind": "variant",
       "name": "GdsProviderProps.defaultColorScheme=dark",
       "source": {
@@ -59010,7 +59080,7 @@
       }
     },
     {
-      "id": "variant:GdsProviderProps.defaultColorScheme=auto#5872",
+      "id": "variant:GdsProviderProps.defaultColorScheme=auto#5879",
       "kind": "variant",
       "name": "GdsProviderProps.defaultColorScheme=auto",
       "source": {
@@ -59019,7 +59089,7 @@
       }
     },
     {
-      "id": "prop:GdsProviderProps.forceColorScheme#5873",
+      "id": "prop:GdsProviderProps.forceColorScheme#5880",
       "kind": "prop",
       "name": "GdsProviderProps.forceColorScheme",
       "source": {
@@ -59029,7 +59099,7 @@
       "type": "'light' | 'dark'"
     },
     {
-      "id": "variant:GdsProviderProps.forceColorScheme=light#5874",
+      "id": "variant:GdsProviderProps.forceColorScheme=light#5881",
       "kind": "variant",
       "name": "GdsProviderProps.forceColorScheme=light",
       "source": {
@@ -59038,7 +59108,7 @@
       }
     },
     {
-      "id": "variant:GdsProviderProps.forceColorScheme=dark#5875",
+      "id": "variant:GdsProviderProps.forceColorScheme=dark#5882",
       "kind": "variant",
       "name": "GdsProviderProps.forceColorScheme=dark",
       "source": {
@@ -59047,7 +59117,7 @@
       }
     },
     {
-      "id": "prop:GdsProviderProps.colorSchemeRootElement#5876",
+      "id": "prop:GdsProviderProps.colorSchemeRootElement#5883",
       "kind": "prop",
       "name": "GdsProviderProps.colorSchemeRootElement",
       "source": {
@@ -59057,7 +59127,7 @@
       "type": "() => HTMLElement | undefined"
     },
     {
-      "id": "prop:GdsProviderProps.cssVariablesSelector#5877",
+      "id": "prop:GdsProviderProps.cssVariablesSelector#5884",
       "kind": "prop",
       "name": "GdsProviderProps.cssVariablesSelector",
       "source": {
@@ -59067,7 +59137,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsProviderProps.applyDocumentColorScheme#5878",
+      "id": "prop:GdsProviderProps.applyDocumentColorScheme#5885",
       "kind": "prop",
       "name": "GdsProviderProps.applyDocumentColorScheme",
       "source": {
@@ -59077,7 +59147,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:GdsProviderProps.applyDocumentLanguage#5879",
+      "id": "prop:GdsProviderProps.applyDocumentLanguage#5886",
       "kind": "prop",
       "name": "GdsProviderProps.applyDocumentLanguage",
       "source": {
@@ -59087,7 +59157,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:GdsProviderProps.overlayAdapter#5880",
+      "id": "prop:GdsProviderProps.overlayAdapter#5887",
       "kind": "prop",
       "name": "GdsProviderProps.overlayAdapter",
       "source": {
@@ -59097,7 +59167,7 @@
       "type": "OverlayAdapter"
     },
     {
-      "id": "prop:GdsProviderProps.defaultBadgeIconStyle#5881",
+      "id": "prop:GdsProviderProps.defaultBadgeIconStyle#5888",
       "kind": "prop",
       "name": "GdsProviderProps.defaultBadgeIconStyle",
       "source": {
@@ -59107,7 +59177,7 @@
       "type": "GdsBadgeIconStyle"
     },
     {
-      "id": "prop:GdsProviderProps.themeApplicationMode#5882",
+      "id": "prop:GdsProviderProps.themeApplicationMode#5889",
       "kind": "prop",
       "name": "GdsProviderProps.themeApplicationMode",
       "source": {
@@ -59117,7 +59187,7 @@
       "type": "GdsThemeApplicationMode"
     },
     {
-      "id": "prop:GdsProviderProps.reloadOnThemeChange#5883",
+      "id": "prop:GdsProviderProps.reloadOnThemeChange#5890",
       "kind": "prop",
       "name": "GdsProviderProps.reloadOnThemeChange",
       "source": {
@@ -59127,7 +59197,7 @@
       "type": "boolean"
     },
     {
-      "id": "prop:GdsProviderProps.onBeforeThemeApply#5884",
+      "id": "prop:GdsProviderProps.onBeforeThemeApply#5891",
       "kind": "prop",
       "name": "GdsProviderProps.onBeforeThemeApply",
       "source": {
@@ -59137,7 +59207,7 @@
       "type": "(next: GdsThemeIdentity, previous: GdsThemeIdentity) => void"
     },
     {
-      "id": "prop:GdsProviderProps.onAfterThemeApply#5885",
+      "id": "prop:GdsProviderProps.onAfterThemeApply#5892",
       "kind": "prop",
       "name": "GdsProviderProps.onAfterThemeApply",
       "source": {
@@ -59147,7 +59217,7 @@
       "type": "(identity: GdsThemeIdentity) => void"
     },
     {
-      "id": "prop:GdsThemeBoundaryProps.preset#5886",
+      "id": "prop:GdsThemeBoundaryProps.preset#5893",
       "kind": "prop",
       "name": "GdsThemeBoundaryProps.preset",
       "source": {
@@ -59157,7 +59227,7 @@
       "type": "GdsThemePresetId | string"
     },
     {
-      "id": "prop:GdsThemeBoundaryProps.colorScheme#5887",
+      "id": "prop:GdsThemeBoundaryProps.colorScheme#5894",
       "kind": "prop",
       "name": "GdsThemeBoundaryProps.colorScheme",
       "source": {
@@ -59167,7 +59237,7 @@
       "type": "'light' | 'dark'"
     },
     {
-      "id": "variant:GdsThemeBoundaryProps.colorScheme=light#5888",
+      "id": "variant:GdsThemeBoundaryProps.colorScheme=light#5895",
       "kind": "variant",
       "name": "GdsThemeBoundaryProps.colorScheme=light",
       "source": {
@@ -59176,7 +59246,7 @@
       }
     },
     {
-      "id": "variant:GdsThemeBoundaryProps.colorScheme=dark#5889",
+      "id": "variant:GdsThemeBoundaryProps.colorScheme=dark#5896",
       "kind": "variant",
       "name": "GdsThemeBoundaryProps.colorScheme=dark",
       "source": {
@@ -59185,7 +59255,7 @@
       }
     },
     {
-      "id": "prop:GdsThemeBoundaryProps.extra#5890",
+      "id": "prop:GdsThemeBoundaryProps.extra#5897",
       "kind": "prop",
       "name": "GdsThemeBoundaryProps.extra",
       "source": {
@@ -59195,7 +59265,7 @@
       "type": "Record<string, string | number | boolean | undefined>"
     },
     {
-      "id": "prop:GdsThemeBoundaryProps.children#5891",
+      "id": "prop:GdsThemeBoundaryProps.children#5898",
       "kind": "prop",
       "name": "GdsThemeBoundaryProps.children",
       "source": {
@@ -59205,7 +59275,7 @@
       "type": "ReactNode"
     },
     {
-      "id": "prop:VibeThemePickerProps.value#5892",
+      "id": "prop:VibeThemePickerProps.value#5899",
       "kind": "prop",
       "name": "VibeThemePickerProps.value",
       "source": {
@@ -59215,7 +59285,7 @@
       "type": "GdsThemePresetId"
     },
     {
-      "id": "prop:VibeThemePickerProps.onChange#5893",
+      "id": "prop:VibeThemePickerProps.onChange#5900",
       "kind": "prop",
       "name": "VibeThemePickerProps.onChange",
       "source": {
@@ -59225,7 +59295,7 @@
       "type": "(id: GdsThemePresetId) => void"
     },
     {
-      "id": "prop:VibeThemePickerProps.label#5894",
+      "id": "prop:VibeThemePickerProps.label#5901",
       "kind": "prop",
       "name": "VibeThemePickerProps.label",
       "source": {
@@ -59235,7 +59305,7 @@
       "type": "string"
     },
     {
-      "id": "prop:GdsVibeThemeScopeProps.presetId#5895",
+      "id": "prop:GdsVibeThemeScopeProps.presetId#5902",
       "kind": "prop",
       "name": "GdsVibeThemeScopeProps.presetId",
       "source": {
@@ -59245,7 +59315,7 @@
       "type": "GdsThemePresetId"
     },
     {
-      "id": "prop:GdsVibeThemeScopeProps.scheme#5896",
+      "id": "prop:GdsVibeThemeScopeProps.scheme#5903",
       "kind": "prop",
       "name": "GdsVibeThemeScopeProps.scheme",
       "source": {
@@ -59255,7 +59325,7 @@
       "type": "'light' | 'dark'"
     },
     {
-      "id": "variant:GdsVibeThemeScopeProps.scheme=light#5897",
+      "id": "variant:GdsVibeThemeScopeProps.scheme=light#5904",
       "kind": "variant",
       "name": "GdsVibeThemeScopeProps.scheme=light",
       "source": {
@@ -59264,7 +59334,7 @@
       }
     },
     {
-      "id": "variant:GdsVibeThemeScopeProps.scheme=dark#5898",
+      "id": "variant:GdsVibeThemeScopeProps.scheme=dark#5905",
       "kind": "variant",
       "name": "GdsVibeThemeScopeProps.scheme=dark",
       "source": {
@@ -59273,7 +59343,7 @@
       }
     },
     {
-      "id": "prop:GdsVibeThemeScopeProps.styleProfile#5899",
+      "id": "prop:GdsVibeThemeScopeProps.styleProfile#5906",
       "kind": "prop",
       "name": "GdsVibeThemeScopeProps.styleProfile",
       "source": {
@@ -59283,7 +59353,7 @@
       "type": "GdsStyleProfile"
     },
     {
-      "id": "prop:GdsVibeThemeScopeProps.children#5900",
+      "id": "prop:GdsVibeThemeScopeProps.children#5907",
       "kind": "prop",
       "name": "GdsVibeThemeScopeProps.children",
       "source": {
@@ -59293,7 +59363,7 @@
       "type": "ReactNode"
     },
     {
-      "id": "prop:GdsVibeThemeScopeProps.className#5901",
+      "id": "prop:GdsVibeThemeScopeProps.className#5908",
       "kind": "prop",
       "name": "GdsVibeThemeScopeProps.className",
       "source": {
@@ -59303,7 +59373,7 @@
       "type": "string"
     },
     {
-      "id": "motion-token:instant#5902",
+      "id": "motion-token:instant#5909",
       "kind": "motion-token",
       "name": "instant",
       "source": {
@@ -59312,7 +59382,7 @@
       }
     },
     {
-      "id": "motion-token:fast#5903",
+      "id": "motion-token:fast#5910",
       "kind": "motion-token",
       "name": "fast",
       "source": {
@@ -59321,7 +59391,7 @@
       }
     },
     {
-      "id": "motion-token:base#5904",
+      "id": "motion-token:base#5911",
       "kind": "motion-token",
       "name": "base",
       "source": {
@@ -59330,7 +59400,7 @@
       }
     },
     {
-      "id": "motion-token:slow#5905",
+      "id": "motion-token:slow#5912",
       "kind": "motion-token",
       "name": "slow",
       "source": {
@@ -59339,7 +59409,7 @@
       }
     },
     {
-      "id": "motion-token:slower#5906",
+      "id": "motion-token:slower#5913",
       "kind": "motion-token",
       "name": "slower",
       "source": {
@@ -59348,7 +59418,7 @@
       }
     },
     {
-      "id": "motion-token:ambient#5907",
+      "id": "motion-token:ambient#5914",
       "kind": "motion-token",
       "name": "ambient",
       "source": {
@@ -59357,7 +59427,7 @@
       }
     },
     {
-      "id": "motion-token:standard#5908",
+      "id": "motion-token:standard#5915",
       "kind": "motion-token",
       "name": "standard",
       "source": {
@@ -59366,7 +59436,7 @@
       }
     },
     {
-      "id": "motion-token:entrance#5909",
+      "id": "motion-token:entrance#5916",
       "kind": "motion-token",
       "name": "entrance",
       "source": {
@@ -59375,7 +59445,7 @@
       }
     },
     {
-      "id": "motion-token:exit#5910",
+      "id": "motion-token:exit#5917",
       "kind": "motion-token",
       "name": "exit",
       "source": {
@@ -59384,7 +59454,7 @@
       }
     },
     {
-      "id": "motion-token:emphasis#5911",
+      "id": "motion-token:emphasis#5918",
       "kind": "motion-token",
       "name": "emphasis",
       "source": {
@@ -59393,7 +59463,7 @@
       }
     },
     {
-      "id": "motion-token:linear#5912",
+      "id": "motion-token:linear#5919",
       "kind": "motion-token",
       "name": "linear",
       "source": {
@@ -59402,7 +59472,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition-scope#5913",
+      "id": "motion-shipped:transition-scope#5920",
       "kind": "motion-shipped",
       "name": "transition-scope",
       "source": {
@@ -59411,7 +59481,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#5914",
+      "id": "motion-shipped:transition#5921",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -59420,7 +59490,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5915",
+      "id": "motion-shipped:animation#5922",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59429,7 +59499,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5916",
+      "id": "motion-shipped:animation#5923",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59438,7 +59508,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5917",
+      "id": "motion-shipped:animation#5924",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59447,7 +59517,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5918",
+      "id": "motion-shipped:animation#5925",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59456,7 +59526,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5919",
+      "id": "motion-shipped:animation#5926",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59465,7 +59535,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5920",
+      "id": "motion-shipped:animation-delay#5927",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59474,7 +59544,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5921",
+      "id": "motion-shipped:animation#5928",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59483,7 +59553,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5922",
+      "id": "motion-shipped:animation#5929",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59492,7 +59562,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5923",
+      "id": "motion-shipped:animation#5930",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59501,7 +59571,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5924",
+      "id": "motion-shipped:animation#5931",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59510,7 +59580,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5925",
+      "id": "motion-shipped:animation#5932",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59519,7 +59589,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5926",
+      "id": "motion-shipped:animation#5933",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59528,7 +59598,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5927",
+      "id": "motion-shipped:animation#5934",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59537,7 +59607,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5928",
+      "id": "motion-shipped:animation#5935",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59546,7 +59616,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5929",
+      "id": "motion-shipped:animation#5936",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59555,7 +59625,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5930",
+      "id": "motion-shipped:animation#5937",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59564,7 +59634,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5931",
+      "id": "motion-shipped:animation#5938",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59573,7 +59643,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5932",
+      "id": "motion-shipped:animation#5939",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59582,7 +59652,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5933",
+      "id": "motion-shipped:animation#5940",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59591,7 +59661,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5934",
+      "id": "motion-shipped:animation#5941",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59600,7 +59670,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5935",
+      "id": "motion-shipped:animation#5942",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59609,7 +59679,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5936",
+      "id": "motion-shipped:animation#5943",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59618,7 +59688,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5937",
+      "id": "motion-shipped:animation#5944",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59627,7 +59697,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5938",
+      "id": "motion-shipped:animation#5945",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59636,7 +59706,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5939",
+      "id": "motion-shipped:animation#5946",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59645,7 +59715,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5940",
+      "id": "motion-shipped:animation#5947",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59654,7 +59724,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5941",
+      "id": "motion-shipped:animation#5948",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59663,7 +59733,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5942",
+      "id": "motion-shipped:animation#5949",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59672,7 +59742,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5943",
+      "id": "motion-shipped:animation#5950",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59681,7 +59751,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5944",
+      "id": "motion-shipped:animation#5951",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59690,7 +59760,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5945",
+      "id": "motion-shipped:animation#5952",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59699,7 +59769,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5946",
+      "id": "motion-shipped:animation#5953",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59708,7 +59778,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5947",
+      "id": "motion-shipped:animation#5954",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59717,7 +59787,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5948",
+      "id": "motion-shipped:animation#5955",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59726,7 +59796,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5949",
+      "id": "motion-shipped:animation#5956",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59735,7 +59805,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5950",
+      "id": "motion-shipped:animation#5957",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59744,7 +59814,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5951",
+      "id": "motion-shipped:animation#5958",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59753,7 +59823,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5952",
+      "id": "motion-shipped:animation#5959",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59762,7 +59832,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5953",
+      "id": "motion-shipped:animation#5960",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59771,7 +59841,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5954",
+      "id": "motion-shipped:animation-delay#5961",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59780,7 +59850,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5955",
+      "id": "motion-shipped:animation-delay#5962",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59789,7 +59859,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5956",
+      "id": "motion-shipped:animation-delay#5963",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59798,7 +59868,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5957",
+      "id": "motion-shipped:animation#5964",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59807,7 +59877,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5958",
+      "id": "motion-shipped:animation#5965",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59816,7 +59886,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5959",
+      "id": "motion-shipped:animation#5966",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59825,7 +59895,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5960",
+      "id": "motion-shipped:animation#5967",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59834,7 +59904,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5961",
+      "id": "motion-shipped:animation#5968",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59843,7 +59913,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5962",
+      "id": "motion-shipped:animation#5969",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59852,7 +59922,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5963",
+      "id": "motion-shipped:animation#5970",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59861,7 +59931,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5964",
+      "id": "motion-shipped:animation-delay#5971",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59870,7 +59940,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5965",
+      "id": "motion-shipped:animation-delay#5972",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59879,7 +59949,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5966",
+      "id": "motion-shipped:animation#5973",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59888,7 +59958,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5967",
+      "id": "motion-shipped:animation-delay#5974",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59897,7 +59967,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5968",
+      "id": "motion-shipped:animation#5975",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59906,7 +59976,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5969",
+      "id": "motion-shipped:animation-delay#5976",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59915,7 +59985,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5970",
+      "id": "motion-shipped:animation#5977",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59924,7 +59994,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5971",
+      "id": "motion-shipped:animation-delay#5978",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59933,7 +60003,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5972",
+      "id": "motion-shipped:animation-delay#5979",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59942,7 +60012,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5973",
+      "id": "motion-shipped:animation-delay#5980",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59951,7 +60021,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5974",
+      "id": "motion-shipped:animation#5981",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59960,7 +60030,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5975",
+      "id": "motion-shipped:animation-delay#5982",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59969,7 +60039,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5976",
+      "id": "motion-shipped:animation-delay#5983",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59978,7 +60048,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5977",
+      "id": "motion-shipped:animation#5984",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -59987,7 +60057,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5978",
+      "id": "motion-shipped:animation-delay#5985",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -59996,7 +60066,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5979",
+      "id": "motion-shipped:animation-delay#5986",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -60005,7 +60075,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5980",
+      "id": "motion-shipped:animation#5987",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60014,7 +60084,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5981",
+      "id": "motion-shipped:animation#5988",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60023,7 +60093,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5982",
+      "id": "motion-shipped:animation#5989",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60032,7 +60102,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5983",
+      "id": "motion-shipped:animation#5990",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60041,7 +60111,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5984",
+      "id": "motion-shipped:animation#5991",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60050,7 +60120,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5985",
+      "id": "motion-shipped:animation#5992",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60059,7 +60129,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5986",
+      "id": "motion-shipped:animation#5993",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60068,7 +60138,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5987",
+      "id": "motion-shipped:animation#5994",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60077,7 +60147,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5988",
+      "id": "motion-shipped:animation#5995",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60086,7 +60156,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5989",
+      "id": "motion-shipped:animation#5996",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60095,7 +60165,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5990",
+      "id": "motion-shipped:animation#5997",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60104,7 +60174,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5991",
+      "id": "motion-shipped:animation-delay#5998",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -60113,7 +60183,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5992",
+      "id": "motion-shipped:animation-delay#5999",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -60122,7 +60192,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5993",
+      "id": "motion-shipped:animation#6000",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60131,7 +60201,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5994",
+      "id": "motion-shipped:animation#6001",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60140,7 +60210,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5995",
+      "id": "motion-shipped:animation#6002",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60149,7 +60219,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5996",
+      "id": "motion-shipped:animation#6003",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60158,7 +60228,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#5997",
+      "id": "motion-shipped:animation#6004",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60167,7 +60237,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5998",
+      "id": "motion-shipped:animation-delay#6005",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -60176,7 +60246,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation-delay#5999",
+      "id": "motion-shipped:animation-delay#6006",
       "kind": "motion-shipped",
       "name": "animation-delay",
       "source": {
@@ -60185,7 +60255,7 @@
       }
     },
     {
-      "id": "motion-shipped:animation#6000",
+      "id": "motion-shipped:animation#6007",
       "kind": "motion-shipped",
       "name": "animation",
       "source": {
@@ -60194,7 +60264,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#6001",
+      "id": "motion-shipped:transition#6008",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -60203,7 +60273,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#6002",
+      "id": "motion-shipped:transition#6009",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -60212,7 +60282,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#6003",
+      "id": "motion-shipped:transition#6010",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -60221,7 +60291,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#6004",
+      "id": "motion-shipped:transition#6011",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -60230,7 +60300,7 @@
       }
     },
     {
-      "id": "motion-shipped:transition#6005",
+      "id": "motion-shipped:transition#6012",
       "kind": "motion-shipped",
       "name": "transition",
       "source": {
@@ -60239,7 +60309,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-chat-typing#6006",
+      "id": "motion-keyframes:gds-chat-typing#6013",
       "kind": "motion-keyframes",
       "name": "gds-chat-typing",
       "source": {
@@ -60248,7 +60318,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-fly-off#6007",
+      "id": "motion-keyframes:gds-button-fly-off#6014",
       "kind": "motion-keyframes",
       "name": "gds-button-fly-off",
       "source": {
@@ -60257,7 +60327,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-turn-out#6008",
+      "id": "motion-keyframes:gds-button-turn-out#6015",
       "kind": "motion-keyframes",
       "name": "gds-button-turn-out",
       "source": {
@@ -60266,7 +60336,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-pop-in#6009",
+      "id": "motion-keyframes:gds-button-pop-in#6016",
       "kind": "motion-keyframes",
       "name": "gds-button-pop-in",
       "source": {
@@ -60275,7 +60345,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-pop#6010",
+      "id": "motion-keyframes:gds-button-pop#6017",
       "kind": "motion-keyframes",
       "name": "gds-button-pop",
       "source": {
@@ -60284,7 +60354,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-draw#6011",
+      "id": "motion-keyframes:gds-button-draw#6018",
       "kind": "motion-keyframes",
       "name": "gds-button-draw",
       "source": {
@@ -60293,7 +60363,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-spin#6012",
+      "id": "motion-keyframes:gds-button-spin#6019",
       "kind": "motion-keyframes",
       "name": "gds-button-spin",
       "source": {
@@ -60302,7 +60372,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-bob-down#6013",
+      "id": "motion-keyframes:gds-button-bob-down#6020",
       "kind": "motion-keyframes",
       "name": "gds-button-bob-down",
       "source": {
@@ -60311,7 +60381,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-bob-up#6014",
+      "id": "motion-keyframes:gds-button-bob-up#6021",
       "kind": "motion-keyframes",
       "name": "gds-button-bob-up",
       "source": {
@@ -60320,7 +60390,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-shake#6015",
+      "id": "motion-keyframes:gds-button-shake#6022",
       "kind": "motion-keyframes",
       "name": "gds-button-shake",
       "source": {
@@ -60329,7 +60399,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-ring#6016",
+      "id": "motion-keyframes:gds-button-ring#6023",
       "kind": "motion-keyframes",
       "name": "gds-button-ring",
       "source": {
@@ -60338,7 +60408,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-clapper#6017",
+      "id": "motion-keyframes:gds-button-clapper#6024",
       "kind": "motion-keyframes",
       "name": "gds-button-clapper",
       "source": {
@@ -60347,7 +60417,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-rock#6018",
+      "id": "motion-keyframes:gds-button-rock#6025",
       "kind": "motion-keyframes",
       "name": "gds-button-rock",
       "source": {
@@ -60356,7 +60426,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-turn#6019",
+      "id": "motion-keyframes:gds-button-turn#6026",
       "kind": "motion-keyframes",
       "name": "gds-button-turn",
       "source": {
@@ -60365,7 +60435,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-quarter#6020",
+      "id": "motion-keyframes:gds-button-quarter#6027",
       "kind": "motion-keyframes",
       "name": "gds-button-quarter",
       "source": {
@@ -60374,7 +60444,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-rewind#6021",
+      "id": "motion-keyframes:gds-button-rewind#6028",
       "kind": "motion-keyframes",
       "name": "gds-button-rewind",
       "source": {
@@ -60383,7 +60453,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-blink#6022",
+      "id": "motion-keyframes:gds-button-blink#6029",
       "kind": "motion-keyframes",
       "name": "gds-button-blink",
       "source": {
@@ -60392,7 +60462,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-nudge-right#6023",
+      "id": "motion-keyframes:gds-button-nudge-right#6030",
       "kind": "motion-keyframes",
       "name": "gds-button-nudge-right",
       "source": {
@@ -60401,7 +60471,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-nudge-left#6024",
+      "id": "motion-keyframes:gds-button-nudge-left#6031",
       "kind": "motion-keyframes",
       "name": "gds-button-nudge-left",
       "source": {
@@ -60410,7 +60480,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-nudge-up-right#6025",
+      "id": "motion-keyframes:gds-button-nudge-up-right#6032",
       "kind": "motion-keyframes",
       "name": "gds-button-nudge-up-right",
       "source": {
@@ -60419,7 +60489,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-nudge-down-right#6026",
+      "id": "motion-keyframes:gds-button-nudge-down-right#6033",
       "kind": "motion-keyframes",
       "name": "gds-button-nudge-down-right",
       "source": {
@@ -60428,7 +60498,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-drop#6027",
+      "id": "motion-keyframes:gds-button-drop#6034",
       "kind": "motion-keyframes",
       "name": "gds-button-drop",
       "source": {
@@ -60437,7 +60507,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-bounce#6028",
+      "id": "motion-keyframes:gds-button-bounce#6035",
       "kind": "motion-keyframes",
       "name": "gds-button-bounce",
       "source": {
@@ -60446,7 +60516,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-celebrate#6029",
+      "id": "motion-keyframes:gds-button-celebrate#6036",
       "kind": "motion-keyframes",
       "name": "gds-button-celebrate",
       "source": {
@@ -60455,7 +60525,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-scribble#6030",
+      "id": "motion-keyframes:gds-button-scribble#6037",
       "kind": "motion-keyframes",
       "name": "gds-button-scribble",
       "source": {
@@ -60464,7 +60534,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-swing#6031",
+      "id": "motion-keyframes:gds-button-swing#6038",
       "kind": "motion-keyframes",
       "name": "gds-button-swing",
       "source": {
@@ -60473,7 +60543,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-flip#6032",
+      "id": "motion-keyframes:gds-button-flip#6039",
       "kind": "motion-keyframes",
       "name": "gds-button-flip",
       "source": {
@@ -60482,7 +60552,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-page#6033",
+      "id": "motion-keyframes:gds-button-page#6040",
       "kind": "motion-keyframes",
       "name": "gds-button-page",
       "source": {
@@ -60491,7 +60561,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-shutter#6034",
+      "id": "motion-keyframes:gds-button-shutter#6041",
       "kind": "motion-keyframes",
       "name": "gds-button-shutter",
       "source": {
@@ -60500,7 +60570,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-flicker#6035",
+      "id": "motion-keyframes:gds-button-flicker#6042",
       "kind": "motion-keyframes",
       "name": "gds-button-flicker",
       "source": {
@@ -60509,7 +60579,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-squeeze#6036",
+      "id": "motion-keyframes:gds-button-squeeze#6043",
       "kind": "motion-keyframes",
       "name": "gds-button-squeeze",
       "source": {
@@ -60518,7 +60588,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-wave#6037",
+      "id": "motion-keyframes:gds-button-wave#6044",
       "kind": "motion-keyframes",
       "name": "gds-button-wave",
       "source": {
@@ -60527,7 +60597,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-launch#6038",
+      "id": "motion-keyframes:gds-button-launch#6045",
       "kind": "motion-keyframes",
       "name": "gds-button-launch",
       "source": {
@@ -60536,7 +60606,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-orbit#6039",
+      "id": "motion-keyframes:gds-button-orbit#6046",
       "kind": "motion-keyframes",
       "name": "gds-button-orbit",
       "source": {
@@ -60545,7 +60615,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-separate-a#6040",
+      "id": "motion-keyframes:gds-button-separate-a#6047",
       "kind": "motion-keyframes",
       "name": "gds-button-separate-a",
       "source": {
@@ -60554,7 +60624,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-separate-b#6041",
+      "id": "motion-keyframes:gds-button-separate-b#6048",
       "kind": "motion-keyframes",
       "name": "gds-button-separate-b",
       "source": {
@@ -60563,7 +60633,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-slide-in#6042",
+      "id": "motion-keyframes:gds-button-slide-in#6049",
       "kind": "motion-keyframes",
       "name": "gds-button-slide-in",
       "source": {
@@ -60572,7 +60642,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-fade-sequence#6043",
+      "id": "motion-keyframes:gds-button-fade-sequence#6050",
       "kind": "motion-keyframes",
       "name": "gds-button-fade-sequence",
       "source": {
@@ -60581,7 +60651,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-grow#6044",
+      "id": "motion-keyframes:gds-button-grow#6051",
       "kind": "motion-keyframes",
       "name": "gds-button-grow",
       "source": {
@@ -60590,7 +60660,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-lid#6045",
+      "id": "motion-keyframes:gds-button-lid#6052",
       "kind": "motion-keyframes",
       "name": "gds-button-lid",
       "source": {
@@ -60599,7 +60669,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-flap#6046",
+      "id": "motion-keyframes:gds-button-flap#6053",
       "kind": "motion-keyframes",
       "name": "gds-button-flap",
       "source": {
@@ -60608,7 +60678,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-knob#6047",
+      "id": "motion-keyframes:gds-button-knob#6054",
       "kind": "motion-keyframes",
       "name": "gds-button-knob",
       "source": {
@@ -60617,7 +60687,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-sweep#6048",
+      "id": "motion-keyframes:gds-button-sweep#6055",
       "kind": "motion-keyframes",
       "name": "gds-button-sweep",
       "source": {
@@ -60626,7 +60696,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-needle#6049",
+      "id": "motion-keyframes:gds-button-needle#6056",
       "kind": "motion-keyframes",
       "name": "gds-button-needle",
       "source": {
@@ -60635,7 +60705,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-draw-long#6050",
+      "id": "motion-keyframes:gds-button-draw-long#6057",
       "kind": "motion-keyframes",
       "name": "gds-button-draw-long",
       "source": {
@@ -60644,7 +60714,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-swap-up#6051",
+      "id": "motion-keyframes:gds-button-swap-up#6058",
       "kind": "motion-keyframes",
       "name": "gds-button-swap-up",
       "source": {
@@ -60653,7 +60723,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-swap-down#6052",
+      "id": "motion-keyframes:gds-button-swap-down#6059",
       "kind": "motion-keyframes",
       "name": "gds-button-swap-down",
       "source": {
@@ -60662,7 +60732,7 @@
       }
     },
     {
-      "id": "motion-keyframes:gds-button-breathe#6053",
+      "id": "motion-keyframes:gds-button-breathe#6060",
       "kind": "motion-keyframes",
       "name": "gds-button-breathe",
       "source": {
@@ -60671,7 +60741,7 @@
       }
     },
     {
-      "id": "motion-reduced-guard:prefers-reduced-motion#6054",
+      "id": "motion-reduced-guard:prefers-reduced-motion#6061",
       "kind": "motion-reduced-guard",
       "name": "prefers-reduced-motion",
       "source": {
@@ -60680,7 +60750,7 @@
       }
     },
     {
-      "id": "motion-reduced-guard:prefers-reduced-motion#6055",
+      "id": "motion-reduced-guard:prefers-reduced-motion#6062",
       "kind": "motion-reduced-guard",
       "name": "prefers-reduced-motion",
       "source": {
@@ -60689,7 +60759,7 @@
       }
     },
     {
-      "id": "motion-reduced-guard:prefers-reduced-motion#6056",
+      "id": "motion-reduced-guard:prefers-reduced-motion#6063",
       "kind": "motion-reduced-guard",
       "name": "prefers-reduced-motion",
       "source": {
@@ -60698,7 +60768,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6057",
+      "id": "interaction-state:disabled#6064",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -60707,7 +60777,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6058",
+      "id": "interaction-state:hover#6065",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -60716,7 +60786,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6059",
+      "id": "interaction-state:hover#6066",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -60725,7 +60795,7 @@
       }
     },
     {
-      "id": "interaction-state:active#6060",
+      "id": "interaction-state:active#6067",
       "kind": "interaction-state",
       "name": "active",
       "source": {
@@ -60734,7 +60804,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6061",
+      "id": "interaction-state:hover#6068",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -60743,7 +60813,7 @@
       }
     },
     {
-      "id": "interaction-state:active#6062",
+      "id": "interaction-state:active#6069",
       "kind": "interaction-state",
       "name": "active",
       "source": {
@@ -60752,7 +60822,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6063",
+      "id": "interaction-state:hover#6070",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -60761,7 +60831,7 @@
       }
     },
     {
-      "id": "interaction-state:active#6064",
+      "id": "interaction-state:active#6071",
       "kind": "interaction-state",
       "name": "active",
       "source": {
@@ -60770,7 +60840,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6065",
+      "id": "interaction-state:focus-visible#6072",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60779,7 +60849,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6066",
+      "id": "interaction-state:focus-visible#6073",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60788,7 +60858,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6067",
+      "id": "interaction-state:focus-visible#6074",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60797,7 +60867,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6068",
+      "id": "interaction-state:focus-visible#6075",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60806,7 +60876,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6069",
+      "id": "interaction-state:focus-visible#6076",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60815,7 +60885,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6070",
+      "id": "interaction-state:focus-visible#6077",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60824,7 +60894,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6071",
+      "id": "interaction-state:focus-visible#6078",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60833,7 +60903,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6072",
+      "id": "interaction-state:focus-visible#6079",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60842,7 +60912,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6073",
+      "id": "interaction-state:focus-visible#6080",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60851,7 +60921,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6074",
+      "id": "interaction-state:focus-visible#6081",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60860,7 +60930,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6075",
+      "id": "interaction-state:focus-visible#6082",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60869,7 +60939,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6076",
+      "id": "interaction-state:focus-visible#6083",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60878,7 +60948,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6077",
+      "id": "interaction-state:focus-visible#6084",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60887,7 +60957,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6078",
+      "id": "interaction-state:focus-visible#6085",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60896,7 +60966,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6079",
+      "id": "interaction-state:focus-visible#6086",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60905,7 +60975,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6080",
+      "id": "interaction-state:focus-visible#6087",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60914,7 +60984,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6081",
+      "id": "interaction-state:focus-visible#6088",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60923,7 +60993,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6082",
+      "id": "interaction-state:focus-visible#6089",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60932,7 +61002,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6083",
+      "id": "interaction-state:focus-visible#6090",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60941,7 +61011,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6084",
+      "id": "interaction-state:focus-visible#6091",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60950,7 +61020,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6085",
+      "id": "interaction-state:focus-visible#6092",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60959,7 +61029,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6086",
+      "id": "interaction-state:focus-visible#6093",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60968,7 +61038,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6087",
+      "id": "interaction-state:focus-visible#6094",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60977,7 +61047,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6088",
+      "id": "interaction-state:focus-visible#6095",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -60986,7 +61056,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6089",
+      "id": "interaction-state:disabled#6096",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -60995,7 +61065,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6090",
+      "id": "interaction-state:disabled#6097",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61004,7 +61074,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6091",
+      "id": "interaction-state:disabled#6098",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61013,7 +61083,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6092",
+      "id": "interaction-state:disabled#6099",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61022,7 +61092,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6093",
+      "id": "interaction-state:hover#6100",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61031,7 +61101,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6094",
+      "id": "interaction-state:disabled#6101",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61040,7 +61110,7 @@
       }
     },
     {
-      "id": "interaction-state:active#6095",
+      "id": "interaction-state:active#6102",
       "kind": "interaction-state",
       "name": "active",
       "source": {
@@ -61049,7 +61119,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6096",
+      "id": "interaction-state:disabled#6103",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61058,7 +61128,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6097",
+      "id": "interaction-state:focus-visible#6104",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -61067,7 +61137,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6098",
+      "id": "interaction-state:hover#6105",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61076,7 +61146,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6099",
+      "id": "interaction-state:hover#6106",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61085,7 +61155,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6100",
+      "id": "interaction-state:focus-visible#6107",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -61094,7 +61164,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6101",
+      "id": "interaction-state:hover#6108",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61103,7 +61173,7 @@
       }
     },
     {
-      "id": "interaction-state:disabled#6102",
+      "id": "interaction-state:disabled#6109",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
@@ -61112,7 +61182,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6103",
+      "id": "interaction-state:hover#6110",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61121,7 +61191,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6104",
+      "id": "interaction-state:hover#6111",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61130,7 +61200,7 @@
       }
     },
     {
-      "id": "interaction-state:hover#6105",
+      "id": "interaction-state:hover#6112",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
@@ -61139,7 +61209,7 @@
       }
     },
     {
-      "id": "interaction-state:focus-visible#6106",
+      "id": "interaction-state:focus-visible#6113",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
@@ -61148,7 +61218,7 @@
       }
     },
     {
-      "id": "locale-pack-package:ar#6107",
+      "id": "locale-pack-package:ar#6114",
       "kind": "locale-pack-package",
       "name": "ar",
       "source": {
@@ -61158,7 +61228,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:de#6108",
+      "id": "locale-pack-package:de#6115",
       "kind": "locale-pack-package",
       "name": "de",
       "source": {
@@ -61168,7 +61238,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:en#6109",
+      "id": "locale-pack-package:en#6116",
       "kind": "locale-pack-package",
       "name": "en",
       "source": {
@@ -61178,7 +61248,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:es#6110",
+      "id": "locale-pack-package:es#6117",
       "kind": "locale-pack-package",
       "name": "es",
       "source": {
@@ -61188,7 +61258,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:fr#6111",
+      "id": "locale-pack-package:fr#6118",
       "kind": "locale-pack-package",
       "name": "fr",
       "source": {
@@ -61198,7 +61268,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:he#6112",
+      "id": "locale-pack-package:he#6119",
       "kind": "locale-pack-package",
       "name": "he",
       "source": {
@@ -61208,7 +61278,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:hu#6113",
+      "id": "locale-pack-package:hu#6120",
       "kind": "locale-pack-package",
       "name": "hu",
       "source": {
@@ -61218,7 +61288,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:it#6114",
+      "id": "locale-pack-package:it#6121",
       "kind": "locale-pack-package",
       "name": "it",
       "source": {
@@ -61228,7 +61298,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:ja#6115",
+      "id": "locale-pack-package:ja#6122",
       "kind": "locale-pack-package",
       "name": "ja",
       "source": {
@@ -61238,7 +61308,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:ko#6116",
+      "id": "locale-pack-package:ko#6123",
       "kind": "locale-pack-package",
       "name": "ko",
       "source": {
@@ -61248,7 +61318,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:ru#6117",
+      "id": "locale-pack-package:ru#6124",
       "kind": "locale-pack-package",
       "name": "ru",
       "source": {
@@ -61258,7 +61328,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-package:zh#6118",
+      "id": "locale-pack-package:zh#6125",
       "kind": "locale-pack-package",
       "name": "zh",
       "source": {
@@ -61268,7 +61338,7 @@
       "keyCount": 584
     },
     {
-      "id": "locale-pack-site:ar#6119",
+      "id": "locale-pack-site:ar#6126",
       "kind": "locale-pack-site",
       "name": "ar",
       "source": {
@@ -61278,7 +61348,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:de#6120",
+      "id": "locale-pack-site:de#6127",
       "kind": "locale-pack-site",
       "name": "de",
       "source": {
@@ -61288,7 +61358,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:es#6121",
+      "id": "locale-pack-site:es#6128",
       "kind": "locale-pack-site",
       "name": "es",
       "source": {
@@ -61298,7 +61368,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:fr#6122",
+      "id": "locale-pack-site:fr#6129",
       "kind": "locale-pack-site",
       "name": "fr",
       "source": {
@@ -61308,7 +61378,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:he#6123",
+      "id": "locale-pack-site:he#6130",
       "kind": "locale-pack-site",
       "name": "he",
       "source": {
@@ -61318,7 +61388,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:hu#6124",
+      "id": "locale-pack-site:hu#6131",
       "kind": "locale-pack-site",
       "name": "hu",
       "source": {
@@ -61328,7 +61398,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:it#6125",
+      "id": "locale-pack-site:it#6132",
       "kind": "locale-pack-site",
       "name": "it",
       "source": {
@@ -61338,7 +61408,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ja#6126",
+      "id": "locale-pack-site:ja#6133",
       "kind": "locale-pack-site",
       "name": "ja",
       "source": {
@@ -61348,7 +61418,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ko#6127",
+      "id": "locale-pack-site:ko#6134",
       "kind": "locale-pack-site",
       "name": "ko",
       "source": {
@@ -61358,7 +61428,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:ru#6128",
+      "id": "locale-pack-site:ru#6135",
       "kind": "locale-pack-site",
       "name": "ru",
       "source": {
@@ -61368,7 +61438,7 @@
       "keyCount": 2664
     },
     {
-      "id": "locale-pack-site:zh#6129",
+      "id": "locale-pack-site:zh#6136",
       "kind": "locale-pack-site",
       "name": "zh",
       "source": {
@@ -61378,7 +61448,7 @@
       "keyCount": 2664
     },
     {
-      "id": "route:/#6130",
+      "id": "route:/#6137",
       "kind": "route",
       "name": "/",
       "source": {
@@ -61387,7 +61457,7 @@
       }
     },
     {
-      "id": "route:/patterns#6131",
+      "id": "route:/patterns#6138",
       "kind": "route",
       "name": "/patterns",
       "source": {
@@ -61396,7 +61466,7 @@
       }
     },
     {
-      "id": "route:/foundations#6132",
+      "id": "route:/foundations#6139",
       "kind": "route",
       "name": "/foundations",
       "source": {
@@ -61405,7 +61475,7 @@
       }
     },
     {
-      "id": "route:/patterns/public#6133",
+      "id": "route:/patterns/public#6140",
       "kind": "route",
       "name": "/patterns/public",
       "source": {
@@ -61414,7 +61484,7 @@
       }
     },
     {
-      "id": "route:/patterns/operations#6134",
+      "id": "route:/patterns/operations#6141",
       "kind": "route",
       "name": "/patterns/operations",
       "source": {
@@ -61423,7 +61493,7 @@
       }
     },
     {
-      "id": "route:/patterns/data#6135",
+      "id": "route:/patterns/data#6142",
       "kind": "route",
       "name": "/patterns/data",
       "source": {
@@ -61432,7 +61502,7 @@
       }
     },
     {
-      "id": "route:/patterns/access#6136",
+      "id": "route:/patterns/access#6143",
       "kind": "route",
       "name": "/patterns/access",
       "source": {
@@ -61441,7 +61511,7 @@
       }
     },
     {
-      "id": "route:/patterns/feedback#6137",
+      "id": "route:/patterns/feedback#6144",
       "kind": "route",
       "name": "/patterns/feedback",
       "source": {
@@ -61450,7 +61520,7 @@
       }
     },
     {
-      "id": "route:/components#6138",
+      "id": "route:/components#6145",
       "kind": "route",
       "name": "/components",
       "source": {
@@ -61459,7 +61529,7 @@
       }
     },
     {
-      "id": "route:/systems#6139",
+      "id": "route:/systems#6146",
       "kind": "route",
       "name": "/systems",
       "source": {
@@ -61468,7 +61538,7 @@
       }
     },
     {
-      "id": "route:/coverage#6140",
+      "id": "route:/coverage#6147",
       "kind": "route",
       "name": "/coverage",
       "source": {
@@ -61477,7 +61547,7 @@
       }
     },
     {
-      "id": "route:/api#6141",
+      "id": "route:/api#6148",
       "kind": "route",
       "name": "/api",
       "source": {
@@ -61486,7 +61556,7 @@
       }
     },
     {
-      "id": "route:/maturity#6142",
+      "id": "route:/maturity#6149",
       "kind": "route",
       "name": "/maturity",
       "source": {
@@ -61495,7 +61565,7 @@
       }
     },
     {
-      "id": "route:/use-cases#6143",
+      "id": "route:/use-cases#6150",
       "kind": "route",
       "name": "/use-cases",
       "source": {
@@ -61504,7 +61574,7 @@
       }
     },
     {
-      "id": "route:/install#6144",
+      "id": "route:/install#6151",
       "kind": "route",
       "name": "/install",
       "source": {
@@ -61513,7 +61583,7 @@
       }
     },
     {
-      "id": "route:/governance#6145",
+      "id": "route:/governance#6152",
       "kind": "route",
       "name": "/governance",
       "source": {
@@ -61522,7 +61592,7 @@
       }
     },
     {
-      "id": "route:/themes#6146",
+      "id": "route:/themes#6153",
       "kind": "route",
       "name": "/themes",
       "source": {
@@ -61531,7 +61601,7 @@
       }
     },
     {
-      "id": "route:/live-proofs#6147",
+      "id": "route:/live-proofs#6154",
       "kind": "route",
       "name": "/live-proofs",
       "source": {
@@ -61540,7 +61610,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/surfaces#6148",
+      "id": "route:/live-proofs/surfaces#6155",
       "kind": "route",
       "name": "/live-proofs/surfaces",
       "source": {
@@ -61549,7 +61619,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/layouts#6149",
+      "id": "route:/live-proofs/layouts#6156",
       "kind": "route",
       "name": "/live-proofs/layouts",
       "source": {
@@ -61558,7 +61628,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/semantics#6150",
+      "id": "route:/live-proofs/semantics#6157",
       "kind": "route",
       "name": "/live-proofs/semantics",
       "source": {
@@ -61567,7 +61637,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/food#6151",
+      "id": "route:/live-proofs/food#6158",
       "kind": "route",
       "name": "/live-proofs/food",
       "source": {
@@ -61576,7 +61646,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/playback#6152",
+      "id": "route:/live-proofs/playback#6159",
       "kind": "route",
       "name": "/live-proofs/playback",
       "source": {
@@ -61585,7 +61655,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/analytics#6153",
+      "id": "route:/live-proofs/analytics#6160",
       "kind": "route",
       "name": "/live-proofs/analytics",
       "source": {
@@ -61594,7 +61664,7 @@
       }
     },
     {
-      "id": "route:/request-feature#6154",
+      "id": "route:/request-feature#6161",
       "kind": "route",
       "name": "/request-feature",
       "source": {
@@ -61603,7 +61673,7 @@
       }
     },
     {
-      "id": "route:/ai#6155",
+      "id": "route:/ai#6162",
       "kind": "route",
       "name": "/ai",
       "source": {
@@ -61612,7 +61682,7 @@
       }
     },
     {
-      "id": "route:/releases#6156",
+      "id": "route:/releases#6163",
       "kind": "route",
       "name": "/releases",
       "source": {
@@ -61621,7 +61691,7 @@
       }
     },
     {
-      "id": "route:/style-profiles#6157",
+      "id": "route:/style-profiles#6164",
       "kind": "route",
       "name": "/style-profiles",
       "source": {
@@ -61630,7 +61700,7 @@
       }
     },
     {
-      "id": "pattern:stable-shell#6158",
+      "id": "pattern:stable-shell#6165",
       "kind": "pattern",
       "name": "stable-shell",
       "source": {
@@ -61639,7 +61709,7 @@
       }
     },
     {
-      "id": "pattern:primary-navigation#6159",
+      "id": "pattern:primary-navigation#6166",
       "kind": "pattern",
       "name": "primary-navigation",
       "source": {
@@ -61648,7 +61718,7 @@
       }
     },
     {
-      "id": "pattern:mobile-navigation#6160",
+      "id": "pattern:mobile-navigation#6167",
       "kind": "pattern",
       "name": "mobile-navigation",
       "source": {
@@ -61657,7 +61727,7 @@
       }
     },
     {
-      "id": "pattern:page-headers#6161",
+      "id": "pattern:page-headers#6168",
       "kind": "pattern",
       "name": "page-headers",
       "source": {
@@ -61666,7 +61736,7 @@
       }
     },
     {
-      "id": "pattern:theme-toggle#6162",
+      "id": "pattern:theme-toggle#6169",
       "kind": "pattern",
       "name": "theme-toggle",
       "source": {
@@ -61675,7 +61745,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-mode#6163",
+      "id": "pattern:accessibility-mode#6170",
       "kind": "pattern",
       "name": "accessibility-mode",
       "source": {
@@ -61684,7 +61754,7 @@
       }
     },
     {
-      "id": "pattern:form-field#6164",
+      "id": "pattern:form-field#6171",
       "kind": "pattern",
       "name": "form-field",
       "source": {
@@ -61693,7 +61763,7 @@
       }
     },
     {
-      "id": "pattern:game-board-tile#6165",
+      "id": "pattern:game-board-tile#6172",
       "kind": "pattern",
       "name": "game-board-tile",
       "source": {
@@ -61702,7 +61772,7 @@
       }
     },
     {
-      "id": "pattern:shell-contracts#6166",
+      "id": "pattern:shell-contracts#6173",
       "kind": "pattern",
       "name": "shell-contracts",
       "source": {
@@ -61711,7 +61781,7 @@
       }
     },
     {
-      "id": "pattern:discovery-shell#6167",
+      "id": "pattern:discovery-shell#6174",
       "kind": "pattern",
       "name": "discovery-shell",
       "source": {
@@ -61720,7 +61790,7 @@
       }
     },
     {
-      "id": "pattern:sidebar-navigation#6168",
+      "id": "pattern:sidebar-navigation#6175",
       "kind": "pattern",
       "name": "sidebar-navigation",
       "source": {
@@ -61729,7 +61799,7 @@
       }
     },
     {
-      "id": "pattern:dashboards#6169",
+      "id": "pattern:dashboards#6176",
       "kind": "pattern",
       "name": "dashboards",
       "source": {
@@ -61738,7 +61808,7 @@
       }
     },
     {
-      "id": "pattern:forms#6170",
+      "id": "pattern:forms#6177",
       "kind": "pattern",
       "name": "forms",
       "source": {
@@ -61747,7 +61817,7 @@
       }
     },
     {
-      "id": "pattern:admin-editor-flows#6171",
+      "id": "pattern:admin-editor-flows#6178",
       "kind": "pattern",
       "name": "admin-editor-flows",
       "source": {
@@ -61756,7 +61826,7 @@
       }
     },
     {
-      "id": "pattern:search-filters-lists#6172",
+      "id": "pattern:search-filters-lists#6179",
       "kind": "pattern",
       "name": "search-filters-lists",
       "source": {
@@ -61765,7 +61835,7 @@
       }
     },
     {
-      "id": "pattern:destructive-actions#6173",
+      "id": "pattern:destructive-actions#6180",
       "kind": "pattern",
       "name": "destructive-actions",
       "source": {
@@ -61774,7 +61844,7 @@
       }
     },
     {
-      "id": "pattern:pattern-service-reuse#6174",
+      "id": "pattern:pattern-service-reuse#6181",
       "kind": "pattern",
       "name": "pattern-service-reuse",
       "source": {
@@ -61783,7 +61853,7 @@
       }
     },
     {
-      "id": "pattern:maturity-capabilities#6175",
+      "id": "pattern:maturity-capabilities#6182",
       "kind": "pattern",
       "name": "maturity-capabilities",
       "source": {
@@ -61792,7 +61862,7 @@
       }
     },
     {
-      "id": "pattern:semantic-actions#6176",
+      "id": "pattern:semantic-actions#6183",
       "kind": "pattern",
       "name": "semantic-actions",
       "source": {
@@ -61801,7 +61871,7 @@
       }
     },
     {
-      "id": "pattern:detail-surfaces#6177",
+      "id": "pattern:detail-surfaces#6184",
       "kind": "pattern",
       "name": "detail-surfaces",
       "source": {
@@ -61810,7 +61880,7 @@
       }
     },
     {
-      "id": "pattern:embed-surfaces#6178",
+      "id": "pattern:embed-surfaces#6185",
       "kind": "pattern",
       "name": "embed-surfaces",
       "source": {
@@ -61819,7 +61889,7 @@
       }
     },
     {
-      "id": "pattern:buttons#6179",
+      "id": "pattern:buttons#6186",
       "kind": "pattern",
       "name": "buttons",
       "source": {
@@ -61828,7 +61898,7 @@
       }
     },
     {
-      "id": "pattern:choice-chips#6180",
+      "id": "pattern:choice-chips#6187",
       "kind": "pattern",
       "name": "choice-chips",
       "source": {
@@ -61837,7 +61907,7 @@
       }
     },
     {
-      "id": "pattern:icon-buttons#6181",
+      "id": "pattern:icon-buttons#6188",
       "kind": "pattern",
       "name": "icon-buttons",
       "source": {
@@ -61846,7 +61916,7 @@
       }
     },
     {
-      "id": "pattern:inputs#6182",
+      "id": "pattern:inputs#6189",
       "kind": "pattern",
       "name": "inputs",
       "source": {
@@ -61855,7 +61925,7 @@
       }
     },
     {
-      "id": "pattern:selects-combobox#6183",
+      "id": "pattern:selects-combobox#6190",
       "kind": "pattern",
       "name": "selects-combobox",
       "source": {
@@ -61864,7 +61934,7 @@
       }
     },
     {
-      "id": "pattern:checkboxes-radios#6184",
+      "id": "pattern:checkboxes-radios#6191",
       "kind": "pattern",
       "name": "checkboxes-radios",
       "source": {
@@ -61873,7 +61943,7 @@
       }
     },
     {
-      "id": "pattern:product-cards#6185",
+      "id": "pattern:product-cards#6192",
       "kind": "pattern",
       "name": "product-cards",
       "source": {
@@ -61882,7 +61952,7 @@
       }
     },
     {
-      "id": "pattern:public-product-cards#6186",
+      "id": "pattern:public-product-cards#6193",
       "kind": "pattern",
       "name": "public-product-cards",
       "source": {
@@ -61891,7 +61961,7 @@
       }
     },
     {
-      "id": "pattern:media-card#6187",
+      "id": "pattern:media-card#6194",
       "kind": "pattern",
       "name": "media-card",
       "source": {
@@ -61900,7 +61970,7 @@
       }
     },
     {
-      "id": "pattern:accent-panels#6188",
+      "id": "pattern:accent-panels#6195",
       "kind": "pattern",
       "name": "accent-panels",
       "source": {
@@ -61909,7 +61979,7 @@
       }
     },
     {
-      "id": "pattern:metric-cards#6189",
+      "id": "pattern:metric-cards#6196",
       "kind": "pattern",
       "name": "metric-cards",
       "source": {
@@ -61918,7 +61988,7 @@
       }
     },
     {
-      "id": "pattern:data-toolbars#6190",
+      "id": "pattern:data-toolbars#6197",
       "kind": "pattern",
       "name": "data-toolbars",
       "source": {
@@ -61927,7 +61997,7 @@
       }
     },
     {
-      "id": "pattern:state-blocks#6191",
+      "id": "pattern:state-blocks#6198",
       "kind": "pattern",
       "name": "state-blocks",
       "source": {
@@ -61936,7 +62006,7 @@
       }
     },
     {
-      "id": "pattern:surface-presentation#6192",
+      "id": "pattern:surface-presentation#6199",
       "kind": "pattern",
       "name": "surface-presentation",
       "source": {
@@ -61945,7 +62015,7 @@
       }
     },
     {
-      "id": "pattern:action-bar#6193",
+      "id": "pattern:action-bar#6200",
       "kind": "pattern",
       "name": "action-bar",
       "source": {
@@ -61954,7 +62024,7 @@
       }
     },
     {
-      "id": "pattern:listing-card#6194",
+      "id": "pattern:listing-card#6201",
       "kind": "pattern",
       "name": "listing-card",
       "source": {
@@ -61963,7 +62033,7 @@
       }
     },
     {
-      "id": "pattern:share-button-group#6195",
+      "id": "pattern:share-button-group#6202",
       "kind": "pattern",
       "name": "share-button-group",
       "source": {
@@ -61972,7 +62042,7 @@
       }
     },
     {
-      "id": "pattern:public-food-card#6196",
+      "id": "pattern:public-food-card#6203",
       "kind": "pattern",
       "name": "public-food-card",
       "source": {
@@ -61981,7 +62051,7 @@
       }
     },
     {
-      "id": "pattern:food-menu-section#6197",
+      "id": "pattern:food-menu-section#6204",
       "kind": "pattern",
       "name": "food-menu-section",
       "source": {
@@ -61990,7 +62060,7 @@
       }
     },
     {
-      "id": "pattern:map-panel#6198",
+      "id": "pattern:map-panel#6205",
       "kind": "pattern",
       "name": "map-panel",
       "source": {
@@ -61999,7 +62069,7 @@
       }
     },
     {
-      "id": "pattern:detail-profile-shell#6199",
+      "id": "pattern:detail-profile-shell#6206",
       "kind": "pattern",
       "name": "detail-profile-shell",
       "source": {
@@ -62008,7 +62078,7 @@
       }
     },
     {
-      "id": "pattern:detail-facts-provider-cta#6200",
+      "id": "pattern:detail-facts-provider-cta#6207",
       "kind": "pattern",
       "name": "detail-facts-provider-cta",
       "source": {
@@ -62017,7 +62087,7 @@
       }
     },
     {
-      "id": "pattern:trust-layer#6201",
+      "id": "pattern:trust-layer#6208",
       "kind": "pattern",
       "name": "trust-layer",
       "source": {
@@ -62026,7 +62096,7 @@
       }
     },
     {
-      "id": "pattern:public-flow-shell#6202",
+      "id": "pattern:public-flow-shell#6209",
       "kind": "pattern",
       "name": "public-flow-shell",
       "source": {
@@ -62035,7 +62105,7 @@
       }
     },
     {
-      "id": "pattern:playback-surface#6203",
+      "id": "pattern:playback-surface#6210",
       "kind": "pattern",
       "name": "playback-surface",
       "source": {
@@ -62044,7 +62114,7 @@
       }
     },
     {
-      "id": "pattern:public-shells#6204",
+      "id": "pattern:public-shells#6211",
       "kind": "pattern",
       "name": "public-shells",
       "source": {
@@ -62053,7 +62123,7 @@
       }
     },
     {
-      "id": "pattern:public-nav#6205",
+      "id": "pattern:public-nav#6212",
       "kind": "pattern",
       "name": "public-nav",
       "source": {
@@ -62062,7 +62132,7 @@
       }
     },
     {
-      "id": "pattern:auth-shells#6206",
+      "id": "pattern:auth-shells#6213",
       "kind": "pattern",
       "name": "auth-shells",
       "source": {
@@ -62071,7 +62141,7 @@
       }
     },
     {
-      "id": "pattern:social-auth-buttons#6207",
+      "id": "pattern:social-auth-buttons#6214",
       "kind": "pattern",
       "name": "social-auth-buttons",
       "source": {
@@ -62080,7 +62150,7 @@
       }
     },
     {
-      "id": "pattern:provider-identity-buttons#6208",
+      "id": "pattern:provider-identity-buttons#6215",
       "kind": "pattern",
       "name": "provider-identity-buttons",
       "source": {
@@ -62089,7 +62159,7 @@
       }
     },
     {
-      "id": "pattern:article-shells#6209",
+      "id": "pattern:article-shells#6216",
       "kind": "pattern",
       "name": "article-shells",
       "source": {
@@ -62098,7 +62168,7 @@
       }
     },
     {
-      "id": "pattern:docs-page-shell#6210",
+      "id": "pattern:docs-page-shell#6217",
       "kind": "pattern",
       "name": "docs-page-shell",
       "source": {
@@ -62107,7 +62177,7 @@
       }
     },
     {
-      "id": "pattern:docs-shell#6211",
+      "id": "pattern:docs-shell#6218",
       "kind": "pattern",
       "name": "docs-shell",
       "source": {
@@ -62116,7 +62186,7 @@
       }
     },
     {
-      "id": "pattern:page-templates#6212",
+      "id": "pattern:page-templates#6219",
       "kind": "pattern",
       "name": "page-templates",
       "source": {
@@ -62125,7 +62195,7 @@
       }
     },
     {
-      "id": "pattern:usage-guidance#6213",
+      "id": "pattern:usage-guidance#6220",
       "kind": "pattern",
       "name": "usage-guidance",
       "source": {
@@ -62134,7 +62204,7 @@
       }
     },
     {
-      "id": "pattern:site-search#6214",
+      "id": "pattern:site-search#6221",
       "kind": "pattern",
       "name": "site-search",
       "source": {
@@ -62143,7 +62213,7 @@
       }
     },
     {
-      "id": "pattern:reference-section#6215",
+      "id": "pattern:reference-section#6222",
       "kind": "pattern",
       "name": "reference-section",
       "source": {
@@ -62152,7 +62222,7 @@
       }
     },
     {
-      "id": "pattern:reference-link-grid#6216",
+      "id": "pattern:reference-link-grid#6223",
       "kind": "pattern",
       "name": "reference-link-grid",
       "source": {
@@ -62161,7 +62231,7 @@
       }
     },
     {
-      "id": "pattern:reference-locale-notice#6217",
+      "id": "pattern:reference-locale-notice#6224",
       "kind": "pattern",
       "name": "reference-locale-notice",
       "source": {
@@ -62170,7 +62240,7 @@
       }
     },
     {
-      "id": "pattern:reference-theme-explorer#6218",
+      "id": "pattern:reference-theme-explorer#6225",
       "kind": "pattern",
       "name": "reference-theme-explorer",
       "source": {
@@ -62179,7 +62249,7 @@
       }
     },
     {
-      "id": "pattern:pin-system#6219",
+      "id": "pattern:pin-system#6226",
       "kind": "pattern",
       "name": "pin-system",
       "source": {
@@ -62188,7 +62258,7 @@
       }
     },
     {
-      "id": "pattern:gds-map#6220",
+      "id": "pattern:gds-map#6227",
       "kind": "pattern",
       "name": "gds-map",
       "source": {
@@ -62197,7 +62267,7 @@
       }
     },
     {
-      "id": "pattern:accent-contrast-matrix#6221",
+      "id": "pattern:accent-contrast-matrix#6228",
       "kind": "pattern",
       "name": "accent-contrast-matrix",
       "source": {
@@ -62206,7 +62276,7 @@
       }
     },
     {
-      "id": "pattern:design-rule-profile-panel#6222",
+      "id": "pattern:design-rule-profile-panel#6229",
       "kind": "pattern",
       "name": "design-rule-profile-panel",
       "source": {
@@ -62215,7 +62285,7 @@
       }
     },
     {
-      "id": "pattern:reference-site-shell#6223",
+      "id": "pattern:reference-site-shell#6230",
       "kind": "pattern",
       "name": "reference-site-shell",
       "source": {
@@ -62224,7 +62294,7 @@
       }
     },
     {
-      "id": "pattern:editorial-hero#6224",
+      "id": "pattern:editorial-hero#6231",
       "kind": "pattern",
       "name": "editorial-hero",
       "source": {
@@ -62233,7 +62303,7 @@
       }
     },
     {
-      "id": "pattern:feature-band#6225",
+      "id": "pattern:feature-band#6232",
       "kind": "pattern",
       "name": "feature-band",
       "source": {
@@ -62242,7 +62312,7 @@
       }
     },
     {
-      "id": "pattern:browse-surface#6226",
+      "id": "pattern:browse-surface#6233",
       "kind": "pattern",
       "name": "browse-surface",
       "source": {
@@ -62251,7 +62321,7 @@
       }
     },
     {
-      "id": "pattern:editorial-cards#6227",
+      "id": "pattern:editorial-cards#6234",
       "kind": "pattern",
       "name": "editorial-cards",
       "source": {
@@ -62260,7 +62330,7 @@
       }
     },
     {
-      "id": "pattern:generated-imagery#6228",
+      "id": "pattern:generated-imagery#6235",
       "kind": "pattern",
       "name": "generated-imagery",
       "source": {
@@ -62269,7 +62339,7 @@
       }
     },
     {
-      "id": "pattern:logo-lockup#6229",
+      "id": "pattern:logo-lockup#6236",
       "kind": "pattern",
       "name": "logo-lockup",
       "source": {
@@ -62278,7 +62348,7 @@
       }
     },
     {
-      "id": "pattern:consumer-sections#6230",
+      "id": "pattern:consumer-sections#6237",
       "kind": "pattern",
       "name": "consumer-sections",
       "source": {
@@ -62287,7 +62357,7 @@
       }
     },
     {
-      "id": "pattern:consumer-dashboard-grid#6231",
+      "id": "pattern:consumer-dashboard-grid#6238",
       "kind": "pattern",
       "name": "consumer-dashboard-grid",
       "source": {
@@ -62296,7 +62366,7 @@
       }
     },
     {
-      "id": "pattern:media-fields#6232",
+      "id": "pattern:media-fields#6239",
       "kind": "pattern",
       "name": "media-fields",
       "source": {
@@ -62305,7 +62375,7 @@
       }
     },
     {
-      "id": "pattern:content-operations-editor#6233",
+      "id": "pattern:content-operations-editor#6240",
       "kind": "pattern",
       "name": "content-operations-editor",
       "source": {
@@ -62314,7 +62384,7 @@
       }
     },
     {
-      "id": "pattern:admin-app-shell#6234",
+      "id": "pattern:admin-app-shell#6241",
       "kind": "pattern",
       "name": "admin-app-shell",
       "source": {
@@ -62323,7 +62393,7 @@
       }
     },
     {
-      "id": "pattern:editor-scaffold#6235",
+      "id": "pattern:editor-scaffold#6242",
       "kind": "pattern",
       "name": "editor-scaffold",
       "source": {
@@ -62332,7 +62402,7 @@
       }
     },
     {
-      "id": "pattern:kanban-board#6236",
+      "id": "pattern:kanban-board#6243",
       "kind": "pattern",
       "name": "kanban-board",
       "source": {
@@ -62341,7 +62411,7 @@
       }
     },
     {
-      "id": "pattern:form-section#6237",
+      "id": "pattern:form-section#6244",
       "kind": "pattern",
       "name": "form-section",
       "source": {
@@ -62350,7 +62420,7 @@
       }
     },
     {
-      "id": "pattern:workspace-header#6238",
+      "id": "pattern:workspace-header#6245",
       "kind": "pattern",
       "name": "workspace-header",
       "source": {
@@ -62359,7 +62429,7 @@
       }
     },
     {
-      "id": "pattern:section-panels#6239",
+      "id": "pattern:section-panels#6246",
       "kind": "pattern",
       "name": "section-panels",
       "source": {
@@ -62368,7 +62438,7 @@
       }
     },
     {
-      "id": "pattern:public-brand-footer#6240",
+      "id": "pattern:public-brand-footer#6247",
       "kind": "pattern",
       "name": "public-brand-footer",
       "source": {
@@ -62377,7 +62447,7 @@
       }
     },
     {
-      "id": "pattern:public-site-footer#6241",
+      "id": "pattern:public-site-footer#6248",
       "kind": "pattern",
       "name": "public-site-footer",
       "source": {
@@ -62386,7 +62456,7 @@
       }
     },
     {
-      "id": "pattern:filter-drawer#6242",
+      "id": "pattern:filter-drawer#6249",
       "kind": "pattern",
       "name": "filter-drawer",
       "source": {
@@ -62395,7 +62465,7 @@
       }
     },
     {
-      "id": "pattern:docs-code-blocks#6243",
+      "id": "pattern:docs-code-blocks#6250",
       "kind": "pattern",
       "name": "docs-code-blocks",
       "source": {
@@ -62404,7 +62474,7 @@
       }
     },
     {
-      "id": "pattern:release-notes#6244",
+      "id": "pattern:release-notes#6251",
       "kind": "pattern",
       "name": "release-notes",
       "source": {
@@ -62413,7 +62483,7 @@
       }
     },
     {
-      "id": "pattern:cta-button-groups#6245",
+      "id": "pattern:cta-button-groups#6252",
       "kind": "pattern",
       "name": "cta-button-groups",
       "source": {
@@ -62422,7 +62492,7 @@
       }
     },
     {
-      "id": "pattern:upload-surfaces#6246",
+      "id": "pattern:upload-surfaces#6253",
       "kind": "pattern",
       "name": "upload-surfaces",
       "source": {
@@ -62431,7 +62501,7 @@
       }
     },
     {
-      "id": "pattern:access-summaries#6247",
+      "id": "pattern:access-summaries#6254",
       "kind": "pattern",
       "name": "access-summaries",
       "source": {
@@ -62440,7 +62510,7 @@
       }
     },
     {
-      "id": "pattern:access-recovery-panels#6248",
+      "id": "pattern:access-recovery-panels#6255",
       "kind": "pattern",
       "name": "access-recovery-panels",
       "source": {
@@ -62449,7 +62519,7 @@
       }
     },
     {
-      "id": "pattern:access-gates#6249",
+      "id": "pattern:access-gates#6256",
       "kind": "pattern",
       "name": "access-gates",
       "source": {
@@ -62458,7 +62528,7 @@
       }
     },
     {
-      "id": "pattern:placeholder-panels#6250",
+      "id": "pattern:placeholder-panels#6257",
       "kind": "pattern",
       "name": "placeholder-panels",
       "source": {
@@ -62467,7 +62537,7 @@
       }
     },
     {
-      "id": "pattern:simple-data-tables#6251",
+      "id": "pattern:simple-data-tables#6258",
       "kind": "pattern",
       "name": "simple-data-tables",
       "source": {
@@ -62476,7 +62546,7 @@
       }
     },
     {
-      "id": "pattern:admin-data-table#6252",
+      "id": "pattern:admin-data-table#6259",
       "kind": "pattern",
       "name": "admin-data-table",
       "source": {
@@ -62485,7 +62555,7 @@
       }
     },
     {
-      "id": "pattern:responsive-data-view#6253",
+      "id": "pattern:responsive-data-view#6260",
       "kind": "pattern",
       "name": "responsive-data-view",
       "source": {
@@ -62494,7 +62564,7 @@
       }
     },
     {
-      "id": "pattern:stats-strip#6254",
+      "id": "pattern:stats-strip#6261",
       "kind": "pattern",
       "name": "stats-strip",
       "source": {
@@ -62503,7 +62573,7 @@
       }
     },
     {
-      "id": "pattern:info-card#6255",
+      "id": "pattern:info-card#6262",
       "kind": "pattern",
       "name": "info-card",
       "source": {
@@ -62512,7 +62582,7 @@
       }
     },
     {
-      "id": "pattern:semantic-nav-link#6256",
+      "id": "pattern:semantic-nav-link#6263",
       "kind": "pattern",
       "name": "semantic-nav-link",
       "source": {
@@ -62521,7 +62591,7 @@
       }
     },
     {
-      "id": "pattern:empty-state#6257",
+      "id": "pattern:empty-state#6264",
       "kind": "pattern",
       "name": "empty-state",
       "source": {
@@ -62530,7 +62600,7 @@
       }
     },
     {
-      "id": "pattern:stats-sections#6258",
+      "id": "pattern:stats-sections#6265",
       "kind": "pattern",
       "name": "stats-sections",
       "source": {
@@ -62539,7 +62609,7 @@
       }
     },
     {
-      "id": "pattern:tree-view#6259",
+      "id": "pattern:tree-view#6266",
       "kind": "pattern",
       "name": "tree-view",
       "source": {
@@ -62548,7 +62618,7 @@
       }
     },
     {
-      "id": "pattern:bulk-action-bar#6260",
+      "id": "pattern:bulk-action-bar#6267",
       "kind": "pattern",
       "name": "bulk-action-bar",
       "source": {
@@ -62557,7 +62627,7 @@
       }
     },
     {
-      "id": "pattern:thread-list#6261",
+      "id": "pattern:thread-list#6268",
       "kind": "pattern",
       "name": "thread-list",
       "source": {
@@ -62566,7 +62636,7 @@
       }
     },
     {
-      "id": "pattern:message-thread#6262",
+      "id": "pattern:message-thread#6269",
       "kind": "pattern",
       "name": "message-thread",
       "source": {
@@ -62575,7 +62645,7 @@
       }
     },
     {
-      "id": "pattern:analytics-template#6263",
+      "id": "pattern:analytics-template#6270",
       "kind": "pattern",
       "name": "analytics-template",
       "source": {
@@ -62584,7 +62654,7 @@
       }
     },
     {
-      "id": "pattern:asset-manager-template#6264",
+      "id": "pattern:asset-manager-template#6271",
       "kind": "pattern",
       "name": "asset-manager-template",
       "source": {
@@ -62593,7 +62663,7 @@
       }
     },
     {
-      "id": "pattern:workspace-inbox-template#6265",
+      "id": "pattern:workspace-inbox-template#6272",
       "kind": "pattern",
       "name": "workspace-inbox-template",
       "source": {
@@ -62602,7 +62672,7 @@
       }
     },
     {
-      "id": "pattern:reporting-contracts#6266",
+      "id": "pattern:reporting-contracts#6273",
       "kind": "pattern",
       "name": "reporting-contracts",
       "source": {
@@ -62611,7 +62681,7 @@
       }
     },
     {
-      "id": "pattern:alerts#6267",
+      "id": "pattern:alerts#6274",
       "kind": "pattern",
       "name": "alerts",
       "source": {
@@ -62620,7 +62690,7 @@
       }
     },
     {
-      "id": "pattern:loaders-skeletons#6268",
+      "id": "pattern:loaders-skeletons#6275",
       "kind": "pattern",
       "name": "loaders-skeletons",
       "source": {
@@ -62629,7 +62699,7 @@
       }
     },
     {
-      "id": "pattern:tab-nav#6269",
+      "id": "pattern:tab-nav#6276",
       "kind": "pattern",
       "name": "tab-nav",
       "source": {
@@ -62638,7 +62708,7 @@
       }
     },
     {
-      "id": "pattern:pull-to-refresh#6270",
+      "id": "pattern:pull-to-refresh#6277",
       "kind": "pattern",
       "name": "pull-to-refresh",
       "source": {
@@ -62647,7 +62717,7 @@
       }
     },
     {
-      "id": "pattern:sortable-list#6271",
+      "id": "pattern:sortable-list#6278",
       "kind": "pattern",
       "name": "sortable-list",
       "source": {
@@ -62656,7 +62726,7 @@
       }
     },
     {
-      "id": "pattern:multi-choice-controls#6272",
+      "id": "pattern:multi-choice-controls#6279",
       "kind": "pattern",
       "name": "multi-choice-controls",
       "source": {
@@ -62665,7 +62735,7 @@
       }
     },
     {
-      "id": "pattern:unsaved-changes#6273",
+      "id": "pattern:unsaved-changes#6280",
       "kind": "pattern",
       "name": "unsaved-changes",
       "source": {
@@ -62674,7 +62744,7 @@
       }
     },
     {
-      "id": "pattern:swipe-actions#6274",
+      "id": "pattern:swipe-actions#6281",
       "kind": "pattern",
       "name": "swipe-actions",
       "source": {
@@ -62683,7 +62753,7 @@
       }
     },
     {
-      "id": "pattern:notifications#6275",
+      "id": "pattern:notifications#6282",
       "kind": "pattern",
       "name": "notifications",
       "source": {
@@ -62692,7 +62762,7 @@
       }
     },
     {
-      "id": "pattern:motion-system#6276",
+      "id": "pattern:motion-system#6283",
       "kind": "pattern",
       "name": "motion-system",
       "source": {
@@ -62701,7 +62771,7 @@
       }
     },
     {
-      "id": "pattern:shape-elevation#6277",
+      "id": "pattern:shape-elevation#6284",
       "kind": "pattern",
       "name": "shape-elevation",
       "source": {
@@ -62710,7 +62780,7 @@
       }
     },
     {
-      "id": "pattern:density-spacing#6278",
+      "id": "pattern:density-spacing#6285",
       "kind": "pattern",
       "name": "density-spacing",
       "source": {
@@ -62719,7 +62789,7 @@
       }
     },
     {
-      "id": "pattern:theme-geometry#6279",
+      "id": "pattern:theme-geometry#6286",
       "kind": "pattern",
       "name": "theme-geometry",
       "source": {
@@ -62728,7 +62798,7 @@
       }
     },
     {
-      "id": "pattern:icon-system#6280",
+      "id": "pattern:icon-system#6287",
       "kind": "pattern",
       "name": "icon-system",
       "source": {
@@ -62737,7 +62807,7 @@
       }
     },
     {
-      "id": "pattern:activity-pictograms#6281",
+      "id": "pattern:activity-pictograms#6288",
       "kind": "pattern",
       "name": "activity-pictograms",
       "source": {
@@ -62746,7 +62816,7 @@
       }
     },
     {
-      "id": "pattern:typography#6282",
+      "id": "pattern:typography#6289",
       "kind": "pattern",
       "name": "typography",
       "source": {
@@ -62755,7 +62825,7 @@
       }
     },
     {
-      "id": "pattern:color-theming#6283",
+      "id": "pattern:color-theming#6290",
       "kind": "pattern",
       "name": "color-theming",
       "source": {
@@ -62764,7 +62834,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-floor#6284",
+      "id": "pattern:accessibility-floor#6291",
       "kind": "pattern",
       "name": "accessibility-floor",
       "source": {
@@ -62773,7 +62843,7 @@
       }
     },
     {
-      "id": "pattern:button-feedback#6285",
+      "id": "pattern:button-feedback#6292",
       "kind": "pattern",
       "name": "button-feedback",
       "source": {
@@ -62782,7 +62852,7 @@
       }
     },
     {
-      "id": "pattern:badges#6286",
+      "id": "pattern:badges#6293",
       "kind": "pattern",
       "name": "badges",
       "source": {
@@ -62791,7 +62861,7 @@
       }
     },
     {
-      "id": "pattern:modals#6287",
+      "id": "pattern:modals#6294",
       "kind": "pattern",
       "name": "modals",
       "source": {
@@ -62800,7 +62870,7 @@
       }
     },
     {
-      "id": "pattern:drawers#6288",
+      "id": "pattern:drawers#6295",
       "kind": "pattern",
       "name": "drawers",
       "source": {
@@ -62809,7 +62879,7 @@
       }
     },
     {
-      "id": "pattern:small-screen-priority#6289",
+      "id": "pattern:small-screen-priority#6296",
       "kind": "pattern",
       "name": "small-screen-priority",
       "source": {
@@ -62818,7 +62888,7 @@
       }
     },
     {
-      "id": "pattern:table-responsive-strategies#6290",
+      "id": "pattern:table-responsive-strategies#6297",
       "kind": "pattern",
       "name": "table-responsive-strategies",
       "source": {
@@ -62827,7 +62897,7 @@
       }
     },
     {
-      "id": "pattern:mobile-action-density#6291",
+      "id": "pattern:mobile-action-density#6298",
       "kind": "pattern",
       "name": "mobile-action-density",
       "source": {
@@ -62836,7 +62906,7 @@
       }
     },
     {
-      "id": "pattern:searchable-selection#6292",
+      "id": "pattern:searchable-selection#6299",
       "kind": "pattern",
       "name": "searchable-selection",
       "source": {
@@ -62845,7 +62915,7 @@
       }
     },
     {
-      "id": "pattern:vocabulary-extension-lane#6293",
+      "id": "pattern:vocabulary-extension-lane#6300",
       "kind": "pattern",
       "name": "vocabulary-extension-lane",
       "source": {
@@ -62854,7 +62924,7 @@
       }
     },
     {
-      "id": "pattern:partner-discovery-system#6294",
+      "id": "pattern:partner-discovery-system#6301",
       "kind": "pattern",
       "name": "partner-discovery-system",
       "source": {
@@ -62863,7 +62933,7 @@
       }
     },
     {
-      "id": "pattern:bottom-tab-navigation#6295",
+      "id": "pattern:bottom-tab-navigation#6302",
       "kind": "pattern",
       "name": "bottom-tab-navigation",
       "source": {
@@ -62872,7 +62942,7 @@
       }
     },
     {
-      "id": "pattern:searchable-select#6296",
+      "id": "pattern:searchable-select#6303",
       "kind": "pattern",
       "name": "searchable-select",
       "source": {
@@ -62881,7 +62951,7 @@
       }
     },
     {
-      "id": "pattern:fit-score-chip#6297",
+      "id": "pattern:fit-score-chip#6304",
       "kind": "pattern",
       "name": "fit-score-chip",
       "source": {
@@ -62890,7 +62960,7 @@
       }
     },
     {
-      "id": "pattern:conversation-surface#6298",
+      "id": "pattern:conversation-surface#6305",
       "kind": "pattern",
       "name": "conversation-surface",
       "source": {
@@ -62899,7 +62969,7 @@
       }
     },
     {
-      "id": "pattern:meaning-badge#6299",
+      "id": "pattern:meaning-badge#6306",
       "kind": "pattern",
       "name": "meaning-badge",
       "source": {
@@ -62908,7 +62978,7 @@
       }
     },
     {
-      "id": "pattern:media-with-fallback#6300",
+      "id": "pattern:media-with-fallback#6307",
       "kind": "pattern",
       "name": "media-with-fallback",
       "source": {
@@ -62917,7 +62987,7 @@
       }
     },
     {
-      "id": "pattern:number-stepper#6301",
+      "id": "pattern:number-stepper#6308",
       "kind": "pattern",
       "name": "number-stepper",
       "source": {
@@ -62926,7 +62996,7 @@
       }
     },
     {
-      "id": "pattern:ai-search-card#6302",
+      "id": "pattern:ai-search-card#6309",
       "kind": "pattern",
       "name": "ai-search-card",
       "source": {
@@ -62935,7 +63005,7 @@
       }
     },
     {
-      "id": "pattern:hero-search-panel#6303",
+      "id": "pattern:hero-search-panel#6310",
       "kind": "pattern",
       "name": "hero-search-panel",
       "source": {
@@ -62944,7 +63014,7 @@
       }
     },
     {
-      "id": "pattern:quick-start-card#6304",
+      "id": "pattern:quick-start-card#6311",
       "kind": "pattern",
       "name": "quick-start-card",
       "source": {
@@ -62953,7 +63023,7 @@
       }
     },
     {
-      "id": "theme:amber#6305",
+      "id": "theme:amber#6312",
       "kind": "theme",
       "name": "amber",
       "source": {
@@ -62962,7 +63032,7 @@
       }
     },
     {
-      "id": "theme:gilded#6306",
+      "id": "theme:gilded#6313",
       "kind": "theme",
       "name": "gilded",
       "source": {
@@ -62971,7 +63041,7 @@
       }
     },
     {
-      "id": "theme:aurora#6307",
+      "id": "theme:aurora#6314",
       "kind": "theme",
       "name": "aurora",
       "source": {
@@ -62980,7 +63050,7 @@
       }
     },
     {
-      "id": "theme:brand#6308",
+      "id": "theme:brand#6315",
       "kind": "theme",
       "name": "brand",
       "source": {
@@ -62989,7 +63059,7 @@
       }
     },
     {
-      "id": "theme:harbor#6309",
+      "id": "theme:harbor#6316",
       "kind": "theme",
       "name": "harbor",
       "source": {
@@ -62998,7 +63068,7 @@
       }
     },
     {
-      "id": "theme:cobalt#6310",
+      "id": "theme:cobalt#6317",
       "kind": "theme",
       "name": "cobalt",
       "source": {
@@ -63007,7 +63077,7 @@
       }
     },
     {
-      "id": "theme:colorblind-safe#6311",
+      "id": "theme:colorblind-safe#6318",
       "kind": "theme",
       "name": "colorblind-safe",
       "source": {
@@ -63016,7 +63086,7 @@
       }
     },
     {
-      "id": "theme:coral#6312",
+      "id": "theme:coral#6319",
       "kind": "theme",
       "name": "coral",
       "source": {
@@ -63025,7 +63095,7 @@
       }
     },
     {
-      "id": "theme:cosmic#6313",
+      "id": "theme:cosmic#6320",
       "kind": "theme",
       "name": "cosmic",
       "source": {
@@ -63034,7 +63104,7 @@
       }
     },
     {
-      "id": "theme:dark-public#6314",
+      "id": "theme:dark-public#6321",
       "kind": "theme",
       "name": "dark-public",
       "source": {
@@ -63043,7 +63113,7 @@
       }
     },
     {
-      "id": "theme:default#6315",
+      "id": "theme:default#6322",
       "kind": "theme",
       "name": "default",
       "source": {
@@ -63052,7 +63122,7 @@
       }
     },
     {
-      "id": "theme:editorial#6316",
+      "id": "theme:editorial#6323",
       "kind": "theme",
       "name": "editorial",
       "source": {
@@ -63061,7 +63131,7 @@
       }
     },
     {
-      "id": "theme:flat-surface#6317",
+      "id": "theme:flat-surface#6324",
       "kind": "theme",
       "name": "flat-surface",
       "source": {
@@ -63070,7 +63140,7 @@
       }
     },
     {
-      "id": "theme:forest#6318",
+      "id": "theme:forest#6325",
       "kind": "theme",
       "name": "forest",
       "source": {
@@ -63079,7 +63149,7 @@
       }
     },
     {
-      "id": "theme:ochre#6319",
+      "id": "theme:ochre#6326",
       "kind": "theme",
       "name": "ochre",
       "source": {
@@ -63088,7 +63158,7 @@
       }
     },
     {
-      "id": "theme:high-contrast#6320",
+      "id": "theme:high-contrast#6327",
       "kind": "theme",
       "name": "high-contrast",
       "source": {
@@ -63097,7 +63167,7 @@
       }
     },
     {
-      "id": "theme:mint#6321",
+      "id": "theme:mint#6328",
       "kind": "theme",
       "name": "mint",
       "source": {
@@ -63106,7 +63176,7 @@
       }
     },
     {
-      "id": "theme:monochrome#6322",
+      "id": "theme:monochrome#6329",
       "kind": "theme",
       "name": "monochrome",
       "source": {
@@ -63115,7 +63185,7 @@
       }
     },
     {
-      "id": "theme:neon-night#6323",
+      "id": "theme:neon-night#6330",
       "kind": "theme",
       "name": "neon-night",
       "source": {
@@ -63124,7 +63194,7 @@
       }
     },
     {
-      "id": "theme:oceanic#6324",
+      "id": "theme:oceanic#6331",
       "kind": "theme",
       "name": "oceanic",
       "source": {
@@ -63133,7 +63203,7 @@
       }
     },
     {
-      "id": "theme:orchid#6325",
+      "id": "theme:orchid#6332",
       "kind": "theme",
       "name": "orchid",
       "source": {
@@ -63142,7 +63212,7 @@
       }
     },
     {
-      "id": "theme:meadow#6326",
+      "id": "theme:meadow#6333",
       "kind": "theme",
       "name": "meadow",
       "source": {
@@ -63151,7 +63221,7 @@
       }
     },
     {
-      "id": "theme:partner-discovery#6327",
+      "id": "theme:partner-discovery#6334",
       "kind": "theme",
       "name": "partner-discovery",
       "source": {
@@ -63160,7 +63230,7 @@
       }
     },
     {
-      "id": "theme:royal#6328",
+      "id": "theme:royal#6335",
       "kind": "theme",
       "name": "royal",
       "source": {
@@ -63169,7 +63239,7 @@
       }
     },
     {
-      "id": "theme:ruby#6329",
+      "id": "theme:ruby#6336",
       "kind": "theme",
       "name": "ruby",
       "source": {
@@ -63178,7 +63248,7 @@
       }
     },
     {
-      "id": "theme:skyline#6330",
+      "id": "theme:skyline#6337",
       "kind": "theme",
       "name": "skyline",
       "source": {
@@ -63187,7 +63257,7 @@
       }
     },
     {
-      "id": "theme:sunset#6331",
+      "id": "theme:sunset#6338",
       "kind": "theme",
       "name": "sunset",
       "source": {
@@ -63196,7 +63266,7 @@
       }
     },
     {
-      "id": "theme:warm#6332",
+      "id": "theme:warm#6339",
       "kind": "theme",
       "name": "warm",
       "source": {
@@ -63205,7 +63275,7 @@
       }
     },
     {
-      "id": "theme:wireframe#6333",
+      "id": "theme:wireframe#6340",
       "kind": "theme",
       "name": "wireframe",
       "source": {
@@ -63214,7 +63284,7 @@
       }
     },
     {
-      "id": "theme:linen#6334",
+      "id": "theme:linen#6341",
       "kind": "theme",
       "name": "linen",
       "source": {
@@ -63223,7 +63293,7 @@
       }
     },
     {
-      "id": "accent:plum#6335",
+      "id": "accent:plum#6342",
       "kind": "accent",
       "name": "plum",
       "source": {
@@ -63233,7 +63303,7 @@
       "value": "#7c3a6e"
     },
     {
-      "id": "accent:indigo#6336",
+      "id": "accent:indigo#6343",
       "kind": "accent",
       "name": "indigo",
       "source": {
@@ -63243,7 +63313,7 @@
       "value": "#3f4d9e"
     },
     {
-      "id": "accent:ocean#6337",
+      "id": "accent:ocean#6344",
       "kind": "accent",
       "name": "ocean",
       "source": {
@@ -63253,7 +63323,7 @@
       "value": "#1f6e8c"
     },
     {
-      "id": "accent:teal#6338",
+      "id": "accent:teal#6345",
       "kind": "accent",
       "name": "teal",
       "source": {
@@ -63263,7 +63333,7 @@
       "value": "#0f766e"
     },
     {
-      "id": "accent:forest#6339",
+      "id": "accent:forest#6346",
       "kind": "accent",
       "name": "forest",
       "source": {
@@ -63273,7 +63343,7 @@
       "value": "#2f6b3a"
     },
     {
-      "id": "accent:bronze#6340",
+      "id": "accent:bronze#6347",
       "kind": "accent",
       "name": "bronze",
       "source": {
@@ -63283,7 +63353,7 @@
       "value": "#8a5a00"
     },
     {
-      "id": "accent:terracotta#6341",
+      "id": "accent:terracotta#6348",
       "kind": "accent",
       "name": "terracotta",
       "source": {
@@ -63293,7 +63363,7 @@
       "value": "#b04a2f"
     },
     {
-      "id": "accent:magenta#6342",
+      "id": "accent:magenta#6349",
       "kind": "accent",
       "name": "magenta",
       "source": {
@@ -63303,7 +63373,7 @@
       "value": "#a52a6c"
     },
     {
-      "id": "accent:slate#6343",
+      "id": "accent:slate#6350",
       "kind": "accent",
       "name": "slate",
       "source": {
@@ -63313,7 +63383,7 @@
       "value": "#52606d"
     },
     {
-      "id": "accent:grape#6344",
+      "id": "accent:grape#6351",
       "kind": "accent",
       "name": "grape",
       "source": {
