@@ -1,15 +1,15 @@
 /**
- * GDS breakpoint alias keys (`xs`–`xl`). A GDS-owned type mirroring Mantine's
+ * GDS breakpoint alias keys (`xs`–`xxl`). A GDS-owned type extending Mantine's
  * breakpoint aliases without leaking a vendor type into the public surface.
  */
-export type GdsBreakpointAlias = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type GdsBreakpointAlias = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
 /**
  * Canonical GDS breakpoint alias → min-width map (em units) — the single source
  * of truth for the responsive width rules GDS layout components apply via
  * `useMediaQuery`. It mirrors the named size-class vocabulary documented in
  * `docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md` (`compact` `< sm`, `medium` = `sm`,
- * `expanded` = `md`, `large` = `lg`, `xlarge` = `xl`).
+ * `expanded` = `md`, `large` = `lg`, `xlarge` = `xl`, `wide` = `xxl`).
  *
  * Consumers building custom responsive chrome should resolve widths from this
  * map instead of hard-coding pixel breakpoints, so their layout switches on the
@@ -22,4 +22,5 @@ export const gdsBreakpointByAlias: Record<GdsBreakpointAlias, string> = {
   md: '62em',
   lg: '75em',
   xl: '88em',
+  xxl: '100em',
 };

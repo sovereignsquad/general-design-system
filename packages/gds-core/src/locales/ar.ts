@@ -185,6 +185,7 @@ export const ar = {
   'gds.kanban.announcePickedUp': 'تم الالتقاط',
   'gds.kanban.announceOverColumn': 'فوق',
   'gds.kanban.announceOverNone': 'لم يعد فوق عمود',
+  'gds.kanban.announceBlocked': 'لا يمكن نقله إلى',
   'gds.kanban.announceDropped': 'تم نقله إلى',
   'gds.kanban.announceDroppedNone': 'تمت إعادته إلى موضعه الأصلي',
   'gds.kanban.announceCancelled': 'تم إلغاء إعادة الترتيب لـ',

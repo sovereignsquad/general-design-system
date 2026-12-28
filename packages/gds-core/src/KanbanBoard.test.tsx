@@ -365,3 +365,78 @@ describe('KanbanBoard fillHeight (#946)', () => {
     expect(root(container).getAttribute('data-gds-kanban-fill-height')).toBeNull();
   });
 });
+
+describe('KanbanBoard equal column sizing', () => {
+  const track = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-gds-kanban-column-sizing]');
+  const column = (container: HTMLElement, id: string) =>
+    container.querySelector<HTMLElement>(`[data-gds-kanban-column="${id}"]`)!;
+
+  it('is off by default: columns keep their minimum width and size by content', () => {
+    const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" />);
+    expect(track(container)).toBeNull();
+    expect(column(container, 'todo').style.flex).toBe('0 0 auto');
+  });
+
+  it('gives every expanded column an equal track and a collapsed one a content-width track', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard
+        columns={makeColumns()}
+        orientation="columns"
+        columnSizing="equal"
+        columnWidth={240}
+        collapsible
+        collapsedColumnIds={['done']}
+      />,
+    );
+    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(240px, 1fr) min-content');
+    expect(column(container, 'todo').style.flex).toBe('');
+    expect(column(container, 'done').getAttribute('data-gds-kanban-column-collapsed')).toBe('true');
+    expect(within(column(container, 'done')).getByRole('button', { name: 'Expand column: Done' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(within(column(container, 'done')).getByRole('heading', { name: 'Done' })).toBeInTheDocument();
+  });
+
+  it('has no effect on a stacked board', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard columns={makeColumns()} orientation="stacked" columnSizing="equal" />,
+    );
+    expect(track(container)).toBeNull();
+  });
+});
+
+describe('KanbanBoard drop rules', () => {
+  const columns: KanbanColumnData[] = [
+    { id: 'todo', title: 'To do', items: [{ id: 'a', title: 'Task A' }, { id: 'b', title: 'Task B' }] },
+    { id: 'blocked', title: 'Blocked', items: [] },
+    { id: 'done', title: 'Done', items: [] },
+  ];
+
+  it('leaves disallowed columns out of the move menu', async () => {
+    const onMoveItem = vi.fn();
+    renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={onMoveItem} canMoveItem={(_item, _from, to) => to.id !== 'blocked'} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Move: Task A' }));
+    const done = await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 });
+    expect(screen.queryByRole('menuitem', { name: 'Move to Blocked' })).not.toBeInTheDocument();
+    fireEvent.click(done);
+    expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
+  });
+
+  it('omits the move menu of a card with no allowed target', () => {
+    renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={vi.fn()} canMoveItem={(item) => item.id !== 'a'} />,
+    );
+    expect(screen.queryByRole('button', { name: 'Move: Task A' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Move: Task B' })).toBeInTheDocument();
+  });
+
+  it('marks no column as blocked while nothing is dragged', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={vi.fn()} enableDrag canMoveItem={() => false} />,
+    );
+    expect(container.querySelector('[data-gds-kanban-drop-blocked]')).toBeNull();
+  });
+});

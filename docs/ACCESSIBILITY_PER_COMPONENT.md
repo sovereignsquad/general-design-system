@@ -108,7 +108,14 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Optional pointer/keyboard drag (`enableDrag`) | Adds a separate, labeled, keyboard-focusable drag handle built on `@dnd-kit` keyboard/pointer sensors (no native HTML5 drag). It never replaces the move menu. Verified by `verify:kanban-drag-accessibility-runtime`. | GDS |
 | Collapse / expand a column (`collapsible`) | The disclosure toggle is a `button` with `aria-expanded` + `aria-controls`; `Enter`/`Space` folds the column to its title + count. A collapsed column is not a drop target. | GDS |
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
+| Equal columns (`columnSizing="equal"`) | A collapsed column keeps its toggle, count and heading; the heading is set vertically. | GDS |
+| Drop rules (`canMoveItem`) | Disallowed columns are absent from the move menu. A drag over one is announced as not allowed and the card returns on release. | GDS |
 | Column count / title | `totalCount` badge and a `ReactNode` `title` (set `ariaLabel` when the title is not plain text so move-menu targets keep a meaningful accessible name). | GDS + consumer (`ariaLabel` value) |
+
+### GdsSidePanelLayout (`@sovereignsquad/gds-core`)
+
+- Docked, the panel is a non-modal region named by its title: focus is not moved or trapped, and Escape does not close it. Its close button returns focus to `invokerId`.
+- Below `dockFrom` it is a `GdsSidePanel` dialog with focus trap and Escape.
 
 ### GdsTabNav (`@sovereignsquad/gds-core`)
 
@@ -250,6 +257,7 @@ The table lists each public component whose own source file writes its heading, 
 | `GdsDrawer` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
 | `GdsSheet` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
 | `GdsSidePanel` | `gds-core/src/OverlayManager.client.tsx` | `h2` | `-` | Dialog title |
+| `GdsSidePanelLayout` | `gds-core/src/GdsSidePanelLayout.client.tsx` | `h2` | `-` | Panel title, docked or sliding over |
 | `EditorialCard` | `gds-core/src/EditorialCard.tsx` | `h4` | `size` | Card title contract: `xs` `h6`, `sm` `h5`, `md` and `lg` `h4`, `xl` `h3` |
 | `ListingCard` | `gds-core/src/ListingCard.tsx` | `h4` | `size` | Card title contract |
 | `MediaCard` | `gds-core/src/MediaCard.tsx` | `h4` | `size` | Card title contract |

@@ -185,6 +185,7 @@ export const it = {
   'gds.kanban.announcePickedUp': 'Sollevato',
   'gds.kanban.announceOverColumn': 'si trova sopra',
   'gds.kanban.announceOverNone': 'non è più sopra una colonna',
+  'gds.kanban.announceBlocked': 'non può essere spostato in',
   'gds.kanban.announceDropped': 'è stato spostato in',
   'gds.kanban.announceDroppedNone': 'è stato riportato alla posizione originale',
   'gds.kanban.announceCancelled': 'Riordino annullato per',

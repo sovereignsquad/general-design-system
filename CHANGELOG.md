@@ -2,6 +2,16 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Wide-screen boards and panels
+
+- `KanbanBoard` `columnSizing="equal"` shares the board width evenly between expanded columns, never narrower than `columnWidth`, and narrows collapsed columns to a strip with a vertical title. The default `"content"` is unchanged.
+- `KanbanBoard` `canMoveItem` limits which columns a card can move to, in the move menu and by drag.
+- `GdsSidePanelLayout` puts a supporting panel beside the content from a breakpoint (default `xxl`) and slides it over below it.
+- New breakpoint alias `xxl` (100em, 1600px) in `gdsBreakpointByAlias` and `useGdsBreakpoint`.
+- The Japanese, Korean and Chinese drag announcements for a card over a column no longer say that the card has finished.
+
 ## 7.12.0 - 2026-12-27 — Chat composer and phone layout fixes
 
 ### Chat and phone layout fixes

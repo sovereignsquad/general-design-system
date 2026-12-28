@@ -70,6 +70,11 @@ const fixtures: Record<string, ReactElement> = {
   GdsDialog: <core.GdsDialog id="dg" {...overlay} />,
   GdsSheet: <core.GdsSheet id="sh" {...overlay} />,
   GdsSidePanel: <core.GdsSidePanel id="sp" {...overlay} />,
+  GdsSidePanelLayout: (
+    <core.GdsSidePanelLayout id="spl" {...overlay} panel={overlay.children}>
+      content
+    </core.GdsSidePanelLayout>
+  ),
   GdsTitle: <core.GdsTitle>Title</core.GdsTitle>,
   WorkspaceHeader: <admin.WorkspaceHeader title="Title" />,
   GdsDesignHandoffCatalog: <core.GdsDesignHandoffCatalog />,

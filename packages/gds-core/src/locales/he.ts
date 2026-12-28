@@ -185,6 +185,7 @@ export const he = {
   'gds.kanban.announcePickedUp': 'הורם',
   'gds.kanban.announceOverColumn': 'נמצא מעל',
   'gds.kanban.announceOverNone': 'כבר לא נמצא מעל עמודה',
+  'gds.kanban.announceBlocked': 'לא ניתן להעביר אל',
   'gds.kanban.announceDropped': 'הועבר אל',
   'gds.kanban.announceDroppedNone': 'הוחזר למיקומו המקורי',
   'gds.kanban.announceCancelled': 'הסידור מחדש בוטל עבור',
