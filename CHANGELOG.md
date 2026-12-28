@@ -19,6 +19,13 @@ Both rules are off by default in 7.x.
 - ESLint rule `gds/no-raw-numeric-design-values`, turned on with `createGdsConfig({ numericDesignValues: true })`: hand-written numbers and `px`, `rem` or viewport lengths in style props and style objects, each with the token to use. `themePaths` exempts theme files. (#1254)
 - Compliance rule `strict.raw-css-value`, turned on with `compliance.rawCssValues`: hand-written values, colour literals and `!important` in `.css` files. `gds-compliance update-baseline` records today's findings in a baseline that only shrinks. (#1254)
 
+### Task board reading
+
+- `KanbanBoard` `stickyColumnHeaders` keeps column headers in view while cards scroll, with `fillHeight`. Off by default. (#1256)
+- A card takes `accent` (a named GDS accent) and `accentLabel`, shown as an edge stripe and a visible label.
+- `column.collapsible` overrides the board's `collapsible`.
+- New token `--gds-stroke-width-accent` (3px), also used by the accent panel.
+
 ### Task board movement
 
 - Keyboard drag moves a card one place or one column per arrow press. (#1255)

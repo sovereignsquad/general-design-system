@@ -446,6 +446,12 @@ Empty columns show a governed "No items" state (`emptyColumnLabel` overridable) 
 
 **Filling the container (`fillHeight`).** By default the board is as tall as its tallest column, so on a sparse board the horizontal scrollbar sits wherever the cards end. `fillHeight` (off by default) makes the board take its container's height: columns stretch to one height and the scrollbar stays at the bottom, and columns taller than the board scroll inside it. The container needs a definite height or must be a flex column. It has no effect in stacked orientation.
 
+**Sticky column headers (`stickyColumnHeaders`).** Off by default. With `fillHeight` in side-by-side layout, each column header stays in view while the cards scroll under it, and a focused card is scrolled clear of it. It has no effect without `fillHeight` or in stacked orientation.
+
+**Card accent (`item.accent`, `item.accentLabel`).** `accent` is one of the named GDS accents (`GdsAccentName`), drawn as a `--gds-stroke-width-accent` stripe on the card's leading edge. `accentLabel` says what it means and is shown on the card; without it no stripe is drawn.
+
+**Per-column folding.** `column.collapsible` overrides the board's `collapsible` for that column.
+
 **Equal columns (`columnSizing`).** `columnSizing="equal"` (default `'content'`) gives every expanded column the same share of the board width, never narrower than `columnWidth`; below that the board scrolls sideways. A collapsed column takes only the width of its toggle and count badge and shows its title vertically. No effect in stacked orientation.
 
 **Drop rules (`canMoveItem`).** `canMoveItem(item, fromColumn, toColumn)` limits moves between columns: disallowed targets are left out of the move menu (the menu is omitted when none is left), and a card dragged onto a disallowed column returns to where it was, with that column marked and announced while the card is over it. Reordering within a column is not affected. The rule shapes the screen only; enforce permissions on the server.

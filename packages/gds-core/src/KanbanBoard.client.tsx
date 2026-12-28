@@ -1,9 +1,9 @@
 'use client';
 
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { ActionIcon, Badge, Box, Group, Paper, Portal, ScrollArea, Stack, Text, VisuallyHidden } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import type { MantineBreakpoint } from '@mantine/core';
 import {
   DndContext,
@@ -37,6 +37,10 @@ export interface KanbanItem {
   status?: ReactNode;
   /** Accessible name for the move action when `title` is not plain text. */
   ariaLabel?: string;
+  /** Named accent drawn as a stripe on the card's leading edge. Needs `accentLabel`. */
+  accent?: GdsAccentName;
+  /** What the accent means, shown on the card. Without it no stripe is drawn. */
+  accentLabel?: string;
 }
 
 /** A column and the items it holds. */
@@ -59,6 +63,8 @@ export interface KanbanColumnData<TItem extends KanbanItem = KanbanItem> {
   totalCount?: number;
   /** Accessible name for move-menu targets and drag announcements when `title` is not plain text. */
   ariaLabel?: string;
+  /** Whether this column can be folded; overrides the board's `collapsible`. */
+  collapsible?: boolean;
 }
 
 /** Board layout: a single `'stacked'` column per row, or side-by-side `'columns'`. */
@@ -227,6 +233,8 @@ export function KanbanCard<
     }
   }
 
+  const accent = item.accent && item.accentLabel ? item.accent : undefined;
+
   const sortable = useSortable({ id: item.id, disabled: !enableDrag });
   const dragStyle = enableDrag
     ? {
@@ -242,8 +250,12 @@ export function KanbanCard<
       radius="var(--gds-radius-card)"
       p="card-padding-tight"
       data-gds-kanban-card={item.id}
+      data-gds-kanban-accent={accent}
       ref={enableDrag ? sortable.setNodeRef : undefined}
-      style={dragStyle}
+      style={{
+        ...dragStyle,
+        ...(accent ? { borderInlineStart: `var(--gds-stroke-width-accent) solid var(--gds-accent-${accent}-base)` } : undefined),
+      }}
     >
       <Stack gap="text-gap">
         <Group justify="space-between" align="flex-start" gap="inline-gap-xtight" wrap="nowrap">
@@ -297,9 +309,32 @@ export function KanbanCard<
             {item.status}
           </Badge>
         ) : null}
+        {accent ? <Text size="xs">{item.accentLabel}</Text> : null}
       </Stack>
     </Paper>
   );
+}
+
+/** The column's vertical stack; `plain` hands its children to the column itself. */
+function ColumnContent({ plain, children }: { plain: boolean; children: ReactNode }) {
+  return plain ? <>{children}</> : <Stack gap="stack-gap-tight">{children}</Stack>;
+}
+
+// Covers the column's top and side padding, painted like the column over an opaque base.
+function stickyHeaderStyle(blocked: boolean): CSSProperties {
+  return {
+    position: 'sticky',
+    insetBlockStart: 0,
+    zIndex: 1,
+    marginBlockStart: 'calc(-1 * var(--gds-space-card-padding))',
+    marginInline: 'calc(-1 * var(--gds-space-card-padding))',
+    paddingBlock: 'var(--gds-space-card-padding) var(--gds-space-text-gap)',
+    marginBlockEnd: 'calc(-1 * var(--gds-space-text-gap))',
+    paddingInline: 'var(--gds-space-card-padding)',
+    borderRadius: 'inherit',
+    backgroundColor: blocked ? 'var(--mantine-color-default-hover)' : 'var(--gds-bg-card, var(--mantine-color-body))',
+    backgroundImage: 'inherit',
+  };
 }
 
 /** Props for {@link KanbanColumn}. */
@@ -343,6 +378,8 @@ export interface KanbanColumnProps<
   reorderable?: boolean;
   /** Lets a collapsed column accept a dragged card, which joins the end. */
   dropOnCollapsed?: boolean;
+  /** Keeps the header in view while the surrounding board scrolls its cards. */
+  stickyHeader?: boolean;
 }
 
 /**
@@ -373,12 +410,14 @@ export function KanbanColumn<
   dropBlocked = false,
   reorderable,
   dropOnCollapsed = false,
+  stickyHeader = false,
 }: KanbanColumnProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const coarse = useCoarsePointer();
   const isControlledCollapse = collapsed !== undefined;
   const [internalCollapsed, setInternalCollapsed] = useState(false);
-  const resolvedCollapsed = collapsible ? (isControlledCollapse ? Boolean(collapsed) : internalCollapsed) : false;
+  const foldable = column.collapsible ?? collapsible;
+  const resolvedCollapsed = foldable ? (isControlledCollapse ? Boolean(collapsed) : internalCollapsed) : false;
   const bodyId = useId();
   // A droppable region keyed by the column id itself, so dropping on an empty column
   // (or in the empty space below the last card) resolves to this column even though
@@ -451,8 +490,9 @@ export function KanbanColumn<
 
   const equal = columnSizing === 'equal';
   const narrow = equal && resolvedCollapsed;
+  const sticky = stickyHeader && !narrow;
 
-  const toggle = collapsible ? (
+  const toggle = foldable ? (
     <ActionIcon
       variant="subtle"
       color="gray"
@@ -478,14 +518,16 @@ export function KanbanColumn<
       bg={dropBlocked ? 'var(--mantine-color-default-hover)' : undefined}
       style={{
         ...(equal ? { minWidth: 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
+        // The header is a direct child, so it sticks over the column's height and inherits its paint.
+        ...(sticky ? { display: 'flex', flexDirection: 'column', gap: 'var(--gds-space-stack-gap-tight)' } : undefined),
         ...(dropBlocked ? { borderStyle: 'dashed' } : undefined),
         ...(receiving ? { borderColor: 'var(--mantine-primary-color-filled)' } : undefined),
       }}
       data-gds-kanban-column={column.id}
-      data-gds-kanban-column-collapsed={collapsible && resolvedCollapsed ? 'true' : undefined}
+      data-gds-kanban-column-collapsed={resolvedCollapsed ? 'true' : undefined}
       data-gds-kanban-drop-blocked={dropBlocked ? 'true' : undefined}
     >
-      <Stack gap="stack-gap-tight">
+      <ColumnContent plain={sticky}>
         {narrow ? (
           <Stack gap="stack-gap-tight" align="center" data-gds-kanban-column-header={column.id}>
             {toggle}
@@ -495,7 +537,14 @@ export function KanbanColumn<
             </Box>
           </Stack>
         ) : (
-          <Group justify="space-between" align="center" wrap="nowrap" data-gds-kanban-column-header={column.id}>
+          <Group
+            justify="space-between"
+            align="center"
+            wrap="nowrap"
+            data-gds-kanban-column-header={column.id}
+            data-gds-kanban-sticky-header={sticky ? '' : undefined}
+            style={sticky ? stickyHeaderStyle(dropBlocked) : undefined}
+          >
             <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 0 }}>
               {toggle}
               <GdsTitle order={4}>{column.title}</GdsTitle>
@@ -503,14 +552,14 @@ export function KanbanColumn<
             <Badge variant="light" style={equal ? { flexShrink: 0 } : undefined}>{count}</Badge>
           </Group>
         )}
-        {collapsible ? (
+        {foldable ? (
           <div id={bodyId} hidden={resolvedCollapsed} data-gds-kanban-column-body={column.id}>
             {resolvedCollapsed ? null : <Stack gap="stack-gap-tight">{body}</Stack>}
           </div>
         ) : (
           body
         )}
-      </Stack>
+      </ColumnContent>
     </Paper>
   );
 }
@@ -579,8 +628,8 @@ export interface KanbanBoardProps<
   /** Per-column footer renderer, applied to every column (pagination / "load more" / per-column actions). */
   renderColumnFooter?: RenderColumnFooter<TColumn>;
   /**
-   * Enables the per-column collapse/expand disclosure toggle on every column.
-   * Off by default. Pair with `collapsedColumnIds` + `onCollapsedChange` to control
+   * Enables the per-column collapse/expand disclosure toggle on every column; `column.collapsible`
+   * overrides it. Off by default. Pair with `collapsedColumnIds` + `onCollapsedChange` to control
    * collapsed state, or leave those unset for uncontrolled per-column state.
    */
   collapsible?: boolean;
@@ -615,6 +664,11 @@ export interface KanbanBoardProps<
   reorderable?: boolean;
   /** Lets a collapsed column accept a dragged card, which joins the end. Drop rules apply. Off by default. */
   dropOnCollapsed?: boolean;
+  /**
+   * With `fillHeight`, keeps each column header in view while its cards scroll under it. No effect
+   * without `fillHeight` or in `'stacked'` orientation. Off by default.
+   */
+  stickyColumnHeaders?: boolean;
   /** Called when a drag begins, for example to pause data refreshing. */
   onDragStart?: (itemId: string, fromColumnId: string) => void;
   /** Called when a drag ends, after any `onMoveItem` call. */
@@ -667,6 +721,7 @@ export function KanbanBoard<
   canMoveItem,
   reorderable = false,
   dropOnCollapsed = false,
+  stickyColumnHeaders = false,
   onDragStart,
   onDragEnd,
 }: KanbanBoardProps<TItem, TColumn>) {
@@ -962,11 +1017,31 @@ export function KanbanBoard<
     ),
   };
 
+  const fills = fillHeight && resolvedOrientation !== 'stacked';
+  const sticky = stickyColumnHeaders && fills;
+
+  // A focused card must not end up hidden behind a sticky header.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!sticky || !viewport) return undefined;
+    const headers = Array.from(viewport.querySelectorAll<HTMLElement>('[data-gds-kanban-sticky-header]'));
+    const measure = () => {
+      viewport.style.scrollPaddingBlockStart = `${Math.max(0, ...headers.map((header) => header.offsetHeight))}px`;
+    };
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    headers.forEach((header) => observer?.observe(header));
+    return () => {
+      observer?.disconnect();
+      viewport.style.scrollPaddingBlockStart = '';
+    };
+  });
+
   const equalColumns = columnSizing === 'equal' && resolvedOrientation !== 'stacked';
   const minimumTrack = typeof columnWidth === 'number' ? `${columnWidth}px` : columnWidth;
   const equalTracks = columns
     .map((column) =>
-      collapsible && collapsedIds.includes(column.id) ? 'min-content' : `minmax(${minimumTrack}, 1fr)`,
+      (column.collapsible ?? collapsible) && collapsedIds.includes(column.id) ? 'min-content' : `minmax(${minimumTrack}, 1fr)`,
     )
     .join(' ');
 
@@ -987,15 +1062,15 @@ export function KanbanBoard<
         moveMenuLabel={moveMenuLabel}
         renderFooter={renderColumnFooter}
         collapsible={collapsible}
-        collapsed={collapsible ? collapsedIds.includes(column.id) : undefined}
+        collapsed={(column.collapsible ?? collapsible) ? collapsedIds.includes(column.id) : undefined}
         onCollapsedChange={(next) => handleColumnCollapsedChange(column.id, next)}
         canMoveItem={canMoveItem}
         columnSizing={equalColumns ? 'equal' : 'content'}
         dropBlocked={isDropBlocked(column)}
+        stickyHeader={sticky}
       />
     ));
 
-  const fills = fillHeight && resolvedOrientation !== 'stacked';
   const board = (
     <Stack
       gap="stack-gap"

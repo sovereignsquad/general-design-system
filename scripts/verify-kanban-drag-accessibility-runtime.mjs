@@ -235,9 +235,10 @@ try {
   );
 
   // Centre points of a card's handle and of a drop target, with both in view.
-  const points = (card, target) => evaluate(client, `(() => {
+  const points = (card, target, keepTargetCentred = false) => evaluate(client, `(() => {
     const handle = ${board}.querySelector('[data-gds-kanban-card="${card}"] [data-gds-kanban-drag-handle]');
-    handle.scrollIntoView({ block: 'center' });
+    // A release near the window edge would auto-scroll the target away.
+    (${keepTargetCentred} ? ${board}.querySelector('${target}') : handle).scrollIntoView({ block: 'center' });
     const centre = (node) => {
       const box = node.getBoundingClientRect();
       return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
@@ -256,6 +257,33 @@ try {
   await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse.to, button: 'left', clickCount: 1 });
   await expect(cardsIn('in-progress'), 'schedule-review,design-review', 'A mouse drag did not land where it was released.');
 
+  // Column headers stay in view while the cards scroll under them, and the card accent shows.
+  const loadMore = `[...${board}.querySelectorAll('[data-gds-kanban-footer="todo"] button')][0]`;
+  for (let page = 0; page < 2; page += 1) {
+    await evaluate(client, `${loadMore}?.click()`);
+    await wait(300);
+  }
+  const scrolled = await evaluate(client, `(() => {
+    const viewport = ${board}.querySelector('.mantine-ScrollArea-viewport');
+    const header = ${board}.querySelector('[data-gds-kanban-column-header="todo"]');
+    viewport.scrollIntoView({ block: 'center' });
+    viewport.scrollLeft = 0;
+    const before = header.getBoundingClientRect().top;
+    viewport.scrollTop = viewport.scrollHeight;
+    const card = ${board}.querySelector('[data-gds-kanban-accent="ocean"]');
+    return {
+      scrolled: viewport.scrollTop > 0,
+      moved: Math.round(header.getBoundingClientRect().top - before),
+      above: header.getBoundingClientRect().top - viewport.getBoundingClientRect().top,
+      covering: header.contains(document.elementFromPoint(header.getBoundingClientRect().left + 4, header.getBoundingClientRect().top + 4)),
+      stripe: card ? getComputedStyle(card).borderInlineStartWidth : null,
+    };
+  })()`);
+  if (!scrolled.scrolled) failures.push('The demo board did not scroll, so the sticky header was not exercised.');
+  if (scrolled.above < -1 || !scrolled.covering) failures.push(`The column header did not stay in view after scrolling (${JSON.stringify(scrolled)}).`);
+  if (scrolled.stripe !== '3px') failures.push(`The card accent stripe is ${scrolled.stripe}, expected 3px.`);
+  await evaluate(client, `${board}.querySelector('.mantine-ScrollArea-viewport').scrollTop = 0`);
+
   // Drag, menu and fold buttons: 44px on a touch screen, compact with a mouse.
   const sizes = `[...${board}.querySelectorAll('[data-gds-kanban-drag-handle], [data-gds-action-menu], [data-gds-kanban-column-toggle]')]
     .map((node) => Math.round(Math.min(node.getBoundingClientRect().width, node.getBoundingClientRect().height)))`;
@@ -268,7 +296,7 @@ try {
   await expect(`Math.min(...${sizes}) >= 44`, true, 'A board button is under 44px on a touch screen.');
 
   // A touch drag reaches a folded column of the stacked board.
-  const touch = await points('design-review', '[data-gds-kanban-column="done"]');
+  const touch = await points('design-review', '[data-gds-kanban-column="done"]', true);
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touch.from] });
   for (const point of along(touch)) {
     await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] });

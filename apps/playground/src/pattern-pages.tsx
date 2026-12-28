@@ -2310,7 +2310,7 @@ function KanbanBoardDemo() {
       title: 'To do',
       totalCount: 6,
       items: [
-        { id: 'draft-proposal', title: 'Draft proposal', description: 'Due Friday' },
+        { id: 'draft-proposal', title: 'Draft proposal', description: 'Due Friday', accent: 'ocean', accentLabel: 'Sales' },
         { id: 'schedule-review', title: 'Schedule review' },
       ],
       backlog: [
@@ -2379,8 +2379,10 @@ function KanbanBoardDemo() {
   }
 
   return (
-    <BoundedPreviewSurface minHeight="26rem">
+    <GdsViewportFrame width="expanded" height="22rem">
       <KanbanBoard
+        fillHeight
+        stickyColumnHeaders
         title={
           <InlineText>
             <GdsIcons.Grid size="1rem" /> Sprint board
@@ -2418,7 +2420,7 @@ function KanbanBoardDemo() {
           );
         }}
       />
-    </BoundedPreviewSurface>
+    </GdsViewportFrame>
   );
 }
 

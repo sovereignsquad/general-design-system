@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "运行时所有者",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "运行时：通用导出位于包的 /server 条目中，并在服务器和客户端组件中工作；客户端导出需要客户端组件；类型仅适用于 TypeScript。定义于 是拥有导出的包；导入自是重新导出它的 @sovereignsquad/gds 条目，或者当伞没有时，是包子路径。",
   "Safety briefing": "安全简报",
+  "Sales": "销售",
   "Same prompt announced through a status region for assistive technology.": "通过辅助技术的状态区域宣布了相同的提示。",
   "Same-day addition — no time for a photo shoot.": "当日添加——没有时间拍照。",
   "Satisfaction": "满意",

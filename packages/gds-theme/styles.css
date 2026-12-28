@@ -39,6 +39,8 @@
   --gds-overlay-scrim: rgba(2, 6, 23, 0.55);
   --gds-tour-spotlight-radius: var(--gds-radius-surface);
   --gds-tour-spotlight-padding: 8px;
+  /* Leading-edge accent stripe on cards and accent panels. */
+  --gds-stroke-width-accent: 3px;
   /* The visible viewport height; dynamic where `dvh` is supported. */
   --gds-viewport-height: 100vh;
   /* PWA safe-area insets (#458): each resolves to 0px on non-notched displays,

@@ -109,6 +109,8 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Collapse / expand a column (`collapsible`) | The disclosure toggle is a `button` with `aria-expanded` + `aria-controls`; `Enter`/`Space` folds the column to its title + count. A collapsed column is a drop target only with `dropOnCollapsed`; focus then moves to its toggle. | GDS |
 | Reorder (`reorderable`) | The card menu gains Move up, Move down, Move to top and Move to bottom. Focus stays with the card and the new position is announced. | GDS |
 | Target size | Drag, menu and fold buttons are 44px on touch screens. | GDS |
+| Card accent | The stripe, `--gds-stroke-width-accent` wide, is used for marking a card's category and is always paired with the visible `accentLabel`, so colour is not the only signal. | GDS + consumer (label text) |
+| Sticky headers (`stickyColumnHeaders`) | A focused card is scrolled clear of the header. | GDS |
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
 | Equal columns (`columnSizing="equal"`) | A collapsed column keeps its toggle, count and heading; the heading is set vertically. | GDS |
 | Drop rules (`canMoveItem`) | Disallowed columns are absent from the move menu. A drag over one is announced as not allowed and the card returns on release. | GDS |

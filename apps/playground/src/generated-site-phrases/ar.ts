@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "مالك وقت التشغيل",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "وقت التشغيل: الصادرات العالمية موجودة في إدخال /server الخاص بالحزمة وتعمل في مكونات الخادم والعميل؛ تحتاج صادرات العميل إلى مكون العميل؛ الأنواع هي TypeScript فقط. تم تعريفها في الحزمة التي تمتلك التصدير؛ الاستيراد من هو إدخال @sovereignsquad/gds الذي يعيد تصديره، أو المسار الفرعي للحزمة عندما لا تفعل المظلة ذلك.",
   "Safety briefing": "إحاطة السلامة",
+  "Sales": "مبيعات",
   "Same prompt announced through a status region for assistive technology.": "تم الإعلان عن نفس المطالبة من خلال منطقة الحالة للتكنولوجيا المساعدة.",
   "Same-day addition — no time for a photo shoot.": "الإضافة في نفس اليوم - لا يوجد وقت لالتقاط الصورة.",
   "Satisfaction": "إشباع",

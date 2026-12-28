@@ -586,3 +586,53 @@ describe('kanbanKeyboardSlot', () => {
     expect(next('a', 'ArrowRight', true)).toBeNull();
   });
 });
+
+describe('KanbanBoard card accent', () => {
+  const board = (item: KanbanItem) => <KanbanBoard columns={[{ id: 'todo', title: 'To do', items: [item] }]} />;
+
+  it('draws the named accent with its label', () => {
+    const { container } = renderWithGds(board({ id: 'a', title: 'Task A', accent: 'ocean', accentLabel: 'Sales' }));
+    const card = container.querySelector<HTMLElement>('[data-gds-kanban-card="a"]')!;
+    expect(card.getAttribute('data-gds-kanban-accent')).toBe('ocean');
+    expect(card.getAttribute('style')).toContain('var(--gds-accent-ocean-base)');
+    expect(within(card).getByText('Sales')).toBeInTheDocument();
+  });
+
+  it('draws no stripe without a label, so colour is never the only signal', () => {
+    const { container } = renderWithGds(board({ id: 'a', title: 'Task A', accent: 'ocean' }));
+    expect(container.querySelector('[data-gds-kanban-accent]')).toBeNull();
+  });
+});
+
+describe('KanbanBoard per-column folding', () => {
+  const columns = (): KanbanColumnData[] => [
+    { id: 'todo', title: 'To do', collapsible: false, items: [{ id: 'a', title: 'Task A' }] },
+    { id: 'done', title: 'Done', collapsible: true, items: [] },
+  ];
+
+  it('lets a column override the board setting either way', () => {
+    const { rerender } = renderWithGds(<KanbanBoard columns={columns()} />);
+    expect(screen.getByRole('button', { name: 'Collapse column: Done' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Collapse column: To do' })).not.toBeInTheDocument();
+
+    rerender(<KanbanBoard columns={columns()} collapsible collapsedColumnIds={['todo', 'done']} />);
+    expect(screen.getByText('Task A')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Expand column: Done' })).toBeInTheDocument();
+  });
+});
+
+describe('KanbanBoard sticky column headers', () => {
+  const sticky = (container: HTMLElement) => container.querySelectorAll('[data-gds-kanban-sticky-header]').length;
+
+  it('needs fillHeight and side-by-side columns', () => {
+    const view = (props: { fillHeight?: boolean; orientation: 'columns' | 'stacked' }) => (
+      <KanbanBoard columns={makeColumns()} stickyColumnHeaders {...props} />
+    );
+    const { container, rerender } = renderWithGds(view({ orientation: 'columns' }));
+    expect(sticky(container)).toBe(0);
+    rerender(view({ orientation: 'stacked', fillHeight: true }));
+    expect(sticky(container)).toBe(0);
+    rerender(view({ orientation: 'columns', fillHeight: true }));
+    expect(sticky(container)).toBe(2);
+  });
+});
