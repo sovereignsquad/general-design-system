@@ -735,7 +735,13 @@ function withCssVariables(mantineTheme: MantineTheme, cssVariables: Record<strin
   };
 }
 
-/** A checked colour pair by the variables that paint it. The first name of each side is the role's own. */
+/**
+ * The filled primary button's fill: the primary ramp at the scheme's shade, which no `--gds-*`
+ * variable sets. A theme preset paints `--gds-vibe-primary` instead.
+ */
+const ROLE_FILL = 'fill:primary';
+
+/** A checked colour pair by the variables that paint it, one name per painter. */
 interface GdsBrandVariablePair {
   pair: string;
   foreground: string[];
@@ -756,7 +762,7 @@ const ROLE_PAIRS: GdsBrandVariablePair[] = [
   textPair('text.primary on bg.surface', PRIMARY_TEXT, SURFACE),
   textPair('text.secondary on bg.page', SECONDARY_TEXT, PAGE),
   textPair('text.secondary on bg.surface', SECONDARY_TEXT, SURFACE),
-  { pair: 'button label on brand.primary', foreground: ['--gds-action-fill-fg'], background: ['--gds-brand-primary'], min: 4.5, text: false },
+  { pair: 'button label on brand.primary', foreground: ['--gds-action-fill-fg'], background: [ROLE_FILL, '--gds-vibe-primary'], min: 4.5, text: false },
   { pair: 'brand.accent on bg.page', foreground: ['--gds-brand-accent'], background: PAGE, min: 3, text: false },
 ];
 
@@ -769,8 +775,8 @@ const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
 ];
 
 /**
- * Measures the pairs with a side in `extra`, per scheme. `covered` names the pairs whose own
- * variable was replaced, so their derived measurement no longer applies.
+ * Measures the pairs with a side in `extra`, per scheme. `covered` names the pairs with every
+ * painter of one side replaced, so their derived measurement no longer applies.
  */
 function measureReplacedPairs(pairs: GdsBrandVariablePair[], variables: Record<string, string>, extra: Record<string, string>) {
   const text: GdsBrandContrastFinding[] = [];
@@ -788,7 +794,7 @@ function measureReplacedPairs(pairs: GdsBrandVariablePair[], variables: Record<s
     };
     for (const { pair, foreground, background, min, text: isText } of pairs) {
       if (![...foreground, ...background].some(isReplaced)) continue;
-      if (isReplaced(foreground[0]) || isReplaced(background[0])) covered.add(`${pair} ${scheme}`);
+      if (foreground.every(isReplaced) || background.every(isReplaced)) covered.add(`${pair} ${scheme}`);
       const measured = new Set<string>();
       for (const fgName of foreground) {
         for (const bgName of background) {
@@ -845,7 +851,8 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
   const extra = readCssVariableOptions(opts.cssVariables);
   const variables = { ...cssVariables, ...extra };
   const measured = measureRoleContrast(schemes, cssVariables);
-  const replaced = measureReplacedPairs(ROLE_PAIRS, variables, extra);
+  const fills = { [ROLE_FILL]: schemes.light.primary, [`${ROLE_FILL}-dark`]: schemes.dark.primary };
+  const replaced = measureReplacedPairs(ROLE_PAIRS, { ...variables, ...fills }, extra);
   const stillDerived = (finding: GdsBrandContrastFinding) => !replaced.covered.has(`${finding.pair} ${finding.scheme}`);
   const text = [...measured.text.filter(stillDerived), ...replaced.text];
   const findings = [...text, ...measured.other.filter(stillDerived), ...replaced.other];

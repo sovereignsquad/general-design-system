@@ -122,6 +122,8 @@ createBrandTheme({
 - The values are applied after derivation and after `overrides`, are returned in `cssVariables`, and reach the page through `GdsProvider`. A name without the `-dark` suffix sets the light value; the `-dark` name sets the dark one.
 - A name outside `--gds-*` or an empty value throws `GdsBrandThemeError`.
 - A checked pair with a replaced side is measured again in each scheme. Replaced text on the page or surface that falls below 4.5:1, or a replaced colour that is not a literal, throws. Other pairs are reported on `contrast` by the role and five-colour forms, and throw under `strict: true`.
+- The filled button's label is measured against the primary role that paints the button, and also against a replaced `--gds-vibe-primary`, which a theme preset paints. `--gds-brand-primary` does not paint that button.
+- Where two variables paint one side (`--gds-text-primary` and `--gds-text-body`, for example), the derived colour stays measured until both are replaced.
 - Only the pairs of the contrast scope above are measured. Component tokens derived from a replaced colour keep their derived value.
 
 ## White-label and tenant theming

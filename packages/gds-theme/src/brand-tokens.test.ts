@@ -329,6 +329,28 @@ describe('createBrandTheme cssVariables', () => {
     expect(result.contrast.findings.filter((finding) => finding.pair === 'brand.accent on bg.page')).toEqual([]);
   });
 
+  it('measures the button label against the fill that paints it, not --gds-brand-primary', () => {
+    const whitePrimary = { ...roles, primary: '#ffffff' };
+    const cssVariables = {
+      '--gds-brand-primary': '#000000', '--gds-brand-primary-dark': '#000000',
+      '--gds-action-fill-fg': '#ffffff', '--gds-action-fill-fg-dark': '#ffffff',
+    } as const;
+    const labels = createBrandTheme({ roles: whitePrimary, cssVariables }).contrast.findings.filter((finding) => finding.pair === 'button label on brand.primary');
+    expect(labels.map((finding) => `${finding.scheme} ${finding.foreground} ${finding.background}`)).toEqual(['light #ffffff #ffffff', 'dark #ffffff #ffffff']);
+    expect(() => createBrandTheme({ roles: whitePrimary, cssVariables, strict: true })).toThrow(GdsBrandThemeError);
+  });
+
+  it('also measures the button label against a replaced preset fill', () => {
+    const result = createBrandTheme({ roles, cssVariables: { '--gds-vibe-primary': '#ffffff' } });
+    expect(result.contrast.findings.map((finding) => `${finding.pair} ${finding.background}`)).toContain('button label on brand.primary #ffffff');
+  });
+
+  it('keeps the derived measurement while another variable still paints the derived text', () => {
+    const faint = { ...roles, text: '#eeeeee' };
+    const light = { '--gds-text-primary': '#111827', '--gds-text-secondary': '#111827' } as const;
+    expect(() => createBrandTheme({ roles: faint, cssVariables: light })).toThrow(GdsBrandThemeError);
+  });
+
   it.each(['harbor', 'ochre'] as const)('applies to %s and rejects unreadable replaced text', (id) => {
     const result = createBrandTheme(id, { cssVariables: { '--gds-app-gutter': '1.5rem' } });
     expect(result.cssVariables['--gds-app-gutter']).toBe('1.5rem');
