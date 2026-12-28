@@ -46,6 +46,20 @@ function isColorValue(value, { named = true, themeKeys = false } = {}) {
   return SHORT_HEX_WORD.test(text) || (named && NAMED_WORD.test(text));
 }
 
+const CSS_HEX = /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/;
+const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!\s*from\b)/i;
+const CSS_COLOR_PROPERTY = new RegExp(`^(?:${CSS_PROPERTIES}|--[\\w-]+)$`);
+
+/**
+ * The first colour literal in a stylesheet value that holds no strings, `url()` or `var()`,
+ * or null. Named colours count only for a colour property or a custom property.
+ */
+export function cssValueColor(property, value) {
+  const literal = value.match(CSS_HEX) ?? value.match(CSS_FUNCTION);
+  if (literal) return literal[0].endsWith('(') ? `${literal[0]})` : literal[0];
+  return CSS_COLOR_PROPERTY.test(property) ? value.match(NAMED_WORD)?.[0] ?? null : null;
+}
+
 /** The JSX element that owns the attribute at `index`. */
 function elementName({ tokens, partners }, index) {
   for (let i = index - 1; i >= 0; i -= 1) {

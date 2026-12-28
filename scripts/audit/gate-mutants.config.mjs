@@ -818,6 +818,36 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:design-value-tokens',
+    script: null,
+    mutants: [
+      {
+        id: 'design-value-tokens-detects-stale-token-value',
+        claim: 'Detects the committed value-to-token module drifting from the theme stylesheet',
+        file: 'packages/gds-eslint-config/generated-design-values.js',
+        find: "[16, '--gds-space-md'],",
+        replace: "[18, '--gds-space-md'],",
+        once: true,
+      },
+    ],
+  },
+  {
+    // A member of the verify:references aggregate, run directly; reads the build outputs.
+    npmScript: 'verify:reference-consumers',
+    script: 'verify-reference-consumers.mjs',
+    standalone: true,
+    mutants: [
+      {
+        id: 'reference-consumers-detect-hand-written-css-value',
+        claim: 'Detects a hand-written size in a reference app stylesheet',
+        file: 'apps/reference-next/app/globals.css',
+        find: 'margin: 0;',
+        replace: 'margin: 12px;',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:design-rule-coverage-module',
     script: null,
     mutants: [

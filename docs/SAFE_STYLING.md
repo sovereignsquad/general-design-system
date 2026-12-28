@@ -234,9 +234,9 @@ It does not report:
 - properties outside its pattern, such as `letterSpacing`
 - files under a `theme/` or `tokens/` path segment
 
-A clean lint run therefore does not show that spacing, sizes and type are tokenized.
+A clean lint run therefore does not show that spacing, sizes and type are tokenized. The opt-in rule `gds/no-raw-numeric-design-values` reports the numeric and unit forms above, and the opt-in compliance rule `strict.raw-css-value` reads `.css` files for hand-written values, colour literals and `!important` ([Hand-written values](../COMPLIANCE_TOOLKIT.md#hand-written-values)).
 
-Neither tool reads stylesheets. `gds-compliance` applies its source rules only to files with the extensions in `SOURCE_EXTENSIONS` (`packages/gds-compliance/index.js`), and the ESLint rule inspects JavaScript and TypeScript syntax. No rule in [Global CSS in a GDS app](#global-css-in-a-gds-app) is enforced by either tool on this version.
+With the default configuration neither tool reads stylesheets, and no other rule in [Global CSS in a GDS app](#global-css-in-a-gds-app) is enforced by either tool.
 
 The `inline-styles` codemod remains dry-run classification only and emits governed exception stubs for cases that require design-token review.
 

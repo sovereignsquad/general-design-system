@@ -33,6 +33,19 @@ Forbids importing from a fixed list of legacy/non-GDS UI sources (`@radix-ui/*`,
 `tailwindcss`, `lucide-react`, `@/components/ui/*`). Pass `allowedImports` (an array of
 exact import specifiers) for reviewed exceptions.
 
+### `no-raw-numeric-design-values` (opt-in via `numericDesignValues: true`)
+
+Forbids hand-written sizes, spacing, weights, line heights, radii and `z-index` values in Mantine
+style props and style objects, and names the token to use. `themePaths` (files or globs) turns
+both value rules off for the app's theme files.
+
+```js
+export default [...createGdsConfig({ numericDesignValues: true, themePaths: ['src/theme.ts'] })];
+```
+
+What is read and allowed, and how to adopt with existing findings:
+https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md#hand-written-values
+
 ### `require-exported-jsdoc` (opt-in via `enforceExportedJsdoc: true`)
 
 Requires a leading JSDoc comment on top-level exported functions, consts, classes, and

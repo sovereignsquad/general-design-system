@@ -399,6 +399,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:pattern-coverage` — fails when the derived pattern coverage status is stale
 - `npm run verify:i18n-leakage` — fails when a locale pack ships English where a translation belongs
 - `npm run verify:font-lane-coverage` — checks that every font lane declares a family for every supported language
+- `npm run verify:design-value-tokens` — fails when the value-to-token module of the lint and compliance packages differs from the theme stylesheet
 - `npm run verify:accent-background-vars` — fails when the generated accent custom-property list differs from the accent roles
 - `npm run verify:design-rule-coverage-module` — fails when the generated design-rule coverage module differs from its audit file
 - `npm run verify:component-color-pairs` — measures the background and text pairs components set, against every preset

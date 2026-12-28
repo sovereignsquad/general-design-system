@@ -243,6 +243,20 @@
         "strictMode": {
           "type": "boolean"
         },
+        "rawCssValues": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled"],
+          "description": "The strict.raw-css-value rule, which reads .css files for hand-written sizes, colour literals and !important. Off unless enabled.",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "baseline": {
+              "type": "string",
+              "minLength": 1,
+              "description": "JSON file, relative to the manifest directory, of accepted findings. gds-compliance update-baseline creates it and only ever shrinks it."
+            }
+          }
+        },
         "designRuleProfile": {
           "type": "object",
           "additionalProperties": false,

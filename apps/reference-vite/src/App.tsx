@@ -198,14 +198,14 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
           brandTitle="GDS public footer"
           description="Use the shared footer contract for narrative copy, utility links, and supporting content."
           actions={
-            <Stack gap={4}>
+            <Stack gap="2xs">
               <Anchor href="/support">Support</Anchor>
               <Anchor href="/privacy">Privacy</Anchor>
             </Stack>
           }
           secondary={
-            <Stack gap={4}>
-              <Text fw={700}>Shared note</Text>
+            <Stack gap="2xs">
+              <Text fw="var(--gds-weight-bold)">Shared note</Text>
               <Text size="sm" c="dimmed">
                 Quote-led or media-led closing surfaces no longer require local footer layout forks.
               </Text>
