@@ -19,6 +19,7 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 | `expanded` | `md` | 62em (~992px) | tablets, split-screen desktop |
 | `large` | `lg` | 75em (~1200px) | laptops, desktops |
 | `xlarge` | `xl` | 88em (~1408px) | large desktops, TV/kiosk |
+| `wide` | `xxl` (GDS only) | 100em (~1600px) | wide desktop monitors |
 
 **Rule:** reach for a size class, not a raw media query. GDS primitives resolve these internally (e.g. `useGdsKanbanOrientation` stacks columns at `compact` portrait and goes multi-column otherwise; `DiscoveryShell` collapses its rail at a chosen breakpoint). Consumers should compose GDS responsive primitives and the layout components in [`LAYOUT_PRIMITIVES.md`](LAYOUT_PRIMITIVES.md) rather than hand-rolling breakpoints.
 

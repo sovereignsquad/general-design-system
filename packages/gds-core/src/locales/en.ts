@@ -185,6 +185,7 @@ export const en = {
   'gds.kanban.announcePickedUp': 'Picked up',
   'gds.kanban.announceOverColumn': 'is over',
   'gds.kanban.announceOverNone': 'is no longer over a column',
+  'gds.kanban.announceBlocked': 'cannot be moved to',
   'gds.kanban.announceDropped': 'was moved to',
   'gds.kanban.announceDroppedNone': 'was returned to its original position',
   'gds.kanban.announceCancelled': 'Reordering cancelled for',

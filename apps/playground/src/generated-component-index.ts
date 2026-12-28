@@ -1847,6 +1847,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsSidePanelLayout",
+    "status": "exempt",
+    "reason": "Layout composition of GdsSidePanel with a docked region (GdsSidePanelLayout.client), registered via GdsSidePanel on the drawers row."
+  },
+  {
     "name": "GdsSiteSearch",
     "status": "registered",
     "home": {

@@ -185,6 +185,7 @@ export const de = {
   'gds.kanban.announcePickedUp': 'Aufgenommen',
   'gds.kanban.announceOverColumn': 'befindet sich über',
   'gds.kanban.announceOverNone': 'befindet sich nicht mehr über einer Spalte',
+  'gds.kanban.announceBlocked': 'kann nicht verschoben werden nach',
   'gds.kanban.announceDropped': 'wurde verschoben nach',
   'gds.kanban.announceDroppedNone': 'wurde an die ursprüngliche Position zurückgesetzt',
   'gds.kanban.announceCancelled': 'Verschieben abgebrochen für',

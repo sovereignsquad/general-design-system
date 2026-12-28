@@ -209,6 +209,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/KanbanBoard.client.tsx",
         "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-theme/styles.css"
       ]

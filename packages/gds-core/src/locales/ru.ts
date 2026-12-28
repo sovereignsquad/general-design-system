@@ -185,6 +185,7 @@ export const ru = {
   'gds.kanban.announcePickedUp': 'Взято',
   'gds.kanban.announceOverColumn': 'находится над',
   'gds.kanban.announceOverNone': 'больше не находится над колонкой',
+  'gds.kanban.announceBlocked': 'нельзя переместить в',
   'gds.kanban.announceDropped': 'перемещено в',
   'gds.kanban.announceDroppedNone': 'возвращено на исходную позицию',
   'gds.kanban.announceCancelled': 'Перемещение отменено для',

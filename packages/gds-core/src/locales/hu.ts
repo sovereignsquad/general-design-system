@@ -185,6 +185,7 @@ export const hu = {
   'gds.kanban.announcePickedUp': 'Felvéve',
   'gds.kanban.announceOverColumn': 'efelett van',
   'gds.kanban.announceOverNone': 'már nincs oszlop felett',
+  'gds.kanban.announceBlocked': 'nem helyezhető át ide:',
   'gds.kanban.announceDropped': 'áthelyezve ide',
   'gds.kanban.announceDroppedNone': 'visszakerült az eredeti helyére',
   'gds.kanban.announceCancelled': 'Átrendezés megszakítva ennek',

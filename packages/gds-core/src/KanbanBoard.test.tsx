@@ -3,6 +3,7 @@ import { createEvent, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { KanbanBoard, KanbanColumn, type KanbanColumnData, type KanbanItem } from './KanbanBoard.client';
+import { columnLaneAt } from './kanbanLanes';
 
 // jsdom does not implement real layout (getBoundingClientRect returns 0-rects), so a
 // genuine pointer/keyboard dnd-kit drag gesture cannot be reliably simulated here —
@@ -363,5 +364,101 @@ describe('KanbanBoard fillHeight (#946)', () => {
   it('has no effect on a stacked board', () => {
     const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="stacked" fillHeight />);
     expect(root(container).getAttribute('data-gds-kanban-fill-height')).toBeNull();
+  });
+});
+
+describe('KanbanBoard equal column sizing', () => {
+  const track = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-gds-kanban-column-sizing]');
+  const column = (container: HTMLElement, id: string) =>
+    container.querySelector<HTMLElement>(`[data-gds-kanban-column="${id}"]`)!;
+
+  it('is off by default: columns keep their minimum width and size by content', () => {
+    const { container } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" />);
+    expect(track(container)).toBeNull();
+    expect(column(container, 'todo').style.flex).toBe('0 0 auto');
+  });
+
+  it('gives every expanded column an equal track and a collapsed one a content-width track', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard
+        columns={makeColumns()}
+        orientation="columns"
+        columnSizing="equal"
+        columnWidth={240}
+        collapsible
+        collapsedColumnIds={['done']}
+      />,
+    );
+    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(240px, 1fr) min-content');
+    expect(column(container, 'todo').style.flex).toBe('');
+    expect(column(container, 'done').getAttribute('data-gds-kanban-column-collapsed')).toBe('true');
+    expect(within(column(container, 'done')).getByRole('button', { name: 'Expand column: Done' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(within(column(container, 'done')).getByRole('heading', { name: 'Done' })).toBeInTheDocument();
+  });
+
+  it('has no effect on a stacked board', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard columns={makeColumns()} orientation="stacked" columnSizing="equal" />,
+    );
+    expect(track(container)).toBeNull();
+  });
+});
+
+describe('KanbanBoard drop rules', () => {
+  const columns: KanbanColumnData[] = [
+    { id: 'todo', title: 'To do', items: [{ id: 'a', title: 'Task A' }, { id: 'b', title: 'Task B' }] },
+    { id: 'blocked', title: 'Blocked', items: [] },
+    { id: 'done', title: 'Done', items: [] },
+  ];
+
+  it('leaves disallowed columns out of the move menu', async () => {
+    const onMoveItem = vi.fn();
+    renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={onMoveItem} canMoveItem={(_item, _from, to) => to.id !== 'blocked'} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Move: Task A' }));
+    const done = await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 });
+    expect(screen.queryByRole('menuitem', { name: 'Move to Blocked' })).not.toBeInTheDocument();
+    fireEvent.click(done);
+    expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
+  });
+
+  it('omits the move menu of a card with no allowed target', () => {
+    renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={vi.fn()} canMoveItem={(item) => item.id !== 'a'} />,
+    );
+    expect(screen.queryByRole('button', { name: 'Move: Task A' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Move: Task B' })).toBeInTheDocument();
+  });
+
+  it('marks no column as blocked while nothing is dragged', () => {
+    const { container } = renderWithGds(
+      <KanbanBoard columns={columns} onMoveItem={vi.fn()} enableDrag canMoveItem={() => false} />,
+    );
+    expect(container.querySelector('[data-gds-kanban-drop-blocked]')).toBeNull();
+  });
+});
+
+describe('columnLaneAt', () => {
+  const rect = (left: number, top: number, width: number, height: number) => ({ left, top, right: left + width, bottom: top + height });
+  const board = rect(0, 0, 600, 800);
+  const sideBySide = [rect(0, 0, 200, 800), rect(200, 0, 200, 120)];
+
+  it('takes a point below a shorter column in its lane', () => {
+    expect(columnLaneAt({ x: 300, y: 700 }, board, sideBySide, false)).toBe(1);
+  });
+
+  it('takes no point outside the board or between lanes', () => {
+    expect(columnLaneAt({ x: 300, y: 900 }, board, sideBySide, false)).toBe(-1);
+    expect(columnLaneAt({ x: 500, y: 100 }, board, sideBySide, false)).toBe(-1);
+  });
+
+  it('uses the height of each column when stacked', () => {
+    const stacked = [rect(0, 0, 300, 200), rect(0, 220, 600, 100)];
+    expect(columnLaneAt({ x: 500, y: 250 }, board, stacked, true)).toBe(1);
+    expect(columnLaneAt({ x: 500, y: 100 }, board, stacked, true)).toBe(0);
   });
 });

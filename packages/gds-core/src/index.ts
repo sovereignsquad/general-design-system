@@ -205,6 +205,7 @@ export * from './AccessibilityEvidence';
 
 // ── Overlays, command palette & runtime providers ──
 export * from './OverlayManager.client';
+export * from './GdsSidePanelLayout.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';
