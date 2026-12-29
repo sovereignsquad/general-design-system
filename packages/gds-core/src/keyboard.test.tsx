@@ -231,6 +231,7 @@ describe('DiscoveryShell keyboardBehavior', () => {
     expect(part('header').style.visibility).toBe('');
     expect(part('footer').style.visibility).toBe('hidden');
     expect(part('main').style.paddingBottom).toContain('236px');
+    expect(part('main').style.transition).toBe('none');
     expect(document.documentElement.style.getPropertyValue('scroll-padding-top')).toContain('100px');
     expect(document.documentElement.style.getPropertyValue('scroll-padding-bottom')).toContain('236px');
     expect(reveal).toHaveBeenCalledWith({ block: 'nearest' });

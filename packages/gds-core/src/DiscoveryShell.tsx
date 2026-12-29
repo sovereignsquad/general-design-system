@@ -368,9 +368,10 @@ export function DiscoveryShell({
         paddingBottom: gdsClearInset(mainBottom, 'bottom'),
       }
     : undefined;
-  // Room to scroll the end of the page above the keyboard.
+  // Room to scroll the end of the page above the keyboard. Mantine's padding transition would add it
+  // after the field is scrolled into view.
   const pagePadding = keyboardInset
-    ? { ...sidePadding, paddingBottom: `calc(${mainBottom} + ${keyboardInset}px)` }
+    ? { ...sidePadding, transition: 'none', paddingBottom: `calc(${mainBottom} + ${keyboardInset}px)` }
     : sidePadding;
   // The whole viewport less the shell's own offsets, held by layout. With the keyboard open the
   // visible part of the viewport has no layout unit, so it is measured.

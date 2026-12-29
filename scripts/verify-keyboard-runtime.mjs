@@ -151,6 +151,14 @@ try {
     expect(`${label}: closed despite a stale report`, [state.open, state.headerTop, state.footer], [false, 0, true]);
   }
 
+  // The reader is already at the end of the page, so it needs room before the field can move up.
+  await open('sim');
+  await wait(600);
+  await focus('Message');
+  await wait(2000);
+  await keyboard({ height: 508, offsetTop: 100 });
+  within('keyboard opened at the end of the page', await probe(), 100, 608);
+
   await open('sim');
   await focus('Message');
   await wait(2000);
