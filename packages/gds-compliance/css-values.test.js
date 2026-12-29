@@ -16,6 +16,7 @@ describe('findRawCssValues', () => {
     'line-height: 1.5', 'line-height: 20px', 'border-radius: 8px', 'border-top-left-radius: 0.5rem', 'z-index: 6',
     'letter-spacing: 1px', 'flex: 0 0 200px', 'grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))',
     '--app-row: 44px', 'width: calc(var(--gds-space-md) - 2px)',
+    '-webkit-border-radius: 4px', '-moz-padding-start: 4px', '-webkit-margin-before: 4px', 'gap: 4PX', 'width: 10q', 'height: 50svmin',
   ])('reports %s', (declaration) => {
     expect(rule(declaration)).toEqual([`${declaration.split(':')[0]}:value`]);
   });
@@ -46,7 +47,8 @@ describe('findRawCssValues', () => {
     'color: rgb(var(--brand-rgb))', 'color: rgba(var(--brand-rgb), 0.5)', 'color: rgb(var(--brand-rgb) / 50%)',
     'color: rgb(var(--r), var(--g), var(--b), 0.5)', 'color: hsl(var(--h) var(--s) var(--l))',
     'color: color(display-p3 var(--r) var(--g) var(--b))', 'color: color(a98-rgb var(--channels) / 0.5)',
-    'color: rgb(var(--brand-rgb, 0, 0, 0))', '--app-glow: rgb(var(--brand-rgb) / var(--a, 0.2))',
+    'color: rgb(var(--brand-rgb, 0, 0, 0))', 'color: rgb(calc(var(--r) * 2) var(--g) var(--b))',
+    'color: hsl(var(--h) calc(var(--s) * 1%) var(--l))', '--app-glow: rgb(var(--brand-rgb) / var(--a, 0.2))',
   ])('allows token channels in %s', (declaration) => {
     expect(rule(declaration)).toEqual([]);
   });

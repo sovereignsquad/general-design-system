@@ -12,12 +12,13 @@ const FAMILIES_BY_PROPERTY = [
 /** Properties whose plain numbers are ratios or counts, never pixels. */
 const UNITLESS_PROPERTIES = new Set(['flex', 'grid-template-columns', 'grid-template-rows', 'grid-auto-columns', 'grid-auto-rows']);
 
-const RAW_LENGTH = /(?<![\w.#-])[-+]?(\d+(?:\.\d+)?|\.\d+)(px|rem|pt|pc|cm|mm|in|vh|vw|vmin|vmax|dvh|dvw|svh|svw|lvh|lvw)(?![\w-])/g;
+const RAW_LENGTH = /(?<![\w.#-])[-+]?(\d+(?:\.\d+)?|\.\d+)(px|rem|pt|pc|cm|mm|q|in|(?:[dsl])?v(?:h|w|i|b|min|max))(?![\w-])/gi;
 const BARE_NUMBER = /^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 
 /** The design family of a kebab-case CSS property, or null when its values are not checked. */
 export function propertyFamily(property) {
-  return FAMILIES_BY_PROPERTY.find(([, pattern]) => pattern.test(property))?.[0] ?? null;
+  const name = property.replace(/^-(?:webkit|moz|ms|o)-/, '');
+  return FAMILIES_BY_PROPERTY.find(([, pattern]) => pattern.test(name))?.[0] ?? null;
 }
 
 /** `value` without comments, strings, `url()` and the contents of `var()` and `env()`, fallbacks included. */
@@ -49,7 +50,7 @@ export function findRawValues(property, value) {
   const family = property.startsWith('--') ? 'custom' : propertyFamily(property);
   if (!family) return [];
   const text = stripReferences(value).replace(/!\s*important/gi, ' ').trim();
-  const found = [...text.matchAll(RAW_LENGTH)].filter((match) => Number(match[1]) !== 0).map((match) => match[0]);
+  const found = [...text.matchAll(RAW_LENGTH)].filter((match) => Number(match[1]) !== 0).map((match) => match[0].toLowerCase());
   if (BARE_NUMBER.test(text) && Number(text) !== 0) {
     if (family === 'weight' || family === 'zIndex' || (family === 'lineHeight' && Number(text) !== 1)) found.push(text);
   }
@@ -92,7 +93,7 @@ export function suggestToken(property, raw) {
   const family = propertyFamily(property);
   if (family === 'zIndex') return 'Use a gdsZIndexToken tier, such as var(--mantine-z-index-popover).';
   if (family === 'tracking') return 'Set letter spacing in the theme file.';
-  if (/(?:vh|vw|vmin|vmax)$/.test(raw)) return 'Use var(--gds-viewport-height) or a --gds-layout-* token.';
+  if (/v(?:h|w|i|b|min|max)$/.test(raw)) return 'Use var(--gds-viewport-height) or a --gds-layout-* token.';
   const token = findToken(family, raw, property);
   const sign = raw.startsWith('-') ? '-' : '';
   const reference = token && (sign ? `calc(-1 * var(${token.name}))` : `var(${token.name})`);

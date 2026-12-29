@@ -43,6 +43,22 @@ describe(RULE, () => {
     'const s: CSSProperties = { width: 320 };',
     'const s = { lineHeight: 1.5 } as React.CSSProperties;',
     'const a = <Box style={{ padding: `8px ${x}` }} />;',
+    'const a = <Box p={{ base: 16 } as const} />;',
+    'const a = <Box p={{ base: 16 } satisfies Responsive} />;',
+    'const a = <Box p={{ base: 16 }!} />;',
+    "const a = <Box p={open ? { base: 16 } : 'md'} />;",
+    'const a = <Box p={open && { base: 16 }} />;',
+    'const a = <Box p={custom ?? ({ base: 16 } as const)} />;',
+    'const a = <Box p={{ ...{ base: 16 } }} />;',
+    'const a = <Box p={+16} />;',
+    'const a = <Box mt={-rem(16)} />;',
+    'const a = <Box mt={rem(-16)} />;',
+    "const a = <Box p={rem('16px')} />;",
+    'const a = <Box p={`${16}px`} />;',
+    'const a = <Box style={{ WebkitBorderRadius: 8 }} />;',
+    "const a = <Box style={{ MozPaddingStart: '8px' }} />;",
+    "const a = <Box style={{ ['padding']: 8 }} />;",
+    "const a = <Box style={{ width: '100SVMIN' }} />;",
   ])('reports %s', (code) => {
     expect(messages(code)).toHaveLength(1);
   });
@@ -61,6 +77,10 @@ describe(RULE, () => {
     'const image = { width: 1200, height: 630 };',
     'const a = <Chart data={[{ top: 4, size: 12 }]} />;',
     'const a = <Box style={{ width: size * 2 }} />;',
+    'const a = <Box p={`${n}px`} />;',
+    'const a = <Box p={open ? { base: space } : undefined} />;',
+    "const a = <Box p={count > 16 && 'md'} />;",
+    'const a = <Box style={{ [key]: 8 }} />;',
   ])('allows %s', (code) => {
     expect(messages(code)).toEqual([]);
   });

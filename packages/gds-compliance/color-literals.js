@@ -53,7 +53,7 @@ const CSS_COLOR_PROPERTY = /^(?:--[\w-]+|(?:[\w-]+-)?color|(?:-webkit-)?(?:backg
 
 /**
  * True when a colour function's arguments, with every `var()` blanked, still write a channel.
- * An alpha beside token channels, `rgb(var(--rgb), 0.5)` or `rgb(var(--rgb) / 0.5)`, is not one.
+ * A `calc()` on a token channel and an alpha beside token channels, `rgb(var(--rgb), 0.5)` or `rgb(var(--rgb) / 0.5)`, is not one.
  */
 function hasLiteralChannel(text, from) {
   let depth = 1;
@@ -62,8 +62,11 @@ function hasLiteralChannel(text, from) {
     if (text[end] === '(') depth += 1;
     else if (text[end] === ')') depth -= 1;
   }
+  // A `calc()` missing an operand did its arithmetic on a `var()`.
   // The leading word is `color()`'s colour space, which may hold digits.
-  const body = text.slice(from, depth ? end : end - 1).replace(/^\s*[a-z][\w-]*/i, '');
+  const body = text.slice(from, depth ? end : end - 1)
+    .replace(/calc\(\s*[*/+-][^()]*\)|calc\([^()]*[*/+-]\s*\)/gi, ' ')
+    .replace(/^\s*[a-z][\w-]*/i, '');
   const items = body.split('/')[0].split(',');
   const isAlpha = items.length === 4 || (items.length === 2 && !items[0].trim());
   return /\d/.test((isAlpha ? items.slice(0, -1) : items).join(' '));

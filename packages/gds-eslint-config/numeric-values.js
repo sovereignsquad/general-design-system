@@ -18,42 +18,60 @@ const UNIT_HELPERS = new Set(['rem', 'em']);
 const SPACE_PROPERTY = /^(?:margin|padding)|gap$/;
 
 const cssName = (key) => (key.startsWith('--') ? key : key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
-const keyName = (node) => (node.computed ? null : node.key.type === 'Identifier' ? node.key.name : String(node.key.value ?? ''));
+function keyName({ key, computed }) {
+  if (computed) return typeof key.value === 'string' ? key.value : null;
+  return key.type === 'Identifier' ? key.name : String(key.value ?? '');
+}
 
-/** The number and string nodes that can become the value of `node`, with the text of each. */
-function* values(node) {
+/**
+ * The number and string nodes that can become the value of `node`, with the text of each.
+ * With `responsive`, the entries of an object such as `{ base: 4 }` are values too.
+ */
+function* values(node, responsive) {
   if (!node) return;
   switch (node.type) {
     case 'Literal':
       if (typeof node.value === 'number' || typeof node.value === 'string') yield { node, value: node.value };
       break;
     case 'UnaryExpression':
-      if (node.operator === '-' && typeof node.argument.value === 'number') yield { node, value: -node.argument.value };
+      if (node.operator !== '-' && node.operator !== '+') break;
+      for (const found of values(node.argument, responsive)) {
+        if (node.operator === '+') yield { node, value: found.value };
+        else yield { node, value: typeof found.value === 'number' ? -found.value : `-${found.value.trim()}` };
+      }
       break;
-    case 'TemplateLiteral':
-      // A hole stands for an unknown value, so only lengths written out in full are read.
-      yield { node, value: node.quasis.map((quasi) => quasi.value.raw).join(' var(--hole) ') };
+    case 'TemplateLiteral': {
+      // Only a literal hole has a known value; any other stands for an unknown one.
+      const hole = (part) => (part?.type === 'Literal' ? String(part.value) : part ? ' var(--hole) ' : '');
+      yield { node, value: node.quasis.map((quasi, index) => quasi.value.raw + hole(node.expressions[index])).join('') };
       break;
+    }
     case 'JSXExpressionContainer':
     case 'TSAsExpression':
     case 'TSSatisfiesExpression':
     case 'TSNonNullExpression':
-      yield* values(node.expression);
+    case 'TSTypeAssertion':
+      yield* values(node.expression, responsive);
       break;
     case 'ConditionalExpression':
-      yield* values(node.consequent);
-      yield* values(node.alternate);
+      yield* values(node.consequent, responsive);
+      yield* values(node.alternate, responsive);
       break;
     case 'LogicalExpression':
-      yield* values(node.left);
-      yield* values(node.right);
+      yield* values(node.left, responsive);
+      yield* values(node.right, responsive);
       break;
     case 'ArrayExpression':
-      for (const element of node.elements) yield* values(element);
+      for (const element of node.elements) yield* values(element, responsive);
+      break;
+    case 'ObjectExpression':
+      if (!responsive) break;
+      for (const entry of node.properties) yield* values(entry.type === 'Property' ? entry.value : entry.argument, responsive);
       break;
     case 'CallExpression':
-      if (UNIT_HELPERS.has(node.callee.name) && typeof node.arguments[0]?.value === 'number') {
-        yield { node, value: `${node.arguments[0].value}px` };
+      if (!UNIT_HELPERS.has(node.callee.name)) break;
+      for (const { value } of values(node.arguments[0])) {
+        yield { node, value: typeof value === 'number' ? `${value}px` : value };
       }
       break;
     default:
@@ -108,7 +126,8 @@ export const noRawNumericDesignValuesRule = {
     const sourceCode = context.sourceCode;
 
     const check = (property, valueNode, written) => {
-      for (const { node, value } of values(valueNode)) {
+      // A style prop, named by `written`, also takes a responsive object.
+      for (const { node, value } of values(valueNode, Boolean(written))) {
         const raw = rawValues(property, value);
         if (!raw.length) continue;
         let suggestion = suggestToken(property, raw[0]);
@@ -129,13 +148,7 @@ export const noRawNumericDesignValuesRule = {
         const element = attribute.parent.name;
         // Intrinsic elements and SVG shapes take their own attributes, not style props.
         if (!property || !attribute.value || (element.type === 'JSXIdentifier' && /^[a-z]/.test(element.name))) return;
-        const inner = attribute.value.type === 'JSXExpressionContainer' ? attribute.value.expression : attribute.value;
-        if (inner.type !== 'ObjectExpression') {
-          check(property, inner, name);
-          return;
-        }
-        // Responsive values: `p={{ base: 4, sm: 'md' }}`.
-        for (const entry of inner.properties) if (entry.type === 'Property') check(property, entry.value, name);
+        check(property, attribute.value, name);
       },
       Property(node) {
         if (node.parent.type !== 'ObjectExpression') return;
