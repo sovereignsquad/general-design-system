@@ -1322,6 +1322,9 @@ length (emitted as `calc(<length> * var(--mantine-scale))`); `lineHeight` is uni
 `weight` is 100 to 900 in steps of 100. Anything else throws `GdsAxisError`. The axis emits
 `--gds-heading-<level>-size`, `-line-height` and `-weight`, and `gdsTheme.headings.sizes` reads
 them, so `Title` and `h1`-`h6` follow the active preset without a Mantine heading override.
+Enlarged text stops growing at `--gds-heading-max-size`: on a phone no enlarged heading is larger
+than the largest heading at 100% text. It is `headingMaxSize` (default `10vw`; px, rem, vw, vi or cqi) and never below the
+theme's largest heading at 100% text, so headings at 100% are unchanged. `100vw` lifts the limit.
 `lineHeights` sets the unitless line height of each text step (`--gds-line-height-<step>`), read
 by `gdsTheme.lineHeights`.
 

@@ -266,6 +266,12 @@ export interface GdsHeadingSpec {
   size: GdsTextSizeStep | string;
   /** Unitless line height, 1.0 to 2.5. */
   lineHeight: number;
+  /**
+   * Size an enlarged heading stops growing at, as a px, rem, vw, vi or cqi length. Default `10vw`.
+   * Never below the theme's largest heading at 100% text, so on a phone an enlarged heading is at
+   * most that size and headings at 100% are unchanged. `100vw` lifts the limit.
+   */
+  headingMaxSize?: string;
   /** Font weight, 100 to 900 in steps of 100. A heading text treatment's `weight` replaces it on every level. */
   weight: number;
 }
@@ -808,6 +814,7 @@ export const GDS_DEFAULT_HEADING_SCALE: Record<GdsHeadingLevel, GdsHeadingSpec> 
 };
 
 /** Every text role. */
+  headingMaxSize: '10vw',
 export const GDS_TEXT_ROLES: readonly GdsTextRole[] = ['heading', 'label', 'button', 'overline'];
 
 /** Text treatments the default theme renders: as typed, normal tracking, an uppercase overline. */
@@ -1328,6 +1335,8 @@ export function resolveGdsTypographyTokens(
     const treatment = { ...GDS_DEFAULT_TEXT_TREATMENTS[role], ...(axis.treatments?.[role] ?? {}) };
     if (!TEXT_TRANSFORMS.includes(treatment.transform)) {
       throw new GdsAxisError(`${themeId}: "${role}" text transform is "${treatment.transform}"; it must be one of ${TEXT_TRANSFORMS.join(', ')}.`);
+  let largestHeadingPx = 0;
+  const unresolvedHeadings: string[] = [];
     }
     if (!TRACKING.test(String(treatment.tracking).trim())) {
       throw new GdsAxisError(`${themeId}: "${role}" tracking is "${treatment.tracking}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
@@ -1340,12 +1349,21 @@ export function resolveGdsTypographyTokens(
       throw new GdsAxisError(`${themeId}: "${role}" font style is "${treatment.style}"; it must be "normal" or "italic".`);
     }
     tokens[`--gds-type-${role}-transform`] = treatment.transform;
+    const px = resolveGdsLengthPx(tokens[step ? `--gds-font-size-${spec.size}` : `--gds-heading-${level}-size`]);
+    if (px === null) unresolvedHeadings.push(`var(--gds-heading-${level}-size)`);
+    else largestHeadingPx = Math.max(largestHeadingPx, px);
     tokens[`--gds-type-${role}-tracking`] = treatment.tracking;
     // An undeclared heading weight leaves each heading level its own weight.
     tokens[`--gds-type-${role}-weight`] = role === 'heading' && axis.treatments?.heading?.weight === undefined ? 'initial' : String(weight);
     tokens[`--gds-type-${role}-style`] = treatment.style;
   }
   return tokens;
+  const headingMaxSize = String(merged.headingMaxSize).trim();
+  if (!HEADING_MAX_LENGTH.test(headingMaxSize)) {
+    throw new GdsAxisError(`${themeId}: heading maximum size is "${merged.headingMaxSize}"; use a px, rem, vw, vi or cqi length.`);
+  }
+  // The floor is in px, so it does not grow with the root font size: at 100% text no heading is limited.
+  tokens['--gds-heading-max-size'] = `max(${[`calc(${largestHeadingPx}px * var(--mantine-scale))`, ...unresolvedHeadings, headingMaxSize].join(', ')})`;
 }
 
 /**

@@ -549,6 +549,11 @@ html[data-mantine-color-scheme='dark'] {
   text-transform: var(--gds-type-button-transform, none);
   letter-spacing: var(--gds-type-button-tracking, normal);
   font-style: var(--gds-type-button-style, normal);
+/* A heading word longer than its line breaks. */
+:where(.mantine-Title-root) {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
 }
 .mantine-InputWrapper-label, .mantine-Accordion-label, [data-gds-text-role='label'] {
   text-transform: var(--gds-type-label-transform, none);
@@ -3054,8 +3059,8 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   font-family: var(--gds-font-family-display);
   font-weight: var(--gds-weight-bold);
 }
-:where(.gds-prose h1) { font-size: var(--gds-font-size-3xl); line-height: var(--gds-line-height-3xl); }
-:where(.gds-prose h2) { font-size: var(--gds-font-size-2xl); line-height: var(--gds-line-height-2xl); }
+:where(.gds-prose h1) { font-size: min(var(--gds-font-size-3xl), var(--gds-heading-max-size)); line-height: var(--gds-line-height-3xl); }
+:where(.gds-prose h2) { font-size: min(var(--gds-font-size-2xl), var(--gds-heading-max-size)); line-height: var(--gds-line-height-2xl); }
 :where(.gds-prose h3) { font-size: var(--gds-font-size-xl); line-height: var(--gds-line-height-sm); }
 :where(.gds-prose h4) { font-size: var(--gds-font-size-lg); line-height: var(--gds-line-height-sm); }
 :where(.gds-prose h5) { font-size: var(--gds-font-size-md); line-height: var(--gds-line-height-md); }
