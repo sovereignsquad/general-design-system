@@ -211,6 +211,7 @@ import {
   useGdsUnsavedChangesGuard,
   createGdsLinkNavigationAdapter,
   GdsSwipeActions,
+  GdsTaskRow,
   GdsSortableList,
   useGdsConfirm,
   GdsConfirmProvider,
@@ -2988,6 +2989,47 @@ function SortableListDemo() {
   );
 }
 
+function TaskRowDemo() {
+  const [tasks, setTasks] = useState([
+    { id: 'room', title: 'Book the seminar room for the spring course', meta: 'Facilities, due Friday', accent: 'ocean' as const, done: false },
+    { id: 'badges', title: 'Print name badges', meta: 'Front desk, due Monday', accent: 'forest' as const, done: true },
+    { id: 'menu', title: 'Confirm the lunch menu', meta: 'Catering, due today', accent: 'terracotta' as const, done: false },
+  ]);
+  const [open, setOpen] = useState<string | null>('room');
+  const row = (task: (typeof tasks)[number], surface: 'card' | 'plain') => (
+    <GdsTaskRow
+      key={task.id}
+      title={task.title}
+      meta={task.meta}
+      accent={task.accent}
+      surface={surface}
+      done={task.done}
+      onDoneChange={(done) => setTasks((current) => current.map((entry) => (entry.id === task.id ? { ...entry, done } : entry)))}
+      onOpen={() => setOpen((current) => (current === task.id ? null : task.id))}
+      expanded={open === task.id}
+      current={surface === 'card' && open === task.id}
+      actions={<GdsActionMenu label={task.title} actions={[{ id: 'details', label: 'Show or hide details', onSelect: () => setOpen((current) => (current === task.id ? null : task.id)) }]} />}
+    >
+      {open === task.id ? <BodyText>Ask for a room with a projector and space for twenty people.</BodyText> : null}
+    </GdsTaskRow>
+  );
+
+  return (
+    <SectionPanel title="Task Row" description="Check a task, open its details, or use its menu. In a narrow column the text moves under the checkbox and the menu.">
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+        <GdsStack gap="xs">{tasks.map((task) => row(task, 'card'))}</GdsStack>
+        <GdsSortableList
+          label="Task order"
+          items={tasks.map((task) => ({ id: task.id, label: task.title, content: row(task, 'plain') }))}
+          moveControls="menu"
+          rowProps={{ p: 'card-padding-2xtight' }}
+          onMove={({ order }) => setTasks((current) => order.map((id) => current.find((task) => task.id === id)!))}
+        />
+      </GdsGrid>
+    </SectionPanel>
+  );
+}
+
 function MultiChoiceControlsDemo() {
   const [days, setDays] = useState<string[]>(['mon']);
   const [colour, setColour] = useState<string | null>('ocean');
@@ -4697,6 +4739,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <MultiChoiceControlsDemo />;
     case 'unsaved-changes':
       return <UnsavedChangesDemo />;
+    case 'task-row':
+      return <TaskRowDemo />;
     case 'swipe-actions':
       return <SwipeActionsDemo />;
     case 'tab-nav':

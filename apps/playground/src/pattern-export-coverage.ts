@@ -652,6 +652,7 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsUnsavedChangesDialog', status: 'live-proof', registryId: 'unsaved-changes', rationale: 'Held-navigation dialog proven on a live form with a router link.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsUnsavedChangesGuard', status: 'support-api', registryId: 'unsaved-changes', rationale: 'Holds navigation and browser unload while there are unsaved changes.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'createGdsLinkNavigationAdapter', status: 'support-api', registryId: 'unsaved-changes', rationale: 'Router-independent adapter for link navigation.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsTaskRow', status: 'live-proof', registryId: 'task-row', rationale: 'Checkable task rows that change their layout by their own width, alone and inside a sortable list.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GdsSwipeActions', status: 'live-proof', registryId: 'swipe-actions', rationale: 'Swipeable rows with their visible action menu, proven on a live list.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'GDS_SWIPE_THRESHOLD', status: 'support-api', registryId: 'swipe-actions', rationale: 'Finger travel that shows or hides the actions.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'InlineAlert', status: 'live-proof', registryId: 'alerts', rationale: 'Canonical inline alert primitive for local contextual messaging.' },

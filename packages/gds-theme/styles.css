@@ -3426,6 +3426,98 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 :where(svg[data-gds-icon-size='3xl']) { width: var(--gds-icon-size-3xl, 3.5rem); height: var(--gds-icon-size-3xl, 3.5rem); }
 :where(svg[data-gds-icon-size='xl']) { width: var(--gds-icon-size-xl, 1.5rem); height: var(--gds-icon-size-xl, 1.5rem); }
 
+/* A task row lays itself out by its own width, not by the page's. */
+[data-gds-task-row] {
+  container: gds-task-row / inline-size;
+  width: 100%;
+  padding: var(--gds-space-card-padding-2xtight);
+  padding-inline-end: var(--gds-space-card-padding-tight);
+}
+
+[data-gds-task-row][aria-current='true'] {
+  outline: var(--gds-focus-ring-width) solid var(--gds-brand-primary, currentColor);
+}
+
+[data-gds-task-row-line],
+[data-gds-task-row-actions] {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-inline-gap-xtight);
+}
+
+[data-gds-task-row-line] {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+[data-gds-task-row-actions] {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+[data-gds-task-row-check] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--gds-control-height-md);
+  min-height: var(--gds-control-height-md);
+  cursor: pointer;
+}
+
+[data-gds-task-row-body] {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-block: var(--gds-space-card-padding-2xtight);
+  overflow-wrap: anywhere;
+}
+
+[data-gds-task-row-line] > [data-gds-task-row-body]:first-child,
+[data-gds-task-row-details] {
+  padding-inline-start: var(--gds-space-card-padding-xtight);
+}
+
+/* The title button takes presses on the whole text; controls in the second line keep their own. */
+[data-gds-task-row-body]:has(> [data-gds-task-row-open]) {
+  position: relative;
+  min-height: var(--gds-control-height-md);
+  align-content: center;
+}
+
+[data-gds-task-row-open] {
+  width: 100%;
+}
+
+[data-gds-task-row-open]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+[data-gds-task-row-open] ~ [data-gds-task-row-meta] :is(a, button, input, select, [tabindex]) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-gds-task-row-details] {
+  margin-block-start: var(--gds-space-stack-gap-xtight);
+  padding-block: var(--gds-space-card-padding-xtight);
+  border-block-start: var(--gds-stroke-width-divider) solid var(--gds-border-subtle);
+}
+
+/* The text takes its own line under the checkbox and the actions. */
+@container gds-task-row (max-width: 18rem) {
+  [data-gds-task-row-line] > [data-gds-task-row-body] {
+    order: 1;
+    flex-basis: 100%;
+    padding-inline-start: var(--gds-space-card-padding-xtight);
+  }
+
+  [data-gds-task-row-actions] {
+    flex: 1;
+  }
+}
+
 /* Unread mark of a context switcher entry. */
 [data-gds-context-unread] {
   display: inline-block;

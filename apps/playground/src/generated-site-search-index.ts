@@ -1503,6 +1503,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:task-row",
+    "title": "Task Row",
+    "href": "/components#entry-task-row",
+    "group": "Patterns",
+    "description": "A row for a task, a ticket or an order: an accent edge, a checkbox, a title with a second line, actions and details.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
     "id": "pattern:swipe-actions",
     "title": "Swipe Actions on List Rows",
     "href": "/components#entry-swipe-actions",
@@ -3846,6 +3856,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#entry-tab-nav",
     "group": "Components",
     "description": "Route Tabs · Navigation",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsTaskRow",
+    "title": "GdsTaskRow",
+    "href": "/components#entry-task-row",
+    "group": "Components",
+    "description": "Task Row · Controls & Inputs",
     "keywords": []
   },
   {

@@ -1165,6 +1165,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsUnsavedChangesDialog',
   },
   {
+    id: 'task-row',
+    title: 'Task Row',
+    docSection: 'Core Component Contracts',
+    family: 'components',
+    section: 'Controls & Inputs',
+    summary: 'A row for a task, a ticket or an order: an accent edge, a checkbox, a title with a second line, actions and details. It changes its layout by its own width, so it fits a phone, a side column and a sortable row.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsTaskRow',
+  },
+  {
     id: 'swipe-actions',
     title: 'Swipe Actions on List Rows',
     docSection: 'Core Component Contracts',

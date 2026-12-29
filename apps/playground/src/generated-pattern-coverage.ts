@@ -139,6 +139,7 @@ export const provenPatternIds: readonly string[] = [
   "swipe-actions",
   "tab-nav",
   "table-responsive-strategies",
+  "task-row",
   "theme-geometry",
   "theme-toggle",
   "thread-list",

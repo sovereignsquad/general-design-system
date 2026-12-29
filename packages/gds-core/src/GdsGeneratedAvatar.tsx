@@ -8,6 +8,7 @@ import {
 } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
+import { gdsAccentColor, type GdsAccentColorName } from './GdsAccentColor.shared';
 import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
 
 /**
@@ -40,21 +41,12 @@ const SET_SIZES: Record<GdsAvatarSize, string> = {
 export const GDS_AVATAR_FILL_PERCENT = 45;
 
 /** A ring colour: a brand or state role, or a category accent. */
-export type GdsAvatarRingTone = 'brand' | 'brand-accent' | 'success' | 'warning' | 'danger' | 'info' | GdsBadgeAccentName;
-
-const ROLE_RINGS: Partial<Record<GdsAvatarRingTone, string>> = {
-  brand: 'var(--gds-brand-primary)',
-  'brand-accent': 'var(--gds-brand-accent)',
-  success: 'var(--gds-state-success)',
-  warning: 'var(--gds-state-warning)',
-  danger: 'var(--gds-state-danger)',
-  info: 'var(--gds-state-info)',
-};
+export type GdsAvatarRingTone = GdsAccentColorName;
 
 function ringStyle(tone: GdsAvatarRingTone): CSSProperties {
   // An outline, not a shadow: it follows the avatar's shape and survives forced colours.
   return {
-    outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${ROLE_RINGS[tone] ?? `var(--gds-accent-${tone}-base)`}`,
+    outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${gdsAccentColor(tone)}`,
     outlineOffset: 'var(--gds-avatar-ring-width, 0.125rem)',
   };
 }
