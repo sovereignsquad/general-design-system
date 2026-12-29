@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "バリエーション",
   "Venue": "会場",
   "Venue pages": "会場ページ",
+  "Venue pages on one row": "会場ページを 1 行に表示",
   "Verification expiring soon": "検証の有効期限が間もなく切れます",
   "Verification lapsed": "検証が失効しました",
   "Verified": "確認済み",

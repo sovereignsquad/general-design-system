@@ -1,5 +1,5 @@
 {
-  "evaluated": 1556,
+  "evaluated": 1557,
   "gapCount": 333,
   "excludedCount": 94,
   "byKind": {
@@ -8,7 +8,7 @@
       "gaps": 299
     },
     "variant": {
-      "evaluated": 148,
+      "evaluated": 149,
       "gaps": 34
     },
     "accent": {

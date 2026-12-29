@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "المتغيرات",
   "Venue": "مكان",
   "Venue pages": "صفحات المكان",
+  "Venue pages on one row": "صفحات المكان في صف واحد",
   "Verification expiring soon": "تنتهي صلاحية التحقق قريبًا",
   "Verification lapsed": "انتهت عملية التحقق",
   "Verified": "تم التحقق",

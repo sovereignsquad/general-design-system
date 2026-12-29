@@ -126,6 +126,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.
 - These are links, not a `tablist`: Tab moves between them, Enter follows, and there are no arrow-key handlers, because no panel on the page changes.
 - Give each navigation landmark on the page its own `ariaLabel`.
+- `overflow="fit"` keeps every destination visible without sideways scrolling: labels break onto a second line inside their tab and are never cut off. Tabs move to another row only when their longest words do not fit side by side, as with long single-word labels or 200% text on a phone.
 
 ### FormField (`@sovereignsquad/gds-core`)
 

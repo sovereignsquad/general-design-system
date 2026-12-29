@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "Variantes",
   "Venue": "Evento",
   "Venue pages": "Páginas del lugar",
+  "Venue pages on one row": "Páginas del lugar en una fila",
   "Verification expiring soon": "La verificación expirará pronto",
   "Verification lapsed": "La verificación caducó",
   "Verified": "Verificado",

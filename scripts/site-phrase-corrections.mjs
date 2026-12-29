@@ -376,6 +376,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.": "Un modo que usted mismo activa, desactivado de forma predeterminada, que amplía el texto en los pasos que usted elija y permite el zoom con dos dedos en una aplicación instalada; su dispositivo recuerda la elección.",
   },
   fr: {
+    'Venue pages': 'Pages du lieu',
+    'Venue pages on one row': 'Pages du lieu sur une seule ligne',
     "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "Les conversations entre personnes séparent vos messages de ceux des autres, regroupent les messages consécutifs et indiquent chaque jour. Les messages ont des actions et des réactions, qu’un balayage ouvre sur un écran tactile, les longs rapports se replient et la position de lecture est conservée. La zone de saisie envoie avec Entrée, suggère des mentions et joint des images.",
     "GdsButtonFeedbackReference / GdsButton / GdsActionIcon": "GdsButtonFeedbackReference / GdsButton / GdsActionIcon",
     "Soft badges": "Badges atténués",

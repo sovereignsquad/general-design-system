@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "변형",
   "Venue": "장소",
   "Venue pages": "장소 페이지",
+  "Venue pages on one row": "한 행에 있는 장소 페이지",
   "Verification expiring soon": "인증이 곧 만료됩니다",
   "Verification lapsed": "인증이 만료되었습니다.",
   "Verified": "확인됨",

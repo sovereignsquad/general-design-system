@@ -60,6 +60,13 @@ describe('GdsTabNav', () => {
     warn.mockRestore();
   });
 
+  it('fits the tabs on one row on request', () => {
+    renderWithGds(<GdsTabNav ariaLabel="Workspace" activeHref="/events/7" items={items} overflow="fit" />);
+    expect(screen.getByRole('navigation', { name: 'Workspace' })).toHaveAttribute('data-gds-tab-nav', 'fit');
+    const css = readFileSync(resolve(__dirname, '../../gds-theme/styles.css'), 'utf8');
+    expect(css).toMatch(/\[data-gds-tab-nav='fit'\] li \{[^}]*min-width: min-content;\s*max-width: max-content;/);
+  });
+
   it('renders nothing for no items', () => {
     renderWithGds(<GdsTabNav ariaLabel="Workspace" items={[]} />);
     expect(screen.queryByRole('navigation')).toBeNull();
