@@ -47,9 +47,24 @@ function isColorValue(value, { named = true, themeKeys = false } = {}) {
 }
 
 const CSS_HEX = /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/;
-const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\((?!\s*from\b)/gi;
+const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi;
 // Stylesheet properties whose value can hold a colour, logical and vendor forms included.
 const CSS_COLOR_PROPERTY = /^(?:--[\w-]+|(?:[\w-]+-)?color|(?:-webkit-)?(?:background|border|outline|column-rule|text-decoration|text-emphasis|text-stroke|box-shadow|text-shadow|box-reflect|filter|backdrop-filter|fill|stroke)(?:-[\w-]+)?)$/;
+
+/**
+ * True when a relative colour, `rgb(from var(--c) 255 0 0)`, takes no channel from its origin.
+ * Keeping one, `hsl(from var(--c) h s 30%)`, or computing one is a derivation of the origin.
+ */
+function replacesEveryChannel(args) {
+  let channels = args.replace(/^\s*from\b/i, ' ');
+  for (let previous = ''; previous !== channels;) {
+    previous = channels;
+    channels = channels.replace(/[\w-]+\([^()]*\)/g, 'x');
+  }
+  const words = channels.split('/')[0].trim().split(/\s+/);
+  const literal = words.filter((word) => /^(?:[+-]?\d*\.?\d+(?:%|deg|grad|rad|turn)?|none)$/i.test(word));
+  return literal.length >= 3 && !words.some((word) => /^(?:[rgbhslwacxyz]|alpha)$/i.test(word));
+}
 
 /**
  * True when a colour function's arguments, with every `var()` blanked, still write a channel.
@@ -62,9 +77,11 @@ function hasLiteralChannel(text, from) {
     if (text[end] === '(') depth += 1;
     else if (text[end] === ')') depth -= 1;
   }
+  const args = text.slice(from, depth ? end : end - 1);
+  if (/^\s*from\b/i.test(args)) return replacesEveryChannel(args);
   // A `calc()` missing an operand did its arithmetic on a `var()`.
   // The leading word is `color()`'s colour space, which may hold digits.
-  const body = text.slice(from, depth ? end : end - 1)
+  const body = args
     .replace(/calc\(\s*[*/+-][^()]*\)|calc\([^()]*[*/+-]\s*\)/gi, ' ')
     .replace(/^\s*[a-z][\w-]*/i, '');
   const items = body.split('/')[0].split(',');

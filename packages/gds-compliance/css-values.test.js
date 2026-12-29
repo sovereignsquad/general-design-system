@@ -69,6 +69,20 @@ describe('findRawCssValues', () => {
     expect(rule(declaration)).toContain(`${declaration.split(':')[0]}:color`);
   });
 
+  it.each([
+    'color: rgb(from var(--gds-text-primary) 255 0 0)', 'color: hsl(from var(--gds-text-primary) 120 100% 50%)',
+    'color: color(from var(--gds-text-primary) srgb 1 0 0)', 'color: oklch(from var(--c) 0.6 0.1 200 / 0.5)',
+  ])('reports a relative colour that replaces every channel, %s', (declaration) => {
+    expect(rule(declaration)).toContain(`${declaration.split(':')[0]}:color`);
+  });
+
+  it.each([
+    'color: rgb(from var(--c) r g b)', 'color: rgb(from var(--c) r g b / 50%)', 'color: hsl(from var(--c) h s 30%)',
+    'color: oklch(from var(--c) calc(l * 0.8) c h)', 'color: color(from var(--c) display-p3 r g b)',
+  ])('allows a colour derived from its origin, %s', (declaration) => {
+    expect(rule(declaration)).toEqual([]);
+  });
+
   it('keeps the sign of a negative value in the suggested token', () => {
     const message = (css) => findRawCssValues(css)[0].message;
     expect(message('.a { margin: -16px }')).toBe('Raw value -16px in margin. Use calc(-1 * var(--gds-space-md)).');
