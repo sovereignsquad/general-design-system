@@ -38,6 +38,18 @@ All notable policy changes to the General Design System are recorded here.
 - Enlarged headings stop growing at `--gds-heading-max-size`, 10% of the viewport width or the theme's largest heading at 100% text, whichever is larger. Headings at 100% text are unchanged. A theme sets it with `headingMaxSize`. A heading word longer than its line breaks under every theme.
 - `GdsFileButton`: a button that opens the file dialog, with `accept`, `multiple` and `onFiles`.
 
+### Sign-in and form parts
+
+- `GdsOneTimeCodeInput`: one field for a numeric code, with the numeric keyboard, `one-time-code` autofill, paste with spaces or dashes, `length` (6 by default), `onComplete`, `error` and `disabled`. Its label and hint are translated.
+- `--gds-tracking-code` (0.3em): letter spacing of a one-time code. A theme sets it with the typography axis's `codeTracking`.
+- `GdsDivider`: a separator with an optional label on the line, such as "or". `AuthShell` uses it.
+- `FormField`, and with it `AdminTextInput`, `AdminTextarea` and the other admin fields, shows a required marker after the label of a `required` control. It was missing. The marker is part of the label's text content but not of the accessible name. `FormField` takes `required` to set or remove it.
+- A `PasswordInput` with `leftSection` no longer draws the icon over the text, and it and a searchable `MultiSelect` no longer draw a second border inside the field. Their placeholder uses the same colour as other fields.
+- `useGdsToasts().dismissAll()` closes every toast, and `dismissAllGdsNotifications()` every notification shown with `showGdsNotification`. The close, retry and action buttons of toasts, notifications and `InlineAlert` are 44px high.
+- `AccentPanel` in `amber` and `green`, and the `warning` and `success` backgrounds of `gdsStyle`, use darker text in light mode and a darker fill for amber in dark mode. Amber text measured 2.83:1 in light and 3.73:1 in dark, green 4.07:1 in light; every tone now clears 4.5:1 in every preset. A compact `BannerNotice` takes the severity's checked colour pair.
+- A notification shown with `showGdsNotification` takes its background, title and message colour from `--gds-bg-surface`, `--gds-text-body` and `--gds-text-secondary`. The message measured 3.3:1 on white; it now clears 4.5:1 in every preset, light and dark.
+- A badge in a table cell keeps its full label. Accessibility mode still wraps it.
+
 ### Route tabs that share one row
 
 - `GdsTabNav` takes `overflow="fit"`: the tabs share the row and a long label breaks onto a second line inside its tab, so four short section names stay visible on a phone. `scroll` stays the default. (#1287)

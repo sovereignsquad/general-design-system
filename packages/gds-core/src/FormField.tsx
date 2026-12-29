@@ -18,6 +18,11 @@ export interface FormFieldProps {
   description?: ReactNode;
   /** Optional inline error message shown below the control (a string renders in the GDS error color). */
   error?: ReactNode;
+  /**
+   * Shows the required marker after the label. Defaults to the control's own `required`; pass
+   * `false` when the label already says so. It does not make the control itself required.
+   */
+  required?: boolean;
   /** The form control this field labels. */
   children: ReactNode;
 }
@@ -26,6 +31,7 @@ type ControlProps = {
   id?: string;
   label?: unknown;
   error?: unknown;
+  required?: unknown;
   'aria-describedby'?: string;
   'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
 };
@@ -109,6 +115,8 @@ function wireElement(previous: Wiring | null, element: Element | null, ids: stri
 /**
  * Governed label/description/error wrapper for a form control.
  *
+ * A `required` control shows a marker after the label; the control itself tells assistive technology.
+ *
  * With a single labelable control as `children`, the label is a `<label>` bound to it by
  * `htmlFor`/`id` (the control's own `id`, or a generated one). Description and error sit outside
  * the label. The control is described by both (`aria-describedby`, after any ids it already
@@ -120,7 +128,7 @@ function wireElement(previous: Wiring | null, element: Element | null, ids: stri
  * and each control inside keeps its own accessible name. The group carries the description, and
  * when it holds exactly one input, select or textarea, so does that control.
  */
-export function FormField({ label, description, error, children }: FormFieldProps) {
+export function FormField({ label, description, error, required, children }: FormFieldProps) {
   const generatedId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const control = findControl(children);
@@ -132,6 +140,9 @@ export function FormField({ label, description, error, children }: FormFieldProp
   const errorMessage = renderMessage(error, `${generatedId}error`, GDS_ERROR_TEXT_COLOR);
   const messageIds = [descriptionMessage.id, errorMessage.id].filter((id): id is string => Boolean(id));
   const invalid = Boolean(error);
+  const marker = (required ?? Boolean(control?.props.required))
+    ? <Text span inherit c={GDS_ERROR_TEXT_COLOR} aria-hidden="true" data-gds-required-marker="">{'\u00a0*'}</Text>
+    : null;
   const wiring = useRef<Wiring | null>(null);
 
   useLayoutEffect(() => () => {
@@ -167,17 +178,17 @@ export function FormField({ label, description, error, children }: FormFieldProp
       {typeof label === 'string' ? (
         grouped ? (
           <Text component="div" id={labelId} data-gds-form-field-label="" size="xs" fw={600} c="dimmed">
-            {label}
+            {label}{marker}
           </Text>
         ) : (
           <Text component="label" htmlFor={controlId} data-gds-form-field-label="" size="xs" fw={600} c="dimmed">
-            {label}
+            {label}{marker}
           </Text>
         )
       ) : grouped ? (
-        <Box id={labelId} data-gds-form-field-label="">{label}</Box>
+        <Box id={labelId} data-gds-form-field-label="">{label}{marker}</Box>
       ) : (
-        <Box component="label" htmlFor={controlId} data-gds-form-field-label="">{label}</Box>
+        <Box component="label" htmlFor={controlId} data-gds-form-field-label="">{label}{marker}</Box>
       )}
       {descriptionMessage.element}
       {control

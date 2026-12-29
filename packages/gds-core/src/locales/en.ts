@@ -572,6 +572,8 @@ export const en = {
   'gds.messageThread.system': "System message",
   'gds.confirm.typedHint': "The button is enabled when the text matches.",
   'gds.confirm.charactersLeft': "{count} characters left",
+  'gds.oneTimeCode.label': "One-time code",
+  'gds.oneTimeCode.digits': "{count} digits",
   'gds.confirm.validationFailed': "The target could not be validated.",
   'gds.confirm.timedOut': "The action took too long.",
   'gds.contextSwitcher.unread': "Unread",

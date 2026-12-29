@@ -572,6 +572,8 @@ export const it = {
   'gds.messageThread.system': "Messaggio di sistema",
   'gds.confirm.typedHint': "Il pulsante è abilitato quando il testo corrisponde.",
   'gds.confirm.charactersLeft': "{count} caratteri rimasti",
+  'gds.oneTimeCode.label': "Codice monouso",
+  'gds.oneTimeCode.digits': "{count} cifre",
   'gds.confirm.validationFailed': "Impossibile convalidare l'obiettivo.",
   'gds.confirm.timedOut': "L'azione è durata troppo a lungo.",
   'gds.contextSwitcher.unread': "Non letto",

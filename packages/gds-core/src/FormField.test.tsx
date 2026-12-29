@@ -101,6 +101,28 @@ describe('FormField markup (#763)', () => {
   });
 });
 
+describe('FormField required marker', () => {
+  it('follows the control and stays out of the accessible name', async () => {
+    const { container } = renderWithGds(<FormField label="Client name"><TextInput required /></FormField>);
+    const input = screen.getByRole('textbox', { name: 'Client name' });
+    expect(input).toBeRequired();
+    expect(container.querySelector('label [data-gds-required-marker]')).toHaveTextContent('*');
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
+
+  it('can be set or removed on the field, and is absent on an optional control', () => {
+    const marker = (node: React.ReactElement) => {
+      const { container, unmount } = renderWithGds(node);
+      const found = Boolean(container.querySelector('[data-gds-required-marker]'));
+      unmount();
+      return found;
+    };
+    expect(marker(<FormField label="Name"><TextInput /></FormField>)).toBe(false);
+    expect(marker(<FormField label="Name" required><TextInput /></FormField>)).toBe(true);
+    expect(marker(<FormField label="Name (required)" required={false}><TextInput required /></FormField>)).toBe(false);
+  });
+});
+
 describe('FormField description and error wiring (#753)', () => {
   const field = (error?: string) => (
     <FormField label="Email" description="Work address" error={error}>

@@ -572,6 +572,8 @@ export const ar = {
   'gds.messageThread.system': "رسالة النظام",
   'gds.confirm.typedHint': "يتم تمكين الزر عندما يتطابق النص.",
   'gds.confirm.charactersLeft': "متبقي {count} حرف",
+  'gds.oneTimeCode.label': "رمز لمرة واحدة",
+  'gds.oneTimeCode.digits': "عدد الأرقام: {count}",
   'gds.confirm.validationFailed': "لا يمكن التحقق من صحة الهدف.",
   'gds.confirm.timedOut': "استغرق الإجراء وقتا طويلا.",
   'gds.contextSwitcher.unread': "غير مقروء",

@@ -70,6 +70,9 @@ import {
   GdsRatingScale,
   GdsWizardStepper,
   GdsDateInput,
+  GdsDivider,
+  PasswordInput,
+  GdsOneTimeCodeInput,
   GdsDateTimeInput,
   GdsDateRangeInput,
   MissingDataPrompt,
@@ -512,6 +515,8 @@ function FormControlFamilyDemo() {
   const [effort, setEffort] = useState<number>(3);
   const [boundary, setBoundary] = useState<number>(5);
   const [wizardStep, setWizardStep] = useState<number>(0);
+  const [signInCode, setSignInCode] = useState('');
+  const [signInCodeError, setSignInCodeError] = useState<string | null>(null);
   const [sessionDate, setSessionDate] = useState<Date | null>(new Date('2026-07-24'));
   const [checkInTime, setCheckInTime] = useState<Date | null>(new Date('2026-07-24T09:00:00'));
   const [coverageWindow, setCoverageWindow] = useState<[Date | null, Date | null]>([
@@ -609,6 +614,19 @@ function FormControlFamilyDemo() {
           <GdsDateInput label="Session date" value={sessionDate} onChange={setSessionDate} />
           <GdsDateTimeInput label="Check-in time" value={checkInTime} onChange={setCheckInTime} />
           <GdsDateRangeInput label="Coverage window" value={coverageWindow} onChange={setCoverageWindow} />
+        </GdsStack>
+      </SectionPanel>
+      <SectionPanel title="Sign-in fields" description="A password with an icon, a divider between two ways in, and a one-time code.">
+        <GdsStack gap="md">
+          <PasswordInput label="Password" placeholder="Enter your password" size="md" autoComplete="off" required leftSection={<GdsIcons.Lock size="1rem" aria-hidden="true" />} />
+          <GdsDivider label="or" />
+          <GdsOneTimeCodeInput
+            value={signInCode}
+            onChange={(code) => { setSignInCode(code); setSignInCodeError(null); }}
+            onComplete={() => setSignInCodeError('The code does not match. Try again.')}
+            error={signInCodeError}
+          />
+          <GdsOneTimeCodeInput label="Backup code" length={8} disabled />
         </GdsStack>
       </SectionPanel>
     </GdsStack>

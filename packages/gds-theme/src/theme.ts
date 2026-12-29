@@ -218,6 +218,19 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         return { root: scaledControlVars('ai', ['size'], controlStep(props.size, 'md')) ?? {} };
       },
     },
+    // The close control is a tap target: the md control height (44px).
+    Notification: {
+      styles: {
+        root: { backgroundColor: 'var(--gds-bg-surface)' },
+        title: { color: 'var(--gds-text-body)' },
+        description: { color: 'var(--gds-text-secondary)' },
+        closeButton: {
+          width: 'var(--gds-control-height-md)',
+          height: 'var(--gds-control-height-md)',
+          flexShrink: 0,
+        },
+      },
+    },
     CloseButton: {
       defaultProps: {
         radius: 'var(--gds-radius-button)',

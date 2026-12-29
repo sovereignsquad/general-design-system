@@ -572,6 +572,8 @@ export const he = {
   'gds.messageThread.system': "הודעת מערכת",
   'gds.confirm.typedHint': "הכפתור מופעל כאשר הטקסט תואם.",
   'gds.confirm.charactersLeft': "נותרו {count} תווים",
+  'gds.oneTimeCode.label': "קוד חד-פעמי",
+  'gds.oneTimeCode.digits': "{count} ספרות",
   'gds.confirm.validationFailed': "לא ניתן היה לאמת את היעד.",
   'gds.confirm.timedOut': "הפעולה ארכה יותר מדי זמן.",
   'gds.contextSwitcher.unread': "לא נקרא",

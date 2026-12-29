@@ -788,6 +788,12 @@ describe('typography axis: tracking validation, fontStyles, and the non-modular 
     }
   });
 
+  it('emits the code tracking, 0.3em by default, and validates it like the steps', () => {
+    expect(resolveGdsTypographyTokens()['--gds-tracking-code']).toBe('0.3em');
+    expect(resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, codeTracking: '4px' }, 'probe')['--gds-tracking-code']).toBe('4px');
+    expect(() => resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, codeTracking: '30%' }, 'probe')).toThrow(/code tracking is "30%"/);
+  });
+
   it('emits --gds-font-style-<step> only for declared steps', () => {
     const tokens = resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, fontStyles: { '4xl': 'italic' } }, 'probe');
     expect(tokens['--gds-font-style-4xl']).toBe('italic');

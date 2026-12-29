@@ -147,7 +147,7 @@ export const InlineAlert = forwardRef<HTMLDivElement, InlineAlertProps>(function
           {action}
         </Stack>
         {onClose ? (
-          <CloseButton size="sm" c="inherit" onClick={onClose} aria-label={t('gds.action.close', 'Close')} />
+          <CloseButton size="var(--gds-control-height-md)" iconSize="var(--gds-icon-size-md)" c="inherit" onClick={onClose} aria-label={t('gds.action.close', 'Close')} />
         ) : null}
       </Group>
     </Paper>
@@ -173,7 +173,11 @@ export function BannerNotice({
 
   if (variant === 'compact') {
     return (
-      <Paper withBorder p="card-padding-xtight">
+      <Paper
+        withBorder
+        p="card-padding-xtight"
+        style={{ background: inlineAlertTone[severity].bg, color: inlineAlertTone[severity].fg, ['--paper-border-color' as string]: 'var(--gds-border-subtle)' }}
+      >
         <Group
           justify="center"
           align="center"
@@ -183,7 +187,7 @@ export function BannerNotice({
           aria-live={livePolicy === 'off' ? undefined : livePolicy}
           aria-atomic="true"
         >
-          <Text component={messageElement(message)} size="sm" fw={500} c={notificationColorMap[severity]} ta="center">{message}</Text>
+          <Text component={messageElement(message)} size="sm" fw={500} c="inherit" ta="center">{message}</Text>
           {action}
         </Group>
       </Paper>
@@ -251,7 +255,7 @@ export function NotificationCenterView({
       <Stack gap="stack-gap">
         <Group justify="space-between" align="center">
           <GdsTitle order={4}>{title}</GdsTitle>
-          <Button size="xs" variant="subtle" onClick={onClear} disabled={visibleNotifications.length === 0 || !onClear}>
+          <Button size="md" variant="subtle" onClick={onClear} disabled={visibleNotifications.length === 0 || !onClear}>
             {t('gds.notifications.clearAll', 'Clear all')}
           </Button>
         </Group>
@@ -272,7 +276,7 @@ export function NotificationCenterView({
                     {item.actions?.map((action) => (
                       <Button
                         key={action.id}
-                        size="xs"
+                        size="md"
                         variant="default"
                         onClick={() => onAction?.(item, action)}
                         disabled={action.disabled}
@@ -282,7 +286,7 @@ export function NotificationCenterView({
                     ))}
                     {item.retry ? (
                       <Button
-                        size="xs"
+                        size="md"
                         variant="default"
                         onClick={() => onRetry?.(item)}
                         disabled={!onRetry || item.status === 'retrying'}
@@ -290,7 +294,7 @@ export function NotificationCenterView({
                         {item.status === 'retrying' ? t('gds.notifications.status.retrying', 'Retrying') : (item.retry.label ?? t('gds.notifications.retry', 'Retry'))}
                       </Button>
                     ) : null}
-                    <Button size="xs" variant="subtle" onClick={() => onDismiss?.(item.id)} disabled={!onDismiss}>
+                    <Button size="md" variant="subtle" onClick={() => onDismiss?.(item.id)} disabled={!onDismiss}>
                       {t('gds.notifications.dismiss', 'Dismiss')}
                     </Button>
                   </Group>
