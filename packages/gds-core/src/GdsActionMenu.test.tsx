@@ -13,7 +13,7 @@ const trigger = () => screen.getByRole('button', { name: 'Actions for Ana' });
 const open = async () => {
   trigger().focus();
   await userEvent.keyboard('{Enter}');
-  await screen.findByRole('menu');
+  await screen.findByRole('menu', { hidden: true });
 };
 
 describe('GdsActionMenu (issue 1167)', () => {
@@ -39,7 +39,7 @@ describe('GdsActionMenu (issue 1167)', () => {
     renderWithGds(<GdsActionMenu label="Actions for Ana" actions={actions()} onOpenChange={onOpenChange} />);
     await open();
     await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    await waitFor(() => expect(screen.queryByRole('menu', { hidden: true })).toBeNull());
     expect(document.activeElement).toBe(trigger());
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });

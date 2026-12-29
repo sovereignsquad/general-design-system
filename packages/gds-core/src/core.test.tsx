@@ -1461,7 +1461,7 @@ describe('@sovereignsquad/gds-core', () => {
     // Timeout raised from testing-library's 1000ms default: Mantine 9's Menu open-transition
     // occasionally exceeds it under CI load (issue #732; this occurrence was missed when that
     // fix was applied to KanbanBoard.test.tsx's own four occurrences of the same query).
-    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 }));
     expect(onMoveItem).toHaveBeenCalledWith('task-1', 'todo', 'done');
     restoreDesktop();
   });

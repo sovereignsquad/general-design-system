@@ -37,7 +37,7 @@ describe('KanbanBoard', () => {
     // occasionally exceeds it under CI load, causing an intermittent false failure here even
     // though the menu genuinely opens (confirmed by re-running the identical assertion locally
     // and in CI without this change) -- 5000ms gives real margin without masking a real defect.
-    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 }));
 
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
   });
@@ -61,7 +61,7 @@ describe('KanbanBoard', () => {
     // occasionally exceeds it under CI load, causing an intermittent false failure here even
     // though the menu genuinely opens (confirmed by re-running the identical assertion locally
     // and in CI without this change) -- 5000ms gives real margin without masking a real defect.
-    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 }));
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
   });
 
@@ -167,7 +167,7 @@ describe('KanbanCard move-menu affordance (#429)', () => {
     // occasionally exceeds it under CI load, causing an intermittent false failure here even
     // though the menu genuinely opens (confirmed by re-running the identical assertion locally
     // and in CI without this change) -- 5000ms gives real margin without masking a real defect.
-    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 }));
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
   });
 
@@ -219,7 +219,7 @@ describe('KanbanColumnData.title ReactNode (#434)', () => {
     // occasionally exceeds it under CI load, causing an intermittent false failure here even
     // though the menu genuinely opens (confirmed by re-running the identical assertion locally
     // and in CI without this change) -- 5000ms gives real margin without masking a real defect.
-    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 }));
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
   });
 });
@@ -420,8 +420,8 @@ describe('KanbanBoard drop rules', () => {
       <KanbanBoard columns={columns} onMoveItem={onMoveItem} canMoveItem={(_item, _from, to) => to.id !== 'blocked'} />,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Move: Task A' }));
-    const done = await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 });
-    expect(screen.queryByRole('menuitem', { name: 'Move to Blocked' })).not.toBeInTheDocument();
+    const done = await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 });
+    expect(screen.queryByRole('menuitem', { name: 'Move to Blocked', hidden: true })).not.toBeInTheDocument();
     fireEvent.click(done);
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'done');
   });
@@ -468,11 +468,13 @@ describe('KanbanBoard reorder menu', () => {
     { id: 'todo', title: 'To do', items: [{ id: 'a', title: 'Task A' }, { id: 'b', title: 'Task B' }, { id: 'c', title: 'Task C' }] },
     { id: 'done', title: <span>Done</span>, ariaLabel: 'Done', items: [] },
   ];
+  // jsdom has no layout, so Mantine 9 sets `display: none` on the positioned menu.
+  const item = (name: string) => screen.getByRole('menuitem', { name, hidden: true });
   const open = async (card: string) => {
     fireEvent.click(screen.getByRole('button', { name: `Move: ${card}` }));
-    await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 });
+    await screen.findByRole('menuitem', { name: 'Move to Done', hidden: true }, { timeout: 5000 });
   };
-  const names = () => screen.getAllByRole('menuitem').map((entry) => entry.textContent);
+  const names = () => screen.getAllByRole('menuitem', { hidden: true }).map((entry) => entry.textContent);
 
   it('offers no reorder actions by default', async () => {
     renderWithGds(<KanbanBoard columns={columns} onMoveItem={vi.fn()} />);
@@ -485,7 +487,7 @@ describe('KanbanBoard reorder menu', () => {
     renderWithGds(<KanbanBoard columns={columns} onMoveItem={onMoveItem} reorderable />);
     await open('Task B');
     expect(names()).toEqual(['Move up', 'Move down', 'Move to top', 'Move to bottom', 'Move to Done']);
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Move to bottom' }));
+    fireEvent.click(item('Move to bottom'));
     expect(onMoveItem).toHaveBeenCalledWith('b', 'todo', 'todo', 2);
   });
 
@@ -493,9 +495,9 @@ describe('KanbanBoard reorder menu', () => {
     const onMoveItem = vi.fn();
     renderWithGds(<KanbanBoard columns={columns} onMoveItem={onMoveItem} reorderable canMoveItem={() => false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Move: Task A' }));
-    await screen.findByRole('menuitem', { name: 'Move down' }, { timeout: 5000 });
+    await screen.findByRole('menuitem', { name: 'Move down', hidden: true }, { timeout: 5000 });
     expect(names()).toEqual(['Move down', 'Move to bottom']);
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
+    fireEvent.click(item('Move down'));
     expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'todo', 1);
   });
 
@@ -506,7 +508,7 @@ describe('KanbanBoard reorder menu', () => {
     const [a, b, c] = columns[0].items;
     const { rerender } = renderWithGds(board([a, b, c]));
     await open('Task A');
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
+    fireEvent.click(item('Move down'));
     rerender(board([b, a, c]));
     expect(await screen.findByText('Task A moved to position 2 of 3')).toBeInTheDocument();
   });
