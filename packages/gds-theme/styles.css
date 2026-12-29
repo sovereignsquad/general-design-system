@@ -3535,6 +3535,34 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   }
 }
 
+/* The prefix gives way before the name of the context does. */
+[data-gds-context-current] {
+  display: flex;
+  gap: var(--gds-space-inline-gap-2xtight);
+  min-width: 0;
+}
+
+[data-gds-context-current] > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--mantine-line-height-md);
+}
+
+[data-gds-context-prefix] {
+  flex: 0 1000 auto;
+  color: var(--gds-text-meta);
+}
+
+html[data-gds-accessibility-mode='on'] [data-gds-context-current] {
+  flex-wrap: wrap;
+}
+
+/* A shell header scrolls sideways in accessibility mode: the name of the context stays in view. */
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-context-prefix] {
+  display: none;
+}
+
 /* Where the pull gesture is the way to refresh, the control takes no room but stays reachable. */
 @media (hover: none) and (pointer: coarse) {
   [data-gds-pull-control]:not(:focus-visible) {

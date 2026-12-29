@@ -9,6 +9,9 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "条新消息",
+    "Add a workspace": "添加工作区",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "一份待完成事项的列表，每项都有自己的几条信息和操作。",
     "For a choice among options, or for a row that only links to another page.": "用于在选项中选择，或用于仅链接到其他页面的行。",
@@ -163,6 +166,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "通过带标签的字段、内联验证和一项提交操作收集结构化输入。对于日期，请使用 GdsDateInput（一天）、GdsDateTimeInput（日期和时间）或 GdsDateRangeInput（一段日期）。对于通过电子邮件或短信发送的验证码，请使用 GdsOneTimeCodeInput。",
   },
   ko: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "개의 새 메시지",
+    "Add a workspace": "워크스페이스 추가",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "끝내야 할 일의 목록으로, 항목마다 몇 가지 정보와 작업이 있는 경우.",
     "For a choice among options, or for a row that only links to another page.": "여러 옵션 중에서 고르거나, 다른 페이지로 연결만 하는 행인 경우.",
@@ -310,6 +316,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "레이블이 지정된 필드, 인라인 유효성 검사 및 하나의 제출 작업을 통해 구조화된 입력을 수집합니다. 날짜에는 GdsDateInput(하루), GdsDateTimeInput(날짜 및 시간) 또는 GdsDateRangeInput(날짜 범위)을 사용합니다. 이메일이나 문자 메시지로 전송된 코드에는 GdsOneTimeCodeInput을 사용하세요.",
   },
   ar: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "رسائل جديدة",
+    "Add a workspace": "إضافة مساحة عمل",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "قائمة بأمور يجب إنجازها، لكل منها بعض المعلومات والإجراءات الخاصة به.",
     "For a choice among options, or for a row that only links to another page.": "للاختيار بين خيارات، أو لصف يقتصر على الربط بصفحة أخرى.",
@@ -399,6 +408,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "اجمع المدخلات المنظمة باستخدام حقول ذات تسميات وتحقق مضمن وإجراء إرسال واحد. للتواريخ، استخدم GdsDateInput (يوم واحد) أو GdsDateTimeInput (يوم ووقت) أو GdsDateRangeInput (فترة من الأيام). لرمز مرسل عبر البريد الإلكتروني أو رسالة نصية، استخدم GdsOneTimeCodeInput.",
   },
   de: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "neue Nachrichten",
+    "Add a workspace": "Arbeitsbereich hinzufügen",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Eine Liste zu erledigender Dinge, jedes mit einigen Angaben und eigenen Aktionen.",
     "For a choice among options, or for a row that only links to another page.": "Für eine Auswahl unter Optionen oder für eine Zeile, die nur auf eine andere Seite verlinkt.",
@@ -493,6 +505,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Sign-in fields": "Anmeldefelder",
   },
   es: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "mensajes nuevos",
+    "Add a workspace": "Añadir un espacio de trabajo",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Una lista de cosas por terminar, cada una con algunos datos y acciones propias.",
     "For a choice among options, or for a row that only links to another page.": "Para elegir entre opciones, o para una fila que solo enlaza a otra página.",
@@ -578,6 +593,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Introduzca su contraseña",
   },
   fr: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "nouveaux messages",
+    "Add a workspace": "Ajouter un espace de travail",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Une liste de choses à terminer, chacune avec quelques informations et ses propres actions.",
     "For a choice among options, or for a row that only links to another page.": "Pour un choix entre des options, ou pour une ligne qui ne fait que mener à une autre page.",
@@ -664,6 +682,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The code does not match. Try again.": "Le code ne correspond pas. Réessayez.",
   },
   he: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "הודעות חדשות",
+    "Add a workspace": "הוספת סביבת עבודה",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "רשימה של דברים לסיום, שלכל אחד מהם כמה פרטים ופעולות משלו.",
     "For a choice among options, or for a row that only links to another page.": "לבחירה בין אפשרויות, או לשורה שרק מקשרת לדף אחר.",
@@ -750,6 +771,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "One field for a numeric code: number keyboard, autofill of the received code, and paste with spaces or dashes.": "שדה אחד לקוד מספרי: מקלדת מספרים, מילוי אוטומטי של הקוד שהתקבל והדבקה עם רווחים או מקפים.",
   },
   hu: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "új üzenet",
+    "Add a workspace": "Munkaterület hozzáadása",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Elvégzendő dolgok listája, amelyek mindegyikéhez néhány adat és saját művelet tartozik.",
     "For a choice among options, or for a row that only links to another page.": "Lehetőségek közötti választáshoz, vagy olyan sorhoz, amely csak egy másik oldalra mutat.",
@@ -846,6 +870,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "Gyűjtsön strukturált adatokat címkézett mezőkkel, soron belüli ellenőrzéssel és egyetlen küldési művelettel. Dátumokhoz használja a GdsDateInput (egy nap), a GdsDateTimeInput (nap és időpont) vagy a GdsDateRangeInput (több napos időszak) komponenst. E-mailben vagy SMS-ben küldött kódhoz használja a GdsOneTimeCodeInput komponenst.",
   },
   it: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "nuovi messaggi",
+    "Add a workspace": "Aggiungi un’area di lavoro",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Un elenco di cose da completare, ciascuna con alcuni dati e azioni proprie.",
     "For a choice among options, or for a row that only links to another page.": "Per una scelta tra opzioni, o per una riga che rimanda soltanto a un’altra pagina.",
@@ -931,6 +958,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Inserisci la password",
   },
   ja: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "件の新着メッセージ",
+    "Add a workspace": "ワークスペースを追加",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "終わらせるべき項目の一覧で、それぞれにいくつかの情報と操作がある場合。",
     "For a choice among options, or for a row that only links to another page.": "選択肢から選ぶ場合や、別のページへのリンクだけの行の場合。",
@@ -1013,6 +1043,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "ラベル付きフィールド、インライン検証、および 1 つの送信アクションを使用して構造化入力を収集します。日付には、GdsDateInput (1 日)、GdsDateTimeInput (日付と時刻)、または GdsDateRangeInput (日付の範囲) を使用します。電子メールまたはテキスト メッセージで送信されるコードには、GdsOneTimeCodeInput を使用します。",
   },
   ru: {
+    "Harbour School /": "Harbour School /",
+    "new messages": "новых сообщения",
+    "Add a workspace": "Добавить рабочее пространство",
     "GdsTaskRow": "GdsTaskRow",
     "A list of things to finish, each with a few facts and actions of its own.": "Список дел, у каждого из которых есть несколько сведений и собственные действия.",
     "For a choice among options, or for a row that only links to another page.": "Для выбора из вариантов или для строки, которая лишь ведёт на другую страницу.",

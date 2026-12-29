@@ -142,6 +142,7 @@ import {
   createGdsNotificationId,
   BannerNotice,
   BoundedPreviewSurface,
+  Box,
   InlineAlert,
   PlaybackSurface,
   PeriodSelector,
@@ -1178,7 +1179,7 @@ function ConfirmServiceDemo() {
 
 const DEMO_CONTEXTS = [
   { id: 'design', label: 'Design', secondary: 'Shared library' },
-  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true },
+  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true, count: 4, countLabel: 'new messages' },
 ];
 
 function DiscoveryShellDemo() {
@@ -1188,13 +1189,13 @@ function DiscoveryShellDemo() {
       <DiscoveryShell
         header={(
           <GdsInline gap="sm">
-            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
-            <BodyText>Catalog workspace</BodyText>
+            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} prefix="Harbour School /" footer={(close) => <Button variant="default" fullWidth onClick={close}>Add a workspace</Button>} />
+            <Box visibleFrom="sm"><BodyText>Catalog workspace</BodyText></Box>
           </GdsInline>
         )}
         sidebar={(
           <GdsStack gap="sm">
-          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} footer={<Button variant="default" fullWidth>Add a workspace</Button>} />
           <SidebarNav ariaLabel="Reference navigation">
             <SidebarNavSection label="Primary">
               <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />

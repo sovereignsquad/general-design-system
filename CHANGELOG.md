@@ -13,6 +13,7 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`.
 - In accessibility mode the handle of `GdsSortableList` no longer blocks pinch zoom: a second finger puts the row back and zooms the page.
 - `GdsSwipeActions` takes `group`, so that one row at a time shows its buttons, and `onOpenChange`. Its buttons grow with the reader's text size, as `GdsActionMenu growWithText` does.
+- `GdsContextSwitcher` takes `count` and `countLabel` for an entry, a `footer` under the entries, and a `prefix` on the button, which is shortened before the current entry is.
 - New `GdsTaskRow`: accent edge, checkbox, title, second line, actions and details, laid out by the row's own width.
 
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
