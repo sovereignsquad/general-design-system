@@ -581,6 +581,11 @@ html[data-mantine-color-scheme='dark'] {
   border-width: var(--gds-stroke-width-control, 1px);
   border-style: var(--gds-stroke-style-control, solid);
 }
+/* The loading layer stays inside the padding box. A negative inset is clipped from view, but Firefox
+   counts it as scrollable overflow: 2px at 200% text. */
+:root .mantine-Button-root::before {
+  inset: 0;
+}
 /* Hand-drawn strokes: a sketch theme sets [data-gds-sketch]; the top-left corner keeps the declared radius. */
 [data-gds-sketch] .gds-card[data-with-border], [data-gds-sketch] .gds-paper[data-with-border] {
   border-radius:

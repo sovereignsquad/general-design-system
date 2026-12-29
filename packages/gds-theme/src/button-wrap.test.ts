@@ -27,3 +27,9 @@ describe('button labels in accessibility mode', () => {
     expect(css).toMatch(/html\[data-gds-accessibility-mode='on'\] \.mantine-Button-label \{[^}]*text-box-trim: none;/);
   });
 });
+
+describe('button loading layer', () => {
+  it('stays inside the button, so it adds no scrollable overflow', () => {
+    expect(css).toMatch(/:root \.mantine-Button-root::before \{\s*inset: 0;\s*\}/);
+  });
+});
