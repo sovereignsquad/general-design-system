@@ -308,6 +308,12 @@ describe('typography and elevation axes (issue 557)', () => {
 });
 
 describe('motion and reaction axes (issue 558)', () => {
+  it('names the opacity of an inactive item and rejects one that hides it', () => {
+    expect(resolveGdsReactionTokens()['--gds-opacity-inactive']).toBe('0.4');
+    expect(resolveGdsReactionTokens({ inactiveOpacity: 0.6 })['--gds-opacity-inactive']).toBe('0.6');
+    for (const inactiveOpacity of [0, 1.2, Number.NaN]) expect(() => resolveGdsReactionTokens({ inactiveOpacity }, 'x')).toThrow(/inactive opacity/);
+  });
+
   it('emits nothing when a preset declares no motion override', () => {
     // The global scale in styles.css is generated from motion.ts (issue 584) and IS the
     // default. Emitting the full scale per preset would restate it 25 times and stop the

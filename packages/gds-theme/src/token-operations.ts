@@ -243,7 +243,7 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   if (/^(surface-header-(fill|inset)|disclosure-(gap|radius))$/.test(role)) return 'effect';
   if (role === 'surface-header-bleed') return 'number';
   if (/^reaction-\w+-lift$/.test(role)) return 'dimension';
-  if (/^(weight|line-height)-/.test(role)) return 'number';
+  if (/^(weight|line-height|opacity)-/.test(role)) return 'number';
   if (/^reaction-\w+-scale$/.test(role) || /^control-scale-/.test(role)) return 'number';
   if (/^(density|font-lane-|font-family-|font-style-|tracking-)/.test(role)) return 'keyword';
   if (/^type-(heading|label|button|overline)-(transform|tracking|style|weight)$/.test(role)) return 'keyword';

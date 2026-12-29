@@ -240,7 +240,7 @@ export function KanbanCard<
     ? {
         transform: CSS.Transform.toString(sortable.transform),
         transition: sortable.transition,
-        opacity: sortable.isDragging ? 0.4 : 1,
+        opacity: sortable.isDragging ? 'var(--gds-opacity-inactive, 0.4)' : 1,
       }
     : undefined;
 

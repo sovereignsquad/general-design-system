@@ -374,6 +374,8 @@ export type GdsPrimaryActionStyle = 'filled' | 'outline' | 'pill' | 'block';
 
 /** A theme's surface treatment: stroke, card accents and disclosure framing. */
 export interface GdsSurfaceAxis {
+  /** Opacity of an item that is being dragged, or a control that has nothing to do now. Above 0, at most 1. */
+  inactiveOpacity?: number;
   /** Border width of bordered cards, papers and default-variant inputs and disclosure items. 0px to 4px. */
   strokeWidth?: string;
   /** Border width of buttons. 0px to 4px. */
@@ -1500,6 +1502,7 @@ export function resolveGdsMotionTokens(axis: GdsMotionAxis | undefined, themeId 
 export function resolveGdsReactionTokens(axis: GdsReactionAxis = GDS_DEFAULT_REACTION_AXIS, themeId = 'theme'): Record<string, string> {
   const merged: GdsReactionAxis = {
     ...GDS_DEFAULT_REACTION_AXIS,
+  inactiveOpacity: 0.4,
     ...axis,
     focusRing: { ...GDS_DEFAULT_FOCUS_RING, ...(axis.focusRing ?? {}) },
     transitionScope: axis.transitionScope ?? GDS_DEFAULT_REACTION_AXIS.transitionScope,
@@ -1563,7 +1566,13 @@ function surfaceKeyword<T extends string>(value: T, allowed: readonly T[], field
  * bottom-ruled disclosure items.
  */
 export function resolveGdsSurfaceTokens(axis: GdsSurfaceAxis = GDS_DEFAULT_SURFACE_AXIS, themeId = 'theme'): Record<string, string> {
+  const inactiveOpacity = Number(merged.inactiveOpacity);
+  if (!(inactiveOpacity > 0 && inactiveOpacity <= 1)) {
+    throw new GdsAxisError(`${themeId}: inactive opacity is "${merged.inactiveOpacity}"; use a number above 0 and at most 1.`);
+  }
+
   const merged: Required<GdsSurfaceAxis> = { ...GDS_DEFAULT_SURFACE_AXIS, ...axis };
+    '--gds-opacity-inactive': String(inactiveOpacity),
   surfacePx(merged.strokeWidth, 0, 4, 'strokeWidth', themeId);
   surfacePx(merged.controlStrokeWidth, 0, 4, 'controlStrokeWidth', themeId);
   surfacePx(merged.accentStripeWidth, 2, 12, 'accentStripeWidth', themeId);
