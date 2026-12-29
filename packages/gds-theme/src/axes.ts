@@ -115,6 +115,11 @@ export interface GdsDensityAxis {
   factors?: { compact: number; spacious: number };
 }
 
+/** A Mantine `Container` size name. */
+export type GdsContainerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+/** Every {@link GdsContainerSize}, narrowest first. */
+export const GDS_CONTAINER_SIZES: readonly GdsContainerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+
 /**
  * A theme's shell-geometry decisions: sidebar, header, footer and bottom-bar sizing, content
  * width, list-rail width, and how far content sits above a fixed bottom bar.
@@ -174,6 +179,10 @@ export interface GdsLayoutAxis {
   headerMinHeight?: string;
   /** Least height of a scrolling pane, such as a message list or a board. */
   paneMinHeight?: string;
+  /** Width of a wide logo in a header or footer. */
+  logoWidth?: string;
+  /** Widths of the `Container` sizes. */
+  containerWidths?: Partial<Record<GdsContainerSize, string>>;
   /** Side rail width between the phone and desktop layouts, such as an upright tablet. */
   sideRailWidthCompact?: string;
   /** Width below which text beside other content takes its own row. */
@@ -723,6 +732,8 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   menuMaxHeight: 'min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4))',
   headerMinHeight: '3.25rem',
   paneMinHeight: 'min(15rem, var(--gds-viewport-height, 100vh))',
+  logoWidth: 'min(10rem, 100%)',
+  containerWidths: { xs: '540px', sm: '720px', md: '960px', lg: '1140px', xl: '1320px' },
   sideRailWidthCompact: 'min(12.5rem, 30vw)',
   wrapBasis: 'min(12rem, 100%)',
   fieldMinWidth: 'min(9rem, 100%)',
@@ -1146,6 +1157,13 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
     const value = axis[key];
     if (value === undefined) continue;
 
+    if (key === 'containerWidths') {
+      for (const [size, width] of Object.entries(axis.containerWidths ?? {})) {
+        if (!String(width).trim()) throw new GdsAxisError(`${themeId}: container width "${size}" is empty.`);
+      }
+      continue;
+    }
+
     const trimmed = String(value).trim();
     if (!trimmed) {
       throw new GdsAxisError(`${themeId}: layout field "${key}" is empty. Every declared layout value must be a non-empty CSS value or radius step name.`);
@@ -1195,6 +1213,8 @@ export function resolveGdsSizeTokens(): Record<string, string> {
     '--gds-icon-size-lg': '1.35rem',
     '--gds-icon-size-action': '1.25rem',
     '--gds-icon-size-xl': '1.5rem',
+    '--gds-icon-size-2xl': '1.75rem',
+    '--gds-icon-size-3xl': '3.5rem',
   };
 }
 
@@ -1211,6 +1231,7 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
   const merged: Required<GdsLayoutAxis> = { ...GDS_DEFAULT_LAYOUT_AXIS, ...axis };
   validateGdsLayoutAxis(merged, themeId);
   const structure = resolveGdsLayoutStructure(merged, themeId);
+  const containerWidths = { ...GDS_DEFAULT_LAYOUT_AXIS.containerWidths, ...axis.containerWidths };
 
   const sheetTopRadius = isGdsRadiusStep(merged.sheetTopRadius)
     ? `var(--gds-radius-${merged.sheetTopRadius})`
@@ -1238,6 +1259,8 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-menu-max-height': merged.menuMaxHeight,
     '--gds-layout-header-min-height': merged.headerMinHeight,
     '--gds-layout-pane-min-height': merged.paneMinHeight,
+    '--gds-layout-logo-width': merged.logoWidth,
+    ...Object.fromEntries(GDS_CONTAINER_SIZES.map((size) => [`--gds-layout-container-width-${size}`, containerWidths[size]!])),
     '--gds-layout-side-rail-width-compact': merged.sideRailWidthCompact,
     '--gds-layout-wrap-basis': merged.wrapBasis,
     '--gds-layout-field-min-width': merged.fieldMinWidth,

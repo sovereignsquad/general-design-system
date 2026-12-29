@@ -383,7 +383,7 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1799
+        "atoms": 1805
       },
       {
         "kind": "prop",

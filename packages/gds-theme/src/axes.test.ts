@@ -390,6 +390,12 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-menu-max-height',
     '--gds-layout-header-min-height',
     '--gds-layout-pane-min-height',
+    '--gds-layout-logo-width',
+    '--gds-layout-container-width-xs',
+    '--gds-layout-container-width-sm',
+    '--gds-layout-container-width-md',
+    '--gds-layout-container-width-lg',
+    '--gds-layout-container-width-xl',
     '--gds-layout-side-rail-width-compact',
     '--gds-layout-wrap-basis',
     '--gds-layout-field-min-width',
@@ -472,6 +478,12 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-menu-max-height': GDS_DEFAULT_LAYOUT_AXIS.menuMaxHeight,
       '--gds-layout-header-min-height': GDS_DEFAULT_LAYOUT_AXIS.headerMinHeight,
       '--gds-layout-pane-min-height': GDS_DEFAULT_LAYOUT_AXIS.paneMinHeight,
+      '--gds-layout-logo-width': GDS_DEFAULT_LAYOUT_AXIS.logoWidth,
+      '--gds-layout-container-width-xs': '540px',
+      '--gds-layout-container-width-sm': '720px',
+      '--gds-layout-container-width-md': '960px',
+      '--gds-layout-container-width-lg': '1140px',
+      '--gds-layout-container-width-xl': '1320px',
       '--gds-layout-side-rail-width-compact': GDS_DEFAULT_LAYOUT_AXIS.sideRailWidthCompact,
       '--gds-layout-wrap-basis': GDS_DEFAULT_LAYOUT_AXIS.wrapBasis,
       '--gds-layout-field-min-width': GDS_DEFAULT_LAYOUT_AXIS.fieldMinWidth,
@@ -479,6 +491,14 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-grid-columns': '12',
       '--gds-layout-content-width': 'initial',
     });
+  });
+
+  it('names the logo width and each container width, one of which a theme can change alone', () => {
+    const tokens = resolveGdsLayoutTokens({ logoWidth: '8rem', containerWidths: { md: '1000px' } });
+    expect(tokens['--gds-layout-logo-width']).toBe('8rem');
+    expect(tokens['--gds-layout-container-width-md']).toBe('1000px');
+    expect(tokens['--gds-layout-container-width-lg']).toBe('1140px');
+    expect(() => resolveGdsLayoutTokens({ containerWidths: { md: ' ' } }, 'x')).toThrow(/container width "md" is empty/);
   });
 
   it('names the least sizes of panes, rows, fields and compact board columns, and takes a theme value', () => {
@@ -547,6 +567,8 @@ describe('layout axis (issue 698)', () => {
       '--gds-icon-size-lg': '1.35rem',
       '--gds-icon-size-action': '1.25rem',
       '--gds-icon-size-xl': '1.5rem',
+      '--gds-icon-size-2xl': '1.75rem',
+      '--gds-icon-size-3xl': '3.5rem',
     });
   });
 

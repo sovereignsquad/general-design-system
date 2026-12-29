@@ -11,6 +11,8 @@ All notable policy changes to the General Design System are recorded here.
 - `--gds-layout-wrap-basis` (12rem): width below which text beside other content takes its own row. `GdsSwipeActions` reads it.
 - `--gds-layout-side-rail-width-compact` (12.5rem, at most 30% of the viewport width): side rail between the phone and desktop layouts. The shells are unchanged.
 - `--gds-opacity-inactive` (0.4): a dragged item or a control with nothing to do. `GdsSortableList` and `KanbanBoard` read it; a theme sets it with the reaction axis's `inactiveOpacity`.
+- `GdsIcon` gains `size="2xl"` (1.75rem) and `size="3xl"` (3.5rem), as `--gds-icon-size-2xl` and `-3xl`, also for the `size` of `GdsLogoLockup` and `GdsLogoFallback`. `--gds-layout-logo-width` (10rem) is the width of a wide logo.
+- `Container` sizes `xs` to `xl` read `--gds-layout-container-width-<size>`, with the same widths as before. A theme sets them with `containerWidths`.
 - A `GdsIcon` in a row keeps its size and no longer shrinks beside long text. One sized as a percentage still follows its container.
 - `--gds-layout-field-min-width` (9rem): least width of a field in a row of fields.
 - `KanbanBoard columnWidth="compact"` reads `--gds-layout-board-column-width-compact` (14rem). The default column width is unchanged.

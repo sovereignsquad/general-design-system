@@ -21,6 +21,9 @@ describe('GdsIcon sizes', () => {
     const xl = svg('xl');
     expect(xl.getAttribute('data-gds-icon-size')).toBe('xl');
     expect(xl.getAttribute('width')).toBe('1.5rem');
+    expect(svg('2xl').getAttribute('width')).toBe('1.75rem');
+    expect(svg('3xl').getAttribute('data-gds-icon-size')).toBe('3xl');
+    expect(svg('3xl').getAttribute('width')).toBe('3.5rem');
     const action = svg('action');
     expect(action.getAttribute('data-gds-icon-size')).toBe('action');
     expect(action.getAttribute('width')).toBe('1.25rem');

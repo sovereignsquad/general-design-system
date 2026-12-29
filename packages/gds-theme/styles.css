@@ -307,6 +307,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-icon-size-lg: 1.35rem;
   --gds-icon-size-action: 1.25rem;
   --gds-icon-size-xl: 1.5rem;
+  --gds-icon-size-2xl: 1.75rem;
+  --gds-icon-size-3xl: 3.5rem;
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
   --gds-layout-footer-height: 68px;
@@ -328,6 +330,12 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-menu-max-height: min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4));
   --gds-layout-header-min-height: 3.25rem;
   --gds-layout-pane-min-height: min(15rem, var(--gds-viewport-height, 100vh));
+  --gds-layout-logo-width: min(10rem, 100%);
+  --gds-layout-container-width-xs: 540px;
+  --gds-layout-container-width-sm: 720px;
+  --gds-layout-container-width-md: 960px;
+  --gds-layout-container-width-lg: 1140px;
+  --gds-layout-container-width-xl: 1320px;
   --gds-layout-side-rail-width-compact: min(12.5rem, 30vw);
   --gds-layout-wrap-basis: min(12rem, 100%);
   --gds-layout-field-min-width: min(9rem, 100%);
@@ -3383,6 +3391,15 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   flex-shrink: 0;
 }
 
+/* `Container` sizes read the theme's widths. */
+.mantine-Container-root {
+  --container-size-xs: var(--gds-layout-container-width-xs);
+  --container-size-sm: var(--gds-layout-container-width-sm);
+  --container-size-md: var(--gds-layout-container-width-md);
+  --container-size-lg: var(--gds-layout-container-width-lg);
+  --container-size-xl: var(--gds-layout-container-width-xl);
+}
+
 /* An icon beside text keeps its size. One sized as a percentage follows its container. */
 :where(svg[data-gds-icon]:not([width$='%'])) {
   flex-shrink: 0;
@@ -3394,6 +3411,8 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 :where(svg[data-gds-icon-size='md']) { width: var(--gds-icon-size-md, 1.125rem); height: var(--gds-icon-size-md, 1.125rem); }
 :where(svg[data-gds-icon-size='lg']) { width: var(--gds-icon-size-lg, 1.35rem); height: var(--gds-icon-size-lg, 1.35rem); }
 :where(svg[data-gds-icon-size='action']) { width: var(--gds-icon-size-action, 1.25rem); height: var(--gds-icon-size-action, 1.25rem); }
+:where(svg[data-gds-icon-size='2xl']) { width: var(--gds-icon-size-2xl, 1.75rem); height: var(--gds-icon-size-2xl, 1.75rem); }
+:where(svg[data-gds-icon-size='3xl']) { width: var(--gds-icon-size-3xl, 3.5rem); height: var(--gds-icon-size-3xl, 3.5rem); }
 :where(svg[data-gds-icon-size='xl']) { width: var(--gds-icon-size-xl, 1.5rem); height: var(--gds-icon-size-xl, 1.5rem); }
 
 /* Unread mark of a context switcher entry. */

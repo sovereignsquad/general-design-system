@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Button, Code, Group, Stack, Text, TextInput } from '@mantine/core';
-import { GDS_CONTROL_SIZES, GDS_SPACE_STEPS, resolveGdsAxisTokens } from '@sovereignsquad/gds-theme';
+import { GDS_CONTAINER_SIZES, GDS_CONTROL_SIZES, GDS_SPACE_STEPS, resolveGdsAxisTokens } from '@sovereignsquad/gds-theme';
 import { useGdsOrientation } from './useGdsOrientation.client';
 import { useGdsPointer } from './useGdsPointer.client';
 import { useGdsViewportHeight } from './useGdsViewportHeight.client';
@@ -76,6 +76,21 @@ export function GdsLayoutSizesReference() {
               )))}
             </Box>
           </Stack>
+        </Stack>
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-container-width-reference="">
+        <Text fw={700}>Widths — containers and a logo</Text>
+        <Text size="sm">Container sizes read these names. The logo width is for a wide logo in a header or footer.</Text>
+        <Stack gap="stack-gap-xtight">
+          {GDS_CONTAINER_SIZES.map((size) => `--gds-layout-container-width-${size}`).map((name) => (
+            <Stack key={name} gap="text-gap-xtight">
+              <TokenName name={name} />
+              <Box h="var(--gds-space-2xs)" maw="100%" w={`var(${name})`} style={{ background: 'var(--gds-border-card, var(--mantine-color-default-border))' }} />
+            </Stack>
+          ))}
+          <TokenName name="--gds-layout-logo-width" />
+          <Box h="var(--gds-space-2xs)" w="var(--gds-layout-logo-width)" style={{ background: 'var(--gds-border-card, var(--mantine-color-default-border))' }} />
         </Stack>
       </Stack>
 
