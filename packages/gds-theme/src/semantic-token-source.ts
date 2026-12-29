@@ -706,6 +706,15 @@ export function emitBadgeToneCssVariables(base: Record<string, string>): Record<
     }
   }
 
+  // PRIMARY is not a state colour either; only its tint is derived here, from the brand fill.
+  for (const [suffix, surface] of [['', card], ['-dark', cardDark]] as const) {
+    const primary = base[`--gds-brand-primary${suffix}`] ?? base['--gds-brand-primary'];
+    if (!primary) continue;
+    const tint = mixCssColors(primary, surface, 0.16, surface);
+    vars[`--gds-badge-soft-primary${suffix}`] = tint;
+    vars[`--gds-badge-soft-primary-fg${suffix}`] = readableForeground(tint, 4.5, surface);
+  }
+
   // NEUTRAL is not a state colour; it is the card surface itself with a governed border.
   for (const [suffix, surface] of [['', card], ['-dark', cardDark]] as const) {
     vars[`--gds-badge-soft-neutral${suffix}`] = surface;

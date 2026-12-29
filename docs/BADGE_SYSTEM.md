@@ -114,13 +114,39 @@ below 3:1 on any dark page, card or surface of its preset, or its glyph below 4.
   a CSS mask cutout, never a ring painted in the page background color (which
   breaks over the gradient/hero surfaces vibe themes use).
 
+## Count on a control
+
+`anchorFit` says what the anchor is.
+
+| `anchorFit` | Anchor | Size | Who names the count |
+|---|---|---|---|
+| `scaled` (default) | a decorative glyph | drawn in an `anchorSize` box, the pill scaled to it | the badge: one image named "{count} {label}", with a live region |
+| `full` | a button, icon button or tab icon | its own | the control: the badge adds no image role and no live region |
+
+```tsx
+<GdsCountBadge
+  anchorFit="full"
+  value={unread}
+  anchor={<GdsActionIcon variant="subtle" aria-label={`Inbox, ${unread} unread`}><GdsIcon icon="Inbox" /></GdsActionIcon>}
+/>
+```
+
+The pill hangs off the top end corner, mirrored right to left, and takes no pointer events. Leave room above and beside the control in a container that clips. A change of count is read when the control is next focused; announce an urgent one with the notification runtime. `label` is optional here and is not announced.
+
+## Tones
+
+`GdsButton`, `GdsActionIcon` and `SemanticButton` take `tone`: `primary`, `success`, `warning`, `danger` or `neutral`. `GdsBadge` takes the same and `info`. `primary` keeps the theme's button paint. The other tones keep their colour under every preset. The label or accessible name carries the meaning; colour only repeats it.
+
+`GdsBadge emphasis="soft"` draws a tinted label from the `--gds-badge-soft-*` pairs. The primary pair, `--gds-badge-soft-primary` and `--gds-badge-soft-primary-fg`, is used for the fill and label of a primary soft badge and follows the theme's brand colour.
+
 ## Status surfaces paint a badge token pair (#952)
 
 Every GDS status pill paints one of the contrast-checked pairs: a background role and its `-fg` foreground, derived together per preset and scheme. None uses a Mantine `light` tint or a bare colour on text.
 
 | Surface | Pair |
 |---|---|
-| `GdsBadge` (tone) | `--gds-badge-solid-<tone>` / `-fg` |
+| `GdsBadge` (tone) | `--gds-badge-solid-<tone>` / `-fg`; `emphasis="soft"`: `--gds-badge-soft-<tone>` / `-fg` (`primary`: a tint of `--gds-brand-primary`, `--gds-badge-soft-primary`) |
+| `GdsButton`, `GdsActionIcon` filled and light | the solid and soft pairs of the tone |
 | `StatusBadge`, `LabelTag` | `--gds-badge-soft-<status>` / `-fg` |
 | `GdsRemovableTag` | `--gds-badge-soft-<tone>` / `-fg` |
 | `MetricCard` trend | `--gds-badge-soft-{success,danger,neutral}` / `-fg` for `positive`, `negative`, `neutral` |

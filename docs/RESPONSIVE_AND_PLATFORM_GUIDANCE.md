@@ -25,6 +25,18 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 
 > **Single source of truth:** the alias→width map above is exported as **`gdsBreakpointByAlias`** from `@sovereignsquad/gds-core` (the one map `KanbanBoard`/`useGdsKanbanOrientation` and `DiscoveryShell` resolve against). Consumers building custom responsive chrome should import it rather than hard-coding pixel breakpoints. In a client component, `useGdsBreakpoint(alias)` answers whether the viewport reaches `theme.breakpoints[alias]`, so it follows a theme that moves a breakpoint.
 
+### Height classes
+
+| Height class | Viewport height | Typical case |
+|---|---|---|
+| `short` | at most 31.25em (~500px) | a phone held sideways, a window squeezed by the keyboard |
+| `regular` | between | most screens |
+| `tall` | at least 50em (~800px) | tablets and desktop windows |
+
+`useGdsViewportHeight()` returns the class in a client component; the server render and the first client render return `regular`. The two boundaries are exported as `gdsHeightBreakpointByAlias`. CSS media queries cannot read custom properties, so a stylesheet writes the value: `@media (max-height: 31.25em)`.
+
+Do not add device widths (390, 500, 800, 1024px). Use the width classes above: `xs` or `md`, `lg`.
+
 ## Per-screen-size best practices
 
 ### `compact` (phones, portrait / small windows)

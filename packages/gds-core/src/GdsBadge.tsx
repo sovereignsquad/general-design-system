@@ -10,6 +10,7 @@ import type { GdsIconKey } from './icons';
 import { GdsBadgeShapes } from './badge-shapes';
 import type { GdsBadgeShapeName } from './badge-shapes';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
+import type { GdsTone } from './GdsTone.shared';
 import { gdsResolvedAccentTokens, type GdsBadgeAccentShade, type GdsBadgeAccentName } from './GdsBadge.shared';
 
 /**
@@ -25,8 +26,11 @@ import { gdsResolvedAccentTokens, type GdsBadgeAccentShade, type GdsBadgeAccentN
  * color alone (forced-colors flattens every badge to one pair).
  */
 
-/** Semantic tone: maps to the `--gds-state-*` role tokens. */
-export type GdsBadgeTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+/** Semantic tone: the control tones plus `info`. */
+export type GdsBadgeTone = GdsTone | 'info';
+
+/** `solid` is a filled label; `soft` a tinted one. */
+export type GdsBadgeEmphasis = 'solid' | 'soft';
 
 interface BadgeColors {
   bg: string;
@@ -47,6 +51,7 @@ interface BadgeColors {
  * assumed. Same fix as `--gds-text-on-support`.
  */
 const toneColors: Record<GdsBadgeTone, BadgeColors> = {
+  primary: { bg: 'var(--gds-brand-primary)', fg: 'var(--gds-brand-primary-fg)' },
   success: { bg: 'var(--gds-badge-solid-success)', fg: 'var(--gds-badge-solid-success-fg)' },
   warning: { bg: 'var(--gds-badge-solid-warning)', fg: 'var(--gds-badge-solid-warning-fg)' },
   danger: { bg: 'var(--gds-badge-solid-danger)', fg: 'var(--gds-badge-solid-danger-fg)' },
@@ -54,6 +59,24 @@ const toneColors: Record<GdsBadgeTone, BadgeColors> = {
   neutral: {
     bg: 'var(--gds-bg-card, var(--mantine-color-gray-1))',
     fg: 'var(--gds-text-primary, var(--mantine-color-dark-7))',
+    border: '1px solid var(--gds-border-card, var(--mantine-color-gray-4))',
+  },
+};
+
+const softPair = (tone: 'success' | 'warning' | 'danger' | 'info'): BadgeColors => ({
+  bg: `var(--gds-badge-soft-${tone})`,
+  fg: `var(--gds-badge-soft-${tone}-fg)`,
+});
+
+const softToneColors: Record<GdsBadgeTone, BadgeColors> = {
+  primary: { bg: 'var(--gds-badge-soft-primary)', fg: 'var(--gds-badge-soft-primary-fg)' },
+  success: softPair('success'),
+  warning: softPair('warning'),
+  danger: softPair('danger'),
+  info: softPair('info'),
+  neutral: {
+    bg: 'var(--gds-badge-soft-neutral)',
+    fg: 'var(--gds-badge-soft-neutral-fg)',
     border: '1px solid var(--gds-border-card, var(--mantine-color-gray-4))',
   },
 };
@@ -140,8 +163,13 @@ function GdsBadgeEmojiCoin({ emoji }: { emoji: string }) {
  * combination fails to typecheck instead of shipping an ambiguous badge.
  */
 export type GdsBadgeProps =
-  | (GdsBadgeBaseProps & { tone?: GdsBadgeTone; accent?: never })
-  | (GdsBadgeBaseProps & { accent: GdsBadgeAccentName; tone?: never });
+  | (GdsBadgeBaseProps & {
+      tone?: GdsBadgeTone;
+      /** How strong the tone reads; defaults to `solid`. */
+      emphasis?: GdsBadgeEmphasis;
+      accent?: never;
+    })
+  | (GdsBadgeBaseProps & { accent: GdsBadgeAccentName; tone?: never; emphasis?: never });
 
 /**
  * Static status/meaning label. `tone` renders theme-aware semantic color from
@@ -156,8 +184,9 @@ export type GdsBadgeProps =
  * ```
  */
 export function GdsBadge(props: GdsBadgeProps) {
-  const { label, icon, shape, tone, accent, emoji, iconStyle, style, wrap, ...rest } = props as GdsBadgeBaseProps & {
+  const { label, icon, shape, tone, emphasis, accent, emoji, iconStyle, style, wrap, ...rest } = props as GdsBadgeBaseProps & {
     tone?: GdsBadgeTone;
+    emphasis?: GdsBadgeEmphasis;
     accent?: GdsBadgeAccentName;
   };
   // Hooks must run before the `label` early return below, so this stays
@@ -170,7 +199,7 @@ export function GdsBadge(props: GdsBadgeProps) {
 
   const colors: BadgeColors = accent
     ? { bg: accentToken(accent), fg: `var(--gds-accent-${accent}-base-on, var(--gds-accent-${accent}-on, var(--mantine-color-white)))` }
-    : toneColors[tone ?? 'neutral'];
+    : (emphasis === 'soft' ? softToneColors : toneColors)[tone ?? 'neutral'];
 
   // The failsafe (issue 525): a badge with no `emoji` keeps its Tabler
   // icon even when the ambient/overridden mode is `'emoji'` — this is the

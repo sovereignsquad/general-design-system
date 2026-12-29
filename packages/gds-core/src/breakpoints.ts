@@ -24,3 +24,16 @@ export const gdsBreakpointByAlias: Record<GdsBreakpointAlias, string> = {
   xl: '88em',
   xxl: '100em',
 };
+
+/** GDS viewport height classes with a boundary; the range between them is `regular`. */
+export type GdsHeightBreakpointAlias = 'short' | 'tall';
+
+/**
+ * Height boundaries in em: `short` is a viewport at most this high (about 500px, a phone held
+ * sideways), `tall` one at least this high (about 800px). CSS media queries cannot read custom
+ * properties, so a stylesheet writes these values itself. `useGdsViewportHeight` reads this map.
+ */
+export const gdsHeightBreakpointByAlias: Record<GdsHeightBreakpointAlias, string> = {
+  short: '31.25em',
+  tall: '50em',
+};

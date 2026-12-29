@@ -30,6 +30,7 @@ export type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
 export * from './GdsAccentContrastMatrix';
 export * from './GdsPinSystemReference';
 export * from './GdsCountBadge';
+export * from './GdsButton';
 export * from './GdsMapPinBadge';
 export { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_SELECTED_SCALE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_EMOJI_SCALE } from './GdsMapPinBadge.shared';
 export * from './category-registry';
@@ -44,6 +45,7 @@ export * from './GdsChoiceControls';
 export * from './GdsUnsavedChanges.client';
 export * from './GdsSwipeActions.client';
 export * from './useGdsBreakpoint.client';
+export * from './useGdsViewportHeight.client';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';

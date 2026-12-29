@@ -178,6 +178,8 @@ import {
   GdsBadge,
   GdsBadgeStack,
   GdsBadgeStackLayer,
+  GdsActionIcon,
+  GdsButton,
   GdsCountBadge,
   GdsRemovableTag,
   GdsIconBadge,
@@ -1306,11 +1308,18 @@ function BadgeCardCompositionDemo() {
 
 function BadgeButtonAnchorDemo() {
   return (
-    <SectionPanel title="Badges beside buttons" description="A count badge anchors to an icon button's corner via the same GdsBadgeStack corner model used to anchor an icon — the button stays the accessible hit target and name, the pill is decorative, and count changes announce through the badge's own live region. A plain badge can also sit beside a labeled button as a status echo.">
+    <SectionPanel title="Badges beside buttons" description="A count badge sits on the corner of a button or an icon button. The control keeps its own size and states the count in its accessible name. A plain badge can also sit beside a labeled button as a status echo.">
       <GdsInline gap="xl">
-        <ActionIcon variant="subtle" size="xl" aria-label="Notifications">
-          <GdsCountBadge value={4} label="unread notifications" anchor={<GdsIcon icon="Notifications" size="lg" />} anchorSize="1.75rem" />
-        </ActionIcon>
+        <GdsCountBadge
+          anchorFit="full"
+          value={126}
+          anchor={
+            <GdsActionIcon tone="neutral" variant="subtle" size="xl" aria-label="Notifications, 99+ unread">
+              <GdsIcon icon="Notifications" size="lg" />
+            </GdsActionIcon>
+          }
+        />
+        <GdsCountBadge anchorFit="full" value={4} anchor={<GdsButton variant="outline" aria-label="Inbox, 4 unread">Inbox</GdsButton>} />
         <ActionIcon variant="subtle" size="xl" aria-label="Save this listing">
           <GdsCountBadge dot label="new activity on this listing" tone="info" anchor={<GdsIcon icon="Star" size="lg" />} anchorSize="1.75rem" />
         </ActionIcon>
@@ -2628,6 +2637,20 @@ function BadgeVocabularyDemo() {
           <GdsCountBadge value={126} cap={99} label="unread messages" tone="info" />
           <GdsCountBadge dot label="new activity" tone="danger" anchor={<GdsIcon icon="Notifications" size="lg" />} />
           <GdsCountBadge value={3} label="drafts" tone="neutral" anchor={<GdsIcon icon="Inbox" size="lg" />} />
+        </GdsInline>
+      </BadgeSection>
+
+      <BadgeSection
+        title="Soft badges"
+        description="Each tone as a tinted label. Use it for a state that should not compete with the buttons on the page."
+      >
+        <GdsInline gap="xs">
+          <GdsBadge tone="primary" emphasis="soft" label="Featured" />
+          <GdsBadge tone="success" emphasis="soft" label="Published" />
+          <GdsBadge tone="warning" emphasis="soft" label="Expiring" />
+          <GdsBadge tone="danger" emphasis="soft" label="Failed" />
+          <GdsBadge tone="info" emphasis="soft" label="Scheduled" />
+          <GdsBadge tone="neutral" emphasis="soft" label="Draft" />
         </GdsInline>
       </BadgeSection>
 

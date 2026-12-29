@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 540,
+  "tokenUniverse": 542,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2700,
+  "cellsEvaluated": 2710,
   "obligationsSatisfied": {
-    "listed": 537,
-    "demoed": 407,
-    "explained": 261,
-    "variationsShown": 530,
-    "useCase": 156
+    "listed": 539,
+    "demoed": 409,
+    "explained": 262,
+    "variationsShown": 532,
+    "useCase": 158
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,7 +17,7 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 150,
+  "tokensSatisfyingAll": 152,
   "tokensWithGaps": 390,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
@@ -4630,6 +4630,23 @@
       ]
     },
     {
+      "token": "--gds-brand-primary",
+      "role": "brand-primary",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "explained",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-message-self-fg",
       "role": "message-self-fg",
       "declaredIn": [
@@ -5891,22 +5908,6 @@
       "role": "badge-solid-neutral",
       "declaredIn": [
         "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-brand-primary",
-      "role": "brand-primary",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -8026,6 +8027,32 @@
     {
       "token": "--gds-badge-solid-danger",
       "role": "badge-solid-danger",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-badge-soft-primary",
+      "role": "badge-soft-primary",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-badge-soft-primary-fg",
+      "role": "badge-soft-primary-fg",
       "declaredIn": [
         "styles.css"
       ],

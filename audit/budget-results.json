@@ -52,7 +52,7 @@
     },
     {
       "key": "publishedGraphOverlap",
-      "measured": 477,
+      "measured": 479,
       "value": 452,
       "direction": "min",
       "unit": "count",

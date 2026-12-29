@@ -1,8 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Anchor, Box, Stack, Text } from '@mantine/core';
+import { Anchor, Box, Stack, Text, VisuallyHidden } from '@mantine/core';
 import { gdsZIndexToken , useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { formatGdsCount } from './GdsCountAnchor';
 import { GdsCountBadge } from './GdsCountBadge';
 import type { PublicNavItem } from './PublicNav';
 import { BOTTOM_TAB_HEIGHT, BOTTOM_TAB_MAX_ITEMS } from './BottomTabBar.shared';
@@ -119,35 +120,29 @@ export function BottomTabBar({
           );
         }
 
-        // After the label in the DOM, so the tab reads as its name and then the count.
-        const badge =
-          item.count === undefined ? null : (
-            <Box
-              data-gds-tab-count=""
-              style={{
-                position: 'absolute',
-                top: 'calc(-1 * var(--gds-space-xs))',
-                insetInlineStart: '50%',
-                marginInlineStart: 'var(--gds-space-xs)',
-                // Without it the box shrinks to the space left of the tab and clips the number.
-                width: 'max-content',
-              }}
-            >
-              <GdsCountBadge
-                value={item.count}
-                cap={item.countCap}
-                label={item.countLabel ?? t('gds.bottomTabBar.countLabel', "new")}
-                size="sm"
-                live={false}
-              />
-            </Box>
+        // The pill sits on the icon; its text follows the label, so the tab reads as name then count.
+        const count = item.count === undefined ? undefined : formatGdsCount(item.count, item.countCap);
+        const countLabel = item.countLabel ?? t('gds.bottomTabBar.countLabel', "new");
+        const anchored = (target: ReactNode) =>
+          item.count === undefined ? (
+            target
+          ) : (
+            <GdsCountBadge anchorFit="full" anchor={target} value={item.count} cap={item.countCap} size="sm" />
           );
+        const icon = item.icon ? anchored(item.icon) : null;
+        const label = (
+          <Text span fz={emphasized ? 10 : 11} fw={emphasized || active ? 700 : 500} style={{ lineHeight: 1 }}>
+            {item.label}
+          </Text>
+        );
+        const countText = count && count.count > 0 ? (
+          <VisuallyHidden data-gds-tab-count="">{`${count.display} ${countLabel}`}</VisuallyHidden>
+        ) : null;
 
         const content = emphasized ? (
           <Box
             aria-hidden={false}
             style={{
-              position: 'relative',
               marginTop: -18,
               width: 56,
               height: 56,
@@ -161,19 +156,15 @@ export function BottomTabBar({
               boxShadow: '0 6px 16px rgba(11, 34, 62, 0.25)',
             }}
           >
-            {item.icon}
-            <Text span fz={10} fw={700} style={{ lineHeight: 1 }}>
-              {item.label}
-            </Text>
-            {badge}
+            {icon}
+            {item.icon ? label : anchored(label)}
+            {countText}
           </Box>
         ) : (
-          <Stack gap="text-gap-xtight" align="center" justify="center" style={{ position: 'relative' }}>
-            {item.icon}
-            <Text span fz={11} fw={active ? 700 : 500} style={{ lineHeight: 1 }}>
-              {item.label}
-            </Text>
-            {badge}
+          <Stack gap="text-gap-xtight" align="center" justify="center">
+            {icon}
+            {item.icon ? label : anchored(label)}
+            {countText}
           </Stack>
         );
         const shared = {

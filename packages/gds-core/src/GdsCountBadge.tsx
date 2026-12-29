@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Badge, VisuallyHidden } from '@mantine/core';
 import type { BadgeProps } from '@mantine/core';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
+import { formatGdsCount, GdsCountAnchor } from './GdsCountAnchor';
 
 /**
  * Numeric/dot badge, optionally anchored to a parent's corner via `GdsBadgeStack`.
@@ -15,21 +16,9 @@ import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 export type GdsCountBadgeTone = 'danger' | 'info' | 'neutral';
 
 interface GdsCountBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'variant'> {
-  /**
-   * What is being counted, for assistive tech — e.g. `"notifications"`,
-   * `"unread messages"`. Announced after the number: "99+ notifications".
-   * Required: a bare number announces nothing useful.
-   */
-  label: string;
   /** Semantic tone; defaults to `danger` (the attention-count convention). */
   tone?: GdsCountBadgeTone;
-  /**
-   * Element to anchor to. When given, renders the anchor with the badge
-   * layered on its top-end corner (Font Awesome corner model via
-   * `GdsBadgeStack`); the stack box sizes to `anchorSize` (default `1.5em`).
-   */
-  anchor?: ReactNode;
-  /** Stack box size when `anchor` is given. */
+  /** Stack box size when `anchor` is given and `anchorFit` is `scaled`. */
   anchorSize?: number | string;
   /**
    * Announce changes through a `role="status"` region; defaults to `true`. Set `false` inside a
@@ -38,12 +27,42 @@ interface GdsCountBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' |
   live?: boolean;
 }
 
+/** How the pill and its anchor are sized, and with that who names the count. */
+type GdsCountBadgeAnchoring =
+  | {
+      /**
+       * `scaled` (default): the anchor is a small glyph drawn in a box of `anchorSize`, with the
+       * pill scaled to it, and the composed mark is one image named "{count} {label}".
+       */
+      anchorFit?: 'scaled';
+      /**
+       * Element to anchor to. The badge is layered on its top end corner.
+       */
+      anchor?: ReactNode;
+      /**
+       * What is being counted, for assistive tech, e.g. `"unread messages"`. Announced after the
+       * number: "99+ unread messages".
+       */
+      label: string;
+    }
+  | {
+      /**
+       * `full`: the anchor (a button, icon button or tab icon) keeps its own size and role, and the
+       * pill sits at its normal size on the top end corner. The badge adds no image role and no
+       * live region, so state the count in the control's accessible name.
+       */
+      anchorFit: 'full';
+      anchor: ReactNode;
+      /** Not announced with `anchorFit="full"`. */
+      label?: string;
+    };
+
 /**
  * Props for {@link GdsCountBadge}: `value` (numeric) and `dot` (presence-only)
  * are mutually exclusive at the type level — a dot has no number to cap, so
  * `cap`/`showZero` don't typecheck with it.
  */
-export type GdsCountBadgeProps =
+export type GdsCountBadgeProps = GdsCountBadgeAnchoring & (
   | (GdsCountBadgeBaseProps & {
       /** The count; clamped to a non-negative integer. */
       value: number;
@@ -59,7 +78,8 @@ export type GdsCountBadgeProps =
       value?: never;
       cap?: never;
       showZero?: never;
-    });
+    })
+);
 
 // --gds-badge-solid-* pairs are derived per preset/scheme against the fill they land on.
 const toneColor: Record<GdsCountBadgeTone, { bg: string; fg: string }> = {
@@ -76,11 +96,15 @@ const toneColor: Record<GdsCountBadgeTone, { bg: string; fg: string }> = {
  * ```tsx
  * <GdsCountBadge value={126} cap={99} label="notifications" />
  * <GdsCountBadge dot label="unread messages" anchor={<GdsIcon icon="Notifications" size="lg" />} />
+ * <GdsCountBadge anchorFit="full" value={3} anchor={<GdsActionIcon aria-label="Inbox, 3 unread">...</GdsActionIcon>} />
  * ```
  */
 export function GdsCountBadge(props: GdsCountBadgeProps) {
-  const { label, tone = 'danger', anchor, anchorSize = '1.5em', live = true, value, cap, showZero, dot, style, ...rest } =
+  const { label, tone = 'danger', anchor, anchorFit = 'scaled', anchorSize = '1.5em', live = true, value, cap, showZero, dot, style, ...rest } =
     props as GdsCountBadgeBaseProps & {
+      label?: string;
+      anchor?: ReactNode;
+      anchorFit?: 'scaled' | 'full';
       value?: number;
       cap?: number;
       showZero?: boolean;
@@ -88,11 +112,9 @@ export function GdsCountBadge(props: GdsCountBadgeProps) {
     };
 
   const colors = toneColor[tone];
-  const normalizedValue = dot ? undefined : Number.isFinite(value) ? Math.max(0, Math.floor(value as number)) : 0;
-  const normalizedCap = Math.max(1, Math.floor(cap ?? 99));
-  const display = dot ? '' : (normalizedValue as number) > normalizedCap ? `${normalizedCap}+` : String(normalizedValue);
-  const visible = dot || showZero || (normalizedValue as number) > 0;
-  const announcement = dot ? label : `${display} ${label}`;
+  const { count, display } = dot ? { count: 0, display: '' } : formatGdsCount(value, cap);
+  const visible = dot || showZero || count > 0;
+  const announcement = dot ? (label ?? '') : `${display} ${label}`;
 
   const pill = visible ? (
     <Badge
@@ -109,6 +131,14 @@ export function GdsCountBadge(props: GdsCountBadgeProps) {
       {dot ? '​' : display}
     </Badge>
   ) : null;
+
+  if (anchor && anchorFit === 'full') {
+    return (
+      <GdsCountAnchor pill={pill} dot={dot}>
+        {anchor}
+      </GdsCountAnchor>
+    );
+  }
 
   // Live region always mounts; its text, not the decorative pill, is what AT hears.
   const liveRegion = (

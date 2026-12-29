@@ -143,7 +143,6 @@ try {
   for (const preset of presets) {
     for (const scheme of ['light', 'dark']) {
       if (!(await open(client, preset, scheme))) continue;
-      await evaluate(client, `document.querySelector('[data-gds-button-variant-reference]').scrollIntoView({ block: 'center' })`);
       await wait(250);
       const ids = await evaluate(client, `[...document.querySelectorAll('[data-gds-button-variant-probe]')].map((el) => el.getAttribute('data-gds-button-variant-probe'))`);
       const results = {};
@@ -152,6 +151,9 @@ try {
         // the layout moved is repeated, so a late layout shift cannot put the clip on the page.
         let probe = null;
         let shot = null;
+        // The reference is taller than the viewport, so each probe is scrolled into view.
+        await evaluate(client, `document.querySelector('[data-gds-button-variant-probe="${id}"]').scrollIntoView({ block: 'center' })`);
+        await wait(50);
         for (let attempt = 1; attempt <= 3 && !shot; attempt += 1) {
           probe = await evaluate(client, measureProbe(id));
           const captured = await client.send('Page.captureScreenshot', { format: 'png', clip: { x: probe.x, y: probe.y, width: probe.w, height: probe.h, scale: 1 } });
