@@ -70,7 +70,7 @@ export interface GdsMessageThreadProps {
   ariaLabel: string;
   /**
    * Makes the thread its own scroll area of this block size. It then follows the newest message
-   * only while the reader is at the end, keeps the reader's place through re-renders and older
+   * only while the reader is at the end or when the reader sends it, keeps the reader's place through re-renders and older
    * messages, and offers a button back to the latest one, in its own row below the messages.
    */
   height?: number | string;
@@ -254,7 +254,14 @@ export const GdsMessageThread = forwardRef<GdsMessageThreadHandle, GdsMessageThr
   const zoomed = useGdsPinchZoomed(swipeActions);
   const youLabel = t('gds.messageThread.you', 'You');
   const scrolls = height !== undefined;
-  const { viewportRef, contentRef, atEnd, remember, toEnd, unpin, show } = useReadingPosition(scrolls, restoreKey);
+  const { viewportRef, contentRef, atEnd, remember, follow, toEnd, unpin, show } = useReadingPosition(scrolls, restoreKey);
+  const lastId = useRef<string>(undefined);
+  useLayoutEffect(() => {
+    const seen = messages.findIndex((message) => message.id === lastId.current);
+    lastId.current = messages.at(-1)?.id;
+    // The reader's own new message ends the reading of older ones.
+    if (scrolls && seen >= 0 && messages.slice(seen + 1).some((message) => !message.system && message.senderId === selfId)) follow();
+  });
   const logRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => ({
     scrollToMessage: (id) => {

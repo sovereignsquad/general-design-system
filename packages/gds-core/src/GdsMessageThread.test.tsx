@@ -170,6 +170,26 @@ describe('GdsMessageThread reading position (issue 1153)', () => {
     expect(screen.queryByRole('button', { name: 'Jump to latest' })).toBeNull();
   });
 
+  it('goes to the end for a message of the reader, and keeps the place for one of someone else', () => {
+    fakeLayout();
+    const own = (id: string): GdsThreadMessage => ({ ...many(0, 1)[0], id, senderId: 'me' });
+    const { rerender } = renderWithGds(thread(many(0, 6)));
+    scrollTo(100);
+    rerender(thread(many(0, 7)));
+    expect(viewport().scrollTop).toBe(100);
+    expect(screen.getByRole('button', { name: 'Jump to latest' })).toBeInTheDocument();
+    rerender(thread([...many(0, 7), own('sending')]));
+    expect(viewport().scrollTop).toBe(600);
+    expect(screen.queryByRole('button', { name: 'Jump to latest' })).toBeNull();
+
+    // The saved message takes the place of the one being sent; the reader has moved on.
+    scrollTo(100);
+    rerender(thread([...many(0, 7), own('sent')]));
+    expect(viewport().scrollTop).toBe(100);
+    rerender(thread([...many(7, 9).map((message) => ({ ...message, id: `older-${message.id}` })), ...many(0, 7), own('sent')]));
+    expect(screen.getByRole('button', { name: 'Jump to latest' })).toBeInTheDocument();
+  });
+
   it('shows a message on request, focuses it and stops following', () => {
     fakeLayout();
     const ref = createRef<GdsMessageThreadHandle>();

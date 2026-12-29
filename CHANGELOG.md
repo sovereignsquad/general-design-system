@@ -7,6 +7,7 @@ All notable policy changes to the General Design System are recorded here.
 ### Chat, list and task parts (#1289)
 
 - `GdsMessageThread` takes `formatTime` and `formatDay` for its times and day separators, and a `ref` with `scrollToMessage(id)`.
+- `GdsMessageThread` with `height` goes to the end when the reader sends a message while reading older ones. A message from someone else still keeps the place.
 - `GdsChatComposer inputProps` passes attributes, handlers and a `ref` to the text field. The field is now described by its character counter, and marked invalid when the text is too long.
 - `GdsPullToRefresh` gives its content `--gds-pull-to-refresh-offset`, the height of the header row and a failure message above it.
 - `GdsSortableList` takes `onDragStart`, `onDragCancel` and `onDragEnd`; `moveControls="menu"`, which opens Move up and Move down from the handle; and `rowProps` for the look of a row.
