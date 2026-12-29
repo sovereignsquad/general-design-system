@@ -134,7 +134,7 @@ function detect(): Pick<GdsKeyboardSnapshot, 'open' | 'field' | 'shortLandscape'
   if (!full || full.width !== width) {
     // Turning the phone with the keyboard up leaves no keyboard-free height for the new width, and
     // a browser that resizes the page reports none: the keyboard is taken to be still open.
-    full = { width, height: snapshot.open && field ? height + KEYBOARD_THRESHOLD_PX + 1 : whole };
+    full = { width, height: snapshot.open && field ? Math.max(whole, height + KEYBOARD_THRESHOLD_PX + 1) : whole };
   } else {
     full.height = field || held ? Math.max(full.height, whole) : whole;
   }
