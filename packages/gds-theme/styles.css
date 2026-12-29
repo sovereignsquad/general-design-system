@@ -3383,6 +3383,11 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 [data-gds-context-unread] {
   display: inline-block;
   flex-shrink: 0;
+/* An icon beside text keeps its size. One sized as a percentage follows its container. */
+:where(svg[data-gds-icon]:not([width$='%'])) {
+  flex-shrink: 0;
+}
+
   width: var(--gds-space-xs, 0.5rem);
   height: var(--gds-space-xs, 0.5rem);
   margin-inline-start: var(--gds-space-2xs, 0.25rem);

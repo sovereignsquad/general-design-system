@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { GdsCalendarIcon, GdsIcon, GdsIcons } from './icons';
@@ -24,6 +25,13 @@ describe('GdsIcon sizes', () => {
     expect(action.getAttribute('data-gds-icon-size')).toBe('action');
     expect(action.getAttribute('width')).toBe('1.25rem');
     expect(svg('md').getAttribute('width')).toBe('1.125rem');
+  });
+
+  it('keeps its size beside text, unless it is sized as a percentage', () => {
+    const rule = /:where\((svg\[data-gds-icon\][^{]*)\) \{\s*flex-shrink: 0;/.exec(readFileSync('packages/gds-theme/styles.css', 'utf8'))?.[1] ?? '';
+    expect(rule).not.toBe('');
+    for (const size of ['md', 20, '2rem'] as const) expect(svg(size).matches(rule), String(size)).toBe(true);
+    expect(svg('100%').matches(rule)).toBe(false);
   });
 
   it('marks no token for a number or a length', () => {
