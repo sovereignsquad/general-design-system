@@ -531,6 +531,7 @@ export const ar = {
   'gds.sortable.pickedUp': "تم التقاط {item}، الموضع {position} من {total}",
   'gds.sortable.over': "{item} في الموضع {position} من {total}",
   'gds.sortable.cancelled': "تم إلغاء النقل. عاد {item} إلى الموضع {position} من {total}",
+  'gds.sortable.notSaved': "لم يُحفظ النقل. عاد {item} إلى الموضع {position} من {total}",
   'gds.wizard.optionalStep': "خطوة اختيارية",
   'gds.wizard.skip': "تخطي",
   'gds.unsavedChanges.title': "تغييرات غير محفوظة",

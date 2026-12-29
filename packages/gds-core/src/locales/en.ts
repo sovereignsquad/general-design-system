@@ -531,6 +531,7 @@ export const en = {
   'gds.sortable.pickedUp': "Picked up {item}, position {position} of {total}",
   'gds.sortable.over': "{item} is at position {position} of {total}",
   'gds.sortable.cancelled': "Reordering cancelled. {item} is back at position {position} of {total}",
+  'gds.sortable.notSaved': "The move was not saved. {item} is back at position {position} of {total}",
   'gds.wizard.optionalStep': "Optional step",
   'gds.wizard.skip': "Skip",
   'gds.unsavedChanges.title': "Unsaved changes",

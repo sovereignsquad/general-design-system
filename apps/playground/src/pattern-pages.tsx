@@ -2924,6 +2924,22 @@ function SortableListDemo() {
     { id: 'wrap', label: 'Questions and wrap-up' },
   ]);
   const [lastMove, setLastMove] = useState('');
+  const [rooms, setRooms] = useState([
+    { id: 'hall', label: 'Main hall' },
+    { id: 'meeting', label: 'Small meeting room' },
+    { id: 'terrace', label: 'Garden terrace' },
+  ]);
+  const [failNext, setFailNext] = useState(false);
+
+  // Stands in for a request that saves the order.
+  const saveRooms = async (order: string[]) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    if (failNext) {
+      setFailNext(false);
+      throw new Error('offline');
+    }
+    setRooms((current) => order.map((id) => current.find((room) => room.id === id)!));
+  };
 
   return (
     <SectionPanel
@@ -2940,6 +2956,15 @@ function SortableListDemo() {
           }}
         />
         <MetadataText>Latest change: {lastMove || '—'}</MetadataText>
+        <BodyText>Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.</BodyText>
+        <GdsSortableList
+          label="Room list"
+          items={rooms}
+          moveControls="menu"
+          rowProps={{ p: 'card-padding-xtight', bg: 'var(--gds-bg-surface)' }}
+          onMove={({ order }) => saveRooms(order)}
+        />
+        <Checkbox label="Let the next save fail" checked={failNext} onChange={(event) => setFailNext(event.currentTarget.checked)} />
       </GdsStack>
     </SectionPanel>
   );

@@ -531,6 +531,7 @@ export const ru = {
   'gds.sortable.pickedUp': "Выбрано: {item}, позиция {position} из {total}",
   'gds.sortable.over': "{item} находится на позиции {position} из {total}",
   'gds.sortable.cancelled': "Перемещение отменено. {item}: снова позиция {position} из {total}",
+  'gds.sortable.notSaved': "Перемещение не сохранено. {item}: снова позиция {position} из {total}",
   'gds.wizard.optionalStep': "Необязательный шаг",
   'gds.wizard.skip': "Пропустить",
   'gds.unsavedChanges.title': "Несохранённые изменения",

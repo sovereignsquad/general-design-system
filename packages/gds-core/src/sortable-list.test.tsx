@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
-import { GdsSortableList, gdsSortableMove, type GdsSortableMove } from './GdsSortableList.client';
+import { GdsSortableList, gdsSortableMove, type GdsSortableListProps, type GdsSortableMove } from './GdsSortableList.client';
 import { hu } from './locales/hu';
 
 const tracks = [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Bravo' }, { id: 'c', label: 'Charlie' }];
 
-function setup({ disabled = false }: { disabled?: boolean } = {}) {
+function setup({ disabled = false, ...props }: Partial<GdsSortableListProps> = {}) {
   const onMove = vi.fn<(move: GdsSortableMove) => void>();
   function List() {
     const [items, setItems] = useState(tracks);
@@ -17,6 +17,7 @@ function setup({ disabled = false }: { disabled?: boolean } = {}) {
         label="Playlist"
         items={items}
         disabled={disabled}
+        {...props}
         onMove={(move) => {
           onMove(move);
           setItems((current) => move.order.map((id) => current.find((item) => item.id === id)!));
@@ -140,6 +141,21 @@ describe('GdsSortableList', () => {
     expect(row.style.backgroundColor).toBe('');
   });
 
+  it('gives a row its own background back after a drag', async () => {
+    layoutRows();
+    const user = userEvent.setup();
+    setup({ rowProps: { bg: 'rgb(1, 2, 3)' } });
+    const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
+    const row = handle.closest<HTMLElement>('[data-gds-sortable-item]')!;
+    handle.focus();
+    await user.keyboard(' ');
+    await tick();
+    expect(row.style.background).toBe('var(--gds-bg-card, var(--mantine-color-body))');
+    await user.keyboard('{Escape}');
+    await tick();
+    expect(row.style.background).toBe('rgb(1, 2, 3)');
+  });
+
   it('lets a row wrap its move buttons under a name that large text squeezes', () => {
     setup();
     const row = screen.getByRole('button', { name: 'Reorder Alpha' }).closest<HTMLElement>('[data-gds-sortable-item]')!;
@@ -154,5 +170,179 @@ describe('GdsSortableList', () => {
   it('names the controls from the locale pack', () => {
     renderWithGds(<GdsSortableList label="Lista" items={tracks} onMove={() => {}} />, { locale: 'hu', messages: hu });
     expect(screen.getByRole('button', { name: hu['gds.sortable.moveUp'].replace('{item}', 'Alpha') })).toBeTruthy();
+  });
+
+  it('opens the moves as a menu from the handle, and returns the focus to it', async () => {
+    const user = userEvent.setup();
+    const { onMove, order } = setup({ moveControls: 'menu' });
+    expect(screen.queryByRole('button', { name: 'Move Alpha down' })).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Reorder Alpha' }));
+    expect((await screen.findByRole('menuitem', { name: 'Move Alpha up' })).hasAttribute('disabled')).toBe(true);
+    await user.click(screen.getByRole('menuitem', { name: 'Move Alpha down' }));
+
+    expect(order()).toEqual(['b', 'a', 'c']);
+    expect(onMove).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Reorder Alpha' })));
+  });
+
+  it('still picks a row up from the keyboard when the handle opens a menu', async () => {
+    layoutRows();
+    const user = userEvent.setup();
+    const { order } = setup({ moveControls: 'menu' });
+    screen.getByRole('button', { name: 'Reorder Alpha' }).focus();
+    for (const key of [' ', '{ArrowDown}', ' ']) {
+      await user.keyboard(key);
+      await tick();
+    }
+    expect(screen.queryByRole('menuitem')).toBeNull();
+    expect(order()).toEqual(['b', 'a', 'c']);
+  });
+
+  it('reports picking up, dropping and cancelling', async () => {
+    layoutRows();
+    const user = userEvent.setup();
+    const events: string[] = [];
+    setup({
+      onDragStart: (id) => events.push(`start ${id}`),
+      onDragCancel: (id) => events.push(`cancel ${id}`),
+      onDragEnd: (id, move) => events.push(`end ${id} ${move?.to ?? 'same place'}`),
+    });
+    screen.getByRole('button', { name: 'Reorder Alpha' }).focus();
+    for (const key of [' ', '{ArrowDown}', '{Escape}', ' ', '{ArrowDown}', ' ', ' ', ' ']) {
+      await user.keyboard(key);
+      await tick();
+    }
+    expect(events).toEqual(['start a', 'cancel a', 'start a', 'end a 1', 'start a', 'end a same place']);
+  });
+
+  it('styles rows from props, by item and state', () => {
+    setup({ rowProps: (item, { index }) => ({ withBorder: false, 'data-place': index, style: { borderInlineStart: item.id === 'a' ? '3px solid red' : undefined } }) });
+    const [first, second] = within(screen.getByRole('list', { name: 'Playlist' })).getAllByRole('listitem');
+    expect(first!.hasAttribute('data-with-border')).toBe(false);
+    expect(first!.getAttribute('data-place')).toBe('0');
+    expect(first!.style.borderInlineStart).toContain('red');
+    expect(second!.style.borderInlineStart).toBe('');
+  });
+});
+
+describe('GdsSortableList saving', () => {
+  function save() {
+    const saves: { resolve: () => void; reject: (reason: Error) => void }[] = [];
+    const onMoveError = vi.fn();
+    function List() {
+      const [items, setItems] = useState(tracks);
+      return (
+        <GdsSortableList
+          label="Playlist"
+          items={items}
+          onMoveError={onMoveError}
+          onMove={async (move) => {
+            await new Promise<void>((resolve, reject) => { saves.push({ resolve, reject }); });
+            setItems((current) => move.order.map((id) => current.find((item) => item.id === id)!));
+          }}
+        />
+      );
+    }
+    renderWithGds(<List />);
+    const order = () => within(screen.getByRole('list', { name: 'Playlist' })).getAllByRole('listitem').map((row) => row.getAttribute('data-gds-sortable-item'));
+    return { saves, onMoveError, order };
+  }
+
+  it('announces a move only after it is saved', async () => {
+    const user = userEvent.setup();
+    const { saves, order } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    expect(order()).toEqual(['b', 'a', 'c']);
+    expect(announced()).not.toContain('moved');
+
+    await act(async () => saves[0]!.resolve());
+    expect(order()).toEqual(['b', 'a', 'c']);
+    expect(announced()).toContain('Alpha moved to position 2 of 3');
+  });
+
+  it('puts a row back, shows it and announces it when the save fails, and keeps the focus', async () => {
+    const user = userEvent.setup();
+    const { saves, order, onMoveError } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    const offline = new Error('offline');
+    await act(async () => saves[0]!.reject(offline));
+
+    expect(order()).toEqual(['a', 'b', 'c']);
+    expect(announced()).toContain('The move was not saved. Alpha is back at position 1 of 3');
+    expect(document.querySelector('[data-gds-sortable-item="a"] [data-gds-sortable-failure]')).not.toBeNull();
+    expect(onMoveError).toHaveBeenCalledWith(offline, expect.objectContaining({ id: 'a', to: 1 }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move Alpha down' }));
+
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    expect(document.querySelector('[data-gds-sortable-failure]')).toBeNull();
+  });
+
+  it('keeps a later move when an earlier one fails', async () => {
+    const user = userEvent.setup();
+    const { saves, order } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    await user.click(screen.getByRole('button', { name: 'Move Charlie up' }));
+    expect(order()).toEqual(['b', 'c', 'a']);
+    await act(async () => saves[0]!.reject(new Error('offline')));
+    expect(order()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('announces a keyboard drop only after it is saved', async () => {
+    layoutRows();
+    const user = userEvent.setup();
+    const { saves } = save();
+    screen.getByRole('button', { name: 'Reorder Alpha' }).focus();
+    for (const key of [' ', '{ArrowDown}', ' ']) {
+      await user.keyboard(key);
+      await tick();
+    }
+    expect(announced()).not.toContain('moved');
+    await act(async () => saves[0]!.resolve());
+    expect(announced()).toContain('Alpha moved to position 2 of 3');
+  });
+});
+
+describe('GdsSortableList on touch', () => {
+  const touch = (x: number, y: number) => ({ clientX: x, clientY: y });
+  const wait = (ms: number) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+
+  it('leaves the first movement to the page, and picks the row up after a hold', async () => {
+    layoutRows();
+    const onDragStart = vi.fn();
+    setup({ onDragStart });
+    const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
+    expect(handle.style.touchAction).toBe('manipulation');
+
+    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
+    expect(fireEvent.touchMove(handle, { touches: [touch(5, 40)] })).toBe(true);
+    await wait(200);
+    expect(onDragStart).not.toHaveBeenCalled();
+    fireEvent.touchEnd(handle, { touches: [] });
+
+    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
+    await wait(200);
+    expect(onDragStart).toHaveBeenCalledWith('a');
+    expect(fireEvent.touchMove(handle, { touches: [touch(5, 40)] })).toBe(false);
+    fireEvent.touchEnd(handle, { touches: [] });
+    await tick();
+  });
+
+  it('puts the row back when a second finger lands', async () => {
+    layoutRows();
+    const events: string[] = [];
+    setup({ onDragStart: () => events.push('start'), onDragCancel: () => events.push('cancel') });
+    const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
+    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
+    fireEvent.touchStart(document.body, { touches: [touch(5, 5), touch(90, 90)] });
+    await wait(200);
+    expect(events).toEqual([]);
+
+    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
+    await wait(200);
+    fireEvent.touchStart(document.body, { touches: [touch(5, 5), touch(90, 90)] });
+    await tick();
+    expect(events).toEqual(['start', 'cancel']);
+    expect(fireEvent.touchMove(handle, { touches: [touch(5, 60), touch(90, 90)] })).toBe(true);
   });
 });

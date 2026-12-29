@@ -41,6 +41,7 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     whenNotToUse: 'When items move between groups, use KanbanBoard. When the order follows a value such as a date or a name, sort the data instead.',
     states: [
       { name: 'While dragging', description: 'A row being moved is raised, and its position is announced as it moves.' },
+      { name: 'Not saved', description: 'The row goes back to its old place, and the row and a screen reader say so.' },
       { name: 'Disabled', description: 'The list reads in order and shows no move controls.' },
     ],
     dos: ['Store the new sequence that onMove reports, together with the neighbouring items.'],

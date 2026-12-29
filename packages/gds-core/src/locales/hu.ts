@@ -531,6 +531,7 @@ export const hu = {
   'gds.sortable.pickedUp': "Felvétel: {item}, {total}/{position}. pozíció",
   'gds.sortable.over': "{item} a(z) {total}/{position}. pozícióban van",
   'gds.sortable.cancelled': "Az áthelyezés megszakítva. {item} visszakerült a(z) {total}/{position}. pozícióba",
+  'gds.sortable.notSaved': "Az áthelyezés mentése nem sikerült. {item} visszakerült a(z) {total}/{position}. pozícióba",
   'gds.wizard.optionalStep': "Nem kötelező lépés",
   'gds.wizard.skip': "Kihagyás",
   'gds.unsavedChanges.title': "Nem mentett módosítások",

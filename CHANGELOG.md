@@ -9,6 +9,9 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsMessageThread` takes `formatTime` and `formatDay` for its times and day separators, and a `ref` with `scrollToMessage(id)`.
 - `GdsChatComposer inputProps` passes attributes, handlers and a `ref` to the text field. The field is now described by its character counter, and marked invalid when the text is too long.
 - `GdsPullToRefresh` gives its content `--gds-pull-to-refresh-offset`, the height of the header row and a failure message above it.
+- `GdsSortableList` takes `onDragStart`, `onDragCancel` and `onDragEnd`; `moveControls="menu"`, which opens Move up and Move down from the handle; and `rowProps` for the look of a row.
+- `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`.
+- The handle of `GdsSortableList` no longer blocks scrolling and pinch zoom. On a touch screen a hold of 150ms picks the row up, where any movement did before.
 
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
 
