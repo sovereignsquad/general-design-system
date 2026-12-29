@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "런타임 소유자",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "런타임: 범용 내보내기는 패키지의 /server 항목에 있으며 서버 및 클라이언트 구성 요소에서 작동합니다. 클라이언트 내보내기에는 클라이언트 구성 요소가 필요합니다. 유형은 TypeScript 전용입니다. 내보내기를 소유하는 패키지가 정의되어 있습니다. Import from은 다시 내보내는 @sovereignsquad/gds 항목이거나, 우산이 그렇지 않은 경우 패키지 하위 경로입니다.",
   "Safety briefing": "안전 브리핑",
+  "Sales": "영업",
   "Same prompt announced through a status region for assistive technology.": "보조 기술에 대한 상태 영역을 통해 동일한 프롬프트가 발표되었습니다.",
   "Same-day addition — no time for a photo shoot.": "당일 추가 – 사진 촬영할 시간이 없습니다.",
   "Satisfaction": "만족",

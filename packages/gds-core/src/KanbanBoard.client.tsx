@@ -1,9 +1,9 @@
 'use client';
 
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { ActionIcon, Badge, Box, Group, Menu, Paper, ScrollArea, Stack, Text } from '@mantine/core';
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { ActionIcon, Badge, Box, Group, Paper, Portal, ScrollArea, Stack, Text, VisuallyHidden } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import type { MantineBreakpoint } from '@mantine/core';
 import {
   DndContext,
@@ -18,8 +18,11 @@ import {
   type Announcements,
   type DragEndEvent,
   type DragStartEvent,
+  type KeyboardCoordinateGetter,
 } from '@dnd-kit/core';
-import { columnLaneAt } from './kanbanLanes';
+import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
+import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
+import { useCoarsePointer } from './useCoarsePointer.client';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GdsIcon } from './icons';
@@ -34,6 +37,10 @@ export interface KanbanItem {
   status?: ReactNode;
   /** Accessible name for the move action when `title` is not plain text. */
   ariaLabel?: string;
+  /** Named accent drawn as a stripe on the card's leading edge. Needs `accentLabel`. */
+  accent?: GdsAccentName;
+  /** What the accent means, shown on the card. Without it no stripe is drawn. */
+  accentLabel?: string;
 }
 
 /** A column and the items it holds. */
@@ -56,6 +63,8 @@ export interface KanbanColumnData<TItem extends KanbanItem = KanbanItem> {
   totalCount?: number;
   /** Accessible name for move-menu targets and drag announcements when `title` is not plain text. */
   ariaLabel?: string;
+  /** Whether this column can be folded; overrides the board's `collapsible`. */
+  collapsible?: boolean;
 }
 
 /** Board layout: a single `'stacked'` column per row, or side-by-side `'columns'`. */
@@ -84,10 +93,22 @@ export function useGdsKanbanOrientation({
   return isPortrait && isNarrow ? 'stacked' : 'columns';
 }
 
+const FOCUS_RESTORE_DELAY = 50;
+
 type OnMoveItem = (itemId: string, fromColumnId: string, toColumnId: string, toIndex?: number) => void;
 
 /** Decides whether a card may move from its column to another one. */
 type CanMoveItem<TItem, TColumn> = (item: TItem, fromColumn: TColumn, toColumn: TColumn) => boolean;
+
+/** Where a drag ended. */
+export interface KanbanDragEndResult {
+  itemId: string;
+  fromColumnId: string;
+  /** Column the card was released in, or `null` when it returned to its place. */
+  toColumnId: string | null;
+  /** True when the drag was cancelled or released where the card cannot go. */
+  cancelled: boolean;
+}
 
 /**
  * Column sizing in the multi-column layout. `'content'` sizes each column by its content.
@@ -135,6 +156,8 @@ function columnTitleText(column: KanbanColumnData | undefined): string {
   return column.ariaLabel ?? (typeof column.title === 'string' ? column.title : column.id);
 }
 
+const TOUCH_TARGET = 'var(--gds-control-height-md)';
+
 /** Props for {@link KanbanCard}. */
 export interface KanbanCardProps<
   TItem extends KanbanItem = KanbanItem,
@@ -143,7 +166,7 @@ export interface KanbanCardProps<
   item: TItem;
   column: TColumn;
   columns: TColumn[];
-  /** Called on a menu-driven or drag-driven move. `toIndex` is only populated by drag. */
+  /** Called on a menu-driven or drag-driven move. `toIndex` is set by drag and by reordering. */
   onMoveItem?: OnMoveItem;
   renderItem?: (item: TItem, column: TColumn) => ReactNode;
   /** Renders an additional pointer/touch/keyboard drag handle alongside the Move menu. */
@@ -161,6 +184,8 @@ export interface KanbanCardProps<
   moveMenuLabel?: string;
   /** Limits the columns offered by the move menu. The menu is omitted when none is allowed. */
   canMoveItem?: CanMoveItem<TItem, TColumn>;
+  /** Adds Move up, Move down, Move to top and Move to bottom to the move menu. */
+  reorderable?: boolean;
 }
 
 /**
@@ -171,8 +196,9 @@ export interface KanbanCardProps<
 export function KanbanCard<
   TItem extends KanbanItem = KanbanItem,
   TColumn extends KanbanColumnData<TItem> = KanbanColumnData<TItem>,
->({ item, column, columns, onMoveItem, renderItem, enableDrag, moveMenuIcon, moveMenuLabel, canMoveItem }: KanbanCardProps<TItem, TColumn>) {
+>({ item, column, columns, onMoveItem, renderItem, enableDrag, moveMenuIcon, moveMenuLabel, canMoveItem, reorderable }: KanbanCardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
+  const coarse = useCoarsePointer();
   const moveTargets = columns.filter(
     (candidate) => candidate.id !== column.id && (canMoveItem?.(item, column, candidate) ?? true),
   );
@@ -182,6 +208,32 @@ export function KanbanCard<
   const dragHandleLabel = accessibleName
     ? `${t('gds.kanban.dragHandle', 'Drag to reorder')}: ${accessibleName}`
     : t('gds.kanban.dragHandle', 'Drag to reorder');
+
+  const index = column.items.findIndex((candidate) => candidate.id === item.id);
+  const last = column.items.length - 1;
+  const actions: GdsActionMenuItem[] = [];
+  if (onMoveItem) {
+    if (reorderable) {
+      const step = (id: string, label: string, toIndex: number, available: boolean) => {
+        if (available) actions.push({ id, label, onSelect: () => onMoveItem(item.id, column.id, column.id, toIndex) });
+      };
+      step('step:up', t('gds.kanban.moveUp', 'Move up'), index - 1, index > 0);
+      step('step:down', t('gds.kanban.moveDown', 'Move down'), index + 1, index >= 0 && index < last);
+      step('step:top', t('gds.kanban.moveToTop', 'Move to top'), 0, index > 0);
+      step('step:bottom', t('gds.kanban.moveToBottom', 'Move to bottom'), last, index >= 0 && index < last);
+    }
+    const moveTo = t('gds.kanban.moveTo', 'Move to');
+    for (const target of moveTargets) {
+      actions.push({
+        id: `column:${target.id}`,
+        label: `${moveTo} ${columnTitleText(target)}`,
+        content: <>{moveTo} {target.title}</>,
+        onSelect: () => onMoveItem(item.id, column.id, target.id),
+      });
+    }
+  }
+
+  const accent = item.accent && item.accentLabel ? item.accent : undefined;
 
   const sortable = useSortable({ id: item.id, disabled: !enableDrag });
   const dragStyle = enableDrag
@@ -198,8 +250,12 @@ export function KanbanCard<
       radius="var(--gds-radius-card)"
       p="card-padding-tight"
       data-gds-kanban-card={item.id}
+      data-gds-kanban-accent={accent}
       ref={enableDrag ? sortable.setNodeRef : undefined}
-      style={dragStyle}
+      style={{
+        ...dragStyle,
+        ...(accent ? { borderInlineStart: `var(--gds-stroke-width-accent) solid var(--gds-accent-${accent}-base)` } : undefined),
+      }}
     >
       <Stack gap="text-gap">
         <Group justify="space-between" align="flex-start" gap="inline-gap-xtight" wrap="nowrap">
@@ -207,8 +263,9 @@ export function KanbanCard<
             <ActionIcon
               variant="subtle"
               color="gray"
-              size="sm"
-              data-gds-target-exception="dense-toolbar"
+              size={coarse ? TOUCH_TARGET : 'sm'}
+              data-gds-target-exception={coarse ? undefined : 'dense-toolbar'}
+              data-gds-kanban-drag-handle=""
               aria-label={dragHandleLabel}
               ref={sortable.setActivatorNodeRef}
               style={{ cursor: 'grab', touchAction: 'none', flexShrink: 0 }}
@@ -238,21 +295,13 @@ export function KanbanCard<
               </Stack>
             )}
           </Box>
-          {onMoveItem && moveTargets.length > 0 ? (
-            <Menu withinPortal position="bottom-end" shadow="md">
-              <Menu.Target>
-                <ActionIcon variant="subtle" color="gray" size="sm" data-gds-target-exception="dense-toolbar" aria-label={moveLabel}>
-                  {moveMenuIcon ?? <GdsIcon icon="More" decorative />}
-                </ActionIcon>
-              </Menu.Target>
-              <Menu.Dropdown>
-                {moveTargets.map((target) => (
-                  <Menu.Item key={target.id} onClick={() => onMoveItem(item.id, column.id, target.id)}>
-                    {t('gds.kanban.moveTo', 'Move to')} {target.title}
-                  </Menu.Item>
-                ))}
-              </Menu.Dropdown>
-            </Menu>
+          {actions.length > 0 ? (
+            <GdsActionMenu
+              label={moveLabel}
+              actions={actions}
+              icon={moveMenuIcon ?? <GdsIcon icon="More" decorative />}
+              density="compact"
+            />
           ) : null}
         </Group>
         {item.status ? (
@@ -260,9 +309,32 @@ export function KanbanCard<
             {item.status}
           </Badge>
         ) : null}
+        {accent ? <Text size="xs">{item.accentLabel}</Text> : null}
       </Stack>
     </Paper>
   );
+}
+
+/** The column's vertical stack; `plain` hands its children to the column itself. */
+function ColumnContent({ plain, children }: { plain: boolean; children: ReactNode }) {
+  return plain ? <>{children}</> : <Stack gap="stack-gap-tight">{children}</Stack>;
+}
+
+// Covers the column's top and side padding, painted like the column over an opaque base.
+function stickyHeaderStyle(blocked: boolean): CSSProperties {
+  return {
+    position: 'sticky',
+    insetBlockStart: 0,
+    zIndex: 1,
+    marginBlockStart: 'calc(-1 * var(--gds-space-card-padding))',
+    marginInline: 'calc(-1 * var(--gds-space-card-padding))',
+    paddingBlock: 'var(--gds-space-card-padding) var(--gds-space-text-gap)',
+    marginBlockEnd: 'calc(-1 * var(--gds-space-text-gap))',
+    paddingInline: 'var(--gds-space-card-padding)',
+    borderRadius: 'inherit',
+    backgroundColor: blocked ? 'var(--mantine-color-default-hover)' : 'var(--gds-bg-card, var(--mantine-color-body))',
+    backgroundImage: 'inherit',
+  };
 }
 
 /** Props for {@link KanbanColumn}. */
@@ -286,7 +358,7 @@ export interface KanbanColumnProps<
   /**
    * Renders a header disclosure toggle that collapses the column body (cards +
    * footer) to just its title and count. Off by default — existing consumers
-   * see no toggle. A collapsed column is not a drag drop target.
+   * see no toggle. A collapsed column is a drag drop target only with `dropOnCollapsed`.
    */
   collapsible?: boolean;
   /** Controlled collapsed state. Omit for uncontrolled (the column manages its own state). */
@@ -302,6 +374,12 @@ export interface KanbanColumnProps<
   columnSizing?: KanbanColumnSizing;
   /** Marks the column as closed to the card being dragged. */
   dropBlocked?: boolean;
+  /** Adds the reorder actions to each card's move menu. */
+  reorderable?: boolean;
+  /** Lets a collapsed column accept a dragged card, which joins the end. */
+  dropOnCollapsed?: boolean;
+  /** Keeps the header in view while the surrounding board scrolls its cards. */
+  stickyHeader?: boolean;
 }
 
 /**
@@ -330,17 +408,23 @@ export function KanbanColumn<
   canMoveItem,
   columnSizing = 'content',
   dropBlocked = false,
+  reorderable,
+  dropOnCollapsed = false,
+  stickyHeader = false,
 }: KanbanColumnProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
+  const coarse = useCoarsePointer();
+  const isControlledCollapse = collapsed !== undefined;
+  const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const foldable = column.collapsible ?? collapsible;
+  const resolvedCollapsed = foldable ? (isControlledCollapse ? Boolean(collapsed) : internalCollapsed) : false;
+  const bodyId = useId();
   // A droppable region keyed by the column id itself, so dropping on an empty column
   // (or in the empty space below the last card) resolves to this column even though
   // there's no sibling card to land "over".
-  const droppable = useDroppable({ id: column.id, disabled: !enableDrag });
-
-  const isControlledCollapse = collapsed !== undefined;
-  const [internalCollapsed, setInternalCollapsed] = useState(false);
-  const resolvedCollapsed = collapsible ? (isControlledCollapse ? Boolean(collapsed) : internalCollapsed) : false;
-  const bodyId = useId();
+  const droppable = useDroppable({ id: column.id, disabled: !enableDrag || (resolvedCollapsed && !dropOnCollapsed) });
+  const collapsedTarget = Boolean(enableDrag) && resolvedCollapsed && dropOnCollapsed;
+  const receiving = collapsedTarget && droppable.isOver && !dropBlocked;
 
   function handleToggleCollapsed() {
     const next = !resolvedCollapsed;
@@ -372,6 +456,7 @@ export function KanbanColumn<
           moveMenuIcon={moveMenuIcon}
           moveMenuLabel={moveMenuLabel}
           canMoveItem={canMoveItem}
+          reorderable={reorderable}
         />
       ))}
     </Stack>
@@ -405,13 +490,15 @@ export function KanbanColumn<
 
   const equal = columnSizing === 'equal';
   const narrow = equal && resolvedCollapsed;
+  const sticky = stickyHeader && !narrow;
 
-  const toggle = collapsible ? (
+  const toggle = foldable ? (
     <ActionIcon
       variant="subtle"
       color="gray"
-      size="sm"
-      data-gds-target-exception="dense-toolbar"
+      size={coarse ? TOUCH_TARGET : 'sm'}
+      data-gds-target-exception={coarse ? undefined : 'dense-toolbar'}
+      data-gds-kanban-column-toggle=""
       aria-label={toggleLabel}
       aria-expanded={!resolvedCollapsed}
       aria-controls={bodyId}
@@ -426,16 +513,21 @@ export function KanbanColumn<
     <Paper
       withBorder
       p="card-padding"
+      ref={collapsedTarget ? droppable.setNodeRef : undefined}
+      data-gds-kanban-drop-zone={collapsedTarget ? column.id : undefined}
       bg={dropBlocked ? 'var(--mantine-color-default-hover)' : undefined}
       style={{
         ...(equal ? { minWidth: 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
+        // The header is a direct child, so it sticks over the column's height and inherits its paint.
+        ...(sticky ? { display: 'flex', flexDirection: 'column', gap: 'var(--gds-space-stack-gap-tight)' } : undefined),
         ...(dropBlocked ? { borderStyle: 'dashed' } : undefined),
+        ...(receiving ? { borderColor: 'var(--mantine-primary-color-filled)' } : undefined),
       }}
       data-gds-kanban-column={column.id}
-      data-gds-kanban-column-collapsed={collapsible && resolvedCollapsed ? 'true' : undefined}
+      data-gds-kanban-column-collapsed={resolvedCollapsed ? 'true' : undefined}
       data-gds-kanban-drop-blocked={dropBlocked ? 'true' : undefined}
     >
-      <Stack gap="stack-gap-tight">
+      <ColumnContent plain={sticky}>
         {narrow ? (
           <Stack gap="stack-gap-tight" align="center" data-gds-kanban-column-header={column.id}>
             {toggle}
@@ -445,7 +537,14 @@ export function KanbanColumn<
             </Box>
           </Stack>
         ) : (
-          <Group justify="space-between" align="center" wrap="nowrap" data-gds-kanban-column-header={column.id}>
+          <Group
+            justify="space-between"
+            align="center"
+            wrap="nowrap"
+            data-gds-kanban-column-header={column.id}
+            data-gds-kanban-sticky-header={sticky ? '' : undefined}
+            style={sticky ? stickyHeaderStyle(dropBlocked) : undefined}
+          >
             <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 0 }}>
               {toggle}
               <GdsTitle order={4}>{column.title}</GdsTitle>
@@ -453,14 +552,14 @@ export function KanbanColumn<
             <Badge variant="light" style={equal ? { flexShrink: 0 } : undefined}>{count}</Badge>
           </Group>
         )}
-        {collapsible ? (
+        {foldable ? (
           <div id={bodyId} hidden={resolvedCollapsed} data-gds-kanban-column-body={column.id}>
             {resolvedCollapsed ? null : <Stack gap="stack-gap-tight">{body}</Stack>}
           </div>
         ) : (
           body
         )}
-      </Stack>
+      </ColumnContent>
     </Paper>
   );
 }
@@ -473,8 +572,9 @@ export interface KanbanBoardProps<
   title?: ReactNode;
   columns: TColumn[];
   /** Called when a card's move menu selects a target column, or (with `enableDrag`) when a
-   * drag gesture completes. `toIndex` is only populated by drag; menu-driven moves append
-   * to the end of the target column, matching existing behavior. Omit to render a read-only board. */
+   * drag gesture completes. `toIndex` is set by drag and by `reorderable` menu moves (where
+   * `fromColumnId` equals `toColumnId` and `toIndex` is the card's new position); a menu move to
+   * another column appends to its end. Omit to render a read-only board. */
   onMoveItem?: OnMoveItem;
   /** Custom card body renderer. The card shell, border, and move action remain governed. */
   renderItem?: (item: TItem, column: TColumn) => ReactNode;
@@ -528,8 +628,8 @@ export interface KanbanBoardProps<
   /** Per-column footer renderer, applied to every column (pagination / "load more" / per-column actions). */
   renderColumnFooter?: RenderColumnFooter<TColumn>;
   /**
-   * Enables the per-column collapse/expand disclosure toggle on every column.
-   * Off by default. Pair with `collapsedColumnIds` + `onCollapsedChange` to control
+   * Enables the per-column collapse/expand disclosure toggle on every column; `column.collapsible`
+   * overrides it. Off by default. Pair with `collapsedColumnIds` + `onCollapsedChange` to control
    * collapsed state, or leave those unset for uncontrolled per-column state.
    */
   collapsible?: boolean;
@@ -556,6 +656,27 @@ export interface KanbanBoardProps<
    * column is not affected. This is a presentation rule; enforce permissions on the server.
    */
   canMoveItem?: CanMoveItem<TItem, TColumn>;
+  /**
+   * Adds Move up, Move down, Move to top and Move to bottom to each card's move menu. They call
+   * `onMoveItem` with the card's own column, so the handler must reorder within a column.
+   * Positions count the cards in `column.items`. Off by default.
+   */
+  reorderable?: boolean;
+  /** Lets a collapsed column accept a dragged card, which joins the end. Drop rules apply. Off by default. */
+  dropOnCollapsed?: boolean;
+  /**
+   * With `fillHeight`, keeps each column header in view while its cards scroll under it. No effect
+   * without `fillHeight` or in `'stacked'` orientation. Off by default.
+   */
+  stickyColumnHeaders?: boolean;
+  /** Called when a drag begins, for example to pause data refreshing. */
+  onDragStart?: (itemId: string, fromColumnId: string) => void;
+  /**
+   * Called once for every drag that started, after any `onMoveItem` call. It reports `cancelled`
+   * when the card is removed before the release (at the release), or when drag is turned off or
+   * the board unmounts mid-drag.
+   */
+  onDragEnd?: (result: KanbanDragEndResult) => void;
 }
 
 function findColumnByItemId<TColumn extends KanbanColumnData>(
@@ -602,6 +723,11 @@ export function KanbanBoard<
   fillHeight = false,
   columnSizing = 'content',
   canMoveItem,
+  reorderable = false,
+  dropOnCollapsed = false,
+  stickyColumnHeaders = false,
+  onDragStart,
+  onDragEnd,
 }: KanbanBoardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const autoOrientation = useGdsKanbanOrientation();
@@ -650,10 +776,99 @@ export function KanbanBoard<
     onCollapsedChange?.(columnId, next);
   }
 
+  // Set by the arrow keys while dragging, so one press resolves to exactly one place.
+  const keyboardTarget = useRef<string | null>(null);
+  const activeId = useRef<string | null>(null);
+  const dragInFlight = useRef<{ itemId: string; fromColumnId: string } | null>(null);
+  const overColumnId = useRef<string | null>(null);
+  // The keyboard sensor keeps the getter it started with, so the getter reads the columns here.
+  const columnsRef = useRef(columns);
+  useEffect(() => {
+    columnsRef.current = columns;
+  });
+
+  const keyboardCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
+    if (!event.code.startsWith('Arrow')) return undefined;
+    event.preventDefault();
+    const { collisionRect, droppableRects } = context;
+    const elements = Array.from(boardRef.current?.querySelectorAll('[data-gds-kanban-column]') ?? []);
+    const stacked = resolvedOrientation === 'stacked';
+    if (!stacked) elements.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    const slotColumns = elements.flatMap((element) => {
+      const column = columnsRef.current.find((candidate) => candidate.id === element.getAttribute('data-gds-kanban-column'));
+      if (!column) return [];
+      const collapsed = element.getAttribute('data-gds-kanban-column-collapsed') === 'true';
+      if (collapsed && !dropOnCollapsed) return [];
+      return [{ id: column.id, itemIds: column.items.map((item) => item.id), collapsed }];
+    });
+    const next = kanbanKeyboardSlot(slotColumns, activeId.current ?? '', keyboardTarget.current ?? '', event.code, stacked);
+    if (!next || !collisionRect) return undefined;
+    const column = slotColumns.find((candidate) => candidate.id === next);
+    const endOfList = column && !column.collapsed && column.itemIds.length;
+    const rect = droppableRects.get(endOfList ? column.itemIds[column.itemIds.length - 1] : next);
+    if (!rect) return undefined;
+    keyboardTarget.current = next;
+    return { x: rect.left + (rect.width - collisionRect.width) / 2, y: endOfList ? rect.bottom : rect.top };
+  };
+
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(KeyboardSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinates }),
   );
+
+  // A moved card remounts or shifts in the list; focus follows it and menu moves are announced.
+  const pendingMove = useRef<{ itemId: string; columnId: string; index: number; announce: boolean } | null>(null);
+  const [announcement, setAnnouncement] = useState('');
+
+  function expectMove(itemId: string, announce: boolean) {
+    const column = findColumnByItemId(columns, itemId);
+    if (!column) return;
+    const index = column.items.findIndex((candidate) => candidate.id === itemId);
+    pendingMove.current = { itemId, columnId: column.id, index, announce };
+    setAnnouncement('');
+  }
+
+  const moveFromMenu: OnMoveItem | undefined = onMoveItem
+    ? (itemId, fromColumnId, toColumnId, toIndex) => {
+        expectMove(itemId, true);
+        if (toIndex === undefined) onMoveItem(itemId, fromColumnId, toColumnId);
+        else onMoveItem(itemId, fromColumnId, toColumnId, toIndex);
+      }
+    : undefined;
+
+  useEffect(() => {
+    const pending = pendingMove.current;
+    if (!pending) return;
+    const column = findColumnByItemId(columns, pending.itemId);
+    if (!column) return;
+    const index = column.items.findIndex((candidate) => candidate.id === pending.itemId);
+    if (column.id === pending.columnId && index === pending.index) return;
+    pendingMove.current = null;
+    if (pending.announce) {
+      const name = itemTitleText(column.items[index]);
+      setAnnouncement(
+        column.id === pending.columnId
+          ? t('gds.sortable.moved', '{item} moved to position {position} of {total}')
+              .replace('{item}', () => name)
+              .replace('{position}', String(index + 1))
+              .replace('{total}', String(column.items.length))
+          : `${name} ${t('gds.kanban.announceDropped', 'was moved to')} ${columnTitleText(column)}`,
+      );
+    }
+    // Waits for the menu or the drag to hand focus back before looking for a lost focus.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const find = (attribute: string, value: string) =>
+        Array.from(boardRef.current?.querySelectorAll(`[${attribute}]`) ?? []).find(
+          (element) => element.getAttribute(attribute) === value,
+        );
+      const card = find('data-gds-kanban-card', pending.itemId);
+      const control = card
+        ? card.querySelector<HTMLElement>(pending.announce ? '[data-gds-action-menu]' : '[data-gds-kanban-drag-handle]')
+        : find('data-gds-kanban-column', column.id)?.querySelector<HTMLElement>('[data-gds-kanban-column-toggle]');
+      control?.focus();
+    }, FOCUS_RESTORE_DELAY);
+  });
 
   const dragActive = enableDrag && Boolean(onMoveItem);
 
@@ -688,46 +903,98 @@ export function KanbanBoard<
     });
   };
 
+  const collisionDetection: CollisionDetection = (args) => {
+    if (!args.pointerCoordinates && keyboardTarget.current) return [{ id: keyboardTarget.current }];
+    return canMoveItem || dropOnCollapsed ? collisionWithinColumn(args) : closestCenter(args);
+  };
+
   function handleDragStart(event: DragStartEvent) {
+    activeId.current = String(event.active.id);
+    keyboardTarget.current = activeId.current;
+    pendingMove.current = null;
+    setAnnouncement('');
     const fromColumn = findColumnByItemId(columns, String(event.active.id));
     const item = fromColumn?.items.find((candidate) => candidate.id === event.active.id);
     if (fromColumn && item) {
       setActiveItem({ item, column: fromColumn });
+      dragInFlight.current = { itemId: item.id, fromColumnId: fromColumn.id };
+      overColumnId.current = fromColumn.id;
+      onDragStart?.(item.id, fromColumn.id);
     }
   }
 
-  function handleDragCancel() {
+  // Reports each drag once, however it ends.
+  function finishDrag(toColumnId: string | null, fromColumnId?: string) {
+    const drag = dragInFlight.current;
+    if (!drag) return;
+    dragInFlight.current = null;
+    keyboardTarget.current = null;
     setActiveItem(null);
+    onDragEnd?.({
+      itemId: drag.itemId,
+      fromColumnId: fromColumnId ?? drag.fromColumnId,
+      toColumnId,
+      cancelled: toColumnId === null,
+    });
+  }
+
+  const finishDragRef = useRef(finishDrag);
+  useEffect(() => {
+    finishDragRef.current = finishDrag;
+  });
+  // Turning drag off or unmounting removes the drag context, which then reports nothing.
+  useEffect(() => {
+    if (!dragActive) finishDragRef.current(null);
+  }, [dragActive]);
+  useEffect(() => () => finishDragRef.current(null), []);
+
+  function handleDragCancel() {
+    finishDrag(null);
   }
 
   function handleDragEnd(event: DragEndEvent) {
-    setActiveItem(null);
     const { active, over } = event;
-    if (!over || !onMoveItem) return;
-
     const itemId = String(active.id);
+    // A release can still arrive after the drag was ended by turning drag off or unmounting.
+    if (!dragInFlight.current) return;
     const fromColumn = findColumnByItemId(columns, itemId);
-    if (!fromColumn) return;
-
-    const overId = String(over.id);
-    const overIsColumn = columns.some((column) => column.id === overId);
-    const toColumn = overIsColumn ? columns.find((column) => column.id === overId) : findColumnByItemId(columns, overId);
-    if (!toColumn || isDropBlocked(toColumn)) return;
-
-    const toIndex = overIsColumn
-      ? toColumn.items.length
-      : toColumn.items.findIndex((candidate) => candidate.id === overId);
-
-    if (fromColumn.id === toColumn.id && toIndex === fromColumn.items.findIndex((candidate) => candidate.id === itemId)) {
+    if (!fromColumn) {
+      finishDrag(null);
       return;
     }
 
-    onMoveItem(itemId, fromColumn.id, toColumn.id, toIndex < 0 ? toColumn.items.length : toIndex);
+    const overId = over ? String(over.id) : null;
+    const overIsColumn = columns.some((column) => column.id === overId);
+    const toColumn = overIsColumn
+      ? columns.find((column) => column.id === overId)
+      : overId
+        ? findColumnByItemId(columns, overId)
+        : undefined;
+    if (!onMoveItem || !toColumn || isDropBlocked(toColumn)) {
+      finishDrag(null, fromColumn.id);
+      return;
+    }
+
+    const fromIndex = fromColumn.items.findIndex((candidate) => candidate.id === itemId);
+    const sameColumn = fromColumn.id === toColumn.id;
+    // Releasing below the last card of the card's own column means last place, not one past it.
+    const end = toColumn.items.length - (sameColumn ? 1 : 0);
+    const overIndex = toColumn.items.findIndex((candidate) => candidate.id === overId);
+    const toIndex = overIsColumn || overIndex < 0 ? end : overIndex;
+
+    if (!sameColumn || toIndex !== fromIndex) {
+      expectMove(itemId, false);
+      onMoveItem(itemId, fromColumn.id, toColumn.id, toIndex);
+    }
+    finishDrag(toColumn.id, fromColumn.id);
   }
 
   // Localized live-region announcements for the dnd-kit keyboard/pointer drag path,
   // read from title/column names instead of raw ids so they're actually meaningful to
   // screen-reader users (dnd-kit's own defaults announce "item {id}" verbatim).
+  // Names the card as it was picked up, which still works once it has been removed.
+  const cancelledText = () =>
+    `${t('gds.kanban.announceCancelled', 'Reordering cancelled for')} ${itemTitleText(activeItem?.item)}`;
   const announcements: Announcements = {
     onDragStart: ({ active }) => {
       const item = findColumnByItemId(columns, String(active.id))?.items.find((candidate) => candidate.id === active.id);
@@ -743,6 +1010,17 @@ export function KanbanBoard<
       if (column && isDropBlocked(column)) {
         return `${itemTitleText(item)} ${t('gds.kanban.announceBlocked', 'cannot be moved to')} ${columnTitleText(column)}`;
       }
+      const overIndex = column?.items.findIndex((candidate) => candidate.id === overId) ?? -1;
+      const withinColumn = column?.id === overColumnId.current && overIndex >= 0 && over.id !== active.id;
+      overColumnId.current = column?.id ?? null;
+      // Moving within a column names the place, so consecutive presses are not the same sentence.
+      if (column && withinColumn) {
+        const inOwnColumn = column.items.some((candidate) => candidate.id === active.id);
+        return t('gds.sortable.over', '{item} is at position {position} of {total}')
+          .replace('{item}', () => itemTitleText(item))
+          .replace('{position}', String(overIndex + 1))
+          .replace('{total}', String(column.items.length + (inOwnColumn ? 0 : 1)));
+      }
       return `${itemTitleText(item)} ${t('gds.kanban.announceOverColumn', 'is over')} ${columnTitleText(column)}`;
     },
     onDragEnd: ({ active, over }) => {
@@ -751,15 +1029,13 @@ export function KanbanBoard<
       const column = overId
         ? columns.find((candidate) => candidate.id === overId) ?? findColumnByItemId(columns, overId)
         : undefined;
+      if (!item) return cancelledText();
       if (!column || isDropBlocked(column)) {
         return `${itemTitleText(item)} ${t('gds.kanban.announceDroppedNone', 'was returned to its original position')}`;
       }
       return `${itemTitleText(item)} ${t('gds.kanban.announceDropped', 'was moved to')} ${columnTitleText(column)}`;
     },
-    onDragCancel: ({ active }) => {
-      const item = findColumnByItemId(columns, String(active.id))?.items.find((candidate) => candidate.id === active.id);
-      return `${t('gds.kanban.announceCancelled', 'Reordering cancelled for')} ${itemTitleText(item)}`;
-    },
+    onDragCancel: () => cancelledText(),
   };
   const screenReaderInstructions = {
     draggable: t(
@@ -768,11 +1044,31 @@ export function KanbanBoard<
     ),
   };
 
+  const fills = fillHeight && resolvedOrientation !== 'stacked';
+  const sticky = stickyColumnHeaders && fills;
+
+  // A focused card must not end up hidden behind a sticky header.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!sticky || !viewport) return undefined;
+    const headers = Array.from(viewport.querySelectorAll<HTMLElement>('[data-gds-kanban-sticky-header]'));
+    const measure = () => {
+      viewport.style.scrollPaddingBlockStart = `${Math.max(0, ...headers.map((header) => header.offsetHeight))}px`;
+    };
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    headers.forEach((header) => observer?.observe(header));
+    return () => {
+      observer?.disconnect();
+      viewport.style.scrollPaddingBlockStart = '';
+    };
+  });
+
   const equalColumns = columnSizing === 'equal' && resolvedOrientation !== 'stacked';
   const minimumTrack = typeof columnWidth === 'number' ? `${columnWidth}px` : columnWidth;
   const equalTracks = columns
     .map((column) =>
-      collapsible && collapsedIds.includes(column.id) ? 'min-content' : `minmax(${minimumTrack}, 1fr)`,
+      (column.collapsible ?? collapsible) && collapsedIds.includes(column.id) ? 'min-content' : `minmax(${minimumTrack}, 1fr)`,
     )
     .join(' ');
 
@@ -782,7 +1078,9 @@ export function KanbanBoard<
         key={column.id}
         column={column}
         columns={columns}
-        onMoveItem={onMoveItem}
+        onMoveItem={moveFromMenu}
+        reorderable={reorderable}
+        dropOnCollapsed={dropOnCollapsed}
         renderItem={renderItem}
         emptyLabel={emptyColumnLabel}
         enableDrag={dragActive}
@@ -791,15 +1089,15 @@ export function KanbanBoard<
         moveMenuLabel={moveMenuLabel}
         renderFooter={renderColumnFooter}
         collapsible={collapsible}
-        collapsed={collapsible ? collapsedIds.includes(column.id) : undefined}
+        collapsed={(column.collapsible ?? collapsible) ? collapsedIds.includes(column.id) : undefined}
         onCollapsedChange={(next) => handleColumnCollapsedChange(column.id, next)}
         canMoveItem={canMoveItem}
         columnSizing={equalColumns ? 'equal' : 'content'}
         dropBlocked={isDropBlocked(column)}
+        stickyHeader={sticky}
       />
     ));
 
-  const fills = fillHeight && resolvedOrientation !== 'stacked';
   const board = (
     <Stack
       gap="stack-gap"
@@ -812,6 +1110,7 @@ export function KanbanBoard<
       flex={fills ? 1 : undefined}
       mih={fills ? 0 : undefined}
     >
+      <VisuallyHidden role="status">{announcement}</VisuallyHidden>
       {title ? typeof title === 'string' ? <GdsTitle order={3}>{title}</GdsTitle> : title : null}
       {resolvedOrientation === 'stacked' ? (
         <Stack gap="stack-gap-loose">{columnList(undefined)}</Stack>
@@ -848,28 +1147,31 @@ export function KanbanBoard<
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={canMoveItem ? collisionWithinColumn : closestCenter}
+      collisionDetection={collisionDetection}
       accessibility={{ announcements, screenReaderInstructions }}
       onDragStart={handleDragStart}
       onDragCancel={handleDragCancel}
       onDragEnd={handleDragEnd}
     >
       {board}
-      <DragOverlay>
-        {activeItem ? (
-          <Paper withBorder radius="var(--gds-radius-card)" p="card-padding-tight" shadow="md">
-            <Stack gap="text-gap-xtight">
-              {typeof activeItem.item.title === 'string' ? (
-                <Text fw={600} size="sm">
-                  {activeItem.item.title}
-                </Text>
-              ) : (
-                activeItem.item.title
-              )}
-            </Stack>
-          </Paper>
-        ) : null}
-      </DragOverlay>
+      {/* A transformed or contained ancestor would offset the fixed preview, and with it the drop target. */}
+      <Portal>
+        <DragOverlay>
+          {activeItem ? (
+            <Paper withBorder radius="var(--gds-radius-card)" p="card-padding-tight" shadow="md">
+              <Stack gap="text-gap-xtight">
+                {typeof activeItem.item.title === 'string' ? (
+                  <Text fw={600} size="sm">
+                    {activeItem.item.title}
+                  </Text>
+                ) : (
+                  activeItem.item.title
+                )}
+              </Stack>
+            </Paper>
+          ) : null}
+        </DragOverlay>
+      </Portal>
     </DndContext>
   );
 }

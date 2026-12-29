@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "Proprietario dell'esecuzione",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "Runtime: le esportazioni universali si trovano nella voce /server del pacchetto e funzionano in Componenti server e client; le esportazioni client necessitano di una componente client; i tipi sono solo TypeScript. In è definito il pacchetto che possiede l'esportazione; L'importazione da è la voce @sovereignsquad/gds che la riesporta o il sottopercorso del pacchetto quando l'ombrello non lo fa.",
   "Safety briefing": "Briefing sulla sicurezza",
+  "Sales": "Vendite",
   "Same prompt announced through a status region for assistive technology.": "Stesso messaggio annunciato tramite una regione di stato per la tecnologia assistiva.",
   "Same-day addition — no time for a photo shoot.": "Aggiunta lo stesso giorno: non c'è tempo per un servizio fotografico.",
   "Satisfaction": "Soddisfazione",

@@ -8,7 +8,7 @@
       "tokenCount": 14454,
       "atmosphereTokenCount": 510,
       "semanticTokenCount": 13944,
-      "globalTokenCount": 39,
+      "globalTokenCount": 40,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
       "cssComputedType": "com.sovereignsquad.gds.cssComputed",
@@ -211,6 +211,18 @@
             "role": "safe-area-inset-top",
             "lane": "global",
             "cssProperty": "--gds-safe-area-inset-top"
+          }
+        }
+      },
+      "stroke-width-accent": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$description": "Theme-invariant GDS token \"stroke-width-accent\" — identical under every preset.",
+        "$extensions": {
+          "com.sovereignsquad.gds": {
+            "role": "stroke-width-accent",
+            "lane": "global",
+            "cssProperty": "--gds-stroke-width-accent"
           }
         }
       },

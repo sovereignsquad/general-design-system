@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "Futóidejű tulajdonos",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "Futásidő: az univerzális exportálás a csomag /server bejegyzésében található, és a Szerver- és Kliens-összetevőkben működik; a kliens exportáláshoz ügyfélkomponensre van szükség; a típusok csak TypeScript. Az a csomag, amely az exportot birtokolja; Az importálás innen a @sovereignsquad/gds bejegyzés, amely újraexportálja, vagy a csomag alútvonala, ha az esernyő nem.",
   "Safety briefing": "Biztonsági eligazítás",
+  "Sales": "Értékesítés",
   "Same prompt announced through a status region for assistive technology.": "Ugyanezt a felszólítást jelentették be a kisegítő technológia állapotterületén.",
   "Same-day addition — no time for a photo shoot.": "Aznapi kiegészítés – nincs idő fotózásra.",
   "Satisfaction": "Elégedettség",

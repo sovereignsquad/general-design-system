@@ -138,7 +138,7 @@ export function MonospaceInputFrame({ children, style, ...props }: GdsBoxWithChi
 /** Padded box with a leading accent border in the primary color, for inset or quoted content. */
 export function SemanticInset({ children, style, ...props }: GdsBoxWithChildrenProps) {
   return (
-    <Box p="panel-padding" style={{ borderInlineStart: '3px solid var(--mantine-primary-color-filled)', ...style }} {...props}>
+    <Box p="panel-padding" style={{ borderInlineStart: 'var(--gds-stroke-width-accent) solid var(--mantine-primary-color-filled)', ...style }} {...props}>
       {children}
     </Box>
   );

@@ -4,12 +4,15 @@ import type { ReactNode } from 'react';
 import { ActionIcon, Menu } from '@mantine/core';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
+import { useCoarsePointer } from './useCoarsePointer.client';
 
 /** One entry of a {@link GdsActionMenu}. */
 export interface GdsActionMenuItem {
   /** Unique, stable id. */
   id: string;
   label: string;
+  /** Rich row content shown instead of `label`. */
+  content?: ReactNode;
   /** Decorative icon before the label. */
   icon?: ReactNode;
   /** Marks an action that removes or cannot be undone. Say so in the label too. */
@@ -30,6 +33,11 @@ export interface GdsActionMenuProps {
   disabled?: boolean;
   /** Called when the menu opens or closes. */
   onOpenChange?: (open: boolean) => void;
+  /**
+   * `'compact'` draws a small grey trigger for dense cards where the pointer is fine. On a touch
+   * screen the trigger keeps the 44px target. Defaults to `'default'`.
+   */
+  density?: 'default' | 'compact';
 }
 
 const target = { minInlineSize: 'var(--gds-control-height-md)', minBlockSize: 'var(--gds-control-height-md)' };
@@ -39,7 +47,10 @@ const target = { minInlineSize: 'var(--gds-control-height-md)', minBlockSize: 'v
  * returns to the button, and the menu flips and shifts to stay inside the viewport. A menu longer
  * than the room on its side of the button scrolls.
  */
-export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange }: GdsActionMenuProps) {
+export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange, density = 'default' }: GdsActionMenuProps) {
+  const coarse = useCoarsePointer();
+  const compact = density === 'compact';
+  const small = compact && !coarse;
   // Opening moves focus to the first action that can be chosen.
   const first = actions.find((action) => !action.disabled)?.id;
   return (
@@ -62,7 +73,16 @@ export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenCh
       }}
     >
       <Menu.Target>
-        <ActionIcon variant="subtle" aria-label={label} disabled={disabled} style={target} data-gds-action-menu="">
+        <ActionIcon
+          variant="subtle"
+          color={compact ? 'gray' : undefined}
+          size={small ? 'sm' : undefined}
+          data-gds-target-exception={small ? 'dense-toolbar' : undefined}
+          aria-label={label}
+          disabled={disabled}
+          style={small ? undefined : target}
+          data-gds-action-menu=""
+        >
           {icon ?? <GdsIcons.More size="1.1rem" />}
         </ActionIcon>
       </Menu.Target>
@@ -78,7 +98,7 @@ export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenCh
             onClick={action.onSelect}
             style={{ minBlockSize: 'var(--gds-control-height-md)' }}
           >
-            {action.label}
+            {action.content ?? action.label}
           </Menu.Item>
         ))}
       </Menu.Dropdown>

@@ -19,6 +19,23 @@ Both rules are off by default in 7.x.
 - ESLint rule `gds/no-raw-numeric-design-values`, turned on with `createGdsConfig({ numericDesignValues: true })`: hand-written numbers and `px`, `rem` or viewport lengths in style props and style objects, each with the token to use. `themePaths` exempts theme files. (#1254)
 - Compliance rule `strict.raw-css-value`, turned on with `compliance.rawCssValues`: hand-written values, colour literals and `!important` in `.css` files. `gds-compliance update-baseline` records today's findings in a baseline that only shrinks. (#1254)
 
+### Task board reading
+
+- `KanbanBoard` `stickyColumnHeaders` keeps column headers in view while cards scroll, with `fillHeight`. Off by default. (#1256)
+- A card takes `accent` (a named GDS accent) and `accentLabel`, shown as an edge stripe and a visible label.
+- `column.collapsible` overrides the board's `collapsible`.
+- New token `--gds-stroke-width-accent` (3px), also used by the accent panel.
+
+### Task board movement
+
+- Keyboard drag moves a card one place or one column per arrow press. (#1255)
+- `KanbanBoard` `reorderable` adds Move up, Move down, Move to top and Move to bottom to the card menu; `onMoveItem` receives the card's own column and its new `toIndex`. Off by default.
+- `KanbanBoard` `dropOnCollapsed` lets a folded column accept a dragged card at its end. Off by default.
+- `KanbanBoard` `onDragStart` and `onDragEnd` report the span of a drag (`KanbanDragEndResult`); every started drag ends once, as cancelled if it is interrupted.
+- Drag, menu and fold buttons are 44px on touch screens. The card menu is a `GdsActionMenu`, so its rows are 44px and it stays inside the viewport.
+- `GdsActionMenu` takes `density="compact"`, and an action can carry `content`.
+- Fixes: the drag preview renders in a portal, so a transformed or contained ancestor no longer offsets it and the drop target; a card released below the last card of its own column takes the last place; focus follows a moved card.
+
 ### Text role clamping and alignment
 
 - `PageTitle`, `SectionTitle`, `CardTitle`, `BodyText`, `MetadataText` and `LabelText` take `lineClamp` (1 to 6 lines) and `ta` (`start`, `center`, `end`). (#1250)

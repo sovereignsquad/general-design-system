@@ -584,4 +584,8 @@ export const es = {
   'gds.browseCanvas.mapLabel': "Mapa",
   'gds.browseCanvas.listOnlyTitle': "Mapa no disponible",
   'gds.browseCanvas.listOnlyDescription': "Utilice la lista para explorar los resultados.",
+  'gds.kanban.moveUp': "Subir",
+  'gds.kanban.moveDown': "Bajar",
+  'gds.kanban.moveToTop': "Mover al principio",
+  'gds.kanban.moveToBottom': "Mover al final",
 };

@@ -584,4 +584,8 @@ export const ru = {
   'gds.browseCanvas.mapLabel': "Карта",
   'gds.browseCanvas.listOnlyTitle': "Карта недоступна",
   'gds.browseCanvas.listOnlyDescription': "Используйте список для просмотра результатов.",
+  'gds.kanban.moveUp': "Переместить вверх",
+  'gds.kanban.moveDown': "Переместить вниз",
+  'gds.kanban.moveToTop': "Переместить в начало",
+  'gds.kanban.moveToBottom': "Переместить в конец",
 };

@@ -2021,6 +2021,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Runtime owner": "ランタイム所有者",
   "Runtime: universal exports are in the package's /server entry and work in Server and Client Components; client exports need a client component; types are TypeScript-only. Defined in is the package that owns the export; Import from is the @sovereignsquad/gds entry that re-exports it, or the package subpath when the umbrella does not.": "実行時: ユニバーサル エクスポートはパッケージの /server エントリにあり、サーバー コンポーネントとクライアント コンポーネントで機能します。クライアント エクスポートにはクライアント コンポーネントが必要です。型は TypeScript のみです。で定義されているのは、エクスポートを所有するパッケージです。 Import from は、再エクスポートする @sovereignsquad/gds エントリ、またはアンブレラが再エクスポートしない場合はパッケージのサブパスです。",
   "Safety briefing": "安全説明会",
+  "Sales": "販売",
   "Same prompt announced through a status region for assistive technology.": "支援技術のステータス領域を通じて同じプロンプトが通知されます。",
   "Same-day addition — no time for a photo shoot.": "当日追加 - 写真撮影の時間はありません。",
   "Satisfaction": "満足",

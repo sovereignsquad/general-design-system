@@ -2310,7 +2310,7 @@ function KanbanBoardDemo() {
       title: 'To do',
       totalCount: 6,
       items: [
-        { id: 'draft-proposal', title: 'Draft proposal', description: 'Due Friday' },
+        { id: 'draft-proposal', title: 'Draft proposal', description: 'Due Friday', accent: 'ocean', accentLabel: 'Sales' },
         { id: 'schedule-review', title: 'Schedule review' },
       ],
       backlog: [
@@ -2349,11 +2349,11 @@ function KanbanBoardDemo() {
           return { ...column, items: [...withoutItem.slice(0, insertAt), item, ...withoutItem.slice(insertAt)] };
         }
         if (column.id === fromColumnId) {
-          return { ...column, items: column.items.filter((candidate) => candidate.id !== itemId) };
+          return { ...column, totalCount: (column.totalCount ?? column.items.length) - 1, items: column.items.filter((candidate) => candidate.id !== itemId) };
         }
         if (column.id === toColumnId) {
           const insertAt = toIndex ?? column.items.length;
-          return { ...column, items: [...column.items.slice(0, insertAt), item, ...column.items.slice(insertAt)] };
+          return { ...column, totalCount: (column.totalCount ?? column.items.length) + 1, items: [...column.items.slice(0, insertAt), item, ...column.items.slice(insertAt)] };
         }
         return column;
       });
@@ -2379,8 +2379,10 @@ function KanbanBoardDemo() {
   }
 
   return (
-    <BoundedPreviewSurface minHeight="26rem">
+    <GdsViewportFrame width="expanded" height="22rem">
       <KanbanBoard
+        fillHeight
+        stickyColumnHeaders
         title={
           <InlineText>
             <GdsIcons.Grid size="1rem" /> Sprint board
@@ -2390,6 +2392,8 @@ function KanbanBoardDemo() {
         columns={columns}
         onMoveItem={handleMoveItem}
         enableDrag
+        reorderable
+        dropOnCollapsed
         collapsible
         columnPanZone="header"
         collapsedColumnIds={collapsedColumnIds}
@@ -2416,7 +2420,7 @@ function KanbanBoardDemo() {
           );
         }}
       />
-    </BoundedPreviewSurface>
+    </GdsViewportFrame>
   );
 }
 

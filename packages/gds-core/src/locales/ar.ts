@@ -584,4 +584,8 @@ export const ar = {
   'gds.browseCanvas.mapLabel': "خريطة",
   'gds.browseCanvas.listOnlyTitle': "الخريطة غير متوفرة",
   'gds.browseCanvas.listOnlyDescription': "استخدم القائمة لتصفح النتائج.",
+  'gds.kanban.moveUp': "نقل لأعلى",
+  'gds.kanban.moveDown': "نقل لأسفل",
+  'gds.kanban.moveToTop': "نقل إلى الأعلى",
+  'gds.kanban.moveToBottom': "نقل إلى الأسفل",
 };

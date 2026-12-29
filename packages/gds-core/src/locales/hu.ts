@@ -584,4 +584,8 @@ export const hu = {
   'gds.browseCanvas.mapLabel': "Térkép",
   'gds.browseCanvas.listOnlyTitle': "A térkép nem elérhető",
   'gds.browseCanvas.listOnlyDescription': "Használja a listát az eredmények böngészéséhez.",
+  'gds.kanban.moveUp': "Mozgatás felfelé",
+  'gds.kanban.moveDown': "Mozgatás lefelé",
+  'gds.kanban.moveToTop': "Mozgatás legfelülre",
+  'gds.kanban.moveToBottom': "Mozgatás legalulra",
 };

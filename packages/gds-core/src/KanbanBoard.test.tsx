@@ -1,9 +1,9 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createEvent, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { KanbanBoard, KanbanColumn, type KanbanColumnData, type KanbanItem } from './KanbanBoard.client';
-import { columnLaneAt } from './kanbanLanes';
+import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
 
 // jsdom does not implement real layout (getBoundingClientRect returns 0-rects), so a
 // genuine pointer/keyboard dnd-kit drag gesture cannot be reliably simulated here —
@@ -460,5 +460,233 @@ describe('columnLaneAt', () => {
     const stacked = [rect(0, 0, 300, 200), rect(0, 220, 600, 100)];
     expect(columnLaneAt({ x: 500, y: 250 }, board, stacked, true)).toBe(1);
     expect(columnLaneAt({ x: 500, y: 100 }, board, stacked, true)).toBe(0);
+  });
+});
+
+describe('KanbanBoard reorder menu', () => {
+  const columns: KanbanColumnData[] = [
+    { id: 'todo', title: 'To do', items: [{ id: 'a', title: 'Task A' }, { id: 'b', title: 'Task B' }, { id: 'c', title: 'Task C' }] },
+    { id: 'done', title: <span>Done</span>, ariaLabel: 'Done', items: [] },
+  ];
+  const open = async (card: string) => {
+    fireEvent.click(screen.getByRole('button', { name: `Move: ${card}` }));
+    await screen.findByRole('menuitem', { name: 'Move to Done' }, { timeout: 5000 });
+  };
+  const names = () => screen.getAllByRole('menuitem').map((entry) => entry.textContent);
+
+  it('offers no reorder actions by default', async () => {
+    renderWithGds(<KanbanBoard columns={columns} onMoveItem={vi.fn()} />);
+    await open('Task B');
+    expect(names()).toEqual(['Move to Done']);
+  });
+
+  it('moves within the column with the new position', async () => {
+    const onMoveItem = vi.fn();
+    renderWithGds(<KanbanBoard columns={columns} onMoveItem={onMoveItem} reorderable />);
+    await open('Task B');
+    expect(names()).toEqual(['Move up', 'Move down', 'Move to top', 'Move to bottom', 'Move to Done']);
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Move to bottom' }));
+    expect(onMoveItem).toHaveBeenCalledWith('b', 'todo', 'todo', 2);
+  });
+
+  it('leaves out the actions the first card cannot take, whatever the drop rules say', async () => {
+    const onMoveItem = vi.fn();
+    renderWithGds(<KanbanBoard columns={columns} onMoveItem={onMoveItem} reorderable canMoveItem={() => false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Move: Task A' }));
+    await screen.findByRole('menuitem', { name: 'Move down' }, { timeout: 5000 });
+    expect(names()).toEqual(['Move down', 'Move to bottom']);
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
+    expect(onMoveItem).toHaveBeenCalledWith('a', 'todo', 'todo', 1);
+  });
+
+  it('announces a completed menu move', async () => {
+    const board = (items: KanbanColumnData['items']) => (
+      <KanbanBoard columns={[{ ...columns[0], items }, columns[1]]} onMoveItem={vi.fn()} reorderable />
+    );
+    const [a, b, c] = columns[0].items;
+    const { rerender } = renderWithGds(board([a, b, c]));
+    await open('Task A');
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
+    rerender(board([b, a, c]));
+    expect(await screen.findByText('Task A moved to position 2 of 3')).toBeInTheDocument();
+  });
+});
+
+describe('KanbanBoard drag callbacks', () => {
+  // jsdom has no scrollIntoView, which the keyboard sensor calls when a drag begins.
+  const scrollIntoView = Element.prototype.scrollIntoView;
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = () => {};
+  });
+  afterAll(() => {
+    Element.prototype.scrollIntoView = scrollIntoView;
+  });
+
+  const lift = async () => {
+    const handle = screen.getByRole('button', { name: 'Drag to reorder: Task A' });
+    handle.focus();
+    fireEvent.keyDown(handle, { key: ' ', code: 'Space' });
+    // The sensor listens for further keys from the next task on.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+  const press = async (code: string) => {
+    fireEvent.keyDown(document.activeElement ?? document.body, { code, key: code });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+
+  it('reports the start and a release in place', async () => {
+    const onDragStart = vi.fn();
+    const onDragEnd = vi.fn();
+    const onMoveItem = vi.fn();
+    renderWithGds(
+      <KanbanBoard columns={makeColumns()} onMoveItem={onMoveItem} enableDrag onDragStart={onDragStart} onDragEnd={onDragEnd} />,
+    );
+    await lift();
+    expect(onDragStart).toHaveBeenCalledWith('a', 'todo');
+    await press('Space');
+    expect(onDragEnd).toHaveBeenCalledWith({ itemId: 'a', fromColumnId: 'todo', toColumnId: 'todo', cancelled: false });
+    expect(onMoveItem).not.toHaveBeenCalled();
+  });
+
+  it('reports a cancelled drag', async () => {
+    const onDragEnd = vi.fn();
+    renderWithGds(<KanbanBoard columns={makeColumns()} onMoveItem={vi.fn()} enableDrag onDragEnd={onDragEnd} />);
+    await lift();
+    await press('Escape');
+    expect(onDragEnd).toHaveBeenCalledWith({ itemId: 'a', fromColumnId: 'todo', toColumnId: null, cancelled: true });
+  });
+
+  const cancelled = { itemId: 'a', fromColumnId: 'todo', toColumnId: null, cancelled: true };
+  const [todo, done] = makeColumns();
+  const interruptions: Array<[string, KanbanColumnData[]]> = [
+    ['the card is removed', [{ ...todo, items: todo.items.slice(1) }, done]],
+    ['its column is removed', [done]],
+  ];
+
+  it.each(interruptions)('ends as cancelled when %s before the release', async (_what, next) => {
+    for (const key of ['Space', 'Escape']) {
+      const onDragEnd = vi.fn();
+      const onMoveItem = vi.fn();
+      const board = (columns: KanbanColumnData[]) => (
+        <KanbanBoard columns={columns} onMoveItem={onMoveItem} enableDrag onDragEnd={onDragEnd} />
+      );
+      const { rerender, unmount } = renderWithGds(board(makeColumns()));
+      await lift();
+      rerender(board(next));
+      await press(key);
+      expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+      expect(onMoveItem).not.toHaveBeenCalled();
+      if (key === 'Space') expect(screen.getByText('Reordering cancelled for Task A')).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('ends as cancelled, once, when the board unmounts mid-drag', async () => {
+    const onDragEnd = vi.fn();
+    const onMoveItem = vi.fn();
+    const { unmount } = renderWithGds(
+      <KanbanBoard columns={makeColumns()} onMoveItem={onMoveItem} enableDrag onDragEnd={onDragEnd} />,
+    );
+    await lift();
+    unmount();
+    await press('Space');
+    expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+    expect(onMoveItem).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['enableDrag is turned off', { enableDrag: false }],
+    ['onMoveItem is withdrawn', { onMoveItem: undefined }],
+  ])('ends as cancelled, once, when %s mid-drag', async (_what, change) => {
+    const onDragEnd = vi.fn();
+    const onMoveItem = vi.fn();
+    const props = { columns: makeColumns(), onMoveItem, enableDrag: true, onDragEnd };
+    const { rerender } = renderWithGds(<KanbanBoard {...props} />);
+    await lift();
+    rerender(<KanbanBoard {...props} {...change} />);
+    expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+    await press('Space');
+    expect(onDragEnd).toHaveBeenCalledTimes(1);
+    expect(onMoveItem).not.toHaveBeenCalled();
+  });
+});
+
+describe('kanbanKeyboardSlot', () => {
+  const columns = [
+    { id: 'todo', itemIds: ['a', 'b', 'c'], collapsed: false },
+    { id: 'doing', itemIds: ['d'], collapsed: false },
+    { id: 'done', itemIds: ['e'], collapsed: true },
+  ];
+  const next = (current: string, key: string, stacked = false) => kanbanKeyboardSlot(columns, 'a', current, key, stacked);
+
+  it('steps one place within a column and stops at its ends', () => {
+    expect(next('a', 'ArrowDown')).toBe('b');
+    expect(next('c', 'ArrowUp')).toBe('b');
+    expect(next('c', 'ArrowDown')).toBeNull();
+    expect(next('a', 'ArrowUp')).toBeNull();
+  });
+
+  it('crosses one column at the same height, ending after its last card', () => {
+    expect(next('a', 'ArrowRight')).toBe('d');
+    expect(next('c', 'ArrowRight')).toBe('doing');
+    expect(next('doing', 'ArrowRight')).toBe('done');
+    expect(next('done', 'ArrowLeft')).toBe('d');
+  });
+
+  it('runs through the columns of a stacked board with up and down', () => {
+    expect(next('c', 'ArrowDown', true)).toBe('d');
+    expect(next('d', 'ArrowUp', true)).toBe('c');
+    expect(next('doing', 'ArrowDown', true)).toBe('done');
+    expect(next('a', 'ArrowRight', true)).toBeNull();
+  });
+});
+
+describe('KanbanBoard card accent', () => {
+  const board = (item: KanbanItem) => <KanbanBoard columns={[{ id: 'todo', title: 'To do', items: [item] }]} />;
+
+  it('draws the named accent with its label', () => {
+    const { container } = renderWithGds(board({ id: 'a', title: 'Task A', accent: 'ocean', accentLabel: 'Sales' }));
+    const card = container.querySelector<HTMLElement>('[data-gds-kanban-card="a"]')!;
+    expect(card.getAttribute('data-gds-kanban-accent')).toBe('ocean');
+    expect(card.getAttribute('style')).toContain('var(--gds-accent-ocean-base)');
+    expect(within(card).getByText('Sales')).toBeInTheDocument();
+  });
+
+  it('draws no stripe without a label, so colour is never the only signal', () => {
+    const { container } = renderWithGds(board({ id: 'a', title: 'Task A', accent: 'ocean' }));
+    expect(container.querySelector('[data-gds-kanban-accent]')).toBeNull();
+  });
+});
+
+describe('KanbanBoard per-column folding', () => {
+  const columns = (): KanbanColumnData[] => [
+    { id: 'todo', title: 'To do', collapsible: false, items: [{ id: 'a', title: 'Task A' }] },
+    { id: 'done', title: 'Done', collapsible: true, items: [] },
+  ];
+
+  it('lets a column override the board setting either way', () => {
+    const { rerender } = renderWithGds(<KanbanBoard columns={columns()} />);
+    expect(screen.getByRole('button', { name: 'Collapse column: Done' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Collapse column: To do' })).not.toBeInTheDocument();
+
+    rerender(<KanbanBoard columns={columns()} collapsible collapsedColumnIds={['todo', 'done']} />);
+    expect(screen.getByText('Task A')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Expand column: Done' })).toBeInTheDocument();
+  });
+});
+
+describe('KanbanBoard sticky column headers', () => {
+  const sticky = (container: HTMLElement) => container.querySelectorAll('[data-gds-kanban-sticky-header]').length;
+
+  it('needs fillHeight and side-by-side columns', () => {
+    const view = (props: { fillHeight?: boolean; orientation: 'columns' | 'stacked' }) => (
+      <KanbanBoard columns={makeColumns()} stickyColumnHeaders {...props} />
+    );
+    const { container, rerender } = renderWithGds(view({ orientation: 'columns' }));
+    expect(sticky(container)).toBe(0);
+    rerender(view({ orientation: 'stacked', fillHeight: true }));
+    expect(sticky(container)).toBe(0);
+    rerender(view({ orientation: 'columns', fillHeight: true }));
+    expect(sticky(container)).toBe(2);
   });
 });
