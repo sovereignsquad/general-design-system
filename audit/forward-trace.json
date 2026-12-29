@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 542,
+  "tokenUniverse": 557,
   "darkSiblingsExcluded": 37,
-  "cellsEvaluated": 2710,
+  "cellsEvaluated": 2785,
   "obligationsSatisfied": {
-    "listed": 539,
-    "demoed": 409,
-    "explained": 262,
-    "variationsShown": 532,
-    "useCase": 158
+    "listed": 554,
+    "demoed": 424,
+    "explained": 278,
+    "variationsShown": 547,
+    "useCase": 173
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 152,
-  "tokensWithGaps": 390,
+  "tokensSatisfyingAll": 168,
+  "tokensWithGaps": 389,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -5504,22 +5504,6 @@
       ]
     },
     {
-      "token": "--gds-icon-size-action",
-      "role": "icon-size-action",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": true,
-      "gaps": [
-        "explained"
-      ]
-    },
-    {
       "token": "--gds-layout-sidebar-width",
       "role": "layout-sidebar-width",
       "declaredIn": [
@@ -6880,8 +6864,50 @@
       "gaps": []
     },
     {
+      "token": "--gds-icon-size-action",
+      "role": "icon-size-action",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-icon-size-xl",
       "role": "icon-size-xl",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-icon-size-2xl",
+      "role": "icon-size-2xl",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-icon-size-3xl",
+      "role": "icon-size-3xl",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -7036,6 +7062,155 @@
     {
       "token": "--gds-layout-header-min-height",
       "role": "layout-header-min-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-pane-min-height",
+      "role": "layout-pane-min-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-logo-width",
+      "role": "layout-logo-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-container-width-xs",
+      "role": "layout-container-width-xs",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-container-width-sm",
+      "role": "layout-container-width-sm",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-container-width-md",
+      "role": "layout-container-width-md",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-container-width-lg",
+      "role": "layout-container-width-lg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-container-width-xl",
+      "role": "layout-container-width-xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-side-rail-width-compact",
+      "role": "layout-side-rail-width-compact",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-wrap-basis",
+      "role": "layout-wrap-basis",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-field-min-width",
+      "role": "layout-field-min-width",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-board-column-width-compact",
+      "role": "layout-board-column-width-compact",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -7440,6 +7615,19 @@
       "gaps": []
     },
     {
+      "token": "--gds-heading-max-size",
+      "role": "heading-max-size",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-type-heading-transform",
       "role": "type-heading-transform",
       "declaredIn": [
@@ -7652,6 +7840,20 @@
       "role": "elevation-panel",
       "declaredIn": [
         "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-opacity-inactive",
+      "role": "opacity-inactive",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,

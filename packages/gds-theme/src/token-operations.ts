@@ -236,14 +236,14 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   if (/^focus-ring-(width|offset)$/.test(role)) return 'dimension';
   if (/^(stroke-width|surface-stripe-|surface-header-rule-width$|disclosure-(edge-width|rule-width|joined-edge-width)$)/.test(role)) return 'dimension';
   if (/^stroke-style(-control|-divider)?$/.test(role)) return 'keyword';
-  if (/^heading-h[1-6]-size$/.test(role)) return 'dimension';
+  if (/^heading-(h[1-6]|max)-size$/.test(role)) return 'dimension';
   if (/^heading-h[1-6]-(line-height|weight)$/.test(role)) return 'number';
   // Primary action style: `initial` defers to the button's own variant, so these are not colours.
   if (/^primary-action-(bg|hover|fg|border-color|border-width|radius|width)$/.test(role)) return 'effect';
   if (/^(surface-header-(fill|inset)|disclosure-(gap|radius))$/.test(role)) return 'effect';
   if (role === 'surface-header-bleed') return 'number';
   if (/^reaction-\w+-lift$/.test(role)) return 'dimension';
-  if (/^(weight|line-height)-/.test(role)) return 'number';
+  if (/^(weight|line-height|opacity)-/.test(role)) return 'number';
   if (/^reaction-\w+-scale$/.test(role) || /^control-scale-/.test(role)) return 'number';
   if (/^(density|font-lane-|font-family-|font-style-|tracking-)/.test(role)) return 'keyword';
   if (/^type-(heading|label|button|overline)-(transform|tracking|style|weight)$/.test(role)) return 'keyword';

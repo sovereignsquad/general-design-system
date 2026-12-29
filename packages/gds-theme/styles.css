@@ -307,6 +307,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-icon-size-lg: 1.35rem;
   --gds-icon-size-action: 1.25rem;
   --gds-icon-size-xl: 1.5rem;
+  --gds-icon-size-2xl: 1.75rem;
+  --gds-icon-size-3xl: 3.5rem;
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
   --gds-layout-footer-height: 68px;
@@ -327,6 +329,17 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-notice-max-height: calc(var(--gds-viewport-height, 100vh) * 0.4);
   --gds-layout-menu-max-height: min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4));
   --gds-layout-header-min-height: 3.25rem;
+  --gds-layout-pane-min-height: min(15rem, var(--gds-viewport-height, 100vh));
+  --gds-layout-logo-width: min(10rem, 100%);
+  --gds-layout-container-width-xs: 540px;
+  --gds-layout-container-width-sm: 720px;
+  --gds-layout-container-width-md: 960px;
+  --gds-layout-container-width-lg: 1140px;
+  --gds-layout-container-width-xl: 1320px;
+  --gds-layout-side-rail-width-compact: min(12.5rem, 30vw);
+  --gds-layout-wrap-basis: min(12rem, 100%);
+  --gds-layout-field-min-width: min(9rem, 100%);
+  --gds-layout-board-column-width-compact: 14rem;
   --gds-layout-grid-columns: 12;
   --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
@@ -374,6 +387,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-heading-h6-size: calc(0.875rem * var(--mantine-scale));
   --gds-heading-h6-line-height: 1.5;
   --gds-heading-h6-weight: 700;
+  --gds-heading-max-size: max(calc(40px * var(--mantine-scale)), 10vw);
   --gds-type-heading-transform: none;
   --gds-type-heading-tracking: normal;
   --gds-type-heading-weight: initial;
@@ -404,6 +418,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-elevation-tooltip: 0 8px 24px rgba(15, 23, 42, 0.08);
   --gds-elevation-sidebar: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
   --gds-elevation-pin: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --gds-opacity-inactive: 0.4;
   --gds-focus-ring-width: 2px;
   --gds-focus-ring-offset: 2px;
   --gds-focus-ring-style: solid;
@@ -541,6 +556,11 @@ html[data-mantine-color-scheme='dark'] {
   text-transform: var(--gds-type-heading-transform, none);
   letter-spacing: var(--gds-type-heading-tracking, normal);
   font-style: var(--gds-type-heading-style, normal);
+}
+/* A heading word longer than its line breaks. */
+:where(.mantine-Title-root) {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .mantine-Button-root {
   font-weight: var(--gds-type-button-weight, 600);
@@ -3054,8 +3074,8 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   font-family: var(--gds-font-family-display);
   font-weight: var(--gds-weight-bold);
 }
-:where(.gds-prose h1) { font-size: var(--gds-font-size-3xl); line-height: var(--gds-line-height-3xl); }
-:where(.gds-prose h2) { font-size: var(--gds-font-size-2xl); line-height: var(--gds-line-height-2xl); }
+:where(.gds-prose h1) { font-size: min(var(--gds-font-size-3xl), var(--gds-heading-max-size)); line-height: var(--gds-line-height-3xl); }
+:where(.gds-prose h2) { font-size: min(var(--gds-font-size-2xl), var(--gds-heading-max-size)); line-height: var(--gds-line-height-2xl); }
 :where(.gds-prose h3) { font-size: var(--gds-font-size-xl); line-height: var(--gds-line-height-sm); }
 :where(.gds-prose h4) { font-size: var(--gds-font-size-lg); line-height: var(--gds-line-height-sm); }
 :where(.gds-prose h5) { font-size: var(--gds-font-size-md); line-height: var(--gds-line-height-md); }
@@ -3371,12 +3391,28 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   flex-shrink: 0;
 }
 
+/* `Container` sizes read the theme's widths. */
+.mantine-Container-root {
+  --container-size-xs: var(--gds-layout-container-width-xs);
+  --container-size-sm: var(--gds-layout-container-width-sm);
+  --container-size-md: var(--gds-layout-container-width-md);
+  --container-size-lg: var(--gds-layout-container-width-lg);
+  --container-size-xl: var(--gds-layout-container-width-xl);
+}
+
+/* An icon beside text keeps its size. One sized as a percentage follows its container. */
+:where(svg[data-gds-icon]:not([width$='%'])) {
+  flex-shrink: 0;
+}
+
 /* Named icon sizes. Zero specificity: a rule that sizes an icon in its container wins. */
 :where(svg[data-gds-icon-size='xs']) { width: var(--gds-icon-size-xs, 0.875rem); height: var(--gds-icon-size-xs, 0.875rem); }
 :where(svg[data-gds-icon-size='sm']) { width: var(--gds-icon-size-sm, 1rem); height: var(--gds-icon-size-sm, 1rem); }
 :where(svg[data-gds-icon-size='md']) { width: var(--gds-icon-size-md, 1.125rem); height: var(--gds-icon-size-md, 1.125rem); }
 :where(svg[data-gds-icon-size='lg']) { width: var(--gds-icon-size-lg, 1.35rem); height: var(--gds-icon-size-lg, 1.35rem); }
 :where(svg[data-gds-icon-size='action']) { width: var(--gds-icon-size-action, 1.25rem); height: var(--gds-icon-size-action, 1.25rem); }
+:where(svg[data-gds-icon-size='2xl']) { width: var(--gds-icon-size-2xl, 1.75rem); height: var(--gds-icon-size-2xl, 1.75rem); }
+:where(svg[data-gds-icon-size='3xl']) { width: var(--gds-icon-size-3xl, 3.5rem); height: var(--gds-icon-size-3xl, 3.5rem); }
 :where(svg[data-gds-icon-size='xl']) { width: var(--gds-icon-size-xl, 1.5rem); height: var(--gds-icon-size-xl, 1.5rem); }
 
 /* Unread mark of a context switcher entry. */

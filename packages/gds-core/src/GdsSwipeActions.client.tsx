@@ -60,7 +60,7 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
     <Group ref={rootRef} wrap="wrap" justify="flex-end" gap="inline-gap-xtight" data-gds-swipe-actions={open ? 'open' : 'closed'} onKeyDown={onKeyDown}>
       <Box
         flex={1}
-        miw="min(12rem, 60%)"
+        miw="min(var(--gds-layout-wrap-basis, 12rem), 60%)"
         data-gds-swipe-row=""
         {...handlers}
         style={{

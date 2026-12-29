@@ -51,6 +51,8 @@ The button is never shorter than its own size or the medium (44px) control step.
 | `--gds-icon-size-lg` | Used for `GdsIcon` `size="lg"` (1.35rem) |
 | `--gds-icon-size-action` | Used for `GdsIcon` `size="action"` and the `GdsSortableList` move buttons (1.25rem) |
 | `--gds-icon-size-xl` | Used for `GdsIcon` `size="xl"` (1.5rem) |
+| `--gds-icon-size-2xl` | Used for `GdsIcon` `size="2xl"` (1.75rem) and for a small logo beside text |
+| `--gds-icon-size-3xl` | Used for `GdsIcon` `size="3xl"` (3.5rem) and for a large logo above text |
 
 Mantine `Avatar` has its own size scale; these tokens do not change it. An avatar that can be clicked needs a 44px target, so give a smaller one a larger button around it.
 
@@ -207,6 +209,19 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
 | `--gds-layout-menu-max-height` | Offered for the `mah` of a scrolling list or menu: the smaller of 15rem and 40% of the visible viewport |
 | `--gds-layout-header-min-height` | Lowest the default header of `DiscoveryShell` and `PublicShell` may be (3.25rem) |
+| `--gds-layout-pane-min-height` | Offered as the least height of a scrolling pane: 15rem, at most the visible viewport |
+| `--gds-layout-container-width-xs` | Used for `Container` `size="xs"` (540px), and for content that must line up with that container |
+| `--gds-layout-container-width-sm` | Used for `Container` `size="sm"` (720px), and for content that must line up with that container |
+| `--gds-layout-container-width-md` | Used for `Container` `size="md"` (960px, the default), and for content that must line up with that container |
+| `--gds-layout-container-width-lg` | Used for `Container` `size="lg"` (1140px), and for content that must line up with that container |
+| `--gds-layout-container-width-xl` | Used for `Container` `size="xl"` (1320px), and for content that must line up with that container |
+| `--gds-layout-logo-width` | Offered for the `w` of a wide logo in a header or footer: 10rem, at most the container |
+| `--gds-layout-side-rail-width-compact` | Offered for a side rail between the phone and desktop layouts: 12.5rem, at most 30% of the viewport width |
+| `--gds-opacity-inactive` | Used for the opacity of a dragged `KanbanBoard` card and a `GdsSortableList` move button at the end of the list (0.4) |
+| `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used by `GdsSwipeActions` |
+| `--gds-layout-field-min-width` | Offered for the `miw` of a field in a row of fields: 9rem, at most the container |
+| `--gds-layout-board-column-width-compact` | Column width of `KanbanBoard` with `columnWidth="compact"` (14rem) |
+| `--gds-heading-max-size` | Size an enlarged heading stops growing at: 10% of the viewport width, at least the largest heading at 100% text |
 | `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe (3px) |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
 | `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |

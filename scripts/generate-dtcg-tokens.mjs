@@ -48,9 +48,9 @@ function inferDtcgType(id, value) {
   if (/^(cubic-bezier\([^)]*\)|linear|ease|ease-in|ease-out|ease-in-out|steps\([^)]*\))$/.test(v)) return 'cubicBezier';
   if (/gradient\(/.test(v)) return CSS_GRADIENT_TYPE;
   if (/^env\(/.test(v)) return CSS_ENV_TYPE;
-  // Any calc() is computed, whether or not it references a var() — a derived modular-scale
+  // Any calc(), min(), max() or clamp() is computed, whether or not it references a var() — a derived modular-scale
   // step is no more a static dimension than one referencing --mantine-scale is.
-  if (/^(calc|light-dark)\(|var\(|color-mix\(/.test(v)) return CSS_COMPUTED_TYPE;
+  if (/^(calc|min|max|clamp|light-dark)\(|var\(|color-mix\(/.test(v)) return CSS_COMPUTED_TYPE;
   if (/^(transparent|none|currentColor)$/.test(v)) return 'color';
   if (/^(compact|comfortable|spacious)$/.test(v)) return CSS_KEYWORD_TYPE;
   // A length plus a colour, with the gradient case already returned above: a shadow list.

@@ -45,5 +45,7 @@ export { getGdsPwaViewportMetaContent } from './viewport';
 export type { GdsPwaViewportOptions, GdsViewportZoomPolicy } from './viewport';
 export { getGdsWebAppManifest, gdsSafeAreaInset } from './pwa';
 export type { GdsWebAppManifest, GdsWebAppManifestOptions, GdsWebAppManifestIcon, GdsWebAppManifestDisplay } from './pwa';
+export { getGdsThemeColors, getGdsThemeColorMeta } from './theme-colors';
+export type { GdsThemeColors, GdsThemeColorSource, GdsThemeColorMeta, GdsThemeSchemeColors } from './theme-colors';
 export { gdsLocaleMetadata, getGdsLocaleIdsByScript, getGdsLocaleMetadata, isGdsRtlLocale } from './locale-metadata';
 export type { GdsLocaleDirection, GdsLocaleId, GdsLocaleScript } from './locale-metadata';

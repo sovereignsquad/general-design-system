@@ -35,6 +35,28 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 
 `useGdsViewportHeight()` returns the class in a client component; the server render and the first client render return `regular`. The two boundaries are exported as `gdsHeightBreakpointByAlias`. CSS media queries cannot read custom properties, so a stylesheet writes the value: `@media (max-height: 31.25em)`.
 
+### Pointer and orientation
+
+| Hook | Returns | On the server and the first client render |
+|---|---|---|
+| `useGdsPointer()` | `coarse` (finger) or `fine` (mouse, trackpad, pen) | `fine` |
+| `useGdsOrientation()` | `portrait` or `landscape` | `portrait` |
+
+A device with a touch screen and a mouse can report `fine`: keep tap targets at full size either way. An on-screen keyboard can turn `portrait` into `landscape`; for a phone held sideways check the height class too.
+
+### Rows, fields and panes
+
+Three least sizes and a side rail width have a token. Use it when a row or pane must stay readable on a small screen or with large text.
+
+| Need | Use |
+|---|---|
+| Text beside buttons that takes its own row when it gets narrow | `<Text flex={1} miw="var(--gds-layout-wrap-basis)">` in a `Group` that wraps |
+| A side rail on an upright tablet that leaves room for the content | `w="var(--gds-layout-side-rail-width-compact)"`; from `lg` up use `--gds-layout-side-rail-width` |
+| Fields in a row that wrap before they are too narrow to read | `flex={1} miw="var(--gds-layout-field-min-width)"` on each field, in a `Group` that wraps |
+| A scrolling pane that fills the screen and stays usable on a short one | `useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' })`, with the returned `style` on the pane |
+
+They grow with the text size, up to the container, the visible viewport or, for the rail, 30% of its width.
+
 Do not add device widths (390, 500, 800, 1024px). Use the width classes above: `xs` or `md`, `lg`.
 
 ## Per-screen-size best practices

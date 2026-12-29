@@ -28,8 +28,8 @@ export { resolveGdsMotionTokens, resolveGdsReactionTokens, GDS_DEFAULT_REACTION_
 export type { GdsMotionAxis, GdsReactionAxis, GdsReactionIntensity, GdsFocusRingSpec } from './axes';
 export { resolveGdsSurfaceTokens, GDS_DEFAULT_SURFACE_AXIS, GDS_STROKE_STYLES, GDS_ACCENT_STRIPES, GDS_CARD_HEADER_TREATMENTS, GDS_DISCLOSURE_FRAMES, GDS_PRIMARY_ACTION_STYLES } from './axes';
 export type { GdsSurfaceAxis, GdsStrokeStyle, GdsAccentStripe, GdsCardHeaderTreatment, GdsDisclosureFrame, GdsPrimaryActionStyle } from './axes';
-export { gdsElevation, resolveGdsTypographyTokens, resolveGdsElevationTokens, GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_DEFAULT_TEXT_TREATMENTS, GDS_TEXT_ROLES, GDS_DEFAULT_HEADING_SCALE, GDS_HEADING_LEVELS, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, GDS_ELEVATION_STEPS, GDS_ELEVATION_ROLES } from './axes';
-export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightName, GdsFontLaneRole, GdsElevationStep, GdsElevationValue, GdsElevationRole, GdsFontStyle, GdsTextRole, GdsTextTreatment, GdsTextTransform, GdsHeadingLevel, GdsHeadingSpec } from './axes';
+export { gdsElevation, resolveGdsTypographyTokens, resolveGdsElevationTokens, GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_DEFAULT_TEXT_TREATMENTS, GDS_TEXT_ROLES, GDS_DEFAULT_HEADING_SCALE, GDS_HEADING_LEVELS, GDS_CONTAINER_SIZES, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, GDS_ELEVATION_STEPS, GDS_ELEVATION_ROLES } from './axes';
+export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightName, GdsFontLaneRole, GdsElevationStep, GdsElevationValue, GdsElevationRole, GdsFontStyle, GdsTextRole, GdsTextTreatment, GdsTextTransform, GdsHeadingLevel, GdsHeadingSpec, GdsContainerSize } from './axes';
 export { gdsSpace, resolveGdsDensityTokens, resolveGdsShellHeightTokens, GDS_SHELL_HEIGHTS, validateGdsDensityAxis, GDS_DEFAULT_DENSITY_AXIS, GDS_BRAND_LANE_DENSITY_AXIS, GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, GDS_DEFAULT_SPACE_ROLES, gdsSpaceRoleKey, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS } from './axes';
 export type { GdsThemeAxes, GdsShapeAxis, GdsRadiusStep, GdsRadiusRole, GdsResolvedShapeTokens, GdsShapeProfile } from './axes';
 export type { GdsDensityAxis, GdsSpaceStep, GdsSpaceRole, GdsSpaceTier, GdsSpaceRoleKey, GdsControlSize, GdsDensityMode } from './axes';
@@ -65,3 +65,5 @@ export type { GdsAccessibilityModeSettings, GdsAccessibilityModeState, GdsAccess
 export type { GdsPwaViewportOptions, GdsViewportZoomPolicy } from './viewport';
 export { getGdsWebAppManifest, gdsSafeAreaInset } from './pwa';
 export type { GdsWebAppManifest, GdsWebAppManifestOptions, GdsWebAppManifestIcon, GdsWebAppManifestDisplay } from './pwa';
+export { getGdsThemeColors, getGdsThemeColorMeta } from './theme-colors';
+export type { GdsThemeColors, GdsThemeColorSource, GdsThemeColorMeta, GdsThemeSchemeColors } from './theme-colors';

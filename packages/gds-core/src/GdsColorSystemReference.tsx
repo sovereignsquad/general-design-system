@@ -4,6 +4,8 @@ import { Box, Group, Stack, Text, useComputedColorScheme } from '@mantine/core';
 import {
   ACCENT_ROLES, DOMINANT_ROLES, SECONDARY_ROLES,
   GDS_ACCENT_MODES, GDS_ACCENT_MODE_ENFORCEMENT, GDS_ACCENT_NAMES, GDS_NEUTRAL_TOKENS,
+  getGdsThemeColorMeta,
+  getGdsThemeColors,
   getGdsVibeThemeCssVariables,
   resolveGdsVibeTheme,
   type BrandSemanticRole,
@@ -100,6 +102,7 @@ export function GdsColorSystemReference({ neutralSample }: GdsColorSystemReferen
   const light = getGdsVibeThemeCssVariables('default', 'light');
   const dark = getGdsVibeThemeCssVariables('default', 'dark');
   const colorScheme = useComputedColorScheme('light');
+  const fixedColors = getGdsThemeColors('default');
   const presetPrimary = resolveGdsVibeTheme('default').primary;
 
   return (
@@ -144,6 +147,29 @@ export function GdsColorSystemReference({ neutralSample }: GdsColorSystemReferen
           is a different colour on purpose: the preset&apos;s readable grey, for control and status
           fills, so chrome never reads as body text or as a call to action.
         </Text>
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-fixed-color-reference="">
+        <Text fw={700}>Colours for a manifest and the browser bar</Text>
+        <Text size="sm">
+          A web app manifest and a theme-color tag cannot read a CSS variable. getGdsThemeColors()
+          returns the resolved values of a preset or a brand theme, and getGdsThemeColorMeta() the
+          two tags. Shown for the default preset.
+        </Text>
+        <Group gap="inline-gap" wrap="wrap">
+          {(['page', 'surface', 'brand'] as const).map((role) => (
+            <Stack key={role} gap="text-gap-tight" align="center">
+              <Text size="xs" fw={600}>{role}</Text>
+              <Group gap="inline-gap-xtight" wrap="nowrap" align="flex-start">
+                <Swatch value={fixedColors.light[role]} label="Light" />
+                <Swatch value={fixedColors.dark[role]} label="Dark" />
+              </Group>
+            </Stack>
+          ))}
+        </Group>
+        {getGdsThemeColorMeta('default').map(({ name, media, content }) => (
+          <Text key={media} size="xs" ff="monospace">{`<meta name="${name}" media="${media}" content="${content}">`}</Text>
+        ))}
       </Stack>
 
       <Stack gap="text-gap-tight">
