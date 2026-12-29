@@ -327,6 +327,11 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-notice-max-height: calc(var(--gds-viewport-height, 100vh) * 0.4);
   --gds-layout-menu-max-height: min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4));
   --gds-layout-header-min-height: 3.25rem;
+  --gds-layout-pane-min-height: min(15rem, var(--gds-viewport-height, 100vh));
+  --gds-layout-side-rail-width-compact: min(12.5rem, 30vw);
+  --gds-layout-wrap-basis: min(12rem, 100%);
+  --gds-layout-field-min-width: min(9rem, 100%);
+  --gds-layout-board-column-width-compact: 14rem;
   --gds-layout-grid-columns: 12;
   --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
@@ -374,6 +379,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-heading-h6-size: calc(0.875rem * var(--mantine-scale));
   --gds-heading-h6-line-height: 1.5;
   --gds-heading-h6-weight: 700;
+  --gds-heading-max-size: max(calc(40px * var(--mantine-scale)), 10vw);
   --gds-type-heading-transform: none;
   --gds-type-heading-tracking: normal;
   --gds-type-heading-weight: initial;
@@ -404,6 +410,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-elevation-tooltip: 0 8px 24px rgba(15, 23, 42, 0.08);
   --gds-elevation-sidebar: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
   --gds-elevation-pin: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --gds-opacity-inactive: 0.4;
   --gds-focus-ring-width: 2px;
   --gds-focus-ring-offset: 2px;
   --gds-focus-ring-style: solid;
@@ -542,6 +549,11 @@ html[data-mantine-color-scheme='dark'] {
   letter-spacing: var(--gds-type-heading-tracking, normal);
   font-style: var(--gds-type-heading-style, normal);
 }
+/* A heading word longer than its line breaks. */
+:where(.mantine-Title-root) {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
 .mantine-Button-root {
   font-weight: var(--gds-type-button-weight, 600);
 }
@@ -549,11 +561,6 @@ html[data-mantine-color-scheme='dark'] {
   text-transform: var(--gds-type-button-transform, none);
   letter-spacing: var(--gds-type-button-tracking, normal);
   font-style: var(--gds-type-button-style, normal);
-/* A heading word longer than its line breaks. */
-:where(.mantine-Title-root) {
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
 }
 .mantine-InputWrapper-label, .mantine-Accordion-label, [data-gds-text-role='label'] {
   text-transform: var(--gds-type-label-transform, none);
@@ -3376,6 +3383,11 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   flex-shrink: 0;
 }
 
+/* An icon beside text keeps its size. One sized as a percentage follows its container. */
+:where(svg[data-gds-icon]:not([width$='%'])) {
+  flex-shrink: 0;
+}
+
 /* Named icon sizes. Zero specificity: a rule that sizes an icon in its container wins. */
 :where(svg[data-gds-icon-size='xs']) { width: var(--gds-icon-size-xs, 0.875rem); height: var(--gds-icon-size-xs, 0.875rem); }
 :where(svg[data-gds-icon-size='sm']) { width: var(--gds-icon-size-sm, 1rem); height: var(--gds-icon-size-sm, 1rem); }
@@ -3388,11 +3400,6 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 [data-gds-context-unread] {
   display: inline-block;
   flex-shrink: 0;
-/* An icon beside text keeps its size. One sized as a percentage follows its container. */
-:where(svg[data-gds-icon]:not([width$='%'])) {
-  flex-shrink: 0;
-}
-
   width: var(--gds-space-xs, 0.5rem);
   height: var(--gds-space-xs, 0.5rem);
   margin-inline-start: var(--gds-space-2xs, 0.25rem);

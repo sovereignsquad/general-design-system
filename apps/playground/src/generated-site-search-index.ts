@@ -3078,6 +3078,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsFileButton",
+    "title": "GdsFileButton",
+    "href": "/patterns/access#entry-upload-surfaces",
+    "group": "Components",
+    "description": "Upload Surfaces · Auth, Share, & Access",
+    "keywords": []
+  },
+  {
     "id": "component:GdsFormattedCurrency",
     "title": "GdsFormattedCurrency",
     "href": "/components#component-GdsFormattedCurrency",

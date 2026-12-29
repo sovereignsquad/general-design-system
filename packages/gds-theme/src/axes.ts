@@ -7,6 +7,7 @@
 import type { GdsThemePresetId } from './theme-presets';
 import { getGdsFontLanes, resolveGdsFontLane } from './font-lanes';
 import { resolveGdsAccentTokens, type GdsAccentAxis } from './accent-axis';
+import { resolveGdsLengthPx } from './length';
 
 /** Canonical radius steps. Fixed key set — a theme sets values, it never adds keys. */
 export type GdsRadiusStep = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'pill';
@@ -171,6 +172,16 @@ export interface GdsLayoutAxis {
   menuMaxHeight?: string;
   /** Lowest a shell's default header may be. An explicit `headerHeight` is not held to it. */
   headerMinHeight?: string;
+  /** Least height of a scrolling pane, such as a message list or a board. */
+  paneMinHeight?: string;
+  /** Side rail width between the phone and desktop layouts, such as an upright tablet. */
+  sideRailWidthCompact?: string;
+  /** Width below which text beside other content takes its own row. */
+  wrapBasis?: string;
+  /** Least width of a field in a row of fields. */
+  fieldMinWidth?: string;
+  /** Column width of a `KanbanBoard` with `columnWidth="compact"`. */
+  boardColumnWidthCompact?: string;
   /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
   structure?: Partial<GdsLayoutStructure>;
 }
@@ -255,6 +266,12 @@ export interface GdsTypographyAxis {
   treatments?: Partial<Record<GdsTextRole, Partial<GdsTextTreatment>>>;
   /** Size, line height and weight per heading level. Merged over {@link GDS_DEFAULT_HEADING_SCALE}. */
   headings?: Partial<Record<GdsHeadingLevel, Partial<GdsHeadingSpec>>>;
+  /**
+   * Size an enlarged heading stops growing at, as a px, rem, vw, vi or cqi length. Default `10vw`.
+   * Never below the theme's largest heading at 100% text, so on a phone an enlarged heading is at
+   * most that size and headings at 100% are unchanged. `100vw` lifts the limit.
+   */
+  headingMaxSize?: string;
 }
 
 /** A heading level, `h1` to `h6`. */
@@ -266,12 +283,6 @@ export interface GdsHeadingSpec {
   size: GdsTextSizeStep | string;
   /** Unitless line height, 1.0 to 2.5. */
   lineHeight: number;
-  /**
-   * Size an enlarged heading stops growing at, as a px, rem, vw, vi or cqi length. Default `10vw`.
-   * Never below the theme's largest heading at 100% text, so on a phone an enlarged heading is at
-   * most that size and headings at 100% are unchanged. `100vw` lifts the limit.
-   */
-  headingMaxSize?: string;
   /** Font weight, 100 to 900 in steps of 100. A heading text treatment's `weight` replaces it on every level. */
   weight: number;
 }
@@ -363,6 +374,8 @@ export interface GdsReactionAxis {
   active?: GdsReactionIntensity;
   pressed?: GdsReactionIntensity;
   focusRing?: Partial<GdsFocusRingSpec>;
+  /** Opacity of an item that is being dragged, or a control that has nothing to do now. Above 0, at most 1. */
+  inactiveOpacity?: number;
   /** Which properties may transition. Restricting scope is a performance and a11y lever. */
   transitionScope?: Array<'color' | 'background' | 'border' | 'shadow' | 'transform' | 'opacity'>;
 }
@@ -380,8 +393,6 @@ export type GdsPrimaryActionStyle = 'filled' | 'outline' | 'pill' | 'block';
 
 /** A theme's surface treatment: stroke, card accents and disclosure framing. */
 export interface GdsSurfaceAxis {
-  /** Opacity of an item that is being dragged, or a control that has nothing to do now. Above 0, at most 1. */
-  inactiveOpacity?: number;
   /** Border width of bordered cards, papers and default-variant inputs and disclosure items. 0px to 4px. */
   strokeWidth?: string;
   /** Border width of buttons. 0px to 4px. */
@@ -711,6 +722,11 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   noticeMaxHeight: 'calc(var(--gds-viewport-height, 100vh) * 0.4)',
   menuMaxHeight: 'min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4))',
   headerMinHeight: '3.25rem',
+  paneMinHeight: 'min(15rem, var(--gds-viewport-height, 100vh))',
+  sideRailWidthCompact: 'min(12.5rem, 30vw)',
+  wrapBasis: 'min(12rem, 100%)',
+  fieldMinWidth: 'min(9rem, 100%)',
+  boardColumnWidthCompact: '14rem',
   structure: {
     navigation: 'sidebar',
     sidebarStyle: 'full',
@@ -798,6 +814,7 @@ export const GDS_DEFAULT_TYPOGRAPHY_AXIS: GdsTypographyAxis = {
   },
   weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
   lineHeights: { xs: 1.4, sm: 1.45, md: 1.55, lg: 1.6, xl: 1.65, '2xl': 1.25, '3xl': 1.2, '4xl': 1.15 },
+  headingMaxSize: '10vw',
 };
 
 /** Every heading level. */
@@ -814,7 +831,6 @@ export const GDS_DEFAULT_HEADING_SCALE: Record<GdsHeadingLevel, GdsHeadingSpec> 
 };
 
 /** Every text role. */
-  headingMaxSize: '10vw',
 export const GDS_TEXT_ROLES: readonly GdsTextRole[] = ['heading', 'label', 'button', 'overline'];
 
 /** Text treatments the default theme renders: as typed, normal tracking, an uppercase overline. */
@@ -826,6 +842,7 @@ export const GDS_DEFAULT_TEXT_TREATMENTS: Record<GdsTextRole, GdsTextTreatment> 
 };
 
 const HEADING_LENGTH = /^\d*\.?\d+(rem|px)$/;
+const HEADING_MAX_LENGTH = /^\d*\.?\d+(px|rem|vw|vi|cqi)$/;
 
 const TEXT_TRANSFORMS: readonly GdsTextTransform[] = ['none', 'uppercase', 'lowercase', 'capitalize'];
 
@@ -1220,6 +1237,11 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-notice-max-height': merged.noticeMaxHeight,
     '--gds-layout-menu-max-height': merged.menuMaxHeight,
     '--gds-layout-header-min-height': merged.headerMinHeight,
+    '--gds-layout-pane-min-height': merged.paneMinHeight,
+    '--gds-layout-side-rail-width-compact': merged.sideRailWidthCompact,
+    '--gds-layout-wrap-basis': merged.wrapBasis,
+    '--gds-layout-field-min-width': merged.fieldMinWidth,
+    '--gds-layout-board-column-width-compact': merged.boardColumnWidthCompact,
     '--gds-layout-grid-columns': String(structure.gridColumns),
     // `initial` leaves the property guaranteed-invalid, so each shell's own fallback width applies.
     '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[structure.contentWidth],
@@ -1313,6 +1335,8 @@ export function resolveGdsTypographyTokens(
   tokens['--gds-font-family-body'] = resolveGdsFontLane(merged.lanes.body).body;
   tokens['--gds-font-family-display'] = resolveGdsFontLane(merged.lanes.display).heading;
   tokens['--gds-font-family-mono'] = resolveGdsFontLane(merged.lanes.mono).mono;
+  let largestHeadingPx = 0;
+  const unresolvedHeadings: string[] = [];
   for (const level of GDS_HEADING_LEVELS) {
     const spec = { ...GDS_DEFAULT_HEADING_SCALE[level], ...(axis.headings?.[level] ?? {}) };
     const step = GDS_TEXT_STEPS.includes(spec.size as GdsTextSizeStep);
@@ -1325,18 +1349,25 @@ export function resolveGdsTypographyTokens(
     tokens[`--gds-heading-${level}-size`] = step
       ? `var(--gds-font-size-${spec.size})`
       : `calc(${String(spec.size).trim()} * var(--mantine-scale))`;
+    const px = resolveGdsLengthPx(tokens[step ? `--gds-font-size-${spec.size}` : `--gds-heading-${level}-size`]);
+    if (px === null) unresolvedHeadings.push(`var(--gds-heading-${level}-size)`);
+    else largestHeadingPx = Math.max(largestHeadingPx, px);
     if (!Number.isInteger(spec.weight) || spec.weight < 100 || spec.weight > 900 || spec.weight % 100 !== 0) {
       throw new GdsAxisError(`${themeId}: ${level} weight is ${spec.weight}; it must be 100 to 900 in steps of 100.`);
     }
     tokens[`--gds-heading-${level}-line-height`] = String(spec.lineHeight);
     tokens[`--gds-heading-${level}-weight`] = String(spec.weight);
   }
+  const headingMaxSize = String(merged.headingMaxSize).trim();
+  if (!HEADING_MAX_LENGTH.test(headingMaxSize)) {
+    throw new GdsAxisError(`${themeId}: heading maximum size is "${merged.headingMaxSize}"; use a px, rem, vw, vi or cqi length.`);
+  }
+  // The floor is in px, so it does not grow with the root font size: at 100% text no heading is limited.
+  tokens['--gds-heading-max-size'] = `max(${[`calc(${largestHeadingPx}px * var(--mantine-scale))`, ...unresolvedHeadings, headingMaxSize].join(', ')})`;
   for (const role of GDS_TEXT_ROLES) {
     const treatment = { ...GDS_DEFAULT_TEXT_TREATMENTS[role], ...(axis.treatments?.[role] ?? {}) };
     if (!TEXT_TRANSFORMS.includes(treatment.transform)) {
       throw new GdsAxisError(`${themeId}: "${role}" text transform is "${treatment.transform}"; it must be one of ${TEXT_TRANSFORMS.join(', ')}.`);
-  let largestHeadingPx = 0;
-  const unresolvedHeadings: string[] = [];
     }
     if (!TRACKING.test(String(treatment.tracking).trim())) {
       throw new GdsAxisError(`${themeId}: "${role}" tracking is "${treatment.tracking}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
@@ -1349,21 +1380,12 @@ export function resolveGdsTypographyTokens(
       throw new GdsAxisError(`${themeId}: "${role}" font style is "${treatment.style}"; it must be "normal" or "italic".`);
     }
     tokens[`--gds-type-${role}-transform`] = treatment.transform;
-    const px = resolveGdsLengthPx(tokens[step ? `--gds-font-size-${spec.size}` : `--gds-heading-${level}-size`]);
-    if (px === null) unresolvedHeadings.push(`var(--gds-heading-${level}-size)`);
-    else largestHeadingPx = Math.max(largestHeadingPx, px);
     tokens[`--gds-type-${role}-tracking`] = treatment.tracking;
     // An undeclared heading weight leaves each heading level its own weight.
     tokens[`--gds-type-${role}-weight`] = role === 'heading' && axis.treatments?.heading?.weight === undefined ? 'initial' : String(weight);
     tokens[`--gds-type-${role}-style`] = treatment.style;
   }
   return tokens;
-  const headingMaxSize = String(merged.headingMaxSize).trim();
-  if (!HEADING_MAX_LENGTH.test(headingMaxSize)) {
-    throw new GdsAxisError(`${themeId}: heading maximum size is "${merged.headingMaxSize}"; use a px, rem, vw, vi or cqi length.`);
-  }
-  // The floor is in px, so it does not grow with the root font size: at 100% text no heading is limited.
-  tokens['--gds-heading-max-size'] = `max(${[`calc(${largestHeadingPx}px * var(--mantine-scale))`, ...unresolvedHeadings, headingMaxSize].join(', ')})`;
 }
 
 /**
@@ -1480,6 +1502,7 @@ export const GDS_DEFAULT_REACTION_AXIS: GdsReactionAxis = {
   active: 'subtle',
   pressed: 'standard',
   focusRing: GDS_DEFAULT_FOCUS_RING,
+  inactiveOpacity: 0.4,
   transitionScope: ['color', 'background', 'border', 'shadow', 'transform'],
 };
 
@@ -1520,7 +1543,6 @@ export function resolveGdsMotionTokens(axis: GdsMotionAxis | undefined, themeId 
 export function resolveGdsReactionTokens(axis: GdsReactionAxis = GDS_DEFAULT_REACTION_AXIS, themeId = 'theme'): Record<string, string> {
   const merged: GdsReactionAxis = {
     ...GDS_DEFAULT_REACTION_AXIS,
-  inactiveOpacity: 0.4,
     ...axis,
     focusRing: { ...GDS_DEFAULT_FOCUS_RING, ...(axis.focusRing ?? {}) },
     transitionScope: axis.transitionScope ?? GDS_DEFAULT_REACTION_AXIS.transitionScope,
@@ -1544,7 +1566,13 @@ export function resolveGdsReactionTokens(axis: GdsReactionAxis = GDS_DEFAULT_REA
     );
   }
 
+  const inactiveOpacity = Number(merged.inactiveOpacity);
+  if (!(inactiveOpacity > 0 && inactiveOpacity <= 1)) {
+    throw new GdsAxisError(`${themeId}: inactive opacity is "${merged.inactiveOpacity}"; use a number above 0 and at most 1.`);
+  }
+
   const tokens: Record<string, string> = {
+    '--gds-opacity-inactive': String(inactiveOpacity),
     '--gds-focus-ring-width': ring.width,
     '--gds-focus-ring-offset': ring.offset,
     '--gds-focus-ring-style': ring.style,
@@ -1584,13 +1612,7 @@ function surfaceKeyword<T extends string>(value: T, allowed: readonly T[], field
  * bottom-ruled disclosure items.
  */
 export function resolveGdsSurfaceTokens(axis: GdsSurfaceAxis = GDS_DEFAULT_SURFACE_AXIS, themeId = 'theme'): Record<string, string> {
-  const inactiveOpacity = Number(merged.inactiveOpacity);
-  if (!(inactiveOpacity > 0 && inactiveOpacity <= 1)) {
-    throw new GdsAxisError(`${themeId}: inactive opacity is "${merged.inactiveOpacity}"; use a number above 0 and at most 1.`);
-  }
-
   const merged: Required<GdsSurfaceAxis> = { ...GDS_DEFAULT_SURFACE_AXIS, ...axis };
-    '--gds-opacity-inactive': String(inactiveOpacity),
   surfacePx(merged.strokeWidth, 0, 4, 'strokeWidth', themeId);
   surfacePx(merged.controlStrokeWidth, 0, 4, 'controlStrokeWidth', themeId);
   surfacePx(merged.accentStripeWidth, 2, 12, 'accentStripeWidth', themeId);

@@ -207,6 +207,13 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
 | `--gds-layout-menu-max-height` | Offered for the `mah` of a scrolling list or menu: the smaller of 15rem and 40% of the visible viewport |
 | `--gds-layout-header-min-height` | Lowest the default header of `DiscoveryShell` and `PublicShell` may be (3.25rem) |
+| `--gds-layout-pane-min-height` | Offered as the least height of a scrolling pane: 15rem, at most the visible viewport |
+| `--gds-layout-side-rail-width-compact` | Offered for a side rail between the phone and desktop layouts: 12.5rem, at most 30% of the viewport width |
+| `--gds-opacity-inactive` | Used for the opacity of a dragged `KanbanBoard` card and a `GdsSortableList` move button at the end of the list (0.4) |
+| `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used by `GdsSwipeActions` |
+| `--gds-layout-field-min-width` | Offered for the `miw` of a field in a row of fields: 9rem, at most the container |
+| `--gds-layout-board-column-width-compact` | Column width of `KanbanBoard` with `columnWidth="compact"` (14rem) |
+| `--gds-heading-max-size` | Size an enlarged heading stops growing at: 10% of the viewport width, at least the largest heading at 100% text |
 | `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe (3px) |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
 | `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |

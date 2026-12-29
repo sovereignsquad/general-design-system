@@ -586,7 +586,10 @@ export interface KanbanBoardProps<
    * (e.g. a dedicated mobile-only or desktop-only route).
    */
   orientation?: 'auto' | KanbanOrientation;
-  /** Minimum column width in multi-column layout. Defaults to `'17.5rem'` (scales with root font size). */
+  /**
+   * Minimum column width in multi-column layout. Defaults to `'17.5rem'` (scales with root font size).
+   * `'compact'` is the narrower `--gds-layout-board-column-width-compact`, for a board with many columns.
+   */
   columnWidth?: number | string;
   /**
    * Wheel-gesture routing over the multi-column horizontal scroll area.
@@ -710,7 +713,7 @@ export function KanbanBoard<
   renderItem,
   emptyColumnLabel,
   orientation = 'auto',
-  columnWidth = '17.5rem',
+  columnWidth: columnWidthProp = '17.5rem',
   columnPanZone = 'none',
   boardLabel,
   enableDrag = false,
@@ -730,6 +733,7 @@ export function KanbanBoard<
   onDragEnd,
 }: KanbanBoardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
+  const columnWidth = columnWidthProp === 'compact' ? 'var(--gds-layout-board-column-width-compact, 14rem)' : columnWidthProp;
   const autoOrientation = useGdsKanbanOrientation();
   const resolvedOrientation = orientation === 'auto' ? autoOrientation : orientation;
   const regionLabel = boardLabel ?? (typeof title === 'string' ? title : t('gds.kanban.boardLabel', 'Kanban board'));

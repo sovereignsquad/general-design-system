@@ -5,9 +5,9 @@
       "generator": "scripts/generate-dtcg-tokens.mjs",
       "source": "createGdsTokenGraph() from @sovereignsquad/gds-theme",
       "themeCount": 30,
-      "tokenCount": 14664,
+      "tokenCount": 14874,
       "atmosphereTokenCount": 510,
-      "semanticTokenCount": 14154,
+      "semanticTokenCount": 14364,
       "globalTokenCount": 40,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
@@ -4480,6 +4480,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(40px * var(--mantine-scale)), 10vw)",
+          "$description": "default semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(40px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(40px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -4570,6 +4585,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "default semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -4641,6 +4671,21 @@
               "scheme": {
                 "light": "initial",
                 "dark": "initial"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "default semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -4810,6 +4855,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "default semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -4885,6 +4945,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "default semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -4896,6 +4971,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "default semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -5151,6 +5241,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "default semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -11774,6 +11879,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(36px * var(--mantine-scale)), 10vw)",
+          "$description": "high-contrast semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(36px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(36px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -11864,6 +11984,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "high-contrast semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -11935,6 +12070,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "high-contrast semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -12104,6 +12254,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "high-contrast semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -12179,6 +12344,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "high-contrast semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -12190,6 +12370,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "high-contrast semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -12460,6 +12655,21 @@
               "scheme": {
                 "light": "rgba(255, 255, 255, 0.72)",
                 "dark": "rgba(255, 255, 255, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "high-contrast semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -19083,6 +19293,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(36px * var(--mantine-scale)), 10vw)",
+          "$description": "colorblind-safe semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(36px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(36px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -19173,6 +19398,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "colorblind-safe semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -19244,6 +19484,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "colorblind-safe semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -19413,6 +19668,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "colorblind-safe semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -19488,6 +19758,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "colorblind-safe semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -19499,6 +19784,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "colorblind-safe semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -19769,6 +20069,21 @@
               "scheme": {
                 "light": "rgba(242, 246, 250, 0.72)",
                 "dark": "rgba(242, 246, 250, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "colorblind-safe semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -26392,6 +26707,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(48px * var(--mantine-scale)), 10vw)",
+          "$description": "dark-public semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(48px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(48px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -26482,6 +26812,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "dark-public semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -26553,6 +26898,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "dark-public semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -26722,6 +27082,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "dark-public semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -26797,6 +27172,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "dark-public semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -26808,6 +27198,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "dark-public semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -27093,6 +27498,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "dark-public semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -33716,6 +34136,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(36px * var(--mantine-scale)), 10vw)",
+          "$description": "flat-surface semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(36px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(36px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -33806,6 +34241,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "flat-surface semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -33877,6 +34327,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "flat-surface semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -34046,6 +34511,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "flat-surface semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -34121,6 +34601,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "flat-surface semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -34132,6 +34627,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "flat-surface semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -34402,6 +34912,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "flat-surface semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -41025,6 +41550,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "editorial semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -41115,6 +41655,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "editorial semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -41186,6 +41741,21 @@
               "scheme": {
                 "light": "initial",
                 "dark": "initial"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "editorial semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -41355,6 +41925,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "editorial semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -41430,6 +42015,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "editorial semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -41441,6 +42041,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "editorial semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -41696,6 +42311,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "editorial semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -48319,6 +48949,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(38px * var(--mantine-scale)), 10vw)",
+          "$description": "brand semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(38px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(38px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -48409,6 +49054,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "brand semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -48480,6 +49140,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "brand semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -48649,6 +49324,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "brand semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -48724,6 +49414,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "brand semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -48735,6 +49440,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "brand semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -48990,6 +49710,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "brand semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -55613,6 +56348,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(32px * var(--mantine-scale)), 10vw)",
+          "$description": "partner-discovery semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(32px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(32px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -55703,6 +56453,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "partner-discovery semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -55774,6 +56539,21 @@
               "scheme": {
                 "light": "initial",
                 "dark": "initial"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "partner-discovery semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -55943,6 +56723,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "partner-discovery semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -56018,6 +56813,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "partner-discovery semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -56029,6 +56839,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "partner-discovery semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -56284,6 +57109,21 @@
               "scheme": {
                 "light": "rgba(244, 247, 251, 0.72)",
                 "dark": "rgba(244, 247, 251, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "partner-discovery semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -62907,6 +63747,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(40px * var(--mantine-scale)), 10vw)",
+          "$description": "harbor semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(40px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(40px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -62997,6 +63852,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "harbor semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -63068,6 +63938,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "harbor semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -63237,6 +64122,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "harbor semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -63312,6 +64212,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "harbor semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -63323,6 +64238,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "harbor semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -63578,6 +64508,21 @@
               "scheme": {
                 "light": "rgba(250,247,241,0.72)",
                 "dark": "rgba(250,247,241,0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "harbor semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -70201,6 +71146,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(38px * var(--mantine-scale)), 10vw)",
+          "$description": "ochre semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(38px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(38px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -70291,6 +71251,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "ochre semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -70362,6 +71337,21 @@
               "scheme": {
                 "light": "initial",
                 "dark": "initial"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "ochre semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -70531,6 +71521,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "ochre semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -70606,6 +71611,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "ochre semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -70617,6 +71637,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "ochre semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -70872,6 +71907,21 @@
               "scheme": {
                 "light": "rgba(251,247,238,0.72)",
                 "dark": "rgba(251,247,238,0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "ochre semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -77495,6 +78545,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "meadow semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -77585,6 +78650,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "meadow semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -77656,6 +78736,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "meadow semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -77825,6 +78920,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "meadow semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -77900,6 +79010,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "meadow semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -77911,6 +79036,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "meadow semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -78166,6 +79306,21 @@
               "scheme": {
                 "light": "rgba(242, 248, 236, 0.72)",
                 "dark": "rgba(242, 248, 236, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "meadow semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -84834,6 +85989,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(52px * var(--mantine-scale)), 10vw)",
+          "$description": "linen semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(52px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(52px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -84924,6 +86094,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "linen semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -84995,6 +86180,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "linen semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -85164,6 +86364,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "linen semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -85239,6 +86454,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "linen semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -85250,6 +86480,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "linen semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -85505,6 +86750,21 @@
               "scheme": {
                 "light": "rgba(242, 237, 229, 0.72)",
                 "dark": "rgba(242, 237, 229, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "linen semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -92128,6 +93388,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(56px * var(--mantine-scale)), 10vw)",
+          "$description": "sunset semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(56px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(56px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -92218,6 +93493,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "sunset semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -92289,6 +93579,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "sunset semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -92458,6 +93763,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "sunset semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -92533,6 +93853,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "sunset semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -92544,6 +93879,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "sunset semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -92799,6 +94149,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "sunset semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -99422,6 +100787,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(38px * var(--mantine-scale)), 10vw)",
+          "$description": "oceanic semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(38px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(38px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -99512,6 +100892,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "oceanic semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -99583,6 +100978,21 @@
               "scheme": {
                 "light": "100%",
                 "dark": "100%"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "oceanic semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -99752,6 +101162,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "oceanic semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -99827,6 +101252,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "oceanic semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -99838,6 +101278,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "oceanic semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -100093,6 +101548,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "oceanic semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -106716,6 +108186,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(38px * var(--mantine-scale)), 10vw)",
+          "$description": "forest semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(38px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(38px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -106806,6 +108291,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "forest semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -106877,6 +108377,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "forest semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -107046,6 +108561,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "forest semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -107121,6 +108651,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "forest semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -107132,6 +108677,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "forest semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -107387,6 +108947,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "forest semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -114010,6 +115585,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(48px * var(--mantine-scale)), 10vw)",
+          "$description": "ruby semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(48px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(48px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -114100,6 +115690,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "ruby semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -114171,6 +115776,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "ruby semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -114340,6 +115960,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "ruby semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -114415,6 +116050,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "ruby semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -114426,6 +116076,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "ruby semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -114681,6 +116346,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "ruby semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -121304,6 +122984,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "amber semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -121394,6 +123089,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "amber semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -121465,6 +123175,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "amber semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -121634,6 +123359,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "amber semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -121709,6 +123449,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "amber semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -121720,6 +123475,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "amber semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -122005,6 +123775,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "amber semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -128628,6 +130413,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(32px * var(--mantine-scale)), 10vw)",
+          "$description": "neon-night semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(32px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(32px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -128718,6 +130518,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "neon-night semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -128789,6 +130604,21 @@
               "scheme": {
                 "light": "100%",
                 "dark": "100%"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "neon-night semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -128958,6 +130788,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "neon-night semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -129033,6 +130878,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "neon-night semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -129044,6 +130904,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "neon-night semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -129344,6 +131219,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "neon-night semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -135967,6 +137857,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(32px * var(--mantine-scale)), 10vw)",
+          "$description": "skyline semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(32px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(32px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -136057,6 +137962,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "skyline semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -136128,6 +138048,21 @@
               "scheme": {
                 "light": "100%",
                 "dark": "100%"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "skyline semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -136297,6 +138232,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "skyline semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -136372,6 +138322,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "skyline semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -136383,6 +138348,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "skyline semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -136683,6 +138663,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "skyline semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -143306,6 +145301,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(48px * var(--mantine-scale)), 10vw)",
+          "$description": "aurora semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(48px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(48px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -143396,6 +145406,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "aurora semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -143467,6 +145492,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "aurora semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -143636,6 +145676,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "aurora semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -143711,6 +145766,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "aurora semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -143722,6 +145792,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "aurora semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -144007,6 +146092,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "aurora semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -150630,6 +152730,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "coral semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -150720,6 +152835,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "coral semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -150791,6 +152921,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "coral semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -150960,6 +153105,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "coral semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -151035,6 +153195,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "coral semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -151046,6 +153221,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "coral semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -151331,6 +153521,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "coral semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -157954,6 +160159,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(32px * var(--mantine-scale)), 10vw)",
+          "$description": "mint semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(32px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(32px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -158044,6 +160264,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "mint semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -158115,6 +160350,21 @@
               "scheme": {
                 "light": "100%",
                 "dark": "100%"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "mint semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -158284,6 +160534,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "mint semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -158359,6 +160624,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "mint semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -158370,6 +160650,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "mint semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -158625,6 +160920,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "mint semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -165248,6 +167558,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "orchid semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -165338,6 +167663,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "orchid semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -165409,6 +167749,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "orchid semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -165578,6 +167933,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "orchid semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -165653,6 +168023,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "orchid semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -165664,6 +168049,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "orchid semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -165949,6 +168349,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "orchid semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -172572,6 +174987,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(48px * var(--mantine-scale)), 10vw)",
+          "$description": "royal semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(48px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(48px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -172662,6 +175092,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "royal semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -172733,6 +175178,21 @@
               "scheme": {
                 "light": "var(--container-size-sm)",
                 "dark": "var(--container-size-sm)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "royal semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -172902,6 +175362,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "royal semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -172977,6 +175452,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "royal semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -172988,6 +175478,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "royal semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -173273,6 +175778,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "royal semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -179896,6 +182416,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(38px * var(--mantine-scale)), 10vw)",
+          "$description": "warm semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(38px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(38px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -179986,6 +182521,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "warm semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -180057,6 +182607,21 @@
               "scheme": {
                 "light": "var(--container-size-xl)",
                 "dark": "var(--container-size-xl)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "warm semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -180226,6 +182791,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "warm semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -180301,6 +182881,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "warm semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -180312,6 +182907,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "warm semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -180567,6 +183177,21 @@
               "scheme": {
                 "light": "rgba(248, 250, 252, 0.72)",
                 "dark": "rgba(248, 250, 252, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "warm semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -187190,6 +189815,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(36px * var(--mantine-scale)), 10vw)",
+          "$description": "gilded semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(36px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(36px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -187280,6 +189920,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "gilded semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -187351,6 +190006,21 @@
               "scheme": {
                 "light": "var(--container-size-sm)",
                 "dark": "var(--container-size-sm)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "gilded semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -187520,6 +190190,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "gilded semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -187595,6 +190280,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "gilded semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -187606,6 +190306,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "gilded semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -187861,6 +190576,21 @@
               "scheme": {
                 "light": "rgba(255, 249, 232, 0.72)",
                 "dark": "rgba(255, 249, 232, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "gilded semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -194484,6 +197214,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(48px * var(--mantine-scale)), 10vw)",
+          "$description": "cosmic semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(48px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(48px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -194574,6 +197319,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "cosmic semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -194645,6 +197405,21 @@
               "scheme": {
                 "light": "100%",
                 "dark": "100%"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "cosmic semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -194814,6 +197589,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "cosmic semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -194889,6 +197679,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "cosmic semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -194900,6 +197705,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "cosmic semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -195155,6 +197975,21 @@
               "scheme": {
                 "light": "rgba(255, 255, 255, 0.72)",
                 "dark": "rgba(255, 255, 255, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "cosmic semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -201778,6 +204613,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(44px * var(--mantine-scale)), 10vw)",
+          "$description": "monochrome semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(44px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(44px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -201868,6 +204718,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "monochrome semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -201939,6 +204804,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "monochrome semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -202108,6 +204988,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "monochrome semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -202183,6 +205078,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "monochrome semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -202194,6 +205104,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "monochrome semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -202449,6 +205374,21 @@
               "scheme": {
                 "light": "rgba(255, 255, 255, 0.72)",
                 "dark": "rgba(255, 255, 255, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "monochrome semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -209072,6 +212012,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(36px * var(--mantine-scale)), 10vw)",
+          "$description": "wireframe semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(36px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(36px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -209162,6 +212117,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "wireframe semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -209233,6 +212203,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "wireframe semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -209402,6 +212387,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "wireframe semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -209477,6 +212477,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "wireframe semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -209488,6 +212503,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "wireframe semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -209743,6 +212773,21 @@
               "scheme": {
                 "light": "rgba(237, 237, 237, 0.72)",
                 "dark": "rgba(237, 237, 237, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "wireframe semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }
@@ -216366,6 +219411,21 @@
             }
           }
         },
+        "heading-max-size": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "max(calc(40px * var(--mantine-scale)), 10vw)",
+          "$description": "cobalt semantic role \"heading-max-size\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "heading-max-size",
+              "lane": "semantic",
+              "scheme": {
+                "light": "max(calc(40px * var(--mantine-scale)), 10vw)",
+                "dark": "max(calc(40px * var(--mantine-scale)), 10vw)"
+              }
+            }
+          }
+        },
         "icon-size-action": {
           "$type": "dimension",
           "$value": "1.25rem",
@@ -216456,6 +219516,21 @@
             }
           }
         },
+        "layout-board-column-width-compact": {
+          "$type": "dimension",
+          "$value": "14rem",
+          "$description": "cobalt semantic role \"layout-board-column-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-board-column-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "14rem",
+                "dark": "14rem"
+              }
+            }
+          }
+        },
         "layout-bottom-bar-height": {
           "$type": "dimension",
           "$value": "64px",
@@ -216527,6 +219602,21 @@
               "scheme": {
                 "light": "var(--container-size-md)",
                 "dark": "var(--container-size-md)"
+              }
+            }
+          }
+        },
+        "layout-field-min-width": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(9rem, 100%)",
+          "$description": "cobalt semantic role \"layout-field-min-width\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-field-min-width",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(9rem, 100%)",
+                "dark": "min(9rem, 100%)"
               }
             }
           }
@@ -216696,6 +219786,21 @@
             }
           }
         },
+        "layout-pane-min-height": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(15rem, var(--gds-viewport-height, 100vh))",
+          "$description": "cobalt semantic role \"layout-pane-min-height\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-pane-min-height",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(15rem, var(--gds-viewport-height, 100vh))",
+                "dark": "min(15rem, var(--gds-viewport-height, 100vh))"
+              }
+            }
+          }
+        },
         "layout-rail-width": {
           "$type": "dimension",
           "$value": "72px",
@@ -216771,6 +219876,21 @@
             }
           }
         },
+        "layout-side-rail-width-compact": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12.5rem, 30vw)",
+          "$description": "cobalt semantic role \"layout-side-rail-width-compact\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-side-rail-width-compact",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12.5rem, 30vw)",
+                "dark": "min(12.5rem, 30vw)"
+              }
+            }
+          }
+        },
         "layout-sidebar-width": {
           "$type": "dimension",
           "$value": "280px",
@@ -216782,6 +219902,21 @@
               "scheme": {
                 "light": "280px",
                 "dark": "280px"
+              }
+            }
+          }
+        },
+        "layout-wrap-basis": {
+          "$type": "com.sovereignsquad.gds.cssComputed",
+          "$value": "min(12rem, 100%)",
+          "$description": "cobalt semantic role \"layout-wrap-basis\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "layout-wrap-basis",
+              "lane": "semantic",
+              "scheme": {
+                "light": "min(12rem, 100%)",
+                "dark": "min(12rem, 100%)"
               }
             }
           }
@@ -217037,6 +220172,21 @@
               "scheme": {
                 "light": "rgba(241, 245, 249, 0.72)",
                 "dark": "rgba(241, 245, 249, 0.72)"
+              }
+            }
+          }
+        },
+        "opacity-inactive": {
+          "$type": "number",
+          "$value": "0.4",
+          "$description": "cobalt semantic role \"opacity-inactive\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "opacity-inactive",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.4",
+                "dark": "0.4"
               }
             }
           }

@@ -227,6 +227,7 @@ import {
   MetadataText,
   SimpleDataTable,
   UploadDropzone,
+  GdsFileButton,
   CommandRegistryProvider,
   useCommandLauncher,
   GdsTelemetryProvider,
@@ -2313,6 +2314,25 @@ const KANBAN_LOAD_MORE_VOCAB = createGdsVocabularyPack('board', {
 // is the server total the header badge reports.
 type KanbanDemoColumn = KanbanColumnData & { backlog: KanbanColumnData['items'] };
 
+function FileButtonDemo() {
+  const [names, setNames] = useState<string[]>([]);
+  return (
+    <SectionPanel title="File button" description="A plain button that opens the file dialog, for a place with no room for a drop area.">
+      <GdsStack gap="xs">
+        <GdsInline gap="xs">
+          <GdsFileButton accept="image/*" multiple leftSection={<GdsIcon icon="Upload" />} onFiles={(files) => setNames(files.map((file) => file.name))}>
+            Choose photos
+          </GdsFileButton>
+          <GdsFileButton variant="outline" accept=".csv" onFiles={(files) => setNames(files.map((file) => file.name))}>
+            Import a CSV file
+          </GdsFileButton>
+        </GdsInline>
+        <BodyText role="status">{names.join(', ')}</BodyText>
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function KanbanBoardDemo() {
   const [columns, setColumns] = useState<KanbanDemoColumn[]>([
     {
@@ -2399,6 +2419,7 @@ function KanbanBoardDemo() {
           </InlineText>
         }
         boardLabel="Sprint board"
+        columnWidth="compact"
         columns={columns}
         onMoveItem={handleMoveItem}
         enableDrag
@@ -4203,6 +4224,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'upload-surfaces':
       return (
         <GdsStack gap="sm">
+          <FileButtonDemo />
           <UploadDropzone
             title="Upload reference assets"
             description="Use the shared dropzone in upload-first flows. GDS renders state and policy; the product owns storage."

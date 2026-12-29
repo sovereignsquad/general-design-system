@@ -78,6 +78,7 @@ export const DESIGN_VALUE_TOKENS = {
     [640, '--gds-layout-lede-max-width'],
     [540, '--gds-layout-form-max-width'],
     [52, '--gds-layout-header-min-height'],
+    [224, '--gds-layout-board-column-width-compact'],
     [1, '--gds-stroke-width'],
     [2, '--gds-focus-ring-width'],
   ],

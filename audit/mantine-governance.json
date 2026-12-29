@@ -193,6 +193,7 @@
         "packages/gds-core/src/DetailFactsTable.tsx",
         "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/GdsChoiceControls.tsx",
+        "packages/gds-core/src/GdsLayoutSizesReference.client.tsx",
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
         "packages/gds-core/src/GdsThemeGeometryReference.tsx",
         "packages/gds-core/src/HeroSearchPanel.client.tsx",

@@ -1,6 +1,6 @@
 # General Design System (GDS)
 
-> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->375<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
+> GDS is a governed, cross-project React design system published as `@sovereignsquad/gds`. It is built on Mantine and ships <!-- gds:count:components -->376<!-- /gds:count --> components, design tokens, theme presets, and runtime systems (forms, tables, overlays, notifications, access gates, i18n). Every product surface is composed from shipped GDS contracts — never reinvented locally.
 
 This file is the entry point for AI coding agents (any LLM-powered coding tool). It tells you what GDS is, how to install it, the non-negotiable rules, and where to read more. When building UI for a project that uses GDS, follow these rules and compose the shipped components — do not author parallel primitives or raw CSS.
 
@@ -129,6 +129,11 @@ Start a full page from a governed page template when one matches the task, befor
 - Touch swipe: `GdsSwipeActions` on list rows, `GdsMessageThread swipeActions` on messages. Do not add gesture code around GDS markup.
 - Semantic colour: `GdsButton` / `GdsActionIcon` / `SemanticButton` `tone` (`primary`, `success`, `warning`, `danger`, `neutral`), `GdsBadge tone` (plus `info`) with `emphasis="soft"`. Do not pass colour names.
 - Count on a button or tab icon: `GdsCountBadge anchorFit="full" anchor={control}`; put the count in the control's accessible name.
+- Rows and panes: `miw="var(--gds-layout-wrap-basis)"` on text beside buttons, `miw="var(--gds-layout-field-min-width)"` on fields in a row, `useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' })` and its `style` on a scrolling pane, `KanbanBoard columnWidth="compact"` for many columns.
+- Side rail on an upright tablet: `--gds-layout-side-rail-width-compact`. Dragged or inactive item: `opacity: var(--gds-opacity-inactive)`. A `GdsIcon` never shrinks in a row; add no `flexShrink`.
+- Touch and orientation: `useGdsPointer()` is `coarse` or `fine`, `useGdsOrientation()` is `portrait` or `landscape`; no `matchMedia` of your own.
+- File button: `GdsFileButton` (`accept`, `multiple`, `onFiles`). Do not style a file input.
+- Colours for a manifest, a `theme-color` tag or a build script: `getGdsThemeColors(theme)` and `getGdsThemeColorMeta(theme)` from `@sovereignsquad/gds-theme/tokens`. Do not copy hex values.
 - Screen height: `useGdsViewportHeight()` is `short`, `regular` or `tall` (`gdsHeightBreakpointByAlias`); no device widths or height queries of your own.
 - Person avatar: `GdsGeneratedAvatar` (`src`, `size`, `ringTone`, decorative `frame` artwork). Do not draw your own rings.
 - Breakpoints: `useGdsBreakpoint('md')` is `true` from the theme's `md` width up (`false` before mount). Do not write your own media queries. Group related fields with `Fieldset` (`legend`, `disabled`).
