@@ -59,6 +59,14 @@ describe('findRawCssValues', () => {
     expect(rule(declaration)).toContain(`${declaration.split(':')[0]}:color`);
   });
 
+  it.each([
+    'border-inline-color: red', 'border-block-start-color: red', 'border-inline-start: 1px solid red',
+    'text-decoration: underline red', 'column-rule-color: red', 'text-emphasis-color: red', 'flood-color: red',
+    '-webkit-text-stroke: 1px red', 'scrollbar-color: red blue', 'filter: drop-shadow(0 0 0 red)',
+  ])('reports a named colour in %s', (declaration) => {
+    expect(rule(declaration)).toContain(`${declaration.split(':')[0]}:color`);
+  });
+
   it('keeps the sign of a negative value in the suggested token', () => {
     const message = (css) => findRawCssValues(css)[0].message;
     expect(message('.a { margin: -16px }')).toBe('Raw value -16px in margin. Use calc(-1 * var(--gds-space-md)).');

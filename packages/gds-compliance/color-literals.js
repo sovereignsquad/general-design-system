@@ -48,7 +48,8 @@ function isColorValue(value, { named = true, themeKeys = false } = {}) {
 
 const CSS_HEX = /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/;
 const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\((?!\s*from\b)/gi;
-const CSS_COLOR_PROPERTY = new RegExp(`^(?:${CSS_PROPERTIES}|--[\\w-]+)$`);
+// Stylesheet properties whose value can hold a colour, logical and vendor forms included.
+const CSS_COLOR_PROPERTY = /^(?:--[\w-]+|(?:[\w-]+-)?color|(?:-webkit-)?(?:background|border|outline|column-rule|text-decoration|text-emphasis|text-stroke|box-shadow|text-shadow|box-reflect|filter|backdrop-filter|fill|stroke)(?:-[\w-]+)?)$/;
 
 /**
  * True when a colour function's arguments, with every `var()` blanked, still write a channel.
