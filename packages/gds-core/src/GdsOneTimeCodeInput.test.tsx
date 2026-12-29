@@ -16,8 +16,6 @@ describe('GdsOneTimeCodeInput', () => {
     expect(field()).toHaveAttribute('inputmode', 'numeric');
     expect(field()).toHaveAttribute('autocomplete', 'one-time-code');
     expect(field()).toHaveAttribute('name', 'code');
-    // Mantine 9 sets `dir` on the box around the input, which the input inherits.
-    expect(field().closest('[dir]')).toHaveAttribute('dir', 'ltr');
     expect(field()).toBeRequired();
     expect(field()).toHaveAccessibleDescription('6 digits');
     expect(field().style.letterSpacing).toBe('var(--gds-tracking-code)');
@@ -79,5 +77,12 @@ describe('GdsOneTimeCodeInput', () => {
   it('translates its label and hint', () => {
     renderWithGds(<GdsOneTimeCodeInput length={8} />, { locale: 'de', messages: de });
     expect(screen.getByRole('textbox', { name: 'Einmalcode' })).toHaveAccessibleDescription('8 Ziffern');
+  });
+
+  it('stays left to right on a right-to-left page', () => {
+    renderWithGds(<div dir="rtl"><GdsOneTimeCodeInput /></div>);
+
+    // Mantine 9 sets `dir` on the box around the input, which the input inherits.
+    expect(field().closest('[dir]')).toHaveAttribute('dir', 'ltr');
   });
 });
