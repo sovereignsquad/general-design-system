@@ -168,6 +168,9 @@ export type GdsShellContentLayout = 'page' | 'anchored';
 /** See `DiscoveryShellProps.keyboardBehavior`. */
 export type GdsKeyboardOpenBehavior = 'none' | 'hide-bottom-bar' | 'fit';
 
+/** Keeps a focus ring at the edge of the anchored scroll area from being cut off. */
+const FOCUS_RING_ROOM = 'max(0px, var(--gds-focus-ring-width, 2px) + var(--gds-focus-ring-offset, 2px))';
+
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
 
 const navigationActivationSelector = 'a[href], button, [role="menuitem"], [data-gds-nav-close]';
@@ -535,7 +538,7 @@ export function DiscoveryShell({
           </ScrollArea>
         ) : null}
         {anchored ? (
-          <Box data-gds-anchored-content="" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto' }}>
+          <Box data-gds-anchored-content="" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto', padding: FOCUS_RING_ROOM, margin: `calc(-1 * ${FOCUS_RING_ROOM})` }}>
             {children}
           </Box>
         ) : children}

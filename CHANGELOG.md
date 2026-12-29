@@ -10,6 +10,8 @@ All notable policy changes to the General Design System are recorded here.
 - New `GdsAnchoredLayout`: a scrolling part above a `bottom` block that never scrolls away, with `followLatest` for a conversation or a log. (#1279)
 - `ChatThread` uses it: a reader away from the end gets a Jump to latest button, and sending goes to the end. (#1279)
 - `GdsMessageThread` with `height` shows Jump to latest in its own row below the messages instead of over them, keeps the focused text field focused when it is pressed, and stays at the end when its own area changes size. (#1279)
+- The anchored content keeps room for a focus ring at its edges, so the ring of the message box is drawn whole. (#1279)
+- The reference site opens an anchored chat as its own full screen at `/live-proofs/full-screen-chat`, to try on a phone. (#1279)
 
 ### The header and the focused field stay visible above a phone keyboard
 
@@ -17,7 +19,7 @@ All notable policy changes to the General Design System are recorded here.
 - `useGdsKeyboard()` reports the on-screen keyboard of a touch device and marks the page with `data-gds-keyboard`. (#1261)
 - While a text field has the focus on a touch screen, a change of the visible area that sends no event, as iOS can make seconds after the keyboard opens, is picked up within 250ms. (#1261)
 - A field at the end of the page moves above the keyboard although the reader was already at the end. (#1261)
-- The field of `GdsChatComposer` sets `autocomplete="off"`, so phones do not offer to fill in a contact. (#1261)
+- The fields of `GdsChatComposer` and `ChatInput` set `autocomplete="off"`, so phones do not offer to fill in a contact. (#1261)
 - `useGdsViewportFill` shares its detector: it picks up late viewport reports and, on a touch screen, ignores a short report that outlives the field that opened the keyboard. (#1261)
 
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
