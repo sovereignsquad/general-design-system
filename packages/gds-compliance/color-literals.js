@@ -47,7 +47,7 @@ function isColorValue(value, { named = true, themeKeys = false } = {}) {
 }
 
 const CSS_HEX = /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/;
-const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!\s*from\b)/gi;
+const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\((?!\s*from\b)/gi;
 const CSS_COLOR_PROPERTY = new RegExp(`^(?:${CSS_PROPERTIES}|--[\\w-]+)$`);
 
 /**
@@ -61,7 +61,9 @@ function hasLiteralChannel(text, from) {
     if (text[end] === '(') depth += 1;
     else if (text[end] === ')') depth -= 1;
   }
-  const items = text.slice(from, depth ? end : end - 1).split('/')[0].split(',');
+  // The leading word is `color()`'s colour space, which may hold digits.
+  const body = text.slice(from, depth ? end : end - 1).replace(/^\s*[a-z][\w-]*/i, '');
+  const items = body.split('/')[0].split(',');
   const isAlpha = items.length === 4 || (items.length === 2 && !items[0].trim());
   return /\d/.test((isAlpha ? items.slice(0, -1) : items).join(' '));
 }

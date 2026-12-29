@@ -45,6 +45,7 @@ describe('findRawCssValues', () => {
   it.each([
     'color: rgb(var(--brand-rgb))', 'color: rgba(var(--brand-rgb), 0.5)', 'color: rgb(var(--brand-rgb) / 50%)',
     'color: rgb(var(--r), var(--g), var(--b), 0.5)', 'color: hsl(var(--h) var(--s) var(--l))',
+    'color: color(display-p3 var(--r) var(--g) var(--b))', 'color: color(a98-rgb var(--channels) / 0.5)',
     'color: rgb(var(--brand-rgb, 0, 0, 0))', '--app-glow: rgb(var(--brand-rgb) / var(--a, 0.2))',
   ])('allows token channels in %s', (declaration) => {
     expect(rule(declaration)).toEqual([]);
@@ -52,7 +53,8 @@ describe('findRawCssValues', () => {
 
   it.each([
     'color: rgb(0, 0, 0)', 'color: rgb(0 0 0 / var(--a))', 'color: rgba(0, 0, 0, var(--a))', 'color: rgb(var(--r), 0, 0)',
-    'color: hsl(var(--h) 50% 50%)', 'box-shadow: 0 0 0 0 rgb(var(--rgb)), 0 0 0 0 rgb(1 2 3)',
+    'color: hsl(var(--h) 50% 50%)', 'color: color(srgb 1 0 0)', 'background: color(display-p3 1 0 0)',
+    'box-shadow: 0 0 0 0 rgb(var(--rgb)), 0 0 0 0 rgb(1 2 3)',
   ])('reports literal channels in %s', (declaration) => {
     expect(rule(declaration)).toContain(`${declaration.split(':')[0]}:color`);
   });
