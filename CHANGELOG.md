@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Buttons have no hidden overflow in Firefox
+
+- A `Button` no longer reports a `scrollWidth` wider than itself: the loading layer stays inside the border. At 200% text size the overflow was 2px in Firefox. (#1280)
+
 ### Counts, tones and screen heights (#1265)
 
 - `GdsCountBadge anchorFit="full"`: the anchor (button, icon button, tab icon) keeps its size and role, and the pill sits at its normal size on the top end corner, with no image role or live region. State the count in the control's accessible name. The default, `scaled`, is unchanged.
