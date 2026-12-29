@@ -438,7 +438,7 @@ Empty columns show a governed "No items" state (`emptyColumnLabel` overridable) 
 
 **Keyboard drag.** Space or Enter on the drag handle picks a card up. Each arrow press moves it one place up or down, or one column left or right; a stacked board runs from one column into the next with up and down. Space or Enter drops it and Escape cancels.
 
-**Drag callbacks.** `onDragStart(itemId, fromColumnId)` and `onDragEnd({ itemId, fromColumnId, toColumnId, cancelled })` mark the span of a drag, for example to pause data refreshing. `onDragEnd` runs after `onMoveItem`; `toColumnId` is `null` and `cancelled` is `true` when the card returned to its place.
+**Drag callbacks.** `onDragStart(itemId, fromColumnId)` and `onDragEnd({ itemId, fromColumnId, toColumnId, cancelled })` mark the span of a drag, for example to pause data refreshing. `onDragEnd` runs after `onMoveItem`, once for every drag that started; `toColumnId` is `null` and `cancelled` is `true` when the card returned to its place. That includes a card removed by a data update before the release (reported at the release), and drag being turned off or the board unmounting mid-drag.
 
 **Touch targets.** On a touch screen the drag, menu and fold buttons are 44px (`--gds-control-height-md`). With a mouse they stay compact.
 

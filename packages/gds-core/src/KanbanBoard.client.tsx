@@ -671,7 +671,11 @@ export interface KanbanBoardProps<
   stickyColumnHeaders?: boolean;
   /** Called when a drag begins, for example to pause data refreshing. */
   onDragStart?: (itemId: string, fromColumnId: string) => void;
-  /** Called when a drag ends, after any `onMoveItem` call. */
+  /**
+   * Called once for every drag that started, after any `onMoveItem` call. It reports `cancelled`
+   * when the card is removed before the release (at the release), or when drag is turned off or
+   * the board unmounts mid-drag.
+   */
   onDragEnd?: (result: KanbanDragEndResult) => void;
 }
 
@@ -775,6 +779,7 @@ export function KanbanBoard<
   // Set by the arrow keys while dragging, so one press resolves to exactly one place.
   const keyboardTarget = useRef<string | null>(null);
   const activeId = useRef<string | null>(null);
+  const dragInFlight = useRef<{ itemId: string; fromColumnId: string } | null>(null);
   const overColumnId = useRef<string | null>(null);
   // The keyboard sensor keeps the getter it started with, so the getter reads the columns here.
   const columnsRef = useRef(columns);
@@ -912,28 +917,49 @@ export function KanbanBoard<
     const item = fromColumn?.items.find((candidate) => candidate.id === event.active.id);
     if (fromColumn && item) {
       setActiveItem({ item, column: fromColumn });
+      dragInFlight.current = { itemId: item.id, fromColumnId: fromColumn.id };
       overColumnId.current = fromColumn.id;
       onDragStart?.(item.id, fromColumn.id);
     }
   }
 
-  function finishDrag(itemId: string, fromColumnId: string, toColumnId: string | null) {
+  // Reports each drag once, however it ends.
+  function finishDrag(toColumnId: string | null, fromColumnId?: string) {
+    const drag = dragInFlight.current;
+    if (!drag) return;
+    dragInFlight.current = null;
     keyboardTarget.current = null;
     setActiveItem(null);
-    onDragEnd?.({ itemId, fromColumnId, toColumnId, cancelled: toColumnId === null });
+    onDragEnd?.({
+      itemId: drag.itemId,
+      fromColumnId: fromColumnId ?? drag.fromColumnId,
+      toColumnId,
+      cancelled: toColumnId === null,
+    });
   }
 
+  const finishDragRef = useRef(finishDrag);
+  useEffect(() => {
+    finishDragRef.current = finishDrag;
+  });
+  // Turning drag off or unmounting removes the drag context, which then reports nothing.
+  useEffect(() => {
+    if (!dragActive) finishDragRef.current(null);
+  }, [dragActive]);
+  useEffect(() => () => finishDragRef.current(null), []);
+
   function handleDragCancel() {
-    if (!activeItem) return;
-    finishDrag(activeItem.item.id, activeItem.column.id, null);
+    finishDrag(null);
   }
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     const itemId = String(active.id);
+    // A release can still arrive after the drag was ended by turning drag off or unmounting.
+    if (!dragInFlight.current) return;
     const fromColumn = findColumnByItemId(columns, itemId);
     if (!fromColumn) {
-      setActiveItem(null);
+      finishDrag(null);
       return;
     }
 
@@ -945,7 +971,7 @@ export function KanbanBoard<
         ? findColumnByItemId(columns, overId)
         : undefined;
     if (!onMoveItem || !toColumn || isDropBlocked(toColumn)) {
-      finishDrag(itemId, fromColumn.id, null);
+      finishDrag(null, fromColumn.id);
       return;
     }
 
@@ -960,12 +986,15 @@ export function KanbanBoard<
       expectMove(itemId, false);
       onMoveItem(itemId, fromColumn.id, toColumn.id, toIndex);
     }
-    finishDrag(itemId, fromColumn.id, toColumn.id);
+    finishDrag(toColumn.id, fromColumn.id);
   }
 
   // Localized live-region announcements for the dnd-kit keyboard/pointer drag path,
   // read from title/column names instead of raw ids so they're actually meaningful to
   // screen-reader users (dnd-kit's own defaults announce "item {id}" verbatim).
+  // Names the card as it was picked up, which still works once it has been removed.
+  const cancelledText = () =>
+    `${t('gds.kanban.announceCancelled', 'Reordering cancelled for')} ${itemTitleText(activeItem?.item)}`;
   const announcements: Announcements = {
     onDragStart: ({ active }) => {
       const item = findColumnByItemId(columns, String(active.id))?.items.find((candidate) => candidate.id === active.id);
@@ -1000,15 +1029,13 @@ export function KanbanBoard<
       const column = overId
         ? columns.find((candidate) => candidate.id === overId) ?? findColumnByItemId(columns, overId)
         : undefined;
+      if (!item) return cancelledText();
       if (!column || isDropBlocked(column)) {
         return `${itemTitleText(item)} ${t('gds.kanban.announceDroppedNone', 'was returned to its original position')}`;
       }
       return `${itemTitleText(item)} ${t('gds.kanban.announceDropped', 'was moved to')} ${columnTitleText(column)}`;
     },
-    onDragCancel: ({ active }) => {
-      const item = findColumnByItemId(columns, String(active.id))?.items.find((candidate) => candidate.id === active.id);
-      return `${t('gds.kanban.announceCancelled', 'Reordering cancelled for')} ${itemTitleText(item)}`;
-    },
+    onDragCancel: () => cancelledText(),
   };
   const screenReaderInstructions = {
     draggable: t(

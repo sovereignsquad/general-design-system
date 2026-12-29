@@ -555,6 +555,60 @@ describe('KanbanBoard drag callbacks', () => {
     await press('Escape');
     expect(onDragEnd).toHaveBeenCalledWith({ itemId: 'a', fromColumnId: 'todo', toColumnId: null, cancelled: true });
   });
+
+  const cancelled = { itemId: 'a', fromColumnId: 'todo', toColumnId: null, cancelled: true };
+  const [todo, done] = makeColumns();
+  const interruptions: Array<[string, KanbanColumnData[]]> = [
+    ['the card is removed', [{ ...todo, items: todo.items.slice(1) }, done]],
+    ['its column is removed', [done]],
+  ];
+
+  it.each(interruptions)('ends as cancelled when %s before the release', async (_what, next) => {
+    for (const key of ['Space', 'Escape']) {
+      const onDragEnd = vi.fn();
+      const onMoveItem = vi.fn();
+      const board = (columns: KanbanColumnData[]) => (
+        <KanbanBoard columns={columns} onMoveItem={onMoveItem} enableDrag onDragEnd={onDragEnd} />
+      );
+      const { rerender, unmount } = renderWithGds(board(makeColumns()));
+      await lift();
+      rerender(board(next));
+      await press(key);
+      expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+      expect(onMoveItem).not.toHaveBeenCalled();
+      if (key === 'Space') expect(screen.getByText('Reordering cancelled for Task A')).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('ends as cancelled, once, when the board unmounts mid-drag', async () => {
+    const onDragEnd = vi.fn();
+    const onMoveItem = vi.fn();
+    const { unmount } = renderWithGds(
+      <KanbanBoard columns={makeColumns()} onMoveItem={onMoveItem} enableDrag onDragEnd={onDragEnd} />,
+    );
+    await lift();
+    unmount();
+    await press('Space');
+    expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+    expect(onMoveItem).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['enableDrag is turned off', { enableDrag: false }],
+    ['onMoveItem is withdrawn', { onMoveItem: undefined }],
+  ])('ends as cancelled, once, when %s mid-drag', async (_what, change) => {
+    const onDragEnd = vi.fn();
+    const onMoveItem = vi.fn();
+    const props = { columns: makeColumns(), onMoveItem, enableDrag: true, onDragEnd };
+    const { rerender } = renderWithGds(<KanbanBoard {...props} />);
+    await lift();
+    rerender(<KanbanBoard {...props} {...change} />);
+    expect(onDragEnd.mock.calls).toEqual([[cancelled]]);
+    await press('Space');
+    expect(onDragEnd).toHaveBeenCalledTimes(1);
+    expect(onMoveItem).not.toHaveBeenCalled();
+  });
 });
 
 describe('kanbanKeyboardSlot', () => {

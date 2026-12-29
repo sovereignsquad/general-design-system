@@ -31,7 +31,7 @@ Both rules are off by default in 7.x.
 - Keyboard drag moves a card one place or one column per arrow press. (#1255)
 - `KanbanBoard` `reorderable` adds Move up, Move down, Move to top and Move to bottom to the card menu; `onMoveItem` receives the card's own column and its new `toIndex`. Off by default.
 - `KanbanBoard` `dropOnCollapsed` lets a folded column accept a dragged card at its end. Off by default.
-- `KanbanBoard` `onDragStart` and `onDragEnd` report the span of a drag (`KanbanDragEndResult`).
+- `KanbanBoard` `onDragStart` and `onDragEnd` report the span of a drag (`KanbanDragEndResult`); every started drag ends once, as cancelled if it is interrupted.
 - Drag, menu and fold buttons are 44px on touch screens. The card menu is a `GdsActionMenu`, so its rows are 44px and it stays inside the viewport.
 - `GdsActionMenu` takes `density="compact"`, and an action can carry `content`.
 - Fixes: the drag preview renders in a portal, so a transformed or contained ancestor no longer offsets it and the drop target; a card released below the last card of its own column takes the last place; focus follows a moved card.
