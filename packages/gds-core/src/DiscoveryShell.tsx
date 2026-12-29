@@ -13,6 +13,7 @@ import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
+import { useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
 export interface DiscoveryShellState {
@@ -144,7 +145,28 @@ export interface DiscoveryShellProps {
    * safe-area insets. Defaults to `vertical`: top and bottom only.
    */
   safeArea?: GdsSafeArea;
+  /**
+   * What the shell does while a touch device's on-screen keyboard is open. `hide-bottom-bar` hides
+   * the bottom bar or footer. `fit` also keeps the header inside the visible area, scrolls the
+   * focused field into it, and on a phone held sideways hides the header and top navigation. A part
+   * that holds the focused field is never hidden. Defaults to `none`, or to `fit` with
+   * `contentLayout="anchored"`.
+   */
+  keyboardBehavior?: GdsKeyboardOpenBehavior;
+  /**
+   * `anchored` gives the content exactly the height between the header and the bottom bar or
+   * footer, so that the page does not scroll: a `GdsAnchoredLayout` in it fills that height, and
+   * anything else scrolls inside it. With `fit`, the content ends on the phone keyboard. Defaults
+   * to `page`: the content is as tall as it is and the page scrolls.
+   */
+  contentLayout?: GdsShellContentLayout;
 }
+
+/** See `DiscoveryShellProps.contentLayout`. */
+export type GdsShellContentLayout = 'page' | 'anchored';
+
+/** See `DiscoveryShellProps.keyboardBehavior`. */
+export type GdsKeyboardOpenBehavior = 'none' | 'hide-bottom-bar' | 'fit';
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
 
@@ -183,7 +205,11 @@ export function DiscoveryShell({
   phoneNavigation: phoneNavigationProp,
   skipLink,
   safeArea = 'vertical',
+  keyboardBehavior: keyboardBehaviorProp,
+  contentLayout = 'page',
 }: DiscoveryShellProps) {
+  const anchored = contentLayout === 'anchored';
+  const keyboardBehavior = keyboardBehaviorProp ?? (anchored ? 'fit' : 'none');
   const landmark = useGdsShellLandmark({ skipLink, safeArea });
   const { dir } = useDirection();
   const allSides = safeArea === 'all';
@@ -230,11 +256,25 @@ export function DiscoveryShell({
   const footerAtThisWidth = bottomBar || (Boolean(footer) && phoneNavigation !== 'bottom-bar');
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const keyboard = useGdsKeyboardSnapshot(keyboardBehavior !== 'none');
+  const fit = keyboardBehavior === 'fit' && keyboard.open;
+  const headerRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+  const topNavigationRef = useRef<HTMLDivElement>(null);
+  const holdsField = (part: HTMLElement | null) => Boolean(keyboard.field && part?.contains(keyboard.field));
+  const shortFit = fit && keyboard.shortLandscape;
+  const headerHidden = shortFit && !holdsField(headerRef.current);
+  const topNavigationHidden = shortFit && !holdsField(topNavigationRef.current);
+  const footerHidden = keyboard.open && !holdsField(footerRef.current);
   // The top safe-area inset is added above the header's content.
   const insetHeaderHeight = `calc(${typeof headerHeight === 'number' ? rem(headerHeight) : headerHeight} + var(--gds-safe-area-inset-top, 0px))`;
-  const scrollOffset = insetHeaderHeight;
+  const headerOffset = headerHidden ? '0px' : insetHeaderHeight;
+  const scrollOffset = fit ? `calc(${keyboard.visibleTop}px + ${headerOffset})` : headerOffset;
+  const keyboardInset = fit ? keyboard.inset : 0;
   const bottomBarHeight = scaled('var(--gds-layout-bottom-bar-height, 64px)');
-  const footerHeight = gdsShellFooterHeight(bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)'));
+  const footerBarHeight = bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)');
+  // Above the keyboard there is no home indicator to clear.
+  const footerHeight = fit ? footerBarHeight : gdsShellFooterHeight(footerBarHeight);
 
   // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
   useEffect(() => {
@@ -247,17 +287,46 @@ export function DiscoveryShell({
     };
   }, [scrollOffset]);
 
-  // Focused controls and fragment targets stop above the fixed bottom bar or footer (WCAG 2.4.11).
+  // Focused controls and fragment targets stop above the fixed bottom bar or footer (WCAG 2.4.11)
+  // and above the keyboard.
+  const footerShown = footerAtThisWidth && !footerHidden;
   useEffect(() => {
-    if (!footerAtThisWidth) return undefined;
+    if (!footerShown && !keyboardInset) return undefined;
     const rootStyle = document.documentElement.style;
     const previous = rootStyle.getPropertyValue('scroll-padding-bottom');
-    rootStyle.setProperty('scroll-padding-bottom', `calc(${footerHeight} + var(--gds-space-xs, 0.5rem))`);
+    const covered = [footerShown ? footerHeight : '', keyboardInset ? `${keyboardInset}px` : ''].filter(Boolean).join(' + ');
+    rootStyle.setProperty('scroll-padding-bottom', `calc(${covered} + var(--gds-space-xs, 0.5rem))`);
     return () => {
       if (previous) rootStyle.setProperty('scroll-padding-bottom', previous);
       else rootStyle.removeProperty('scroll-padding-bottom');
     };
-  }, [footerAtThisWidth, footerHeight]);
+  }, [footerShown, footerHeight, keyboardInset]);
+
+  // Declared after the scroll paddings, which it relies on. The visible top is left out: scrolling
+  // moves it, and must not be pulled back to the field.
+  useEffect(() => {
+    if (!fit) return;
+    keyboard.field?.scrollIntoView?.({ block: 'nearest' });
+  }, [fit, keyboard.field, keyboard.visibleHeight, headerHidden]);
+
+  // iOS can leave the page scrolled after the keyboard closes, though an anchored page has nothing
+  // to scroll to.
+  const keyboardWasOpen = useRef(false);
+  useEffect(() => {
+    if (!anchored) return undefined;
+    if (keyboard.open) {
+      keyboardWasOpen.current = true;
+      return undefined;
+    }
+    if (!keyboardWasOpen.current) return undefined;
+    keyboardWasOpen.current = false;
+    const rest = () => {
+      if (window.scrollY > 0 && document.documentElement.scrollHeight - window.innerHeight <= 1) window.scrollTo(0, 0);
+    };
+    rest();
+    const late = window.setTimeout(rest, 450);
+    return () => window.clearTimeout(late);
+  }, [anchored, keyboard.open]);
 
   // Escape closes the open mobile navigation and returns focus to its toggle.
   useEffect(() => {
@@ -291,13 +360,40 @@ export function DiscoveryShell({
       }
     : undefined;
   // Mantine names the offsets by inline start and end; the insets are physical.
-  const mainPadding = allSides
+  const mainBottom = 'calc(var(--app-shell-footer-offset, 0rem) + var(--app-shell-padding))';
+  const sidePadding = allSides
     ? {
         paddingInlineStart: gdsClearInset('calc(var(--app-shell-navbar-offset, 0rem) + var(--app-shell-padding))', dir === 'rtl' ? 'right' : 'left'),
         paddingInlineEnd: gdsClearInset('calc(var(--app-shell-aside-offset, 0rem) + var(--app-shell-padding))', dir === 'rtl' ? 'left' : 'right'),
-        paddingBottom: gdsClearInset('calc(var(--app-shell-footer-offset, 0rem) + var(--app-shell-padding))', 'bottom'),
+        paddingBottom: gdsClearInset(mainBottom, 'bottom'),
       }
     : undefined;
+  // Room to scroll the end of the page above the keyboard. Mantine's padding transition would add it
+  // after the field is scrolled into view.
+  const pagePadding = keyboardInset
+    ? { ...sidePadding, transition: 'none', paddingBottom: `calc(${mainBottom} + ${keyboardInset}px)` }
+    : sidePadding;
+  // The whole viewport less the shell's own offsets, held by layout. With the keyboard open the
+  // visible part of the viewport has no layout unit, so it is measured.
+  const anchoredStyle: CSSProperties = {
+    ...sidePadding,
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100dvh',
+    minHeight: '100dvh',
+    overflow: 'clip',
+    ...(fit ? {
+      position: 'fixed',
+      top: keyboard.visibleTop,
+      left: 0,
+      right: 0,
+      height: keyboard.visibleHeight,
+      minHeight: 0,
+      // A little room for the focus ring of a field on the keyboard.
+      paddingBottom: footerShown ? footerHeight : 'var(--gds-space-stack-gap-xtight)',
+    } : undefined),
+  };
+  const mainStyle = anchored ? anchoredStyle : pagePadding;
   const navigationConfig = {
     width: allSides
       ? `calc(${typeof sidebarWidth === 'number' ? rem(sidebarWidth) : sidebarWidth} + max(0px, ${gdsInset(navigationSide)} - ${gutter}))`
@@ -312,8 +408,8 @@ export function DiscoveryShell({
 
   return landmark.scope(
     <MantineAppShell
-      header={{ height: insetHeaderHeight }}
-      footer={footerAtThisWidth ? { height: footerHeight } : undefined}
+      header={{ height: insetHeaderHeight, collapsed: headerHidden }}
+      footer={footerAtThisWidth ? { height: footerHeight, collapsed: footerHidden } : undefined}
       navbar={atEnd || atTop || bottomBar ? undefined : navigationConfig}
       aside={atEnd && !atTop && !bottomBar ? navigationConfig : undefined}
       padding={shellPadding}
@@ -323,7 +419,15 @@ export function DiscoveryShell({
       data-gds-phone-navigation={phoneNavigation}
     >
       {landmark.skipLink}
-      <MantineAppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }}>
+      <MantineAppShell.Header
+        ref={headerRef}
+        style={{
+          paddingTop: 'var(--gds-safe-area-inset-top, 0px)',
+          // A keyboard can push the layout viewport up; the header follows the visible top.
+          ...(fit ? { top: keyboard.visibleTop } : undefined),
+          ...(headerHidden ? { visibility: 'hidden' } : undefined),
+        }}
+      >
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" {...sideGutters}>
           {hideMobileNavigationToggle || bottomBar ? null : (
             <Burger
@@ -388,7 +492,12 @@ export function DiscoveryShell({
       {footerAtThisWidth ? (
         <MantineAppShell.Footer
           data-gds-bottom-bar={bottomBar ? '' : undefined}
-          style={GDS_SHELL_FOOTER_STYLE}
+          ref={footerRef}
+          style={{
+            ...GDS_SHELL_FOOTER_STYLE,
+            ...(fit ? { bottom: keyboard.inset, paddingBottom: 0 } : undefined),
+            ...(footerHidden ? { visibility: 'hidden' } : undefined),
+          }}
         >
           {bottomBar && !footer ? (
             <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" {...sideGutters} data-gds-nav-orientation="horizontal">
@@ -404,7 +513,7 @@ export function DiscoveryShell({
         </MantineAppShell.Footer>
       ) : null}
 
-      <MantineAppShell.Main {...landmark.mainProps} style={mainPadding} onClick={() => {
+      <MantineAppShell.Main {...landmark.mainProps} style={mainStyle} data-gds-content-layout={contentLayout} onClick={() => {
         if (overlaysContent) {
           close();
         }
@@ -412,17 +521,24 @@ export function DiscoveryShell({
       >
         {atTop ? (
           <ScrollArea
+            ref={topNavigationRef}
             id={navbarId}
+            display={topNavigationHidden ? 'none' : undefined}
             type="auto"
             scrollbars="x"
             mb="section-gap-tight"
+            style={anchored ? { flex: 'none' } : undefined}
             data-gds-top-navigation=""
             data-gds-nav-orientation="horizontal"
           >
             <GdsNavPresentationProvider value={HORIZONTAL_NAV}>{sidebar}</GdsNavPresentationProvider>
           </ScrollArea>
         ) : null}
-        {children}
+        {anchored ? (
+          <Box data-gds-anchored-content="" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto' }}>
+            {children}
+          </Box>
+        ) : children}
       </MantineAppShell.Main>
     </MantineAppShell>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from 'react';
+import { isGdsPinchZoomed } from './pinch-zoom';
 
 /** Sideways finger travel in pixels at which releasing counts as a swipe. */
 export const GDS_SWIPE_THRESHOLD = 48;
@@ -12,8 +13,6 @@ const DIRECTION_SLOP = 8;
 /** Controls that use a sideways drag themselves. */
 const DRAG_CONTROLS = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], .leaflet-container';
 
-const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
-
 const subscribeZoom = (onChange: () => void) => {
   window.visualViewport?.addEventListener('resize', onChange);
   return () => window.visualViewport?.removeEventListener('resize', onChange);
@@ -22,7 +21,7 @@ const noSubscription = () => () => {};
 
 /** Whether the page is pinch-zoomed. Reads `false` while `enabled` is off. */
 export function useGdsPinchZoomed(enabled = true): boolean {
-  return useSyncExternalStore(enabled ? subscribeZoom : noSubscription, () => enabled && isZoomed(), () => false);
+  return useSyncExternalStore(enabled ? subscribeZoom : noSubscription, () => enabled && isGdsPinchZoomed(), () => false);
 }
 
 /** Whether a drag starting on `target` belongs to a control or a sideways scroll area inside `surface`. */
@@ -84,7 +83,7 @@ export function useGdsSwipeGesture({ onSwipeStart, onSwipeEnd, reversed = false,
       return;
     }
     swiped.current = false;
-    if (event.pointerType === 'mouse' || isZoomed() || isDraggable(target, event.currentTarget)) return;
+    if (event.pointerType === 'mouse' || isGdsPinchZoomed() || isDraggable(target, event.currentTarget)) return;
     end();
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, sideways: false, inward: 0 };
     // A second finger can land anywhere on the page.

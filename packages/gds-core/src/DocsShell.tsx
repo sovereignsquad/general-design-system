@@ -7,6 +7,7 @@ import type { NativeSelectProps } from '@mantine/core';
 import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsContentWidthMode, GdsHeaderAlign } from '@sovereignsquad/gds-theme';
 import { DiscoveryShell } from './DiscoveryShell';
+import type { GdsKeyboardOpenBehavior } from './DiscoveryShell';
 import { useGdsNavPresentation } from './NavPresentation.client';
 import { resolveGdsContentContainerSize } from './content-width';
 
@@ -48,6 +49,8 @@ export interface DocsShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /** Passed to `DiscoveryShell`: what happens while an on-screen keyboard is open. */
+  keyboardBehavior?: GdsKeyboardOpenBehavior;
 }
 
 interface DocsShellSidebarProps {
@@ -158,6 +161,7 @@ export function DocsShell({
   contentWidth: contentWidthProp,
   headerAlign: headerAlignProp,
   skipLink,
+  keyboardBehavior,
 }: DocsShellProps) {
   const structure = useGdsLayoutStructure();
   const contentWidth = contentWidthProp ?? structure.contentWidth;
@@ -182,6 +186,7 @@ export function DocsShell({
   return (
     <DiscoveryShell
       skipLink={skipLink}
+      keyboardBehavior={keyboardBehavior}
       header={(
         <Box
           data-gds-docs-shell-header

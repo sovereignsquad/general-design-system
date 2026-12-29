@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { isGdsPinchZoomed } from './pinch-zoom';
+import { readGdsVisibleViewport, subscribeGdsViewport } from './useGdsKeyboard.client';
 
 /** Options for {@link useGdsViewportFill}. */
 export interface UseGdsViewportFillOptions {
@@ -39,19 +41,15 @@ export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ ena
       setKeyboardInset(0);
       return undefined;
     }
-    const viewport = window.visualViewport;
     const measure = () => {
-      if (viewport && viewport.scale > 1.01) return;
-      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      if (isGdsPinchZoomed()) return;
+      const visible = readGdsVisibleViewport();
+      const bottom = visible.top + visible.height;
       setHeight(Math.max(0, Math.round(bottom - Math.max(0, node.getBoundingClientRect().top))));
       setKeyboardInset(Math.max(0, Math.round(window.innerHeight - bottom)));
     };
     measure();
-    const targets: Array<[EventTarget | null | undefined, string]> = [
-      [viewport, 'resize'], [viewport, 'scroll'], [window, 'resize'], [window, 'scroll'],
-    ];
-    targets.forEach(([target, type]) => target?.addEventListener(type, measure, { passive: true }));
-    return () => targets.forEach(([target, type]) => target?.removeEventListener(type, measure));
+    return subscribeGdsViewport(measure);
   }, [enabled, node]);
 
   const style: CSSProperties = { height: height ?? 'var(--gds-viewport-height, 100dvh)', minHeight };

@@ -331,6 +331,14 @@ agent runs itself, in the background, in this repository and in every product bu
 - **A script that needs access** gets the narrowest temporary credential, removed when the task ends.
   If only the user can grant it, ask for that one thing.
 
+## 20. Anything held at the bottom is anchored by layout
+
+A message box, bottom bar or anything else that must always be reachable at the bottom is one
+bottom block held by `DiscoveryShell contentLayout="anchored"` and `GdsAnchoredLayout`; only the
+content above it scrolls. No measured heights, no fixed positioning of its own, no keyboard
+listeners, no control laid over message text. The phone keyboard is the one measured case, and the
+shell handles it. `verify:anchored-layout-runtime` checks this.
+
 ## Portable lesson: a framework silently picking one of two ambiguous configs is a real failure mode
 
 A production outage in a sibling project (the `management` engine repo, built on Next.js, 2026-08-20)

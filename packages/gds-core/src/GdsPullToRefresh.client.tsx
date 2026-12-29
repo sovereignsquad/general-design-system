@@ -5,6 +5,7 @@ import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-them
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
+import { isGdsPinchZoomed } from './pinch-zoom';
 
 /** Indicator travel in pixels at which releasing starts a refresh. Travel is half the finger distance. */
 export const GDS_PULL_THRESHOLD = 70;
@@ -40,11 +41,6 @@ function isAtTop(target: Element, boundary: Element | null): boolean {
     if (node === boundary) return true;
   }
   return true;
-}
-
-/** Whether the page is pinch-zoomed, where a downward drag pans the page. */
-function isZoomed(): boolean {
-  return (window.visualViewport?.scale ?? 1) > 1.01;
 }
 
 type Reload = () => unknown;
@@ -191,7 +187,7 @@ export function GdsPullToRefresh({
       endGesture();
       const { busy: isBusy, disabled: isDisabled, bounded } = latest.current;
       const target = event.target;
-      if (isBusy || isDisabled || isZoomed() || event.touches.length !== 1 || !(target instanceof Element)) return;
+      if (isBusy || isDisabled || isGdsPinchZoomed() || event.touches.length !== 1 || !(target instanceof Element)) return;
       if (isTyping(document.activeElement) || target.closest(BLOCKED_SURFACES)) return;
       const fromHeader = Boolean(headerRef.current?.contains(target));
       const atTop = () => fromHeader || isAtTop(target, bounded ? bodyRef.current : null);
@@ -204,7 +200,7 @@ export function GdsPullToRefresh({
 
       const move = (moveEvent: Event) => {
         const touch = (moveEvent as TouchEvent).touches;
-        if (touch.length !== 1 || isZoomed() || (!pulling && moveEvent.defaultPrevented) || !atTop()) {
+        if (touch.length !== 1 || isGdsPinchZoomed() || (!pulling && moveEvent.defaultPrevented) || !atTop()) {
           endGesture();
           return;
         }

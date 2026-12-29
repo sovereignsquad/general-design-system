@@ -103,6 +103,8 @@ export * from './GdsNotificationBell';
 export * from './FeedbackRuntime.client';
 export * from './GdsContextSwitcher.client';
 export * from './BrowseCanvas.client';
+export { useGdsKeyboard } from './useGdsKeyboard.client';
+export type { GdsKeyboardState, UseGdsKeyboardOptions } from './useGdsKeyboard.client';
 export * from './useGdsViewportFill.client';
 export * from './Telemetry.client';
 
@@ -212,6 +214,7 @@ export * from './AccessibilityEvidence';
 // ── Overlays, command palette & runtime providers ──
 export * from './OverlayManager.client';
 export * from './GdsSidePanelLayout.client';
+export * from './GdsAnchoredLayout.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';
 export * from './GdsRouteScroll.client';
