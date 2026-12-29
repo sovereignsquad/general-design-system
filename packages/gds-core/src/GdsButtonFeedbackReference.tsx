@@ -298,8 +298,6 @@ export function GdsButtonFeedbackReference() {
         </Box>
         <Box maw={200}>
           <Button data-gds-button-wrap="" variant="light" fullWidth justify="flex-start">Continue without creating an account on this device</Button>
-        </Box>
-        <Box maw={200}>
           <Button variant="default" fullWidth>Continue without creating an account on this device</Button>
         </Box>
         <Box maw={200}>
