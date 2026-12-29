@@ -175,6 +175,7 @@ export * from './DataToolbar';
 
 // ── Media & upload ──
 export * from './UploadDropzone';
+export * from './GdsFileButton.client';
 export * from './MediaField';
 export * from './MediaCard';
 export * from './MediaPreviewCard';

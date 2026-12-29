@@ -116,6 +116,7 @@ export * from './PlaybackSurface';
 export * from './ProviderIdentityButtons';
 export * from './ShareButtonGroup';
 export * from './UploadDropzone';
+export * from './GdsFileButton.client';
 export * from './MediaField';
 export * from './MediaCard';
 export * from './MediaPreviewCard';
