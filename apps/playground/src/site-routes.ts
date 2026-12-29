@@ -249,6 +249,15 @@ export const publicSiteRoutes: PublicSiteRoute[] = [
     activePrefixes: ['/live-proofs/analytics'],
     legacyPaths: ['/analytics', '/live-demos/analytics'],
   },
+  {
+    id: 'demo-full-screen-chat',
+    path: '/live-proofs/full-screen-chat',
+    label: 'Full-Screen Chat',
+    action: 'message',
+    audienceIntent: 'live-proofs',
+    navGroup: 'secondary',
+    activePrefixes: ['/live-proofs/full-screen-chat'],
+  },
 ];
 
 export function isRouteActive(pathname: string, route: PublicSiteRoute) {

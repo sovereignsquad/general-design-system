@@ -243,6 +243,13 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "page:demo-full-screen-chat",
+    "title": "Full-Screen Chat",
+    "href": "/live-proofs/full-screen-chat",
+    "group": "Pages",
+    "keywords": []
+  },
+  {
     "id": "section:install:install-packages",
     "title": "Install the packages",
     "href": "/install#install-packages",
@@ -2557,6 +2564,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/operations#entry-analytics-template",
     "group": "Components",
     "description": "Analytics Template · Page Templates",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsAnchoredLayout",
+    "title": "GdsAnchoredLayout",
+    "href": "/patterns/data#entry-message-thread",
+    "group": "Components",
+    "description": "Message Thread · Search & Data Views",
     "keywords": []
   },
   {

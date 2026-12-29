@@ -205,6 +205,12 @@ export function LiveProofsPage() {
               description: 'Metrics, data views, and operational summaries for analytics-oriented workflows.',
               href: '/general-design-system/live-proofs/analytics',
             },
+            {
+              id: 'full-screen-chat',
+              title: 'Full-Screen Chat',
+              description: 'A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.',
+              href: '/general-design-system/live-proofs/full-screen-chat',
+            },
           ]}
         />
       </ReferenceSection>

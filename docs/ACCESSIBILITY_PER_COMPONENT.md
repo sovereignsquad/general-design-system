@@ -121,6 +121,11 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - Docked, the panel is a non-modal region named by its title: focus is not moved or trapped, and Escape does not close it. Its close button returns focus to `invokerId`.
 - Below `dockFrom` it is a `GdsSidePanel` dialog with focus trap and Escape.
 
+### GdsAnchoredLayout (`@sovereignsquad/gds-core`)
+
+- The scrolling part is focusable and scrolls with the keyboard; with `label` it is a named region. The bottom block follows it in reading and focus order.
+- Jump to latest is a button between the two, never over text. Pressing it keeps a focused text field focused; otherwise focus moves to the scrolling part.
+
 ### GdsTabNav (`@sovereignsquad/gds-core`)
 
 - A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.

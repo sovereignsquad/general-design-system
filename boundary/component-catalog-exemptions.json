@@ -86,6 +86,7 @@
     "GdsModal": "Overlay alias (OverlayManager) \u2014 same overlay pattern registered via ConfirmDialog / GdsDialog on the modals row.",
     "GdsDrawer": "Overlay alias (OverlayManager) \u2014 same overlay pattern registered via FilterDrawer / GdsSidePanel on the drawers row.",
     "GdsSheet": "Overlay alias (OverlayManager) \u2014 bottom-sheet alias of the registered drawers overlay pattern.",
+    "GdsAnchoredLayout": "Layout composition that holds a composer below a conversation (GdsAnchoredLayout.client), registered via GdsMessageThread on the message-thread row.",
     "GdsSidePanelLayout": "Layout composition of GdsSidePanel with a docked region (GdsSidePanelLayout.client), registered via GdsSidePanel on the drawers row.",
     "GdsDataTable": "Client-runtime composite (GdsDataTable.client) \u2014 data-grid whose canonical pattern is registered via AdvancedDataTable / DataTable.",
     "GdsResourceManager": "Client-runtime composite (GdsResourceManager.client) \u2014 CRUD manager scaffold, not a standalone catalog pattern.",

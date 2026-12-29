@@ -95,6 +95,8 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:theme-trust-runtime': "checks in a browser that each preset and scheme applies and renders without overflow",
   'verify:input-zoom-guard-runtime': "fails when a focused input renders below 16px on mobile",
   'verify:kanban-drag-accessibility-runtime': "checks the keyboard path and drag-handle accessibility of `KanbanBoard`",
+  'verify:keyboard-runtime': "checks that `keyboardBehavior` keeps the header and the focused field visible while a simulated or resizing phone keyboard is open",
+  'verify:anchored-layout-runtime': "checks that an anchored layout keeps the message box at the bottom, with and without a simulated keyboard, and that the way back to the latest message covers no text, on a phone upright and sideways, a tablet and a desktop",
   'verify:first-paint-safe-area-runtime': "checks that the saved appearance is painted before the app runs and that `safeArea=\"all\"` keeps shells out of the side insets",
   'verify:default-lane-axis-runtime': "checks computed styles for axis tokens without the preset runtime",
   'verify:theme-preset-ssr-runtime': "checks that a fixed preset is complete on the server-rendered first paint",

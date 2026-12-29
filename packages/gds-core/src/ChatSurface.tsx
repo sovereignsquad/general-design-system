@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ActionIcon, Box, Group, Paper, Stack, Text, Textarea } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { useCoarsePointer } from './useCoarsePointer.client';
+import { GdsAnchoredLayout } from './GdsAnchoredLayout.client';
 
 /**
  * `ChatThread` renders an auto-scrolling (pin-aware) message list as an ARIA
@@ -49,8 +50,6 @@ export interface ChatThreadProps {
   retryLabel?: string;
 }
 
-const PIN_THRESHOLD_PX = 48;
-
 /** Renders one role-styled message bubble with optional embedded result cards and an error/retry affordance. */
 export function ChatMessage({
   message,
@@ -79,7 +78,7 @@ export function ChatMessage({
   const hiddenCount = cards.length - visibleCards.length;
 
   return (
-    <Stack gap="text-gap-tight" align={isUser ? 'flex-end' : 'flex-start'}>
+    <Stack gap="text-gap-tight" align={isUser ? 'flex-end' : 'flex-start'} data-gds-message-id={message.id}>
       <Text fz={11} c="dimmed">
         {roleLabel}
         {message.createdAt ? <time dateTime={message.createdAt}> · {new Date(message.createdAt).toLocaleTimeString()}</time> : null}
@@ -197,6 +196,8 @@ export function ChatInput({
         autosize
         minRows={1}
         maxRows={5}
+        // Phones otherwise offer to fill in a contact.
+        autoComplete="off"
         aria-label={placeholder}
         enterKeyHint={coarse ? 'enter' : 'send'}
         style={{ flex: 1 }}
@@ -208,7 +209,11 @@ export function ChatInput({
   );
 }
 
-/** Auto-scrolling (pin-aware) chat thread: renders the message list as an ARIA live region with a streaming indicator and a composer. */
+/**
+ * Auto-scrolling (pin-aware) chat thread: the message list as an ARIA live region with a streaming
+ * indicator, and a composer held at the bottom. A reader away from the end gets a button back to
+ * it, and sending goes to the end.
+ */
 export function ChatThread({
   messages,
   streaming = false,
@@ -224,56 +229,41 @@ export function ChatThread({
   onRetry,
   retryLabel,
 }: ChatThreadProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const pinnedRef = useRef(true);
-
-  useEffect(() => {
-    const node = scrollRef.current;
-    if (node && pinnedRef.current) {
-      node.scrollTop = node.scrollHeight;
-    }
-  }, [messages, streaming]);
-
-  const handleScroll = () => {
-    const node = scrollRef.current;
-    if (!node) return;
-    pinnedRef.current = node.scrollHeight - node.scrollTop - node.clientHeight <= PIN_THRESHOLD_PX;
-  };
+  const lastSent = [...messages].reverse().find((message) => message.role === 'user')?.id;
 
   return (
     <Stack gap="stack-gap-tight" style={{ height: '100%' }}>
       {errorBanner}
-      <Box
-        ref={scrollRef}
-        onScroll={handleScroll}
-        aria-live="polite"
-        aria-relevant="additions"
-        style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}
+      <GdsAnchoredLayout
+        followLatest
+        followKey={lastSent}
+        bottom={<ChatInput onSend={onSend} disabled={inputDisabled || streaming} placeholder={placeholder} sendLabel={sendLabel} />}
       >
-        {messages.length === 0 ? (
-          emptyState ?? (
-            <Text c="dimmed" ta="center" py="panel-padding-xloose">
-              Ask a question to get started.
-            </Text>
-          )
-        ) : (
-          <Stack gap="stack-gap">
-            {messages.map((message) => (
-              <ChatMessage
-                key={message.id}
-                message={message}
-                maxEmbeddedCards={maxEmbeddedCards}
-                userLabel={userLabel}
-                assistantLabel={assistantLabel}
-                onRetry={onRetry}
-                retryLabel={retryLabel}
-              />
-            ))}
-            {streaming ? <StreamingIndicator /> : null}
-          </Stack>
-        )}
-      </Box>
-      <ChatInput onSend={onSend} disabled={inputDisabled || streaming} placeholder={placeholder} sendLabel={sendLabel} />
+        <Box aria-live="polite" aria-relevant="additions">
+          {messages.length === 0 ? (
+            emptyState ?? (
+              <Text c="dimmed" ta="center" py="panel-padding-xloose">
+                Ask a question to get started.
+              </Text>
+            )
+          ) : (
+            <Stack gap="stack-gap">
+              {messages.map((message) => (
+                <ChatMessage
+                  key={message.id}
+                  message={message}
+                  maxEmbeddedCards={maxEmbeddedCards}
+                  userLabel={userLabel}
+                  assistantLabel={assistantLabel}
+                  onRetry={onRetry}
+                  retryLabel={retryLabel}
+                />
+              ))}
+              {streaming ? <StreamingIndicator /> : null}
+            </Stack>
+          )}
+        </Box>
+      </GdsAnchoredLayout>
     </Stack>
   );
 }

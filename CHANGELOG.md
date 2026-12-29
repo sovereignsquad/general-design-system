@@ -4,6 +4,24 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Anchored bottom layout
+
+- `DiscoveryShell contentLayout="anchored"` gives the content exactly the height between the header and the bottom bar or footer, without measuring, so the page does not scroll. Its `keyboardBehavior` defaults to `fit`, and the content then ends on the phone keyboard. (#1279)
+- New `GdsAnchoredLayout`: a scrolling part above a `bottom` block that never scrolls away, with `followLatest` for a conversation or a log. (#1279)
+- `ChatThread` uses it: a reader away from the end gets a Jump to latest button, and sending goes to the end. (#1279)
+- `GdsMessageThread` with `height` shows Jump to latest in its own row below the messages instead of over them, keeps the focused text field focused when it is pressed, and stays at the end when its own area changes size. (#1279)
+- The anchored content keeps room for a focus ring at its edges, so the ring of the message box is drawn whole. (#1279)
+- The reference site opens an anchored chat as its own full screen at `/live-proofs/full-screen-chat`, to try on a phone. (#1279)
+
+### The header and the focused field stay visible above a phone keyboard
+
+- `DiscoveryShell` and `DocsShell` take `keyboardBehavior`: `hide-bottom-bar` hides the bottom bar or footer while an on-screen keyboard is open; `fit` also keeps the header and the focused field inside the visible area, and hides header and top navigation on a phone held sideways. The default `none` changes nothing. (#1261)
+- `useGdsKeyboard()` reports the on-screen keyboard of a touch device and marks the page with `data-gds-keyboard`. (#1261)
+- While a text field has the focus on a touch screen, a change of the visible area that sends no event, as iOS can make seconds after the keyboard opens, is picked up within 250ms. (#1261)
+- A field at the end of the page moves above the keyboard although the reader was already at the end. (#1261)
+- The fields of `GdsChatComposer` and `ChatInput` set `autocomplete="off"`, so phones do not offer to fill in a contact. (#1261)
+- `useGdsViewportFill` shares its detector: it picks up late viewport reports and, on a touch screen, ignores a short report that outlives the field that opened the keyboard. (#1261)
+
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
 
 - `useGdsPointer()` returns `coarse` or `fine`, `useGdsOrientation()` returns `portrait` or `landscape`. Both are safe on the server.
@@ -19,6 +37,10 @@ All notable policy changes to the General Design System are recorded here.
 - `getGdsThemeColors(theme)` returns the page, surface and brand colours of a preset or a brand theme in light and dark as `#rrggbb`, and `getGdsThemeColorMeta(theme)` the two `theme-color` tags, for manifests and build scripts.
 - Enlarged headings stop growing at `--gds-heading-max-size`, 10% of the viewport width or the theme's largest heading at 100% text, whichever is larger. Headings at 100% text are unchanged. A theme sets it with `headingMaxSize`. A heading word longer than its line breaks under every theme.
 - `GdsFileButton`: a button that opens the file dialog, with `accept`, `multiple` and `onFiles`.
+
+### Light and dark colours in built apps
+
+- Colours the stylesheet writes with `light-dark()` are valid after a build that lowers it, as Vite's does. Both values were joined, so error text (`--gds-text-danger`), the link colour (`--gds-text-link`) and other colours a theme does not set itself fell back to the inherited colour. The stylesheet now sets `color-scheme` for each Mantine scheme. A dev server and a native `light-dark()` were not affected. (#1293)
 
 ### Sign-in and form parts
 

@@ -37,6 +37,11 @@ describe('GdsChatComposer (issue 1152)', () => {
     expect(document.querySelector('form')).toBeNull();
   });
 
+  it('turns browser autofill off in the field', () => {
+    renderWithGds(<Harness />);
+    expect(field()).toHaveAttribute('autocomplete', 'off');
+  });
+
   it('keeps focus after the send button', async () => {
     renderWithGds(<Harness />);
     await userEvent.type(field(), 'hi');

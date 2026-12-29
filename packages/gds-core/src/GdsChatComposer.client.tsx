@@ -407,6 +407,8 @@ export function GdsChatComposer({
           aria-controls={open ? listId : undefined}
           aria-activedescendant={open ? optionId(current) : undefined}
           aria-invalid={overLimit || undefined}
+          // Phones otherwise offer to fill in a contact.
+          autoComplete="off"
           enterKeyHint={coarse ? 'enter' : 'send'}
           maxLength={maxLength}
           disabled={disabled}
