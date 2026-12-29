@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "ca55859aa4b421ce868a990122cd7b69416e7fb0",
+  "commit": "be889564ec6e081454baa3e81e489cdfaa357c3b",
   "counts": {
     "token-published": 580,
     "token-declared": 539,
@@ -16,7 +16,7 @@
     "interaction-state": 52,
     "locale-pack-package": 12,
     "locale-pack-site": 11,
-    "route": 28,
+    "route": 30,
     "pattern": 147,
     "theme": 30,
     "accent": 10
@@ -64343,7 +64343,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:de#6448",
@@ -64353,7 +64353,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:es#6449",
@@ -64363,7 +64363,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:fr#6450",
@@ -64373,7 +64373,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:he#6451",
@@ -64383,7 +64383,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:hu#6452",
@@ -64393,7 +64393,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:it#6453",
@@ -64403,7 +64403,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:ja#6454",
@@ -64413,7 +64413,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:ko#6455",
@@ -64423,7 +64423,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:ru#6456",
@@ -64433,7 +64433,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
       "id": "locale-pack-site:zh#6457",
@@ -64443,262 +64443,280 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2680
+      "keyCount": 2695
     },
     {
-      "id": "route:/#6458",
+      "id": "route:/live-proofs/full-screen-chat#6458",
+      "kind": "route",
+      "name": "/live-proofs/full-screen-chat",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 311
+      }
+    },
+    {
+      "id": "route:*#6459",
+      "kind": "route",
+      "name": "*",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 312
+      }
+    },
+    {
+      "id": "route:/#6460",
       "kind": "route",
       "name": "/",
       "source": {
         "file": "apps/playground/src/App.tsx",
-        "line": 330
+        "line": 338
       }
     },
     {
-      "id": "route:/patterns#6459",
+      "id": "route:/patterns#6461",
       "kind": "route",
       "name": "/patterns",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 341
-      }
-    },
-    {
-      "id": "route:/foundations#6460",
-      "kind": "route",
-      "name": "/foundations",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 343
-      }
-    },
-    {
-      "id": "route:/patterns/public#6461",
-      "kind": "route",
-      "name": "/patterns/public",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 344
-      }
-    },
-    {
-      "id": "route:/patterns/operations#6462",
-      "kind": "route",
-      "name": "/patterns/operations",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 345
-      }
-    },
-    {
-      "id": "route:/patterns/data#6463",
-      "kind": "route",
-      "name": "/patterns/data",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 346
-      }
-    },
-    {
-      "id": "route:/patterns/access#6464",
-      "kind": "route",
-      "name": "/patterns/access",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 347
-      }
-    },
-    {
-      "id": "route:/patterns/feedback#6465",
-      "kind": "route",
-      "name": "/patterns/feedback",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 348
-      }
-    },
-    {
-      "id": "route:/components#6466",
-      "kind": "route",
-      "name": "/components",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 349
       }
     },
     {
-      "id": "route:/systems#6467",
+      "id": "route:/foundations#6462",
       "kind": "route",
-      "name": "/systems",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 350
-      }
-    },
-    {
-      "id": "route:/coverage#6468",
-      "kind": "route",
-      "name": "/coverage",
+      "name": "/foundations",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 351
       }
     },
     {
-      "id": "route:/api#6469",
+      "id": "route:/patterns/public#6463",
       "kind": "route",
-      "name": "/api",
+      "name": "/patterns/public",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 352
       }
     },
     {
-      "id": "route:/maturity#6470",
+      "id": "route:/patterns/operations#6464",
       "kind": "route",
-      "name": "/maturity",
+      "name": "/patterns/operations",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 353
       }
     },
     {
-      "id": "route:/use-cases#6471",
+      "id": "route:/patterns/data#6465",
       "kind": "route",
-      "name": "/use-cases",
+      "name": "/patterns/data",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 354
       }
     },
     {
-      "id": "route:/install#6472",
+      "id": "route:/patterns/access#6466",
       "kind": "route",
-      "name": "/install",
+      "name": "/patterns/access",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 355
       }
     },
     {
-      "id": "route:/governance#6473",
+      "id": "route:/patterns/feedback#6467",
       "kind": "route",
-      "name": "/governance",
+      "name": "/patterns/feedback",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 356
       }
     },
     {
-      "id": "route:/themes#6474",
+      "id": "route:/components#6468",
       "kind": "route",
-      "name": "/themes",
+      "name": "/components",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 357
       }
     },
     {
-      "id": "route:/live-proofs#6475",
+      "id": "route:/systems#6469",
+      "kind": "route",
+      "name": "/systems",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 358
+      }
+    },
+    {
+      "id": "route:/coverage#6470",
+      "kind": "route",
+      "name": "/coverage",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 359
+      }
+    },
+    {
+      "id": "route:/api#6471",
+      "kind": "route",
+      "name": "/api",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 360
+      }
+    },
+    {
+      "id": "route:/maturity#6472",
+      "kind": "route",
+      "name": "/maturity",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 361
+      }
+    },
+    {
+      "id": "route:/use-cases#6473",
+      "kind": "route",
+      "name": "/use-cases",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 362
+      }
+    },
+    {
+      "id": "route:/install#6474",
+      "kind": "route",
+      "name": "/install",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 363
+      }
+    },
+    {
+      "id": "route:/governance#6475",
+      "kind": "route",
+      "name": "/governance",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 364
+      }
+    },
+    {
+      "id": "route:/themes#6476",
+      "kind": "route",
+      "name": "/themes",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 365
+      }
+    },
+    {
+      "id": "route:/live-proofs#6477",
       "kind": "route",
       "name": "/live-proofs",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 368
-      }
-    },
-    {
-      "id": "route:/live-proofs/surfaces#6476",
-      "kind": "route",
-      "name": "/live-proofs/surfaces",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 369
-      }
-    },
-    {
-      "id": "route:/live-proofs/layouts#6477",
-      "kind": "route",
-      "name": "/live-proofs/layouts",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 370
-      }
-    },
-    {
-      "id": "route:/live-proofs/semantics#6478",
-      "kind": "route",
-      "name": "/live-proofs/semantics",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 371
-      }
-    },
-    {
-      "id": "route:/live-proofs/food#6479",
-      "kind": "route",
-      "name": "/live-proofs/food",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 372
-      }
-    },
-    {
-      "id": "route:/live-proofs/playback#6480",
-      "kind": "route",
-      "name": "/live-proofs/playback",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 373
-      }
-    },
-    {
-      "id": "route:/live-proofs/analytics#6481",
-      "kind": "route",
-      "name": "/live-proofs/analytics",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 374
-      }
-    },
-    {
-      "id": "route:/request-feature#6482",
-      "kind": "route",
-      "name": "/request-feature",
-      "source": {
-        "file": "apps/playground/src/App.tsx",
-        "line": 375
-      }
-    },
-    {
-      "id": "route:/ai#6483",
-      "kind": "route",
-      "name": "/ai",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 376
       }
     },
     {
-      "id": "route:/releases#6484",
+      "id": "route:/live-proofs/surfaces#6478",
       "kind": "route",
-      "name": "/releases",
+      "name": "/live-proofs/surfaces",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 377
       }
     },
     {
-      "id": "route:/style-profiles#6485",
+      "id": "route:/live-proofs/layouts#6479",
       "kind": "route",
-      "name": "/style-profiles",
+      "name": "/live-proofs/layouts",
       "source": {
         "file": "apps/playground/src/App.tsx",
         "line": 378
       }
     },
     {
-      "id": "pattern:stable-shell#6486",
+      "id": "route:/live-proofs/semantics#6480",
+      "kind": "route",
+      "name": "/live-proofs/semantics",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 379
+      }
+    },
+    {
+      "id": "route:/live-proofs/food#6481",
+      "kind": "route",
+      "name": "/live-proofs/food",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 380
+      }
+    },
+    {
+      "id": "route:/live-proofs/playback#6482",
+      "kind": "route",
+      "name": "/live-proofs/playback",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 381
+      }
+    },
+    {
+      "id": "route:/live-proofs/analytics#6483",
+      "kind": "route",
+      "name": "/live-proofs/analytics",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 382
+      }
+    },
+    {
+      "id": "route:/request-feature#6484",
+      "kind": "route",
+      "name": "/request-feature",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 383
+      }
+    },
+    {
+      "id": "route:/ai#6485",
+      "kind": "route",
+      "name": "/ai",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 384
+      }
+    },
+    {
+      "id": "route:/releases#6486",
+      "kind": "route",
+      "name": "/releases",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 385
+      }
+    },
+    {
+      "id": "route:/style-profiles#6487",
+      "kind": "route",
+      "name": "/style-profiles",
+      "source": {
+        "file": "apps/playground/src/App.tsx",
+        "line": 386
+      }
+    },
+    {
+      "id": "pattern:stable-shell#6488",
       "kind": "pattern",
       "name": "stable-shell",
       "source": {
@@ -64707,7 +64725,7 @@
       }
     },
     {
-      "id": "pattern:primary-navigation#6487",
+      "id": "pattern:primary-navigation#6489",
       "kind": "pattern",
       "name": "primary-navigation",
       "source": {
@@ -64716,7 +64734,7 @@
       }
     },
     {
-      "id": "pattern:mobile-navigation#6488",
+      "id": "pattern:mobile-navigation#6490",
       "kind": "pattern",
       "name": "mobile-navigation",
       "source": {
@@ -64725,7 +64743,7 @@
       }
     },
     {
-      "id": "pattern:page-headers#6489",
+      "id": "pattern:page-headers#6491",
       "kind": "pattern",
       "name": "page-headers",
       "source": {
@@ -64734,7 +64752,7 @@
       }
     },
     {
-      "id": "pattern:theme-toggle#6490",
+      "id": "pattern:theme-toggle#6492",
       "kind": "pattern",
       "name": "theme-toggle",
       "source": {
@@ -64743,7 +64761,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-mode#6491",
+      "id": "pattern:accessibility-mode#6493",
       "kind": "pattern",
       "name": "accessibility-mode",
       "source": {
@@ -64752,7 +64770,7 @@
       }
     },
     {
-      "id": "pattern:form-field#6492",
+      "id": "pattern:form-field#6494",
       "kind": "pattern",
       "name": "form-field",
       "source": {
@@ -64761,7 +64779,7 @@
       }
     },
     {
-      "id": "pattern:game-board-tile#6493",
+      "id": "pattern:game-board-tile#6495",
       "kind": "pattern",
       "name": "game-board-tile",
       "source": {
@@ -64770,7 +64788,7 @@
       }
     },
     {
-      "id": "pattern:shell-contracts#6494",
+      "id": "pattern:shell-contracts#6496",
       "kind": "pattern",
       "name": "shell-contracts",
       "source": {
@@ -64779,7 +64797,7 @@
       }
     },
     {
-      "id": "pattern:discovery-shell#6495",
+      "id": "pattern:discovery-shell#6497",
       "kind": "pattern",
       "name": "discovery-shell",
       "source": {
@@ -64788,7 +64806,7 @@
       }
     },
     {
-      "id": "pattern:sidebar-navigation#6496",
+      "id": "pattern:sidebar-navigation#6498",
       "kind": "pattern",
       "name": "sidebar-navigation",
       "source": {
@@ -64797,7 +64815,7 @@
       }
     },
     {
-      "id": "pattern:dashboards#6497",
+      "id": "pattern:dashboards#6499",
       "kind": "pattern",
       "name": "dashboards",
       "source": {
@@ -64806,7 +64824,7 @@
       }
     },
     {
-      "id": "pattern:forms#6498",
+      "id": "pattern:forms#6500",
       "kind": "pattern",
       "name": "forms",
       "source": {
@@ -64815,7 +64833,7 @@
       }
     },
     {
-      "id": "pattern:admin-editor-flows#6499",
+      "id": "pattern:admin-editor-flows#6501",
       "kind": "pattern",
       "name": "admin-editor-flows",
       "source": {
@@ -64824,7 +64842,7 @@
       }
     },
     {
-      "id": "pattern:search-filters-lists#6500",
+      "id": "pattern:search-filters-lists#6502",
       "kind": "pattern",
       "name": "search-filters-lists",
       "source": {
@@ -64833,7 +64851,7 @@
       }
     },
     {
-      "id": "pattern:destructive-actions#6501",
+      "id": "pattern:destructive-actions#6503",
       "kind": "pattern",
       "name": "destructive-actions",
       "source": {
@@ -64842,7 +64860,7 @@
       }
     },
     {
-      "id": "pattern:pattern-service-reuse#6502",
+      "id": "pattern:pattern-service-reuse#6504",
       "kind": "pattern",
       "name": "pattern-service-reuse",
       "source": {
@@ -64851,7 +64869,7 @@
       }
     },
     {
-      "id": "pattern:maturity-capabilities#6503",
+      "id": "pattern:maturity-capabilities#6505",
       "kind": "pattern",
       "name": "maturity-capabilities",
       "source": {
@@ -64860,7 +64878,7 @@
       }
     },
     {
-      "id": "pattern:semantic-actions#6504",
+      "id": "pattern:semantic-actions#6506",
       "kind": "pattern",
       "name": "semantic-actions",
       "source": {
@@ -64869,7 +64887,7 @@
       }
     },
     {
-      "id": "pattern:detail-surfaces#6505",
+      "id": "pattern:detail-surfaces#6507",
       "kind": "pattern",
       "name": "detail-surfaces",
       "source": {
@@ -64878,7 +64896,7 @@
       }
     },
     {
-      "id": "pattern:embed-surfaces#6506",
+      "id": "pattern:embed-surfaces#6508",
       "kind": "pattern",
       "name": "embed-surfaces",
       "source": {
@@ -64887,7 +64905,7 @@
       }
     },
     {
-      "id": "pattern:buttons#6507",
+      "id": "pattern:buttons#6509",
       "kind": "pattern",
       "name": "buttons",
       "source": {
@@ -64896,7 +64914,7 @@
       }
     },
     {
-      "id": "pattern:choice-chips#6508",
+      "id": "pattern:choice-chips#6510",
       "kind": "pattern",
       "name": "choice-chips",
       "source": {
@@ -64905,7 +64923,7 @@
       }
     },
     {
-      "id": "pattern:icon-buttons#6509",
+      "id": "pattern:icon-buttons#6511",
       "kind": "pattern",
       "name": "icon-buttons",
       "source": {
@@ -64914,7 +64932,7 @@
       }
     },
     {
-      "id": "pattern:inputs#6510",
+      "id": "pattern:inputs#6512",
       "kind": "pattern",
       "name": "inputs",
       "source": {
@@ -64923,7 +64941,7 @@
       }
     },
     {
-      "id": "pattern:selects-combobox#6511",
+      "id": "pattern:selects-combobox#6513",
       "kind": "pattern",
       "name": "selects-combobox",
       "source": {
@@ -64932,7 +64950,7 @@
       }
     },
     {
-      "id": "pattern:checkboxes-radios#6512",
+      "id": "pattern:checkboxes-radios#6514",
       "kind": "pattern",
       "name": "checkboxes-radios",
       "source": {
@@ -64941,7 +64959,7 @@
       }
     },
     {
-      "id": "pattern:product-cards#6513",
+      "id": "pattern:product-cards#6515",
       "kind": "pattern",
       "name": "product-cards",
       "source": {
@@ -64950,7 +64968,7 @@
       }
     },
     {
-      "id": "pattern:public-product-cards#6514",
+      "id": "pattern:public-product-cards#6516",
       "kind": "pattern",
       "name": "public-product-cards",
       "source": {
@@ -64959,7 +64977,7 @@
       }
     },
     {
-      "id": "pattern:media-card#6515",
+      "id": "pattern:media-card#6517",
       "kind": "pattern",
       "name": "media-card",
       "source": {
@@ -64968,7 +64986,7 @@
       }
     },
     {
-      "id": "pattern:accent-panels#6516",
+      "id": "pattern:accent-panels#6518",
       "kind": "pattern",
       "name": "accent-panels",
       "source": {
@@ -64977,7 +64995,7 @@
       }
     },
     {
-      "id": "pattern:metric-cards#6517",
+      "id": "pattern:metric-cards#6519",
       "kind": "pattern",
       "name": "metric-cards",
       "source": {
@@ -64986,7 +65004,7 @@
       }
     },
     {
-      "id": "pattern:data-toolbars#6518",
+      "id": "pattern:data-toolbars#6520",
       "kind": "pattern",
       "name": "data-toolbars",
       "source": {
@@ -64995,7 +65013,7 @@
       }
     },
     {
-      "id": "pattern:state-blocks#6519",
+      "id": "pattern:state-blocks#6521",
       "kind": "pattern",
       "name": "state-blocks",
       "source": {
@@ -65004,7 +65022,7 @@
       }
     },
     {
-      "id": "pattern:surface-presentation#6520",
+      "id": "pattern:surface-presentation#6522",
       "kind": "pattern",
       "name": "surface-presentation",
       "source": {
@@ -65013,7 +65031,7 @@
       }
     },
     {
-      "id": "pattern:action-bar#6521",
+      "id": "pattern:action-bar#6523",
       "kind": "pattern",
       "name": "action-bar",
       "source": {
@@ -65022,7 +65040,7 @@
       }
     },
     {
-      "id": "pattern:listing-card#6522",
+      "id": "pattern:listing-card#6524",
       "kind": "pattern",
       "name": "listing-card",
       "source": {
@@ -65031,7 +65049,7 @@
       }
     },
     {
-      "id": "pattern:share-button-group#6523",
+      "id": "pattern:share-button-group#6525",
       "kind": "pattern",
       "name": "share-button-group",
       "source": {
@@ -65040,7 +65058,7 @@
       }
     },
     {
-      "id": "pattern:public-food-card#6524",
+      "id": "pattern:public-food-card#6526",
       "kind": "pattern",
       "name": "public-food-card",
       "source": {
@@ -65049,7 +65067,7 @@
       }
     },
     {
-      "id": "pattern:food-menu-section#6525",
+      "id": "pattern:food-menu-section#6527",
       "kind": "pattern",
       "name": "food-menu-section",
       "source": {
@@ -65058,7 +65076,7 @@
       }
     },
     {
-      "id": "pattern:map-panel#6526",
+      "id": "pattern:map-panel#6528",
       "kind": "pattern",
       "name": "map-panel",
       "source": {
@@ -65067,7 +65085,7 @@
       }
     },
     {
-      "id": "pattern:detail-profile-shell#6527",
+      "id": "pattern:detail-profile-shell#6529",
       "kind": "pattern",
       "name": "detail-profile-shell",
       "source": {
@@ -65076,7 +65094,7 @@
       }
     },
     {
-      "id": "pattern:detail-facts-provider-cta#6528",
+      "id": "pattern:detail-facts-provider-cta#6530",
       "kind": "pattern",
       "name": "detail-facts-provider-cta",
       "source": {
@@ -65085,7 +65103,7 @@
       }
     },
     {
-      "id": "pattern:trust-layer#6529",
+      "id": "pattern:trust-layer#6531",
       "kind": "pattern",
       "name": "trust-layer",
       "source": {
@@ -65094,7 +65112,7 @@
       }
     },
     {
-      "id": "pattern:public-flow-shell#6530",
+      "id": "pattern:public-flow-shell#6532",
       "kind": "pattern",
       "name": "public-flow-shell",
       "source": {
@@ -65103,7 +65121,7 @@
       }
     },
     {
-      "id": "pattern:playback-surface#6531",
+      "id": "pattern:playback-surface#6533",
       "kind": "pattern",
       "name": "playback-surface",
       "source": {
@@ -65112,7 +65130,7 @@
       }
     },
     {
-      "id": "pattern:public-shells#6532",
+      "id": "pattern:public-shells#6534",
       "kind": "pattern",
       "name": "public-shells",
       "source": {
@@ -65121,7 +65139,7 @@
       }
     },
     {
-      "id": "pattern:public-nav#6533",
+      "id": "pattern:public-nav#6535",
       "kind": "pattern",
       "name": "public-nav",
       "source": {
@@ -65130,7 +65148,7 @@
       }
     },
     {
-      "id": "pattern:auth-shells#6534",
+      "id": "pattern:auth-shells#6536",
       "kind": "pattern",
       "name": "auth-shells",
       "source": {
@@ -65139,7 +65157,7 @@
       }
     },
     {
-      "id": "pattern:social-auth-buttons#6535",
+      "id": "pattern:social-auth-buttons#6537",
       "kind": "pattern",
       "name": "social-auth-buttons",
       "source": {
@@ -65148,7 +65166,7 @@
       }
     },
     {
-      "id": "pattern:provider-identity-buttons#6536",
+      "id": "pattern:provider-identity-buttons#6538",
       "kind": "pattern",
       "name": "provider-identity-buttons",
       "source": {
@@ -65157,7 +65175,7 @@
       }
     },
     {
-      "id": "pattern:article-shells#6537",
+      "id": "pattern:article-shells#6539",
       "kind": "pattern",
       "name": "article-shells",
       "source": {
@@ -65166,7 +65184,7 @@
       }
     },
     {
-      "id": "pattern:docs-page-shell#6538",
+      "id": "pattern:docs-page-shell#6540",
       "kind": "pattern",
       "name": "docs-page-shell",
       "source": {
@@ -65175,7 +65193,7 @@
       }
     },
     {
-      "id": "pattern:docs-shell#6539",
+      "id": "pattern:docs-shell#6541",
       "kind": "pattern",
       "name": "docs-shell",
       "source": {
@@ -65184,7 +65202,7 @@
       }
     },
     {
-      "id": "pattern:page-templates#6540",
+      "id": "pattern:page-templates#6542",
       "kind": "pattern",
       "name": "page-templates",
       "source": {
@@ -65193,7 +65211,7 @@
       }
     },
     {
-      "id": "pattern:usage-guidance#6541",
+      "id": "pattern:usage-guidance#6543",
       "kind": "pattern",
       "name": "usage-guidance",
       "source": {
@@ -65202,7 +65220,7 @@
       }
     },
     {
-      "id": "pattern:site-search#6542",
+      "id": "pattern:site-search#6544",
       "kind": "pattern",
       "name": "site-search",
       "source": {
@@ -65211,7 +65229,7 @@
       }
     },
     {
-      "id": "pattern:reference-section#6543",
+      "id": "pattern:reference-section#6545",
       "kind": "pattern",
       "name": "reference-section",
       "source": {
@@ -65220,7 +65238,7 @@
       }
     },
     {
-      "id": "pattern:reference-link-grid#6544",
+      "id": "pattern:reference-link-grid#6546",
       "kind": "pattern",
       "name": "reference-link-grid",
       "source": {
@@ -65229,7 +65247,7 @@
       }
     },
     {
-      "id": "pattern:reference-locale-notice#6545",
+      "id": "pattern:reference-locale-notice#6547",
       "kind": "pattern",
       "name": "reference-locale-notice",
       "source": {
@@ -65238,7 +65256,7 @@
       }
     },
     {
-      "id": "pattern:reference-theme-explorer#6546",
+      "id": "pattern:reference-theme-explorer#6548",
       "kind": "pattern",
       "name": "reference-theme-explorer",
       "source": {
@@ -65247,7 +65265,7 @@
       }
     },
     {
-      "id": "pattern:pin-system#6547",
+      "id": "pattern:pin-system#6549",
       "kind": "pattern",
       "name": "pin-system",
       "source": {
@@ -65256,7 +65274,7 @@
       }
     },
     {
-      "id": "pattern:gds-map#6548",
+      "id": "pattern:gds-map#6550",
       "kind": "pattern",
       "name": "gds-map",
       "source": {
@@ -65265,7 +65283,7 @@
       }
     },
     {
-      "id": "pattern:accent-contrast-matrix#6549",
+      "id": "pattern:accent-contrast-matrix#6551",
       "kind": "pattern",
       "name": "accent-contrast-matrix",
       "source": {
@@ -65274,7 +65292,7 @@
       }
     },
     {
-      "id": "pattern:design-rule-profile-panel#6550",
+      "id": "pattern:design-rule-profile-panel#6552",
       "kind": "pattern",
       "name": "design-rule-profile-panel",
       "source": {
@@ -65283,7 +65301,7 @@
       }
     },
     {
-      "id": "pattern:reference-site-shell#6551",
+      "id": "pattern:reference-site-shell#6553",
       "kind": "pattern",
       "name": "reference-site-shell",
       "source": {
@@ -65292,7 +65310,7 @@
       }
     },
     {
-      "id": "pattern:editorial-hero#6552",
+      "id": "pattern:editorial-hero#6554",
       "kind": "pattern",
       "name": "editorial-hero",
       "source": {
@@ -65301,7 +65319,7 @@
       }
     },
     {
-      "id": "pattern:feature-band#6553",
+      "id": "pattern:feature-band#6555",
       "kind": "pattern",
       "name": "feature-band",
       "source": {
@@ -65310,7 +65328,7 @@
       }
     },
     {
-      "id": "pattern:browse-surface#6554",
+      "id": "pattern:browse-surface#6556",
       "kind": "pattern",
       "name": "browse-surface",
       "source": {
@@ -65319,7 +65337,7 @@
       }
     },
     {
-      "id": "pattern:editorial-cards#6555",
+      "id": "pattern:editorial-cards#6557",
       "kind": "pattern",
       "name": "editorial-cards",
       "source": {
@@ -65328,7 +65346,7 @@
       }
     },
     {
-      "id": "pattern:generated-imagery#6556",
+      "id": "pattern:generated-imagery#6558",
       "kind": "pattern",
       "name": "generated-imagery",
       "source": {
@@ -65337,7 +65355,7 @@
       }
     },
     {
-      "id": "pattern:logo-lockup#6557",
+      "id": "pattern:logo-lockup#6559",
       "kind": "pattern",
       "name": "logo-lockup",
       "source": {
@@ -65346,7 +65364,7 @@
       }
     },
     {
-      "id": "pattern:consumer-sections#6558",
+      "id": "pattern:consumer-sections#6560",
       "kind": "pattern",
       "name": "consumer-sections",
       "source": {
@@ -65355,7 +65373,7 @@
       }
     },
     {
-      "id": "pattern:consumer-dashboard-grid#6559",
+      "id": "pattern:consumer-dashboard-grid#6561",
       "kind": "pattern",
       "name": "consumer-dashboard-grid",
       "source": {
@@ -65364,7 +65382,7 @@
       }
     },
     {
-      "id": "pattern:media-fields#6560",
+      "id": "pattern:media-fields#6562",
       "kind": "pattern",
       "name": "media-fields",
       "source": {
@@ -65373,7 +65391,7 @@
       }
     },
     {
-      "id": "pattern:content-operations-editor#6561",
+      "id": "pattern:content-operations-editor#6563",
       "kind": "pattern",
       "name": "content-operations-editor",
       "source": {
@@ -65382,7 +65400,7 @@
       }
     },
     {
-      "id": "pattern:admin-app-shell#6562",
+      "id": "pattern:admin-app-shell#6564",
       "kind": "pattern",
       "name": "admin-app-shell",
       "source": {
@@ -65391,7 +65409,7 @@
       }
     },
     {
-      "id": "pattern:editor-scaffold#6563",
+      "id": "pattern:editor-scaffold#6565",
       "kind": "pattern",
       "name": "editor-scaffold",
       "source": {
@@ -65400,7 +65418,7 @@
       }
     },
     {
-      "id": "pattern:kanban-board#6564",
+      "id": "pattern:kanban-board#6566",
       "kind": "pattern",
       "name": "kanban-board",
       "source": {
@@ -65409,7 +65427,7 @@
       }
     },
     {
-      "id": "pattern:form-section#6565",
+      "id": "pattern:form-section#6567",
       "kind": "pattern",
       "name": "form-section",
       "source": {
@@ -65418,7 +65436,7 @@
       }
     },
     {
-      "id": "pattern:workspace-header#6566",
+      "id": "pattern:workspace-header#6568",
       "kind": "pattern",
       "name": "workspace-header",
       "source": {
@@ -65427,7 +65445,7 @@
       }
     },
     {
-      "id": "pattern:section-panels#6567",
+      "id": "pattern:section-panels#6569",
       "kind": "pattern",
       "name": "section-panels",
       "source": {
@@ -65436,7 +65454,7 @@
       }
     },
     {
-      "id": "pattern:public-brand-footer#6568",
+      "id": "pattern:public-brand-footer#6570",
       "kind": "pattern",
       "name": "public-brand-footer",
       "source": {
@@ -65445,7 +65463,7 @@
       }
     },
     {
-      "id": "pattern:public-site-footer#6569",
+      "id": "pattern:public-site-footer#6571",
       "kind": "pattern",
       "name": "public-site-footer",
       "source": {
@@ -65454,7 +65472,7 @@
       }
     },
     {
-      "id": "pattern:filter-drawer#6570",
+      "id": "pattern:filter-drawer#6572",
       "kind": "pattern",
       "name": "filter-drawer",
       "source": {
@@ -65463,7 +65481,7 @@
       }
     },
     {
-      "id": "pattern:docs-code-blocks#6571",
+      "id": "pattern:docs-code-blocks#6573",
       "kind": "pattern",
       "name": "docs-code-blocks",
       "source": {
@@ -65472,7 +65490,7 @@
       }
     },
     {
-      "id": "pattern:release-notes#6572",
+      "id": "pattern:release-notes#6574",
       "kind": "pattern",
       "name": "release-notes",
       "source": {
@@ -65481,7 +65499,7 @@
       }
     },
     {
-      "id": "pattern:cta-button-groups#6573",
+      "id": "pattern:cta-button-groups#6575",
       "kind": "pattern",
       "name": "cta-button-groups",
       "source": {
@@ -65490,7 +65508,7 @@
       }
     },
     {
-      "id": "pattern:upload-surfaces#6574",
+      "id": "pattern:upload-surfaces#6576",
       "kind": "pattern",
       "name": "upload-surfaces",
       "source": {
@@ -65499,7 +65517,7 @@
       }
     },
     {
-      "id": "pattern:access-summaries#6575",
+      "id": "pattern:access-summaries#6577",
       "kind": "pattern",
       "name": "access-summaries",
       "source": {
@@ -65508,7 +65526,7 @@
       }
     },
     {
-      "id": "pattern:access-recovery-panels#6576",
+      "id": "pattern:access-recovery-panels#6578",
       "kind": "pattern",
       "name": "access-recovery-panels",
       "source": {
@@ -65517,7 +65535,7 @@
       }
     },
     {
-      "id": "pattern:access-gates#6577",
+      "id": "pattern:access-gates#6579",
       "kind": "pattern",
       "name": "access-gates",
       "source": {
@@ -65526,7 +65544,7 @@
       }
     },
     {
-      "id": "pattern:placeholder-panels#6578",
+      "id": "pattern:placeholder-panels#6580",
       "kind": "pattern",
       "name": "placeholder-panels",
       "source": {
@@ -65535,7 +65553,7 @@
       }
     },
     {
-      "id": "pattern:simple-data-tables#6579",
+      "id": "pattern:simple-data-tables#6581",
       "kind": "pattern",
       "name": "simple-data-tables",
       "source": {
@@ -65544,7 +65562,7 @@
       }
     },
     {
-      "id": "pattern:admin-data-table#6580",
+      "id": "pattern:admin-data-table#6582",
       "kind": "pattern",
       "name": "admin-data-table",
       "source": {
@@ -65553,7 +65571,7 @@
       }
     },
     {
-      "id": "pattern:responsive-data-view#6581",
+      "id": "pattern:responsive-data-view#6583",
       "kind": "pattern",
       "name": "responsive-data-view",
       "source": {
@@ -65562,7 +65580,7 @@
       }
     },
     {
-      "id": "pattern:stats-strip#6582",
+      "id": "pattern:stats-strip#6584",
       "kind": "pattern",
       "name": "stats-strip",
       "source": {
@@ -65571,7 +65589,7 @@
       }
     },
     {
-      "id": "pattern:info-card#6583",
+      "id": "pattern:info-card#6585",
       "kind": "pattern",
       "name": "info-card",
       "source": {
@@ -65580,7 +65598,7 @@
       }
     },
     {
-      "id": "pattern:semantic-nav-link#6584",
+      "id": "pattern:semantic-nav-link#6586",
       "kind": "pattern",
       "name": "semantic-nav-link",
       "source": {
@@ -65589,7 +65607,7 @@
       }
     },
     {
-      "id": "pattern:empty-state#6585",
+      "id": "pattern:empty-state#6587",
       "kind": "pattern",
       "name": "empty-state",
       "source": {
@@ -65598,7 +65616,7 @@
       }
     },
     {
-      "id": "pattern:stats-sections#6586",
+      "id": "pattern:stats-sections#6588",
       "kind": "pattern",
       "name": "stats-sections",
       "source": {
@@ -65607,7 +65625,7 @@
       }
     },
     {
-      "id": "pattern:tree-view#6587",
+      "id": "pattern:tree-view#6589",
       "kind": "pattern",
       "name": "tree-view",
       "source": {
@@ -65616,7 +65634,7 @@
       }
     },
     {
-      "id": "pattern:bulk-action-bar#6588",
+      "id": "pattern:bulk-action-bar#6590",
       "kind": "pattern",
       "name": "bulk-action-bar",
       "source": {
@@ -65625,7 +65643,7 @@
       }
     },
     {
-      "id": "pattern:thread-list#6589",
+      "id": "pattern:thread-list#6591",
       "kind": "pattern",
       "name": "thread-list",
       "source": {
@@ -65634,7 +65652,7 @@
       }
     },
     {
-      "id": "pattern:message-thread#6590",
+      "id": "pattern:message-thread#6592",
       "kind": "pattern",
       "name": "message-thread",
       "source": {
@@ -65643,7 +65661,7 @@
       }
     },
     {
-      "id": "pattern:analytics-template#6591",
+      "id": "pattern:analytics-template#6593",
       "kind": "pattern",
       "name": "analytics-template",
       "source": {
@@ -65652,7 +65670,7 @@
       }
     },
     {
-      "id": "pattern:asset-manager-template#6592",
+      "id": "pattern:asset-manager-template#6594",
       "kind": "pattern",
       "name": "asset-manager-template",
       "source": {
@@ -65661,7 +65679,7 @@
       }
     },
     {
-      "id": "pattern:workspace-inbox-template#6593",
+      "id": "pattern:workspace-inbox-template#6595",
       "kind": "pattern",
       "name": "workspace-inbox-template",
       "source": {
@@ -65670,7 +65688,7 @@
       }
     },
     {
-      "id": "pattern:reporting-contracts#6594",
+      "id": "pattern:reporting-contracts#6596",
       "kind": "pattern",
       "name": "reporting-contracts",
       "source": {
@@ -65679,7 +65697,7 @@
       }
     },
     {
-      "id": "pattern:alerts#6595",
+      "id": "pattern:alerts#6597",
       "kind": "pattern",
       "name": "alerts",
       "source": {
@@ -65688,7 +65706,7 @@
       }
     },
     {
-      "id": "pattern:loaders-skeletons#6596",
+      "id": "pattern:loaders-skeletons#6598",
       "kind": "pattern",
       "name": "loaders-skeletons",
       "source": {
@@ -65697,7 +65715,7 @@
       }
     },
     {
-      "id": "pattern:tab-nav#6597",
+      "id": "pattern:tab-nav#6599",
       "kind": "pattern",
       "name": "tab-nav",
       "source": {
@@ -65706,7 +65724,7 @@
       }
     },
     {
-      "id": "pattern:pull-to-refresh#6598",
+      "id": "pattern:pull-to-refresh#6600",
       "kind": "pattern",
       "name": "pull-to-refresh",
       "source": {
@@ -65715,7 +65733,7 @@
       }
     },
     {
-      "id": "pattern:sortable-list#6599",
+      "id": "pattern:sortable-list#6601",
       "kind": "pattern",
       "name": "sortable-list",
       "source": {
@@ -65724,7 +65742,7 @@
       }
     },
     {
-      "id": "pattern:multi-choice-controls#6600",
+      "id": "pattern:multi-choice-controls#6602",
       "kind": "pattern",
       "name": "multi-choice-controls",
       "source": {
@@ -65733,7 +65751,7 @@
       }
     },
     {
-      "id": "pattern:unsaved-changes#6601",
+      "id": "pattern:unsaved-changes#6603",
       "kind": "pattern",
       "name": "unsaved-changes",
       "source": {
@@ -65742,7 +65760,7 @@
       }
     },
     {
-      "id": "pattern:swipe-actions#6602",
+      "id": "pattern:swipe-actions#6604",
       "kind": "pattern",
       "name": "swipe-actions",
       "source": {
@@ -65751,7 +65769,7 @@
       }
     },
     {
-      "id": "pattern:notifications#6603",
+      "id": "pattern:notifications#6605",
       "kind": "pattern",
       "name": "notifications",
       "source": {
@@ -65760,7 +65778,7 @@
       }
     },
     {
-      "id": "pattern:motion-system#6604",
+      "id": "pattern:motion-system#6606",
       "kind": "pattern",
       "name": "motion-system",
       "source": {
@@ -65769,7 +65787,7 @@
       }
     },
     {
-      "id": "pattern:shape-elevation#6605",
+      "id": "pattern:shape-elevation#6607",
       "kind": "pattern",
       "name": "shape-elevation",
       "source": {
@@ -65778,7 +65796,7 @@
       }
     },
     {
-      "id": "pattern:density-spacing#6606",
+      "id": "pattern:density-spacing#6608",
       "kind": "pattern",
       "name": "density-spacing",
       "source": {
@@ -65787,7 +65805,7 @@
       }
     },
     {
-      "id": "pattern:theme-geometry#6607",
+      "id": "pattern:theme-geometry#6609",
       "kind": "pattern",
       "name": "theme-geometry",
       "source": {
@@ -65796,7 +65814,7 @@
       }
     },
     {
-      "id": "pattern:icon-system#6608",
+      "id": "pattern:icon-system#6610",
       "kind": "pattern",
       "name": "icon-system",
       "source": {
@@ -65805,7 +65823,7 @@
       }
     },
     {
-      "id": "pattern:activity-pictograms#6609",
+      "id": "pattern:activity-pictograms#6611",
       "kind": "pattern",
       "name": "activity-pictograms",
       "source": {
@@ -65814,7 +65832,7 @@
       }
     },
     {
-      "id": "pattern:typography#6610",
+      "id": "pattern:typography#6612",
       "kind": "pattern",
       "name": "typography",
       "source": {
@@ -65823,7 +65841,7 @@
       }
     },
     {
-      "id": "pattern:color-theming#6611",
+      "id": "pattern:color-theming#6613",
       "kind": "pattern",
       "name": "color-theming",
       "source": {
@@ -65832,7 +65850,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-floor#6612",
+      "id": "pattern:accessibility-floor#6614",
       "kind": "pattern",
       "name": "accessibility-floor",
       "source": {
@@ -65841,7 +65859,7 @@
       }
     },
     {
-      "id": "pattern:button-feedback#6613",
+      "id": "pattern:button-feedback#6615",
       "kind": "pattern",
       "name": "button-feedback",
       "source": {
@@ -65850,7 +65868,7 @@
       }
     },
     {
-      "id": "pattern:badges#6614",
+      "id": "pattern:badges#6616",
       "kind": "pattern",
       "name": "badges",
       "source": {
@@ -65859,7 +65877,7 @@
       }
     },
     {
-      "id": "pattern:modals#6615",
+      "id": "pattern:modals#6617",
       "kind": "pattern",
       "name": "modals",
       "source": {
@@ -65868,7 +65886,7 @@
       }
     },
     {
-      "id": "pattern:drawers#6616",
+      "id": "pattern:drawers#6618",
       "kind": "pattern",
       "name": "drawers",
       "source": {
@@ -65877,7 +65895,7 @@
       }
     },
     {
-      "id": "pattern:small-screen-priority#6617",
+      "id": "pattern:small-screen-priority#6619",
       "kind": "pattern",
       "name": "small-screen-priority",
       "source": {
@@ -65886,7 +65904,7 @@
       }
     },
     {
-      "id": "pattern:table-responsive-strategies#6618",
+      "id": "pattern:table-responsive-strategies#6620",
       "kind": "pattern",
       "name": "table-responsive-strategies",
       "source": {
@@ -65895,7 +65913,7 @@
       }
     },
     {
-      "id": "pattern:mobile-action-density#6619",
+      "id": "pattern:mobile-action-density#6621",
       "kind": "pattern",
       "name": "mobile-action-density",
       "source": {
@@ -65904,7 +65922,7 @@
       }
     },
     {
-      "id": "pattern:searchable-selection#6620",
+      "id": "pattern:searchable-selection#6622",
       "kind": "pattern",
       "name": "searchable-selection",
       "source": {
@@ -65913,7 +65931,7 @@
       }
     },
     {
-      "id": "pattern:vocabulary-extension-lane#6621",
+      "id": "pattern:vocabulary-extension-lane#6623",
       "kind": "pattern",
       "name": "vocabulary-extension-lane",
       "source": {
@@ -65922,7 +65940,7 @@
       }
     },
     {
-      "id": "pattern:partner-discovery-system#6622",
+      "id": "pattern:partner-discovery-system#6624",
       "kind": "pattern",
       "name": "partner-discovery-system",
       "source": {
@@ -65931,7 +65949,7 @@
       }
     },
     {
-      "id": "pattern:bottom-tab-navigation#6623",
+      "id": "pattern:bottom-tab-navigation#6625",
       "kind": "pattern",
       "name": "bottom-tab-navigation",
       "source": {
@@ -65940,7 +65958,7 @@
       }
     },
     {
-      "id": "pattern:searchable-select#6624",
+      "id": "pattern:searchable-select#6626",
       "kind": "pattern",
       "name": "searchable-select",
       "source": {
@@ -65949,7 +65967,7 @@
       }
     },
     {
-      "id": "pattern:fit-score-chip#6625",
+      "id": "pattern:fit-score-chip#6627",
       "kind": "pattern",
       "name": "fit-score-chip",
       "source": {
@@ -65958,7 +65976,7 @@
       }
     },
     {
-      "id": "pattern:conversation-surface#6626",
+      "id": "pattern:conversation-surface#6628",
       "kind": "pattern",
       "name": "conversation-surface",
       "source": {
@@ -65967,7 +65985,7 @@
       }
     },
     {
-      "id": "pattern:meaning-badge#6627",
+      "id": "pattern:meaning-badge#6629",
       "kind": "pattern",
       "name": "meaning-badge",
       "source": {
@@ -65976,7 +65994,7 @@
       }
     },
     {
-      "id": "pattern:media-with-fallback#6628",
+      "id": "pattern:media-with-fallback#6630",
       "kind": "pattern",
       "name": "media-with-fallback",
       "source": {
@@ -65985,7 +66003,7 @@
       }
     },
     {
-      "id": "pattern:number-stepper#6629",
+      "id": "pattern:number-stepper#6631",
       "kind": "pattern",
       "name": "number-stepper",
       "source": {
@@ -65994,7 +66012,7 @@
       }
     },
     {
-      "id": "pattern:ai-search-card#6630",
+      "id": "pattern:ai-search-card#6632",
       "kind": "pattern",
       "name": "ai-search-card",
       "source": {
@@ -66003,7 +66021,7 @@
       }
     },
     {
-      "id": "pattern:hero-search-panel#6631",
+      "id": "pattern:hero-search-panel#6633",
       "kind": "pattern",
       "name": "hero-search-panel",
       "source": {
@@ -66012,7 +66030,7 @@
       }
     },
     {
-      "id": "pattern:quick-start-card#6632",
+      "id": "pattern:quick-start-card#6634",
       "kind": "pattern",
       "name": "quick-start-card",
       "source": {
@@ -66021,7 +66039,7 @@
       }
     },
     {
-      "id": "theme:amber#6633",
+      "id": "theme:amber#6635",
       "kind": "theme",
       "name": "amber",
       "source": {
@@ -66030,7 +66048,7 @@
       }
     },
     {
-      "id": "theme:gilded#6634",
+      "id": "theme:gilded#6636",
       "kind": "theme",
       "name": "gilded",
       "source": {
@@ -66039,7 +66057,7 @@
       }
     },
     {
-      "id": "theme:aurora#6635",
+      "id": "theme:aurora#6637",
       "kind": "theme",
       "name": "aurora",
       "source": {
@@ -66048,7 +66066,7 @@
       }
     },
     {
-      "id": "theme:brand#6636",
+      "id": "theme:brand#6638",
       "kind": "theme",
       "name": "brand",
       "source": {
@@ -66057,7 +66075,7 @@
       }
     },
     {
-      "id": "theme:harbor#6637",
+      "id": "theme:harbor#6639",
       "kind": "theme",
       "name": "harbor",
       "source": {
@@ -66066,7 +66084,7 @@
       }
     },
     {
-      "id": "theme:cobalt#6638",
+      "id": "theme:cobalt#6640",
       "kind": "theme",
       "name": "cobalt",
       "source": {
@@ -66075,7 +66093,7 @@
       }
     },
     {
-      "id": "theme:colorblind-safe#6639",
+      "id": "theme:colorblind-safe#6641",
       "kind": "theme",
       "name": "colorblind-safe",
       "source": {
@@ -66084,7 +66102,7 @@
       }
     },
     {
-      "id": "theme:coral#6640",
+      "id": "theme:coral#6642",
       "kind": "theme",
       "name": "coral",
       "source": {
@@ -66093,7 +66111,7 @@
       }
     },
     {
-      "id": "theme:cosmic#6641",
+      "id": "theme:cosmic#6643",
       "kind": "theme",
       "name": "cosmic",
       "source": {
@@ -66102,7 +66120,7 @@
       }
     },
     {
-      "id": "theme:dark-public#6642",
+      "id": "theme:dark-public#6644",
       "kind": "theme",
       "name": "dark-public",
       "source": {
@@ -66111,7 +66129,7 @@
       }
     },
     {
-      "id": "theme:default#6643",
+      "id": "theme:default#6645",
       "kind": "theme",
       "name": "default",
       "source": {
@@ -66120,7 +66138,7 @@
       }
     },
     {
-      "id": "theme:editorial#6644",
+      "id": "theme:editorial#6646",
       "kind": "theme",
       "name": "editorial",
       "source": {
@@ -66129,7 +66147,7 @@
       }
     },
     {
-      "id": "theme:flat-surface#6645",
+      "id": "theme:flat-surface#6647",
       "kind": "theme",
       "name": "flat-surface",
       "source": {
@@ -66138,7 +66156,7 @@
       }
     },
     {
-      "id": "theme:forest#6646",
+      "id": "theme:forest#6648",
       "kind": "theme",
       "name": "forest",
       "source": {
@@ -66147,7 +66165,7 @@
       }
     },
     {
-      "id": "theme:ochre#6647",
+      "id": "theme:ochre#6649",
       "kind": "theme",
       "name": "ochre",
       "source": {
@@ -66156,7 +66174,7 @@
       }
     },
     {
-      "id": "theme:high-contrast#6648",
+      "id": "theme:high-contrast#6650",
       "kind": "theme",
       "name": "high-contrast",
       "source": {
@@ -66165,7 +66183,7 @@
       }
     },
     {
-      "id": "theme:mint#6649",
+      "id": "theme:mint#6651",
       "kind": "theme",
       "name": "mint",
       "source": {
@@ -66174,7 +66192,7 @@
       }
     },
     {
-      "id": "theme:monochrome#6650",
+      "id": "theme:monochrome#6652",
       "kind": "theme",
       "name": "monochrome",
       "source": {
@@ -66183,7 +66201,7 @@
       }
     },
     {
-      "id": "theme:neon-night#6651",
+      "id": "theme:neon-night#6653",
       "kind": "theme",
       "name": "neon-night",
       "source": {
@@ -66192,7 +66210,7 @@
       }
     },
     {
-      "id": "theme:oceanic#6652",
+      "id": "theme:oceanic#6654",
       "kind": "theme",
       "name": "oceanic",
       "source": {
@@ -66201,7 +66219,7 @@
       }
     },
     {
-      "id": "theme:orchid#6653",
+      "id": "theme:orchid#6655",
       "kind": "theme",
       "name": "orchid",
       "source": {
@@ -66210,7 +66228,7 @@
       }
     },
     {
-      "id": "theme:meadow#6654",
+      "id": "theme:meadow#6656",
       "kind": "theme",
       "name": "meadow",
       "source": {
@@ -66219,7 +66237,7 @@
       }
     },
     {
-      "id": "theme:partner-discovery#6655",
+      "id": "theme:partner-discovery#6657",
       "kind": "theme",
       "name": "partner-discovery",
       "source": {
@@ -66228,7 +66246,7 @@
       }
     },
     {
-      "id": "theme:royal#6656",
+      "id": "theme:royal#6658",
       "kind": "theme",
       "name": "royal",
       "source": {
@@ -66237,7 +66255,7 @@
       }
     },
     {
-      "id": "theme:ruby#6657",
+      "id": "theme:ruby#6659",
       "kind": "theme",
       "name": "ruby",
       "source": {
@@ -66246,7 +66264,7 @@
       }
     },
     {
-      "id": "theme:skyline#6658",
+      "id": "theme:skyline#6660",
       "kind": "theme",
       "name": "skyline",
       "source": {
@@ -66255,7 +66273,7 @@
       }
     },
     {
-      "id": "theme:sunset#6659",
+      "id": "theme:sunset#6661",
       "kind": "theme",
       "name": "sunset",
       "source": {
@@ -66264,7 +66282,7 @@
       }
     },
     {
-      "id": "theme:warm#6660",
+      "id": "theme:warm#6662",
       "kind": "theme",
       "name": "warm",
       "source": {
@@ -66273,7 +66291,7 @@
       }
     },
     {
-      "id": "theme:wireframe#6661",
+      "id": "theme:wireframe#6663",
       "kind": "theme",
       "name": "wireframe",
       "source": {
@@ -66282,7 +66300,7 @@
       }
     },
     {
-      "id": "theme:linen#6662",
+      "id": "theme:linen#6664",
       "kind": "theme",
       "name": "linen",
       "source": {
@@ -66291,7 +66309,7 @@
       }
     },
     {
-      "id": "accent:plum#6663",
+      "id": "accent:plum#6665",
       "kind": "accent",
       "name": "plum",
       "source": {
@@ -66301,7 +66319,7 @@
       "value": "#7c3a6e"
     },
     {
-      "id": "accent:indigo#6664",
+      "id": "accent:indigo#6666",
       "kind": "accent",
       "name": "indigo",
       "source": {
@@ -66311,7 +66329,7 @@
       "value": "#3f4d9e"
     },
     {
-      "id": "accent:ocean#6665",
+      "id": "accent:ocean#6667",
       "kind": "accent",
       "name": "ocean",
       "source": {
@@ -66321,7 +66339,7 @@
       "value": "#1f6e8c"
     },
     {
-      "id": "accent:teal#6666",
+      "id": "accent:teal#6668",
       "kind": "accent",
       "name": "teal",
       "source": {
@@ -66331,7 +66349,7 @@
       "value": "#0f766e"
     },
     {
-      "id": "accent:forest#6667",
+      "id": "accent:forest#6669",
       "kind": "accent",
       "name": "forest",
       "source": {
@@ -66341,7 +66359,7 @@
       "value": "#2f6b3a"
     },
     {
-      "id": "accent:bronze#6668",
+      "id": "accent:bronze#6670",
       "kind": "accent",
       "name": "bronze",
       "source": {
@@ -66351,7 +66369,7 @@
       "value": "#8a5a00"
     },
     {
-      "id": "accent:terracotta#6669",
+      "id": "accent:terracotta#6671",
       "kind": "accent",
       "name": "terracotta",
       "source": {
@@ -66361,7 +66379,7 @@
       "value": "#b04a2f"
     },
     {
-      "id": "accent:magenta#6670",
+      "id": "accent:magenta#6672",
       "kind": "accent",
       "name": "magenta",
       "source": {
@@ -66371,7 +66389,7 @@
       "value": "#a52a6c"
     },
     {
-      "id": "accent:slate#6671",
+      "id": "accent:slate#6673",
       "kind": "accent",
       "name": "slate",
       "source": {
@@ -66381,7 +66399,7 @@
       "value": "#52606d"
     },
     {
-      "id": "accent:grape#6672",
+      "id": "accent:grape#6674",
       "kind": "accent",
       "name": "grape",
       "source": {

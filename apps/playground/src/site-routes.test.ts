@@ -49,6 +49,7 @@ describe('public site routes', () => {
       'Food & Menus:/live-proofs/food',
       'Playback & Capture:/live-proofs/playback',
       'Analytics & Data:/live-proofs/analytics',
+      'Full-Screen Chat:/live-proofs/full-screen-chat',
     ]);
   });
 

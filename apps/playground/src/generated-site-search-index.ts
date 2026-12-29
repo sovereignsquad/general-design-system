@@ -243,6 +243,13 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "page:demo-full-screen-chat",
+    "title": "Full-Screen Chat",
+    "href": "/live-proofs/full-screen-chat",
+    "group": "Pages",
+    "keywords": []
+  },
+  {
     "id": "section:install:install-packages",
     "title": "Install the packages",
     "href": "/install#install-packages",

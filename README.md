@@ -238,6 +238,7 @@ The GitHub Pages site is the public runtime reference for this repository:
 - `.../live-proofs/food`
 - `.../live-proofs/playback`
 - `.../live-proofs/analytics`
+- `.../live-proofs/full-screen-chat` (opens as its own full screen)
 - Pattern family routes:
 - `.../patterns/foundations`
 - `.../patterns/public`
