@@ -1240,11 +1240,11 @@ export const RUNTIME_GATE_MUTANTS = [
     npmScript: 'verify:keyboard-runtime',
     timeoutMs: 900000,
     mutants: [{
-      id: 'keyboard-detects-trusted-stale-viewport',
-      claim: 'Detects a shell that stays fitted to a stale short viewport after the field is left',
+      id: 'keyboard-detects-dropped-blur-grace',
+      claim: 'Detects a shell that moves while a button takes the focus, before its click arrives',
       file: 'packages/gds-core/src/useGdsKeyboard.client.ts',
-      find: 'const open = touch() && Boolean(field || held) &&',
-      replace: 'const open = touch() &&',
+      find: 'const BLUR_GRACE_MS = 400;',
+      replace: 'const BLUR_GRACE_MS = 0;',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core'],
     }, {
