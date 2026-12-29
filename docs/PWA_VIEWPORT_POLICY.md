@@ -55,6 +55,30 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 
 `@sovereignsquad/gds-theme/styles.css` defines `--gds-viewport-height`: `100dvh`, or `100vh` where dynamic viewport units are unsupported. Use it to size a region to the visible viewport, as `var(--gds-viewport-height, 100dvh)`, so it does not reach under a mobile browser toolbar. For a region that must also follow the on-screen keyboard, use `useGdsViewportFill`.
 
+## On-screen keyboard
+
+`DiscoveryShell` and `DocsShell` take `keyboardBehavior`:
+
+| Value | While the keyboard is open |
+| --- | --- |
+| `none` (default) | Nothing changes |
+| `hide-bottom-bar` | The bottom bar or `footer` is hidden |
+| `fit` | Also: the header follows the top of the visible area, the focused field is scrolled into it, the page can be scrolled until its end clears the keyboard, and on a screen under 500px high in landscape the header and top navigation are hidden |
+
+A part of the shell that holds the focused field is not hidden; with `fit` a footer that holds it sits above the keyboard.
+
+`useGdsKeyboard()` gives the same answer to other components: `{ open, visibleTop, visibleHeight, inset }`. While a component uses it, an open keyboard sets `data-gds-keyboard="open"` on `<html>`, with `--gds-visible-viewport-top` and `--gds-visible-viewport-height`; give those a fallback in CSS, as they are absent otherwise.
+
+The keyboard counts as open when all of these hold:
+
+- the primary pointer is a finger (`pointer: coarse`), so a mouse or trackpad never triggers it;
+- a text field has the focus (text-like inputs, text areas and editable content, unless read-only or `inputmode="none"`);
+- the visible height is more than 120px below the height without the keyboard, which leaves out browser toolbars.
+
+It works whether the browser lays the keyboard over the page or resizes the page (`interactive-widget=resizes-content`, and some Android browsers). A pinch zoom keeps the last answer. After a field loses the focus the state is held for 400ms, so a tap on a button lands; a short viewport report that outlives it, as iOS can send, is then ignored.
+
+Limits: a field inside a frame is not detected, and nothing is detected while the page is already pinch zoomed. The browser gate (`verify:keyboard-runtime`) simulates the viewport; test on real phones before relying on it.
+
 ## Accessibility mode
 
 To show the stored mode and text size on the first paint, and lift the zoom lock before the app

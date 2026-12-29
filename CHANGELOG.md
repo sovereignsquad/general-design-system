@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### The header and the focused field stay visible above a phone keyboard
+
+- `DiscoveryShell` and `DocsShell` take `keyboardBehavior`: `hide-bottom-bar` hides the bottom bar or footer while an on-screen keyboard is open; `fit` also keeps the header and the focused field inside the visible area, and hides header and top navigation on a phone held sideways. The default `none` changes nothing. (#1261)
+- `useGdsKeyboard()` reports the on-screen keyboard of a touch device and marks the page with `data-gds-keyboard`. (#1261)
+- `useGdsViewportFill` shares its detector: it picks up late viewport reports and, on a touch screen, ignores a short report that outlives the field that opened the keyboard. (#1261)
+
 ### Route tabs that share one row
 
 - `GdsTabNav` takes `overflow="fit"`: the tabs share the row and a long label breaks onto a second line inside its tab, so four short section names stay visible on a phone. `scroll` stays the default. (#1287)

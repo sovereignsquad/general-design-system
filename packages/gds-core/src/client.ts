@@ -141,6 +141,8 @@ export * from './GdsSidePanelLayout.client';
 export * from './FeedbackRuntime.client';
 export * from './GdsContextSwitcher.client';
 export * from './BrowseCanvas.client';
+export { useGdsKeyboard } from './useGdsKeyboard.client';
+export type { GdsKeyboardState, UseGdsKeyboardOptions } from './useGdsKeyboard.client';
 export * from './useGdsViewportFill.client';
 export * from './CommandPalette.client';
 export * from './GdsTour.client';

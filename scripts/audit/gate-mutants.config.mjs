@@ -1237,6 +1237,27 @@ export const RUNTIME_GATE_MUTANTS = [
     }],
   },
   {
+    npmScript: 'verify:keyboard-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'keyboard-detects-trusted-stale-viewport',
+      claim: 'Detects a shell that stays fitted to a stale short viewport after the field is left',
+      file: 'packages/gds-core/src/useGdsKeyboard.client.ts',
+      find: 'const open = touch() && Boolean(field || held) &&',
+      replace: 'const open = touch() &&',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'keyboard-detects-header-left-behind',
+      claim: 'Detects a fitted shell whose header does not follow the visible top',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: '...(fit ? { top: keyboard.visibleTop } : undefined),',
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }],
+  },
+  {
     npmScript: 'verify:theme-preset-ssr-runtime',
     timeoutMs: 900000,
     mutants: [{

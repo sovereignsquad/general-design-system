@@ -101,6 +101,8 @@ export * from './GdsNotificationBell';
 export * from './FeedbackRuntime.client';
 export * from './GdsContextSwitcher.client';
 export * from './BrowseCanvas.client';
+export { useGdsKeyboard } from './useGdsKeyboard.client';
+export type { GdsKeyboardState, UseGdsKeyboardOptions } from './useGdsKeyboard.client';
 export * from './useGdsViewportFill.client';
 export * from './Telemetry.client';
 
