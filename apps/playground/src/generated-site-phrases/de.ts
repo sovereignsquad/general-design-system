@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "Zeigen Sie ein Beispiel",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "Zeigt schreibgeschützte Zeilen und Spalten mit den integrierten Status „Laden“, „Leer“ und „Fehler“ an.",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "Zeigen Sie den Lesern, wie sie Datensätze sortieren, auswählen und bearbeiten, z. B. in einer Admin-Registrierung, mit Sticky-Headern und einem Kartenlayout auf kleinen Bildschirmen.",
+  "Show the first question": "Erste Frage anzeigen",
   "Showing": "Zeigt",
   "Side panel body content for extended context.": "Seiteninhalt des Textkörpers für erweiterten Kontext.",
   "Side panel wrapper with scroll lock and focus return.": "Seitenwandhülle mit Scroll-Sperre und Fokusrückführung.",

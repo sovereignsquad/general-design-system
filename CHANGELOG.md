@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Chat, list and task parts (#1289)
+
+- `GdsMessageThread` takes `formatTime` and `formatDay` for its times and day separators, and a `ref` with `scrollToMessage(id)`.
+- `GdsChatComposer inputProps` passes attributes, handlers and a `ref` to the text field. The field is now described by its character counter, and marked invalid when the text is too long.
+- `GdsPullToRefresh` gives its content `--gds-pull-to-refresh-offset`, the height of the header row and a failure message above it.
+
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
 
 - `useGdsPointer()` returns `coarse` or `fine`, `useGdsOrientation()` returns `portrait` or `landscape`. Both are safe on the server.

@@ -2,9 +2,10 @@
 
 import {
   useCallback, useEffect, useId, useLayoutEffect, useRef, useState,
-  type ClipboardEvent, type KeyboardEvent, type ReactNode,
+  type ClipboardEvent, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode, type Ref,
 } from 'react';
 import { ActionIcon, Box, Group, Paper, Stack, Text, Textarea, UnstyledButton, VisuallyHidden } from '@mantine/core';
+import { useMergedRef } from '@mantine/hooks';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
@@ -23,6 +24,16 @@ export interface GdsChatMention {
 export interface GdsChatComposerMessage {
   text: string;
   attachments: File[];
+}
+
+/** Attributes and handlers for the text field of {@link GdsChatComposer}. */
+export interface GdsChatComposerInputProps extends Omit<
+  ComponentPropsWithoutRef<'textarea'>,
+  'value' | 'defaultValue' | 'onChange' | 'disabled' | 'maxLength' | 'placeholder' | 'aria-label' | 'children' | 'className' | 'style' | 'rows' | 'cols' | 'color' | 'size'
+> {
+  /** The field itself, for example to focus it. */
+  ref?: Ref<HTMLTextAreaElement>;
+  [attribute: `data-${string}`]: unknown;
 }
 
 /** Props for {@link GdsChatComposer}. */
@@ -70,6 +81,12 @@ export interface GdsChatComposerProps {
   header?: ReactNode;
   /** Height of the field and its buttons: `lg` or the smaller touch-target size `md`. Defaults to `lg`. */
   controlSize?: 'md' | 'lg';
+  /**
+   * Attributes and handlers for the field, such as `id`, `ref`, `onFocus` or `autoCapitalize`.
+   * Handlers run before the composer's own; `preventDefault()` in `onKeyDown` or `onPaste` skips
+   * the composer's. Text, limit, name and state are set with the composer's props.
+   */
+  inputProps?: GdsChatComposerInputProps;
 }
 
 const MENTION = /(?:^|\s)@([^\s@]{0,50})$/;
@@ -136,6 +153,7 @@ export function GdsChatComposer({
   sendLabel,
   header,
   controlSize = 'lg',
+  inputProps = {},
 }: GdsChatComposerProps) {
   const { t } = useGdsTranslation();
   const coarse = useCoarsePointer();
@@ -143,6 +161,8 @@ export function GdsChatComposer({
   const countId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  const { ref: inputRef, ...fieldProps } = inputProps;
+  const mergedFieldRef = useMergedRef(fieldRef, inputRef);
   const fileRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [listHeight, setListHeight] = useState<number>();
@@ -277,6 +297,8 @@ export function GdsChatComposer({
   }, [onAttachmentsChange, disabled, accept, maxAttachmentBytes, maxAttachments, attachments, t]);
 
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    fieldProps.onPaste?.(event);
+    if (event.defaultPrevented) return;
     const files = Array.from(event.clipboardData?.files ?? []);
     if (!canAttach || files.length === 0) return;
     event.preventDefault();
@@ -284,6 +306,8 @@ export function GdsChatComposer({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    fieldProps.onKeyDown?.(event);
+    if (event.defaultPrevented) return;
     // 229 is what some browsers report for the Enter that ends a composition.
     if (event.nativeEvent.isComposing || event.keyCode === 229) return;
     if (open) {
@@ -316,6 +340,14 @@ export function GdsChatComposer({
   const counter = maxLength === undefined ? null : t('gds.chatComposer.count', '{count} of {max} characters')
     .replace('{count}', String(value.length))
     .replace('{max}', String(maxLength));
+  const describedBy = [fieldProps['aria-describedby'], counter ? countId : null].filter(Boolean).join(' ');
+  const invalid = overLimit || (fieldProps['aria-invalid'] ?? false);
+  // Mantine's input drops both attributes when they are passed as props.
+  useLayoutEffect(() => {
+    if (describedBy) fieldRef.current?.setAttribute('aria-describedby', describedBy);
+    else fieldRef.current?.removeAttribute('aria-describedby');
+    fieldRef.current?.setAttribute('aria-invalid', String(invalid));
+  });
   const controlHeight = `var(--gds-control-height-${controlSize})`;
   const touchTarget = { minInlineSize: controlHeight, minBlockSize: controlHeight };
 
@@ -391,25 +423,27 @@ export function GdsChatComposer({
           </>
         ) : null}
         <Textarea
-          ref={fieldRef}
+          // Phones otherwise offer to fill in a contact.
+          autoComplete="off"
+          enterKeyHint={coarse ? 'enter' : 'send'}
+          {...fieldProps}
+          ref={mergedFieldRef}
           value={value}
           onChange={(event) => {
             setCaret(event.currentTarget.selectionStart);
             onChange(event.currentTarget.value);
           }}
-          onSelect={(event) => setCaret(event.currentTarget.selectionStart)}
+          onSelect={(event) => {
+            fieldProps.onSelect?.(event);
+            setCaret(event.currentTarget.selectionStart);
+          }}
           onKeyDown={onKeyDown}
           onPaste={onPaste}
           placeholder={placeholder ?? t('gds.chatComposer.placeholder', 'Write a message')}
           aria-label={fieldLabel}
-          aria-describedby={counter ? countId : undefined}
           aria-autocomplete={mentions || onMentionQuery ? 'list' : undefined}
           aria-controls={open ? listId : undefined}
           aria-activedescendant={open ? optionId(current) : undefined}
-          aria-invalid={overLimit || undefined}
-          // Phones otherwise offer to fill in a contact.
-          autoComplete="off"
-          enterKeyHint={coarse ? 'enter' : 'send'}
           maxLength={maxLength}
           disabled={disabled}
           autosize

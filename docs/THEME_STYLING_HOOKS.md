@@ -66,6 +66,8 @@ A sheet or notice takes a height token from the product:
 
 `--gds-chat-mention-list-max-height`, set on or above a `GdsChatComposer`, caps its mention list. The list still shows whole rows, never more than fit the visible viewport. `mentionListMaxRows` caps the row count.
 
+`--gds-pull-to-refresh-offset` is written by `GdsPullToRefresh` and read inside its content: the height of the header row and a failure message above the content. Do not set it.
+
 ## Sizes that grow with large text
 
 Control heights are pixel values and do not follow the accessibility text size. A minimum tap size

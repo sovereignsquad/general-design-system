@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Show the first question": "显示第一个问题",
     "File button": "文件按钮",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "打开文件对话框的普通按钮，适用于没有空间放置拖放区域的位置。",
     "Choose photos": "选择照片",
@@ -127,6 +128,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "还有其他问题？",
   },
   ko: {
+    "Show the first question": "첫 번째 질문 보기",
     "File button": "파일 버튼",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "파일 대화 상자를 여는 일반 버튼입니다. 끌어다 놓기 영역을 둘 공간이 없는 곳에 사용합니다.",
     "Choose photos": "사진 선택",
@@ -240,6 +242,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "다른 문제가 있나요?",
   },
   ar: {
+    "Show the first question": "عرض السؤال الأول",
     "File button": "زر الملف",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "زر عادي يفتح مربع حوار اختيار الملفات، لمكان لا يتسع لمنطقة إفلات.",
     "Choose photos": "اختيار الصور",
@@ -297,6 +300,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "شيء آخر؟",
   },
   de: {
+    "Show the first question": "Erste Frage anzeigen",
     "File button": "Dateischaltfläche",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Eine einfache Schaltfläche, die den Dateidialog öffnet, für Stellen ohne Platz für einen Ablagebereich.",
     "Choose photos": "Fotos auswählen",
@@ -359,6 +363,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "Etwas anderes?",
   },
   es: {
+    "Show the first question": "Mostrar la primera pregunta",
     "File button": "Botón de archivo",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Un botón sencillo que abre el selector de archivos, para un lugar sin espacio para una zona de arrastre.",
     "Choose photos": "Elegir fotos",
@@ -411,6 +416,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "A mode you switch on yourself, off by default, that enlarges text in steps you choose and allows pinch zoom in an installed app; your device remembers the choice.": "Un modo que usted mismo activa, desactivado de forma predeterminada, que amplía el texto en los pasos que usted elija y permite el zoom con dos dedos en una aplicación instalada; su dispositivo recuerda la elección.",
   },
   fr: {
+    "Show the first question": "Afficher la première question",
     "File button": "Bouton de fichier",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Un simple bouton qui ouvre la boîte de sélection de fichiers, pour un endroit sans place pour une zone de dépôt.",
     "Choose photos": "Choisir des photos",
@@ -463,6 +469,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "Autre chose ?",
   },
   he: {
+    "Show the first question": "הצגת השאלה הראשונה",
     "File button": "כפתור קובץ",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "כפתור רגיל שפותח את חלון בחירת הקבצים, למקום שאין בו מקום לאזור גרירה.",
     "Choose photos": "בחירת תמונות",
@@ -516,6 +523,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "משהו אחר?",
   },
   hu: {
+    "Show the first question": "Az első kérdés megjelenítése",
     "File button": "Fájlgomb",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Egyszerű gomb, amely megnyitja a fájlválasztó ablakot, olyan helyre, ahol nincs hely ejtőterületnek.",
     "Choose photos": "Fotók kiválasztása",
@@ -576,6 +584,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "A szöveg a választott méretű lesz, a csippentéses nagyítás engedélyezett, és a készülék megjegyzi a választást.",
   },
   it: {
+    "Show the first question": "Mostra la prima domanda",
     "File button": "Pulsante file",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Un semplice pulsante che apre la finestra di selezione dei file, per un punto senza spazio per un'area di rilascio.",
     "Choose photos": "Scegli foto",
@@ -628,6 +637,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Accessibility Mode": "Modalità accessibilità",
   },
   ja: {
+    "Show the first question": "最初の質問を表示",
     "File button": "ファイルボタン",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "ファイル選択ダイアログを開く通常のボタンです。ドロップ領域を置く余裕がない場所に使います。",
     "Choose photos": "写真を選択",
@@ -676,6 +686,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Something else?": "ほかに問題がありますか？",
   },
   ru: {
+    "Show the first question": "Показать первый вопрос",
     "File button": "Кнопка выбора файла",
     "A plain button that opens the file dialog, for a place with no room for a drop area.": "Обычная кнопка, которая открывает окно выбора файлов, для места, где нет пространства для области перетаскивания.",
     "Choose photos": "Выбрать фотографии",

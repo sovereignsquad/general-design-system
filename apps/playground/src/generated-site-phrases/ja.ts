@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "例を示す",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "読み込み専用の行と列を、組み込みの読み込み状態、空状態、およびエラー状態とともに表示します。",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "管理者レジストリなどのレコード リーダーを並べ替え、選択し、操作する際に、小さな画面上にスティッキー ヘッダーとカード レイアウトを表示します。",
+  "Show the first question": "最初の質問を表示",
   "Showing": "表示中",
   "Side panel body content for extended context.": "拡張コンテキスト用のサイド パネルの本文コンテンツ。",
   "Side panel wrapper with scroll lock and focus return.": "スクロール ロックとフォーカス リターンを備えたサイド パネル ラッパー。",

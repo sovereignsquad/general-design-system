@@ -2,7 +2,7 @@
 
 import { ActionIcon, Box, Group, Loader, Text, VisuallyHidden } from '@mantine/core';
 import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
 import { isGdsPinchZoomed } from './pinch-zoom';
@@ -112,6 +112,10 @@ export interface GdsPullToRefreshProps {
  * sideways or upward first movement ends the gesture. Releasing past the threshold calls
  * `onRefresh`, and every reload registered with `useGdsRefreshReload`, once.
  *
+ * `--gds-pull-to-refresh-offset`, readable inside the content, is the height of the header row and
+ * a failure message above it, so a page that fills the screen can leave them room. The indicator
+ * is not counted: it pushes the content down while it shows.
+ *
  * Under `prefers-reduced-motion` the content does not follow the finger and nothing spins.
  *
  * @example
@@ -129,6 +133,7 @@ export function GdsPullToRefresh({
   const { prefersReducedMotion } = useGdsReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const failedRef = useRef<HTMLParagraphElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const runningRef = useRef(false);
   const reloadsRef = useRef(new Set<{ current: Reload }>());
@@ -168,6 +173,19 @@ export function GdsPullToRefresh({
       setRunning(false);
     }
   };
+
+  // Written to the element: the offset changes nothing this component renders.
+  const writeOffset = useCallback(() => {
+    const above = (headerRef.current?.offsetHeight ?? 0) + (failedRef.current?.offsetHeight ?? 0);
+    bodyRef.current?.style.setProperty('--gds-pull-to-refresh-offset', `${above}px`);
+  }, []);
+  useLayoutEffect(writeOffset);
+  useEffect(() => {
+    if (!headerRef.current || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(writeOffset);
+    observer.observe(headerRef.current);
+    return () => observer.disconnect();
+  }, [writeOffset]);
 
   const latest = useRef({ refresh, busy, disabled, bounded: maxBodyHeight !== undefined });
   latest.current = { refresh, busy, disabled, bounded: maxBodyHeight !== undefined };
@@ -309,7 +327,7 @@ export function GdsPullToRefresh({
         {busy && prefersReducedMotion ? <Text size="sm">{busyText}</Text> : null}
       </Group>
       <VisuallyHidden role="status">{announcement}</VisuallyHidden>
-      {failed && !busy ? <Text size="sm" c={GDS_ERROR_TEXT_COLOR} aria-hidden>{failedText}</Text> : null}
+      {failed && !busy ? <Text ref={failedRef} size="sm" c={GDS_ERROR_TEXT_COLOR} aria-hidden>{failedText}</Text> : null}
       <Box
         ref={bodyRef}
         mah={maxBodyHeight}

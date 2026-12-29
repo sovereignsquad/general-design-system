@@ -1,9 +1,10 @@
+import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
-import { GdsMessageThread, type GdsThreadMessage } from './GdsMessageThread';
+import { GdsMessageThread, type GdsMessageThreadHandle, type GdsThreadMessage } from './GdsMessageThread';
 import { GdsActionMenu } from './GdsActionMenu.client';
 
 const messages: GdsThreadMessage[] = [
@@ -135,7 +136,8 @@ function fakeLayout() {
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     const viewport = viewportOf(this);
     const at = viewport && this !== viewport ? messagesIn(viewport).indexOf(this) * 100 - viewport.scrollTop : 0;
-    return { top: at, bottom: at + (this === viewport ? 200 : 100) } as DOMRect;
+    const height = this === viewport ? 200 : 100;
+    return { top: at, bottom: at + height, height } as DOMRect;
   });
 }
 
@@ -168,6 +170,36 @@ describe('GdsMessageThread reading position (issue 1153)', () => {
     expect(screen.queryByRole('button', { name: 'Jump to latest' })).toBeNull();
   });
 
+  it('shows a message on request, focuses it and stops following', () => {
+    fakeLayout();
+    const ref = createRef<GdsMessageThreadHandle>();
+    const { rerender } = renderWithGds(<GdsMessageThread ref={ref} ariaLabel="Chat" selfId="me" height={200} messages={many(0, 6)} />);
+    const row = document.querySelectorAll<HTMLElement>('[data-gds-message-id]')[2]!;
+    let found: boolean | undefined;
+    act(() => { found = ref.current?.scrollToMessage(row.dataset.gdsMessageId!); });
+    expect(found).toBe(true);
+    expect(document.activeElement).toBe(row);
+    const top = document.querySelector<HTMLElement>('[data-gds-message-viewport]')!.scrollTop;
+    expect(top).toBe(150);
+    expect(screen.getByRole('button', { name: 'Jump to latest' })).toBeTruthy();
+
+    rerender(<GdsMessageThread ref={ref} ariaLabel="Chat" selfId="me" height={200} messages={many(0, 7)} />);
+    expect(document.querySelector<HTMLElement>('[data-gds-message-viewport]')!.scrollTop).toBe(top);
+    act(() => row.blur());
+    expect(row.hasAttribute('tabindex')).toBe(false);
+    expect(ref.current?.scrollToMessage('missing')).toBe(false);
+  });
+
+  it('leaves the focus in a text field when it shows a message', () => {
+    const ref = createRef<GdsMessageThreadHandle>();
+    renderWithGds(<><GdsMessageThread ref={ref} ariaLabel="Chat" selfId="me" messages={messages} /><input aria-label="Write" /></>);
+    screen.getByLabelText('Write').focus();
+    let found: boolean | undefined;
+    act(() => { found = ref.current?.scrollToMessage('1'); });
+    expect(found).toBe(true);
+    expect(document.activeElement).toBe(screen.getByLabelText('Write'));
+  });
+
   it('keeps the place when older messages arrive and when the thread is shown again', () => {
     fakeLayout();
     const first = renderWithGds(thread(many(5, 11), 'room'));
@@ -177,6 +209,25 @@ describe('GdsMessageThread reading position (issue 1153)', () => {
     first.unmount();
     renderWithGds(thread(many(0, 11), 'room'));
     expect(viewport().scrollTop).toBe(600);
+  });
+});
+
+describe('GdsMessageThread date text', () => {
+  it('writes times and days with the given functions, in every place', () => {
+    const { container } = renderWithGds(
+      <GdsMessageThread
+        ariaLabel="Chat"
+        selfId="me"
+        formatTime={(date) => `${date.getHours()}h${date.getMinutes()}`}
+        formatDay={() => 'This week'}
+        messages={messages.map((message) => ({ ...message, actions: [{ id: 'pin', label: 'Pin', onSelect: () => {} }] }))}
+      />,
+    );
+    // Both days read the same, so one separator covers them.
+    expect([...container.querySelectorAll('[data-gds-message-day]')].map((day) => day.textContent)).toEqual(['This week']);
+    expect(screen.getAllByText('9h0')).toHaveLength(2);
+    expect(screen.getByText('You, 9h2:')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Actions for message from You, 9h2' })).toBeTruthy();
   });
 });
 

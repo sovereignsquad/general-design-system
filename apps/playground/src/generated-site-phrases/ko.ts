@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "예시를 보여주세요",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "로드, 비어 있음, 오류 상태가 내장된 읽기 전용 행과 열을 표시합니다.",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "작은 화면에 고정 헤더와 카드 레이아웃을 사용하여 관리자 레지스트리와 같은 레코드 리더가 정렬, 선택 및 작업을 수행하도록 표시합니다.",
+  "Show the first question": "첫 번째 질문 보기",
   "Showing": "표시 중",
   "Side panel body content for extended context.": "확장된 컨텍스트를 위한 측면 패널 본문 콘텐츠입니다.",
   "Side panel wrapper with scroll lock and focus return.": "스크롤 잠금 및 초점 반환 기능이 있는 측면 패널 래퍼.",

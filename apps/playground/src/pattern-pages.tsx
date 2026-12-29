@@ -1,6 +1,6 @@
 import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useHref, useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
@@ -53,6 +53,7 @@ import {
   GdsThreadList,
   GdsMention,
   GdsMessageThread,
+  type GdsMessageThreadHandle,
   GdsAnalyticsTemplate,
   GdsAssetManagerTemplate,
   GdsWorkspaceInboxTemplate,
@@ -256,7 +257,7 @@ import {
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
-import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
+import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
@@ -932,38 +933,44 @@ function MessageThreadDemo() {
   const [older, setOlder] = useState(false);
   const [liked, setLiked] = useState(false);
   const [pinned, setPinned] = useState('');
+  const thread = useRef<GdsMessageThreadHandle>(null);
   return (
-    <GdsMessageThread
-      ariaLabel="Release planning"
-      selfId="you"
-      height={420}
-      actionsPlacement="beside"
-      swipeActions
-      hasOlder={!older}
-      onLoadOlder={() => setOlder(true)}
-      reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
-      onReactionToggle={() => setLiked(!liked)}
-      messages={[
-        ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
-        ...THREAD_HISTORY.map((message) => ({
-          ...message,
-          actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
-          reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
-        })),
-        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
-          <GdsStack gap="xs">
-            <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
-            {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
-          </GdsStack>
-        ), createdAt: '2026-11-14T08:10:00' },
-        ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
-      ]}
-    />
+    <GdsStack gap="sm">
+      <Button variant="default" onClick={() => thread.current?.scrollToMessage('m2')}>Show the first question</Button>
+      <GdsMessageThread
+        ref={thread}
+        ariaLabel="Release planning"
+        selfId="you"
+        height={420}
+        actionsPlacement="beside"
+        swipeActions
+        hasOlder={!older}
+        onLoadOlder={() => setOlder(true)}
+        reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
+        onReactionToggle={() => setLiked(!liked)}
+        messages={[
+          ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
+          ...THREAD_HISTORY.map((message) => ({
+            ...message,
+            actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
+            reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
+          })),
+          { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
+            <GdsStack gap="xs">
+              <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
+              {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
+            </GdsStack>
+          ), createdAt: '2026-11-14T08:10:00' },
+          ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
+        ]}
+      />
+    </GdsStack>
   );
 }
 
 function CompactMessageThreadDemo() {
   const [pinned, setPinned] = useState(false);
+  const { locale } = useGdsTranslation();
   return (
     <GdsMessageThread
       ariaLabel="Conversation with the design lead"
@@ -972,6 +979,8 @@ function CompactMessageThreadDemo() {
       actionsPlacement="below"
       showSelfAvatar
       systemVariant="compact"
+      formatTime={(date) => new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)}
+      formatDay={(date) => new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}
       messages={[
         { ...THREAD_HISTORY[2], actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(true) }] },
         { ...THREAD_HISTORY[3], tone: 'success', senderAccent: 'forest' },

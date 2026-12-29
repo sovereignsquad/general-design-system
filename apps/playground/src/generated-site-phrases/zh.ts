@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "显示示例",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "显示只读行和列，并内置加载、空和错误状态。",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "显示读者排序、选择和操作的记录，例如管理注册表，在小屏幕上带有粘性标题和卡片布局。",
+  "Show the first question": "显示第一个问题",
   "Showing": "显示中",
   "Side panel body content for extended context.": "侧面板正文内容用于扩展上下文。",
   "Side panel wrapper with scroll lock and focus return.": "具有滚动锁定和焦点返回功能的侧面板包装。",

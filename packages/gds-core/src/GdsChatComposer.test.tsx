@@ -42,6 +42,32 @@ describe('GdsChatComposer (issue 1152)', () => {
     expect(field()).toHaveAttribute('autocomplete', 'off');
   });
 
+  it('passes attributes, handlers and a ref to the field without losing its own', async () => {
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const ref = { current: null as HTMLTextAreaElement | null };
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn((event: { key: string; altKey: boolean; preventDefault: () => void }) => { if (event.altKey) event.preventDefault(); });
+    renderWithGds(
+      <Harness onSend={onSend} maxLength={20} inputProps={{ id: 'reply', ref, onFocus, onKeyDown, autoCapitalize: 'none', 'aria-describedby': 'hint', 'data-test-field': '' }} />,
+    );
+    expect(ref.current).toBe(field());
+    expect(field().id).toBe('reply');
+    expect(field().getAttribute('autocapitalize')).toBe('none');
+    expect(field().getAttribute('autocomplete')).toBe('off');
+    const [hint, counter] = field().getAttribute('aria-describedby')!.split(' ');
+    expect(hint).toBe('hint');
+    expect(document.getElementById(counter!)?.textContent).toBe('0 of 20 characters');
+    expect(field().hasAttribute('data-test-field')).toBe(true);
+
+    await user.type(field(), 'Hello');
+    expect(onFocus).toHaveBeenCalledOnce();
+    fireEvent.keyDown(field(), { key: 'Enter', altKey: true });
+    expect(onSend).not.toHaveBeenCalled();
+    await user.keyboard('{Enter}');
+    expect(onSend).toHaveBeenCalledWith({ text: 'Hello', attachments: [] });
+  });
+
   it('keeps focus after the send button', async () => {
     renderWithGds(<Harness />);
     await userEvent.type(field(), 'hi');

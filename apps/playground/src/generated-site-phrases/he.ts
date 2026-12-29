@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "הצג דוגמה",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "הצג שורות ועמודות לקריאה בלבד, עם מצבי הטעינה, הריק והשגיאה המובנים.",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "הצג רשומות שקוראי הרשומות ממיינים, בוחרים ופועלים לפיהם, כגון רישום ניהול, עם כותרות דביקות ופריסה של כרטיסים במסכים קטנים.",
+  "Show the first question": "הצגת השאלה הראשונה",
   "Showing": "הַצָגָה",
   "Side panel body content for extended context.": "תוכן גוף של לוח צד להקשר מורחב.",
   "Side panel wrapper with scroll lock and focus return.": "עטיפת לוח צד עם נעילת גלילה והחזרת פוקוס.",

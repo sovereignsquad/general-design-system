@@ -2187,6 +2187,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Show an example": "Mutass egy példát",
   "Show read-only rows and columns, with the loading, empty and error states built in.": "Csak olvasható sorok és oszlopok megjelenítése, beépített betöltési, üres és hibaállapotokkal.",
   "Show records readers sort, select and act on, such as an admin registry, with sticky headers and a card layout on small screens.": "A rekordok olvasóinak rendezése, kiválasztása és műveletek megjelenítése, például egy rendszergazdai nyilvántartás, ragadós fejlécekkel és kártyaelrendezéssel kis képernyőkön.",
+  "Show the first question": "Az első kérdés megjelenítése",
   "Showing": "Megjelenítés",
   "Side panel body content for extended context.": "Oldalpanel törzstartalma a kiterjesztett kontextus érdekében.",
   "Side panel wrapper with scroll lock and focus return.": "Oldalsó panel borítás scroll zárral és fókuszvisszaállítással.",
