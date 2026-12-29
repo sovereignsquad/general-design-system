@@ -1258,6 +1258,35 @@ export const RUNTIME_GATE_MUTANTS = [
     }],
   },
   {
+    npmScript: 'verify:anchored-layout-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'anchored-layout-detects-unanchored-content',
+      claim: 'Detects a message box that is no longer held at the bottom of the shell',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: "height: '100dvh',",
+      replace: "height: 'auto',",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'anchored-layout-detects-covering-jump-control',
+      claim: 'Detects a way back that sits over the message text',
+      file: 'packages/gds-core/src/GdsJumpToLatest.client.tsx',
+      find: "flex: 'none', display: 'flex'",
+      replace: "flex: 'none', marginTop: -80, position: 'relative', display: 'flex'",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'anchored-layout-detects-composer-under-keyboard',
+      claim: 'Detects a message box left under the phone keyboard',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: "      position: 'fixed',\n",
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }],
+  },
+  {
     npmScript: 'verify:theme-preset-ssr-runtime',
     timeoutMs: 900000,
     mutants: [{

@@ -2560,6 +2560,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsAnchoredLayout",
+    "title": "GdsAnchoredLayout",
+    "href": "/components#component-GdsAnchoredLayout",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
     "id": "component:GdsAreaChart",
     "title": "GdsAreaChart",
     "href": "/patterns/data#entry-reporting-contracts",

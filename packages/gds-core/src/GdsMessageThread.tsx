@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden, type StackProps } from '@mantine/core';
 import { GDS_ACCENT_NAMES, useGdsReducedMotion, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { gdsResolvedAccentTokens } from './GdsBadge.shared';
+import { GdsJumpToLatest } from './GdsJumpToLatest.client';
 import { useGdsPinchZoomed, useGdsSwipeGesture } from './useGdsSwipeGesture.client';
+import { useReadingPosition } from './useReadingPosition.client';
 
 /** A reaction that can be put on a message. */
 export interface GdsThreadReactionOption {
@@ -69,7 +71,7 @@ export interface GdsMessageThreadProps {
   /**
    * Makes the thread its own scroll area of this block size. It then follows the newest message
    * only while the reader is at the end, keeps the reader's place through re-renders and older
-   * messages, and offers a button back to the latest one.
+   * messages, and offers a button back to the latest one, in its own row below the messages.
    */
   height?: number | string;
   /** Remembers the reading position under this key and restores it when the thread is shown again. */
@@ -119,83 +121,6 @@ const BUBBLE_COLOURS = {
 } as const;
 
 const dayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-
-/** Distance from the end, in pixels, that still counts as reading the latest message. */
-const END_SLACK = 24;
-
-const savedPositions = new Map<string, { atEnd: boolean; anchor?: Anchor }>();
-
-interface Anchor {
-  id: string;
-  /** Block offset of the message from the top of the scroll area. */
-  offset: number;
-}
-
-const messageElements = (viewport: HTMLElement) => [...viewport.querySelectorAll<HTMLElement>('[data-gds-message-id]')];
-
-function readAnchor(viewport: HTMLElement): Anchor | undefined {
-  const top = viewport.getBoundingClientRect().top;
-  const first = messageElements(viewport).find((element) => element.getBoundingClientRect().bottom > top);
-  return first ? { id: first.dataset.gdsMessageId!, offset: first.getBoundingClientRect().top - top } : undefined;
-}
-
-function restoreAnchor(viewport: HTMLElement, anchor: Anchor) {
-  const element = messageElements(viewport).find((candidate) => candidate.dataset.gdsMessageId === anchor.id);
-  if (element) viewport.scrollTop += element.getBoundingClientRect().top - viewport.getBoundingClientRect().top - anchor.offset;
-}
-
-/** Keeps the reader's place in a scroll area whose content changes. */
-function useReadingPosition(enabled: boolean, restoreKey?: string) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [atEnd, setAtEnd] = useState(true);
-  const position = useRef<{ atEnd: boolean; anchor?: Anchor }>({ atEnd: true });
-
-  const remember = () => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const end = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight <= END_SLACK;
-    position.current = { atEnd: end, anchor: readAnchor(viewport) };
-    if (restoreKey) savedPositions.set(restoreKey, position.current);
-    setAtEnd(end);
-  };
-  const hold = () => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    if (position.current.atEnd) viewport.scrollTop = viewport.scrollHeight;
-    else if (position.current.anchor) restoreAnchor(viewport, position.current.anchor);
-    remember();
-  };
-  const toEnd = () => {
-    position.current = { atEnd: true };
-    hold();
-    viewportRef.current?.focus();
-  };
-
-  useLayoutEffect(() => {
-    position.current = (restoreKey ? savedPositions.get(restoreKey) : undefined) ?? { atEnd: true };
-  }, [restoreKey]);
-  useLayoutEffect(() => {
-    if (enabled) hold();
-  });
-  // Images and fonts change heights without a render.
-  const holdRef = useRef(hold);
-  holdRef.current = hold;
-  useEffect(() => {
-    if (!enabled || !contentRef.current || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(() => holdRef.current());
-    observer.observe(contentRef.current);
-    return () => observer.disconnect();
-  }, [enabled]);
-
-  /** Stops following, so content that grows under the reader does not move them. */
-  const unpin = () => {
-    const viewport = viewportRef.current;
-    if (viewport) position.current = { atEnd: false, anchor: readAnchor(viewport) };
-  };
-
-  return { viewportRef, contentRef, atEnd, remember, toEnd, unpin };
-}
 
 const accentFor = (senderId: string) => {
   let hash = 0;
@@ -445,7 +370,7 @@ export function GdsMessageThread({
     return older ? <Stack gap="stack-gap-tight">{older}{log}</Stack> : log;
   }
   return (
-    <Box style={{ position: 'relative', display: 'flex', flexDirection: 'column', blockSize: height, minBlockSize: 0 }}>
+    <Box style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gds-space-stack-gap-tight)', blockSize: height, minBlockSize: 0 }}>
       <Box
         ref={viewportRef}
         role="group"
@@ -458,15 +383,7 @@ export function GdsMessageThread({
       >
         <Stack ref={contentRef} gap="stack-gap-tight">{older}{log}</Stack>
       </Box>
-      {atEnd ? null : (
-        <Button
-          mih="var(--gds-control-height-md)"
-          onClick={toEnd}
-          style={{ position: 'absolute', insetBlockEnd: 'var(--gds-space-panel-padding-tight)', insetInline: 0, marginInline: 'auto', inlineSize: 'fit-content' }}
-        >
-          {t('gds.messageThread.jumpToLatest', 'Jump to latest')}
-        </Button>
-      )}
+      {atEnd ? null : <GdsJumpToLatest onJump={toEnd} />}
     </Box>
   );
 }

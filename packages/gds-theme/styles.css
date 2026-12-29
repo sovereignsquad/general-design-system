@@ -3440,3 +3440,8 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
     box-shadow: inset 0 0 0 var(--gds-stroke-width-control) currentColor;
   }
 }
+
+/* Content that is not an anchored layout keeps its height and scrolls inside an anchored shell. */
+[data-gds-anchored-content] > * {
+  flex-shrink: 0;
+}

@@ -138,6 +138,7 @@ export * from './GdsDataTable.client';
 export * from './GdsResourceManager.client';
 export * from './OverlayManager.client';
 export * from './GdsSidePanelLayout.client';
+export * from './GdsAnchoredLayout.client';
 export * from './FeedbackRuntime.client';
 export * from './GdsContextSwitcher.client';
 export * from './BrowseCanvas.client';

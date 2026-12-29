@@ -37,6 +37,25 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 
 Do not add device widths (390, 500, 800, 1024px). Use the width classes above: `xs` or `md`, `lg`.
 
+## Anything held at the bottom
+
+Anything that must always be reachable at the bottom of a screen, such as a message box or a bottom bar, is held there by layout as one block, and only the content above it scrolls.
+
+```tsx
+<DiscoveryShell contentLayout="anchored" phoneNavigation="bottom-bar" sidebar={navigation}>
+  <GdsAnchoredLayout bottom={<GdsChatComposer value={text} onChange={setText} onSend={send} />}>
+    <GdsMessageThread ariaLabel="Messages" selfId={me} messages={messages} height="100%" />
+  </GdsAnchoredLayout>
+</DiscoveryShell>
+```
+
+- Do not size the content with a measured height, `useGdsViewportFill`, or `calc()` over the header and bar sizes.
+- Do not fix a message box to the viewport with your own styles.
+- Do not add your own keyboard listeners. The phone keyboard is the one case that is measured, and the shell does it ([policy](PWA_VIEWPORT_POLICY.md#on-screen-keyboard)).
+- Do not lay a button over the messages. `GdsMessageThread` and `GdsAnchoredLayout` give the way back its own row.
+
+`verify:anchored-layout-runtime` checks this on a phone upright and sideways, a tablet and a desktop.
+
 ## Per-screen-size best practices
 
 ### `compact` (phones, portrait / small windows)

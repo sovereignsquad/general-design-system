@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Anchored bottom layout
+
+- `DiscoveryShell contentLayout="anchored"` gives the content exactly the height between the header and the bottom bar or footer, without measuring, so the page does not scroll. Its `keyboardBehavior` defaults to `fit`, and the content then ends on the phone keyboard. (#1279)
+- New `GdsAnchoredLayout`: a scrolling part above a `bottom` block that never scrolls away, with `followLatest` for a conversation or a log. (#1279)
+- `ChatThread` uses it: a reader away from the end gets a Jump to latest button, and sending goes to the end. (#1279)
+- `GdsMessageThread` with `height` shows Jump to latest in its own row below the messages instead of over them, keeps the focused text field focused when it is pressed, and stays at the end when its own area changes size. (#1279)
+
 ### The header and the focused field stay visible above a phone keyboard
 
 - `DiscoveryShell` and `DocsShell` take `keyboardBehavior`: `hide-bottom-bar` hides the bottom bar or footer while an on-screen keyboard is open; `fit` also keeps the header and the focused field inside the visible area, and hides header and top navigation on a phone held sideways. The default `none` changes nothing. (#1261)

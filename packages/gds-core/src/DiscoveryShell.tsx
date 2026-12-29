@@ -149,10 +149,21 @@ export interface DiscoveryShellProps {
    * What the shell does while a touch device's on-screen keyboard is open. `hide-bottom-bar` hides
    * the bottom bar or footer. `fit` also keeps the header inside the visible area, scrolls the
    * focused field into it, and on a phone held sideways hides the header and top navigation. A part
-   * that holds the focused field is never hidden. Defaults to `none`.
+   * that holds the focused field is never hidden. Defaults to `none`, or to `fit` with
+   * `contentLayout="anchored"`.
    */
   keyboardBehavior?: GdsKeyboardOpenBehavior;
+  /**
+   * `anchored` gives the content exactly the height between the header and the bottom bar or
+   * footer, so that the page does not scroll: a `GdsAnchoredLayout` in it fills that height, and
+   * anything else scrolls inside it. With `fit`, the content ends on the phone keyboard. Defaults
+   * to `page`: the content is as tall as it is and the page scrolls.
+   */
+  contentLayout?: GdsShellContentLayout;
 }
+
+/** See `DiscoveryShellProps.contentLayout`. */
+export type GdsShellContentLayout = 'page' | 'anchored';
 
 /** See `DiscoveryShellProps.keyboardBehavior`. */
 export type GdsKeyboardOpenBehavior = 'none' | 'hide-bottom-bar' | 'fit';
@@ -194,8 +205,11 @@ export function DiscoveryShell({
   phoneNavigation: phoneNavigationProp,
   skipLink,
   safeArea = 'vertical',
-  keyboardBehavior = 'none',
+  keyboardBehavior: keyboardBehaviorProp,
+  contentLayout = 'page',
 }: DiscoveryShellProps) {
+  const anchored = contentLayout === 'anchored';
+  const keyboardBehavior = keyboardBehaviorProp ?? (anchored ? 'fit' : 'none');
   const landmark = useGdsShellLandmark({ skipLink, safeArea });
   const { dir } = useDirection();
   const allSides = safeArea === 'all';
@@ -295,6 +309,25 @@ export function DiscoveryShell({
     keyboard.field?.scrollIntoView?.({ block: 'nearest' });
   }, [fit, keyboard.field, keyboard.visibleHeight, headerHidden]);
 
+  // iOS can leave the page scrolled after the keyboard closes, though an anchored page has nothing
+  // to scroll to.
+  const keyboardWasOpen = useRef(false);
+  useEffect(() => {
+    if (!anchored) return undefined;
+    if (keyboard.open) {
+      keyboardWasOpen.current = true;
+      return undefined;
+    }
+    if (!keyboardWasOpen.current) return undefined;
+    keyboardWasOpen.current = false;
+    const rest = () => {
+      if (window.scrollY > 0 && document.documentElement.scrollHeight - window.innerHeight <= 1) window.scrollTo(0, 0);
+    };
+    rest();
+    const late = window.setTimeout(rest, 450);
+    return () => window.clearTimeout(late);
+  }, [anchored, keyboard.open]);
+
   // Escape closes the open mobile navigation and returns focus to its toggle.
   useEffect(() => {
     if (!overlaysContent || !opened) return undefined;
@@ -336,9 +369,30 @@ export function DiscoveryShell({
       }
     : undefined;
   // Room to scroll the end of the page above the keyboard.
-  const mainPadding = keyboardInset
+  const pagePadding = keyboardInset
     ? { ...sidePadding, paddingBottom: `calc(${mainBottom} + ${keyboardInset}px)` }
     : sidePadding;
+  // The whole viewport less the shell's own offsets, held by layout. With the keyboard open the
+  // visible part of the viewport has no layout unit, so it is measured.
+  const anchoredStyle: CSSProperties = {
+    ...sidePadding,
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100dvh',
+    minHeight: '100dvh',
+    overflow: 'clip',
+    ...(fit ? {
+      position: 'fixed',
+      top: keyboard.visibleTop,
+      left: 0,
+      right: 0,
+      height: keyboard.visibleHeight,
+      minHeight: 0,
+      // A little room for the focus ring of a field on the keyboard.
+      paddingBottom: footerShown ? footerHeight : 'var(--gds-space-stack-gap-xtight)',
+    } : undefined),
+  };
+  const mainStyle = anchored ? anchoredStyle : pagePadding;
   const navigationConfig = {
     width: allSides
       ? `calc(${typeof sidebarWidth === 'number' ? rem(sidebarWidth) : sidebarWidth} + max(0px, ${gdsInset(navigationSide)} - ${gutter}))`
@@ -458,7 +512,7 @@ export function DiscoveryShell({
         </MantineAppShell.Footer>
       ) : null}
 
-      <MantineAppShell.Main {...landmark.mainProps} style={mainPadding} onClick={() => {
+      <MantineAppShell.Main {...landmark.mainProps} style={mainStyle} data-gds-content-layout={contentLayout} onClick={() => {
         if (overlaysContent) {
           close();
         }
@@ -472,13 +526,18 @@ export function DiscoveryShell({
             type="auto"
             scrollbars="x"
             mb="section-gap-tight"
+            style={anchored ? { flex: 'none' } : undefined}
             data-gds-top-navigation=""
             data-gds-nav-orientation="horizontal"
           >
             <GdsNavPresentationProvider value={HORIZONTAL_NAV}>{sidebar}</GdsNavPresentationProvider>
           </ScrollArea>
         ) : null}
-        {children}
+        {anchored ? (
+          <Box data-gds-anchored-content="" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto' }}>
+            {children}
+          </Box>
+        ) : children}
       </MantineAppShell.Main>
     </MantineAppShell>
   );
