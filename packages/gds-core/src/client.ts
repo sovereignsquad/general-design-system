@@ -174,6 +174,8 @@ export * from './GdsSwipeActions.client';
 export * from './useGdsBreakpoint.client';
 export * from './useGdsViewportHeight.client';
 export * from './GdsNotificationBell';
+export * from './useGdsPointer.client';
+export * from './useGdsOrientation.client';
 export * from './Telemetry.client';
 export * from './SurfacePresentation';
 export * from './PublicCaptureFlow';

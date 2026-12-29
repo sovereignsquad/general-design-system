@@ -46,6 +46,8 @@ export * from './GdsUnsavedChanges.client';
 export * from './GdsSwipeActions.client';
 export * from './useGdsBreakpoint.client';
 export * from './useGdsViewportHeight.client';
+export * from './useGdsPointer.client';
+export * from './useGdsOrientation.client';
 export * from './GdsDensity';
 export * from './GdsShapeScope';
 export * from './GdsTreeView';
