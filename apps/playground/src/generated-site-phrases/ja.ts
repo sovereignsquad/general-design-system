@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "テキストはチェックボックスと操作の下で独立した行になります。",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "テキストは選択したサイズになり、ピンチズームが許可され、選択は記憶されます。",
   "The theme sets a value that the component does not use. The row shows both values.": "テーマは、コンポーネントが使用しない値を設定します。行には両方の値が表示されます。",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "3行目には、2種類のリングの色、単色のアバター、アバターを囲む装飾があります。",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "3行目には、2種類のリングの色、単色とグラデーションの同じアバター、アバターを囲む装飾があります。",
   "The whole app is on GitHub": "アプリ全体は GitHub にあります",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "公式サイトで使用されるテーマ エクスプローラー、ドキュメント セクション、ロケール通知、プルーフ グリッド。",
   "Theme Toggle": "テーマの切り替え",

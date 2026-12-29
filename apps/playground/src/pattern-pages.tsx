@@ -1744,9 +1744,10 @@ function GeneratedIdentityDemo() {
         <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
         <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="flat" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="gradient" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
       </GdsInline>
-      <BodyText>The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.</BodyText>
+      <BodyText>The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are

@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "הטקסט מקבל שורה משלו מתחת לתיבת הסימון ולפעולות.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "הטקסט מקבל את הגודל הנבחר, זום צביטה מותר והבחירה נזכרת.",
   "The theme sets a value that the component does not use. The row shows both values.": "ערכת הנושא מגדירה ערך שהרכיב אינו משתמש בו. השורה מציגה את שני הערכים.",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "בשורה השלישית מוצגים שני צבעי טבעת, תמונת פרופיל בצבע אחיד ואיור סביב תמונת פרופיל.",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "בשורה השלישית מוצגים שני צבעי טבעת, אותה תמונת פרופיל בצבע אחיד ובמעבר צבע, ואיור סביב תמונת פרופיל.",
   "The whole app is on GitHub": "האפליקציה כולה נמצאת ב-GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "סייר ערכות נושא, קטעי מסמכים, הודעות מקומיות ורשתות הוכחה המשמשות את האתר הרשמי.",
   "Theme Toggle": "החלפת נושא",

@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "Der Text steht in einer eigenen Zeile unter dem Kontrollkästchen und den Aktionen.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "Der Text nimmt die gewählte Größe an, Pinch-Zoom ist zulässig und die Auswahl wird gespeichert.",
   "The theme sets a value that the component does not use. The row shows both values.": "Das Design legt einen Wert fest, den die Komponente nicht verwendet. Die Zeile zeigt beide Werte.",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "Die dritte Reihe zeigt zwei Ringfarben, einen Avatar in einer einzigen Farbe und eine Verzierung um einen Avatar.",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "Die dritte Reihe zeigt zwei Ringfarben, denselben Avatar in einer einzigen Farbe und mit Farbverlauf und eine Verzierung um einen Avatar.",
   "The whole app is on GitHub": "Die ganze App liegt auf GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "Theme-Explorer, Dokumentationsabschnitte, Länderhinweise und Proof-Raster, die von der offiziellen Website verwendet werden.",
   "Theme Toggle": "Themenumschaltung",

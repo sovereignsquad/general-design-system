@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "文本在复选框和操作下方单独占一行。",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "文本采用所选大小，允许捏缩放并记住选择。",
   "The theme sets a value that the component does not use. The row shows both values.": "主题设置了组件不使用的值。该行显示两个值。",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "第三行展示两种圆环颜色、一个纯色头像，以及头像周围的装饰图案。",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "第三行展示两种圆环颜色、同一头像的纯色和渐变版本，以及头像周围的装饰图案。",
   "The whole app is on GitHub": "完整应用在 GitHub 上",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "官方网站使用的主题浏览器、文档部分、区域设置通知和校样网格。",
   "Theme Toggle": "主题切换",

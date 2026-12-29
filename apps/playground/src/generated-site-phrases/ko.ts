@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "텍스트가 확인란과 작업 아래에서 한 줄을 따로 차지합니다.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "텍스트는 선택한 크기를 가지며 핀치 줌이 허용되며 선택 사항이 기억됩니다.",
   "The theme sets a value that the component does not use. The row shows both values.": "테마는 구성 요소가 사용하지 않는 값을 설정합니다. 행에는 두 값이 모두 표시됩니다.",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "셋째 줄에는 두 가지 테두리 색상, 단색 아바타, 아바타 둘레의 장식 그림이 있습니다.",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "셋째 줄에는 두 가지 테두리 색상, 단색과 그라데이션으로 된 같은 아바타, 아바타 둘레의 장식 그림이 있습니다.",
   "The whole app is on GitHub": "전체 앱은 GitHub에 있습니다",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "공식 사이트에서 사용하는 테마 탐색기, 문서 섹션, 로케일 공지 및 교정 그리드입니다.",
   "Theme Toggle": "테마 토글",

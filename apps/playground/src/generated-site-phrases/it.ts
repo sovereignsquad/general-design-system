@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "Il testo occupa una riga propria sotto la casella e le azioni.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "Il testo assume la dimensione scelta, è consentito lo zoom con pizzico e la scelta viene ricordata.",
   "The theme sets a value that the component does not use. The row shows both values.": "Il tema imposta un valore che il componente non utilizza. La riga mostra entrambi i valori.",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "La terza riga mostra due colori dell’anello, un avatar in tinta unita e una decorazione intorno a un avatar.",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "La terza riga mostra due colori dell’anello, lo stesso avatar in tinta unita e con sfumatura, e una decorazione intorno a un avatar.",
   "The whole app is on GitHub": "L’intera app è su GitHub",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "Esplora temi, sezioni di documenti, avvisi locali e griglie di prova utilizzate dal sito ufficiale.",
   "Theme Toggle": "Cambia tema",

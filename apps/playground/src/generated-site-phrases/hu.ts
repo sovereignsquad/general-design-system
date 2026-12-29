@@ -2490,7 +2490,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "The text takes its own line under the checkbox and the actions.": "A szöveg külön sorba kerül a jelölőnégyzet és a műveletek alá.",
   "The text takes the chosen size, pinch zoom is allowed and the choice is remembered.": "A szöveg a választott méretű lesz, a csippentéses nagyítás engedélyezett, és a készülék megjegyzi a választást.",
   "The theme sets a value that the component does not use. The row shows both values.": "A téma olyan értéket állít be, amelyet az összetevő nem használ. A sorban mindkét érték látható.",
-  "The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.": "A harmadik sor két gyűrűszínt, egy egyszínű avatart és egy avatar köré helyezett díszítést mutat.",
+  "The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.": "A harmadik sor két gyűrűszínt, ugyanazt az avatart egy színnel és színátmenettel, valamint egy avatar köré helyezett díszítést mutat.",
   "The whole app is on GitHub": "A teljes alkalmazás a GitHubon van",
   "Theme explorer, docs sections, locale notices, and proof grids used by the official site.": "A hivatalos webhely által használt témaböngésző, dokumentumszakaszok, területi beállításokra vonatkozó megjegyzések és próbarácsok.",
   "Theme Toggle": "Témaváltás",
