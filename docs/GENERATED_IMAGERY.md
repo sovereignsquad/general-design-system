@@ -40,10 +40,11 @@ produces the same result, on the server and the client alike.
 | `size` | `'2xs'` to `'2xl'` follow `--gds-avatar-size-*` (24px, the control heights `xs` to `xl`, 96px); a number or CSS length is used as given. Default `'2.5em'`. A clickable avatar under 44px needs a 44px target |
 | `name` | Required. Accessible name and source of the initials |
 | `seed` | Stable identity for the gradient angle; defaults to `name` |
+| `fill` | `'gradient'` (default), or `'flat'` for one colour: `--gds-brand-primary` with `--gds-brand-primary-fg`, or a category accent with its own text colour. Use it for a brand whose gradient ends in a pale tone |
 | `ringTone` | A ring in a token colour: `brand`, `brand-accent`, a state role or a category accent. Not announced, so say what it means in text or in `name` |
 | `frame` | Decorative artwork over the avatar, reaching `--gds-avatar-frame-overhang` (12.5%) past each edge without changing the layout size |
 
-The initials are white on the palette colours mixed with black (`GDS_AVATAR_FILL_PERCENT` of the
+On a gradient the initials are white on the palette colours mixed with black (`GDS_AVATAR_FILL_PERCENT` of the
 colour), which keeps them at 4.5:1 or more for any theme, category or custom colour.
 
 The photo is loaded from the URL you supply; GDS calls no avatar service. The avatar is not

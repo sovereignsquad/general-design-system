@@ -57,6 +57,10 @@ export type { GdsVibeTheme, GdsAiAccentLane } from './vibe-themes';
 export { VibeThemePicker } from './VibeThemePicker.client';
 export type { VibeThemePickerProps } from './VibeThemePicker.client';
 export { GdsVibeThemeScope } from './VibeThemeScope';
+export { GdsBrandScope } from './BrandScope.client';
+export type { GdsBrandScopeProps } from './BrandScope.client';
+export { getGdsBrandScopeColors } from './brand-scope';
+export type { GdsBrandScopeSchemeColors } from './brand-scope';
 export type { GdsVibeThemeScopeProps } from './VibeThemeScope';
 
 // ── Accessibility & contrast reporting ──

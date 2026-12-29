@@ -158,6 +158,21 @@ Without a seed scope, a tenant colour (`seed`) on a brand surface follows these 
 
 Worked example for the label and surface checks above: [`docs/CONTRAST_CHECKER.md`, Tenant seed colour](docs/CONTRAST_CHECKER.md#tenant-seed-colour).
 
+## One brand colour for a part of the page
+
+`GdsBrandScope color` (gds-theme) gives its content one colour, such as the colour of a customer on
+that customer's survey, and leaves the rest of the page and the document alone. Use it for a colour
+that comes from data; a product's own brand is a theme (`createBrandTheme`).
+
+- The colour is fitted to the light and the dark surfaces of the active preset: the fill holds 3:1
+  on the page, a card and a progress track, text on the fill 4.5:1, and the colour as text 4.5:1. A
+  colour with enough contrast stays as given. White, black and pale colours stay visible.
+- An app on a brand theme passes `theme={brandTheme}`, so that its own surfaces are used.
+- Status colours, category accents and the focus ring stay the theme's.
+- Dialogs and menus render outside the scope and keep the theme's colour.
+- `getGdsBrandScopeColors(color, theme)` returns the same values, with `adjusted` for a note to the
+  person who picks the colour. It is safe on the server.
+
 ## Identity provider branding policy
 
 Identity providers are part of the same governance envelope as theme authority. Adopters that render social auth must use `SocialAuthButtons` and pass providers from the approved policy list in `gds-adoption.json`.

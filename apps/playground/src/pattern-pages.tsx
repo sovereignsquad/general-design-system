@@ -262,7 +262,7 @@ import {
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
-import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
+import { VibeThemePicker, GdsBrandScope, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
@@ -1182,6 +1182,41 @@ const DEMO_CONTEXTS = [
   { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true, count: 4, countLabel: 'new messages' },
 ];
 
+const DEMO_BRAND_COLOURS = [
+  { name: 'White brand colour', color: '#ffffff' },
+  { name: 'Black brand colour', color: '#000000' },
+  { name: 'Yellow brand colour', color: '#ffd400' },
+  { name: 'Blue brand colour', color: '#1455d9' },
+];
+
+function MeterColourDemo() {
+  return (
+    <GdsStack gap="md">
+      <GdsStack gap="xs">
+        <MetadataText>Storage used, 45 percent: plenty of space</MetadataText>
+        <GdsMeter value={45} label="Storage used" valueText="45 percent, plenty of space" tone="success" />
+        <MetadataText>Seats taken, 92 percent: almost full</MetadataText>
+        <GdsMeter value={92} label="Seats taken" valueText="92 percent, almost full" tone="warning" />
+      </GdsStack>
+      <BodyText>One brand colour per block, for example the colour of a customer. Each is made darker or lighter only as far as it needs to show on a light or a dark page.</BodyText>
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+        {DEMO_BRAND_COLOURS.map(({ name, color }) => (
+          <GdsBrandScope key={color} color={color}>
+            <GdsStack gap="xs">
+              <GdsInline gap="sm" align="center">
+                <GdsGeneratedAvatar name="Ada Lovelace" fill="flat" size="md" />
+                <BodyText>{name}</BodyText>
+              </GdsInline>
+              <GdsMeter value={60} label="Questions answered" tone="brand" />
+              <Button>Continue</Button>
+            </GdsStack>
+          </GdsBrandScope>
+        ))}
+      </GdsGrid>
+    </GdsStack>
+  );
+}
+
 function DiscoveryShellDemo() {
   const [context, setContext] = useState('design');
   return (
@@ -1688,9 +1723,10 @@ function GeneratedIdentityDemo() {
       <GdsInline gap="md" align="center">
         <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
         <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="flat" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
       </GdsInline>
-      <BodyText>The third row shows two ring colours and artwork around an avatar.</BodyText>
+      <BodyText>The third row shows two ring colours, an avatar in one flat colour, and artwork around an avatar.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
@@ -3788,6 +3824,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
             <MetadataText>Fit score — a static measurement, role=&quot;meter&quot; not role=&quot;progressbar&quot;</MetadataText>
             <GdsMeter value={72} label="Fit score" />
           </GdsStack>
+          <MeterColourDemo />
         </GdsStack>
       );
     case 'data-toolbars':

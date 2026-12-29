@@ -7,7 +7,7 @@
     "demoed": 426,
     "explained": 279,
     "variationsShown": 548,
-    "useCase": 174
+    "useCase": 175
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 169,
-  "tokensWithGaps": 389,
+  "tokensSatisfyingAll": 170,
+  "tokensWithGaps": 388,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -5902,21 +5902,6 @@
       ]
     },
     {
-      "token": "--gds-brand-primary-fg",
-      "role": "brand-primary-fg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-brand-accent",
       "role": "brand-accent",
       "declaredIn": [
@@ -5936,7 +5921,8 @@
       "token": "--gds-brand-accent-fg",
       "role": "brand-accent-fg",
       "declaredIn": [
-        "styles.css"
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -5967,7 +5953,8 @@
       "token": "--gds-brand-accent-action-fg",
       "role": "brand-accent-action-fg",
       "declaredIn": [
-        "styles.css"
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -8278,6 +8265,20 @@
       "gaps": []
     },
     {
+      "token": "--gds-brand-primary-fg",
+      "role": "brand-primary-fg",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-state-success-text",
       "role": "state-success-text",
       "declaredIn": [
@@ -8579,6 +8580,19 @@
       "gaps": []
     },
     {
+      "token": "--gds-action-outline",
+      "role": "action-outline",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-accent",
       "role": "accent",
       "declaredIn": [
@@ -8594,19 +8608,6 @@
     {
       "token": "--gds-text-on-support",
       "role": "text-on-support",
-      "declaredIn": [
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": true,
-      "gaps": []
-    },
-    {
-      "token": "--gds-action-outline",
-      "role": "action-outline",
       "declaredIn": [
         "ts-emitter"
       ],

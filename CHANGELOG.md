@@ -15,6 +15,8 @@ All notable policy changes to the General Design System are recorded here.
 - In accessibility mode the handle of `GdsSortableList` no longer blocks pinch zoom: a second finger puts the row back and zooms the page.
 - `GdsSwipeActions` takes `group`, so that one row at a time shows its buttons, and `onOpenChange`. Its buttons grow with the reader's text size, as `GdsActionMenu growWithText` does.
 - `GdsContextSwitcher` takes `count` and `countLabel` for an entry, a `footer` under the entries, and a `prefix` on the button, which is shortened before the current entry is.
+- New `GdsBrandScope`: gives a part of the page one brand colour, fitted to the light and dark surfaces so that white, black and pale colours stay visible. `getGdsBrandScopeColors` returns the fitted colours.
+- `GdsMeter tone` takes a brand, state or category colour from the theme. `GdsGeneratedAvatar fill="flat"` paints one colour with its own text colour.
 - New `GdsTaskRow`: accent edge, checkbox, title, second line, actions and details, laid out by the row's own width.
 
 ### Named sizes, device hooks, fixed colours and a file button (#1289)

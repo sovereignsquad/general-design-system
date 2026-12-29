@@ -24,6 +24,21 @@ describe('GdsGeneratedAvatar (#565)', () => {
     expect(img.textContent).toBe('AL');
   });
 
+  it('paints one colour with its own text colour when flat', () => {
+    const paint = (element: React.ReactElement) => {
+      const { container } = renderWithGds(element);
+      expect(container.querySelector('linearGradient')).toBeNull();
+      return [container.querySelector('rect')!.getAttribute('fill'), container.querySelector('text')!.getAttribute('fill')];
+    };
+    const [fill, text] = paint(<GdsGeneratedAvatar name="Ada Lovelace" fill="flat" />);
+    expect(fill).toContain('var(--gds-brand-primary');
+    expect(text).toBe('var(--gds-brand-primary-fg)');
+    expect(paint(<GdsGeneratedAvatar name="Ada" fill="flat" paletteSource="category" category="ocean" shade="deep" />)[1]).toBe('var(--gds-accent-ocean-deep-on)');
+    expect(paint(<GdsGeneratedAvatar name="Ada" fill="flat" colors={{ primary: '#ffffff', accent: '#ffffff' }} />)).toEqual([
+      `color-mix(in srgb, #ffffff ${GDS_AVATAR_FILL_PERCENT}%, black)`, 'var(--mantine-color-white)',
+    ]);
+  });
+
   it('is deterministic per seed and varies geometry, not the theme hue', () => {
     const a1 = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" seed="user-1" />);
     const a2 = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" seed="user-1" />);
