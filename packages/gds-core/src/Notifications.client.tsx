@@ -339,16 +339,16 @@ export function GdsToastViewport({ position = 'bottom-end', maxVisible = 3 }: Gd
             action={(
               <Group gap="inline-gap-xtight">
                 {item.actions?.map((action) => (
-                  <Button key={action.id} size="xs" variant="default" onClick={() => runAction(item.id, action.id)} disabled={action.disabled}>
+                  <Button key={action.id} size="md" variant="default" onClick={() => runAction(item.id, action.id)} disabled={action.disabled}>
                     {action.label}
                   </Button>
                 ))}
                 {item.retry ? (
-                  <Button size="xs" variant="default" onClick={() => void runRetry(item.id)} disabled={item.status === 'retrying'}>
+                  <Button size="md" variant="default" onClick={() => void runRetry(item.id)} disabled={item.status === 'retrying'}>
                     {item.status === 'retrying' ? t('gds.notifications.status.retrying', 'Retrying') : (item.retry.label ?? t('gds.notifications.retry', 'Retry'))}
                   </Button>
                 ) : null}
-                <Button size="xs" variant="subtle" onClick={() => dismissNotification(item.id)}>
+                <Button size="md" variant="subtle" onClick={() => dismissNotification(item.id)}>
                   {t('gds.notifications.dismiss', 'Dismiss')}
                 </Button>
               </Group>

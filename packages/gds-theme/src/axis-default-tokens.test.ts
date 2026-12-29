@@ -167,3 +167,15 @@ describe('lanes without the preset runtime (#765)', () => {
     }
   });
 });
+
+describe('form and badge rules in styles.css', () => {
+  it('leaves an input inside a Mantine input box to that box', () => {
+    const rule = stylesCss.split('\n').find((line) => line.startsWith("html[data-gds-theme-preset] input:not([type='checkbox']"));
+    expect(rule).toContain(':not(.mantine-Input-input, .mantine-Input-input *)');
+    expect(stylesCss).toContain('.mantine-Input-input:where(:not([data-gds-fixed-tone])) input:where(:not([data-gds-fixed-tone]))::placeholder');
+  });
+
+  it('keeps a badge at its label width in a table cell', () => {
+    expect(stylesCss).toMatch(/:where\(td, th\) \.mantine-Badge-root:where\([^{]*\{\s*min-width: max-content;/);
+  });
+});

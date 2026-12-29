@@ -1235,6 +1235,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsDivider",
+    "status": "registered",
+    "home": {
+      "id": "forms",
+      "family": "operations",
+      "section": "Workflow Guidance"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsDocumentTitle",
     "status": "exempt",
     "reason": "Renders nothing: sets document.title for DocsPageShell inside a DocsShell with documentTitleSuffix; covered by DocsShell.test.tsx."
@@ -1598,6 +1608,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "notifications",
       "family": "feedback",
       "section": "Overlays & Feedback"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsOneTimeCodeInput",
+    "status": "registered",
+    "home": {
+      "id": "forms",
+      "family": "operations",
+      "section": "Workflow Guidance"
     },
     "alsoAppearsIn": []
   },

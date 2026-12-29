@@ -269,6 +269,8 @@ export interface GdsTypographyAxis {
   lineHeights?: Partial<Record<GdsTextSizeStep, number>>;
   /** Per-step letter-spacing. Validated at resolution time — `normal`, a signed px/rem/em/ch length, or a `var()` reference. */
   tracking?: Partial<Record<GdsTextSizeStep, string>>;
+  /** Letter spacing of a one-time code. Emitted as `--gds-tracking-code`; same forms as `tracking`. */
+  codeTracking?: string;
   /** Per-step italic display treatment. Emitted only for steps a theme declares — a consumer reads `var(--gds-font-style-<step>, normal)`. */
   fontStyles?: Partial<Record<GdsTextSizeStep, GdsFontStyle>>;
   /** How each text role is set: casing, tracking, weight and style. Merged over {@link GDS_DEFAULT_TEXT_TREATMENTS}. */
@@ -826,6 +828,7 @@ export const GDS_DEFAULT_TYPOGRAPHY_AXIS: GdsTypographyAxis = {
   weights: { regular: 400, medium: 500, semibold: 600, bold: 700 },
   lineHeights: { xs: 1.4, sm: 1.45, md: 1.55, lg: 1.6, xl: 1.65, '2xl': 1.25, '3xl': 1.2, '4xl': 1.15 },
   headingMaxSize: '10vw',
+  codeTracking: '0.3em',
 };
 
 /** Every heading level. */
@@ -1324,6 +1327,9 @@ export function resolveGdsTypographyTokens(
       throw new GdsAxisError(`${themeId}: tracking for "${step}" is "${tr}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
     }
   }
+  if (!TRACKING.test(String(merged.codeTracking).trim())) {
+    throw new GdsAxisError(`${themeId}: code tracking is "${merged.codeTracking}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
+  }
   for (const [step, fs] of Object.entries(merged.fontStyles ?? {})) {
     if (fs !== 'normal' && fs !== 'italic') {
       throw new GdsAxisError(`${themeId}: font style for "${step}" is "${fs}"; it must be "normal" or "italic".`);
@@ -1353,6 +1359,7 @@ export function resolveGdsTypographyTokens(
     const fs = merged.fontStyles?.[step];
     if (fs !== undefined) tokens[`--gds-font-style-${step}`] = fs;
   });
+  tokens['--gds-tracking-code'] = String(merged.codeTracking).trim();
   for (const name of GDS_WEIGHT_NAMES) tokens[`--gds-weight-${name}`] = String(merged.weights[name]);
   for (const role of ['display', 'body', 'mono'] as GdsFontLaneRole[]) tokens[`--gds-font-lane-${role}`] = merged.lanes[role];
   tokens['--gds-font-family-body'] = resolveGdsFontLane(merged.lanes.body).body;

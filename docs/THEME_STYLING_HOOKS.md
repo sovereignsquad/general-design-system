@@ -183,6 +183,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-line-height-2xl` | Used for the line height that text renders at the `2xl` size step; the theme's `lineHeights` sets it |
 | `--gds-line-height-3xl` | Used for the line height that text renders at the `3xl` size step; the theme's `lineHeights` sets it |
 | `--gds-line-height-4xl` | Used for the line height that text renders at the `4xl` size step; the theme's `lineHeights` sets it |
+| `--gds-tracking-code` | Used for letter spacing between the digits of `GdsOneTimeCodeInput`; the theme's `codeTracking` sets it |
 | `--gds-type-heading-transform` | Used for letter casing applied to `Title` |
 | `--gds-type-heading-tracking` | Used for letter spacing applied to `Title` |
 | `--gds-type-heading-weight` | Used for font weight applied to `Title` when a theme declares one |
@@ -215,7 +216,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-container-width-md` | Used for `Container` `size="md"` (960px, the default), and for content that must line up with that container |
 | `--gds-layout-container-width-lg` | Used for `Container` `size="lg"` (1140px), and for content that must line up with that container |
 | `--gds-layout-container-width-xl` | Used for `Container` `size="xl"` (1320px), and for content that must line up with that container |
-| `--gds-layout-logo-width` | Offered for the `w` of a wide logo in a header or footer: 10rem, at most the container |
+| `--gds-layout-logo-width` | Offered for the `w` of a wide logo in a header or footer: 10rem, at most the container. A theme sets it for its own logo with the layout axis's `logoWidth`, for example `logoWidth: '8rem'` |
 | `--gds-layout-side-rail-width-compact` | Offered for a side rail between the phone and desktop layouts: 12.5rem, at most 30% of the viewport width |
 | `--gds-opacity-inactive` | Used for the opacity of a dragged `KanbanBoard` card and a `GdsSortableList` move button at the end of the list (0.4) |
 | `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used by `GdsSwipeActions` |

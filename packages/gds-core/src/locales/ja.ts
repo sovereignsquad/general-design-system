@@ -572,6 +572,8 @@ export const ja = {
   'gds.messageThread.system': "システムメッセージ",
   'gds.confirm.typedHint': "テキストが一致するとボタンが有効になります。",
   'gds.confirm.charactersLeft': "残り {count} 文字",
+  'gds.oneTimeCode.label': "ワンタイムコード",
+  'gds.oneTimeCode.digits': "{count} 桁の数字",
   'gds.confirm.validationFailed': "ターゲットを検証できませんでした。",
   'gds.confirm.timedOut': "アクションに時間がかかりすぎました。",
   'gds.contextSwitcher.unread': "未読",

@@ -3027,6 +3027,17 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsDivider",
+    "title": "GdsDivider",
+    "href": "/patterns/operations#entry-forms",
+    "group": "Components",
+    "description": "Forms · Workflow Guidance",
+    "keywords": [
+      "separator",
+      "horizontal rule"
+    ]
+  },
+  {
     "id": "component:GdsDocumentTitle",
     "title": "GdsDocumentTitle",
     "href": "/components#component-GdsDocumentTitle",
@@ -3413,6 +3424,19 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "group": "Components",
     "description": "Notifications · Overlays & Feedback",
     "keywords": []
+  },
+  {
+    "id": "component:GdsOneTimeCodeInput",
+    "title": "GdsOneTimeCodeInput",
+    "href": "/patterns/operations#entry-forms",
+    "group": "Components",
+    "description": "Forms · Workflow Guidance",
+    "keywords": [
+      "otp",
+      "pin input",
+      "verification code",
+      "two-factor code"
+    ]
   },
   {
     "id": "component:GdsOverflowFrame",

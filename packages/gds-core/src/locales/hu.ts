@@ -572,6 +572,8 @@ export const hu = {
   'gds.messageThread.system': "Rendszerüzenet",
   'gds.confirm.typedHint': "A gomb engedélyezve van, ha a szöveg egyezik.",
   'gds.confirm.charactersLeft': "{count} karakter maradt",
+  'gds.oneTimeCode.label': "Egyszer használatos kód",
+  'gds.oneTimeCode.digits': "{count} számjegy",
   'gds.confirm.validationFailed': "A célt nem lehetett érvényesíteni.",
   'gds.confirm.timedOut': "A művelet túl sokáig tartott.",
   'gds.contextSwitcher.unread': "Nem olvasott",

@@ -64,7 +64,7 @@ export { GdsI18nContext, useGdsTranslation } from './i18n';
 export type { GdsI18nContextValue } from './i18n';
 export { gdsLocaleMetadata, getGdsLocaleIdsByScript, getGdsLocaleMetadata, isGdsRtlLocale } from './locale-metadata';
 export type { GdsLocaleDirection, GdsLocaleId, GdsLocaleScript } from './locale-metadata';
-export { showGdsNotification } from './notifications';
+export { dismissAllGdsNotifications, showGdsNotification } from './notifications';
 export type { GdsNotificationOptions, GdsNotificationTone } from './notifications';
 export { createGdsMotionCssVariables, gdsMotionDurations, gdsMotionEasings, gdsMotionPresets, getGdsMotionPreset } from './motion';
 export { gdsZIndexToken } from './z-index';

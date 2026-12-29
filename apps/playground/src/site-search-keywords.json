@@ -108,6 +108,16 @@
     "GdsDateRangeInput": [
       "date range picker"
     ],
+    "GdsOneTimeCodeInput": [
+      "otp",
+      "pin input",
+      "verification code",
+      "two-factor code"
+    ],
+    "GdsDivider": [
+      "separator",
+      "horizontal rule"
+    ],
     "ConfirmDialog": [
       "dialog",
       "modal",

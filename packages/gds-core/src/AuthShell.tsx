@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Alert, Badge, Box, Card, Container, Divider, Group, Stack, Text } from '@mantine/core';
+import { Alert, Badge, Box, Card, Container, Group, Stack, Text } from '@mantine/core';
+import { GdsDivider } from './GdsDivider';
 import { GdsTitle } from './GdsExampleScope.client';
 import { gdsClearInset, gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
 
@@ -192,7 +193,7 @@ export function AuthShell({
                 </Alert>
               ) : null}
               {socialAuth ? <Box>{socialAuth}</Box> : null}
-              {socialAuth ? <Divider label={dividerLabel} labelPosition="center" /> : null}
+              {socialAuth ? <GdsDivider label={dividerLabel} /> : null}
               {children}
               {(guestAction || supportAction) ? (
                 <Group justify="center" gap="inline-gap-tight">

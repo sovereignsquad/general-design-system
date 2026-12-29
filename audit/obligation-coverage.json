@@ -1,10 +1,10 @@
 {
-  "evaluated": 1557,
+  "evaluated": 1572,
   "gapCount": 333,
-  "excludedCount": 94,
+  "excludedCount": 95,
   "byKind": {
     "prop": {
-      "evaluated": 1398,
+      "evaluated": 1413,
       "gaps": 299
     },
     "variant": {
@@ -164,7 +164,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 11
+        "line": 12
       },
       "unmet": [
         {
@@ -178,7 +178,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/AuthShell.tsx",
-        "line": 11
+        "line": 12
       },
       "unmet": [
         {
