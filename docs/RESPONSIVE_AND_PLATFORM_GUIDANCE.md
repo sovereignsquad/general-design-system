@@ -35,6 +35,8 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 
 `useGdsViewportHeight()` returns the class in a client component; the server render and the first client render return `regular`. The two boundaries are exported as `gdsHeightBreakpointByAlias`. CSS media queries cannot read custom properties, so a stylesheet writes the value: `@media (max-height: 31.25em)`.
 
+The class follows the page's height, so it can change while the phone keyboard is open. To react to the keyboard itself, use `useGdsKeyboard()` ([policy](PWA_VIEWPORT_POLICY.md#on-screen-keyboard)).
+
 Do not add device widths (390, 500, 800, 1024px). Use the width classes above: `xs` or `md`, `lg`.
 
 ## Anything held at the bottom

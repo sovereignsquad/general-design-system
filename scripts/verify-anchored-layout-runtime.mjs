@@ -1,5 +1,5 @@
 // An anchored layout keeps the message box at the bottom, and its way back to the latest message
-// covers no message text.
+// covers no message text. A swipe on a message opens its actions and moves neither.
 //
 // Builds scripts/fixtures/anchored-layout from the built packages and checks it in Chrome on a
 // phone upright and sideways, a tablet and a desktop. On the touch sizes the keyboard is opened
@@ -105,6 +105,9 @@ const PROBE = `(() => {
     contentBottom: main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom),
     bottom: box(layout.querySelector('[data-gds-anchored-bottom]') ?? layout.querySelector('textarea')),
     scroller: box(scroller),
+    scrollTop: scroller.scrollTop,
+    scrollLeft: scroller.scrollLeft,
+    menu: box(document.querySelector('[role="menu"]')),
     overflow: scroller.scrollHeight - scroller.clientHeight,
     fromEnd: scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight,
     jump,
@@ -154,6 +157,7 @@ try {
     check(label, state.bottom && near(state.bottom.bottom, state.contentBottom), `the message box ends at ${state.bottom?.bottom}px, the content at ${state.contentBottom}px`);
     check(label, !state.footer || state.bottom?.bottom <= state.footer.top + 1, `the message box ends at ${state.bottom?.bottom}px, under the footer at ${state.footer?.top}px`);
     check(label, !state.header || state.bottom?.top >= state.header.bottom - 1, `the message box starts at ${state.bottom?.top}px, under the header`);
+    check(label, !state.header || state.scroller?.top >= state.header.bottom - 1, `the messages start at ${state.scroller?.top}px, under the header at ${state.header?.bottom}px`);
   };
   const clear = (label, state) => {
     check(label, Boolean(state.jump), 'no way back to the latest message');
@@ -204,6 +208,48 @@ try {
       check(`${label}, keyboard closed`, Boolean(state.footer), 'the bottom bar did not come back');
     }
   }
+
+  // A swipe on a message, reading back, without and with the keyboard.
+  const [phone] = SIZES;
+  const swipe = async () => {
+    const from = await evaluate(client, `(() => {
+      const view = document.querySelector('[data-gds-message-viewport]').getBoundingClientRect();
+      const middle = (view.top + view.bottom) / 2;
+      const row = [...document.querySelectorAll('[data-gds-message-swipe]')].find((node) => node.getBoundingClientRect().bottom > middle);
+      const box = row.getBoundingClientRect();
+      return { x: box.right - 60, y: Math.min(box.bottom - 8, middle) };
+    })()`);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+    for (const step of [20, 50, 80]) {
+      await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x - step, y: from.y }] });
+      await wait(30);
+    }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await wait(300);
+  };
+  await open(`screen=thread&${phone.chrome}`, phone);
+  await scrollUp();
+  let before = await probe();
+  await swipe();
+  let state = await probe();
+  anchored('swipe', state);
+  check('swipe', Boolean(state.menu), 'the message actions did not open');
+  check('swipe', near(state.scrollTop, before.scrollTop) && state.scrollLeft === 0, `the messages scrolled from ${before.scrollTop}px to ${state.scrollTop}px, ${state.scrollLeft}px sideways`);
+
+  await open(`screen=thread&${phone.chrome}`, phone);
+  await run("document.querySelector('[data-gds-anchored-layout] textarea').focus()", 50);
+  await run(`window.__keyboard(${JSON.stringify(phone.keyboard)})`, 1300);
+  await scrollUp();
+  before = await probe();
+  await swipe();
+  state = await probe();
+  check('swipe, keyboard', Boolean(state.menu), 'the message actions did not open');
+  check('swipe, keyboard', near(state.scrollTop, before.scrollTop), `the messages scrolled from ${before.scrollTop}px to ${state.scrollTop}px`);
+  // The menu takes the focus, so the phone closes its keyboard.
+  await run(`window.__keyboard(${JSON.stringify({ height: phone.height, offsetTop: 0 })})`, 1300);
+  state = await probe();
+  anchored('swipe, keyboard closed', state);
+  check('swipe, keyboard closed', state.menu && state.menu.top >= 0 && state.menu.bottom <= phone.height, `the message actions are at ${state.menu?.top}-${state.menu?.bottom}px`);
 
   await client.close();
 } finally {

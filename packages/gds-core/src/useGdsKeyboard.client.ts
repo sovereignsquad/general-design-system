@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useSyncExternalStore } from 'react';
+import { gdsHeightBreakpointByAlias } from './breakpoints';
+import { isGdsPinchZoomed } from './pinch-zoom';
 
 /** What {@link useGdsKeyboard} reports. Sizes are CSS pixels of the layout viewport. */
 export interface GdsKeyboardState {
@@ -24,13 +26,15 @@ export interface UseGdsKeyboardOptions {
 export interface GdsKeyboardSnapshot extends GdsKeyboardState {
   /** The focused text field while the keyboard is open. */
   field: Element | null;
-  /** A screen under 500px high and wider than high: a phone held sideways. */
+  /** A screen of the `short` height class without the keyboard, wider than high: a phone held sideways. */
   shortLandscape: boolean;
 }
 
 // Browser toolbars and a hardware keyboard's accessory row take less than this; keyboards take more.
 const KEYBOARD_THRESHOLD_PX = 120;
-const SHORT_SCREEN_PX = 500;
+// Media queries read em against the browser's 16px default. The height without the keyboard is
+// compared, which a media query cannot give in a browser that resizes the page.
+const SHORT_SCREEN_PX = parseFloat(gdsHeightBreakpointByAlias.short) * 16;
 // A tap on a button blurs the field before its click arrives, so the state is held this long.
 const BLUR_GRACE_MS = 400;
 // Phone browsers can report the new viewport late, or send no event at all.
@@ -56,7 +60,6 @@ function focusedField(): HTMLElement | null {
 }
 
 const touch = () => window.matchMedia?.('(pointer: coarse)').matches === true;
-const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
 
 /**
  * The visible part of the layout viewport. On a touch screen, a short report that outlives the
@@ -126,7 +129,7 @@ function writeDocument() {
 function detect(): Pick<GdsKeyboardSnapshot, 'open' | 'field' | 'shortLandscape'> {
   const field = focusedField();
   // Pinch zoom shrinks the visual viewport too: keep the last answer while a field has focus.
-  if (zoomed()) return field && snapshot.open ? { open: true, field, shortLandscape: snapshot.shortLandscape } : { open: false, field: null, shortLandscape: false };
+  if (isGdsPinchZoomed()) return field && snapshot.open ? { open: true, field, shortLandscape: snapshot.shortLandscape } : { open: false, field: null, shortLandscape: false };
   const { height } = readGdsVisibleViewport();
   const width = window.innerWidth;
   const whole = Math.max(window.innerHeight, height);
@@ -154,7 +157,7 @@ function measure() {
     visibleHeight: Math.round(visible.height),
     inset: Math.max(0, Math.round(window.innerHeight - visible.top - visible.height)),
   };
-  if (zoomed() && next.open) return;
+  if (isGdsPinchZoomed() && next.open) return;
   if ((Object.keys(next) as Array<keyof GdsKeyboardSnapshot>).every((key) => next[key] === snapshot[key])) return;
   snapshot = next;
   writeDocument();

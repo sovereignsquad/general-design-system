@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { isGdsPinchZoomed } from './pinch-zoom';
 import { readGdsVisibleViewport, subscribeGdsViewport } from './useGdsKeyboard.client';
 
 /** Options for {@link useGdsViewportFill}. */
@@ -34,7 +35,7 @@ export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ ena
       return undefined;
     }
     const measure = () => {
-      if ((window.visualViewport?.scale ?? 1) > 1.01) return;
+      if (isGdsPinchZoomed()) return;
       const visible = readGdsVisibleViewport();
       const bottom = visible.top + visible.height;
       setHeight(Math.max(0, Math.round(bottom - Math.max(0, node.getBoundingClientRect().top))));

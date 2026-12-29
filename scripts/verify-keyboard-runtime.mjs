@@ -150,6 +150,13 @@ try {
     expect(`${label}: closed despite a stale report`, [state.open, state.headerTop, state.footer], [false, 0, true]);
   }
 
+  await open('sim&floor');
+  await focus('Message');
+  await keyboard({ height: 508, offsetTop: 100 });
+  let state = await probe();
+  expect('short theme header: keeps its floor at the visible top', [state.headerTop, state.headerBottom - state.headerTop], [100, 52]);
+  within('short theme header', state, 100, 608);
+
   await open('sim');
   await focus('Message');
   await keyboard({ height: 800 });
@@ -158,7 +165,7 @@ try {
   await open('sim', { width: 844, height: 390 });
   await focus('Message');
   await keyboard({ height: 180, offsetTop: 0 });
-  let state = await probe();
+  state = await probe();
   expect('landscape phone: header hidden', [state.open, state.header], [true, false]);
   within('landscape phone', state, 0, 180);
   await open('sim', { width: 844, height: 390 });

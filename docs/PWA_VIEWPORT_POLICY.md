@@ -63,7 +63,7 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 | --- | --- |
 | `none` (default without `contentLayout="anchored"`) | Nothing changes |
 | `hide-bottom-bar` | The bottom bar or `footer` is hidden |
-| `fit` | Also: the header follows the top of the visible area, the focused field is scrolled into it, the page can be scrolled until its end clears the keyboard, and on a screen under 500px high in landscape the header and top navigation are hidden |
+| `fit` | Also: the header follows the top of the visible area, the focused field is scrolled into it, the page can be scrolled until its end clears the keyboard, and on a sideways screen of the `short` height class (at most about 500px high without the keyboard) the header and top navigation are hidden |
 
 With `contentLayout="anchored"` the default is `fit`: the content covers the visible area below the header and ends on the keyboard, so a `GdsAnchoredLayout` bottom block sits on it. Without the keyboard the content is sized by layout alone (`100dvh` less the shell's offsets). See [Anything held at the bottom](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#anything-held-at-the-bottom).
 

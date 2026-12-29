@@ -22,7 +22,8 @@ const screens = {
       ariaLabel: 'Messages',
       selfId: 'me',
       height: '100%',
-      messages: numbers.map((index) => ({ id: String(index), senderId: index % 2 ? 'me' : 'ann', senderName: 'Ann', createdAt: '2026-01-01T10:00:00', content: text(index) })),
+      swipeActions: true,
+      messages: numbers.map((index) => ({ id: String(index), senderId: index % 2 ? 'me' : 'ann', senderName: 'Ann', createdAt: '2026-01-01T10:00:00', content: text(index), actions: [{ id: 'copy', label: 'Copy', onSelect: () => {} }] })),
     })),
   chat: () => h(ChatThread, {
     placeholder: 'Message',

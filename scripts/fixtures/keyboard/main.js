@@ -9,6 +9,9 @@ import { GdsProvider } from '@sovereignsquad/gds-theme';
 const query = new URLSearchParams(window.location.search);
 const field = (label) => h(TextInput, { 'aria-label': label, placeholder: label });
 
+// A theme whose header is below the shell's 3.25rem floor.
+if (query.has('floor')) document.head.append(Object.assign(document.createElement('style'), { textContent: ':root { --gds-layout-header-height: 40px !important; }' }));
+
 const shell = h(DiscoveryShell, {
   keyboardBehavior: query.get('behavior') ?? 'fit',
   header: field('Search'),
