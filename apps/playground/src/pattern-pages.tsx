@@ -935,6 +935,7 @@ function MessageThreadDemo() {
       selfId="you"
       height={420}
       actionsPlacement="beside"
+      swipeActions
       hasOlder={!older}
       onLoadOlder={() => setOlder(true)}
       reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}

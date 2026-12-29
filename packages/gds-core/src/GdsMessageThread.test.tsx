@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
 import { GdsMessageThread, type GdsThreadMessage } from './GdsMessageThread';
+import { GdsActionMenu } from './GdsActionMenu.client';
 
 const messages: GdsThreadMessage[] = [
   { id: '1', senderId: 'ada', senderName: 'Ada', content: 'Morning', createdAt: '2026-01-01T09:00:00' },
@@ -235,5 +236,82 @@ describe('GdsMessageThread bubble (issue 1234)', () => {
     container.querySelectorAll<HTMLElement>('[data-gds-message-bubble]').forEach((bubble) => {
       expect(bubble.style.position).toBe('relative');
     });
+  });
+});
+
+describe('GdsMessageThread swipe actions', () => {
+  const onSelect = vi.fn();
+  const withActions: GdsThreadMessage[] = [
+    { ...messages[0]!, content: <pre style={{ overflowX: 'auto' }}>code</pre>, actions: [{ id: 'reply', label: 'Reply', onSelect }] },
+    messages[1]!,
+  ];
+  const setup = (swipeActions = true) => {
+    const { container } = renderWithGds(<GdsMessageThread ariaLabel="Chat" selfId="me" messages={withActions} swipeActions={swipeActions} />);
+    const rows = [...container.querySelectorAll<HTMLElement>('[data-gds-message]')];
+    const swipe = (element: Element, dx: number, dy = 0) => {
+      const base = { pointerId: 1, pointerType: 'touch', isPrimary: true };
+      fireEvent.pointerDown(element, { ...base, clientX: 200, clientY: 100 });
+      fireEvent.pointerMove(element, { ...base, clientX: 200 + dx, clientY: 100 + dy });
+      fireEvent.pointerUp(element, { ...base, clientX: 200 + dx, clientY: 100 + dy });
+    };
+    return { rows, swipe };
+  };
+  const trigger = () => screen.getByRole('button', { name: /^Actions for message from Ada/ });
+
+  it('opens the menu on a swipe toward the start and runs nothing', async () => {
+    const { rows, swipe } = setup();
+    expect(rows[0]!.style.touchAction).toBe('pan-y pinch-zoom');
+    swipe(rows[0]!, -80);
+    expect(await screen.findByRole('menu', { hidden: true })).toBeTruthy();
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it.each(['beside', 'below'] as const)('opens the message menu, not one in the content, with actions %s', (actionsPlacement) => {
+    const inner = <GdsActionMenu label="Card menu" actions={[{ id: 'open', label: 'Open', onSelect }]} />;
+    const { container } = renderWithGds(
+      <GdsMessageThread ariaLabel="Chat" selfId="me" messages={[{ ...withActions[0]!, content: inner }]} actionsPlacement={actionsPlacement} swipeActions />,
+    );
+    const row = container.querySelector<HTMLElement>('[data-gds-message]')!;
+    const base = { pointerId: 1, pointerType: 'touch', isPrimary: true, clientY: 100 };
+    fireEvent.pointerDown(row, { ...base, clientX: 200 });
+    fireEvent.pointerMove(row, { ...base, clientX: 120 });
+    fireEvent.pointerUp(row, { ...base, clientX: 120 });
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Card menu', hidden: true }).getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('ignores a swipe toward the end, a short or vertical one, and one on a sideways scroll area', () => {
+    const { rows, swipe } = setup();
+    swipe(rows[0]!, 80);
+    swipe(rows[0]!, -30);
+    swipe(rows[0]!, -80, 120);
+    const code = rows[0]!.querySelector('pre')!;
+    Object.defineProperty(code, 'scrollWidth', { value: 400 });
+    Object.defineProperty(code, 'clientWidth', { value: 100 });
+    swipe(code, -80);
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('mirrors under right-to-left', () => {
+    const { rows, swipe } = setup();
+    rows[0]!.style.direction = 'rtl';
+    swipe(rows[0]!, -80);
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    swipe(rows[0]!, 80);
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('is off by default, and off for a message without actions', () => {
+    const off = setup(false);
+    off.swipe(off.rows[0]!, -80);
+    expect(off.rows[0]!.style.touchAction).toBeFalsy();
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('leaves a message without actions alone', () => {
+    const { rows } = setup();
+    expect(rows[1]!.hasAttribute('data-gds-message-swipe')).toBe(false);
+    expect(rows[1]!.style.touchAction).toBeFalsy();
   });
 });
