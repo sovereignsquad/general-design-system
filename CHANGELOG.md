@@ -6,7 +6,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Saved appearance on the first paint, and side safe areas
 
-- `getGdsAppearanceScript` returns an inline `<head>` script that applies the stored colour scheme, accessibility mode and text size, and lifts the zoom lock, before the application loads. (#1260)
+- `getGdsAppearanceScript` returns an inline `<head>` script that applies the stored colour scheme, accessibility mode and text size, and lifts the zoom lock, before the application loads; its `forceColorScheme` option matches the provider's and ignores a stored scheme. (#1260)
 - `GdsProvider` takes `colorSchemeStorageKey` and then remembers the reader's colour scheme. Without it nothing is stored, as before. (#1260)
 - `DiscoveryShell`, `PublicShell`, `AuthShell`, `PublicFlowShell` and `BottomTabBar` take `safeArea`; `all` keeps controls out of the left and right safe-area insets. The default is unchanged. (#1260)
 - Accessibility mode no longer applies a provider default to the page before the stored choice is read. (#1260)

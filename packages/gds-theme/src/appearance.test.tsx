@@ -61,6 +61,15 @@ describe('getGdsAppearanceScript', () => {
     expect(root.getAttribute('data-mantine-color-scheme')).toBe('light');
   });
 
+  it('paints a forced colour scheme over a stored choice and the default', () => {
+    window.localStorage.setItem('scheme', 'dark');
+    run({ colorSchemeStorageKey: 'scheme', forceColorScheme: 'light', defaults: { colorScheme: 'dark' } });
+    expect(root.getAttribute('data-mantine-color-scheme')).toBe('light');
+    window.localStorage.setItem('scheme', 'light');
+    run({ colorSchemeStorageKey: 'scheme', forceColorScheme: 'dark' });
+    expect(root.getAttribute('data-mantine-color-scheme')).toBe('dark');
+  });
+
   it('falls back to the defaults when storage is blocked', () => {
     vi.spyOn(window.localStorage, 'getItem').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');

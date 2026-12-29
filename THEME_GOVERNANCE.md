@@ -467,6 +467,7 @@ stored value.
 
 `getGdsAppearanceScript` returns an inline script that applies the stored scheme, accessibility
 mode and text size to `<html>` before the first paint. Pass it the provider's keys and defaults,
+and the provider's `forceColorScheme` if it has one (the script then ignores the stored scheme),
 place it in `<head>` after the viewport meta, and load `styles.css` in the head.
 
 Server rendering (`suppressHydrationWarning` covers the attributes the script adds to `<html>`):

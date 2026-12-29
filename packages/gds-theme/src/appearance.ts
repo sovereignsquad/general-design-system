@@ -33,13 +33,15 @@ export interface GdsAppearanceScriptOptions {
   accessibilityStorageKey?: string;
   /** `colorSchemeStorageKey` of the provider. Without it, no stored colour scheme is read. */
   colorSchemeStorageKey?: string;
+  /** `forceColorScheme` of the provider. It is painted whatever storage holds. */
+  forceColorScheme?: 'light' | 'dark';
   /** Values for a device with no stored choice. */
   defaults?: {
     /** `accessibilityMode.defaultEnabled` of the provider. Default `false`. */
     accessibilityEnabled?: boolean;
     /** `accessibilityMode.defaultTextSize` of the provider. Default `200`. */
     textSize?: GdsAccessibilityTextSize;
-    /** `forceColorScheme ?? defaultColorScheme` of the provider. Default `'light'`. */
+    /** `defaultColorScheme` of the provider. Default `'light'`. */
     colorScheme?: (typeof GDS_COLOR_SCHEMES)[number];
   };
 }
@@ -64,7 +66,7 @@ const literal = (value: unknown) => JSON.stringify(value).replace(/[<\u2028\u202
  * ```
  */
 export function getGdsAppearanceScript(options: GdsAppearanceScriptOptions = {}): string {
-  const { accessibilityStorageKey = GDS_ACCESSIBILITY_STORAGE_KEY, colorSchemeStorageKey, defaults = {} } = options;
+  const { accessibilityStorageKey = GDS_ACCESSIBILITY_STORAGE_KEY, colorSchemeStorageKey, forceColorScheme, defaults = {} } = options;
   const { accessibilityEnabled = false, textSize = 200, colorScheme = 'light' } = defaults;
   return [
     '(function () {',
@@ -72,8 +74,8 @@ export function getGdsAppearanceScript(options: GdsAppearanceScriptOptions = {})
     '  function read(key) {',
     '    try { return window.localStorage.getItem(key); } catch (error) { return null; }',
     '  }',
-    `  var scheme = ${literal(colorScheme)};`,
-    ...(colorSchemeStorageKey ? [
+    `  var scheme = ${literal(forceColorScheme ?? colorScheme)};`,
+    ...(colorSchemeStorageKey && !forceColorScheme ? [
       `  var storedScheme = read(${literal(colorSchemeStorageKey)});`,
       `  if (${literal(GDS_COLOR_SCHEMES)}.indexOf(storedScheme) !== -1) scheme = storedScheme;`,
     ] : []),
