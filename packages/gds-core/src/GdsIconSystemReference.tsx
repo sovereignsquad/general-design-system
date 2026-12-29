@@ -7,7 +7,7 @@ const CATEGORIES: GdsIconCategory[] = [
   'action', 'status', 'resource', 'navigation', 'media', 'feedback', 'system', 'content', 'commerce', 'security',
 ];
 const TONES: GdsIconTone[] = ['default', 'primary', 'success', 'warning', 'danger', 'info', 'muted'];
-const ICON_SIZES: GdsIconSize[] = ['xs', 'sm', 'md', 'lg', 'action'];
+const ICON_SIZES: GdsIconSize[] = ['xs', 'sm', 'md', 'lg', 'action', 'xl'];
 const AVATAR_SIZES: GdsAvatarSize[] = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 const SIZE_TOKENS = resolveGdsAxisTokens(undefined);
 

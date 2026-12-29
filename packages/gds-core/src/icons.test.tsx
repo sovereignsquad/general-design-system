@@ -17,6 +17,9 @@ describe('GdsIcon sizes', () => {
     render(<GdsIcon icon="Star" size={size} />).container.querySelector('svg') as SVGElement;
 
   it('marks a named size for its token and keeps the length as a fallback', () => {
+    const xl = svg('xl');
+    expect(xl.getAttribute('data-gds-icon-size')).toBe('xl');
+    expect(xl.getAttribute('width')).toBe('1.5rem');
     const action = svg('action');
     expect(action.getAttribute('data-gds-icon-size')).toBe('action');
     expect(action.getAttribute('width')).toBe('1.25rem');

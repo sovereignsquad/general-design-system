@@ -290,6 +290,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-control-icon-size-xl: 1rem;
   --gds-control-gap-xl: var(--gds-space-xs);
   --gds-control-scale-xl: 1;
+  --gds-control-height-md-scaled: max(44px, calc(var(--gds-control-height-md) * var(--gds-text-scale, 1)));
+  --gds-control-height-lg-scaled: max(44px, calc(var(--gds-control-height-lg) * var(--gds-text-scale, 1)));
   --gds-shell-height-header-compact: 64px;
   --gds-shell-height-header-branded-quiet: 88px;
   --gds-avatar-size-2xs: 24px;
@@ -304,6 +306,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-icon-size-md: 1.125rem;
   --gds-icon-size-lg: 1.35rem;
   --gds-icon-size-action: 1.25rem;
+  --gds-icon-size-xl: 1.5rem;
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
   --gds-layout-footer-height: 68px;
@@ -322,6 +325,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-form-max-width: 540px;
   --gds-layout-sheet-height: min(calc(var(--gds-viewport-height, 100vh) * 0.8), 37.5rem);
   --gds-layout-notice-max-height: calc(var(--gds-viewport-height, 100vh) * 0.4);
+  --gds-layout-menu-max-height: min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4));
+  --gds-layout-header-min-height: 3.25rem;
   --gds-layout-grid-columns: 12;
   --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
@@ -3339,6 +3344,7 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 :where(svg[data-gds-icon-size='md']) { width: var(--gds-icon-size-md, 1.125rem); height: var(--gds-icon-size-md, 1.125rem); }
 :where(svg[data-gds-icon-size='lg']) { width: var(--gds-icon-size-lg, 1.35rem); height: var(--gds-icon-size-lg, 1.35rem); }
 :where(svg[data-gds-icon-size='action']) { width: var(--gds-icon-size-action, 1.25rem); height: var(--gds-icon-size-action, 1.25rem); }
+:where(svg[data-gds-icon-size='xl']) { width: var(--gds-icon-size-xl, 1.5rem); height: var(--gds-icon-size-xl, 1.5rem); }
 
 /* Unread mark of a context switcher entry. */
 [data-gds-context-unread] {

@@ -1,5 +1,5 @@
 'use client';
-import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { gdsScaleWithText, useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsHeaderStyle, GdsNavigationPlacement, GdsPhoneNavigation, GdsSidebarStyle } from '@sovereignsquad/gds-theme';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -110,7 +110,8 @@ export interface DiscoveryShellProps {
   sidebarWidth?: number | string;
   /**
    * Header height; defaults to `var(--gds-layout-header-height, 60px)`, or
-   * `var(--gds-layout-header-height-tall, 72px)` when the header style is `tall`.
+   * `var(--gds-layout-header-height-tall, 72px)` when the header style is `tall`, and the default
+   * is never below `var(--gds-layout-header-min-height, 3.25rem)`. A value given here is used as is.
    */
   headerHeight?: number | string;
   /** Main-content padding; defaults to "md". */
@@ -194,11 +195,8 @@ export function DiscoveryShell({
   const drawerAtEveryWidth = placement === 'drawer';
   const atEnd = placement === 'sidebar-end';
   // Pixel sizes do not follow the root font size, so the shell scales them with the text.
-  // `rem` and `em` sizes already follow it and are left as given.
   const { enabled: enlarged } = useGdsAccessibilityMode();
-  const scaled = <T extends number | string>(size: T) => (enlarged && !/\d(?:r?em)\b/.test(String(size))
-    ? `calc(${typeof size === 'number' ? `${size}px` : size} * var(--gds-text-scale))`
-    : size);
+  const scaled = <T extends number | string>(size: T) => (enlarged ? gdsScaleWithText(size) : size);
   const baseSidebarWidth = sidebarWidthProp ?? (sidebarStyle === 'rail'
     ? 'var(--gds-layout-rail-width, 72px)'
     : 'var(--gds-layout-sidebar-width, 280px)');
@@ -207,9 +205,12 @@ export function DiscoveryShell({
   const sidebarWidth = enlarged
     ? `min(${typeof scaledSidebarWidth === 'number' ? `${scaledSidebarWidth}px` : scaledSidebarWidth}, 50%)`
     : baseSidebarWidth;
-  const headerHeight = scaled(headerHeightProp ?? (headerStyle === 'tall'
-    ? 'var(--gds-layout-header-height-tall, 72px)'
-    : 'var(--gds-layout-header-height, 60px)'));
+  // The floor wraps the scaled default: a rem value inside it would stop the scaling.
+  const headerHeight = headerHeightProp !== undefined
+    ? scaled(headerHeightProp)
+    : `max(${scaled(headerStyle === 'tall'
+      ? 'var(--gds-layout-header-height-tall, 72px)'
+      : 'var(--gds-layout-header-height, 60px)')}, var(--gds-layout-header-min-height, 3.25rem))`;
   const { t } = useGdsTranslation();
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");

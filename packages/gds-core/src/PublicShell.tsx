@@ -71,7 +71,8 @@ export interface PublicShellProps {
   maxContentWidth?: number | 'sm' | 'md' | 'lg';
   /**
    * Header variant. Defaults to `compact` when the active theme's header style is `compact`,
-   * otherwise `default`, whose height is `--gds-layout-header-height-tall`.
+   * otherwise `default`, whose height is `--gds-layout-header-height-tall`,
+   * never below `--gds-layout-header-min-height`.
    */
   headerVariant?: PublicShellHeaderVariant;
   /**
@@ -195,7 +196,9 @@ export function PublicShell({
     headerVariant === 'compact' ? 'var(--gds-shell-height-header-compact, 64px)'
       : headerVariant === 'branded-quiet' ? 'var(--gds-shell-height-header-branded-quiet, 88px)'
         : 'var(--gds-layout-header-height-tall, 72px)';
-  const headerHeight = scaled(baseHeaderHeight);
+  const headerHeight = headerVariant === 'default'
+    ? `max(${scaled(baseHeaderHeight)}, var(--gds-layout-header-min-height, 3.25rem))`
+    : scaled(baseHeaderHeight);
   const mainPadding = headerVariant === 'compact' ? 'section-gap-loose' : 'section-gap-xloose';
   const usesBottomTabNavigation = mobileNavigationMode === 'bottom-tab' && Boolean(navItems?.length);
   const usesInlineMobileNavigation =

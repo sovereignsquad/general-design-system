@@ -14,6 +14,18 @@ const render = (props: Partial<PublicShellProps> = {}) => {
   return { main, container: main.querySelector<HTMLElement>(':scope > .mantine-Container-root')!, root: main.closest<HTMLElement>('.mantine-AppShell-root')! };
 };
 
+describe('PublicShell header height', () => {
+  it('holds the default header to the floor and leaves the fixed variants alone', () => {
+    expect(render({ contentFill: 'container', contentVerticalAlign: 'center' }).root.style.getPropertyValue('--app-shell-header-offset'))
+      .toContain('max(var(--gds-layout-header-height-tall, 72px), var(--gds-layout-header-min-height, 3.25rem))');
+  });
+
+  it('does not add the floor to the compact header', () => {
+    expect(render({ contentFill: 'container', contentVerticalAlign: 'center', headerVariant: 'compact' }).root.style.getPropertyValue('--app-shell-header-offset'))
+      .not.toContain('--gds-layout-header-min-height');
+  });
+});
+
 describe('PublicShell contentVerticalAlign', () => {
   it('leaves the default layout untouched', () => {
     const { main, container, root } = render({ contentFill: 'container' });

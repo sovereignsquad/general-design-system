@@ -8,6 +8,7 @@ import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 const SURFACE_HEIGHTS = [
   { name: '--gds-layout-sheet-height', value: 'var(--gds-layout-sheet-height)' },
   { name: '--gds-layout-notice-max-height', value: 'var(--gds-layout-notice-max-height)' },
+  { name: '--gds-layout-menu-max-height', value: 'var(--gds-layout-menu-max-height)' },
 ] as const;
 
 /** Reference for the density/spacing axis: spacing steps, space roles and control heights read from resolveGdsDensityTokens(). */
@@ -84,7 +85,8 @@ export function GdsDensitySpacingSystemReference() {
           Size (Enhanced) figure at level AAA, and Apple&rsquo;s minimum. WCAG 2.5.8 Target Size
           (Minimum), at level AA, asks for 24px. A compact or
           spacious density mode scales spacing freely, but a control height only shrinks below
-          the floor when the size carries a recorded exception below.
+          the floor when the size carries a recorded exception below. The <Code>-scaled</Code> names
+          grow with the accessibility text size.
         </Text>
         <GdsTableScrollContainer>
 <Table withTableBorder>
@@ -93,6 +95,9 @@ export function GdsDensitySpacingSystemReference() {
               <TableTr key={size}>
                 <TableTd>{size}</TableTd>
                 <TableTd><Code>{tokens[`--gds-control-height-${size}`]}</Code></TableTd>
+                <TableTd>
+                  {tokens[`--gds-control-height-${size}-scaled`] ? <Code>{`--gds-control-height-${size}-scaled`}</Code> : null}
+                </TableTd>
                 <TableTd>
                   <Text size="xs" c="dimmed">
                     {GDS_CONTROL_HEIGHT_EXCEPTIONS[size] ?? 'holds the floor'}
@@ -108,8 +113,8 @@ export function GdsDensitySpacingSystemReference() {
       <Stack gap="text-gap-tight" data-gds-surface-height-reference="">
         <Text fw={700}>Surface heights — bounded by the visible viewport</Text>
         <Text size="sm">
-          A product passes one of these as the <Code>size</Code> of a bottom sheet or the <Code>mah</Code> of
-          a notice. Each box below is held to its token and scrolls.
+          A product passes one of these as the <Code>size</Code> of a bottom sheet, or as the <Code>mah</Code> of
+          a notice or a short menu. Each box below is held to its token and scrolls.
         </Text>
         <Group gap="inline-gap" align="flex-start" grow preventGrowOverflow={false}>
           {SURFACE_HEIGHTS.map(({ name, value }) => (

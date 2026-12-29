@@ -964,6 +964,10 @@ axes: { density: { ...GDS_DEFAULT_DENSITY_AXIS, spaceRoles: { 'card-padding': { 
 ```
 
 A length is scaled by the density factor too, so `compact` and `spacious` change every role.
+
+There are no 6px or 8px steps. At the default density those sizes are roles: `text-gap` and
+`pill-padding` (6px, `-loose` 8px) and `list-item-padding-xtight` (6px) and `-tight` (8px).
+Where no role fits the meaning, use the 4px or 10px step.
 An unknown role, an unknown tier, or a value that is neither a step nor a length throws
 `GdsAxisError`.
 

@@ -78,6 +78,7 @@ export type { BrandColorRamp, BrandColorRamps, BrandFonts, ClassUsaColorRampName
 export { getGdsPwaViewportMetaContent } from './viewport';
 export { getGdsAppearanceScript } from './appearance';
 export type { GdsAppearanceScriptOptions } from './appearance';
+export { gdsScaleWithText } from './text-scale';
 export type { GdsPwaViewportOptions, GdsViewportZoomPolicy } from './viewport';
 export { getGdsWebAppManifest, gdsSafeAreaInset } from './pwa';
 export type { GdsWebAppManifest, GdsWebAppManifestOptions, GdsWebAppManifestIcon, GdsWebAppManifestDisplay } from './pwa';

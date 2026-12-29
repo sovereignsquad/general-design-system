@@ -234,6 +234,14 @@ export const EXTENSION_POINTS = {
     reason: 'Density-axis control height (issue 556). Emitted so a control can size to the governed hit-target scale; the 44px floor is enforced in resolveGdsDensityTokens.',
     reviewBy: '2027-08-01',
   },
+  '--gds-control-height-md-scaled': {
+    reason: 'Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.',
+    reviewBy: '2027-08-01',
+  },
+  '--gds-control-height-lg-scaled': {
+    reason: 'Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.',
+    reviewBy: '2027-08-01',
+  },
   '--gds-density': {
     reason: 'Density-axis mode keyword (issue 556). Exposed so CSS and consumers can branch on the active density without re-deriving it from spacing values.',
     reviewBy: '2027-08-01',

@@ -111,9 +111,10 @@ describe('accessibility mode', () => {
       </GdsProvider>,
     );
     const styles = () => Array.from(container.ownerDocument.querySelectorAll('style')).map((node) => node.textContent).join('');
-    expect(styles()).not.toContain('var(--gds-text-scale)');
+    expect(styles()).not.toContain('var(--gds-text-scale');
+    expect(styles()).toContain('max(var(--gds-layout-header-height, 60px), var(--gds-layout-header-min-height, 3.25rem))');
     fireEvent.click(toggle());
-    expect(styles()).toContain('calc(var(--gds-layout-header-height, 60px) * var(--gds-text-scale))');
+    expect(styles()).toContain('max(calc(var(--gds-layout-header-height, 60px) * var(--gds-text-scale, 1)), var(--gds-layout-header-min-height, 3.25rem))');
   });
 
   it('leaves root-relative shell sizes alone, since they already follow the text size', () => {
@@ -126,7 +127,9 @@ describe('accessibility mode', () => {
     fireEvent.click(toggle());
     const styles = Array.from(container.ownerDocument.querySelectorAll('style')).map((node) => node.textContent).join('');
     expect(styles).toContain('4rem');
-    expect(styles).not.toContain('calc(4rem * var(--gds-text-scale))');
-    expect(styles).not.toContain('calc(18rem * var(--gds-text-scale))');
+    expect(styles).not.toContain('calc(4rem * var(--gds-text-scale');
+    expect(styles).not.toContain('calc(18rem * var(--gds-text-scale');
+    // An explicit header height is not held to the floor.
+    expect(styles).not.toContain('--gds-layout-header-min-height');
   });
 });

@@ -381,6 +381,8 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-form-max-width',
     '--gds-layout-sheet-height',
     '--gds-layout-notice-max-height',
+    '--gds-layout-menu-max-height',
+    '--gds-layout-header-min-height',
     '--gds-layout-grid-columns',
     '--gds-layout-content-width',
   ] as const;
@@ -456,6 +458,8 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-form-max-width': '540px',
       '--gds-layout-sheet-height': GDS_DEFAULT_LAYOUT_AXIS.sheetHeight,
       '--gds-layout-notice-max-height': GDS_DEFAULT_LAYOUT_AXIS.noticeMaxHeight,
+      '--gds-layout-menu-max-height': GDS_DEFAULT_LAYOUT_AXIS.menuMaxHeight,
+      '--gds-layout-header-min-height': GDS_DEFAULT_LAYOUT_AXIS.headerMinHeight,
       '--gds-layout-grid-columns': '12',
       '--gds-layout-content-width': 'initial',
     });
@@ -486,6 +490,21 @@ describe('layout axis (issue 698)', () => {
     expect(tokens['--gds-layout-notice-max-height']).toBe('calc(var(--gds-viewport-height, 100vh) * 0.4)');
   });
 
+  it('bounds a menu by the visible viewport and floors the header', () => {
+    const tokens = resolveGdsLayoutTokens();
+    expect(tokens['--gds-layout-menu-max-height']).toBe('min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4))');
+    expect(tokens['--gds-layout-header-min-height']).toBe('3.25rem');
+  });
+
+  it('scales the md and lg control heights with the text, never below the floor', () => {
+    for (const mode of ['compact', 'comfortable', 'spacious'] as const) {
+      const tokens = resolveGdsAxisTokens({ density: { ...GDS_DEFAULT_DENSITY_AXIS, mode } });
+      for (const size of ['md', 'lg']) {
+        expect(tokens[`--gds-control-height-${size}-scaled`]).toBe(`max(44px, calc(var(--gds-control-height-${size}) * var(--gds-text-scale, 1)))`);
+      }
+    }
+  });
+
   it('emits the named avatar and icon sizes on every lane', () => {
     const tokens = resolveGdsAxisTokens(undefined);
     expect(tokens).toMatchObject({
@@ -497,6 +516,7 @@ describe('layout axis (issue 698)', () => {
       '--gds-icon-size-md': '1.125rem',
       '--gds-icon-size-lg': '1.35rem',
       '--gds-icon-size-action': '1.25rem',
+      '--gds-icon-size-xl': '1.5rem',
     });
   });
 

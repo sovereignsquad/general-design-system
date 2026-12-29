@@ -50,6 +50,7 @@ The button is never shorter than its own size or the medium (44px) control step.
 | `--gds-icon-size-md` | Used for `GdsIcon` `size="md"` (1.125rem) |
 | `--gds-icon-size-lg` | Used for `GdsIcon` `size="lg"` (1.35rem) |
 | `--gds-icon-size-action` | Used for `GdsIcon` `size="action"` and the `GdsSortableList` move buttons (1.25rem) |
+| `--gds-icon-size-xl` | Used for `GdsIcon` `size="xl"` (1.5rem) |
 
 Mantine `Avatar` has its own size scale; these tokens do not change it. An avatar that can be clicked needs a 44px target, so give a smaller one a larger button around it.
 
@@ -62,6 +63,33 @@ A sheet or notice takes a height token from the product:
 `GdsSheet` is full screen on a phone by default and then ignores `size`.
 
 `--gds-chat-mention-list-max-height`, set on or above a `GdsChatComposer`, caps its mention list. The list still shows whole rows, never more than fit the visible viewport. `mentionListMaxRows` caps the row count.
+
+## Sizes that grow with large text
+
+Control heights are pixel values and do not follow the accessibility text size. A minimum tap size
+that should grow with the text reads a scaled name:
+
+| Token | Purpose |
+|---|---|
+| `--gds-control-height-md-scaled` | Offered for tap sizes: `--gds-control-height-md` times `--gds-text-scale`, at least 44px |
+| `--gds-control-height-lg-scaled` | The same for `--gds-control-height-lg` |
+
+```tsx
+<Button mih="var(--gds-control-height-md-scaled)">{label}</Button>
+```
+
+Outside accessibility mode each equals the plain token. A subtree that sets a control height in its
+own stylesheet declares the scaled name beside it; theme variables already do.
+
+`gdsScaleWithText(value)` from `@sovereignsquad/gds-theme` scales any other pixel length, such as a
+column width, and returns `rem` and `em` lengths unchanged.
+
+A short scrolling list or menu takes `--gds-layout-menu-max-height`, the smaller of 15rem and 40% of
+the visible viewport:
+
+```tsx
+<Menu.Dropdown mah="var(--gds-layout-menu-max-height)" style={{ overflowY: 'auto' }}>
+```
 
 ## Wrapping a badge label
 
@@ -177,6 +205,9 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-form-max-width` | Used for width of the `AuthShell` form column |
 | `--gds-layout-sheet-height` | Offered for the `size` of a bottom sheet: 80% of the visible viewport, at most 37.5rem |
 | `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
+| `--gds-layout-menu-max-height` | Offered for the `mah` of a scrolling list or menu: the smaller of 15rem and 40% of the visible viewport |
+| `--gds-layout-header-min-height` | Lowest the default header of `DiscoveryShell` and `PublicShell` may be (3.25rem) |
+| `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe (3px) |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
 | `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |
 | `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |
