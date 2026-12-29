@@ -2528,6 +2528,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsActionIcon",
+    "title": "GdsActionIcon",
+    "href": "/patterns/feedback#entry-button-feedback",
+    "group": "Components",
+    "description": "Button Micro-feedback · Button Micro-feedback",
+    "keywords": []
+  },
+  {
     "id": "component:GdsActionMenu",
     "title": "GdsActionMenu",
     "href": "/patterns/operations#entry-action-bar",
@@ -2725,6 +2733,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/data#entry-bulk-action-bar",
     "group": "Components",
     "description": "Bulk Action Bar · Search & Data Views",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsButton",
+    "title": "GdsButton",
+    "href": "/patterns/feedback#entry-button-feedback",
+    "group": "Components",
+    "description": "Button Micro-feedback · Button Micro-feedback",
     "keywords": []
   },
   {

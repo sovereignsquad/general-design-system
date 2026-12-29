@@ -5,6 +5,8 @@ import { Button, VisuallyHidden } from '@mantine/core';
 import type { ButtonProps } from '@mantine/core';
 import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { IconCheck, IconLoader2, IconX } from '@tabler/icons-react';
+import { gdsToneProps } from './GdsTone.shared';
+import type { GdsTone } from './GdsTone.shared';
 import { getSemanticActionLabel, resolveSemanticActionConfig } from './vocabulary';
 import type { GdsButtonMotion, GdsVocabularyPack, SemanticActionId } from './vocabulary';
 
@@ -57,6 +59,12 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
    * confirmation (`ConfirmDialog`, or an action whose motion asks to confirm).
    */
   destructive?: boolean;
+  /**
+   * Meaning of the action, as on `GdsButton`; applies to the `filled`, `light`, `outline` and
+   * `subtle` variants and wins over `destructive`. Ignored when `color` or `brandVariant` is set.
+   * A success or error feedback treatment paints over it.
+   */
+  tone?: GdsTone;
   loading?: boolean;
   /**
    * Lets a long or translated label run to more lines. The button grows with it and is never
@@ -227,6 +235,7 @@ export function SemanticButton({
   vocabularyPacks = [],
   label: labelOverride,
   destructive = false,
+  tone,
   wrap = false,
   ...props
 }: SemanticButtonProps) {
@@ -351,7 +360,7 @@ export function SemanticButton({
   // never moves the layout around them.
   const reservesWidth = Boolean(onAction) || feedbackState !== undefined;
 
-  let color = props.color ?? (destructive && !brandVariant ? 'red' : undefined);
+  let color = props.color ?? (destructive && !tone && !brandVariant ? 'red' : undefined);
   const brandStyle = brandVariant ? brandButtonStyles[brandVariant] : undefined;
   const disabled = props.disabled || brandVariant === 'disabled';
   const showingFeedback = phase === 'success' || phase === 'error';
@@ -366,11 +375,12 @@ export function SemanticButton({
   const isStylesheetPaintedBrand = brandVariant === 'outline-accent' || brandVariant === 'gradient';
   const brandButtonAttr = isStylesheetPaintedBrand && showingFeedback ? undefined : brandVariant;
   const wrapAttr = wrap ? '' : undefined;
+  const toned = props.color || brandVariant || showingFeedback ? undefined : gdsToneProps('button', tone, props.variant);
 
   if (!mounted) {
     const { leftSection, style, ...prerenderProps } = buttonRest;
     return (
-      <Button {...prerenderProps} onClick={onAction ? undefined : onClick} loading={loading} color={color} data-gds-button-wrap={wrapAttr} data-gds-brand-button={brandButtonAttr} disabled={disabled} aria-busy={loading ? true : undefined} style={{ ...brandStyle, ...style }}>
+      <Button {...prerenderProps} onClick={onAction ? undefined : onClick} loading={loading} color={color} data-gds-button-wrap={wrapAttr} data-gds-brand-button={brandButtonAttr} {...toned?.attributes} disabled={disabled} aria-busy={loading ? true : undefined} style={{ ...toned?.style, ...brandStyle, ...style }}>
         {labelOverride ?? getSemanticActionLabel(action, undefined, vocabularyPacks)}
       </Button>
     );
@@ -410,10 +420,11 @@ export function SemanticButton({
         data-gds-button-wrap={wrapAttr}
         data-gds-brand-button={brandButtonAttr}
         data-gds-button-phase={phase === 'idle' ? undefined : phase}
+        {...toned?.attributes}
         disabled={disabled}
         aria-disabled={busy ? true : undefined}
         aria-busy={loading || busy ? true : undefined}
-        style={{ ...brandStyle, ...props.style }}
+        style={{ ...toned?.style, ...brandStyle, ...props.style }}
       >
         {reservesWidth ? (
           <span data-gds-button-label-stack="">

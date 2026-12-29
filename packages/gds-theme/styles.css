@@ -674,6 +674,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-badge-soft-info: light-dark(rgb(230, 233, 236), rgb(62, 69, 86));
   --gds-badge-soft-info-fg: light-dark(#000000, #ffffff);
   --gds-badge-validation-fg: light-dark(#ffffff, #000000);
+  --gds-badge-soft-primary: light-dark(rgb(230, 233, 236), rgb(62, 69, 86));
+  --gds-badge-soft-primary-fg: light-dark(#000000, #ffffff);
   --gds-badge-soft-neutral: light-dark(#ffffff, rgb(44, 51, 68));
   --gds-badge-soft-neutral-fg: light-dark(#000000, #ffffff);
   --gds-badge-solid-neutral: light-dark(#64748b, #cbd5e1);
@@ -3373,5 +3375,37 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
     min-height: 0;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* Count pill on a full-size anchor. It hangs off the top end corner and covers that corner only. */
+[data-gds-count-anchor] {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+/* A full-width anchor keeps its container's width. */
+[data-gds-count-anchor]:has(> [data-block]) {
+  display: flex;
+  width: 100%;
+}
+[data-gds-count-anchor-slot] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(100% - var(--gds-space-sm));
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+[data-gds-count-anchor-slot='dot'] {
+  inset-inline-start: calc(100% - var(--gds-space-xs));
+}
+
+/* Hover keeps a toned control's colours and draws a ring in its label colour. */
+@media (hover: hover) {
+  [data-gds-tone]:where(.mantine-Button-root, .mantine-ActionIcon-root):where(:not([data-disabled], :disabled)):hover {
+    box-shadow: inset 0 0 0 var(--gds-stroke-width-control) currentColor;
   }
 }

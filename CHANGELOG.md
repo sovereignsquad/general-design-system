@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Counts, tones and screen heights (#1265)
+
+- `GdsCountBadge anchorFit="full"`: the anchor (button, icon button, tab icon) keeps its size and role, and the pill sits at its normal size on the top end corner, with no image role or live region. State the count in the control's accessible name. The default, `scaled`, is unchanged.
+- `BottomTabBar` draws its counts the same way, so the pill sits on the tab's icon.
+- `GdsButton` and `GdsActionIcon`, with `tone` (`primary`, `success`, `warning`, `danger`, `neutral`) in the `filled`, `light`, `outline` and `subtle` variants. `SemanticButton` takes the same `tone`. `Button`, `ActionIcon` and `Badge` are unchanged.
+- `GdsBadge` takes `tone="primary"` and `emphasis="soft"`. `GdsBadgeTone` now includes `primary`.
+- `useGdsViewportHeight()` returns `short`, `regular` or `tall`, from `gdsHeightBreakpointByAlias` (`31.25em` and `50em`).
+
 ### Sizes for large text and small places
 
 - `--gds-control-height-md-scaled` and `-lg-scaled`: the control height times the accessibility text size, never below 44px. The plain control heights are unchanged.

@@ -746,6 +746,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsActionIcon",
+    "status": "registered",
+    "home": {
+      "id": "button-feedback",
+      "family": "feedback",
+      "section": "Button Micro-feedback"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsActionMenu",
     "status": "registered",
     "home": {
@@ -966,6 +976,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "id": "bulk-action-bar",
       "family": "data",
       "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsButton",
+    "status": "registered",
+    "home": {
+      "id": "button-feedback",
+      "family": "feedback",
+      "section": "Button Micro-feedback"
     },
     "alsoAppearsIn": []
   },

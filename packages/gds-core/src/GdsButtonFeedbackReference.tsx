@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button, Group, SegmentedControl, SimpleGrid, Stack, Switch, Text } from '@mantine/core';
 import { GdsBadge } from './GdsBadge';
+import { GdsIcon } from './icons';
+import { GdsActionIcon, GdsButton } from './GdsButton';
 import { GdsVocabulary } from './vocabulary';
 import type { SemanticActionDefinition } from './vocabulary';
 import {
@@ -149,6 +151,9 @@ const brandIntentDemos = [
   { variant: 'gradient' as const, label: 'gradient' },
 ];
 
+const TONES = ['primary', 'success', 'warning', 'danger', 'neutral'] as const;
+const TONE_VARIANTS = ['filled', 'light', 'outline', 'subtle'] as const;
+
 /**
  * Live proof for the two brand intents -- rest, hover/pressed (stylesheet-
  * driven; hover/press the rest button to see them), disabled, loading, and the same transient
@@ -211,6 +216,19 @@ export function GdsButtonFeedbackReference() {
             <Button key={variant} color="red" variant={variant} data-gds-button-variant-probe={`red-${variant}`}>{`red ${variant}`}</Button>
           ))}
         </Group>
+        <Text size="sm">
+          A tone says what an action means. Every tone keeps its colour under every preset.
+        </Text>
+        {TONES.map((tone) => (
+          <Group key={tone} gap="inline-gap-xtight" wrap="wrap" data-gds-button-tone-row={tone}>
+            {TONE_VARIANTS.map((variant) => (
+              <GdsButton key={variant} tone={tone} variant={variant} data-gds-button-variant-probe={tone === 'primary' ? undefined : `tone-${tone}-${variant}`}>{`${tone} ${variant}`}</GdsButton>
+            ))}
+            <GdsActionIcon tone={tone} variant="light" aria-label={tone}>
+              <GdsIcon icon="Success" size="xs" decorative />
+            </GdsActionIcon>
+          </Group>
+        ))}
       </Stack>
       <Stack gap="text-gap-tight">
         <Group gap="inline-gap-xtight" align="center">

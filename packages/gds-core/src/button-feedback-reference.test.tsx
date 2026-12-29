@@ -53,7 +53,8 @@ describe('GdsButtonFeedbackReference', () => {
   it('shows the variant hierarchy in emphasis order, with filled and light red (#977)', () => {
     renderReference();
     const probes = [...document.querySelectorAll('[data-gds-button-variant-probe]')].map((el) => el.getAttribute('data-gds-button-variant-probe'));
-    expect(probes).toEqual(['filled', 'light', 'outline', 'subtle', 'default', 'red-filled', 'red-light']);
+    const tones = ['success', 'warning', 'danger', 'neutral'].flatMap((tone) => ['filled', 'light', 'outline', 'subtle'].map((variant) => `tone-${tone}-${variant}`));
+    expect(probes).toEqual(['filled', 'light', 'outline', 'subtle', 'default', 'red-filled', 'red-light', ...tones]);
   });
 
   it('demos every action with its own pending or success motion through onAction (#995)', () => {
