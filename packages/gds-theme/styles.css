@@ -2532,6 +2532,8 @@ html[data-gds-accessibility-mode='on'] .mantine-Button-label {
   white-space: normal;
   overflow: visible;
   line-height: var(--gds-line-height-md, var(--mantine-line-height-md));
+  /* Mantine 9 trims a block label to cap height, leaving its lines taller than the box. */
+  text-box-trim: none;
 }
 /* The label gives way, not the icon beside it. */
 html[data-gds-accessibility-mode='on'] .mantine-Button-root [data-position],
@@ -3273,6 +3275,7 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
   /* In a flex box text is never narrower than its longest word; in a block that word breaks. */
   display: block;
   line-height: var(--gds-line-height-md, var(--mantine-line-height-md));
+  text-box-trim: none;
   text-align: center;
 }
 

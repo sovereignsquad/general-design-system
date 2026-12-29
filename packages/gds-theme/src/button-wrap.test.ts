@@ -23,5 +23,7 @@ describe('button labels in accessibility mode', () => {
   it('lays the label out as a block, so a long word can break', () => {
     expect(css).toMatch(/html\[data-gds-accessibility-mode='on'\] \.mantine-Button-label \{\s*display: block;\s*height: auto;\s*min-width: 0;/);
     expect(body).toContain('display: block');
+    expect(body).toContain('text-box-trim: none');
+    expect(css).toMatch(/html\[data-gds-accessibility-mode='on'\] \.mantine-Button-label \{[^}]*text-box-trim: none;/);
   });
 });
