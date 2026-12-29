@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Route tabs that share one row
+
+- `GdsTabNav` takes `overflow="fit"`: the tabs share the row and a long label breaks onto a second line inside its tab, so four short section names stay visible on a phone. `scroll` stays the default. (#1287)
+
 ### Buttons have no hidden overflow in Firefox
 
 - A `Button` no longer reports a `scrollWidth` wider than itself: the loading layer stays inside the border. At 200% text size the overflow was 2px in Firefox. (#1280)

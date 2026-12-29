@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "גרסאות",
   "Venue": "מָקוֹם מִפגָשׁ",
   "Venue pages": "דפי מקום",
+  "Venue pages on one row": "דפי מקום בשורה אחת",
   "Verification expiring soon": "תוקף האימות יפוג בקרוב",
   "Verification lapsed": "האימות פג",
   "Verified": "אומת",

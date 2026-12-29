@@ -24,8 +24,12 @@ export interface GdsTabNavProps {
    * `aria-current`, the `data-*` attributes and `children`.
    */
   linkComponent?: ElementType;
-  /** What happens to tabs that do not fit: scroll sideways (default) or wrap to more lines. */
-  overflow?: 'scroll' | 'wrap';
+  /**
+   * What happens to tabs that do not fit: `scroll` sideways (default), `wrap` whole tabs to more
+   * lines, or `fit`: the tabs share one row and a long label breaks onto a second line inside its
+   * tab. `fit` suits a few short names; a tab moves to another row only when a word would not fit.
+   */
+  overflow?: 'scroll' | 'wrap' | 'fit';
 }
 
 /**

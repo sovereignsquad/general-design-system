@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "变体",
   "Venue": "场地",
   "Venue pages": "场地页面",
+  "Venue pages on one row": "场地页面排成一排",
   "Verification expiring soon": "验证即将到期",
   "Verification lapsed": "验证失败",
   "Verified": "已验证",

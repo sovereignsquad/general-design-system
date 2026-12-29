@@ -2617,6 +2617,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Variants": "Változatok",
   "Venue": "Helyszín",
   "Venue pages": "Helyszín oldalak",
+  "Venue pages on one row": "A helyszín oldalai egy sorban",
   "Verification expiring soon": "Az ellenőrzés hamarosan lejár",
   "Verification lapsed": "Az ellenőrzés lejárt",
   "Verified": "Ellenőrizve",

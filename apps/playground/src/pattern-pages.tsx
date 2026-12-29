@@ -3018,6 +3018,7 @@ function TabNavDemo() {
     <SectionPanel title="Route Tabs" description="Each tab is a link. The current page is marked, and the Tab key moves between them.">
       <GdsStack gap="sm">
         <GdsTabNav ariaLabel="Venue pages" activeHref={hash} items={items} overflow="scroll" />
+        <GdsTabNav ariaLabel="Venue pages on one row" activeHref={hash} items={items} overflow="fit" />
         {items.map((item) => (
           <BodyText key={item.href} id={item.href.slice(1)}>{item.label}</BodyText>
         ))}
