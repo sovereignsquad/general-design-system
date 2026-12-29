@@ -534,7 +534,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Conversation Surface": "Beszélgetési felület",
   "Conversation with the design lead": "Beszélgetés a tervező vezetővel",
   "Conversations": "Beszélgetések",
-  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "A személyek közötti beszélgetések elkülönítik a saját üzeneteit a többiekétől, csoportosítják az egymást követő üzeneteket, és jelölik a napokat. Az üzeneteknek műveleteik és reakcióik vannak, a hosszú jelentések összecsukhatók, és az olvasási hely megmarad. Az üzenetíró mező Enterre küld, említéseket javasol és képeket csatol.",
+  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "A személyek közötti beszélgetések elkülönítik a saját üzeneteit a többiekétől, csoportosítják az egymást követő üzeneteket, és jelölik a napokat. Az üzeneteknek műveleteik és reakcióik vannak, amelyek érintőképernyőn elhúzással nyithatók meg, a hosszú jelentések összecsukhatók, és az olvasási hely megmarad. Az üzenetíró mező Enterre küld, említéseket javasol és képeket csatol.",
   "Cooking": "Főzés",
   "Cool cyan-blue vibrant lane.": "Hűvös ciánkék élénk sáv.",
   "Copied": "Másolva",

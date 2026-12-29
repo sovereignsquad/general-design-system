@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsSwipeActions } from './GdsSwipeActions.client';
@@ -62,12 +62,12 @@ describe('GdsSwipeActions', () => {
     const { swipe, archive, open, row } = setup();
     swipe(-80);
     expect(action()).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Weekly report' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Weekly report' }), { detail: 1 });
     expect(open).not.toHaveBeenCalled();
     swipe(80);
     expect(action()).toBeNull();
     expect(archive).not.toHaveBeenCalled();
-    expect(row.style.touchAction).toBe('pan-y');
+    expect(row.style.touchAction).toBe('pan-y pinch-zoom');
   });
 
   it('ignores a short swipe, a vertical movement and a mouse drag', () => {
@@ -78,6 +78,41 @@ describe('GdsSwipeActions', () => {
     expect(action()).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Weekly report' }));
     expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a keyboard click after a swipe', () => {
+    const { swipe, open } = setup();
+    swipe(-80);
+    fireEvent.click(screen.getByRole('button', { name: 'Weekly report' }));
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels the swipe when a second finger touches anywhere', () => {
+    const { row } = setup();
+    const first = { pointerId: 1, pointerType: 'touch', isPrimary: true };
+    fireEvent.pointerDown(row, { ...first, clientX: 200, clientY: 100 });
+    fireEvent.pointerMove(row, { ...first, clientX: 120, clientY: 100 });
+    fireEvent.pointerDown(document.body, { pointerId: 2, pointerType: 'touch', isPrimary: false });
+    fireEvent.pointerUp(row, { ...first, clientX: 120, clientY: 100 });
+    expect(action()).toBeNull();
+    expect(row.style.transform).toBe('');
+  });
+
+  it('leaves every touch to the browser while the page is pinch-zoomed', () => {
+    const viewport = Object.assign(new EventTarget(), { scale: 2 });
+    vi.stubGlobal('visualViewport', viewport);
+    const { swipe, row } = setup();
+    swipe(-80);
+    expect(action()).toBeNull();
+    expect(row.style.touchAction).toBe('');
+    act(() => {
+      viewport.scale = 1;
+      viewport.dispatchEvent(new Event('resize'));
+    });
+    expect(row.style.touchAction).toBe('pan-y pinch-zoom');
+    swipe(-80);
+    expect(action()).toBeTruthy();
+    vi.unstubAllGlobals();
   });
 
   it('mirrors the swipe under right-to-left', () => {

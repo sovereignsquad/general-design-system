@@ -534,7 +534,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Conversation Surface": "Superficie de conversación",
   "Conversation with the design lead": "Conversación con el líder de diseño.",
   "Conversations": "Conversaciones",
-  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "Las conversaciones entre personas separan tus mensajes de los demás, agrupan los mensajes consecutivos y marcan cada día. Los mensajes tienen acciones y reacciones, los informes largos se pliegan y se conserva el punto de lectura. El campo de redacción envía con Intro, sugiere menciones y adjunta imágenes.",
+  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "Las conversaciones entre personas separan tus mensajes de los demás, agrupan los mensajes consecutivos y marcan cada día. Los mensajes tienen acciones y reacciones, que en una pantalla táctil se abren deslizando el dedo, los informes largos se pliegan y se conserva el punto de lectura. El campo de redacción envía con Intro, sugiere menciones y adjunta imágenes.",
   "Cooking": "Cocina",
   "Cool cyan-blue vibrant lane.": "Carril vibrante azul cian fresco.",
   "Copied": "Copiado",

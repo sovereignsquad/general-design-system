@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## 7.14.0 - 2026-12-29 — Task board movement, first paint and named sizes
 
+### Swipe a message to open its actions
+
+- `GdsMessageThread` takes `swipeActions` (off by default): a touch swipe toward the start of the line opens that message's action menu and never runs an action. It is mirrored under right-to-left, and the row does not move under reduced motion. (#1262)
+- `GdsSwipeActions` and message swipes no longer block pinch zoom or panning of a zoomed page, a second finger cancels them, and they leave text fields, sliders and sideways scroll areas alone. A keyboard click after a swipe is no longer dropped. (#1262)
+
 ### Saved appearance on the first paint, and side safe areas
 
 - `getGdsAppearanceScript` returns an inline `<head>` script that applies the stored colour scheme, accessibility mode and text size, and lifts the zoom lock, before the application loads; its `forceColorScheme` option matches the provider's and ignores a stored scheme. (#1260)

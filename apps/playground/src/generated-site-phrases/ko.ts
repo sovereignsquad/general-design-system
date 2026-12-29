@@ -534,7 +534,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Conversation Surface": "대화 표면",
   "Conversation with the design lead": "디자인 리드와의 대화",
   "Conversations": "대화",
-  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "사람 간의 대화에서는 내 메시지와 다른 사람의 메시지를 구분하고, 연속된 메시지를 묶으며, 날짜를 표시합니다. 메시지에는 작업과 반응이 있고, 긴 보고서는 접을 수 있으며, 읽던 위치가 유지됩니다. 입력란은 Enter로 보내고, 멘션을 추천하며, 이미지를 첨부합니다.",
+  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "사람 간의 대화에서는 내 메시지와 다른 사람의 메시지를 구분하고, 연속된 메시지를 묶으며, 날짜를 표시합니다. 메시지에는 작업과 반응이 있고 터치 화면에서는 밀어서 열 수 있으며, 긴 보고서는 접을 수 있으며, 읽던 위치가 유지됩니다. 입력란은 Enter로 보내고, 멘션을 추천하며, 이미지를 첨부합니다.",
   "Cooking": "요리",
   "Cool cyan-blue vibrant lane.": "시원한 청록색의 활기찬 레인.",
   "Copied": "복사됨",

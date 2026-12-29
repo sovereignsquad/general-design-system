@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden } from '@mantine/core';
-import { GDS_ACCENT_NAMES, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden, type StackProps } from '@mantine/core';
+import { GDS_ACCENT_NAMES, useGdsReducedMotion, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { gdsResolvedAccentTokens } from './GdsBadge.shared';
+import { useGdsPinchZoomed, useGdsSwipeGesture } from './useGdsSwipeGesture.client';
 
 /** A reaction that can be put on a message. */
 export interface GdsThreadReactionOption {
@@ -90,6 +91,11 @@ export interface GdsMessageThreadProps {
    * which leaves the bubble the full width. Defaults to `beside`.
    */
   actionsPlacement?: 'beside' | 'below';
+  /**
+   * On a touch screen, a swipe toward the start of the line opens a message's action menu. It
+   * never runs an action. Messages without actions do not move. Off by default.
+   */
+  swipeActions?: boolean;
   /** Shows the current user's avatar in their message header. */
   showSelfAvatar?: boolean;
   /** `compact` draws system messages as one small line of muted text. Defaults to `bubble`. */
@@ -259,6 +265,24 @@ function CollapsibleContent({ children, more, less, onExpand }: { children: Reac
   );
 }
 
+/** One message row; with `swipe`, a swipe toward the start of the line presses its action button. */
+function MessageRow({ swipe, zoomed, still, ...props }: StackProps & ComponentPropsWithoutRef<'div'> & { swipe: boolean; zoomed: boolean; still: boolean }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { offset, touchAction, handlers } = useGdsSwipeGesture({
+    onSwipeStart: () => rowRef.current?.querySelector<HTMLElement>('[data-gds-action-menu]')?.click(),
+    zoomed,
+  });
+  return (
+    <Stack
+      ref={rowRef}
+      {...props}
+      {...(swipe ? handlers : undefined)}
+      data-gds-message-swipe={swipe ? '' : undefined}
+      style={swipe ? { touchAction, transform: offset && !still ? `translateX(${offset}px)` : undefined } : undefined}
+    />
+  );
+}
+
 /**
  * Conversation between people, as a `role="log"` region. The current user's messages align to
  * the end on `--gds-message-self-bg`; other people's align to the start on
@@ -273,8 +297,11 @@ export function GdsMessageThread({
   messages, selfId, ariaLabel, height, restoreKey, reactionOptions = [], onReactionToggle,
   hasOlder = false, loadingOlder = false, onLoadOlder,
   bubbleWidth = 'default', actionsPlacement = 'beside', showSelfAvatar = false, systemVariant = 'bubble',
+  swipeActions = false,
 }: GdsMessageThreadProps) {
   const { t, locale } = useGdsTranslation();
+  const { prefersReducedMotion } = useGdsReducedMotion();
+  const zoomed = useGdsPinchZoomed(swipeActions);
   const youLabel = t('gds.messageThread.you', 'You');
   const scrolls = height !== undefined;
   const { viewportRef, contentRef, atEnd, remember, toEnd, unpin } = useReadingPosition(scrolls, restoreKey);
@@ -355,8 +382,11 @@ export function GdsMessageThread({
     const avatar = message.avatar ?? <Avatar src={message.senderAvatarSrc} name={message.senderName} size="sm" />;
 
     rows.push(
-      <Stack
+      <MessageRow
         key={message.id}
+        swipe={swipeActions && actions.length > 0}
+        zoomed={zoomed}
+        still={prefersReducedMotion}
         gap="text-gap-tight"
         align={message.system ? 'center' : isSelf ? 'flex-end' : 'flex-start'}
         data-gds-message={message.system ? 'system' : isSelf ? 'self' : 'other'}
@@ -396,7 +426,7 @@ export function GdsMessageThread({
             {belowMenu}
           </Group>
         ) : null}
-      </Stack>,
+      </MessageRow>,
     );
   }
 

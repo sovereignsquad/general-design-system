@@ -534,7 +534,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Conversation Surface": "对话面",
   "Conversation with the design lead": "与设计负责人对话",
   "Conversations": "对话",
-  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "人与人之间的对话会区分你和他人的消息，将连续消息归组，并标出每一天。消息带有操作和回应，长报告可以折叠，阅读位置会保留。输入框按 Enter 发送，可建议提及对象并附加图片。",
+  "Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.": "人与人之间的对话会区分你和他人的消息，将连续消息归组，并标出每一天。消息带有操作和回应，在触摸屏上滑动即可打开，长报告可以折叠，阅读位置会保留。输入框按 Enter 发送，可建议提及对象并附加图片。",
   "Cooking": "烹饪",
   "Cool cyan-blue vibrant lane.": "凉爽的青蓝色充满活力的小巷。",
   "Copied": "已复制",

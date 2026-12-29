@@ -2,15 +2,11 @@
 
 import { Box, Button, Group } from '@mantine/core';
 import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
+import { useGdsPinchZoomed, useGdsSwipeGesture } from './useGdsSwipeGesture.client';
 
-/** Sideways finger travel in pixels at which releasing opens or closes the actions. */
-export const GDS_SWIPE_THRESHOLD = 48;
-/** Largest distance in pixels the row follows the finger. */
-const SWIPE_MAX = 96;
-/** Finger movement in pixels ignored before a gesture's direction is read. */
-const DIRECTION_SLOP = 8;
+export { GDS_SWIPE_THRESHOLD } from './useGdsSwipeGesture.client';
 
 /** Props for {@link GdsSwipeActions}. */
 export interface GdsSwipeActionsProps {
@@ -25,8 +21,9 @@ export interface GdsSwipeActionsProps {
 /**
  * A list row with a {@link GdsActionMenu} that is always visible, and on a touch screen a sideways
  * swipe that shows the same actions as buttons: toward the start of the line shows them, the other
- * way hides them. A swipe never runs an action by itself. The row only scrolls vertically, so a
- * sideways swipe does not scroll or start a pull to refresh. Escape hides the buttons.
+ * way hides them. A swipe never runs an action by itself. A sideways swipe does not scroll the page
+ * or start a pull to refresh; pinch zoom keeps working, a zoomed page is not swiped, and a second
+ * finger cancels the swipe. Escape hides the buttons.
  *
  * @example
  * ```tsx
@@ -39,59 +36,14 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
   const { t } = useGdsTranslation();
   const { prefersReducedMotion } = useGdsReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const gesture = useRef<{ id: number; x: number; y: number; sideways: boolean; inward: number } | null>(null);
-  const swiped = useRef(false);
   const [open, setOpen] = useState(false);
-  const [offset, setOffset] = useState(0);
-
-  const end = () => {
-    gesture.current = null;
-    setOffset(0);
-  };
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    swiped.current = false;
-    if (event.pointerType === 'mouse' || !event.isPrimary) return;
-    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, sideways: false, inward: 0 };
-  };
-
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const current = gesture.current;
-    if (!current || current.id !== event.pointerId) return;
-    const dx = event.clientX - current.x;
-    const dy = event.clientY - current.y;
-    if (!current.sideways) {
-      if (Math.abs(dx) < DIRECTION_SLOP && Math.abs(dy) < DIRECTION_SLOP) return;
-      if (Math.abs(dy) >= Math.abs(dx)) {
-        end();
-        return;
-      }
-      current.sideways = true;
-      swiped.current = true;
-    }
-    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-    // Positive when the finger moves toward the start of the line.
-    current.inward = rtl ? dx : -dx;
-    const travel = Math.max(0, Math.min(SWIPE_MAX, open ? -current.inward : current.inward));
-    const towardStart = open ? -1 : 1;
-    setOffset(travel * towardStart * (rtl ? 1 : -1));
-  };
-
-  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const current = gesture.current;
-    if (!current || current.id !== event.pointerId) return;
-    if (current.sideways && current.inward >= GDS_SWIPE_THRESHOLD) setOpen(true);
-    if (current.sideways && current.inward <= -GDS_SWIPE_THRESHOLD) setOpen(false);
-    end();
-  };
-
-  // The click that follows a swipe must not open a link or press a button in the row.
-  const onClickCapture = (event: MouseEvent) => {
-    if (!swiped.current) return;
-    swiped.current = false;
-    event.preventDefault();
-    event.stopPropagation();
-  };
+  const zoomed = useGdsPinchZoomed();
+  const { offset, touchAction, handlers } = useGdsSwipeGesture({
+    onSwipeStart: () => setOpen(true),
+    onSwipeEnd: () => setOpen(false),
+    reversed: open,
+    zoomed,
+  });
 
   const close = () => {
     setOpen(false);
@@ -110,13 +62,9 @@ export function GdsSwipeActions({ label, actions, children }: GdsSwipeActionsPro
         flex={1}
         miw="min(12rem, 60%)"
         data-gds-swipe-row=""
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={end}
-        onClickCapture={onClickCapture}
+        {...handlers}
         style={{
-          touchAction: 'pan-y',
+          touchAction,
           transform: offset && !prefersReducedMotion ? `translateX(${offset}px)` : undefined,
         }}
       >
