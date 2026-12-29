@@ -5,20 +5,17 @@ import {
   DndContext,
   KeyboardSensor,
   PointerSensor,
-  TouchSensor,
   useSensor,
   useSensors,
   type Announcements,
   type DragEndEvent,
-  type PointerSensorOptions,
-  type SensorProps,
-  type TouchSensorOptions,
+  type PointerSensorProps,
 } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ActionIcon, Box, Group, Menu, Paper, Text, VisuallyHidden, type PaperProps } from '@mantine/core';
-import { useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useGdsAccessibilityMode, useGdsReducedMotion, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { GdsIcons } from './icons';
 
@@ -102,36 +99,24 @@ export interface GdsSortableListProps {
   rowProps?: GdsSortableRowProps | ((item: GdsSortableItem, state: GdsSortableRowState) => GdsSortableRowProps);
 }
 
-/** Milliseconds a finger rests on the handle before the row is picked up; moving sooner scrolls the page. */
-const TOUCH_HOLD = 150;
-/** Pixels a resting finger may drift. */
-const TOUCH_DRIFT = 8;
-
-/** Mouse and pen: the row follows at once. */
-class HandlePointerSensor extends PointerSensor {
-  static activators = [{
-    eventName: 'onPointerDown' as const,
-    handler: ({ nativeEvent }: PointerEvent, _options: PointerSensorOptions) =>
-      nativeEvent.isPrimary && nativeEvent.button === 0 && nativeEvent.pointerType !== 'touch',
-  }];
-}
-
-/** Touch: a hold picks the row up, and a second finger puts it back so that a pinch can zoom. */
-class HandleTouchSensor extends TouchSensor {
-  constructor(props: SensorProps<TouchSensorOptions>) {
+/** In accessibility mode a second finger puts the row back, so that a pinch from the handle can zoom. */
+class HandleSensor extends PointerSensor {
+  constructor(props: PointerSensorProps) {
     super(props);
-    const target = props.event.target;
-    const onSecondFinger = (event: TouchEvent) => {
-      if (event.touches.length > 1) target?.dispatchEvent(new Event('touchcancel'));
-    };
+    const { pointerId, pointerType } = props.event as globalThis.PointerEvent;
+    if (pointerType !== 'touch' || document.documentElement.getAttribute('data-gds-accessibility-mode') !== 'on') return;
     const stop = () => {
-      document.removeEventListener('touchstart', onSecondFinger, true);
-      target?.removeEventListener('touchend', stop);
-      target?.removeEventListener('touchcancel', stop);
+      document.removeEventListener('pointerdown', onSecondFinger, true);
+      document.removeEventListener('pointerup', stop);
+      document.removeEventListener('pointercancel', stop);
     };
-    document.addEventListener('touchstart', onSecondFinger, true);
-    target?.addEventListener('touchend', stop);
-    target?.addEventListener('touchcancel', stop);
+    const onSecondFinger = (event: globalThis.PointerEvent) => {
+      // The sensor listens on the document.
+      if (event.pointerId !== pointerId) document.dispatchEvent(new Event('pointercancel'));
+    };
+    document.addEventListener('pointerdown', onSecondFinger, true);
+    document.addEventListener('pointerup', stop);
+    document.addEventListener('pointercancel', stop);
   }
 }
 
@@ -163,6 +148,7 @@ const CONTROL_SIZE = 'var(--gds-control-height-md)';
 
 function SortableRow({ item, index, total, disabled, reducedMotion, menu, failure, rowProps, onStep }: RowProps) {
   const { t } = useGdsTranslation();
+  const accessibilityMode = useGdsAccessibilityMode().enabled;
   const sortable = useSortable({ id: item.id, disabled });
   const named = (text: string) => text.replace('{item}', () => item.label);
   const upName = named(t('gds.sortable.moveUp', 'Move {item} up'));
@@ -199,7 +185,7 @@ function SortableRow({ item, index, total, disabled, reducedMotion, menu, failur
       color="gray"
       size={CONTROL_SIZE}
       ref={sortable.setActivatorNodeRef}
-      style={{ cursor: 'grab', touchAction: 'manipulation' }}
+      style={{ cursor: 'grab', touchAction: accessibilityMode ? 'pinch-zoom' : 'none' }}
       data-gds-pull-ignore=""
       data-gds-sortable-handle=""
       {...sortable.attributes}
@@ -274,8 +260,8 @@ function SortableRow({ item, index, total, disabled, reducedMotion, menu, failur
  * it, Space or Enter drops it and Escape cancels. Every move is announced, and dragging near the
  * edge of a scrolling container scrolls it.
  *
- * On a touch screen a short hold on the handle picks the row up. A finger that moves sooner scrolls
- * the page, and two fingers zoom it.
+ * In accessibility mode two fingers zoom the page also when the first one is on the handle; the row
+ * then goes back.
  *
  * @example
  * ```tsx
@@ -300,11 +286,9 @@ export function GdsSortableList({
   const [announcement, setAnnouncement] = useState('');
   const [pending, setPending] = useState<PendingMove[]>([]);
   const [failure, setFailure] = useState<{ id: string; text: string } | null>(null);
-  const dragging = useRef(false);
   const saving = useRef(false);
   const sensors = useSensors(
-    useSensor(HandlePointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(HandleTouchSensor, { activationConstraint: { delay: TOUCH_HOLD, tolerance: TOUCH_DRIFT } }),
+    useSensor(HandleSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   // Moves that are being saved are shown over the order the caller holds.
@@ -334,17 +318,6 @@ export function GdsSortableList({
       ?.querySelector<HTMLElement>(target.control)
       ?.focus();
   });
-
-  // A pen drag uses touch events in some browsers: the page must not scroll under it.
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return undefined;
-    const hold = (event: TouchEvent) => {
-      if (dragging.current && event.cancelable) event.preventDefault();
-    };
-    list.addEventListener('touchmove', hold, { passive: false });
-    return () => list.removeEventListener('touchmove', hold);
-  }, []);
 
   /** Reports a move. Returns whether it is being saved, so that nothing is announced yet. */
   const report = (move: GdsSortableMove): boolean => {
@@ -395,7 +368,6 @@ export function GdsSortableList({
 
   const onDragEnd = ({ active, over }: DragEndEvent) => {
     const move = over ? gdsSortableMove(ids, ids.indexOf(String(active.id)), ids.indexOf(String(over.id))) : null;
-    dragging.current = false;
     saving.current = move ? report(move) : false;
     onDrop?.(String(active.id), move);
   };
@@ -426,13 +398,11 @@ export function GdsSortableList({
         },
       }}
       onDragStart={({ active }) => {
-        dragging.current = true;
         setAnnouncement('');
         setFailure(null);
         onDragStart?.(String(active.id));
       }}
       onDragCancel={({ active }) => {
-        dragging.current = false;
         onDragCancel?.(String(active.id));
       }}
       onDragEnd={onDragEnd}

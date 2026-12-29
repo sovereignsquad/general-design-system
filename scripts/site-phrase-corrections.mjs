@@ -11,7 +11,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   zh: {
     "Not saved": "未保存",
     "The row goes back to its old place, and the row and a screen reader say so.": "该行回到原来的位置，行内文字和屏幕阅读器都会说明。",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "按住手柄并拖动，或点按手柄打开包含“上移”和“下移”的菜单。保存成功后，顺序才会真正改变。",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "拖动手柄可移动行，或点按手柄打开包含“上移”和“下移”的菜单。保存成功后，顺序才会真正改变。",
     "Let the next save fail": "让下一次保存失败",
     "Room list": "房间列表",
     "Main hall": "主厅",
@@ -144,7 +144,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   ko: {
     "Not saved": "저장되지 않음",
     "The row goes back to its old place, and the row and a screen reader say so.": "행이 원래 위치로 돌아가며, 행의 텍스트와 화면 낭독기가 이를 알립니다.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "핸들을 길게 눌러 끌거나, 탭하여 위로 이동과 아래로 이동이 있는 메뉴를 여세요. 저장된 뒤에만 순서가 확정됩니다.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "핸들을 끌어 행을 옮기거나, 핸들을 탭하여 위로 이동과 아래로 이동이 있는 메뉴를 여세요. 저장된 뒤에만 순서가 확정됩니다.",
     "Let the next save fail": "다음 저장을 실패하게 하기",
     "Room list": "방 목록",
     "Main hall": "메인 홀",
@@ -270,7 +270,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   ar: {
     "Not saved": "لم يُحفظ",
     "The row goes back to its old place, and the row and a screen reader say so.": "يعود الصف إلى مكانه السابق، ويوضح ذلك نص في الصف وقارئ الشاشة.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "اضغط مطولاً على المقبض واسحب، أو انقر عليه لفتح قائمة فيها النقل إلى أعلى والنقل إلى أسفل. لا يتغير الترتيب نهائياً إلا بعد حفظه.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "اسحب الصف من مقبضه، أو انقر على المقبض لفتح قائمة فيها النقل إلى أعلى والنقل إلى أسفل. لا يتغير الترتيب نهائياً إلا بعد حفظه.",
     "Let the next save fail": "اجعل الحفظ التالي يفشل",
     "Room list": "قائمة الغرف",
     "Main hall": "القاعة الرئيسية",
@@ -338,7 +338,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   de: {
     "Not saved": "Nicht gespeichert",
     "The row goes back to its old place, and the row and a screen reader say so.": "Die Zeile kehrt an ihren alten Platz zurück; ein Text in der Zeile und der Screenreader weisen darauf hin.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Halten Sie den Griff und ziehen Sie, oder tippen Sie ihn für ein Menü mit den Optionen zum Verschieben nach oben und unten an. Die Reihenfolge ändert sich erst nach dem Speichern dauerhaft.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Ziehen Sie eine Zeile am Griff, oder tippen Sie den Griff für ein Menü mit den Optionen zum Verschieben nach oben und unten an. Die Reihenfolge ändert sich erst nach dem Speichern dauerhaft.",
     "Let the next save fail": "Nächstes Speichern fehlschlagen lassen",
     "Room list": "Raumliste",
     "Main hall": "Hauptsaal",
@@ -411,7 +411,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   es: {
     "Not saved": "No guardado",
     "The row goes back to its old place, and the row and a screen reader say so.": "La fila vuelve a su lugar anterior, y lo indican un texto en la fila y el lector de pantalla.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Mantén pulsado el tirador y arrastra, o tócalo para abrir un menú con las opciones de subir y bajar. El orden solo cambia de forma definitiva después de guardarse.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Arrastra una fila por su tirador, o toca el tirador para abrir un menú con las opciones de subir y bajar. El orden solo cambia de forma definitiva después de guardarse.",
     "Let the next save fail": "Hacer que falle el próximo guardado",
     "Room list": "Lista de salas",
     "Main hall": "Sala principal",
@@ -475,7 +475,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   fr: {
     "Not saved": "Non enregistré",
     "The row goes back to its old place, and the row and a screen reader say so.": "La ligne revient à son ancienne place ; un texte dans la ligne et le lecteur d’écran le signalent.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Maintenez la poignée et faites glisser, ou touchez-la pour ouvrir un menu permettant de monter ou de descendre l’élément. L’ordre ne change définitivement qu’après l’enregistrement.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Faites glisser une ligne par sa poignée, ou touchez la poignée pour ouvrir un menu permettant de monter ou de descendre l’élément. L’ordre ne change définitivement qu’après l’enregistrement.",
     "Let the next save fail": "Faire échouer le prochain enregistrement",
     "Room list": "Liste des salles",
     "Main hall": "Grande salle",
@@ -540,7 +540,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   he: {
     "Not saved": "לא נשמר",
     "The row goes back to its old place, and the row and a screen reader say so.": "השורה חוזרת למקומה הקודם, וטקסט בשורה וקורא המסך מודיעים על כך.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "החזיקו את הידית וגררו, או הקישו עליה לתפריט עם הזזה למעלה והזזה למטה. הסדר משתנה לצמיתות רק אחרי שנשמר.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "גררו שורה בידית שלה, או הקישו על הידית לתפריט עם הזזה למעלה והזזה למטה. הסדר משתנה לצמיתות רק אחרי שנשמר.",
     "Let the next save fail": "לגרום לשמירה הבאה להיכשל",
     "Room list": "רשימת חדרים",
     "Main hall": "האולם הראשי",
@@ -605,7 +605,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   hu: {
     "Not saved": "Nincs mentve",
     "The row goes back to its old place, and the row and a screen reader say so.": "A sor visszakerül a régi helyére, és ezt a sorban lévő szöveg és a képernyőolvasó is jelzi.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Tartsa lenyomva a fogantyút és húzza, vagy koppintson rá a feljebb és lejjebb mozgatás menüjéhez. A sorrend csak a mentés után változik meg véglegesen.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Húzza a sort a fogantyújánál, vagy koppintson a fogantyúra a feljebb és lejjebb mozgatás menüjéhez. A sorrend csak a mentés után változik meg véglegesen.",
     "Let the next save fail": "A következő mentés sikertelen legyen",
     "Room list": "Termek listája",
     "Main hall": "Nagyterem",
@@ -680,7 +680,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   it: {
     "Not saved": "Non salvato",
     "The row goes back to its old place, and the row and a screen reader say so.": "La riga torna al suo posto precedente; lo segnalano un testo nella riga e lo screen reader.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Tieni premuta la maniglia e trascina, oppure toccala per aprire un menu con le opzioni per spostare su e giù. L’ordine cambia definitivamente solo dopo il salvataggio.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Trascina una riga dalla maniglia, oppure tocca la maniglia per aprire un menu con le opzioni per spostare su e giù. L’ordine cambia definitivamente solo dopo il salvataggio.",
     "Let the next save fail": "Fai fallire il prossimo salvataggio",
     "Room list": "Elenco delle sale",
     "Main hall": "Sala principale",
@@ -744,7 +744,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   ja: {
     "Not saved": "保存されていない状態",
     "The row goes back to its old place, and the row and a screen reader say so.": "行は元の位置に戻り、行内のテキストとスクリーンリーダーがそのことを知らせます。",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "ハンドルを長押ししてドラッグするか、タップして上へ移動と下へ移動のメニューを開きます。順序は保存されて初めて確定します。",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "行をハンドルでドラッグするか、ハンドルをタップして上へ移動と下へ移動のメニューを開きます。順序は保存されて初めて確定します。",
     "Let the next save fail": "次の保存を失敗させる",
     "Room list": "部屋のリスト",
     "Main hall": "メインホール",
@@ -805,7 +805,7 @@ export const SITE_PHRASE_CORRECTIONS = {
   ru: {
     "Not saved": "Не сохранено",
     "The row goes back to its old place, and the row and a screen reader say so.": "Строка возвращается на прежнее место; об этом сообщают текст в строке и программа чтения с экрана.",
-    "Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.": "Удерживайте маркер и перетаскивайте или нажмите на него, чтобы открыть меню с перемещением вверх и вниз. Порядок меняется окончательно только после сохранения.",
+    "Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.": "Перетащите строку за маркер или нажмите на маркер, чтобы открыть меню с перемещением вверх и вниз. Порядок меняется окончательно только после сохранения.",
     "Let the next save fail": "Сделать следующее сохранение неудачным",
     "Room list": "Список залов",
     "Main hall": "Главный зал",

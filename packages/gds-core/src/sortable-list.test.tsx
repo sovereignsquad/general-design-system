@@ -304,45 +304,40 @@ describe('GdsSortableList saving', () => {
 });
 
 describe('GdsSortableList on touch', () => {
-  const touch = (x: number, y: number) => ({ clientX: x, clientY: y });
-  const wait = (ms: number) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const finger = (pointerId: number, clientX: number, clientY: number) => ({ pointerId, pointerType: 'touch', isPrimary: pointerId === 1, button: 0, clientX, clientY });
 
-  it('leaves the first movement to the page, and picks the row up after a hold', async () => {
+  async function touchDrag() {
     layoutRows();
-    const onDragStart = vi.fn();
-    setup({ onDragStart });
+    const events: string[] = [];
+    renderWithGds(
+      <GdsSortableList label="Playlist" items={tracks} onMove={() => {}} onDragStart={() => events.push('start')} onDragCancel={() => events.push('cancel')} />,
+    );
     const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
-    expect(handle.style.touchAction).toBe('manipulation');
+    fireEvent.pointerDown(handle, finger(1, 5, 5));
+    fireEvent.pointerMove(document, finger(1, 5, 15));
+    await tick();
+    expect(events).toEqual(['start']);
+    fireEvent.pointerDown(document.body, finger(2, 90, 90));
+    await tick();
+    return { events, handle };
+  }
 
-    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
-    expect(fireEvent.touchMove(handle, { touches: [touch(5, 40)] })).toBe(true);
-    await wait(200);
-    expect(onDragStart).not.toHaveBeenCalled();
-    fireEvent.touchEnd(handle, { touches: [] });
-
-    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
-    await wait(200);
-    expect(onDragStart).toHaveBeenCalledWith('a');
-    expect(fireEvent.touchMove(handle, { touches: [touch(5, 40)] })).toBe(false);
-    fireEvent.touchEnd(handle, { touches: [] });
+  it('picks a row up at once and keeps the finger for the drag', async () => {
+    const { events, handle } = await touchDrag();
+    expect(handle.style.touchAction).toBe('none');
+    expect(events).toEqual(['start']);
+    fireEvent.pointerUp(document, finger(1, 5, 15));
     await tick();
   });
 
-  it('puts the row back when a second finger lands', async () => {
-    layoutRows();
-    const events: string[] = [];
-    setup({ onDragStart: () => events.push('start'), onDragCancel: () => events.push('cancel') });
-    const handle = screen.getByRole('button', { name: 'Reorder Alpha' });
-    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
-    fireEvent.touchStart(document.body, { touches: [touch(5, 5), touch(90, 90)] });
-    await wait(200);
-    expect(events).toEqual([]);
-
-    fireEvent.touchStart(handle, { touches: [touch(5, 5)] });
-    await wait(200);
-    fireEvent.touchStart(document.body, { touches: [touch(5, 5), touch(90, 90)] });
-    await tick();
-    expect(events).toEqual(['start', 'cancel']);
-    expect(fireEvent.touchMove(handle, { touches: [touch(5, 60), touch(90, 90)] })).toBe(true);
+  it('leaves a pinch to the page in accessibility mode and puts the row back', async () => {
+    window.localStorage.setItem('gds-accessibility-mode', 'on');
+    try {
+      const { events, handle } = await touchDrag();
+      expect(handle.style.touchAction).toBe('pinch-zoom');
+      expect(events).toEqual(['start', 'cancel']);
+    } finally {
+      window.localStorage.removeItem('gds-accessibility-mode');
+    }
   });
 });

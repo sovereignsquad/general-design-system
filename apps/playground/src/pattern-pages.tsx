@@ -2974,7 +2974,7 @@ function SortableListDemo() {
           }}
         />
         <MetadataText>Latest change: {lastMove || '—'}</MetadataText>
-        <BodyText>Hold the handle and drag, or tap it for a menu with Move up and Move down. The order changes for good only after it is saved.</BodyText>
+        <BodyText>Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.</BodyText>
         <GdsSortableList
           label="Room list"
           items={rooms}
