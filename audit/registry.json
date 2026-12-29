@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "80416a58430f0892973b1afc5d7591cfe3bda74f",
+  "commit": "3dabcc81b1b7d3290422aa1ec0997b09b6207ccd",
   "counts": {
     "token-published": 580,
     "token-declared": 512,
@@ -13473,7 +13473,7 @@
       "name": "--gds-message-self-bg",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.test.tsx",
-        "line": 23
+        "line": 24
       }
     },
     {
@@ -13482,7 +13482,7 @@
       "name": "--gds-accent-",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.test.tsx",
-        "line": 82
+        "line": 83
       }
     },
     {
@@ -13491,7 +13491,7 @@
       "name": "--gds-accent-forest-base",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.test.tsx",
-        "line": 195
+        "line": 196
       }
     },
     {
@@ -13500,7 +13500,7 @@
       "name": "--gds-message-self-bg",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.tsx",
-        "line": 288
+        "line": 289
       }
     },
     {
@@ -13509,7 +13509,7 @@
       "name": "--gds-message-other-bg",
       "source": {
         "file": "packages/gds-core/src/GdsMessageThread.tsx",
-        "line": 289
+        "line": 290
       }
     },
     {

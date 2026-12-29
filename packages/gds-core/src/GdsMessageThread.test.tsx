@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
 import { GdsMessageThread, type GdsThreadMessage } from './GdsMessageThread';
+import { GdsActionMenu } from './GdsActionMenu.client';
 
 const messages: GdsThreadMessage[] = [
   { id: '1', senderId: 'ada', senderName: 'Ada', content: 'Morning', createdAt: '2026-01-01T09:00:00' },
@@ -264,6 +265,20 @@ describe('GdsMessageThread swipe actions', () => {
     expect(await screen.findByRole('menu', { hidden: true })).toBeTruthy();
     expect(trigger().getAttribute('aria-expanded')).toBe('true');
     expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it.each(['beside', 'below'] as const)('opens the message menu, not one in the content, with actions %s', (actionsPlacement) => {
+    const inner = <GdsActionMenu label="Card menu" actions={[{ id: 'open', label: 'Open', onSelect }]} />;
+    const { container } = renderWithGds(
+      <GdsMessageThread ariaLabel="Chat" selfId="me" messages={[{ ...withActions[0]!, content: inner }]} actionsPlacement={actionsPlacement} swipeActions />,
+    );
+    const row = container.querySelector<HTMLElement>('[data-gds-message]')!;
+    const base = { pointerId: 1, pointerType: 'touch', isPrimary: true, clientY: 100 };
+    fireEvent.pointerDown(row, { ...base, clientX: 200 });
+    fireEvent.pointerMove(row, { ...base, clientX: 120 });
+    fireEvent.pointerUp(row, { ...base, clientX: 120 });
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Card menu', hidden: true }).getAttribute('aria-expanded')).toBe('false');
   });
 
   it('ignores a swipe toward the end, a short or vertical one, and one on a sideways scroll area', () => {

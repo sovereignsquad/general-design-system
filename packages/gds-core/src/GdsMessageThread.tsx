@@ -269,7 +269,8 @@ function CollapsibleContent({ children, more, less, onExpand }: { children: Reac
 function MessageRow({ swipe, zoomed, still, ...props }: StackProps & ComponentPropsWithoutRef<'div'> & { swipe: boolean; zoomed: boolean; still: boolean }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const { offset, touchAction, handlers } = useGdsSwipeGesture({
-    onSwipeStart: () => rowRef.current?.querySelector<HTMLElement>('[data-gds-action-menu]')?.click(),
+    // The row's own trigger is two levels down; a menu inside the message's content is deeper.
+    onSwipeStart: () => rowRef.current?.querySelector<HTMLElement>(':scope > div > [data-gds-action-menu]')?.click(),
     zoomed,
   });
   return (
