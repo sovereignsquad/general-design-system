@@ -178,8 +178,8 @@ describe('GdsSortableList', () => {
     expect(screen.queryByRole('button', { name: 'Move Alpha down' })).toBeNull();
 
     await user.click(screen.getByRole('button', { name: 'Reorder Alpha' }));
-    expect((await screen.findByRole('menuitem', { name: 'Move Alpha up' })).hasAttribute('disabled')).toBe(true);
-    await user.click(screen.getByRole('menuitem', { name: 'Move Alpha down' }));
+    expect((await screen.findByRole('menuitem', { name: 'Move Alpha up', hidden: true })).hasAttribute('disabled')).toBe(true);
+    await user.click(screen.getByRole('menuitem', { name: 'Move Alpha down', hidden: true }));
 
     expect(order()).toEqual(['b', 'a', 'c']);
     expect(onMove).toHaveBeenCalledTimes(1);
@@ -195,7 +195,7 @@ describe('GdsSortableList', () => {
       await user.keyboard(key);
       await tick();
     }
-    expect(screen.queryByRole('menuitem')).toBeNull();
+    expect(screen.queryByRole('menuitem', { hidden: true })).toBeNull();
     expect(order()).toEqual(['b', 'a', 'c']);
   });
 

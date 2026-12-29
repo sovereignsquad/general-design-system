@@ -262,7 +262,7 @@ import {
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
-import { VibeThemePicker, GdsBrandScope, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
+import { VibeThemePicker, GdsBrandScope, getGdsThemeColors, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
@@ -1203,10 +1203,10 @@ const DEMO_CONTEXTS = [
 ];
 
 const DEMO_BRAND_COLOURS = [
-  { name: 'White brand colour', color: '#ffffff' },
-  { name: 'Black brand colour', color: '#000000' },
-  { name: 'Yellow brand colour', color: '#ffd400' },
-  { name: 'Blue brand colour', color: '#1455d9' },
+  { name: 'White brand colour', color: getGdsThemeColors('high-contrast').light.surface },
+  { name: 'Black brand colour', color: getGdsThemeColors('high-contrast').dark.page },
+  { name: 'Gold brand colour', color: getGdsThemeColors('gilded').dark.brand },
+  { name: 'Blue brand colour', color: getGdsThemeColors('cobalt').light.brand },
 ];
 
 function MeterColourDemo() {
