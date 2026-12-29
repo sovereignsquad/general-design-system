@@ -37,6 +37,15 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'columnSizing', since: '7.13.0', surface: 'KanbanBoard equal column sizing' },
   { marker: 'canMoveItem', since: '7.13.0', surface: 'KanbanBoard per-card drop rules' },
   { marker: 'GdsSidePanelLayout', since: '7.13.0', surface: 'side panel docked beside the content' },
+  // 7.14.0 — first paint, task board movement, named sizes and value checks
+  { marker: 'getGdsAppearanceScript', since: '7.14.0', surface: 'stored appearance applied before the first paint' },
+  { marker: 'safeArea', since: '7.14.0', surface: 'left and right safe-area insets' },
+  { marker: 'reorderable', since: '7.14.0', surface: 'KanbanBoard reorder actions' },
+  { marker: 'stickyColumnHeaders', since: '7.14.0', surface: 'KanbanBoard sticky column headers' },
+  { marker: 'lineClamp', since: '7.14.0', surface: 'text role line clamping' },
+  { marker: 'mentionListMaxRows', since: '7.14.0', surface: 'chat composer mention list cap' },
+  { marker: 'numericDesignValues', since: '7.14.0', surface: 'ESLint check for hand-written numbers' },
+  { marker: 'rawCssValues', since: '7.14.0', surface: 'compliance check for hand-written CSS values' },
 ];
 
 const contentsByFile = Object.fromEntries(

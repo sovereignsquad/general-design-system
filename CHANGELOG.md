@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.14.0 - 2026-12-29 — Task board movement, first paint and named sizes
 
 ### Saved appearance on the first paint, and side safe areas
 
