@@ -119,6 +119,9 @@ export { createBrandTheme, deriveBrandSemanticTokens, brandContrastRatio, GdsBra
 export type { CreateRoleBrandThemeOptions, RoleBrandThemeResult, GdsBrandContrastFinding, GdsBrandRoles, GdsBrandRoleValue } from './brand-tokens';
 export type { BrandColorRamp, BrandColorRamps, BrandFonts, ClassUsaColorRampName, ClassUsaColorRamps, CreateBrandThemeOptions, GdsBrandGeometryOptions, GdsBrandCssVariableOptions, CreateClassUsaBrandThemeOptions, GoldAthleteColorRampName, GoldAthleteColorRamps, CreateGoldAthleteBrandThemeOptions, BrandSemanticRole, BrandThemeResult } from './brand-tokens';
 
+// ── Text scale ──
+export { gdsScaleWithText } from './text-scale';
+
 // ── PWA viewport ──
 export { getGdsPwaViewportMetaContent } from './viewport';
 export { getGdsAppearanceScript } from './appearance';

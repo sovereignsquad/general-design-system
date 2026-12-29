@@ -4,6 +4,14 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Sizes for large text and small places
+
+- `--gds-control-height-md-scaled` and `-lg-scaled`: the control height times the accessibility text size, never below 44px. The plain control heights are unchanged.
+- `gdsScaleWithText(value)` does the same for any other pixel length.
+- `GdsIcon` gains `size="xl"` (`--gds-icon-size-xl`, 1.5rem).
+- `--gds-layout-menu-max-height`: the smaller of 15rem and 40% of the visible viewport, for a scrolling list or menu.
+- The default header of `DiscoveryShell` and `PublicShell` is never below `--gds-layout-header-min-height` (3.25rem). A theme whose header height is under 52px grows by up to 8px. An explicit `headerHeight` is used as is.
+
 ### Swipe a message to open its actions
 
 - `GdsMessageThread` takes `swipeActions` (off by default): a touch swipe toward the start of the line opens that message's action menu and never runs an action. It is mirrored under right-to-left, and the row does not move under reduced motion. (#1262)

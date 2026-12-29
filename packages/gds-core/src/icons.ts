@@ -491,7 +491,7 @@ export function getGdsIconMetadata(name: GdsIconName | string): GdsIconMetadata 
 }
 
 /** Named {@link GdsIcon} sizes, from `--gds-icon-size-*`. `action` is the 20px size for action buttons. */
-export type GdsIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'action';
+export type GdsIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'action' | 'xl';
 
 /** Props for {@link GdsIcon}. */
 export interface GdsIconProps {
@@ -537,6 +537,7 @@ const iconSizes: Record<GdsIconSize, string> = {
   md: '1.125rem',
   lg: '1.35rem',
   action: '1.25rem',
+  xl: '1.5rem',
 };
 
 /**

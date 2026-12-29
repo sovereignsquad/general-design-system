@@ -1,7 +1,7 @@
 {
-  "declared": 687,
-  "referenced": 437,
-  "extensionPoints": 124,
+  "declared": 692,
+  "referenced": 440,
+  "extensionPoints": 126,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -620,6 +620,20 @@
       "classification": "extension-point",
       "reason": "Pressed-state brand colour. GDS's own buttons delegate pressed styling to Mantine's variant handling, so no GDS rule reads it; it exists for consumer-built controls that need the lane's pressed value.",
       "reviewBy": "2027-02-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-control-height-lg-scaled",
+      "classification": "extension-point",
+      "reason": "Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.",
+      "reviewBy": "2027-08-01",
+      "declaredIn": "getGdsVibeThemeCssVariables"
+    },
+    {
+      "token": "--gds-control-height-md-scaled",
+      "classification": "extension-point",
+      "reason": "Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.",
+      "reviewBy": "2027-08-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },
     {

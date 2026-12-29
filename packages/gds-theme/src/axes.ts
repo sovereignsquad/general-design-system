@@ -167,6 +167,10 @@ export interface GdsLayoutAxis {
   sheetHeight?: string;
   /** Tallest a notice fixed over content may grow before it scrolls. */
   noticeMaxHeight?: string;
+  /** Tallest a short scrolling list or menu may grow before it scrolls. */
+  menuMaxHeight?: string;
+  /** Lowest a shell's default header may be. An explicit `headerHeight` is not held to it. */
+  headerMinHeight?: string;
   /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
   structure?: Partial<GdsLayoutStructure>;
 }
@@ -697,6 +701,8 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   formMaxWidth: '540px',
   sheetHeight: 'min(calc(var(--gds-viewport-height, 100vh) * 0.8), 37.5rem)',
   noticeMaxHeight: 'calc(var(--gds-viewport-height, 100vh) * 0.4)',
+  menuMaxHeight: 'min(15rem, calc(var(--gds-viewport-height, 100vh) * 0.4))',
+  headerMinHeight: '3.25rem',
   structure: {
     navigation: 'sidebar',
     sidebarStyle: 'full',
@@ -992,6 +998,9 @@ function scaleLength(value: string, factor: number): string {
  *
  * The a11y floor is enforced on the resolved height; a control below it must be listed in
  * {@link GDS_CONTROL_HEIGHT_EXCEPTIONS} or it is a build error.
+ *
+ * `--gds-control-height-{md,lg}-scaled` are those heights times `--gds-text-scale`, never below
+ * the floor. They are declared beside the heights so both resolve on the same element.
  */
 export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSITY_AXIS, themeId = 'theme'): Record<string, string> {
   const merged: GdsDensityAxis = {
@@ -1053,6 +1062,9 @@ export function resolveGdsDensityTokens(axis: GdsDensityAxis = GDS_DEFAULT_DENSI
     tokens[`--gds-control-icon-size-${size}`] = String(merged.controlIconSizes![size]);
     tokens[`--gds-control-gap-${size}`] = scaleLength(merged.controlGaps![size]!, factor);
     tokens[`--gds-control-scale-${size}`] = String(merged.controlScale![size]);
+  }
+  for (const size of ['md', 'lg'] as const) {
+    tokens[`--gds-control-height-${size}-scaled`] = `max(${GDS_MIN_TARGET_PX}px, calc(var(--gds-control-height-${size}) * var(--gds-text-scale, 1)))`;
   }
   return tokens;
 }
@@ -1156,6 +1168,7 @@ export function resolveGdsSizeTokens(): Record<string, string> {
     '--gds-icon-size-md': '1.125rem',
     '--gds-icon-size-lg': '1.35rem',
     '--gds-icon-size-action': '1.25rem',
+    '--gds-icon-size-xl': '1.5rem',
   };
 }
 
@@ -1196,6 +1209,8 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-form-max-width': merged.formMaxWidth,
     '--gds-layout-sheet-height': merged.sheetHeight,
     '--gds-layout-notice-max-height': merged.noticeMaxHeight,
+    '--gds-layout-menu-max-height': merged.menuMaxHeight,
+    '--gds-layout-header-min-height': merged.headerMinHeight,
     '--gds-layout-grid-columns': String(structure.gridColumns),
     // `initial` leaves the property guaranteed-invalid, so each shell's own fallback width applies.
     '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[structure.contentWidth],

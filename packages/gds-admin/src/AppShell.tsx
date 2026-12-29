@@ -92,7 +92,7 @@ export function AppShell({
   return (
     <DiscoveryShell
       skipLink={skipLink}
-      headerHeight={headerContext ? 'var(--gds-layout-header-height-tall, 72px)' : undefined}
+      headerStyle={headerContext ? 'tall' : undefined}
       header={(
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">
           <Group wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
