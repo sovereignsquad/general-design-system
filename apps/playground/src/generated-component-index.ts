@@ -1285,6 +1285,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Context provider with no output of its own: wraps every catalog example, so page shells inside an example use h2 and leave document.title alone; covered by GdsExampleScope.test.tsx."
   },
   {
+    "name": "GdsFileButton",
+    "status": "registered",
+    "home": {
+      "id": "upload-surfaces",
+      "family": "access",
+      "section": "Auth, Share, & Access"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsFormattedCurrency",
     "status": "exempt",
     "reason": "i18n formatter surface (GdsI18nRuntime) — value formatter, not a catalog pattern."

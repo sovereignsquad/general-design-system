@@ -378,6 +378,14 @@ describe('KanbanBoard equal column sizing', () => {
     expect(column(container, 'todo').style.flex).toBe('0 0 auto');
   });
 
+  it('takes the compact column width from the theme', () => {
+    const { container, unmount } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" columnWidth="compact" />);
+    expect(column(container, 'todo').style.minWidth).toBe('var(--gds-layout-board-column-width-compact, 14rem)');
+    unmount();
+    const equal = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" columnSizing="equal" columnWidth="compact" />);
+    expect(track(equal.container)!.style.gridTemplateColumns).toContain('minmax(var(--gds-layout-board-column-width-compact, 14rem), 1fr)');
+  });
+
   it('gives every expanded column an equal track and a collapsed one a content-width track', () => {
     const { container } = renderWithGds(
       <KanbanBoard

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_THEME } from '@mantine/core';
-import { getGdsExactContrastRatio, getGdsThemePresetDocument, getGdsVibeThemes } from '@sovereignsquad/gds-theme';
+import { gdsTheme, getGdsExactContrastRatio, getGdsThemePresetDocument, getGdsVibeThemes } from '@sovereignsquad/gds-theme';
 import { resolveAccentPanelStyles, type AccentTone } from './AccentPanel';
 import { gdsStyle } from './SafeStyles';
 
@@ -51,6 +51,32 @@ describe('tinted panel text', () => {
         const palette = { ...DEFAULT_THEME.colors, ...(theme.colors ?? {}) } as Palette;
         const ratio = getGdsExactContrastRatio(resolveColour(text, scheme, palette), resolveColour(background, scheme, palette));
         expect(ratio, `${preset}/${scheme}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});
+
+/** Channels of a `#rrggbb`, `rgb()` or `rgba()` token, painted over `behind` when translucent. */
+function paint(value: string, behind: number[] = [255, 255, 255]): number[] {
+  if (/^#[0-9a-f]{6}$/i.test(value)) return channels(value);
+  const parts = /^rgba?\(([^)]+)\)$/.exec(value)?.[1].split(',').map(Number);
+  if (!parts || parts.length < 3 || parts.some(Number.isNaN)) throw new Error(`Unresolved colour: ${value}`);
+  const alpha = parts[3] ?? 1;
+  return parts.slice(0, 3).map((channel, index) => channel * alpha + behind[index] * (1 - alpha));
+}
+
+describe('notification text', () => {
+  const styles = gdsTheme.components.Notification?.styles as Record<string, Record<string, string>>;
+  const tokenOf = (value: string) => /^var\((--gds-[a-z-]+)\)$/.exec(value)![1];
+
+  it.each(['title', 'description'])('%s clears 4.5:1 in every preset and scheme', (part) => {
+    for (const { id } of getGdsVibeThemes()) {
+      const [light, dark] = getGdsThemePresetDocument(id, { colorScheme: 'light' }).css.split("[data-mantine-color-scheme='dark']");
+      for (const [scheme, css] of [['light', light], ['dark', dark]] as const) {
+        const token = (value: string) => new RegExp(`${tokenOf(value)}: ([^;]+);`).exec(css)![1].trim();
+        const surface = paint(token(styles.root.backgroundColor));
+        const ratio = getGdsExactContrastRatio(toHex(paint(token(styles[part].color), surface)), toHex(surface));
+        expect(ratio, `${id}/${scheme}`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });

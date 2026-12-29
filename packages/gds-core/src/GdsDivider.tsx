@@ -20,7 +20,7 @@ export function GdsDivider({ label, ariaLabel }: GdsDividerProps) {
       label={label}
       labelPosition="center"
       aria-label={ariaLabel ?? (typeof label === 'string' ? label : undefined)}
-      styles={{ label: { fontSize: 'var(--gds-font-size-sm)', color: 'var(--gds-text-muted, var(--mantine-color-dimmed))' } }}
+      styles={{ label: { fontSize: 'var(--gds-font-size-sm)', color: 'var(--gds-text-secondary)' } }}
     />
   );
 }

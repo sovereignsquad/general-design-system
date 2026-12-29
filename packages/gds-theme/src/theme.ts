@@ -151,14 +151,15 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     fontFamily: 'var(--gds-font-family-display, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
     fontWeight: 'var(--gds-type-heading-weight, 700)',
     // A theme's heading treatment weight replaces the per-level weights; `initial` keeps them.
-    // Size, line height and weight come from the typography axis's heading scale.
+    // Size, line height and weight come from the typography axis's heading scale; enlarged text
+    // stops growing at `--gds-heading-max-size`, where a long word would no longer fit the line.
     sizes: {
-      h1: { fontSize: 'var(--gds-heading-h1-size)', lineHeight: 'var(--gds-heading-h1-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h1-weight))' },
-      h2: { fontSize: 'var(--gds-heading-h2-size)', lineHeight: 'var(--gds-heading-h2-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h2-weight))' },
-      h3: { fontSize: 'var(--gds-heading-h3-size)', lineHeight: 'var(--gds-heading-h3-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h3-weight))' },
-      h4: { fontSize: 'var(--gds-heading-h4-size)', lineHeight: 'var(--gds-heading-h4-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h4-weight))' },
-      h5: { fontSize: 'var(--gds-heading-h5-size)', lineHeight: 'var(--gds-heading-h5-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h5-weight))' },
-      h6: { fontSize: 'var(--gds-heading-h6-size)', lineHeight: 'var(--gds-heading-h6-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h6-weight))' },
+      h1: { fontSize: 'min(var(--gds-heading-h1-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h1-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h1-weight))' },
+      h2: { fontSize: 'min(var(--gds-heading-h2-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h2-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h2-weight))' },
+      h3: { fontSize: 'min(var(--gds-heading-h3-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h3-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h3-weight))' },
+      h4: { fontSize: 'min(var(--gds-heading-h4-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h4-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h4-weight))' },
+      h5: { fontSize: 'min(var(--gds-heading-h5-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h5-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h5-weight))' },
+      h6: { fontSize: 'min(var(--gds-heading-h6-size), var(--gds-heading-max-size))', lineHeight: 'var(--gds-heading-h6-line-height)', fontWeight: 'var(--gds-type-heading-weight, var(--gds-heading-h6-weight))' },
     },
   },
   // Overlay elevation scale. GDS's "no decorative shadow layering" policy applies to
@@ -217,9 +218,12 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         return { root: scaledControlVars('ai', ['size'], controlStep(props.size, 'md')) ?? {} };
       },
     },
-    // The close control of a notification is a tap target: at least the md control height (44px).
+    // The close control is a tap target: the md control height (44px).
     Notification: {
       styles: {
+        root: { backgroundColor: 'var(--gds-bg-surface)' },
+        title: { color: 'var(--gds-text-body)' },
+        description: { color: 'var(--gds-text-secondary)' },
         closeButton: {
           width: 'var(--gds-control-height-md)',
           height: 'var(--gds-control-height-md)',

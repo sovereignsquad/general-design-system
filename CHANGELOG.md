@@ -4,6 +4,22 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Named sizes, device hooks, fixed colours and a file button (#1289)
+
+- `useGdsPointer()` returns `coarse` or `fine`, `useGdsOrientation()` returns `portrait` or `landscape`. Both are safe on the server.
+- `--gds-layout-pane-min-height` (15rem, at most the visible viewport): least height of a scrolling pane. `useGdsViewportFill` takes `minHeight` and also returns `style`, which holds both heights.
+- `--gds-layout-wrap-basis` (12rem): width below which text beside other content takes its own row. `GdsSwipeActions` reads it.
+- `--gds-layout-side-rail-width-compact` (12.5rem, at most 30% of the viewport width): side rail between the phone and desktop layouts. The shells are unchanged.
+- `--gds-opacity-inactive` (0.4): a dragged item or a control with nothing to do. `GdsSortableList` and `KanbanBoard` read it; a theme sets it with the reaction axis's `inactiveOpacity`.
+- `GdsIcon` gains `size="2xl"` (1.75rem) and `size="3xl"` (3.5rem), as `--gds-icon-size-2xl` and `-3xl`, also for the `size` of `GdsLogoLockup` and `GdsLogoFallback`. `--gds-layout-logo-width` (10rem) is the width of a wide logo.
+- `Container` sizes `xs` to `xl` read `--gds-layout-container-width-<size>`, with the same widths as before. A theme sets them with `containerWidths`.
+- A `GdsIcon` in a row keeps its size and no longer shrinks beside long text. One sized as a percentage still follows its container.
+- `--gds-layout-field-min-width` (9rem): least width of a field in a row of fields.
+- `KanbanBoard columnWidth="compact"` reads `--gds-layout-board-column-width-compact` (14rem). The default column width is unchanged.
+- `getGdsThemeColors(theme)` returns the page, surface and brand colours of a preset or a brand theme in light and dark as `#rrggbb`, and `getGdsThemeColorMeta(theme)` the two `theme-color` tags, for manifests and build scripts.
+- Enlarged headings stop growing at `--gds-heading-max-size`, 10% of the viewport width or the theme's largest heading at 100% text, whichever is larger. Headings at 100% text are unchanged. A theme sets it with `headingMaxSize`. A heading word longer than its line breaks under every theme.
+- `GdsFileButton`: a button that opens the file dialog, with `accept`, `multiple` and `onFiles`.
+
 ### Sign-in and form parts
 
 - `GdsOneTimeCodeInput`: one field for a numeric code, with the numeric keyboard, `one-time-code` autofill, paste with spaces or dashes, `length` (6 by default), `onComplete`, `error` and `disabled`. Its label and hint are translated.
@@ -13,6 +29,7 @@ All notable policy changes to the General Design System are recorded here.
 - A `PasswordInput` with `leftSection` no longer draws the icon over the text, and it and a searchable `MultiSelect` no longer draw a second border inside the field. Their placeholder uses the same colour as other fields.
 - `useGdsToasts().dismissAll()` closes every toast, and `dismissAllGdsNotifications()` every notification shown with `showGdsNotification`. The close, retry and action buttons of toasts, notifications and `InlineAlert` are 44px high.
 - `AccentPanel` in `amber` and `green`, and the `warning` and `success` backgrounds of `gdsStyle`, use darker text in light mode and a darker fill for amber in dark mode. Amber text measured 2.83:1 in light and 3.73:1 in dark, green 4.07:1 in light; every tone now clears 4.5:1 in every preset. A compact `BannerNotice` takes the severity's checked colour pair.
+- A notification shown with `showGdsNotification` takes its background, title and message colour from `--gds-bg-surface`, `--gds-text-body` and `--gds-text-secondary`. The message measured 3.3:1 on white; it now clears 4.5:1 in every preset, light and dark.
 - A badge in a table cell keeps its full label. Accessibility mode still wraps it.
 
 ### Route tabs that share one row

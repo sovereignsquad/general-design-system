@@ -322,6 +322,16 @@ describe('useGdsViewportFill', () => {
     expect(result.current.height).toBe(350);
   });
 
+  it('returns the height and a least height as a style', () => {
+    stub(window.innerHeight);
+    const element = document.createElement('div');
+    element.getBoundingClientRect = () => ({ top: 100 }) as DOMRect;
+    const { result } = renderHook(() => useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' }));
+    expect(result.current.style).toEqual({ height: 'var(--gds-viewport-height, 100dvh)', minHeight: 'var(--gds-layout-pane-min-height)' });
+    act(() => result.current.ref(element as HTMLDivElement));
+    expect(result.current.style).toEqual({ height: window.innerHeight - 100, minHeight: 'var(--gds-layout-pane-min-height)' });
+  });
+
   it('shrinks the canvas while the keyboard covers the viewport', () => {
     const viewport = stub(window.innerHeight);
     renderWithGds(<GdsBrowseCanvas list={list} />);

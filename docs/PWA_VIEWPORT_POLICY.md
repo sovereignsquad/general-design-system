@@ -103,15 +103,15 @@ Generator exported from `@sovereignsquad/gds-theme/tokens`, which loads neither 
 
 ```ts
 // Next.js app/manifest.ts. A route handler cannot load Mantine, so import from /tokens.
-import { getGdsWebAppManifest, resolveGdsVibeTheme } from '@sovereignsquad/gds-theme/tokens';
+import { getGdsThemeColors, getGdsWebAppManifest } from '@sovereignsquad/gds-theme/tokens';
 
-const vibe = resolveGdsVibeTheme('cosmic');
+const { light } = getGdsThemeColors('cosmic');
 
 export default function manifest() {
   return getGdsWebAppManifest({
     name: 'Cosmic App',
-    themeColor: vibe.primary,
-    backgroundColor: vibe.canvasLight,
+    themeColor: light.brand,
+    backgroundColor: light.page,
     display: 'standalone', // default
     icons: [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
   });
@@ -119,6 +119,20 @@ export default function manifest() {
 ```
 
 Required: `name`, `themeColor`, `backgroundColor` (throws otherwise). Defaults: `display: 'standalone'`, `start_url`/`scope`/`id: '/'`, and `short_name` falls back to `name`.
+
+### Theme colours for scripts — `getGdsThemeColors(theme)`
+
+Returns `{ light, dark }`, each with `page`, `surface` and `brand` as `#rrggbb`, for places that cannot read a CSS variable. `theme` is a preset id or the result of `createBrandTheme`. A brand theme that replaces one of these variables with something other than a literal colour throws. A manifest holds one scheme: pass the one your app starts in.
+
+### Browser bar colour — `getGdsThemeColorMeta(theme, role?)`
+
+Returns the light and dark `theme-color` tags; `role` is `page` (default), `surface` or `brand`.
+
+```tsx
+{getGdsThemeColorMeta('cosmic').map((meta) => <meta key={meta.media} {...meta} />)}
+```
+
+The browser picks a tag by the system setting. An app with its own light and dark switch writes one tag without `media`, from `getGdsThemeColors(theme)[scheme].page`, and updates it on a switch.
 
 ### Standalone detection — `useGdsStandaloneDisplayMode()`
 

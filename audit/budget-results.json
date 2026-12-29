@@ -32,7 +32,7 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 390,
+      "measured": 389,
       "value": 391,
       "direction": "max",
       "unit": "count",
@@ -52,7 +52,7 @@
     },
     {
       "key": "publishedGraphOverlap",
-      "measured": 480,
+      "measured": 494,
       "value": 452,
       "direction": "min",
       "unit": "count",

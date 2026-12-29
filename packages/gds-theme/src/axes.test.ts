@@ -308,6 +308,12 @@ describe('typography and elevation axes (issue 557)', () => {
 });
 
 describe('motion and reaction axes (issue 558)', () => {
+  it('names the opacity of an inactive item and rejects one that hides it', () => {
+    expect(resolveGdsReactionTokens()['--gds-opacity-inactive']).toBe('0.4');
+    expect(resolveGdsReactionTokens({ inactiveOpacity: 0.6 })['--gds-opacity-inactive']).toBe('0.6');
+    for (const inactiveOpacity of [0, 1.2, Number.NaN]) expect(() => resolveGdsReactionTokens({ inactiveOpacity }, 'x')).toThrow(/inactive opacity/);
+  });
+
   it('emits nothing when a preset declares no motion override', () => {
     // The global scale in styles.css is generated from motion.ts (issue 584) and IS the
     // default. Emitting the full scale per preset would restate it 25 times and stop the
@@ -383,6 +389,17 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-notice-max-height',
     '--gds-layout-menu-max-height',
     '--gds-layout-header-min-height',
+    '--gds-layout-pane-min-height',
+    '--gds-layout-logo-width',
+    '--gds-layout-container-width-xs',
+    '--gds-layout-container-width-sm',
+    '--gds-layout-container-width-md',
+    '--gds-layout-container-width-lg',
+    '--gds-layout-container-width-xl',
+    '--gds-layout-side-rail-width-compact',
+    '--gds-layout-wrap-basis',
+    '--gds-layout-field-min-width',
+    '--gds-layout-board-column-width-compact',
     '--gds-layout-grid-columns',
     '--gds-layout-content-width',
   ] as const;
@@ -460,9 +477,42 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-notice-max-height': GDS_DEFAULT_LAYOUT_AXIS.noticeMaxHeight,
       '--gds-layout-menu-max-height': GDS_DEFAULT_LAYOUT_AXIS.menuMaxHeight,
       '--gds-layout-header-min-height': GDS_DEFAULT_LAYOUT_AXIS.headerMinHeight,
+      '--gds-layout-pane-min-height': GDS_DEFAULT_LAYOUT_AXIS.paneMinHeight,
+      '--gds-layout-logo-width': GDS_DEFAULT_LAYOUT_AXIS.logoWidth,
+      '--gds-layout-container-width-xs': '540px',
+      '--gds-layout-container-width-sm': '720px',
+      '--gds-layout-container-width-md': '960px',
+      '--gds-layout-container-width-lg': '1140px',
+      '--gds-layout-container-width-xl': '1320px',
+      '--gds-layout-side-rail-width-compact': GDS_DEFAULT_LAYOUT_AXIS.sideRailWidthCompact,
+      '--gds-layout-wrap-basis': GDS_DEFAULT_LAYOUT_AXIS.wrapBasis,
+      '--gds-layout-field-min-width': GDS_DEFAULT_LAYOUT_AXIS.fieldMinWidth,
+      '--gds-layout-board-column-width-compact': GDS_DEFAULT_LAYOUT_AXIS.boardColumnWidthCompact,
       '--gds-layout-grid-columns': '12',
       '--gds-layout-content-width': 'initial',
     });
+  });
+
+  it('names the logo width and each container width, one of which a theme can change alone', () => {
+    const tokens = resolveGdsLayoutTokens({ logoWidth: '8rem', containerWidths: { md: '1000px' } });
+    expect(tokens['--gds-layout-logo-width']).toBe('8rem');
+    expect(tokens['--gds-layout-container-width-md']).toBe('1000px');
+    expect(tokens['--gds-layout-container-width-lg']).toBe('1140px');
+    expect(() => resolveGdsLayoutTokens({ containerWidths: { md: ' ' } }, 'x')).toThrow(/container width "md" is empty/);
+  });
+
+  it('names the least sizes of panes, rows, fields and compact board columns, and takes a theme value', () => {
+    const tokens = resolveGdsLayoutTokens();
+    expect(tokens['--gds-layout-pane-min-height']).toBe('min(15rem, var(--gds-viewport-height, 100vh))');
+    expect(tokens['--gds-layout-wrap-basis']).toBe('min(12rem, 100%)');
+    expect(tokens['--gds-layout-side-rail-width-compact']).toBe('min(12.5rem, 30vw)');
+    expect(tokens['--gds-layout-field-min-width']).toBe('min(9rem, 100%)');
+    expect(tokens['--gds-layout-board-column-width-compact']).toBe('14rem');
+    const themed = resolveGdsLayoutTokens({ paneMinHeight: '18rem', wrapBasis: '10rem', fieldMinWidth: '8rem', boardColumnWidthCompact: '13rem' });
+    expect(themed['--gds-layout-pane-min-height']).toBe('18rem');
+    expect(themed['--gds-layout-wrap-basis']).toBe('10rem');
+    expect(themed['--gds-layout-field-min-width']).toBe('8rem');
+    expect(themed['--gds-layout-board-column-width-compact']).toBe('13rem');
   });
 
   it('resolves the layout structure over its defaults and rejects a value outside each closed set (#1072)', () => {
@@ -517,6 +567,8 @@ describe('layout axis (issue 698)', () => {
       '--gds-icon-size-lg': '1.35rem',
       '--gds-icon-size-action': '1.25rem',
       '--gds-icon-size-xl': '1.5rem',
+      '--gds-icon-size-2xl': '1.75rem',
+      '--gds-icon-size-3xl': '3.5rem',
     });
   });
 

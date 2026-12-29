@@ -894,7 +894,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Auth, Share, & Access',
     summary: 'Upload and drop surfaces need explicit drag state, error, replace, remove, and a11y labeling behavior.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'UploadDropzone',
+    sourceComponent: 'UploadDropzone / GdsFileButton',
   },
   {
     id: 'access-summaries',
@@ -1212,7 +1212,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Density & Spacing',
     summary: 'Ten spacing steps and five control-height sizes, scaled together by one comfortable/compact/spacious density factor — control heights hold the 44px accessibility floor unless a size carries a recorded exception, even under a tightened density. Surfaced live from resolveGdsDensityTokens().',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsDensitySpacingSystemReference',
+    sourceComponent: 'GdsDensitySpacingSystemReference / useGdsPointer / useGdsOrientation',
   },
   {
     id: 'theme-geometry',
@@ -1262,7 +1262,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Colour & Theming',
     summary: 'Every BrandSemanticRole grouped by its 60-30-10 proportion classification, the governed accent axis (names, shades, enforcement per mode), and the live contrast matrix for the default preset — embedding GdsAccentContrastMatrix so this page can never disagree with verify:accent-contrast.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsColorSystemReference',
+    sourceComponent: 'GdsColorSystemReference / getGdsThemeColors / getGdsThemeColorMeta',
   },
   {
     id: 'accessibility-floor',
