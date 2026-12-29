@@ -220,6 +220,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/GdsDivider.tsx",
         "packages/gds-core/src/icons.ts",
         "packages/gds-theme/styles.css"
       ]
@@ -730,7 +731,6 @@
       "classification": "ungoverned",
       "why": "GDS does not change gdsTheme.colors.yellow.8 from Mantine's default",
       "files": [
-        "packages/gds-core/src/AccentPanel.tsx",
         "packages/gds-core/src/icons.ts",
         "packages/gds-theme/styles.css"
       ]

@@ -539,6 +539,8 @@ export interface GdsToastApi {
   notifyError: (message: GdsToastMessage & { retry?: () => void | Promise<void> }) => void;
   /** Shows a short action-complete success toast (auto-closes after 3s by default). */
   notifyActionComplete: (message: GdsToastMessage) => void;
+  /** Closes every toast, including the ones only counted, for example when a session ends. */
+  dismissAll: () => void;
 }
 
 const GdsToastContext = createContext<GdsToastApi | null>(null);
@@ -568,7 +570,11 @@ export function GdsToastProvider({ children, viewport = true }: GdsToastProvider
 }
 
 function GdsToastProviderInner({ children }: { children: ReactNode }) {
-  const { notify } = useGdsNotifications();
+  const { notify, clear } = useGdsNotifications();
+  const clearLatest = useRef(clear);
+  useEffect(() => {
+    clearLatest.current = clear;
+  }, [clear]);
   const value = useMemo<GdsToastApi>(() => ({
     notifySuccess: (message) => notify({
       ...message,
@@ -589,6 +595,7 @@ function GdsToastProviderInner({ children }: { children: ReactNode }) {
       severity: 'success',
       autoCloseMs: message.autoCloseMs ?? 3000,
     }),
+    dismissAll: () => clearLatest.current(),
   }), [notify]);
 
   return <GdsToastContext.Provider value={value}>{children}</GdsToastContext.Provider>;

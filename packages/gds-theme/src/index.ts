@@ -103,7 +103,7 @@ export { GdsIconStyleContext, useGdsBadgeIconStyle } from './icon-style';
 export type { GdsBadgeIconStyle, GdsIconStyleContextValue } from './icon-style';
 
 // ── Notifications ──
-export { showGdsNotification } from './notifications';
+export { dismissAllGdsNotifications, showGdsNotification } from './notifications';
 export type { GdsNotificationOptions, GdsNotificationTone } from './notifications';
 
 // ── Motion & z-index ──

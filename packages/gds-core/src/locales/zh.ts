@@ -572,6 +572,8 @@ export const zh = {
   'gds.messageThread.system': "系统消息",
   'gds.confirm.typedHint': "当文本匹配时该按钮被启用。",
   'gds.confirm.charactersLeft': "还剩 {count} 个字符",
+  'gds.oneTimeCode.label': "一次性验证码",
+  'gds.oneTimeCode.digits': "{count} 位数字",
   'gds.confirm.validationFailed': "无法验证目标。",
   'gds.confirm.timedOut': "操作耗时过长。",
   'gds.contextSwitcher.unread': "未读",

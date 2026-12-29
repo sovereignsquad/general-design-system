@@ -4,6 +4,17 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Sign-in and form parts
+
+- `GdsOneTimeCodeInput`: one field for a numeric code, with the numeric keyboard, `one-time-code` autofill, paste with spaces or dashes, `length` (6 by default), `onComplete`, `error` and `disabled`. Its label and hint are translated.
+- `--gds-tracking-code` (0.3em): letter spacing of a one-time code. A theme sets it with the typography axis's `codeTracking`.
+- `GdsDivider`: a separator with an optional label on the line, such as "or". `AuthShell` uses it.
+- `FormField`, and with it `AdminTextInput`, `AdminTextarea` and the other admin fields, shows a required marker after the label of a `required` control. It was missing. The marker is part of the label's text content but not of the accessible name. `FormField` takes `required` to set or remove it.
+- A `PasswordInput` with `leftSection` no longer draws the icon over the text, and it and a searchable `MultiSelect` no longer draw a second border inside the field. Their placeholder uses the same colour as other fields.
+- `useGdsToasts().dismissAll()` closes every toast, and `dismissAllGdsNotifications()` every notification shown with `showGdsNotification`. The close, retry and action buttons of toasts, notifications and `InlineAlert` are 44px high.
+- `AccentPanel` in `amber` and `green`, and the `warning` and `success` backgrounds of `gdsStyle`, use darker text in light mode and a darker fill for amber in dark mode. Amber text measured 2.83:1 in light and 3.73:1 in dark, green 4.07:1 in light; every tone now clears 4.5:1 in every preset. A compact `BannerNotice` takes the severity's checked colour pair.
+- A badge in a table cell keeps its full label. Accessibility mode still wraps it.
+
 ### Route tabs that share one row
 
 - `GdsTabNav` takes `overflow="fit"`: the tabs share the row and a long label breaks onto a second line inside its tab, so four short section names stay visible on a phone. `scroll` stays the default. (#1287)

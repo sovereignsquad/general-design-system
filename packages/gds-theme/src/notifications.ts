@@ -25,6 +25,11 @@ const toneColorMap: Record<GdsNotificationTone, string> = {
   neutral: 'gray',
 };
 
+/** Closes every notification shown with `showGdsNotification` and drops the queued ones. */
+export function dismissAllGdsNotifications() {
+  notifications.clean();
+}
+
 /** Shows a Mantine notification, mapping the GDS `tone` to the appropriate color. */
 export function showGdsNotification({
   message,

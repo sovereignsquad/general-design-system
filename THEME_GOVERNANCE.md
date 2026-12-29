@@ -1006,6 +1006,10 @@ Known failures are listed in `scripts/theme-geometry.baseline.mjs`, each with th
 
 For one part of a page, `GdsShapeScope` (`@sovereignsquad/gds-core`) sets the profile's own role variables on its own element, never the document root; roles the profile does not list, and every role under `default`, stay the theme's. Each role points at a step token (`var(--gds-radius-sm)`), so it follows the active theme's own scale. Modals and drawers render in a portal outside the scope: give them `withinPortal={false}` or spread `getGdsShapeScopeStyle(profile)` into their `styles`. `GdsShapeElevationSystemReference` renders the same components under each profile.
 
+**One-time code spacing.** `GdsTypographyAxis.codeTracking` (0.3em by default) is emitted as
+`--gds-tracking-code` for every theme and validated like a `tracking` value. `GdsOneTimeCodeInput`
+uses it.
+
 **Typography tracking follows the same split, with one real gap.** `GdsTypographyAxis`
 supports a `tracking` map, and `resolveGdsTypographyTokens()` emits `--gds-tracking-*` from
 it — but `createBrandTheme(...)`'s `cssVariables` carry the default typography axis, which

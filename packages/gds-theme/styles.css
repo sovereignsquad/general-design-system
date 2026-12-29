@@ -346,6 +346,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-line-height-3xl: 1.2;
   --gds-font-size-4xl: calc(1rem * 1.802);
   --gds-line-height-4xl: 1.15;
+  --gds-tracking-code: 0.3em;
   --gds-weight-regular: 400;
   --gds-weight-medium: 500;
   --gds-weight-semibold: 600;
@@ -1230,8 +1231,10 @@ html[data-gds-theme-preset] .mantine-Textarea-input:where(:not([data-gds-fixed-t
  * available content box below that fixed 34px line-height, clipping select
  * and input text (confirmed live: "Default runtime theme" render with its
  * lower half cut off on the Theme Lab preset select).
+ * An input inside a Mantine input box (PasswordInput, MultiSelect) is part of that box, which
+ * already paints the fill, border and padding.
  */
-html[data-gds-theme-preset] input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']):not(.mantine-Input-input):where(:not([data-gds-fixed-tone])),
+html[data-gds-theme-preset] input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']):not(.mantine-Input-input, .mantine-Input-input *):where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] select:not(.mantine-NativeSelect-input):where(:not([data-gds-fixed-tone])),
 html[data-gds-theme-preset] textarea:not(.mantine-Textarea-input):where(:not([data-gds-fixed-tone])) {
   color: var(--gds-vibe-control-text);
@@ -1242,6 +1245,7 @@ html[data-gds-theme-preset] textarea:not(.mantine-Textarea-input):where(:not([da
 }
 
 html[data-gds-theme-preset] .mantine-Input-input:where(:not([data-gds-fixed-tone]))::placeholder,
+html[data-gds-theme-preset] .mantine-Input-input:where(:not([data-gds-fixed-tone])) input:where(:not([data-gds-fixed-tone]))::placeholder,
 html[data-gds-theme-preset] .mantine-Textarea-input:where(:not([data-gds-fixed-tone]))::placeholder {
   color: color-mix(in srgb, var(--gds-vibe-muted) 76%, transparent);
 }
@@ -1681,6 +1685,7 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset='cosmic'] .mantine-
 }
 
 html[data-mantine-color-scheme='dark'][data-gds-theme-preset='cosmic'] .mantine-Input-input:where(:not([data-gds-fixed-tone]))::placeholder,
+html[data-mantine-color-scheme='dark'][data-gds-theme-preset='cosmic'] .mantine-Input-input:where(:not([data-gds-fixed-tone])) input:where(:not([data-gds-fixed-tone]))::placeholder,
 html[data-mantine-color-scheme='dark'][data-gds-theme-preset='cosmic'] .mantine-Textarea-input:where(:not([data-gds-fixed-tone]))::placeholder {
   color: rgba(235, 238, 255, 0.58);
 }
@@ -3364,6 +3369,12 @@ html[data-gds-accessibility-mode='on'] .mantine-Badge-root:not([data-circle]) .m
   white-space: normal;
   overflow-wrap: break-word;
   text-overflow: clip;
+}
+
+/* A table column narrows to its cells' smallest content, which would cut a badge to an ellipsis.
+   Accessibility mode and `data-gds-badge-wrap` let the label wrap instead. */
+:where(td, th) .mantine-Badge-root:where(:not([data-circle], [data-gds-badge-wrap])) {
+  min-width: max-content;
 }
 
 /* A long label must not squeeze the checkbox or radio box under its own text. */

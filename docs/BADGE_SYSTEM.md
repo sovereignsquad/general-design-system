@@ -161,7 +161,7 @@ Status, priority and time labels use `GdsBadge` with a `tone` (or `StatusBadge`)
 
 ### Long labels
 
-A badge is one line. `GdsBadge` `wrap`, or `data-gds-badge-wrap` on any badge, lets the label wrap and the badge grow; accessibility mode does this for every badge except circle ones.
+A badge is one line. `GdsBadge` `wrap`, or `data-gds-badge-wrap` on any badge, lets the label wrap and the badge grow; accessibility mode does this for every badge except circle ones. In a table cell a one-line badge keeps its full label, so the column cannot narrow it to an ellipsis.
 
 ### Badge type tokens
 

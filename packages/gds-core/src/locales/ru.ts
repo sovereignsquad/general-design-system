@@ -572,6 +572,8 @@ export const ru = {
   'gds.messageThread.system': "Системное сообщение",
   'gds.confirm.typedHint': "Кнопка активируется, когда текст совпадает.",
   'gds.confirm.charactersLeft': "осталось {count} символов",
+  'gds.oneTimeCode.label': "Одноразовый код",
+  'gds.oneTimeCode.digits': "Количество цифр: {count}",
   'gds.confirm.validationFailed': "Цель не может быть проверена.",
   'gds.confirm.timedOut': "Действие заняло слишком много времени.",
   'gds.contextSwitcher.unread': "Непрочитано",

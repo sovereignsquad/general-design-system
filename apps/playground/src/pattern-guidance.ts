@@ -77,12 +77,14 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     donts: ['Do not run an action from the swipe alone.'],
   },
   forms: {
-    whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days).',
+    whenToUse: 'Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.',
     whenNotToUse: 'For a single setting that applies immediately, use a switch or a select next to what it changes instead of a form with a submit button.',
     variants: [
       { name: 'GdsDateInput', description: 'One calendar day; value is a Date or an ISO yyyy-mm-dd string, and onChange receives a Date or null.' },
       { name: 'GdsDateTimeInput', description: 'A day and a time in one field.' },
       { name: 'GdsDateRangeInput', description: 'A start and an end day.' },
+      { name: 'GdsOneTimeCodeInput', description: 'One field for a numeric code: number keyboard, autofill of the received code, and paste with spaces or dashes.' },
+      { name: 'GdsDivider', description: 'A line between two groups, with an optional short label such as "or".' },
     ],
     states: [
       { name: 'Required', description: 'required marks the field and is announced with its label.' },
