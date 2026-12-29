@@ -221,7 +221,6 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
-        "packages/gds-core/src/GdsDivider.tsx",
         "packages/gds-core/src/icons.ts",
         "packages/gds-theme/styles.css"
       ]
