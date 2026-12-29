@@ -78,7 +78,7 @@ Anything that must always be reachable at the bottom of a screen, such as a mess
 - Do not add your own keyboard listeners. The phone keyboard is the one case that is measured, and the shell does it ([policy](PWA_VIEWPORT_POLICY.md#on-screen-keyboard)).
 - Do not lay a button over the messages. `GdsMessageThread` and `GdsAnchoredLayout` give the way back its own row.
 
-`verify:anchored-layout-runtime` checks this on a phone upright and sideways, a tablet and a desktop.
+`verify:anchored-layout-runtime` checks this on a phone upright and sideways, a tablet and a desktop. To try it on your own device, open the [full-screen chat](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-chat).
 
 ## Per-screen-size best practices
 

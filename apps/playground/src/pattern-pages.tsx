@@ -4515,6 +4515,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           <MessageThreadDemo />
           <ChatComposerDemo />
           <CompactMessageThreadDemo />
+          <GdsInlineLink href="/general-design-system/live-proofs/full-screen-chat">Open the full-screen chat</GdsInlineLink>
         </GdsStack>
       );
     case 'stats-strip':

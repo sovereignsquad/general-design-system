@@ -1054,7 +1054,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Search & Data Views',
     summary: 'Conversations between people separate your messages from others, group consecutive messages and mark each day. Messages carry actions and reactions, which a swipe opens on a touch screen, long reports collapse, and the reader’s place is kept. The composer sends on Enter, suggests mentions and attaches images.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'GdsMessageThread / GdsChatComposer / GdsMention',
+    sourceComponent: 'GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention',
   },
   {
     id: 'analytics-template',

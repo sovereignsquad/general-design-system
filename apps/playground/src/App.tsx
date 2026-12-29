@@ -175,6 +175,10 @@ const ReleaseNotesPage = lazy(async () => {
   const module = await import('./release-notes-page');
   return { default: module.ReleaseNotesPage };
 });
+const FullScreenChatPage = lazy(async () => {
+  const module = await import('./full-screen-chat-page');
+  return { default: module.FullScreenChatPage };
+});
 const StyleProfilesPage = lazy(async () => {
   const module = await import('./pattern-pages');
   return { default: module.StyleProfilesPage };
@@ -302,6 +306,10 @@ function PlaygroundContent() {
         items={searchIndex}
         onNavigate={(item) => navigate(item.href)}
       />
+      <Routes>
+      {/* Its own full screen, outside the documentation shell. */}
+      <Route path="/live-proofs/full-screen-chat" element={<Suspense fallback={<RouteFallback />}><FullScreenChatPage /></Suspense>} />
+      <Route path="*" element={(
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}
         compactBrand={<InlineEmphasis>GDS</InlineEmphasis>}
@@ -385,6 +393,8 @@ function PlaygroundContent() {
           ))}
         </Routes>
       </DocsShell>
+      )} />
+      </Routes>
       </GdsTourProvider>
     </GdsProvider>
   );

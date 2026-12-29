@@ -29,3 +29,10 @@ describe('ChatInput Return key', () => {
     expect(onSend).toHaveBeenCalledExactlyOnceWith('one\ntwo');
   });
 });
+
+describe('ChatInput autofill', () => {
+  it('turns browser autofill off', () => {
+    renderWithGds(<ChatInput onSend={() => {}} />);
+    expect(field().getAttribute('autocomplete')).toBe('off');
+  });
+});

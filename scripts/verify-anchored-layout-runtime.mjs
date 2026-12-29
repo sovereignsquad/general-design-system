@@ -116,6 +116,21 @@ const PROBE = `(() => {
   };
 })()`;
 
+// How far the focus ring of the message box is cut off by the scroll areas around it.
+const RING_CUT = `(() => {
+  const field = document.activeElement;
+  const style = getComputedStyle(field);
+  const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+  const box = field.getBoundingClientRect();
+  let cut = 0;
+  for (let node = field.parentElement; node && node !== document.body; node = node.parentElement) {
+    if (getComputedStyle(node).overflowY === 'visible') continue;
+    const edge = node.getBoundingClientRect();
+    cut = Math.max(cut, edge.left - box.left + ring, box.right + ring - edge.right, box.bottom + ring - edge.bottom);
+  }
+  return { ring, cut };
+})()`;
+
 const SIZES = [
   { name: 'phone upright', width: 390, height: 844, touch: true, chrome: 'bar', keyboard: { height: 508, offsetTop: 100 } },
   { name: 'phone sideways', width: 844, height: 390, touch: true, chrome: 'footer', keyboard: { height: 200, offsetTop: 0 } },
@@ -193,6 +208,8 @@ try {
       await run(`window.__keyboard(${JSON.stringify(size.keyboard)})`, 1300);
       state = await probe();
       const up = `${label}, keyboard`;
+      const { ring, cut } = await evaluate(client, RING_CUT);
+      check(up, ring > 0 && cut <= 0.5, `${cut}px of the ${ring}px focus ring of the message box is cut off`);
       check(up, !state.footer, 'the bottom bar is still shown');
       // The shell leaves room for a focus ring, no more.
       check(up, state.bottom && state.bottom.bottom <= visibleBottom + 1 && state.bottom.bottom >= visibleBottom - 16, `the message box ends at ${state.bottom?.bottom}px, the keyboard starts at ${visibleBottom}px`);

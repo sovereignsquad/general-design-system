@@ -196,6 +196,8 @@ export function ChatInput({
         autosize
         minRows={1}
         maxRows={5}
+        // Phones otherwise offer to fill in a contact.
+        autoComplete="off"
         aria-label={placeholder}
         enterKeyHint={coarse ? 'enter' : 'send'}
         style={{ flex: 1 }}

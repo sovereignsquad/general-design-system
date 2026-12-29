@@ -287,6 +287,20 @@ const siteRouteLabels = {
     ko: '분석 및 데이터',
     ja: '分析とデータ',
   },
+  'demo-full-screen-chat': {
+    en: 'Full-Screen Chat',
+    de: 'Vollbild-Chat',
+    fr: 'Chat en plein écran',
+    it: 'Chat a schermo intero',
+    es: 'Chat a pantalla completa',
+    ru: 'Чат на весь экран',
+    he: 'צ׳אט במסך מלא',
+    ar: 'محادثة بملء الشاشة',
+    hu: 'Teljes képernyős csevegés',
+    zh: '全屏聊天',
+    ko: '전체 화면 채팅',
+    ja: '全画面チャット',
+  },
 } as const;
 
 export function getSiteRouteLabel(routeId: string, fallbackLabel: string, locale: string) {
