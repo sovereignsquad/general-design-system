@@ -70,6 +70,7 @@ describe(RULE, () => {
     "const a = <Box style={{ padding: 'var(--gds-space-md, 16px)' }} />;",
     "const a = <Box style={{ width: 'calc(var(--gds-control-height-md) * 2)' }} />;",
     "const a = <Box style={{ gridTemplateColumns: 'repeat(3, 1fr)' }} />;",
+    'const a = <Box style={{ gridRow: 2, gridColumnStart: 1, gridArea: 3 }} />;',
     "const a = <Box fw=\"var(--gds-weight-bold)\" radius=\"md\" />;",
     'const a = <rect width={24} height={24} rx={2} />;',
     'const a = <img width={320} height={180} />;',
@@ -83,6 +84,10 @@ describe(RULE, () => {
     'const a = <Box style={{ [key]: 8 }} />;',
   ])('allows %s', (code) => {
     expect(messages(code)).toEqual([]);
+  });
+
+  it('reports numeric grid track sizes, which are pixel lengths', () => {
+    expect(lint('const a = <Box style={{ gridAutoRows: 200, gridTemplateColumns: 320 }} />;')).toHaveLength(2);
   });
 
   it('names the token and the prop value to use', () => {

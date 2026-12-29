@@ -89,7 +89,7 @@ function rawValues(property, value) {
   const family = propertyFamily(property);
   if (value === 0 || !family) return [];
   const unitless = family === 'weight' || family === 'lineHeight' || family === 'zIndex'
-    || property === 'flex' || property.startsWith('grid-');
+    || property === 'flex' || /^grid-(?:area|row|column)(?:-(?:start|end))?$/.test(property);
   if (!unitless) return [`${value}px`];
   return findRawValues(property, String(value));
 }
