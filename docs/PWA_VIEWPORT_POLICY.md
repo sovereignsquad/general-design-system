@@ -57,6 +57,10 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 
 ## Accessibility mode
 
+To show the stored mode and text size on the first paint, and lift the zoom lock before the app
+loads, add `getGdsAppearanceScript` to the page head: THEME_GOVERNANCE.md, "Remembering the choice
+and painting it first".
+
 A product that locks zoom offers its reader the accessibility mode: render `GdsAccessibilityModeSwitch` in the settings or account surface.
 
 ```tsx
@@ -134,3 +138,22 @@ import { gdsSafeAreaInset } from '@sovereignsquad/gds-theme';
 
 <footer style={{ paddingBottom: gdsSafeAreaInset.bottom }} />;
 ```
+
+### Safe areas in the shells
+
+`DiscoveryShell`, `PublicShell`, `AuthShell`, `PublicFlowShell` and `BottomTabBar` take
+`safeArea`. Insets are zero unless the viewport meta carries `viewport-fit=cover`
+(`getGdsPwaViewportMetaContent({ viewportFit: 'cover' })`).
+
+| Shell | Unset | `vertical` | `all` |
+| --- | --- | --- | --- |
+| `DiscoveryShell`, `PublicShell`, `BottomTabBar` | top and bottom | the same as unset | also left and right |
+| `AuthShell`, `PublicFlowShell` | no inset | top and bottom | all four sides |
+
+With `all`, a padding is `max(own padding, inset)`, so an inset is never added to the padding
+already there; a `DiscoveryShell` side navigation widens by the part of the inset its padding does
+not cover. Left and right are physical, so the layout is correct in both directions. Remove the
+application's own side padding when opting in, and any top inset added to `headerHeight`: the shell
+adds it. `PublicFlowShell` is a card, so give it `safeArea` only where it reaches the screen edges.
+Both side insets are applied as the phone reports them; GDS does not detect which side the camera
+is on.

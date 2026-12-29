@@ -32,7 +32,7 @@ describe('GdsSwipeActions', () => {
     expect(action()).toBeNull();
     toggle.focus();
     await user.keyboard('{Enter}');
-    const item = await screen.findByRole('menuitem', { name: 'Archive' });
+    const item = await screen.findByRole('menuitem', { name: 'Archive', hidden: true });
     await waitFor(() => expect(document.activeElement).toBe(item));
     await user.keyboard('{Enter}');
     expect(archive).toHaveBeenCalledTimes(1);

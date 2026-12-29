@@ -1216,6 +1216,27 @@ export const GATE_MUTANTS = [
  */
 export const RUNTIME_GATE_MUTANTS = [
   {
+    npmScript: 'verify:first-paint-safe-area-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'first-paint-detects-unpainted-colour-scheme',
+      claim: 'Detects a pre-paint script that leaves the stored colour scheme to the application',
+      file: 'packages/gds-theme/src/appearance.ts',
+      find: "    `  root.setAttribute(${literal(GDS_COLOR_SCHEME_ATTRIBUTE)}, scheme);`,\n",
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme'],
+    }, {
+      id: 'safe-area-detects-shell-ignoring-side-insets',
+      claim: 'Detects a shell asked for safeArea="all" whose controls stay inside a side inset',
+      file: 'packages/gds-core/src/DiscoveryShell.tsx',
+      find: "const allSides = safeArea === 'all';",
+      replace: 'const allSides = false;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }],
+  },
+  {
     npmScript: 'verify:theme-preset-ssr-runtime',
     timeoutMs: 900000,
     mutants: [{

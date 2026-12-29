@@ -225,6 +225,16 @@ try {
   await evaluate(client, `${board}.querySelector('[data-gds-kanban-card="draft-proposal"] [data-gds-action-menu]').focus()`);
   await press('Space');
   await waitForCondition(client, `!!document.querySelector('[role="menuitem"]')`);
+  await expect(
+    `(() => {
+      const items = [...document.querySelectorAll('[role="menuitem"]')];
+      const box = items[0].getBoundingClientRect();
+      return items.every((item) => item.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        && items[0].contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    })()`,
+    true,
+    'The open card menu is not visible.',
+  );
   await evaluate(client, `[...document.querySelectorAll('[role="menuitem"]')].find((entry) => entry.textContent === 'Move down').click()`);
   await expect(cardsIn('todo'), 'schedule-review,draft-proposal', 'Move down in the menu failed.');
   await expect(focused, 'draft-proposal', 'Focus was lost after a menu reorder.');

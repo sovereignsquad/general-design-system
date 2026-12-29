@@ -7,6 +7,7 @@ import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { GdsAccessibilityModeProvider, type GdsAccessibilityModeSettings } from './accessibility-mode.client';
 import { gdsTheme, withGdsGovernedVariants } from './theme';
+import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
 import { GdsI18nContext } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
@@ -58,11 +59,16 @@ export interface GdsProviderProps {
    */
   theme?: MantineThemeOverride;
   /**
-   * Colour scheme applied when `forceColorScheme` is unset. Defaults to `'light'`. The provider
-   * stores no user choice: after a reload the scheme returns to this value, and tabs do not sync.
-   * Recipes per product shape: THEME_GOVERNANCE.md, "Colour scheme".
+   * Colour scheme applied when `forceColorScheme` is unset and no choice is stored. Defaults to
+   * `'light'`. Recipes per product shape: THEME_GOVERNANCE.md, "Colour scheme".
    */
   defaultColorScheme?: 'light' | 'dark' | 'auto';
+  /**
+   * localStorage key under which the reader's colour scheme is remembered. Without it the provider
+   * stores nothing and a reload returns to `defaultColorScheme`. Tabs do not sync. Pass the same
+   * key to `getGdsAppearanceScript` so the stored scheme is painted before the app loads.
+   */
+  colorSchemeStorageKey?: string;
   /**
    * Pins the colour scheme, overriding `defaultColorScheme`. While it is set, Mantine's
    * `setColorScheme` does nothing, so a `ThemeToggle` (including the `AppShell` built-in one)
@@ -122,8 +128,32 @@ function resolveDocumentColorScheme(colorScheme: GdsMantineColorScheme) {
   if (colorScheme !== 'auto') {
     return colorScheme;
   }
+  if (typeof window === 'undefined') {
+    return 'light';
+  }
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function readStoredColorScheme(key: string | undefined): GdsMantineColorScheme | undefined {
+  if (!key) return undefined;
+  try {
+    const stored = window.localStorage.getItem(key);
+    return GDS_COLOR_SCHEMES.find((scheme) => scheme === stored);
+  } catch {
+    return undefined;
+  }
+}
+
+/** A `null` value removes the choice. Without storage the choice lasts for this page load. */
+function storeColorScheme(key: string | undefined, value: GdsMantineColorScheme | null) {
+  if (!key) return;
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 function getThemeOwnedCssVariables(theme: MantineThemeOverride): Record<string, string> {
@@ -232,6 +262,7 @@ export function GdsProvider({
   theme = gdsTheme,
   defaultColorScheme = 'light',
   forceColorScheme,
+  colorSchemeStorageKey,
   colorSchemeRootElement,
   cssVariablesSelector = ':root',
   applyDocumentColorScheme = true,
@@ -290,26 +321,33 @@ export function GdsProvider({
   }, [appliesLanguage, locale, dir]);
   const themeCssVariables = useMemo(() => getThemeOwnedCssVariables(theme), [theme]);
   const neutralResolver = useMemo(() => resolveGdsNeutralVariables(themeCssVariables), [themeCssVariables]);
-  const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => ({
-    get: (fallback) => forceColorScheme ?? defaultColorScheme ?? fallback,
-    set: (value) => {
-      (colorSchemeRootElement?.() ?? document.documentElement).setAttribute('data-mantine-color-scheme', resolveDocumentColorScheme(value));
-    },
-    subscribe: () => {},
-    unsubscribe: () => {},
-    clear: () => {
-      (colorSchemeRootElement?.() ?? document.documentElement).setAttribute('data-mantine-color-scheme', resolveDocumentColorScheme(defaultColorScheme));
-    },
-  }), [colorSchemeRootElement, defaultColorScheme, forceColorScheme]);
+  const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => {
+    const apply = (value: GdsMantineColorScheme) => {
+      (colorSchemeRootElement?.() ?? document.documentElement).setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(value));
+    };
+    return {
+      get: (fallback) => forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme ?? fallback,
+      set: (value) => {
+        storeColorScheme(colorSchemeStorageKey, value);
+        apply(value);
+      },
+      subscribe: () => {},
+      unsubscribe: () => {},
+      clear: () => {
+        storeColorScheme(colorSchemeStorageKey, null);
+        apply(defaultColorScheme);
+      },
+    };
+  }, [colorSchemeRootElement, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
 
   useEffect(() => {
     if (!applyDocumentColorScheme) {
       return;
     }
 
-    const requestedScheme = forceColorScheme ?? defaultColorScheme;
-    document.documentElement.setAttribute('data-mantine-color-scheme', resolveDocumentColorScheme(requestedScheme));
-  }, [applyDocumentColorScheme, defaultColorScheme, forceColorScheme]);
+    const requestedScheme = forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme;
+    document.documentElement.setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(requestedScheme));
+  }, [applyDocumentColorScheme, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
 
   return (
     <DirectionProvider initialDirection={dir}>

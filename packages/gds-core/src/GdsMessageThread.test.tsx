@@ -62,7 +62,7 @@ describe('GdsMessageThread actions and reactions (issue 1153)', () => {
     await userEvent.click(chip);
     screen.getByRole('button', { name: /^Actions for message from Ada/ }).focus();
     await userEvent.keyboard('{Enter}');
-    await userEvent.click(await screen.findByRole('menuitem', { name: 'React: Thumbs up' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'React: Thumbs up', hidden: true }));
     expect(onToggle.mock.calls).toEqual([['1', 'up'], ['1', 'up']]);
     await expectNoAxeViolations(container);
   });

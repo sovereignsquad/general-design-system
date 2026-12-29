@@ -5,6 +5,7 @@ import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Alert, Badge, Box, Card, Container, Divider, Group, Stack, Text } from '@mantine/core';
 import { GdsTitle } from './GdsExampleScope.client';
+import { gdsClearInset, gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Props for {@link AuthShell}. */
 export interface AuthShellProps {
@@ -61,6 +62,11 @@ export interface AuthShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Keeps the shell clear of safe-area insets: `vertical` for top and bottom, `all` for every
+   * side. Unset, no inset is applied.
+   */
+  safeArea?: GdsSafeArea;
 }
 
 /**
@@ -142,15 +148,22 @@ export function AuthShell({
   dividerLabel: dividerLabelProp,
   children,
   skipLink,
+  safeArea,
 }: AuthShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink });
+  const landmark = useGdsShellLandmark({ skipLink, safeArea });
   const { t } = useGdsTranslation();
   const dividerLabel = dividerLabelProp ?? t('gds.authShell.dividerLabel', "Or continue with your account");
 
+  const blockPadding = { base: 'section-gap-xloose', md: 'section-gap-2xloose' };
+  const clearBlock = (side: 'top' | 'bottom') => ({
+    base: gdsClearInset(`var(--gds-space-${blockPadding.base})`, side),
+    md: gdsClearInset(`var(--gds-space-${blockPadding.md})`, side),
+  });
+
   return landmark.scope(
-    <Box py={{ base: 'section-gap-xloose', md: 'section-gap-2xloose' }}>
+    <Box {...(safeArea ? { pt: clearBlock('top'), pb: clearBlock('bottom') } : { py: blockPadding })}>
       {landmark.skipLink}
-      <Container {...landmark.mainProps} size="var(--gds-layout-form-max-width, 540px)">
+      <Container {...landmark.mainProps} size="var(--gds-layout-form-max-width, 540px)" style={safeArea === 'all' ? gdsContainerSidePadding() : undefined}>
         <Stack gap="stack-gap-xloose">
           {brand || headerActions ? (
             <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">

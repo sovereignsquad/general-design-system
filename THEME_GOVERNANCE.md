@@ -412,7 +412,7 @@ Consumers must not:
 - run a second scheme library, such as `next-themes`, or toggle a class on `html` to switch schemes
 - declare `color-scheme` in their own CSS
 - write `data-mantine-color-scheme` themselves. Its writers are `GdsProvider`,
-  `useGdsThemePresetState` and Mantine's `ColorSchemeScript`.
+  `useGdsThemePresetState`, `getGdsAppearanceScript` and Mantine's `ColorSchemeScript`.
 
 To style a third-party widget per scheme, read the scheme with Mantine's `useComputedColorScheme()`
 or from the `data-mantine-color-scheme` attribute; never set it. `gds-compliance` does not detect
@@ -454,18 +454,77 @@ const { selection, setScheme } = useGdsThemePresetState({
 - `prefers-color-scheme`, including changes during the session, is followed in (b), and in (c)
   when the stored selection is `auto` at load.
 
+### Remembering the choice and painting it first
+
+`colorSchemeStorageKey` makes `GdsProvider` store the reader's scheme in `localStorage` and start
+from it on the next load, so a `ThemeToggle` (the `AppShell` built-in one included) keeps its
+choice without other wiring. It applies to recipes without `forceColorScheme`, which wins over a
+stored value.
+
+```tsx
+<GdsProvider defaultColorScheme="auto" colorSchemeStorageKey="my-app-scheme">
+```
+
+`getGdsAppearanceScript` returns an inline script that applies the stored scheme, accessibility
+mode and text size to `<html>` before the first paint. Pass it the provider's keys and defaults,
+and the provider's `forceColorScheme` if it has one (the script then ignores the stored scheme),
+place it in `<head>` after the viewport meta, and load `styles.css` in the head.
+
+Server rendering (`suppressHydrationWarning` covers the attributes the script adds to `<html>`):
+
+```tsx
+import { getGdsAppearanceScript } from '@sovereignsquad/gds-theme/server';
+
+const appearance = getGdsAppearanceScript({
+  colorSchemeStorageKey: 'my-app-scheme',
+  defaults: { colorScheme: 'auto' },
+});
+
+<html suppressHydrationWarning>
+  <head>
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: appearance }} />
+  </head>
+  <body>{children}</body>
+</html>;
+```
+
+Static HTML built with Vite:
+
+```ts
+import { getGdsAppearanceScript } from '@sovereignsquad/gds-theme/server';
+
+const appearance = getGdsAppearanceScript({ colorSchemeStorageKey: 'my-app-scheme' });
+
+export default defineConfig({
+  plugins: [{
+    name: 'gds-appearance',
+    transformIndexHtml: () => [{ tag: 'script', children: appearance, injectTo: 'head' }],
+  }],
+});
+```
+
+- Strict content security policy: give the `<script>` element the response's `nonce`, the same
+  value as in `script-src 'nonce-…'`. A static host that cannot issue a nonce lists the script's
+  `sha256` hash instead; the hash changes with the options and with the GDS version.
+- Storage that cannot be read leaves the defaults in place.
+- An app that kept these values under its own keys copies them to the GDS keys with its own
+  one-time script that runs first; GDS migrates no keys.
+- The script writes `<html>` only. A theme's `theme.other.gdsCssVariables` are applied by the
+  provider after load.
+
 ### Current behaviour
 
-- `GdsProvider` does not persist the scheme. Its colour-scheme manager has no storage: after a
-  reload the scheme returns to `forceColorScheme ?? defaultColorScheme`, and tabs do not sync.
+- Without `colorSchemeStorageKey`, `GdsProvider` stores nothing: after a reload the scheme returns
+  to `forceColorScheme ?? defaultColorScheme`. Tabs do not sync with or without it.
 - `AppShell` renders the built-in `ThemeToggle` unless `showThemeToggle={false}`. That toggle
-  passes no `onColorSchemeChange`, so its choice is lost on reload.
+  passes no `onColorSchemeChange`, so only `colorSchemeStorageKey` keeps its choice.
 - Under `forceColorScheme`, Mantine's `setColorScheme` does nothing, so a toggle without
   `onColorSchemeChange` wiring renders and has no effect. `ThemeToggle` still calls
   `onColorSchemeChange`, which is why recipe (c) works with a derived `forceColorScheme`.
 - Mantine's `ColorSchemeScript` reads its own storage key, which neither `GdsProvider` nor
-  `useGdsThemePresetState` writes. In a server-rendered app the first paint uses the script's
-  `defaultColorScheme` or `forceColorScheme`, and a stored choice in (c) applies at hydration.
+  `useGdsThemePresetState` writes. Use `getGdsAppearanceScript` instead. Recipe (c) stores its
+  selection in `useGdsThemePresetState`, which the script does not read, so that choice applies at
+  hydration.
 - No theme object declares which schemes it supports. A theme contrast-checked in one scheme can
   fall below AA in the other, so a single-scheme product leaves the other scheme unreachable
   with recipe (a).

@@ -6,6 +6,7 @@ import { gdsZIndexToken , useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsCountBadge } from './GdsCountBadge';
 import type { PublicNavItem } from './PublicNav';
 import { BOTTOM_TAB_HEIGHT, BOTTOM_TAB_MAX_ITEMS } from './BottomTabBar.shared';
+import { gdsSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Props for {@link BottomTabBar}. */
 export interface BottomTabBarProps {
@@ -21,6 +22,8 @@ export interface BottomTabBarProps {
   /** Accessible name for the `<nav>`. Defaults to `'Primary'`. */
   ariaLabel?: string;
   className?: string;
+  /** `all` also keeps the tabs clear of the left and right safe-area insets. Defaults to `vertical`. */
+  safeArea?: GdsSafeArea;
   /**
    * Overrides rendering for one item; receives the item, its active state, and whether
    * it's the emphasized (raised center) item. A custom render is responsible for
@@ -54,6 +57,7 @@ export function BottomTabBar({
   ariaLabel: ariaLabelProp,
   className,
   renderItem,
+  safeArea = 'vertical',
 }: BottomTabBarProps) {
   const { t } = useGdsTranslation();
   const ariaLabel = ariaLabelProp ?? t('gds.bottomTabBar.ariaLabel', "Primary");
@@ -79,6 +83,7 @@ export function BottomTabBar({
       // Plain attribute, not a React context read, keeps this component server-renderable.
       data-gds-viewport-gated="sm"
       data-gds-tab-bar=""
+      {...(safeArea === 'all' ? gdsSidePadding('0px') : undefined)}
       className={className}
       style={{
         position: 'fixed',

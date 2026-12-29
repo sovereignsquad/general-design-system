@@ -5,12 +5,13 @@ import type { GdsHeaderStyle, GdsNavigationPlacement, GdsPhoneNavigation, GdsSid
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { GdsNavPresentation } from './NavPresentation.client';
-import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea, rem } from '@mantine/core';
+import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea, rem, useDirection } from '@mantine/core';
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
+import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
@@ -137,6 +138,11 @@ export interface DiscoveryShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * `all` also keeps the header, navigation, content and footer clear of the left and right
+   * safe-area insets. Defaults to `vertical`: top and bottom only.
+   */
+  safeArea?: GdsSafeArea;
 }
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
@@ -175,8 +181,11 @@ export function DiscoveryShell({
   headerStyle: headerStyleProp,
   phoneNavigation: phoneNavigationProp,
   skipLink,
+  safeArea = 'vertical',
 }: DiscoveryShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink });
+  const landmark = useGdsShellLandmark({ skipLink, safeArea });
+  const { dir } = useDirection();
+  const allSides = safeArea === 'all';
   const structure = useGdsLayoutStructure();
   const placement = navigation ?? structure.navigation;
   const sidebarStyle = sidebarStyleProp ?? structure.sidebarStyle;
@@ -267,8 +276,31 @@ export function DiscoveryShell({
         [atEnd ? '--app-shell-aside-transform-rtl' : '--app-shell-navbar-transform-rtl']: 'translateX(0)',
       } as CSSProperties)
     : undefined;
+  // The side navigation covers one screen edge, so it widens by the part of that edge's inset
+  // that its own padding does not absorb. As a phone drawer it covers both edges.
+  const navigationSide = (dir === 'rtl') === atEnd ? 'left' : 'right';
+  const gutter = 'var(--gds-space-panel-padding)';
+  const sideGutters = allSides ? gdsSidePadding(gutter) : undefined;
+  const navigationPadding = allSides
+    ? {
+        ...(isMobile ? gdsSidePadding(gutter) : navigationSide === 'left'
+          ? { pl: gdsClearInset(gutter, 'left') }
+          : { pr: gdsClearInset(gutter, 'right') }),
+        ...(footerAtThisWidth ? undefined : { pb: gdsClearInset(gutter, 'bottom') }),
+      }
+    : undefined;
+  // Mantine names the offsets by inline start and end; the insets are physical.
+  const mainPadding = allSides
+    ? {
+        paddingInlineStart: gdsClearInset('calc(var(--app-shell-navbar-offset, 0rem) + var(--app-shell-padding))', dir === 'rtl' ? 'right' : 'left'),
+        paddingInlineEnd: gdsClearInset('calc(var(--app-shell-aside-offset, 0rem) + var(--app-shell-padding))', dir === 'rtl' ? 'left' : 'right'),
+        paddingBottom: gdsClearInset('calc(var(--app-shell-footer-offset, 0rem) + var(--app-shell-padding))', 'bottom'),
+      }
+    : undefined;
   const navigationConfig = {
-    width: sidebarWidth,
+    width: allSides
+      ? `calc(${typeof sidebarWidth === 'number' ? rem(sidebarWidth) : sidebarWidth} + max(0px, ${gdsInset(navigationSide)} - ${gutter}))`
+      : sidebarWidth,
     breakpoint: collapseBreakpoint,
     collapsed: {
       mobile: !opened,
@@ -291,7 +323,7 @@ export function DiscoveryShell({
     >
       {landmark.skipLink}
       <MantineAppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }}>
-        <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap">
+        <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" {...sideGutters}>
           {hideMobileNavigationToggle || bottomBar ? null : (
             <Burger
               ref={mobileToggleRef}
@@ -326,6 +358,7 @@ export function DiscoveryShell({
         id={navbarId}
         p="panel-padding"
         data-gds-mobile-navbar-open={isMobile && opened ? 'true' : undefined}
+        {...navigationPadding}
         style={openMobileNavbarStyle}
         onClickCapture={(event) => {
           if (closeMobileNavigationOnItemSelect && opened && overlaysContent && isNavigationActivationTarget(event.target)) {
@@ -357,20 +390,20 @@ export function DiscoveryShell({
           style={GDS_SHELL_FOOTER_STYLE}
         >
           {bottomBar && !footer ? (
-            <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" data-gds-nav-orientation="horizontal">
+            <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" {...sideGutters} data-gds-nav-orientation="horizontal">
               <Group h={bottomBarHeight} wrap="nowrap">
                 <GdsNavPresentationProvider value={HORIZONTAL_NAV}>{sidebar}</GdsNavPresentationProvider>
               </Group>
             </ScrollArea>
           ) : (
-            <Group h="100%" px="panel-padding" justify="space-around" wrap="nowrap">
+            <Group h="100%" px="panel-padding" justify="space-around" wrap="nowrap" {...sideGutters}>
               {footer}
             </Group>
           )}
         </MantineAppShell.Footer>
       ) : null}
 
-      <MantineAppShell.Main {...landmark.mainProps} onClick={() => {
+      <MantineAppShell.Main {...landmark.mainProps} style={mainPadding} onClick={() => {
         if (overlaysContent) {
           close();
         }

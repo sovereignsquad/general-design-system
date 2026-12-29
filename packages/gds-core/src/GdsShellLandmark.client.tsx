@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import type { GdsSafeArea } from './safe-area';
 
 const MAIN_SELECTOR = 'main, [role="main"]';
 const ACTIVE_MAIN_SELECTOR = 'main:not([role="presentation"]), [role="main"]';
@@ -31,7 +32,7 @@ function hasCompetingMain(region: HTMLElement) {
  * The main landmark and skip link of a GDS shell. The outermost shell renders both; a shell nested
  * in another renders neither. A `main` rendered by the application takes the landmark over.
  */
-export function useGdsShellLandmark({ skipLink = true }: { skipLink?: boolean } = {}) {
+export function useGdsShellLandmark({ skipLink = true, safeArea }: { skipLink?: boolean; safeArea?: GdsSafeArea } = {}) {
   const nested = useGdsInsideShell();
   const { t } = useGdsTranslation();
   const generatedId = `gds-main-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -76,7 +77,7 @@ export function useGdsShellLandmark({ skipLink = true }: { skipLink?: boolean } 
   return {
     mainProps,
     skipLink: nested || !skipLink ? null : (
-      <a className="gds-skip-link" href={`#${generatedId}`} onClick={focusContent}>
+      <a className="gds-skip-link" href={`#${generatedId}`} onClick={focusContent} data-gds-safe-area={safeArea}>
         {t('gds.shell.skipToContent', 'Skip to main content')}
       </a>
     ),

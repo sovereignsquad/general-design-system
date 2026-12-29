@@ -9,6 +9,7 @@ import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
+import { gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Header presentation variant for {@link PublicShell}. */
 export type PublicShellHeaderVariant = 'default' | 'branded-quiet' | 'compact';
@@ -85,6 +86,11 @@ export interface PublicShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * `all` also keeps the header, content, footer and phone navigation clear of the left and right
+   * safe-area insets. Defaults to `vertical`: top and bottom only.
+   */
+  safeArea?: GdsSafeArea;
   classNames?: PublicShellClassNames;
 }
 
@@ -171,8 +177,10 @@ export function PublicShell({
   bottomTab,
   classNames,
   skipLink,
+  safeArea = 'vertical',
 }: PublicShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink });
+  const landmark = useGdsShellLandmark({ skipLink, safeArea });
+  const sideGutters = safeArea === 'all' ? gdsContainerSidePadding() : undefined;
   const structure = useGdsLayoutStructure();
   const headerVariant = headerVariantProp ?? (structure.headerStyle === 'compact' ? 'compact' : 'default');
   const mobileNavigationMode = mobileNavigationModeProp ?? (
@@ -234,7 +242,7 @@ export function PublicShell({
     >
       {landmark.skipLink}
       <AppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }} withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
-        <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0}>
+        <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0} style={sideGutters}>
           <Group
             h="100%"
             justify="space-between"
@@ -263,7 +271,7 @@ export function PublicShell({
 
       {usesSheetMobileNavigation ? (
         <AppShell.Footer withBorder style={GDS_SHELL_FOOTER_STYLE}>
-          <Container size={containerSize} h="100%">
+          <Container size={containerSize} h="100%" style={sideGutters}>
             <Group h="100%" justify="space-around" wrap="nowrap">
               {mobileNavigation}
             </Group>
@@ -289,13 +297,13 @@ export function PublicShell({
           pt={centredTopPadding}
           pb={footer ? mainPadding : clearingPadding(mainPadding)}
           className={classNames?.content}
-          style={centered ? { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: '1 0 auto', width: '100%' } : undefined}
+          style={{ ...sideGutters, ...(centered ? { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: '1 0 auto', width: '100%' } : undefined) }}
         >
           <Stack gap="stack-gap-xloose">{children}</Stack>
         </Container>
         {footer ? (
           <Box component={typeof footer === 'string' ? 'footer' : 'div'} pt="panel-padding-xloose" pb={clearingPadding('panel-padding-xloose')}>
-            <Container size={containerSize}>
+            <Container size={containerSize} style={sideGutters}>
               {typeof footer === 'string' ? (
                 <Text size="sm" c="dimmed">
                   {footer}
@@ -316,6 +324,7 @@ export function PublicShell({
           maxItems={bottomTab?.maxItems}
           onNavItemSelect={bottomTab?.onNavItemSelect}
           className={classNames?.mobileNavigation}
+          safeArea={safeArea}
         />
       ) : null}
     </AppShell>

@@ -96,6 +96,7 @@ export * from './NavPresentation.client';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './AuthShell';
+export type { GdsSafeArea } from './safe-area';
 export * from './SocialAuthButtons';
 export * from './ArticleShell';
 export * from './DocsCodeBlock';
