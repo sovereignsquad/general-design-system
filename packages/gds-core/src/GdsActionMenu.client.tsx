@@ -38,19 +38,21 @@ export interface GdsActionMenuProps {
    * screen the trigger keeps the 44px target. Defaults to `'default'`.
    */
   density?: 'default' | 'compact';
+  /** The trigger and the menu rows grow with the reader's text size. Off by default. */
+  growWithText?: boolean;
 }
 
-const target = { minInlineSize: 'var(--gds-control-height-md)', minBlockSize: 'var(--gds-control-height-md)' };
 
 /**
  * One button that opens a row's actions. Arrow keys, Home, End, Enter and Escape work, focus
  * returns to the button, and the menu flips and shifts to stay inside the viewport. A menu longer
  * than the room on its side of the button scrolls.
  */
-export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange, density = 'default' }: GdsActionMenuProps) {
+export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenChange, density = 'default', growWithText = false }: GdsActionMenuProps) {
   const coarse = useCoarsePointer();
   const compact = density === 'compact';
   const small = compact && !coarse;
+  const height = growWithText ? 'var(--gds-control-height-md-scaled)' : 'var(--gds-control-height-md)';
   // Opening moves focus to the first action that can be chosen.
   const first = actions.find((action) => !action.disabled)?.id;
   return (
@@ -80,7 +82,7 @@ export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenCh
           data-gds-target-exception={small ? 'dense-toolbar' : undefined}
           aria-label={label}
           disabled={disabled}
-          style={small ? undefined : target}
+          style={small ? undefined : { minInlineSize: height, minBlockSize: height }}
           data-gds-action-menu=""
         >
           {icon ?? <GdsIcons.More size="1.1rem" />}
@@ -96,7 +98,7 @@ export function GdsActionMenu({ label, actions, icon, disabled = false, onOpenCh
             c={action.destructive ? GDS_ERROR_TEXT_COLOR : undefined}
             data-destructive={action.destructive || undefined}
             onClick={action.onSelect}
-            style={{ minBlockSize: 'var(--gds-control-height-md)' }}
+            style={{ minBlockSize: height }}
           >
             {action.content ?? action.label}
           </Menu.Item>

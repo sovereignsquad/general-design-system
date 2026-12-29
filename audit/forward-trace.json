@@ -4,7 +4,7 @@
   "cellsEvaluated": 2785,
   "obligationsSatisfied": {
     "listed": 554,
-    "demoed": 424,
+    "demoed": 425,
     "explained": 278,
     "variationsShown": 547,
     "useCase": 173
@@ -4083,22 +4083,6 @@
       ]
     },
     {
-      "token": "--gds-control-height-md-scaled",
-      "role": "control-height-md-scaled",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-control-height-lg-scaled",
       "role": "control-height-lg-scaled",
       "declaredIn": [
@@ -5491,6 +5475,21 @@
     {
       "token": "--gds-space-3xl",
       "role": "space-3xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-control-height-md-scaled",
+      "role": "control-height-md-scaled",
       "declaredIn": [
         "styles.css"
       ],

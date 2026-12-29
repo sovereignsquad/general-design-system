@@ -12,6 +12,7 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsSortableList` takes `onDragStart`, `onDragCancel` and `onDragEnd`; `moveControls="menu"`, which opens Move up and Move down from the handle; and `rowProps` for the look of a row.
 - `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`.
 - The handle of `GdsSortableList` no longer blocks scrolling and pinch zoom. On a touch screen a hold of 150ms picks the row up, where any movement did before.
+- `GdsSwipeActions` takes `group`, so that one row at a time shows its buttons, and `onOpenChange`. Its buttons grow with the reader's text size, as `GdsActionMenu growWithText` does.
 
 ### Named sizes, device hooks, fixed colours and a file button (#1289)
 

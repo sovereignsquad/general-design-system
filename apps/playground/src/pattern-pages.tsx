@@ -3041,6 +3041,7 @@ function SwipeActionsDemo() {
           <GdsSwipeActions
             key={item}
             label={item}
+            group="swipe-demo"
             actions={[{ id: 'archive', label: 'Archive', onSelect: () => setItems((current) => current.filter((entry) => entry !== item)) }]}
           >
             <BodyText>{item}</BodyText>
