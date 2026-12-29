@@ -1153,9 +1153,12 @@ function OverlayAliasDemo() {
 function ConfirmServiceDemo() {
   const { prompt, confirmDestructive } = useGdsConfirm();
   const [name, setName] = useState('Launch plan');
+  const [note, setNote] = useState('');
+  const draft = useRef('');
   return (
     <GdsStack gap="sm">
       <BodyText>Project name: {name}</BodyText>
+      {note ? <BodyText>{note}</BodyText> : null}
       <GdsInline gap="sm">
         <SemanticButton
           action="edit"
@@ -1164,6 +1167,23 @@ function ConfirmServiceDemo() {
           onClick={async () => {
             const next = await prompt({ title: 'Rename project', label: 'Project name', defaultValue: name, maxLength: 40 });
             if (next !== null) setName(next);
+          }}
+        />
+        <SemanticButton
+          action="edit"
+          label="Write a note"
+          variant="default"
+          onClick={async () => {
+            const next = await prompt({
+              title: 'Note for the team',
+              label: 'Note',
+              description: 'The text stays here if you close this window before saving.',
+              multiline: true,
+              defaultValue: draft.current,
+              onChange: (value) => { draft.current = value; },
+              maxLength: 400,
+            });
+            if (next !== null) setNote(next);
           }}
         />
         <SemanticButton

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "643f640b7375b4cebc10790416f925a71e22bcae",
+  "commit": "6f7e5a1f701d15e506036132c8ba5a54d8641109",
   "counts": {
     "token-published": 580,
     "token-declared": 540,
@@ -51048,7 +51048,7 @@
       "name": "GdsConfirmProviderProps.children",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 139
+        "line": 146
       },
       "type": "ReactNode"
     },
@@ -51058,7 +51058,7 @@
       "name": "GdsConfirmProviderProps.defaultTimeoutMs",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 139
+        "line": 146
       },
       "type": "number"
     },
@@ -51068,7 +51068,7 @@
       "name": "GdsConfirmProviderProps.onConfirmationEvent",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 139
+        "line": 146
       },
       "type": "(event: GdsConfirmationEvent) => void"
     },
@@ -51078,7 +51078,7 @@
       "name": "GdsToastProviderProps.children",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 553
+        "line": 584
       },
       "type": "ReactNode"
     },
@@ -51088,7 +51088,7 @@
       "name": "GdsToastProviderProps.viewport",
       "source": {
         "file": "packages/gds-core/src/FeedbackRuntime.client.tsx",
-        "line": 553
+        "line": 584
       },
       "type": "boolean | GdsToastViewportProps"
     },
@@ -65410,7 +65410,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:de#6558",
@@ -65420,7 +65420,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:es#6559",
@@ -65430,7 +65430,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:fr#6560",
@@ -65440,7 +65440,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:he#6561",
@@ -65450,7 +65450,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:hu#6562",
@@ -65460,7 +65460,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:it#6563",
@@ -65470,7 +65470,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:ja#6564",
@@ -65480,7 +65480,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:ko#6565",
@@ -65490,7 +65490,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:ru#6566",
@@ -65500,7 +65500,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "locale-pack-site:zh#6567",
@@ -65510,7 +65510,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2731
+      "keyCount": 2735
     },
     {
       "id": "route:/#6568",

@@ -1,9 +1,9 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { ReactNode } from 'react';
 import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { Alert, Button, Group, Paper, Stack, Text, TextInput } from '@mantine/core';
+import { Alert, Button, Group, Paper, Stack, Text, TextInput, Textarea } from '@mantine/core';
 import { ConfirmDialog, type GdsTypedTextMatch } from './ConfirmDialog';
 import { holdComposingEnter } from './composingEnter';
 import { GdsNotificationProvider, GdsToastViewport, useGdsNotifications, type GdsToastViewportProps } from './Notifications.client';
@@ -42,7 +42,7 @@ export interface ConfirmRequest {
 export type GdsTypedTargetGuard<TTyped extends boolean> =
   { requireTypedTarget?: TTyped } & ([TTyped] extends [true] ? { targetName: string } : unknown);
 
-/** A request for one line of text, shown by `useGdsConfirm().prompt`. */
+/** A request for text, shown by `useGdsConfirm().prompt`. */
 export interface GdsPromptRequest {
   /** Identifies the dialog in confirmation events. */
   id?: string;
@@ -51,9 +51,16 @@ export interface GdsPromptRequest {
   label: string;
   /** Help text under the label. */
   description?: ReactNode;
-  /** Initial value, selected when the dialog opens. */
+  /** Initial value. It is selected when the dialog opens; in a `multiline` field the cursor goes to its end. */
   defaultValue?: string;
   placeholder?: string;
+  /**
+   * Shows a field for several lines that grows with the text. Enter starts a new line, and Ctrl or
+   * Command with Enter submits.
+   */
+  multiline?: boolean;
+  /** Called with the text as it is typed, for example to keep a draft for the next `defaultValue`. */
+  onChange?: (value: string) => void;
   /** Semantic action id for the confirm button; defaults to `save`. */
   confirmAction?: SemanticAction;
   /** Semantic action id for the cancel button; defaults to `cancel`. */
@@ -78,7 +85,7 @@ export interface GdsConfirmApi {
   confirmDestructive: (request: ConfirmRequest & { targetName: string }) => Promise<boolean>;
   /** Runs a full destructive-action flow (validate, execute, optional undo) and resolves with the result. */
   confirmAction: <TPayload = unknown, TTyped extends boolean = false>(request: Omit<GdsConfirmationRequest<TPayload>, 'requireTypedTarget'> & GdsTypedTargetGuard<TTyped>) => Promise<GdsDestructiveActionResult<TPayload>>;
-  /** Asks for one line of text and resolves to it, or to `null` when the user cancels. */
+  /** Asks for text, one line or `multiline`, and resolves to it, or to `null` when the user cancels. */
   prompt: (request: GdsPromptRequest) => Promise<string | null>;
 }
 
@@ -222,6 +229,33 @@ function PromptDialog({ request, onDone }: { request: GdsPromptRequest; onDone: 
     ? undefined
     : t('gds.confirm.charactersLeft', '{count} characters left').replace('{count}', String(Math.max(0, maxLength - value.length)));
 
+  const change = (next: string) => {
+    setValue(next);
+    setError(undefined);
+    request.onChange?.(next);
+  };
+  const fieldProps = {
+    label: request.label,
+    description: request.description || remaining ? (
+      <>
+        {request.description}
+        {request.description && remaining ? ' ' : null}
+        {remaining}
+      </>
+    ) : undefined,
+    error,
+    value,
+    placeholder: request.placeholder,
+    maxLength,
+    readOnly: validating,
+    'data-autofocus': true,
+  };
+  const onMultilineKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    event.currentTarget.form?.requestSubmit();
+  };
+
   return (
     <ConfirmDialog
       opened
@@ -235,31 +269,28 @@ function PromptDialog({ request, onDone }: { request: GdsPromptRequest; onDone: 
       isDanger={false}
       loading={validating}
       confirmDisabled={required && !result.trim()}
-      field={(
-        <TextInput
-          label={request.label}
-          description={request.description || remaining ? (
-            <>
-              {request.description}
-              {request.description && remaining ? ' ' : null}
-              {remaining}
-            </>
-          ) : undefined}
-          error={error}
-          value={value}
-          placeholder={request.placeholder}
-          maxLength={maxLength}
-          readOnly={validating}
-          onChange={(event) => {
-            setValue(event.currentTarget.value);
-            setError(undefined);
+      field={request.multiline ? (
+        <Textarea
+          {...fieldProps}
+          autosize
+          minRows={3}
+          maxRows={8}
+          onChange={(event) => change(event.currentTarget.value)}
+          onKeyDown={onMultilineKeyDown}
+          onFocus={(event) => {
+            if (!selected.current) event.currentTarget.setSelectionRange(value.length, value.length);
+            selected.current = true;
           }}
+        />
+      ) : (
+        <TextInput
+          {...fieldProps}
+          onChange={(event) => change(event.currentTarget.value)}
           onKeyDown={holdComposingEnter}
           onFocus={(event) => {
             if (!selected.current) event.currentTarget.select();
             selected.current = true;
           }}
-          data-autofocus
         />
       )}
     >

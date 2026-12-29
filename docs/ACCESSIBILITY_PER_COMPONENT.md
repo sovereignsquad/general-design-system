@@ -172,6 +172,7 @@ Confirmation and prompt dialogs:
 
 - The text field is labelled; a typed-target label contains the target name, isolated with `<bdi>`, and its description says the button is enabled when the text matches.
 - Focus starts in the field, Enter submits only while the button is enabled and not during input-method composition, and focus returns to the invoking control.
+- In a `multiline` prompt Enter starts a new line; Ctrl or Command with Enter submits. The Save button does the same without a shortcut.
 - A validation message is tied to the field with `aria-invalid` and `aria-describedby`.
 
 Browse canvas (`GdsBrowseCanvas`):

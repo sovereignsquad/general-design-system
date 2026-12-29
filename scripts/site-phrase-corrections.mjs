@@ -9,6 +9,10 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Note": "备注",
+    "Write a note": "写备注",
+    "Note for the team": "给团队的备注",
+    "The text stays here if you close this window before saving.": "如果在保存前关闭此窗口，文本仍会保留在这里。",
     "Continue": "继续",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "白色品牌色",
@@ -181,6 +185,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "通过带标签的字段、内联验证和一项提交操作收集结构化输入。对于日期，请使用 GdsDateInput（一天）、GdsDateTimeInput（日期和时间）或 GdsDateRangeInput（一段日期）。对于通过电子邮件或短信发送的验证码，请使用 GdsOneTimeCodeInput。",
   },
   ko: {
+    "Note": "메모",
+    "Write a note": "메모 작성",
+    "Note for the team": "팀에 남기는 메모",
+    "The text stays here if you close this window before saving.": "저장하기 전에 이 창을 닫아도 텍스트는 여기에 남아 있습니다.",
     "Continue": "계속",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "흰색 브랜드 색상",
@@ -346,6 +354,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "레이블이 지정된 필드, 인라인 유효성 검사 및 하나의 제출 작업을 통해 구조화된 입력을 수집합니다. 날짜에는 GdsDateInput(하루), GdsDateTimeInput(날짜 및 시간) 또는 GdsDateRangeInput(날짜 범위)을 사용합니다. 이메일이나 문자 메시지로 전송된 코드에는 GdsOneTimeCodeInput을 사용하세요.",
   },
   ar: {
+    "Note": "ملاحظة",
+    "Write a note": "كتابة ملاحظة",
+    "Note for the team": "ملاحظة للفريق",
+    "The text stays here if you close this window before saving.": "يبقى النص هنا إذا أغلقت هذه النافذة قبل الحفظ.",
     "Continue": "متابعة",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "لون علامة تجارية أبيض",
@@ -453,6 +465,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "اجمع المدخلات المنظمة باستخدام حقول ذات تسميات وتحقق مضمن وإجراء إرسال واحد. للتواريخ، استخدم GdsDateInput (يوم واحد) أو GdsDateTimeInput (يوم ووقت) أو GdsDateRangeInput (فترة من الأيام). لرمز مرسل عبر البريد الإلكتروني أو رسالة نصية، استخدم GdsOneTimeCodeInput.",
   },
   de: {
+    "Note": "Notiz",
+    "Write a note": "Notiz schreiben",
+    "Note for the team": "Notiz für das Team",
+    "The text stays here if you close this window before saving.": "Der Text bleibt hier erhalten, wenn Sie dieses Fenster vor dem Speichern schließen.",
     "Continue": "Weiter",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Weiße Markenfarbe",
@@ -565,6 +581,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Sign-in fields": "Anmeldefelder",
   },
   es: {
+    "Note": "Nota",
+    "Write a note": "Escribir una nota",
+    "Note for the team": "Nota para el equipo",
+    "The text stays here if you close this window before saving.": "El texto se conserva aquí si cierras esta ventana antes de guardar.",
     "Continue": "Continuar",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Color de marca blanco",
@@ -668,6 +688,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Introduzca su contraseña",
   },
   fr: {
+    "Note": "Note",
+    "Write a note": "Écrire une note",
+    "Note for the team": "Note pour l’équipe",
+    "The text stays here if you close this window before saving.": "Le texte reste ici si vous fermez cette fenêtre avant d’enregistrer.",
     "Continue": "Continuer",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Couleur de marque blanche",
@@ -772,6 +796,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The code does not match. Try again.": "Le code ne correspond pas. Réessayez.",
   },
   he: {
+    "Note": "הערה",
+    "Write a note": "כתיבת הערה",
+    "Note for the team": "הערה לצוות",
+    "The text stays here if you close this window before saving.": "הטקסט נשאר כאן אם סוגרים את החלון לפני השמירה.",
     "Continue": "המשך",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "צבע מותג לבן",
@@ -876,6 +904,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "One field for a numeric code: number keyboard, autofill of the received code, and paste with spaces or dashes.": "שדה אחד לקוד מספרי: מקלדת מספרים, מילוי אוטומטי של הקוד שהתקבל והדבקה עם רווחים או מקפים.",
   },
   hu: {
+    "Note": "Megjegyzés",
+    "Write a note": "Megjegyzés írása",
+    "Note for the team": "Megjegyzés a csapatnak",
+    "The text stays here if you close this window before saving.": "A szöveg itt marad, ha mentés előtt bezárja ezt az ablakot.",
     "Continue": "Tovább",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Fehér márkaszín",
@@ -990,6 +1022,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "Gyűjtsön strukturált adatokat címkézett mezőkkel, soron belüli ellenőrzéssel és egyetlen küldési művelettel. Dátumokhoz használja a GdsDateInput (egy nap), a GdsDateTimeInput (nap és időpont) vagy a GdsDateRangeInput (több napos időszak) komponenst. E-mailben vagy SMS-ben küldött kódhoz használja a GdsOneTimeCodeInput komponenst.",
   },
   it: {
+    "Note": "Nota",
+    "Write a note": "Scrivi una nota",
+    "Note for the team": "Nota per il team",
+    "The text stays here if you close this window before saving.": "Il testo resta qui se chiudi questa finestra prima di salvare.",
     "Continue": "Continua",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Colore del marchio bianco",
@@ -1093,6 +1129,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Inserisci la password",
   },
   ja: {
+    "Note": "メモ",
+    "Write a note": "メモを書く",
+    "Note for the team": "チームへのメモ",
+    "The text stays here if you close this window before saving.": "保存する前にこのウィンドウを閉じても、テキストはここに残ります。",
     "Continue": "続ける",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "白のブランドカラー",
@@ -1193,6 +1233,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "ラベル付きフィールド、インライン検証、および 1 つの送信アクションを使用して構造化入力を収集します。日付には、GdsDateInput (1 日)、GdsDateTimeInput (日付と時刻)、または GdsDateRangeInput (日付の範囲) を使用します。電子メールまたはテキスト メッセージで送信されるコードには、GdsOneTimeCodeInput を使用します。",
   },
   ru: {
+    "Note": "Заметка",
+    "Write a note": "Написать заметку",
+    "Note for the team": "Заметка для команды",
+    "The text stays here if you close this window before saving.": "Текст останется здесь, если закрыть это окно до сохранения.",
     "Continue": "Продолжить",
     "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope": "MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope",
     "White brand colour": "Белый цвет бренда",
