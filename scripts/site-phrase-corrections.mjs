@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "占满整个屏幕的聊天：页头、消息、消息输入框和底部栏。请在手机上打开，配合键盘试用。",
     "Demo conversation": "演示对话",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "演示对话。您输入的内容只保留在此页面，重新加载后就会消失。",
@@ -148,6 +149,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "通过带标签的字段、内联验证和一项提交操作收集结构化输入。对于日期，请使用 GdsDateInput（一天）、GdsDateTimeInput（日期和时间）或 GdsDateRangeInput（一段日期）。对于通过电子邮件或短信发送的验证码，请使用 GdsOneTimeCodeInput。",
   },
   ko: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "화면을 가득 채우는 채팅입니다. 헤더, 메시지, 메시지 입력란, 하단 바로 구성됩니다. 휴대폰에서 열어 키보드로 사용해 보세요.",
     "Demo conversation": "데모 대화",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "데모 대화입니다. 입력한 내용은 이 페이지에만 남고 새로 고치면 사라집니다.",
@@ -280,6 +282,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "레이블이 지정된 필드, 인라인 유효성 검사 및 하나의 제출 작업을 통해 구조화된 입력을 수집합니다. 날짜에는 GdsDateInput(하루), GdsDateTimeInput(날짜 및 시간) 또는 GdsDateRangeInput(날짜 범위)을 사용합니다. 이메일이나 문자 메시지로 전송된 코드에는 GdsOneTimeCodeInput을 사용하세요.",
   },
   ar: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "محادثة تملأ الشاشة: الترويسة والرسائل ومربع الرسالة والشريط السفلي. افتحها على هاتف لتجربتها مع لوحة المفاتيح.",
     "Demo conversation": "محادثة تجريبية",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "محادثة تجريبية. ما تكتبه يبقى في هذه الصفحة ويختفي بعد إعادة التحميل.",
@@ -354,6 +357,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "اجمع المدخلات المنظمة باستخدام حقول ذات تسميات وتحقق مضمن وإجراء إرسال واحد. للتواريخ، استخدم GdsDateInput (يوم واحد) أو GdsDateTimeInput (يوم ووقت) أو GdsDateRangeInput (فترة من الأيام). لرمز مرسل عبر البريد الإلكتروني أو رسالة نصية، استخدم GdsOneTimeCodeInput.",
   },
   de: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "Ein Chat, der den Bildschirm ausfüllt: Kopfzeile, Nachrichten, Nachrichtenfeld und untere Leiste. Öffnen Sie ihn auf einem Telefon, um ihn mit der Tastatur auszuprobieren.",
     "Demo conversation": "Demo-Unterhaltung",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Demo-Unterhaltung. Was Sie schreiben, bleibt auf dieser Seite und ist nach dem Neuladen weg.",
@@ -433,6 +437,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Sign-in fields": "Anmeldefelder",
   },
   es: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "Un chat que llena la pantalla: encabezado, mensajes, cuadro de mensaje y barra inferior. Ábralo en un teléfono para probarlo con el teclado.",
     "Demo conversation": "Conversación de demostración",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Conversación de demostración. Lo que escriba se queda en esta página y desaparece al recargarla.",
@@ -503,6 +508,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Introduzca su contraseña",
   },
   fr: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "Un chat qui remplit l’écran : en-tête, messages, zone de saisie et barre inférieure. Ouvrez-le sur un téléphone pour l’essayer avec le clavier.",
     "Demo conversation": "Conversation de démonstration",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Conversation de démonstration. Ce que vous écrivez reste sur cette page et disparaît après un rechargement.",
@@ -574,6 +580,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The code does not match. Try again.": "Le code ne correspond pas. Réessayez.",
   },
   he: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "צ׳אט שממלא את המסך: כותרת, הודעות, תיבת הודעה וסרגל תחתון. פתחו אותו בטלפון כדי לנסות אותו עם המקלדת.",
     "Demo conversation": "שיחת הדגמה",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "שיחת הדגמה. מה שתכתבו נשאר בדף הזה ונעלם אחרי טעינה מחדש.",
@@ -645,6 +652,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "One field for a numeric code: number keyboard, autofill of the received code, and paste with spaces or dashes.": "שדה אחד לקוד מספרי: מקלדת מספרים, מילוי אוטומטי של הקוד שהתקבל והדבקה עם רווחים או מקפים.",
   },
   hu: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "A képernyőt kitöltő csevegés: fejléc, üzenetek, üzenetmező és alsó sáv. Nyissa meg telefonon, és próbálja ki a billentyűzettel.",
     "Demo conversation": "Bemutató beszélgetés",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Bemutató beszélgetés. Amit ír, ezen az oldalon marad, és újratöltés után eltűnik.",
@@ -726,6 +734,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "Gyűjtsön strukturált adatokat címkézett mezőkkel, soron belüli ellenőrzéssel és egyetlen küldési művelettel. Dátumokhoz használja a GdsDateInput (egy nap), a GdsDateTimeInput (nap és időpont) vagy a GdsDateRangeInput (több napos időszak) komponenst. E-mailben vagy SMS-ben küldött kódhoz használja a GdsOneTimeCodeInput komponenst.",
   },
   it: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "Una chat che riempie lo schermo: intestazione, messaggi, casella del messaggio e barra inferiore. Aprila su un telefono per provarla con la tastiera.",
     "Demo conversation": "Conversazione dimostrativa",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Conversazione dimostrativa. Ciò che scrivi resta in questa pagina e scompare dopo il ricaricamento.",
@@ -796,6 +805,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Inserisci la password",
   },
   ja: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "画面全体に表示されるチャットです。ヘッダー、メッセージ、入力欄、下部バーで構成されています。スマートフォンで開き、キーボードを使って試してください。",
     "Demo conversation": "デモの会話",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "デモの会話です。入力した内容はこのページだけに残り、再読み込みすると消えます。",
@@ -863,6 +873,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "ラベル付きフィールド、インライン検証、および 1 つの送信アクションを使用して構造化入力を収集します。日付には、GdsDateInput (1 日)、GdsDateTimeInput (日付と時刻)、または GdsDateRangeInput (日付の範囲) を使用します。電子メールまたはテキスト メッセージで送信されるコードには、GdsOneTimeCodeInput を使用します。",
   },
   ru: {
+    "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention": "GdsMessageThread / GdsAnchoredLayout / GdsChatComposer / GdsMention",
     "A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.": "Чат на весь экран: заголовок, сообщения, поле ввода и нижняя панель. Откройте его на телефоне, чтобы попробовать с клавиатурой.",
     "Demo conversation": "Демонстрационная беседа",
     "Demo conversation. What you write stays on this page and is gone after a reload.": "Демонстрационная беседа. То, что вы напишете, остаётся на этой странице и исчезает после перезагрузки.",

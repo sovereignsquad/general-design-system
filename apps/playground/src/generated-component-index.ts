@@ -787,8 +787,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
   },
   {
     "name": "GdsAnchoredLayout",
-    "status": "exempt",
-    "reason": "Layout composition that holds a composer below a conversation (GdsAnchoredLayout.client), registered via GdsMessageThread on the message-thread row."
+    "status": "registered",
+    "home": {
+      "id": "message-thread",
+      "family": "data",
+      "section": "Search & Data Views"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsAreaChart",

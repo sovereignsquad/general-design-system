@@ -1,10 +1,10 @@
 {
-  "evaluated": 1572,
+  "evaluated": 1579,
   "gapCount": 333,
-  "excludedCount": 95,
+  "excludedCount": 96,
   "byKind": {
     "prop": {
-      "evaluated": 1413,
+      "evaluated": 1420,
       "gaps": 299
     },
     "variant": {
@@ -556,7 +556,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -570,7 +570,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -584,7 +584,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -598,7 +598,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -612,7 +612,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -626,7 +626,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -640,7 +640,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -654,7 +654,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -668,7 +668,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -682,7 +682,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -696,7 +696,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ChatSurface.tsx",
-        "line": 34
+        "line": 35
       },
       "unmet": [
         {
@@ -878,7 +878,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -892,7 +892,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -906,7 +906,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -920,7 +920,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -934,7 +934,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -948,7 +948,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 86
+        "line": 87
       },
       "unmet": [
         {
@@ -1004,7 +1004,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -1018,7 +1018,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {

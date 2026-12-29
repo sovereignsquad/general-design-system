@@ -2569,9 +2569,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsAnchoredLayout",
     "title": "GdsAnchoredLayout",
-    "href": "/components#component-GdsAnchoredLayout",
+    "href": "/patterns/data#entry-message-thread",
     "group": "Components",
-    "description": "Its row on the Components page.",
+    "description": "Message Thread · Search & Data Views",
     "keywords": []
   },
   {
