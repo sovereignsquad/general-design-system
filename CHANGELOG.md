@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Button label height on Mantine 9
+
+- A wrapped button label on Mantine 9, in accessibility mode or with `wrap` or `data-gds-button-wrap`, keeps the full height of its lines: Mantine's text-box trimming is off for it.
+
 ### Long words in button labels
 
 - In accessibility mode, and in a button with `wrap` or `data-gds-button-wrap`, a word longer than the button breaks instead of being cut off where the browser cannot hyphenate it, and the icon beside it keeps its width.
