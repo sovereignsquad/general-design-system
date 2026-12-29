@@ -20,6 +20,10 @@ All notable policy changes to the General Design System are recorded here.
 - Enlarged headings stop growing at `--gds-heading-max-size`, 10% of the viewport width or the theme's largest heading at 100% text, whichever is larger. Headings at 100% text are unchanged. A theme sets it with `headingMaxSize`. A heading word longer than its line breaks under every theme.
 - `GdsFileButton`: a button that opens the file dialog, with `accept`, `multiple` and `onFiles`.
 
+### Light and dark colours in built apps
+
+- Colours the stylesheet writes with `light-dark()` are valid after a build that lowers it, as Vite's does. Both values were joined, so error text (`--gds-text-danger`), the link colour (`--gds-text-link`) and other colours a theme does not set itself fell back to the inherited colour. The stylesheet now sets `color-scheme` for each Mantine scheme. A dev server and a native `light-dark()` were not affected. (#1293)
+
 ### Sign-in and form parts
 
 - `GdsOneTimeCodeInput`: one field for a numeric code, with the numeric keyboard, `one-time-code` autofill, paste with spaces or dashes, `length` (6 by default), `onComplete`, `error` and `disabled`. Its label and hint are translated.
