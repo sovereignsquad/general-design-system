@@ -18,3 +18,10 @@ describe('[data-gds-button-wrap]', () => {
     expect(body.replace(/var\([^()]*\)/g, '')).not.toMatch(/\d(px|rem|em)\b/);
   });
 });
+
+describe('button labels in accessibility mode', () => {
+  it('lays the label out as a block, so a long word can break', () => {
+    expect(css).toMatch(/html\[data-gds-accessibility-mode='on'\] \.mantine-Button-label \{\s*display: block;\s*height: auto;\s*min-width: 0;/);
+    expect(body).toContain('display: block');
+  });
+});

@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Long words in button labels
+
+- In accessibility mode, and in a button with `wrap` or `data-gds-button-wrap`, a word longer than the button breaks instead of being cut off where the browser cannot hyphenate it, and the icon beside it keeps its width.
+
 ### Checks for hand-written values
 
 Both rules are off by default in 7.x.

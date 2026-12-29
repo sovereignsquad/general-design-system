@@ -1403,6 +1403,14 @@ export const RUNTIME_GATE_MUTANTS = [
       once: true,
       requiresBuild: ['playground'],
     }, {
+      id: 'word-wrap-detects-clipped-button-labels',
+      claim: 'Detects a button label cut off where a long word cannot be hyphenated',
+      file: 'packages/gds-theme/styles.css',
+      find: '  display: block;\n  height: auto;\n  min-width: 0;\n',
+      replace: '  height: auto;\n  min-width: 0;\n',
+      once: true,
+      requiresBuild: ['playground'],
+    }, {
       id: 'word-wrap-detects-clipped-badge-labels',
       claim: 'Detects a badge label cut off in accessibility mode',
       file: 'packages/gds-theme/styles.css',
