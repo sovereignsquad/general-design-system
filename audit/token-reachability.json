@@ -1,7 +1,7 @@
 {
   "declared": 712,
-  "referenced": 460,
-  "extensionPoints": 126,
+  "referenced": 461,
+  "extensionPoints": 125,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -624,13 +624,6 @@
     },
     {
       "token": "--gds-control-height-lg-scaled",
-      "classification": "extension-point",
-      "reason": "Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-control-height-md-scaled",
       "classification": "extension-point",
       "reason": "Control height times the accessibility text scale, offered for tap sizes a product sets (docs/THEME_STYLING_HOOKS.md). GDS controls grow with their text.",
       "reviewBy": "2027-08-01",
