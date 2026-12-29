@@ -886,6 +886,8 @@ the same token; without it `p="card-padding"` renders 0px. `theme.test.ts` check
 spellings, and `verify:theme-geometry-runtime` measures a style-prop role (`panel-padding`,
 `pill-padding`) in every preset.
 
+No `space` step is 6px or 8px. Use `text-gap` (6px) and `text-gap-loose` (8px), or `list-item-padding-xtight` and `-tight` inside a row; where no role fits the meaning, use `2xs` (4px) or `xs` (10px).
+
 Default tiers (`GDS_DEFAULT_SPACE_ROLES`), in px at the default scale:
 
 | Roles | `2xtight` | `xtight` | `tight` | `default` | `loose` | `xloose` | `2xloose` |

@@ -16,6 +16,8 @@
   },
   "files": [
     "index.js",
+    "numeric-values.js",
+    "generated-design-values.js",
     "generated-accent-background-vars.js"
   ],
   "publishConfig": {

@@ -46,6 +46,62 @@ function isColorValue(value, { named = true, themeKeys = false } = {}) {
   return SHORT_HEX_WORD.test(text) || (named && NAMED_WORD.test(text));
 }
 
+const CSS_HEX = /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/;
+const CSS_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi;
+// Stylesheet properties whose value can hold a colour, logical and vendor forms included.
+const CSS_COLOR_PROPERTY = /^(?:--[\w-]+|(?:[\w-]+-)?color|(?:-webkit-)?(?:background|border|outline|column-rule|text-decoration|text-emphasis|text-stroke|box-shadow|text-shadow|box-reflect|filter|backdrop-filter|fill|stroke)(?:-[\w-]+)?)$/;
+
+/**
+ * True when a relative colour, `rgb(from var(--c) 255 0 0)`, takes no channel from its origin.
+ * Keeping one, `hsl(from var(--c) h s 30%)`, or computing one is a derivation of the origin.
+ */
+function replacesEveryChannel(args) {
+  let channels = args.replace(/^\s*from\b/i, ' ');
+  for (let previous = ''; previous !== channels;) {
+    previous = channels;
+    channels = channels.replace(/[\w-]+\([^()]*\)/g, 'x');
+  }
+  const words = channels.split('/')[0].trim().split(/\s+/);
+  const literal = words.filter((word) => /^(?:[+-]?\d*\.?\d+(?:%|deg|grad|rad|turn)?|none)$/i.test(word));
+  return literal.length >= 3 && !words.some((word) => /^(?:[rgbhslwacxyz]|alpha)$/i.test(word));
+}
+
+/**
+ * True when a colour function's arguments, with every `var()` blanked, still write a channel.
+ * A `calc()` on a token channel and an alpha beside token channels, `rgb(var(--rgb), 0.5)` or `rgb(var(--rgb) / 0.5)`, is not one.
+ */
+function hasLiteralChannel(text, from) {
+  let depth = 1;
+  let end = from;
+  for (; end < text.length && depth > 0; end += 1) {
+    if (text[end] === '(') depth += 1;
+    else if (text[end] === ')') depth -= 1;
+  }
+  const args = text.slice(from, depth ? end : end - 1);
+  if (/^\s*from\b/i.test(args)) return replacesEveryChannel(args);
+  // A `calc()` missing an operand did its arithmetic on a `var()`.
+  // The leading word is `color()`'s colour space, which may hold digits.
+  const body = args
+    .replace(/calc\(\s*[*/+-][^()]*\)|calc\([^()]*[*/+-]\s*\)/gi, ' ')
+    .replace(/^\s*[a-z][\w-]*/i, '');
+  const items = body.split('/')[0].split(',');
+  const isAlpha = items.length === 4 || (items.length === 2 && !items[0].trim());
+  return /\d/.test((isAlpha ? items.slice(0, -1) : items).join(' '));
+}
+
+/**
+ * The first colour literal in a stylesheet value that holds no strings, `url()` or `var()`,
+ * or null. Named colours count only for a colour property or a custom property.
+ */
+export function cssValueColor(property, value) {
+  const hex = value.match(CSS_HEX);
+  if (hex) return hex[0];
+  for (const match of value.matchAll(CSS_FUNCTION)) {
+    if (hasLiteralChannel(value, match.index + match[0].length)) return `${match[0]})`;
+  }
+  return CSS_COLOR_PROPERTY.test(property) ? value.match(NAMED_WORD)?.[0] ?? null : null;
+}
+
 /** The JSX element that owns the attribute at `index`. */
 function elementName({ tokens, partners }, index) {
   for (let i = index - 1; i >= 0; i -= 1) {

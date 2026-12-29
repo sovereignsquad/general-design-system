@@ -26,6 +26,7 @@
   "owner": "gds-platform",
   "lastReviewedAt": "2026-05-29",
   "compliance": {
+    "rawCssValues": { "enabled": true },
     "approvedThemeLanes": [
       "gdsTheme",
       "gdsDarkPublicTheme",

@@ -8,6 +8,7 @@ import {
   formatReport,
   runComplianceCheck,
   runManifestValidation,
+  updateCssBaseline,
 } from '../index.js';
 
 const [, , command, ...rest] = process.argv;
@@ -31,9 +32,20 @@ try {
   process.exit(1);
 }
 
-if (!['check', 'validate-manifest', 'adoption-report', 'exceptions', 'expire-check', 'check-design-rules'].includes(command)) {
-  console.error('Usage: gds-compliance <check|validate-manifest|adoption-report|exceptions|expire-check|check-design-rules> --manifest ./gds-adoption.json [--format text|json|md|html] [--current-date YYYY-MM-DD]');
+if (!['check', 'validate-manifest', 'adoption-report', 'exceptions', 'expire-check', 'check-design-rules', 'update-baseline'].includes(command)) {
+  console.error('Usage: gds-compliance <check|validate-manifest|adoption-report|exceptions|expire-check|check-design-rules|update-baseline> --manifest ./gds-adoption.json [--format text|json|md|html] [--current-date YYYY-MM-DD]');
   process.exit(1);
+}
+
+if (command === 'update-baseline') {
+  try {
+    const { baseline, recorded, refused } = updateCssBaseline({ manifestPath });
+    console.log(`${baseline}: ${recorded} finding(s) recorded, ${refused} not accepted into an existing baseline.`);
+    process.exit(refused ? 1 : 0);
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
 }
 
 const report = command === 'validate-manifest'

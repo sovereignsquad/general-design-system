@@ -4,6 +4,17 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Long words in button labels
+
+- In accessibility mode, and in a button with `wrap` or `data-gds-button-wrap`, a word longer than the button breaks instead of being cut off where the browser cannot hyphenate it, and the icon beside it keeps its width.
+
+### Checks for hand-written values
+
+Both rules are off by default in 7.x.
+
+- ESLint rule `gds/no-raw-numeric-design-values`, turned on with `createGdsConfig({ numericDesignValues: true })`: hand-written numbers and `px`, `rem` or viewport lengths in style props and style objects, each with the token to use. `themePaths` exempts theme files. (#1254)
+- Compliance rule `strict.raw-css-value`, turned on with `compliance.rawCssValues`: hand-written values, colour literals and `!important` in `.css` files. `gds-compliance update-baseline` records today's findings in a baseline that only shrinks. (#1254)
+
 ### Text role clamping and alignment
 
 - `PageTitle`, `SectionTitle`, `CardTitle`, `BodyText`, `MetadataText` and `LabelText` take `lineClamp` (1 to 6 lines) and `ta` (`start`, `center`, `end`). (#1250)

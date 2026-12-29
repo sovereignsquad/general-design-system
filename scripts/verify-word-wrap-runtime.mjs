@@ -87,6 +87,8 @@ const labelAudit = ({ root: rootSelector, labels: labelSelector, min }, locale, 
   root.setAttribute('data-gds-accessibility-mode', 'on');
   root.setAttribute('data-gds-text-size', '200');
   root.setAttribute('lang', ${JSON.stringify(locale)});
+  // A browser may have no hyphenation dictionary for a language: labels must fit without one.
+  if (!document.querySelector('[data-no-hyphens]')) document.head.insertAdjacentHTML('beforeend', '<style data-no-hyphens>* { hyphens: manual !important; }</style>');
   specimens.setAttribute('dir', ${JSON.stringify(['ar', 'he'].includes(locale) ? 'rtl' : 'ltr')});
   const labels = ${JSON.stringify(labels)};
   const targets = specimens.querySelectorAll(${JSON.stringify(labelSelector)});
@@ -106,6 +108,9 @@ const labelAudit = ({ root: rootSelector, labels: labelSelector, min }, locale, 
         found.push(name + ' clips its label (' + el.scrollWidth + 'x' + el.scrollHeight + ' in ' + el.clientWidth + 'x' + el.clientHeight + ')');
         break;
       }
+    }
+    for (const section of box.querySelectorAll('[data-position]')) {
+      if (section.scrollWidth > section.clientWidth + 1) found.push(name + ' squeezes its icon under the label');
     }
     const rect = box.getBoundingClientRect();
     if (rect.left < -0.5 || rect.right > root.clientWidth + 0.5) found.push(name + ' runs off the screen');

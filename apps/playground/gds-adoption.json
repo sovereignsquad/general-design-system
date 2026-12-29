@@ -57,6 +57,7 @@
   "owner": "gds-platform",
   "lastReviewedAt": "2026-05-31",
   "compliance": {
+    "rawCssValues": { "enabled": true },
     "documentationPaths": [
       "../../README.md",
       "../../COMPONENTS_AND_PATTERNS.md",

@@ -3,6 +3,8 @@ import { extname, dirname, join, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
 import { hasRawColor } from './color-literals.js';
+import { compareWithBaseline, readCssBaseline, writeCssBaseline } from './css-baseline.js';
+import { findRawCssValues } from './css-values.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
 import {
@@ -75,6 +77,11 @@ const STRICT_RULE_METADATA = {
     family: 'radius-token',
     allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
     remediation: 'Use GDS radius tokens or package-native component radius props instead of raw numeric radius values in consumer code.',
+  },
+  'strict.raw-css-value': {
+    family: 'raw-css-value',
+    allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
+    remediation: 'Replace hand-written stylesheet values with GDS tokens, or keep definitions in a theme ownership file.',
   },
   'strict.local-gds-adapter': {
     family: 'local-adapter',
@@ -644,11 +651,12 @@ function isWithin(path, directory) {
 /** Declared paths that exist but that no source rule reads. */
 function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored }) {
   const notices = [];
+  const isRead = rawCssConfig(manifest) ? (path) => isScanned(path) || isStylesheet(path) : isScanned;
   const extensionOf = (path) => extname(path).toLowerCase();
 
   for (const exception of manifest.approvedExceptions ?? []) {
     for (const path of repositoryFiles) {
-      if (!isScanned(path) && matchesScope(path, exception.scope ?? [])) {
+      if (!isRead(path) && matchesScope(path, exception.scope ?? [])) {
         notices.push({
           rule: 'path-not-scanned', field: 'approvedExceptions[].scope', surface: exception.surface, path, extension: extensionOf(path),
         });
@@ -660,7 +668,7 @@ function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored })
     const surface = manifestPathForm(surfacePath);
     const absolutePath = resolve(manifestRoot, surface);
     if (!existsSync(absolutePath)) continue;
-    if (repositoryFiles.some((path) => isWithin(path, surface) && isScanned(path))) continue;
+    if (repositoryFiles.some((path) => isWithin(path, surface) && isRead(path))) continue;
 
     const reason = findSkipReason(manifestRoot, surface, gitIgnored);
     const extension = statSync(absolutePath).isFile() ? extensionOf(surface) : null;
@@ -924,6 +932,57 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
   }
 
   return findings;
+}
+
+const isStylesheet = (path) => extname(path).toLowerCase() === '.css';
+
+/** `compliance.rawCssValues` when the rule is switched on, or null. */
+function rawCssConfig(manifest) {
+  const config = manifest.compliance?.rawCssValues;
+  return config?.enabled === true ? config : null;
+}
+
+/** Findings of `strict.raw-css-value` that exceptions and theme ownership leave, before the baseline. */
+function scanStylesheets({ manifest, stylesheets, manifestRoot }) {
+  return stylesheets.flatMap((path) => {
+    const inGdsPackage = /(^|\/)packages\/gds-(?:core|admin|theme)\//.test(path);
+    const inDocumentation = /(^|\/)docs\//.test(path);
+    if (inGdsPackage || inDocumentation || isThemeOwnedPath(path, manifest)
+      || getSuppressionDecision({ rule: 'strict.raw-css-value', relativePath: path, manifest }).suppressed) {
+      return [];
+    }
+    return findRawCssValues(readFileSync(join(manifestRoot, path), 'utf8')).map((finding) => ({ ...finding, file: path }));
+  });
+}
+
+const asCssFinding = ({ file, line, message }) => ({ rule: 'strict.raw-css-value', severity: 'error', file: `${file}:${line}`, message });
+
+function checkStylesheets({ manifest, config, stylesheets, manifestRoot }) {
+  const found = scanStylesheets({ manifest, stylesheets, manifestRoot });
+  if (!config.baseline) return found.map(asCssFinding);
+
+  let entries;
+  try {
+    entries = readCssBaseline(resolve(manifestRoot, config.baseline)) ?? [];
+  } catch {
+    return [{
+      rule: 'raw-css-baseline-invalid',
+      severity: 'error',
+      file: config.baseline,
+      message: `Baseline "${config.baseline}" cannot be read. Delete it and run gds-compliance update-baseline.`,
+    }, ...found.map(asCssFinding)];
+  }
+
+  const { fresh, stale } = compareWithBaseline(found, entries);
+  return [
+    ...fresh.map(asCssFinding),
+    ...stale.map((entry) => ({
+      rule: 'raw-css-baseline-stale',
+      severity: 'error',
+      file: config.baseline,
+      message: `The baseline allows ${entry.count} more "${entry.property}: ${entry.value}" (${entry.kind}) in ${entry.file} than the file holds. Run gds-compliance update-baseline to shrink it.`,
+    })),
+  ];
 }
 
 function normalizeProviderId(value) {
@@ -1397,6 +1456,12 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     findings.push(...scanStrictConsumerViolations({ manifest, manifestRoot, sourceFiles }));
   }
 
+  const rawCss = rawCssConfig(manifest);
+  const stylesheets = rawCss ? repositoryFiles.filter(isStylesheet) : [];
+  if (rawCss) {
+    findings.push(...checkStylesheets({ manifest, config: rawCss, stylesheets, manifestRoot }));
+  }
+
   return {
     manifest,
     findings,
@@ -1408,8 +1473,27 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
       gitIgnoreApplied: walked.gitIgnoreApplied,
       ignorePaths,
       scannedFileCount: sourceFiles.length,
+      ...(rawCss ? { scannedStylesheetCount: stylesheets.length } : {}),
     },
   };
+}
+
+/**
+ * Creates or shrinks the `compliance.rawCssValues.baseline` file. A new file records every
+ * finding; an existing one only loses entries. `refused` counts findings it does not accept.
+ */
+export function updateCssBaseline({ manifestPath }) {
+  const manifestRoot = dirname(resolve(manifestPath));
+  const { isObject, report: { manifest } } = loadManifest(manifestPath);
+  const config = isObject ? rawCssConfig(manifest) : null;
+  if (!config?.baseline) {
+    throw new Error('Set compliance.rawCssValues to { "enabled": true, "baseline": "<file>.json" } before updating a baseline.');
+  }
+  const ignorePaths = manifest.compliance.ignorePaths ?? [];
+  const stylesheets = walkRepository(manifestRoot).files.filter((path) => isStylesheet(path) && !matchesScope(path, ignorePaths));
+  const path = resolve(manifestRoot, config.baseline);
+  const found = scanStylesheets({ manifest, stylesheets, manifestRoot });
+  return { baseline: config.baseline, ...writeCssBaseline(path, found, readCssBaseline(path)) };
 }
 
 export function formatReport(report, format = 'text') {
@@ -1436,8 +1520,9 @@ export function formatReport(report, format = 'text') {
     }));
   }
   if (report.scanScope) {
-    const { scannedFileCount, gitIgnoreApplied } = report.scanScope;
-    lines.push(`Scanned ${scannedFileCount} source file(s); git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
+    const { scannedFileCount, scannedStylesheetCount, gitIgnoreApplied } = report.scanScope;
+    const stylesheets = scannedStylesheetCount === undefined ? '' : ` and ${scannedStylesheetCount} stylesheet(s)`;
+    lines.push(`Scanned ${scannedFileCount} source file(s)${stylesheets}; git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
   }
 
   return lines.join('\n');

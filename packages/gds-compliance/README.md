@@ -23,6 +23,8 @@ gds-compliance check --manifest ./gds-adoption.json
 
 The scan skips git-ignored files, nested repositories, Python virtualenvs and `compliance.ignorePaths`.
 
+With `compliance.rawCssValues.enabled`, `check` also reads `.css` files for hand-written values, colour literals and `!important`; `gds-compliance update-baseline` records today's findings in a file that only shrinks.
+
 `validate-manifest` checks the manifest against the packaged `gds-adoption.schema.json`; `check` also scans the repository.
 
 Commands, output formats, strict mode and the manifest contract: https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md

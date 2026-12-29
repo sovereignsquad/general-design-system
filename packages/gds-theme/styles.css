@@ -2523,8 +2523,20 @@ html[data-gds-accessibility-mode='on'] .mantine-Button-root {
   max-width: 100%;
   min-height: var(--button-height);
 }
+/* A block, not Mantine's flex box, where text is never narrower than its longest word: a word the
+   browser cannot hyphenate then breaks. */
 html[data-gds-accessibility-mode='on'] .mantine-Button-label {
+  display: block;
+  height: auto;
+  min-width: 0;
   white-space: normal;
+  overflow: visible;
+  line-height: var(--gds-line-height-md, var(--mantine-line-height-md));
+}
+/* The label gives way, not the icon beside it. */
+html[data-gds-accessibility-mode='on'] .mantine-Button-root [data-position],
+[data-gds-button-wrap].mantine-Button-root [data-position] {
+  flex-shrink: 0;
 }
 /* The gradient brand button's pixel label floor does not follow the root; the type token does. */
 html[data-gds-accessibility-mode='on'] .mantine-Button-root[data-gds-brand-button='gradient'] {
@@ -3258,6 +3270,8 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
   overflow: visible;
   white-space: normal;
   overflow-wrap: break-word;
+  /* In a flex box text is never narrower than its longest word; in a block that word breaks. */
+  display: block;
   line-height: var(--gds-line-height-md, var(--mantine-line-height-md));
   text-align: center;
 }

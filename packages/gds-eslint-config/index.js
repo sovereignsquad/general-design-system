@@ -1,3 +1,5 @@
+import { noRawNumericDesignValuesRule } from './numeric-values.js';
+
 const RAW_COLOR_PATTERN = /#(?:[0-9a-fA-F]{3,8})\b|rgb[a]?\s*\(/;
 const RAW_SPACING_PATTERN = /\b(?:padding|margin|gap|radius|borderRadius)\s*:\s*['"`]?\d+(?:px|rem)/;
 const DEFAULT_FORBIDDEN_IMPORTS = ['@/components/ui/', '@radix-ui/', 'tailwindcss', 'lucide-react'];
@@ -289,6 +291,7 @@ function createRules(options = {}) {
     },
   },
   'no-accent-as-background': createNoAccentAsBackgroundRule(options),
+  'no-raw-numeric-design-values': noRawNumericDesignValuesRule,
   };
 }
 
@@ -344,6 +347,28 @@ export function createGdsConfig(options = {}) {
     config.push({
       rules: {
         'gds/no-accent-as-background': 'error',
+      },
+    });
+  }
+
+  // Opt-in: existing apps hold values these rules report.
+  if (options.numericDesignValues) {
+    config.push({
+      rules: {
+        'gds/no-raw-numeric-design-values': 'error',
+      },
+    });
+  }
+
+  if (options.themePaths !== undefined) {
+    if (!Array.isArray(options.themePaths) || options.themePaths.length === 0) {
+      throw new Error('gds-eslint-config: themePaths must list at least one file or glob; omit the option otherwise.');
+    }
+    config.push({
+      files: options.themePaths,
+      rules: {
+        'gds/no-raw-design-values': 'off',
+        'gds/no-raw-numeric-design-values': 'off',
       },
     });
   }
