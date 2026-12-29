@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { isGdsPinchZoomed } from './pinch-zoom';
 import { readGdsVisibleViewport, subscribeGdsViewport } from './useGdsKeyboard.client';
 
@@ -8,6 +8,12 @@ import { readGdsVisibleViewport, subscribeGdsViewport } from './useGdsKeyboard.c
 export interface UseGdsViewportFillOptions {
   /** Set false to stop measuring; defaults to true. */
   enabled?: boolean;
+  /**
+   * Least height of the region, in px or as a CSS length, returned in `style`. When less room is
+   * left the region keeps this height and the page scrolls. The named value is
+   * `var(--gds-layout-pane-min-height)`.
+   */
+  minHeight?: number | string;
 }
 
 /**
@@ -16,13 +22,14 @@ export interface UseGdsViewportFillOptions {
  * to the region and apply `height` to it; `height` is undefined on the server and until measured,
  * so give the region a `dvh` height as its starting value. `keyboardInset` is how much of the
  * layout viewport is covered from below, usually by the on-screen keyboard. A pinch zoom keeps the
- * last values.
+ * last values. `style` holds both heights, with the full viewport until measured; `height` itself is the
+ * room left, whatever `minHeight` says.
  *
  * @example
- * const { ref, height } = useGdsViewportFill();
- * return <div ref={ref} style={{ height: height ?? '100dvh' }}>...</div>;
+ * const { ref, style } = useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' });
+ * return <div ref={ref} style={{ ...style, overflowY: 'auto' }}>...</div>;
  */
-export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ enabled = true }: UseGdsViewportFillOptions = {}) {
+export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ enabled = true, minHeight }: UseGdsViewportFillOptions = {}) {
   const [node, setNode] = useState<T | null>(null);
   const [height, setHeight] = useState<number>();
   const [keyboardInset, setKeyboardInset] = useState(0);
@@ -45,5 +52,7 @@ export function useGdsViewportFill<T extends HTMLElement = HTMLDivElement>({ ena
     return subscribeGdsViewport(measure);
   }, [enabled, node]);
 
-  return { ref, height, keyboardInset };
+  const style: CSSProperties = { height: height ?? 'var(--gds-viewport-height, 100dvh)', minHeight };
+
+  return { ref, height, keyboardInset, style };
 }

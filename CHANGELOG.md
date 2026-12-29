@@ -20,6 +20,22 @@ All notable policy changes to the General Design System are recorded here.
 - The field of `GdsChatComposer` sets `autocomplete="off"`, so phones do not offer to fill in a contact. (#1261)
 - `useGdsViewportFill` shares its detector: it picks up late viewport reports and, on a touch screen, ignores a short report that outlives the field that opened the keyboard. (#1261)
 
+### Named sizes, device hooks, fixed colours and a file button (#1289)
+
+- `useGdsPointer()` returns `coarse` or `fine`, `useGdsOrientation()` returns `portrait` or `landscape`. Both are safe on the server.
+- `--gds-layout-pane-min-height` (15rem, at most the visible viewport): least height of a scrolling pane. `useGdsViewportFill` takes `minHeight` and also returns `style`, which holds both heights.
+- `--gds-layout-wrap-basis` (12rem): width below which text beside other content takes its own row. `GdsSwipeActions` reads it.
+- `--gds-layout-side-rail-width-compact` (12.5rem, at most 30% of the viewport width): side rail between the phone and desktop layouts. The shells are unchanged.
+- `--gds-opacity-inactive` (0.4): a dragged item or a control with nothing to do. `GdsSortableList` and `KanbanBoard` read it; a theme sets it with the reaction axis's `inactiveOpacity`.
+- `GdsIcon` gains `size="2xl"` (1.75rem) and `size="3xl"` (3.5rem), as `--gds-icon-size-2xl` and `-3xl`, also for the `size` of `GdsLogoLockup` and `GdsLogoFallback`. `--gds-layout-logo-width` (10rem) is the width of a wide logo.
+- `Container` sizes `xs` to `xl` read `--gds-layout-container-width-<size>`, with the same widths as before. A theme sets them with `containerWidths`.
+- A `GdsIcon` in a row keeps its size and no longer shrinks beside long text. One sized as a percentage still follows its container.
+- `--gds-layout-field-min-width` (9rem): least width of a field in a row of fields.
+- `KanbanBoard columnWidth="compact"` reads `--gds-layout-board-column-width-compact` (14rem). The default column width is unchanged.
+- `getGdsThemeColors(theme)` returns the page, surface and brand colours of a preset or a brand theme in light and dark as `#rrggbb`, and `getGdsThemeColorMeta(theme)` the two `theme-color` tags, for manifests and build scripts.
+- Enlarged headings stop growing at `--gds-heading-max-size`, 10% of the viewport width or the theme's largest heading at 100% text, whichever is larger. Headings at 100% text are unchanged. A theme sets it with `headingMaxSize`. A heading word longer than its line breaks under every theme.
+- `GdsFileButton`: a button that opens the file dialog, with `accept`, `multiple` and `onFiles`.
+
 ### Route tabs that share one row
 
 - `GdsTabNav` takes `overflow="fit"`: the tabs share the row and a long label breaks onto a second line inside its tab, so four short section names stay visible on a phone. `scroll` stays the default. (#1287)

@@ -1,6 +1,6 @@
 import { Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@mantine/core';
 import {
-  GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
+  GDS_HEADING_LEVELS, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
 import { GdsMarkdown } from './GdsMarkdown';
 import { GdsProse } from './GdsProse';
@@ -50,6 +50,35 @@ export function GdsTypographySystemReference() {
               </Text>
               <Text size="xs" c="dimmed" title={tokens[`--gds-font-size-${step}`]}>
                 <Code>{formatGdsLengthPx(tokens[`--gds-font-size-${step}`])}</Code>
+              </Text>
+            </Group>
+          ))}
+        </Stack>
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-heading-size-reference="">
+        <Text fw={700}>Heading sizes — where enlarged text stops growing</Text>
+        <Text size="sm">
+          Enlarged headings stop growing at the size below. At 100% text every level has its full
+          size. A word longer than the line breaks.
+        </Text>
+        <Text size="xs"><Code>--gds-heading-max-size</Code> <Code title={tokens['--gds-heading-max-size']}>{tokens['--gds-heading-max-size'].replace(/calc\((\S+) \* var\(--mantine-scale\)\)/g, '$1')}</Code></Text>
+        <Stack gap="stack-gap-xtight">
+          {GDS_HEADING_LEVELS.map((level) => (
+            <Group key={level} gap="inline-gap-tight" align="baseline">
+              <Text
+                span
+                fw={Number(tokens[`--gds-heading-${level}-weight`])}
+                data-gds-heading-specimen={level}
+                style={{
+                  fontSize: `min(var(--gds-heading-${level}-size), var(--gds-heading-max-size))`,
+                  lineHeight: `var(--gds-heading-${level}-line-height)`,
+                }}
+              >
+                Accessibility
+              </Text>
+              <Text size="xs" c="dimmed">
+                {level} <Code>{formatGdsLengthPx(tokens[`--gds-heading-${level}-size`])}</Code> / <Code>{tokens[`--gds-heading-${level}-line-height`]}</Code>
               </Text>
             </Group>
           ))}

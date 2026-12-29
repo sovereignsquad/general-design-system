@@ -431,18 +431,18 @@ manifest itself is generated at request time and a second round trip isn't
 worth it:
 
 ```ts
-import { getGdsWebAppManifest, resolveGdsVibeTheme } from '@sovereignsquad/gds-theme/tokens';
+import { getGdsThemeColors, getGdsWebAppManifest } from '@sovereignsquad/gds-theme/tokens';
 import { buildGdsBrandBadgeSvg } from '@sovereignsquad/gds-core/server';
 
-const vibe = resolveGdsVibeTheme('default');
+const { light } = getGdsThemeColors('default');
 const svg = buildGdsBrandBadgeSvg({ themePresetId: 'default', label: 'Acme' });
 const dataUri = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 
 export default function manifest() {
   return getGdsWebAppManifest({
     name: 'Acme',
-    themeColor: vibe.primary,
-    backgroundColor: vibe.canvasLight,
+    themeColor: light.brand,
+    backgroundColor: light.page,
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
       { src: dataUri, sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },

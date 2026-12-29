@@ -91,7 +91,7 @@ function SortableRow({ item, index, total, disabled, reducedMotion, onStep }: Ro
         aria-label={name}
         // Stays focusable at either end, so focus is not dropped when a row reaches it.
         aria-disabled={unavailable || undefined}
-        opacity={unavailable ? 0.4 : undefined}
+        opacity={unavailable ? 'var(--gds-opacity-inactive, 0.4)' : undefined}
         data-gds-sortable-step={direction}
         onClick={() => onStep(index, to)}
       >

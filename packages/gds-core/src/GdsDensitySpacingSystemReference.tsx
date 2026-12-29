@@ -3,6 +3,7 @@ import {
   GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS,
   resolveGdsDensityTokens, resolveGdsAxisTokens, formatGdsLengthPx, gdsSpaceRoleKey,
 } from '@sovereignsquad/gds-theme';
+import { GdsLayoutSizesReference } from './GdsLayoutSizesReference.client';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
 
 const SURFACE_HEIGHTS = [
@@ -130,6 +131,8 @@ export function GdsDensitySpacingSystemReference() {
           ))}
         </Group>
       </Stack>
+
+      <GdsLayoutSizesReference />
     </Stack>
   );
 }
