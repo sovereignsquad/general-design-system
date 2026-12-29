@@ -143,6 +143,7 @@ export * from './DocsShell';
 export * from './DocsPageShell';
 export * from './ArticleShell';
 export * from './AuthShell';
+export type { GdsSafeArea } from './safe-area';
 export * from './PublicNav';
 export * from './BottomTabBar';
 export { BOTTOM_TAB_MAX_ITEMS, BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';

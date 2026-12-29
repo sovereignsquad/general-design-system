@@ -1,12 +1,18 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  GDS_ACCESSIBILITY_ATTRIBUTE,
+  GDS_ACCESSIBILITY_STORAGE_KEY,
+  GDS_ACCESSIBILITY_TEXT_SIZES,
+  GDS_TEXT_SIZE_ATTRIBUTE,
+  GDS_VIEWPORT_LOCKED_ATTRIBUTE,
+  gdsTextSizeStorageKey,
+  unlockGdsViewportZoom,
+  type GdsAccessibilityTextSize,
+} from './appearance';
 
-/** The text sizes of the accessibility mode, in percent of the reader's own size. */
-export const GDS_ACCESSIBILITY_TEXT_SIZES = [125, 150, 175, 200] as const;
-
-/** One step of {@link GDS_ACCESSIBILITY_TEXT_SIZES}. */
-export type GdsAccessibilityTextSize = (typeof GDS_ACCESSIBILITY_TEXT_SIZES)[number];
+export { GDS_ACCESSIBILITY_TEXT_SIZES, unlockGdsViewportZoom, type GdsAccessibilityTextSize };
 
 /** The `accessibilityMode` setting of `GdsProvider`. */
 export interface GdsAccessibilityModeSettings {
@@ -32,11 +38,6 @@ export interface GdsAccessibilityModeState {
   /** Chooses the text size and remembers it on the device. */
   setTextSize: (textSize: GdsAccessibilityTextSize) => void;
 }
-
-const DEFAULT_STORAGE_KEY = 'gds-accessibility-mode';
-const ROOT_ATTRIBUTE = 'data-gds-accessibility-mode';
-const SIZE_ATTRIBUTE = 'data-gds-text-size';
-const LOCKED_ATTRIBUTE = 'data-gds-viewport-locked';
 
 const GdsAccessibilityModeContext = createContext<GdsAccessibilityModeState | null>(null);
 
@@ -65,13 +66,6 @@ export function useGdsAccessibilityMode(): GdsAccessibilityModeState {
   return useContext(GdsAccessibilityModeContext) ?? OFF;
 }
 
-/** Removes the zoom lock (`maximum-scale`, `user-scalable`) from viewport meta content. */
-export function unlockGdsViewportZoom(content: string): string {
-  const parts = content.split(/[,;]/).map((part) => part.trim()).filter(Boolean);
-  const open = parts.filter((part) => !/^(maximum-scale|user-scalable)\s*=/i.test(part));
-  return open.length === parts.length ? content : open.join(', ');
-}
-
 /** Lifts the zoom lock from every viewport meta, including later rewrites; returns the restore function. */
 function allowViewportZoom(doc: Document) {
   const unlock = () => {
@@ -79,7 +73,7 @@ function allowViewportZoom(doc: Document) {
       const content = meta.getAttribute('content') ?? '';
       const open = unlockGdsViewportZoom(content);
       if (open === content) return;
-      meta.setAttribute(LOCKED_ATTRIBUTE, content);
+      meta.setAttribute(GDS_VIEWPORT_LOCKED_ATTRIBUTE, content);
       meta.setAttribute('content', open);
     });
   };
@@ -88,9 +82,9 @@ function allowViewportZoom(doc: Document) {
   observer.observe(doc.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['content'] });
   return () => {
     observer.disconnect();
-    doc.querySelectorAll(`meta[${LOCKED_ATTRIBUTE}]`).forEach((meta) => {
-      meta.setAttribute('content', meta.getAttribute(LOCKED_ATTRIBUTE) as string);
-      meta.removeAttribute(LOCKED_ATTRIBUTE);
+    doc.querySelectorAll(`meta[${GDS_VIEWPORT_LOCKED_ATTRIBUTE}]`).forEach((meta) => {
+      meta.setAttribute('content', meta.getAttribute(GDS_VIEWPORT_LOCKED_ATTRIBUTE) as string);
+      meta.removeAttribute(GDS_VIEWPORT_LOCKED_ATTRIBUTE);
     });
   };
 }
@@ -103,10 +97,12 @@ interface ModeProps {
 }
 
 function RootAccessibilityMode({ settings, applyDocument, children }: ModeProps) {
-  const { defaultEnabled = false, defaultTextSize = 200, storageKey = DEFAULT_STORAGE_KEY, onChange, onTextSizeChange } = settings ?? {};
-  const sizeKey = `${storageKey}-text-size`;
+  const { defaultEnabled = false, defaultTextSize = 200, storageKey = GDS_ACCESSIBILITY_STORAGE_KEY, onChange, onTextSizeChange } = settings ?? {};
+  const sizeKey = gdsTextSizeStorageKey(storageKey);
   const [choice, setChoice] = useState<boolean | null>(null);
   const [sizeChoice, setSizeChoice] = useState<GdsAccessibilityTextSize | null>(null);
+  // The document is left as the pre-paint script set it until the stored choice has been read.
+  const [loaded, setLoaded] = useState(false);
   const enabled = choice ?? defaultEnabled;
   const textSize = sizeChoice ?? defaultTextSize;
 
@@ -115,6 +111,7 @@ function RootAccessibilityMode({ settings, applyDocument, children }: ModeProps)
     if (stored === 'on' || stored === 'off') setChoice(stored === 'on');
     const storedSize = toTextSize(readStored(sizeKey));
     if (storedSize) setSizeChoice(storedSize);
+    setLoaded(true);
   }, [storageKey, sizeKey]);
 
   const setEnabled = useCallback((next: boolean) => {
@@ -130,16 +127,16 @@ function RootAccessibilityMode({ settings, applyDocument, children }: ModeProps)
   }, [sizeKey, onTextSizeChange]);
 
   useEffect(() => {
-    if (!applyDocument || !enabled) return undefined;
-    document.documentElement.setAttribute(ROOT_ATTRIBUTE, 'on');
-    document.documentElement.setAttribute(SIZE_ATTRIBUTE, String(textSize));
+    if (!loaded || !applyDocument || !enabled) return undefined;
+    document.documentElement.setAttribute(GDS_ACCESSIBILITY_ATTRIBUTE, 'on');
+    document.documentElement.setAttribute(GDS_TEXT_SIZE_ATTRIBUTE, String(textSize));
     const restoreViewport = allowViewportZoom(document);
     return () => {
-      document.documentElement.removeAttribute(ROOT_ATTRIBUTE);
-      document.documentElement.removeAttribute(SIZE_ATTRIBUTE);
+      document.documentElement.removeAttribute(GDS_ACCESSIBILITY_ATTRIBUTE);
+      document.documentElement.removeAttribute(GDS_TEXT_SIZE_ATTRIBUTE);
       restoreViewport();
     };
-  }, [applyDocument, enabled, textSize]);
+  }, [loaded, applyDocument, enabled, textSize]);
 
   const state = useMemo(
     () => ({ enabled, setEnabled, textSize, setTextSize }),

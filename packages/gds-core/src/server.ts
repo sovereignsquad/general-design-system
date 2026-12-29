@@ -70,6 +70,7 @@ export { BOTTOM_TAB_MAX_ITEMS, BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './AuthShell';
+export type { GdsSafeArea } from './safe-area';
 export * from './SocialAuthButtons';
 export * from './ProviderIdentityButtons';
 export * from './ArticleShell';

@@ -6,6 +6,7 @@ import { EmptyState } from './EmptyState';
 import { StateBlock } from './StateBlock';
 import type { SemanticActionId } from './vocabulary';
 import { GdsTitle } from './GdsExampleScope.client';
+import { gdsClearInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Status of a public flow stage, driving its badge tone and body fallbacks. */
 export type PublicFlowStageStatus = 'idle' | 'loading' | 'ready' | 'error' | 'complete';
@@ -51,6 +52,11 @@ export interface PublicFlowShellProps {
   emptyState?: ReactNode;
   /** Custom error-state content shown when `status` is `error`. */
   errorState?: ReactNode;
+  /**
+   * Keeps the stage content clear of safe-area insets: `vertical` for top and bottom, `all` for
+   * every side. Unset, no inset is applied.
+   */
+  safeArea?: GdsSafeArea;
 }
 
 const stageTone: Record<PublicFlowStageStatus, { label: string; color: string }> = {
@@ -111,7 +117,14 @@ export function PublicFlowShell({
   hardwareSurface,
   emptyState,
   errorState,
+  safeArea,
 }: PublicFlowShellProps) {
+  const padding = 'var(--gds-space-card-padding-loose)';
+  const insetPadding = safeArea && {
+    pt: gdsClearInset(padding, 'top'),
+    pb: gdsClearInset(padding, 'bottom'),
+    ...(safeArea === 'all' ? gdsSidePadding(padding) : undefined),
+  };
   const tone = stageTone[stage.status];
   const actionBar = toActionBar(stage.actions);
 
@@ -142,7 +155,7 @@ export function PublicFlowShell({
   }
 
   return (
-    <Paper withBorder p="card-padding-loose">
+    <Paper withBorder p="card-padding-loose" {...insetPadding}>
       <Stack gap="stack-gap-loose">
         <Group justify="space-between" align="flex-start" gap="inline-gap" wrap="wrap">
           <Stack gap="text-gap-tight">
