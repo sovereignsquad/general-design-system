@@ -40,7 +40,7 @@ const toneStyles: Record<AccentTone, { bg: string; border: string; color: string
   green: {
     bg: 'light-dark(var(--mantine-color-green-0), color-mix(in srgb, var(--mantine-color-green-9) 72%, black))',
     border: 'light-dark(var(--mantine-color-green-2), color-mix(in srgb, var(--mantine-color-green-4) 78%, transparent))',
-    color: 'light-dark(var(--mantine-color-green-9), var(--mantine-color-green-0))',
+    color: 'light-dark(color-mix(in srgb, var(--mantine-color-green-9) 75%, black), var(--mantine-color-green-0))',
   },
   red: {
     bg: 'light-dark(var(--mantine-color-red-0), color-mix(in srgb, var(--mantine-color-red-9) 72%, black))',
@@ -48,9 +48,9 @@ const toneStyles: Record<AccentTone, { bg: string; border: string; color: string
     color: 'light-dark(var(--mantine-color-red-9), var(--mantine-color-red-0))',
   },
   amber: {
-    bg: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-8) 78%, black))',
+    bg: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 55%, black))',
     border: 'light-dark(var(--mantine-color-yellow-3), color-mix(in srgb, var(--mantine-color-yellow-5) 70%, transparent))',
-    color: 'light-dark(var(--mantine-color-yellow-9), var(--mantine-color-yellow-0))',
+    color: 'light-dark(color-mix(in srgb, var(--mantine-color-yellow-9) 65%, black), var(--mantine-color-yellow-0))',
   },
   blue: {
     bg: 'light-dark(var(--mantine-color-blue-0), color-mix(in srgb, var(--mantine-color-blue-9) 74%, black))',

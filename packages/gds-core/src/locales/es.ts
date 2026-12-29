@@ -573,6 +573,8 @@ export const es = {
   'gds.messageThread.system': "Mensaje del sistema",
   'gds.confirm.typedHint': "El botón se habilita cuando el texto coincide.",
   'gds.confirm.charactersLeft': "Quedan {count} caracteres",
+  'gds.oneTimeCode.label': "Código de un solo uso",
+  'gds.oneTimeCode.digits': "{count} dígitos",
   'gds.confirm.validationFailed': "El objetivo no se pudo validar.",
   'gds.confirm.timedOut': "La acción tomó demasiado tiempo.",
   'gds.contextSwitcher.unread': "No leído",

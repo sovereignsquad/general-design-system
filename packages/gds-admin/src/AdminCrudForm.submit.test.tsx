@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { TextInput } from '@mantine/core';
 import { de } from '@sovereignsquad/gds-core';
 import { renderWithGds } from '../../../test-utils/render';
-import { AdminCrudForm, AdminFormActions } from './AdminForms';
+import { AdminCrudForm, AdminFormActions, AdminTextInput, AdminTextarea } from './AdminForms';
 
 function renderForm(onSubmit: (event: unknown) => void) {
   return renderWithGds(
@@ -16,6 +16,21 @@ function renderForm(onSubmit: (event: unknown) => void) {
     </AdminCrudForm>,
   );
 }
+
+describe('admin text fields', () => {
+  it('show the required marker only when required', () => {
+    const { container } = renderWithGds(
+      <>
+        <AdminTextInput name="client" label="Client name" value="" required />
+        <AdminTextarea name="uris" label="Addresses" value="" required />
+        <AdminTextInput name="site" label="Homepage" value="" />
+      </>,
+    );
+    const marked = [...container.querySelectorAll('label')].filter((label) => label.querySelector('[data-gds-required-marker]')).map((label) => label.textContent?.replace('\u00a0', ' '));
+    expect(marked).toEqual(['Client name *', 'Addresses *']);
+    expect(screen.getByRole('textbox', { name: 'Client name' })).toBeRequired();
+  });
+});
 
 describe('AdminCrudForm submit (#1103)', () => {
   it('renders a named form whose primary action is the submit button', () => {

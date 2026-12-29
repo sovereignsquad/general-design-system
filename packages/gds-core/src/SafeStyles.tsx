@@ -98,8 +98,8 @@ const backgroundMap: Record<GdsSemanticBackground, CSSProperties> = {
   subtle: { backgroundColor: 'light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6))', color: 'var(--mantine-color-text)' },
   accent: { backgroundColor: 'light-dark(var(--mantine-primary-color-light), color-mix(in srgb, var(--mantine-primary-color-filled) 28%, black))', color: 'var(--mantine-color-text)' },
   danger: { backgroundColor: 'light-dark(var(--mantine-color-red-0), color-mix(in srgb, var(--mantine-color-red-9) 72%, black))', color: 'light-dark(var(--mantine-color-red-9), var(--mantine-color-red-0))' },
-  success: { backgroundColor: 'light-dark(var(--mantine-color-green-0), color-mix(in srgb, var(--mantine-color-green-9) 72%, black))', color: 'light-dark(var(--mantine-color-green-9), var(--mantine-color-green-0))' },
-  warning: { backgroundColor: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 72%, black))', color: 'light-dark(var(--mantine-color-yellow-9), var(--mantine-color-yellow-0))' },
+  success: { backgroundColor: 'light-dark(var(--mantine-color-green-0), color-mix(in srgb, var(--mantine-color-green-9) 72%, black))', color: 'light-dark(color-mix(in srgb, var(--mantine-color-green-9) 75%, black), var(--mantine-color-green-0))' },
+  warning: { backgroundColor: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 55%, black))', color: 'light-dark(color-mix(in srgb, var(--mantine-color-yellow-9) 65%, black), var(--mantine-color-yellow-0))' },
   info: { backgroundColor: 'light-dark(var(--mantine-color-blue-0), color-mix(in srgb, var(--mantine-color-blue-9) 72%, black))', color: 'light-dark(var(--mantine-color-blue-9), var(--mantine-color-blue-0))' },
   transparent: { backgroundColor: 'transparent', color: 'inherit' },
 };

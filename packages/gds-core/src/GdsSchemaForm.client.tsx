@@ -763,7 +763,7 @@ function RepeatableField({ field, value, setValue, describedBy, invalid, rendere
               };
               const subRenderer = renderers[sub.name] ?? renderers[sub.type];
               return (
-                <FormField key={sub.name} label={`${sub.label}${sub.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}>
+                <FormField key={sub.name} required={false} label={`${sub.label}${sub.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}>
                   {subRenderer ? subRenderer(subContext) : renderDefaultField(subContext, { uploadAdapter, onEvent, renderers, id: `${field.name}-${index}-${sub.name}` })}
                 </FormField>
               );
@@ -913,6 +913,7 @@ export function GdsSchemaForm<TValues extends Record<string, unknown> = Record<s
           const renderer = renderers[field.name] ?? renderers[field.type];
           return (
             <FormField
+              required={false}
               key={field.name}
               label={`${field.label}${field.required ? ` ${t('gds.schemaForm.requiredMarker', '(required)')}` : ''}`}
               description={field.description ? <Text id={`${field.name}-description`} size="xs" c="dimmed">{field.description}</Text> : undefined}

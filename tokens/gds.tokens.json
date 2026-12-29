@@ -5,9 +5,9 @@
       "generator": "scripts/generate-dtcg-tokens.mjs",
       "source": "createGdsTokenGraph() from @sovereignsquad/gds-theme",
       "themeCount": 30,
-      "tokenCount": 15114,
+      "tokenCount": 15144,
       "atmosphereTokenCount": 510,
-      "semanticTokenCount": 14604,
+      "semanticTokenCount": 14634,
       "globalTokenCount": 40,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
@@ -7705,6 +7705,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "default semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -15239,6 +15254,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "high-contrast semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -22769,6 +22799,21 @@
               "scheme": {
                 "light": "#475569",
                 "dark": "#c3ccd6"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "colorblind-safe semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -30322,6 +30367,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "dark-public semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -37856,6 +37916,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "flat-surface semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -45371,6 +45446,21 @@
               "scheme": {
                 "light": "#5f6d82",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "editorial semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -52894,6 +52984,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "brand semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -60409,6 +60514,21 @@
               "scheme": {
                 "light": "#333333",
                 "dark": "#c9d8d3"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "partner-discovery semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -67932,6 +68052,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "harbor semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -75451,6 +75586,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "ochre semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -82966,6 +83116,21 @@
               "scheme": {
                 "light": "#3f5148",
                 "dark": "#b9cbbf"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "meadow semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -90534,6 +90699,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "linen semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -98049,6 +98229,21 @@
               "scheme": {
                 "light": "#5f6d82",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "sunset semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -105572,6 +105767,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "oceanic semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -113091,6 +113301,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "forest semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -120606,6 +120831,21 @@
               "scheme": {
                 "light": "#5f6d82",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "ruby semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -128155,6 +128395,21 @@
               "scheme": {
                 "light": "#64748b",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "amber semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -135723,6 +135978,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "neon-night semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -143287,6 +143557,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "skyline semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -150832,6 +151117,21 @@
               "scheme": {
                 "light": "#64748b",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "aurora semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -158385,6 +158685,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "coral semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -165900,6 +166215,21 @@
               "scheme": {
                 "light": "#64748b",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "mint semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -173453,6 +173783,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "orchid semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -181002,6 +181347,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "royal semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -188517,6 +188877,21 @@
               "scheme": {
                 "light": "#64748b",
                 "dark": "#cbd5e1"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "warm semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -196040,6 +196415,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "gilded semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -203555,6 +203945,21 @@
               "scheme": {
                 "light": "#4f4476",
                 "dark": "rgba(235, 238, 255, 0.78)"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "cosmic semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }
@@ -211078,6 +211483,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "monochrome semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -218597,6 +219017,21 @@
             }
           }
         },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "wireframe semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
+              }
+            }
+          }
+        },
         "transition-scope": {
           "$type": "com.sovereignsquad.gds.cssKeyword",
           "$value": "color, background, border, shadow, transform",
@@ -226112,6 +226547,21 @@
               "scheme": {
                 "light": "#64748b",
                 "dark": "#9fadc2"
+              }
+            }
+          }
+        },
+        "tracking-code": {
+          "$type": "dimension",
+          "$value": "0.3em",
+          "$description": "cobalt semantic role \"tracking-code\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "tracking-code",
+              "lane": "semantic",
+              "scheme": {
+                "light": "0.3em",
+                "dark": "0.3em"
               }
             }
           }

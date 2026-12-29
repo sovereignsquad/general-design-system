@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { notifications } from '@mantine/notifications';
 import { openConfirmModal } from '@mantine/modals';
@@ -9,7 +9,7 @@ import { createGdsThemeAccessibilityReport, validateGdsThemeAccessibility } from
 import { GdsProvider } from './GdsProvider';
 import { applyGdsFontLane, getGdsFontLaneStylesheetUrls, getGdsFontLanes, isGdsFontLaneId, resolveGdsFontLane } from './font-lanes';
 import { createGdsMotionCssVariables, getGdsMotionPreset, gdsMotionDurations, gdsMotionPresets } from './motion';
-import { showGdsNotification } from './notifications';
+import { dismissAllGdsNotifications, showGdsNotification } from './notifications';
 import { createGdsTokenDiff, createGdsTokenGraph, createGdsThemeCompatibilityReport, validateGdsTokenGraph } from './token-operations';
 import { createPublicBrandTheme, gdsDarkPublicTheme, gdsEditorialPublicTheme, gdsFlatSurfaceTheme, gdsTheme, withGdsMotion } from './theme';
 import { getGdsThemePresets, partnerDiscoveryThemePreset, resolveGdsThemePreset } from './theme-presets';
@@ -67,6 +67,8 @@ describe('GdsProvider', () => {
 
     await user.click(screen.getByRole('button', { name: 'Helper notification' }));
     expect(await screen.findByText('Saved through helper')).toBeInTheDocument();
+    act(() => dismissAllGdsNotifications());
+    await waitFor(() => expect(screen.queryByText('Saved through helper')).toBeNull());
   });
 
   it('sets rtl direction for rtl locales', () => {

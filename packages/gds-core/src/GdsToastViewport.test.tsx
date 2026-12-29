@@ -44,6 +44,20 @@ describe('GdsToastViewport (#973)', () => {
     expect(screen.queryByRole('region', { name: 'Recent notifications' })).toBeNull();
   });
 
+  it('closes every toast at once, with controls at the 44px height', () => {
+    function EndSession() {
+      const toasts = useGdsToasts();
+      return <button type="button" onClick={() => toasts.dismissAll()}>end</button>;
+    }
+    renderWithGds(<GdsToastProvider viewport={{ maxVisible: 1 }}><ToastTrigger /><EndSession /></GdsToastProvider>);
+    fireEvent.click(screen.getByRole('button', { name: 'success' }));
+    fireEvent.click(screen.getByRole('button', { name: 'error' }));
+    const region = screen.getByRole('region', { name: 'Recent notifications' });
+    expect(within(region).getByRole('button', { name: 'Dismiss' })).toHaveAttribute('data-size', 'md');
+    fireEvent.click(screen.getByRole('button', { name: 'end' }));
+    expect(screen.queryByRole('region', { name: 'Recent notifications' })).toBeNull();
+  });
+
   it('caps the stack and counts the rest', () => {
     function Many() {
       const { notify } = useGdsNotifications();
