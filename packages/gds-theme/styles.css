@@ -14,6 +14,21 @@
  */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/*
+ * A build that lowers `light-dark()` (Lightning CSS, Vite's default) picks the side where a literal
+ * `color-scheme` is set. Mantine sets it through a variable, which leaves both sides joined and the
+ * declaration invalid. Without the attribute the page follows the device.
+ */
+:root:not([data-mantine-color-scheme]) {
+  color-scheme: light dark;
+}
+[data-mantine-color-scheme='light'] {
+  color-scheme: light;
+}
+[data-mantine-color-scheme='dark'] {
+  color-scheme: dark;
+}
+
 .mantine-AppShell-navbar[data-gds-mobile-navbar-open='true'] {
   --app-shell-navbar-transform: translateX(0) !important;
   --app-shell-navbar-transform-rtl: translateX(0) !important;
