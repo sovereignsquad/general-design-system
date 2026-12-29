@@ -244,15 +244,7 @@ literal-values allowlist, and a closing "open items, don't guess" list — is
 
 - **Issue references.** Use bare `#NNN` (GitHub's native auto-linking format)
   in comments, CHANGELOG entries, and doc prose — not `GH-NNN` or other
-  variants. **Exception:** inside any `.js`/`.jsx`/`.ts`/`.tsx` file under
-  `apps/*` (the consumer-surface apps `gds-compliance`'s `strict.raw-color`
-  rule scans for raw hex color literals), do **not** write a bare `#NNN`
-  issue reference — every digit `0-9` is also a valid hex character, so a
-  3-8 digit issue number immediately after `#` is indistinguishable from a
-  CSS hex color literal (`#316` reads as valid 3-digit hex shorthand) and
-  will fail `verify:release`'s compliance gate. In those files, write
-  `issue NNN` (no `#`) instead. `.md` files are never scanned by this rule
-  and may always use bare `#NNN`.
+  variants.
 - **JSDoc.** Every symbol re-exported from a package's public entry point
   (`index.ts`, `client.ts`, `server.ts`) — components, hooks, and exported
   utility functions — must carry a JSDoc comment explaining what it does and

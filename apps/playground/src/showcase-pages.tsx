@@ -12,6 +12,7 @@ import {
   DocsPageShell,
   FeatureBand,
   FoodMenuSection,
+  ActionIcon,
   GdsBox,
   GdsChart,
   GdsCluster,
@@ -124,9 +125,10 @@ function CardPinSelectionDemo() {
             </GdsStack>
             <GdsInline gap="md" wrap="wrap">
               {BROWSE_SELECTION_LISTINGS.map((listing) => (
-                <button
+                <ActionIcon
                   key={listing.id}
-                  type="button"
+                  variant="transparent"
+                  size="xl"
                   aria-label={listing.title}
                   aria-pressed={browse.isSelected(listing.id)}
                   onClick={() => browse.toggle(listing.id)}
@@ -138,7 +140,7 @@ function CardPinSelectionDemo() {
                     filled
                     state={browse.isSelected(listing.id) ? 'selected' : 'idle'}
                   />
-                </button>
+                </ActionIcon>
               ))}
             </GdsInline>
           </GdsStack>
@@ -526,12 +528,10 @@ export function LayoutsPage() {
           state="ready"
           statusMessage="Accessible playback surface with bounded description and media containment."
           media={(
-            <GdsBox w={320}>
-              <GdsGeneratedThumbnail
-                seed="playback-surface-demo"
-                categories={[{ key: 'playback', label: 'Playback', icon: 'Play' }]}
-              />
-            </GdsBox>
+            <GdsGeneratedThumbnail
+              seed="playback-surface-demo"
+              categories={[{ key: 'playback', label: 'Playback', icon: 'Play' }]}
+            />
           )}
         />
       </ReferenceSection>
@@ -726,12 +726,10 @@ export function PlaybackPage() {
           state="ready"
           statusMessage="Accessible playback surface with bounded media and clear next actions."
           media={(
-            <GdsBox w={320}>
-              <GdsGeneratedThumbnail
-                seed="playback-surfaces-demo"
-                categories={[{ key: 'playback', label: 'Playback', icon: 'Play' }]}
-              />
-            </GdsBox>
+            <GdsGeneratedThumbnail
+              seed="playback-surfaces-demo"
+              categories={[{ key: 'playback', label: 'Playback', icon: 'Play' }]}
+            />
           )}
         />
       </ReferenceSection>

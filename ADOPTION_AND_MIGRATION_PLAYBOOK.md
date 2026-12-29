@@ -16,7 +16,7 @@ Every governed consumer should converge on this shape:
 4. keep local adapters narrow, temporary, and machine-declared in `gds-adoption.json`
 5. validate adoption through build, test, codemods where applicable, and `gds-compliance`
 
-A product that cannot import the packages follows [Runtime-constrained mirror](#runtime-constrained-mirror) instead.
+A product that cannot import the packages follows [App without a bundler](#app-without-a-bundler) instead.
 
 ## 2. Adoption Profiles
 
@@ -33,7 +33,7 @@ Execution:
 
 ### Mirrored-local transition
 
-Use when the product can import the GDS packages and already mirrors GDS contracts locally because registry or release readiness was not available earlier. A product that can never import the packages uses [Runtime-constrained mirror](#runtime-constrained-mirror) instead.
+Use when the product can import the GDS packages and already mirrors GDS contracts locally because registry or release readiness was not available earlier. A product that can never import the packages uses [App without a bundler](#app-without-a-bundler) instead.
 
 Execution:
 1. record all local mirrored contracts in `gds-adoption.json`
@@ -42,50 +42,21 @@ Execution:
 4. remove temporary import aliases and sibling-repo assumptions
 5. use the reference codemods for safe mechanical rewrites before touching bespoke cases manually
 
-### Runtime-constrained mirror
+### App without a bundler
 
-Use when the product renders its pages outside `GdsProvider` and can never import the GDS packages at runtime, for example a server-rendered Python app. [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), subsection "Surfaces outside GdsProvider", states what GDS ships for such a consumer and which contracts still bind it. This profile covers the one thing such a consumer may mirror: token values.
+Use when the product renders its pages outside `GdsProvider` and can never import the GDS packages at runtime, for example a server-rendered Python app. [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), subsection "Surfaces outside GdsProvider", states what GDS ships for such a consumer and which contracts still bind it. The app keeps no copy of a GDS value: its build writes the token file from the package, as a bundler writes a stylesheet.
 
 Requirements:
-1. Record the mirror as an `approvedExceptions` entry with `category: "runtime-constraint"`, a narrow `scope`, `owner`, `reviewDate`, and an `exitCondition` that retires the mirror once GDS publishes a stylesheet the app can load without a bundler.
-2. Declare the mirror file in `localAdapters` with `status: "exception"`, inside that exception's `scope`.
-3. Generate the values in a Node build step; never type them. The step calls `getGdsVibeThemeCssVariables(presetId, colorScheme)` from `@sovereignsquad/gds-theme/server` for one named preset and writes the mirror file. That entry imports `@mantine/core` and `react` when it loads, so the build step installs them next to `@sovereignsquad/gds-theme`. These are build-time dependencies only: do not list `@sovereignsquad/gds-*` packages as runtime dependencies, and omit `supportedEntryPoints` from the manifest or declare it as `[]`.
-4. Generate both colour schemes from the same preset, or declare the one scheme the app renders. Never combine values from different presets or pick values per scheme by hand.
-5. Some returned values reference `var(--mantine-*)`; the density and radius steps, for example, are `calc(… * var(--mantine-scale))`. They do not resolve in a document that loads no Mantine stylesheet. The generator handles each such value explicitly and never replaces it with a hand-picked literal.
-6. Do not re-declare a GDS-owned `--gds-*` name with any value other than the preset's generated value.
-7. A third-party runtime that takes a theme map instead of CSS (for example a Gradio theme) reads from the same generated output, never from a second hand-typed palette.
-8. Mirrored markup meets the same accessibility contracts as GDS components: the consumer duties in [docs/ACCESSIBILITY_PER_COMPONENT.md](docs/ACCESSIBILITY_PER_COMPONENT.md) and the rules in [docs/ACCESSIBILITY_FLOOR.md](docs/ACCESSIBILITY_FLOOR.md). A disclosure or navigation toggle is a `<button>` that exposes its state with `aria-expanded` and names the region it controls with `aria-controls`. A checkbox-driven CSS toggle does not conform.
-9. Where the app has a Node toolchain, scan every served route with `runGdsAxeScan` ([A11Y_CI_PACKAGE.md](A11Y_CI_PACKAGE.md)). It reports axe violations only; keyboard order needs `expectGdsTabOrder`, and the `control-height-min-target` floor needs a test of its own.
+1. Generate the token file in a Node build step that calls `getGdsVibeThemeCssVariables(presetId, colorScheme)` from `@sovereignsquad/gds-theme/server` for one named preset. That entry imports `@mantine/core` and `react` when it loads, so the build step installs them next to `@sovereignsquad/gds-theme`. These are build-time dependencies only: do not list `@sovereignsquad/gds-*` packages as runtime dependencies, and omit `supportedEntryPoints` from the manifest or declare it as `[]`.
+2. List the generated file in `.gitignore`. It is build output, so it never drifts from the installed GDS version and `gds-compliance check` reads its generator instead. A committed copy is hand-kept values, and the check reports it.
+3. Generate both colour schemes from the same preset, or the one scheme the app renders. Never combine values from different presets or pick values per scheme by hand.
+4. Some returned values reference `var(--mantine-*)`; the density and radius steps, for example, are `calc(… * var(--mantine-scale))`. They do not resolve in a document that loads no Mantine stylesheet. The generator resolves each such value from the theme export and never replaces it with a hand-picked literal.
+5. Do not re-declare a GDS-owned `--gds-*` name.
+6. A third-party runtime that takes a theme map instead of CSS (for example a Gradio theme) reads from the same generated output, never from a second hand-typed palette.
+7. Markup meets the same accessibility contracts as GDS components: the consumer duties in [docs/ACCESSIBILITY_PER_COMPONENT.md](docs/ACCESSIBILITY_PER_COMPONENT.md) and the rules in [docs/ACCESSIBILITY_FLOOR.md](docs/ACCESSIBILITY_FLOOR.md). A disclosure or navigation toggle is a `<button>` that exposes its state with `aria-expanded` and names the region it controls with `aria-controls`. A checkbox-driven CSS toggle does not conform.
+8. Where the app has a Node toolchain, scan every served route with `runGdsAxeScan` ([A11Y_CI_PACKAGE.md](A11Y_CI_PACKAGE.md)). It reports axe violations only; keyboard order needs `expectGdsTabOrder`, and the `control-height-min-target` floor needs a test of its own.
 
-`gds-compliance` reads only JavaScript and TypeScript files ([COMPLIANCE_TOOLKIT.md, "Scanner scope"](COMPLIANCE_TOOLKIT.md#scanner-scope)). The generator script must therefore be inside the exception's `scope`: a scope that lists only the generated stylesheet fails `exception-scope-no-matches`. The scanner never reads the mirror's CSS or the app's templates.
-
-Manifest entries for this profile:
-
-```json
-{
-  "localAdapters": [
-    { "contract": "getGdsVibeThemeCssVariables", "path": "static/gds-tokens.css", "status": "exception" }
-  ],
-  "approvedExceptions": [
-    {
-      "surface": "Generated GDS token mirror",
-      "category": "runtime-constraint",
-      "scope": ["scripts/generate-gds-tokens.mjs", "static/gds-tokens.css"],
-      "reason": "Pages are rendered by a non-React server and cannot import the GDS packages.",
-      "allowedImplementation": ["static/gds-tokens.css generated by scripts/generate-gds-tokens.mjs from one named preset and colour scheme"],
-      "mustStillUse": ["Consumer duties in docs/ACCESSIBILITY_PER_COMPONENT.md", "control-height-min-target"],
-      "mustNotDo": ["Hand-edit generated values", "Re-declare --gds-* names with non-preset values", "Keep a second hand-typed palette for another runtime"],
-      "a11yRequirements": ["Disclosure and navigation toggles are buttons with aria-expanded and aria-controls", "Every control has an accessible name"],
-      "testingRequirements": ["runGdsAxeScan on every served route", "Generator check fails when the generated file differs from the committed one"],
-      "observabilityRequirements": ["The generated file records the preset id, colour scheme and GDS version"],
-      "owner": "platform-ui",
-      "reviewDate": "2026-12-31",
-      "exitCondition": "Retire the mirror when GDS publishes a stylesheet the app can load without a bundler.",
-      "status": "approved"
-    }
-  ]
-}
-```
+`gds-compliance check` reads the app's scripts, stylesheets and HTML pages. It does not read server templates ([COMPLIANCE_TOOLKIT.md, "Scanner scope"](COMPLIANCE_TOOLKIT.md#scanner-scope)). A part or value the app needs and GDS cannot give it is a GDS issue ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ### Legacy migration
 
@@ -95,7 +66,7 @@ Execution:
 1. freeze legacy UI expansion
 2. import `@sovereignsquad/gds/styles.css` once and establish `GdsProvider` and theme ownership
 3. migrate one governed surface family at a time in this order: shell -> navigation -> actions -> listing -> detail -> embeds
-4. record exceptions narrowly
+4. open a GDS issue for each need GDS cannot meet ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule))
 5. delete legacy primitives and token sources
 
 ## 3. Next.js App Router Contract
@@ -171,10 +142,9 @@ Reference codemods currently available:
 Codemod governance contract:
 
 - dry-run is the default; pass `--write` only after reviewing the `GdsCodemodResult`
-- every run emits transformed, skipped, manual follow-up, failed-transform, and exception-stub counts
+- every run emits transformed, skipped, manual follow-up, and failed-transform counts
 - supported patches are idempotent and preserve accessibility attributes for labelled raw controls
-- unsupported inline styles, browser alerts/confirms, raw tables, unknown icons, and custom action groups must become manual follow-ups with owner and expiry metadata, not silent bypasses
-- generated exception stubs are not blanket approval; they are the reviewed temporary format to paste into `gds-adoption.json` only when a narrow exception is justified
+- unsupported inline styles, browser alerts/confirms, raw tables, unknown icons, and custom action groups become manual follow-ups that name the GDS replacement
 
 Inline-style replacement path:
 
@@ -204,7 +174,6 @@ npm run test:run
 npm run verify:mantine
 gds-compliance check --manifest ./gds-adoption.json
 gds-compliance adoption-report --manifest ./gds-adoption.json --format md
-gds-compliance expire-check --manifest ./gds-adoption.json
 ```
 
 Also verify the affected surface against the live public reference when applicable:
@@ -222,12 +191,11 @@ Consumer dependency baseline:
 - Mantine `8.3.x` and `9.2.x` are verified consumer-install lines
 - use GitHub release assets only as an operational fallback when npm publication is temporarily unavailable
 
-For true GDS-only repos, enable strict mode in the manifest once the canonical primitives are in place:
+The manifest can list the canonical primitives as an inventory. The list does not change what the check reports:
 
 ```json
 {
   "compliance": {
-    "strictMode": true,
     "approvedShellPrimitives": ["DiscoveryShell"],
     "approvedDetailPrimitives": ["DetailProfileShell"],
     "approvedListingPrimitives": ["ListingCard"],
@@ -249,8 +217,8 @@ Architecture:
 1. keep product-owned data fetching, permissions, server actions, persistence, uploads, retries, and telemetry adapters in the consuming app
 2. replace visible admin layout, form, card, action, detail, overlay, and editor chrome with exported GDS contracts
 3. keep payload keys and API endpoints unchanged unless the product team explicitly ships a backend migration
-4. declare any remaining product-authored runtime surface as a narrow `approvedExceptions` entry with accessibility, testing, and observability obligations
-5. enable `compliance.strictMode` with `approvedAdminPrimitives` and run `gds-compliance check`
+4. open a GDS issue for anything GDS cannot render yet ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule))
+5. run `gds-compliance check`
 
 Canonical replacement map:
 
@@ -438,37 +406,17 @@ Every adopter must maintain:
 - local adapter document
 - `gds-adoption.json`
 - validation commands
-- approved exceptions
 - current consumed GDS version
-- strict-mode status and approved primitive lanes if the repo is targeting 100% GDS-only
+- open GDS issues for requirements GDS cannot meet yet
 - a standardized client update template before each cross-team migration step
 
 A ready-to-send template is maintained in [CLIENT_UPGRADE_PROMPT.md](CLIENT_UPGRADE_PROMPT.md).
-
-Approved exceptions should be declared as governed records, not prose-only reminders. At minimum, each exception in `gds-adoption.json` should define:
-
-- `surface`
-- `category`
-- narrow `scope`
-- `reason`
-- `allowedImplementation`
-- `mustStillUse`
-- `mustNotDo`
-- `a11yRequirements`
-- `testingRequirements`
-- `observabilityRequirements`
-- `owner`
-- `reviewDate`
-- `exitCondition`
-- `status`
-
-This keeps rollback, review cadence, and compliance enforcement deterministic across repos.
 
 ## 9. Anti-Patterns
 
 Do not:
 - rely on sibling `file:` links in CI or production-like environments
-- preserve local mirrored contracts as permanent hidden authorities; a runtime-constrained mirror is declared, generated, and bounded by a review date and exit condition ([Runtime-constrained mirror](#runtime-constrained-mirror))
+- preserve local mirrored contracts or commit a copy of GDS values ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule))
 - mix direct package consumption with a second live token system, or hand-type GDS token values into any runtime
 - skip manifest or compliance setup after package adoption
 - introduce new shell/card/button wrappers after the canonical GDS primitive for that surface exists

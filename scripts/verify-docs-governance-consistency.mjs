@@ -150,7 +150,7 @@ if (implementationPlan.includes('Current stable baseline: 2.6.7')) {
 }
 
 // Checks a standing statement (no version attached), not a release-specific claim.
-if (!siteCopy.includes('Dependency governance is explicit')) {
+if (!siteCopy.includes('React, Mantine and Tabler stay behind GDS parts, and no client has an exception.')) {
   failures.push('Governance page copy no longer states the standing dependency-governance rule.');
 }
 

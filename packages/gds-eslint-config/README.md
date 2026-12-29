@@ -13,13 +13,15 @@ Installs from npmjs.com need no `.npmrc` entry and no token.
 import { createGdsConfig } from '@sovereignsquad/gds-eslint-config';
 
 export default [
-  ...createGdsConfig({
-    allowedImports: ['some-approved-package'],
-  }),
+  ...createGdsConfig(),
 ];
 ```
 
 ## Rules
+
+Lint gives early advice in the editor. `gds-compliance check` decides whether an application is
+aligned: it follows values across files and has no option that turns a rule off
+([the rule](https://github.com/sovereignsquad/general-design-system/blob/main/GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ### `no-raw-design-values` (always on)
 
@@ -30,8 +32,8 @@ under a `theme/` or `tokens/` path segment.
 ### `no-forbidden-ui-imports` (always on)
 
 Forbids importing from a fixed list of legacy/non-GDS UI sources (`@radix-ui/*`,
-`tailwindcss`, `lucide-react`, `@/components/ui/*`). Pass `allowedImports` (an array of
-exact import specifiers) for reviewed exceptions.
+`tailwindcss`, `lucide-react`, `@/components/ui/*`). No option allows
+one of them; `allowedImports` and `resolveAllowedImports` have no effect and leave in 10.0.0.
 
 ### `no-raw-numeric-design-values` (opt-in via `numericDesignValues: true`)
 
@@ -66,7 +68,7 @@ import { ACCENT_BACKGROUND_VARIABLES } from '@sovereignsquad/gds-eslint-config/g
 export default [
   ...createGdsConfig({
     accentBackgroundVariables: ACCENT_BACKGROUND_VARIABLES,
-    // Reviewed exceptions: small, scarce, high-signal fills (a CTA button, a badge,
+    // Small, scarce, high-signal fills (a CTA button, a badge,
     // an active-tab indicator) are the intended use of an accent token, not a violation.
     allowedAccentBackgrounds: ['--gds-brand-accent', '--gds-badge-validation', '--gds-state-success'],
   }),

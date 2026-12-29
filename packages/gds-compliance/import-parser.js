@@ -53,21 +53,35 @@ function readDeclaration(tokens, partners, i) {
   return { ...entry, specifier: tokens[at + 1].value };
 }
 
-/**
- * Static `import` and `export ... from` declarations as
- * `{ specifier, defaultBinding, namespaceBinding, named: [{ imported, local }], typeOnly, reExport }`.
- * Dynamic `import()` and `require()` are not read.
- */
-export function parseImports(content) {
-  const { tokens, partners } = parseSource(content);
+/** `parseImports` for parsed source, with the `index` of the token that starts each declaration. */
+export function readImports({ tokens, partners }) {
   const imports = [];
   for (let i = 0; i < tokens.length; i += 1) {
     const { type, value } = tokens[i];
     if (type !== 'id' || (value !== 'import' && value !== 'export') || tokens[i - 1]?.value === '.') continue;
     const declaration = readDeclaration(tokens, partners, i);
-    if (declaration) imports.push(declaration);
+    if (declaration) imports.push({ ...declaration, index: i });
   }
   return imports;
+}
+
+/** `import()` and `require()` calls with a literal specifier, as `{ specifier, index }`. */
+export function readImportCalls({ tokens }) {
+  return tokens.flatMap((token, index) => (
+    token.type === 'id' && (token.value === 'import' || token.value === 'require') && tokens[index - 1]?.value !== '.'
+      && tokens[index + 1]?.value === '(' && tokens[index + 2]?.type === 'str' && tokens[index + 3]?.value === ')'
+      ? [{ specifier: tokens[index + 2].value, index }]
+      : []
+  ));
+}
+
+/**
+ * Static `import` and `export ... from` declarations as
+ * `{ specifier, defaultBinding, namespaceBinding, named: [{ imported, local }], typeOnly, reExport }`.
+ * `readImportCalls` reads dynamic `import()` and `require()`.
+ */
+export function parseImports(content) {
+  return readImports(parseSource(content)).map(({ index: _index, ...declaration }) => declaration);
 }
 
 const matches = (specifier, expected) =>

@@ -8,11 +8,7 @@ function shouldIgnoreFile(filename = '') {
   return /(?:^|\/)(?:dist|coverage|node_modules)\//.test(filename);
 }
 
-function isForbiddenImport(source, allowedImports) {
-  if (allowedImports.includes(source)) {
-    return false;
-  }
-
+function isForbiddenImport(source) {
   return DEFAULT_FORBIDDEN_IMPORTS.some((entry) => {
     if (entry.endsWith('/')) {
       return source.startsWith(entry);
@@ -97,8 +93,7 @@ function createNoAccentAsBackgroundRule(options) {
       messages: {
         accentAsBackground:
           'Token "{{token}}" is classified accent (issue #644) -- meant to be scarce, never a background ' +
-          'fill. Use a dominant- or secondary-classed token, or add a reviewed entry to allowedAccentBackgrounds ' +
-          'if this is deliberate.',
+          'fill. Use a dominant- or secondary-classed token.',
       },
     },
     create(context) {
@@ -153,7 +148,6 @@ function createNoAccentAsBackgroundRule(options) {
 }
 
 function createRules(options = {}) {
-  const allowedImports = options.allowedImports ?? [];
 
   return {
   'no-raw-design-values': {
@@ -279,7 +273,7 @@ function createRules(options = {}) {
       return {
         ImportDeclaration(node) {
           const source = node.source.value;
-          if (typeof source === 'string' && isForbiddenImport(source, allowedImports)) {
+          if (typeof source === 'string' && isForbiddenImport(source)) {
             context.report({
               node,
               messageId: 'forbiddenImport',
@@ -295,17 +289,13 @@ function createRules(options = {}) {
   };
 }
 
-export function resolveAllowedImports(manifest = {}) {
-  const imports = new Set();
-  for (const exception of manifest.approvedExceptions ?? []) {
-    if (exception.dependency) {
-      imports.add(exception.dependency);
-    }
-    for (const value of exception.allowImports ?? []) {
-      imports.add(value);
-    }
-  }
-  return [...imports];
+/**
+ * Always empty: no import is allowed by exception.
+ *
+ * @deprecated Deprecated in 8.0.0. Removed in 10.0.0. Use the GDS part, or open a GDS issue.
+ */
+export function resolveAllowedImports() {
+  return [];
 }
 
 export function createGdsConfig(options = {}) {

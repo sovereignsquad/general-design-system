@@ -1,10 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { findRawCssValues } from './css-values.js';
-import { formatReport, runComplianceCheck, updateCssBaseline, validateManifest } from './index.js';
 
 const found = (css) => findRawCssValues(css).map(({ property, kind }) => `${property}:${kind}`);
 const rule = (declaration) => found(`.a { ${declaration} }`);
@@ -26,7 +21,7 @@ describe('findRawCssValues', () => {
     'z-index: auto', 'gap: var(--gds-space-md)', 'gap: var(--gds-space-md, 16px)',
     'padding-top: env(safe-area-inset-top, 0px)', 'width: calc(var(--gds-control-height-md) * 1.5)',
     'z-index: calc(var(--mantine-z-index-modal) + 1)', 'margin: 1em', 'max-width: 65ch', 'flex: 1',
-    'border: 1px solid var(--gds-border)', 'color: var(--gds-text-primary, #111)', 'color: currentColor',
+    'border: var(--gds-stroke-width) solid var(--gds-border)', 'color: var(--gds-text-primary, #111)', 'color: currentColor',
     'background: url("data:image/svg+xml;utf8,<svg fill=\'#000\' width=\'12px\'/>")', 'content: "#123 4px"',
     'white-space: nowrap', 'font-family: Tan, serif',
   ])('allows %s', (declaration) => {
@@ -36,7 +31,8 @@ describe('findRawCssValues', () => {
   it('reports colour literals and !important', () => {
     expect(rule('color: #112233')).toEqual(['color:color']);
     expect(rule('background: linear-gradient(red, var(--a))')).toEqual(['background:color']);
-    expect(rule('box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2)')).toEqual(['box-shadow:color']);
+    expect(rule('box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2)')).toEqual(['box-shadow:value', 'box-shadow:color']);
+    expect(rule('border: 1px solid var(--gds-border)')).toEqual(['border:value']);
     expect(rule('--app-accent: oklch(0.6 0.1 200)')).toEqual(['--app-accent:color']);
     expect(rule('display: none !important')).toEqual(['display:important']);
     expect(rule('padding: 4px !important')).toEqual(['padding:value', 'padding:important']);
@@ -90,7 +86,7 @@ describe('findRawCssValues', () => {
   });
 
   it('reads declarations, not selectors, conditions, comments or descriptors', () => {
-    expect(found('@media (max-width: 600px) { .a:hover { gap: var(--gds-space-md) } }')).toEqual([]);
+    expect(found('@media (min-width: 48em) { .a:hover { gap: var(--gds-space-md) } }')).toEqual([]);
     expect(found('@container card (min-width: 400px) { .a { display: grid } }')).toEqual([]);
     expect(found('@supports (width: 100dvh) { a[data-x="{;}"] > b { color: inherit } }')).toEqual([]);
     expect(found('@font-face { font-family: A; font-weight: 400 700 }')).toEqual([]);
@@ -101,117 +97,5 @@ describe('findRawCssValues', () => {
   it('names the token to use', () => {
     const [finding] = findRawCssValues('.a { padding: 6px }');
     expect(finding.message).toBe('Raw value 6px in padding. Use var(--gds-space-text-gap).');
-  });
-});
-
-const temporary = [];
-afterEach(() => {
-  for (const directory of temporary.splice(0)) rmSync(directory, { recursive: true, force: true });
-});
-
-const manifest = (extra = {}, rawCssValues = { enabled: true }) => ({
-  schemaVersion: 1,
-  gdsVersion: '7.14.0',
-  productArchetype: 'public',
-  requiredContracts: ['DiscoveryShell'],
-  localAdapters: [],
-  approvedExceptions: [],
-  migrationStatus: 'partial',
-  owner: 'platform-ui',
-  lastReviewedAt: '2026-10-01',
-  compliance: { rawCssValues },
-  ...extra,
-});
-
-function project(files) {
-  const directory = mkdtempSync(join(tmpdir(), 'gds-css-'));
-  temporary.push(directory);
-  for (const [path, content] of Object.entries(files)) {
-    mkdirSync(dirname(join(directory, path)), { recursive: true });
-    writeFileSync(join(directory, path), typeof content === 'string' ? content : JSON.stringify(content));
-  }
-  return { directory, manifestPath: join(directory, 'gds-adoption.json') };
-}
-
-const rules = (manifestPath) => runComplianceCheck({ manifestPath }).findings.map(({ rule: id, file }) => `${id} ${file}`);
-
-describe('strict.raw-css-value', () => {
-  it('is off unless compliance.rawCssValues is enabled', () => {
-    for (const compliance of [{}, { strictMode: true }, { rawCssValues: { enabled: false } }]) {
-      const { manifestPath } = project({ 'gds-adoption.json': manifest({ compliance }), 'src/app.css': '.a { gap: 4px }' });
-      expect(rules(manifestPath)).toEqual([]);
-    }
-  });
-
-  it('reports each declaration with its line, and counts stylesheets', () => {
-    const { manifestPath } = project({ 'gds-adoption.json': manifest(), 'src/app.css': '.a {\n  gap: 4px;\n}\n' });
-    const report = runComplianceCheck({ manifestPath });
-    expect(report.findings.map((finding) => [finding.rule, finding.severity, finding.file])).toEqual([['strict.raw-css-value', 'error', 'src/app.css:2']]);
-    expect(report.scanScope.scannedStylesheetCount).toBe(1);
-    expect(formatReport(report)).toContain('and 1 stylesheet(s)');
-  });
-
-  it('exempts theme folders, theme ownership paths and approved exceptions', () => {
-    const exception = {
-      surface: 'canvas', reason: 'r', owner: 'o', reviewDate: '2027-01-01', category: 'runtime-constraint',
-      scope: ['src/canvas.css'], allowedImplementation: ['a'], mustStillUse: ['b'], mustNotDo: ['c'], exitCondition: 'd', status: 'approved',
-    };
-    const { manifestPath } = project({
-      'gds-adoption.json': manifest({
-        approvedExceptions: [exception],
-        compliance: { rawCssValues: { enabled: true }, themeOwnershipPaths: ['src/brand.css'] },
-      }),
-      'src/theme/a.css': '.a { gap: 4px }',
-      'src/brand.css': ':root { --brand-gap: 4px; }',
-      'src/canvas.css': '.a { gap: 4px }',
-    });
-    const report = runComplianceCheck({ manifestPath });
-    expect(report.findings).toEqual([]);
-    expect(report.notices).toEqual([]);
-  });
-
-  it('accepts recorded findings and only ever shrinks the baseline', () => {
-    const config = { enabled: true, baseline: 'gds-css-baseline.json' };
-    const { directory, manifestPath } = project({
-      'gds-adoption.json': manifest({}, config),
-      'src/app.css': '.a { gap: 4px; }\n.b { gap: 4px; width: 100px; }\n',
-    });
-    const css = join(directory, 'src/app.css');
-    const baseline = () => JSON.parse(readFileSync(join(directory, config.baseline), 'utf8')).entries.map((entry) => `${entry.value}x${entry.count}`);
-
-    expect(rules(manifestPath)).toHaveLength(3);
-    expect(updateCssBaseline({ manifestPath })).toEqual({ baseline: config.baseline, recorded: 3, refused: 0 });
-    expect(rules(manifestPath)).toEqual([]);
-
-    writeFileSync(css, '.a { gap: 4px; }\n.b { gap: 4px; }\n.c { gap: 4px; }\n');
-    expect(rules(manifestPath)).toEqual(['strict.raw-css-value src/app.css:3', `raw-css-baseline-stale ${config.baseline}`]);
-    expect(updateCssBaseline({ manifestPath })).toMatchObject({ recorded: 2, refused: 1 });
-    expect(baseline()).toEqual(['4pxx2']);
-    expect(rules(manifestPath)).toEqual(['strict.raw-css-value src/app.css:3']);
-  });
-
-  it('reports an unreadable baseline and keeps the findings', () => {
-    const { manifestPath } = project({
-      'gds-adoption.json': manifest({}, { enabled: true, baseline: 'base.json' }),
-      'base.json': 'not json',
-      'app.css': '.a { gap: 4px }',
-    });
-    expect(rules(manifestPath)).toEqual(['raw-css-baseline-invalid base.json', 'strict.raw-css-value app.css:1']);
-  });
-
-  it('writes a baseline from the command line', () => {
-    const { manifestPath } = project({
-      'gds-adoption.json': manifest({}, { enabled: true, baseline: 'base.json' }),
-      'app.css': '.a { gap: 4px }',
-    });
-    const cli = resolve(process.cwd(), 'packages/gds-compliance/bin/gds-compliance.js');
-    const output = execFileSync('node', [cli, 'update-baseline', '--manifest', manifestPath], { encoding: 'utf8' });
-    expect(output).toContain('1 finding(s) recorded');
-    expect(execFileSync('node', [cli, 'check', '--manifest', manifestPath], { encoding: 'utf8' })).toContain('passed');
-  });
-
-  it('is a declared manifest field', () => {
-    expect(validateManifest(manifest({}, { enabled: true, baseline: 'b.json' }))).toEqual([]);
-    expect(validateManifest(manifest({}, { baselin: 'b.json' })).length).toBeGreaterThan(0);
   });
 });

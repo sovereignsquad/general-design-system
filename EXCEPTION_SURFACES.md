@@ -1,98 +1,21 @@
-# Exception Surfaces
+# Surfaces With an External Runtime
 
 Status: Active SSOT
 Version: 7.14.0
 Last updated: 2026-10-01
 
-This document defines which surfaces stay outside first-class GDS component ownership, how they must still integrate with the system, and how they must be documented through the canonical exception contract.
+This document defines how GDS and an external runtime (a chart library, a map engine, a camera, a game canvas) share one surface. It grants no exception: the [Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule) applies to every file around the runtime, and `gds-compliance check` reads them all.
 
-## Exception contract
+The runtime draws its own content. The client supplies data and configuration to it, takes every colour and size it passes from a GDS export, and renders the frame, the states and the controls with GDS parts. When the GDS part for a runtime is missing something, open a GDS issue.
 
-Any approved exception recorded in `gds-adoption.json` must define:
+## Creator canvas styled from stored data
 
-1. `surface`
-2. `category`
-3. `scope`
-4. `reason`
-5. `allowedImplementation`
-6. `mustStillUse`
-7. `mustNotDo`
-8. `owner`
-9. `reviewDate`
-10. `exitCondition`
-11. `status`
+A creator landing page or report whose CSS comes from stored data renders its canvas through `CreatorThemeBoundary` from `@sovereignsquad/gds-core`. Stored CSS is user content, so the check does not read it. The boundary wraps its children in `[data-gds-creator-theme="<scopeId>"]` and injects the CSS only when `validateCreatorCss` reports no error; on an error it renders `CreatorThemeDiagnostics` in the page instead of the styles, and it always renders the children. It does not evaluate `requiredVisibleSelectors` and has no contrast check. Canvas rules: [THEME_GOVERNANCE.md](THEME_GOVERNANCE.md).
 
-Optional but strongly recommended:
-
-- `a11yRequirements`
-- `testingRequirements`
-- `observabilityRequirements`
-
-Mandatory when `category` is `product-authored-experience`:
-
-- `a11yRequirements`
-- `testingRequirements`
-- `observabilityRequirements`
-
-Exception categories (accepted values: `EXCEPTION_CATEGORIES` in `packages/gds-compliance/index.js`):
-
-- `runtime-constraint`
-- `product-authored-experience`
-- `package-coverage-gap`
-- `migration-bridge`
-- `dependency-boundary`, for direct imports from an implementation dependency; contract in [DEPENDENCY_GOVERNANCE.md](DEPENDENCY_GOVERNANCE.md#dependency-boundary-exception-contract)
-
-Exceptions must remain narrow. Broad scopes such as `src/**`, `app/**`, or whole-surface bypasses are not valid.
-
-Creator-authored experience exceptions must also remain non-authoritative:
-
-- the exception may own only the bounded public or editorial experience canvas
-- GDS still owns surrounding shell, navigation, shared controls, consent, legal, and recovery chrome
-- a local exception adapter with status `exception` must be covered by an approved exception scope
-- a stale exception scope, one that matches no repository file, is invalid and should be removed. A scope over files no rule reads, such as stylesheets, is valid and reported as not scanned
-
-### Worked entry: creator canvas styled from stored data
-
-A creator landing page or report whose CSS comes from stored data renders its canvas through `CreatorThemeBoundary` from `@sovereignsquad/gds-core`. The boundary wraps its children in `[data-gds-creator-theme="<scopeId>"]` and injects the CSS only when `validateCreatorCss` reports no error; on an error it renders `CreatorThemeDiagnostics` in the page instead of the styles, and it always renders the children. It does not evaluate `requiredVisibleSelectors` and has no contrast check, so the entry's accessibility and testing requirements carry those checks. Canvas rules: [THEME_GOVERNANCE.md, "Creator-authored experience theming"](THEME_GOVERNANCE.md#creator-authored-experience-theming), including "What the boundary does not enforce"; the document-root rule is in [THEME_GOVERNANCE.md, "Runtime-authored styling and the document root"](THEME_GOVERNANCE.md#runtime-authored-styling-and-the-document-root). [TEMPLATES/gds-adoption.json.template](TEMPLATES/gds-adoption.json.template) carries a campaign-canvas variant.
-
-```json
-{
-  "surface": "Creator landing page canvas",
-  "category": "product-authored-experience",
-  "scope": ["src/features/landing/LandingCanvas.tsx"],
-  "reason": "Creators style their own landing page body with CSS stored per page.",
-  "allowedImplementation": ["Stored creator CSS rendered only through CreatorThemeBoundary on the canvas root"],
-  "mustStillUse": [
-    "GDS public shell and navigation outside the canvas",
-    "Consent, privacy and terms controls rendered outside the canvas",
-    "GDS recovery and error states outside the canvas"
-  ],
-  "mustNotDo": [
-    "Inject creator CSS as an unscoped style element",
-    "Write creator values to :root, html, body or document.documentElement",
-    "Place consent, legal or recovery controls inside the canvas",
-    "Override GDS chrome with !important"
-  ],
-  "a11yRequirements": [
-    "Consent, privacy and terms controls stay visible and operable with the stored CSS applied",
-    "Focus indicators inside the canvas stay visible",
-    "Text inside the canvas meets WCAG AA contrast against its background"
-  ],
-  "testingRequirements": [
-    "Route test applies stored creator CSS and asserts the consent, privacy and terms controls are visible and operable",
-    "Route test covers the canvas when validateCreatorCss reports an error",
-    "runGdsAxeScan on the landing route with creator CSS applied"
-  ],
-  "observabilityRequirements": [
-    "validateCreatorCss issues are recorded per page and owner, de-duplicated because onDiagnostics runs on every render",
-    "Moderation and publish workflows identify the canvas owner"
-  ],
-  "owner": "platform-ui",
-  "reviewDate": "2026-12-31",
-  "exitCondition": "Remove when a GDS creator-canvas lane covers stored creator styling without a product exception.",
-  "status": "approved"
-}
-```
+- The GDS shell, navigation, consent, legal, recovery and error states stay outside the canvas.
+- Never write creator values to `:root`, `html`, `body` or `document.documentElement`, and never inject creator CSS as an unscoped style element.
+- Test the route with stored CSS applied: consent, privacy and terms controls stay visible and operable, focus indicators stay visible, text meets WCAG AA contrast, and `runGdsAxeScan` passes. Test it again when `validateCreatorCss` reports an error.
+- Record `validateCreatorCss` issues per page and owner, de-duplicated, because `onDiagnostics` runs on every render.
 
 ## Chart surfaces
 
@@ -118,7 +41,7 @@ It does not own:
 - timezone calculation
 - export file generation
 
-External chart libraries or embeds are valid only when wrapped in the sanctioned chart/reporting contract and recorded as exceptions if they need runtime behavior outside GDS.
+External chart libraries or embeds are valid only when wrapped in the sanctioned chart/reporting contract; colours come from the `--gds-chart-*` tokens.
 
 ## Map surfaces
 
@@ -152,7 +75,7 @@ It does own:
 - consent, review, share, and recovery shell structure
 - deterministic action ordering and state semantics
 
-Only the actual hardware-preview region should remain an exception when `PublicFlowShell` is used correctly.
+Only the live preview belongs to the hardware runtime; everything around it is GDS.
 
 ## Playback and kiosk surfaces
 
@@ -164,21 +87,8 @@ It does own:
 - loading, empty, error, and degraded states
 - lightweight control and status lanes
 
-## Permanent or likely-long-lived exceptions
+## Output that loads no stylesheet
 
-- immersive game/runtime canvases
-- offline HTML report rendering
-- certificate, email, and OG rendering internals
-- bounded creator-authored campaign/editorial experience canvases when the shell-vs-canvas boundary remains explicit
+Offline HTML reports, certificates, email and social images cannot read a CSS variable. Generate them from GDS exports (`getGdsVibeThemeCssVariables`, `resolveGdsVibeTheme`) at build or render time, and do not type the values. An export that is missing for such an output is a GDS issue.
 
-Third-party provider-branded auth controls are not a permanent exception. Products that use social authentication must declare their policy under `compliance.identityProviderBranding` and render through `SocialAuthButtons` in that policy.
-
-## Required documentation for any exception
-
-Every project-local exception note must state:
-
-1. reason and scope
-2. what shared shell/state/theme rules still apply
-3. accessibility requirements
-4. testing and observability expectations where applicable
-5. removal condition / exit condition
+Provider-branded sign-in controls render through `SocialAuthButtons`, with the policy declared under `compliance.identityProviderBranding`.

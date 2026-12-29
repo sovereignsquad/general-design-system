@@ -67,7 +67,7 @@ export function Form() {
   const mantineResult = readFileSync(mantineFile, 'utf8');
   expect(mantineReport.summary.transformed === 1, 'mantine-imports did not transform safe controls.');
   expect(mantineResult.includes('AdminTextInput') && mantineResult.includes('aria-describedby="title-help"'), 'mantine-imports did not preserve accessible attributes.');
-  expect(mantineReport.summary.manualFollowUps === 1 && mantineReport.exceptionStubs[0].owner === '@design-system', 'mantine-imports did not report manual Button follow-up with exception metadata.');
+  expect(mantineReport.summary.manualFollowUps === 1 && mantineReport.plan.owner === '@design-system', 'mantine-imports did not report manual Button follow-up with an owner.');
 
   const iconFile = join(fixture, 'Icons.tsx');
   writeFileSync(iconFile, `
@@ -104,7 +104,7 @@ export function AlertExample() {
   const alertReport = runCodemod('alerts-confirms', alertFile, ['--write']);
   const alertResult = readFileSync(alertFile, 'utf8');
   expect(alertReport.summary.transformed === 1 && alertResult.includes('InlineAlert'), 'alerts-confirms did not transform safe Alert surface.');
-  expect(alertReport.summary.manualFollowUps === 1 && alertReport.exceptionStubs[0].replacement.includes('useGdsToasts'), 'alerts-confirms did not classify blocking alert.');
+  expect(alertReport.summary.manualFollowUps === 1 && alertReport.manualFollowUps[0].replacement.includes('useGdsToasts'), 'alerts-confirms did not classify blocking alert.');
 
   const debtFile = join(fixture, 'Debt.tsx');
   writeFileSync(debtFile, `
@@ -115,7 +115,7 @@ export function Debt() {
   const inlineReport = runCodemod('inline-styles', debtFile);
   const tableReport = runCodemod('tables', debtFile);
   expect(inlineReport.plan.mode === 'dry-run' && inlineReport.summary.manualFollowUps === 1, 'inline-styles did not default to dry-run manual follow-up.');
-  expect(tableReport.summary.manualFollowUps === 1 && tableReport.exceptionStubs[0].accessibility.includes('keyboard'), 'tables did not report raw table accessibility migration requirements.');
+  expect(tableReport.summary.manualFollowUps === 1 && tableReport.manualFollowUps[0].message.length > 0, 'tables did not report raw table follow-up.');
 
   console.log('Codemod verification passed.');
 } finally {

@@ -11,6 +11,13 @@ import {
   updateCssBaseline,
 } from '../index.js';
 
+const COMMANDS = ['check', 'validate-manifest', 'adoption-report', 'check-design-rules'];
+// Deprecated in 8.0.0. Removed in 10.0.0.
+const DEPRECATED_COMMANDS = {
+  exceptions: 'No exception is accepted. This command lists the manifest entries to remove; use check.',
+  'expire-check': 'No exception is accepted, so none can expire. This command runs check; use check.',
+  'update-baseline': 'No baseline is accepted.',
+};
 const [, , command, ...rest] = process.argv;
 
 function getArg(name, fallback) {
@@ -32,26 +39,27 @@ try {
   process.exit(1);
 }
 
-if (!['check', 'validate-manifest', 'adoption-report', 'exceptions', 'expire-check', 'check-design-rules', 'update-baseline'].includes(command)) {
-  console.error('Usage: gds-compliance <check|validate-manifest|adoption-report|exceptions|expire-check|check-design-rules|update-baseline> --manifest ./gds-adoption.json [--format text|json|md|html] [--current-date YYYY-MM-DD]');
+if (!COMMANDS.includes(command) && !Object.hasOwn(DEPRECATED_COMMANDS, command ?? '')) {
+  console.error(`Usage: gds-compliance <${COMMANDS.join('|')}> --manifest ./gds-adoption.json [--format text|json|md|html] [--current-date YYYY-MM-DD]`);
   process.exit(1);
+}
+
+if (Object.hasOwn(DEPRECATED_COMMANDS, command)) {
+  console.error(`gds-compliance ${command} is deprecated and will be removed in 10.0.0. ${DEPRECATED_COMMANDS[command]}`);
 }
 
 if (command === 'update-baseline') {
   try {
-    const { baseline, recorded, refused } = updateCssBaseline({ manifestPath });
-    console.log(`${baseline}: ${recorded} finding(s) recorded, ${refused} not accepted into an existing baseline.`);
-    process.exit(refused ? 1 : 0);
+    updateCssBaseline();
   } catch (error) {
     console.error(error.message);
-    process.exit(1);
   }
+  process.exit(1);
 }
 
 const report = command === 'validate-manifest'
   ? runManifestValidation({ manifestPath })
-  : runComplianceCheck({ manifestPath, currentDate });
-let output = '';
+  : runComplianceCheck({ manifestPath });
 
 // An unreadable manifest has nothing for the other views to report.
 if (command !== 'validate-manifest' && !report.scanScope) {
@@ -59,35 +67,17 @@ if (command !== 'validate-manifest' && !report.scanScope) {
   process.exit(1);
 }
 
+let shown = report;
 if (command === 'adoption-report') {
-  output = formatAdoptionReport(createAdoptionReport(report, { currentDate }), format);
-} else if (command === 'exceptions' || command === 'expire-check') {
-  const lifecycle = createExceptionLifecycleReport(report.manifest, { currentDate });
-  output = formatExceptionLifecycleReport(format === 'json' ? { ...lifecycle, scanScope: report.scanScope } : lifecycle, format);
-} else if (command === 'check-design-rules') {
-  // A filtered view over the same findings runComplianceCheck already produces, exactly
-  // as adoption-report/exceptions are filtered/reshaped views, not an independent scan.
-  const designRuleFindings = report.findings.filter((finding) => finding.rule.startsWith('design-rule.'));
-  output = formatReport({ ...report, findings: designRuleFindings }, format);
+  console.log(formatAdoptionReport(createAdoptionReport(report, { currentDate }), format));
+} else if (command === 'exceptions') {
+  console.log(formatExceptionLifecycleReport(createExceptionLifecycleReport(report.manifest, { currentDate }), format));
 } else {
-  output = formatReport(report, format);
+  // A filtered view of the same findings, not an independent scan.
+  if (command === 'check-design-rules') {
+    shown = { ...report, findings: report.findings.filter((finding) => finding.rule.startsWith('design-rule.')) };
+  }
+  console.log(formatReport(shown, format));
 }
 
-if (output) {
-  console.log(output);
-}
-
-if (command === 'check-design-rules') {
-  const designRuleErrors = report.findings.some((finding) => finding.rule.startsWith('design-rule.') && finding.severity === 'error');
-  process.exit(designRuleErrors ? 1 : 0);
-}
-
-const hasErrors = report.findings.some((finding) => finding.severity === 'error');
-
-if (command === 'expire-check') {
-  const lifecycle = createExceptionLifecycleReport(report.manifest, { currentDate });
-  const hasExpired = lifecycle.items.some((item) => item.expiryBucket === 'expired' && item.enforcementMode !== 'warn');
-  process.exit(hasErrors || hasExpired ? 1 : 0);
-}
-
-process.exit(hasErrors ? 1 : 0);
+process.exit(shown.findings.some((finding) => finding.severity === 'error') ? 1 : 0);

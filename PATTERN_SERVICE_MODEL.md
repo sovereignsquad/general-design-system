@@ -408,7 +408,7 @@ Recommended sequence:
 2. migrate docs surfaces to article/docs shell
 3. delete obsolete CSS modules and old token sources
 4. enforce no new product UI CSS modules
-5. keep provider-branded auth controls as narrow documented exceptions inside Mantine layout
+5. render provider-branded auth controls with `SocialAuthButtons`
 
 ## 6. Implementation Plan
 

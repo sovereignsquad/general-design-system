@@ -41,7 +41,7 @@ A fixed viewport that blocks pinch-zoom removes one of the two ways low-vision u
 
 ## Required mitigations when choosing `app-shell-fixed`
 
-A product adopting `app-shell-fixed` must still satisfy, and document per this checklist (owner + review date recorded in the product's local adoption note, mirroring the exception-contract shape in `EXCEPTION_SURFACES.md`):
+A product adopting `app-shell-fixed` must still satisfy, and document per this checklist (owner + review date recorded in the product's local adoption note):
 
 1. **Owner** — a named product owner accountable for the choice.
 2. **Reflow still works** — every route renders correctly at 320 CSS px width with no horizontal scroll, independent of zoom (WCAG 1.4.10 stays satisfied through layout, not through zoom).

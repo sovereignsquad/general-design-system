@@ -74,7 +74,7 @@ export const productUseCases: ProductUseCase[] = [
     problem: 'Public flows need controlled steps, hardware-adjacent preview boundaries, playback controls, restart states, and share overlays.',
     recommendedPackages: ['@sovereignsquad/gds-core', '@sovereignsquad/gds-theme'],
     primaryContracts: ['PublicFlowShell', 'PublicCaptureFlow', 'PlaybackSurface', 'PlaybackControls', 'ShareButtonGroup'],
-    decisionRule: 'Use public-flow and playback contracts for step-based public experiences and keep hardware preview exceptions explicit.',
+    decisionRule: 'Use public-flow and playback contracts for step-based public experiences. Only the live hardware preview belongs to the device.',
     deliveryNotes: [
       'Separate hardware preview from surrounding GDS UI.',
       'Define retry, timeout, permission-denied, and restart behavior.',

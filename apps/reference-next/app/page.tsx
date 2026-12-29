@@ -1,18 +1,24 @@
-import { Anchor, AspectRatio, Badge, Button, Image, Stack, Text } from '@mantine/core';
 import {
   AccentPanel,
+  Anchor,
+  Badge,
   BrowseSurface,
+  Button,
   ConsumerSection,
   DocsPageShell,
   EditorialCard,
   EditorialHero,
   FeatureBand,
   MediaField,
+  MediaWithFallback,
+  MetadataText,
   PlaceholderPanel,
   PublicBrandFooter,
   PublicShell,
   SimpleDataTable,
+  Stack,
   StatsSection,
+  TextInput,
 } from '@sovereignsquad/gds-core/server';
 import { ClientPanel } from './client-panel';
 
@@ -55,12 +61,7 @@ export default function Page() {
             { id: 'mode', label: 'Server component safe' },
           ]}
           media={
-            <AspectRatio ratio={16 / 11}>
-              <Image
-                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80"
-                alt="Collaborative product planning wall"
-              />
-            </AspectRatio>
+            <MediaWithFallback ratio={16 / 11} src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Collaborative product planning wall" />
           }
         />
         <FeatureBand
@@ -109,7 +110,7 @@ export default function Page() {
             { id: 'all', label: 'All surfaces', active: true },
             { id: 'public', label: 'Public only' },
           ]}
-          toolbar={{ searchSlot: <input aria-label="Search contracts" /> }}
+          toolbar={{ searchSlot: <TextInput aria-label="Search contracts" /> }}
           sortControl={<Button variant="default">Newest first</Button>}
           mobileFilters={<Button variant="default">Open filters</Button>}
           content={(
@@ -140,24 +141,17 @@ export default function Page() {
           />
         </ConsumerSection>
         <AccentPanel tone="blue" title="Canonical accent surface" badge="Shared contract">
-          <Text>
-            This panel uses the canonical GDS accent-surface contract instead of consumer-local `light-dark(...)`
-            styling.
-          </Text>
+          This panel uses the canonical GDS accent-surface contract instead of consumer-local `light-dark(...)`
+          styling.
         </AccentPanel>
         <MediaField
           label="Media field contract"
           description="Upload, URL entry, preview, and policy guidance live in a single governed surface."
           preview={
-            <AspectRatio ratio={16 / 9}>
-              <Image
-                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80"
-                alt="Media field preview"
-              />
-            </AspectRatio>
+            <MediaWithFallback ratio={16 / 9} src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Media field preview" />
           }
           uploadControl={<Button variant="default">Upload image</Button>}
-          urlInput={<input aria-label="Media URL" defaultValue="https://example.com/hero.jpg" />}
+          urlInput={<TextInput aria-label="Media URL" defaultValue="https://example.com/hero.jpg" />}
           helpText="Keep alt text and rights metadata with the selected asset."
           policyText="Use approved public media only."
           value="https://example.com/hero.jpg"
@@ -184,9 +178,9 @@ export default function Page() {
               <Badge variant="light" color="violet" w="fit-content">
                 Quote
               </Badge>
-              <Text size="sm" c="dimmed">
+              <MetadataText>
                 “Shared contracts are only real when the reference consumer can ship without local layout authority.”
-              </Text>
+              </MetadataText>
             </Stack>
           }
           legal="© Sovereign Squad. Shared package-consumption reference."

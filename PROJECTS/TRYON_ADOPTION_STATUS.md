@@ -24,7 +24,7 @@ What GDS ships for this kind of app, and which contracts still apply, is stated 
 1. Remove the `gds-admin`, `gds-core` and `gds-theme` devDependencies and the `gds:version` script: the app cannot import those packages, and the declared and locked versions disagree.
 2. Meet the accessibility duties for pages outside `GdsProvider`: an accessible name and visible label for every control, a `<main>` landmark, one `<h1>` and ordered headings, `lang` on `<html>`, keyboard operation of every custom widget, the target-size floor and AA text contrast.
 3. Add a root `gds-adoption.json` for a consumer that cannot import the packages ([COMPLIANCE_TOOLKIT.md, "Consumers that cannot import the packages"](../COMPLIANCE_TOOLKIT.md#consumers-that-cannot-import-the-packages)).
-4. If `global.css` and the Gradio theme keep mirroring GDS token values, generate both from one source under the [runtime-constrained mirror](../ADOPTION_AND_MIGRATION_PLAYBOOK.md#runtime-constrained-mirror) profile instead of copying values by hand.
+4. If `global.css` and the Gradio theme keep mirroring GDS token values, generate both from one source under the [runtime-constrained mirror](../ADOPTION_AND_MIGRATION_PLAYBOOK.md#app-without-a-bundler) profile instead of copying values by hand.
 5. Scan the served routes with `runGdsAxeScan` from `@sovereignsquad/gds-a11y` in a Node test step with `@playwright/test` and `axe-core`.
 
 Full fix list: `gds_fix_handover.md` at the Try-On repository root. It is not committed to the Try-On repository.

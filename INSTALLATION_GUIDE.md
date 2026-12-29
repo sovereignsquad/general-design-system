@@ -159,9 +159,9 @@ Every recipe in this guide assumes a React app that bundles the GDS stylesheet (
 
 | Surface | What GDS ships for it at this version | What to depend on | Contracts that still apply | Interim path |
 |---|---|---|---|---|
-| Non-React app (server templates, Python, static HTML) | No linkable stylesheet, no token CSS file and no static component markup. `styles.css` opens with bare-specifier `@import`s of the Mantine stylesheets, which only a bundler resolves, so a `<link>` to it does not work. | No GDS runtime package. Do not pin GDS packages the app cannot import. In `gds-adoption.json`, omit `supportedEntryPoints` or declare `[]`. | Accessibility duties and route scanning (below) | Runtime-constrained mirror (below) |
+| Non-React app (server templates, Python, static HTML) | No linkable stylesheet, no token CSS file and no static component markup. `styles.css` opens with bare-specifier `@import`s of the Mantine stylesheets, which only a bundler resolves, so a `<link>` to it does not work. | No GDS runtime package. Do not pin GDS packages the app cannot import. In `gds-adoption.json`, omit `supportedEntryPoints` or declare `[]`. | Accessibility duties and route scanning (below) | Generated token file (below) |
 | HTML emitted outside the React tree by a React app (API-route error pages, magic-link failures) | No helper renders a GDS page as a standalone HTML response. | The app's existing GDS packages | Same as the app's routes | Route and redirect (below) |
-| Third-party UI runtime that takes a token map instead of CSS (for example a Gradio theme) | No export shaped for third-party theme APIs. `getGdsVibeThemeCssVariables` returns CSS custom properties only. | No GDS runtime package in that runtime | Accessibility duties and route scanning (below) | Runtime-constrained mirror (below), using the same generated values as the page CSS |
+| Third-party UI runtime that takes a token map instead of CSS (for example a Gradio theme) | No export shaped for third-party theme APIs. `getGdsVibeThemeCssVariables` returns CSS custom properties only. | No GDS runtime package in that runtime | Accessibility duties and route scanning (below) | Generated token file (below), using the same generated values as the page CSS |
 
 **Accessibility duties.** A page outside `GdsProvider` gets none of the system half of the contract, so it meets all of these itself:
 
@@ -175,7 +175,7 @@ Every recipe in this guide assumes a React app that bundles the GDS stylesheet (
 
 **Route scanning.** `runGdsAxeScan(page, config)` from `@sovereignsquad/gds-a11y` scans any served route through a Playwright-like `page`, so it works for non-React pages. It needs Node, `@playwright/test` and `axe-core` (optional peers of `@sovereignsquad/gds-a11y`), and axe-core loaded into the page under test. It reports axe findings only; keyboard order needs `expectGdsTabOrder` from the same package, and target size needs a test of its own. See [A11Y_CI_PACKAGE.md](A11Y_CI_PACKAGE.md).
 
-**Runtime-constrained mirror.** A consumer that can never import the packages may mirror GDS token values only as the bounded, generated, time-limited profile in [ADOPTION_AND_MIGRATION_PLAYBOOK.md, "Runtime-constrained mirror"](ADOPTION_AND_MIGRATION_PLAYBOOK.md#runtime-constrained-mirror). The values come from `getGdsVibeThemeCssVariables(presetId, colorScheme)` on `@sovereignsquad/gds-theme/server`, called in a Node build step; that entry loads `@mantine/core` and `react` at import time, so the build step needs both installed.
+**Generated token file.** A consumer that can never import the packages writes its token file from the package in its build and does not commit it: [ADOPTION_AND_MIGRATION_PLAYBOOK.md, "App without a bundler"](ADOPTION_AND_MIGRATION_PLAYBOOK.md#app-without-a-bundler). The values come from `getGdsVibeThemeCssVariables(presetId, colorScheme)` on `@sovereignsquad/gds-theme/server`, called in a Node build step; that entry loads `@mantine/core` and `react` at import time, so the build step needs both installed.
 
 **Route and redirect for HTML outside the React tree.** Never send a styled HTML string from an API route or route handler. Never reference `--mantine-*` or `--gds-*` variables in a document that does not load their stylesheet: a `var()` with no fallback that names an undefined variable makes the whole declaration invalid, so the property falls back to its inherited or initial value. Redirect to an ordinary route instead, which renders inside the root layout, stylesheet and `GdsProvider`:
 
@@ -294,14 +294,16 @@ Use the server/client split explicitly. The layout owns the color-scheme script 
 // app/layout.tsx
 // Releases up to 7.4.1 lack this export: use @sovereignsquad/gds-theme/styles.css there.
 import '@sovereignsquad/gds/styles.css';
-import { ColorSchemeScript } from '@mantine/core';
+import { getGdsAppearanceScript } from '@sovereignsquad/gds-theme/server';
 import Providers from './providers';
+
+const appearanceScript = getGdsAppearanceScript();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <ColorSchemeScript defaultColorScheme="light" />
+        <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
       </head>
       <body>
         <Providers>{children}</Providers>
@@ -322,7 +324,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-GDS exports no `ColorSchemeScript` at this version, so the layout imports Mantine's. With `compliance.strictMode` on, `gds-compliance check` reports that import as `strict.import.mantine-core` unless an approved exception covers the layout file; the exception categories that rule accepts are its `allowedExceptionCategories` in `packages/gds-compliance/index.js`. Every other Mantine component import follows [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
+The script sets the colour scheme and the stored accessibility choices on `<html>` before React loads, so `<html>` needs `suppressHydrationWarning`. Pass it the same `defaultColorScheme` and storage keys as the provider. Every Mantine component import follows [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
 
 #### Server Components
 
@@ -498,46 +500,15 @@ Before introducing a new local surface contract, verify the live catalog first:
 - `resolveGdsFontLane(id)` falls back to `inter` for an unknown or empty id, and `isGdsFontLaneId(id)` tests one. A stored preference (cookie, database row) holds a lane id, never a family name.
 - `applyGdsFontLane(theme, laneId)` writes the lane's body, heading and mono stacks into a theme override. It loads nothing. `useGdsThemePresetState` adds the lane's stylesheet link when the lane is switched at runtime; an app that binds a non-default lane without it links the lane's `cssImportUrl` itself. `getGdsFontLaneStylesheetUrls()` lists every lane URL for preloading.
 - `resolveGdsTypographyTokens(axis, themeId, knownLaneIds)` throws `GdsAxisError` for a lane id outside `knownLaneIds`.
-- Do not add local font catalogs, route-local `@font-face`, or Google Fonts links outside the registry, except under the exception below.
+- Do not add local font catalogs, route-local `@font-face`, or Google Fonts links outside the registry.
 
 #### Unregistered brand font
 
 The lane registry is closed to consumers at this version. No exported function registers a lane, and `GdsFontLaneSource` in `packages/gds-theme/src/font-lanes.ts` has only the `'system'` and `'google-fonts-compatible'` sources, so self-hosted files, `next/font` output and licensed faces cannot become lanes. `createBrandTheme`'s `fonts` and `createPublicBrandTheme`'s `overrides` accept any family string; GDS neither checks it against the registry nor loads it.
 
-A product whose brand face is not a lane uses it only under an approved exception:
+A product whose brand face is not a lane [opens a GDS issue](https://github.com/sovereignsquad/general-design-system/issues) that names the face, its licence, the locales it covers and where it is used. GDS then registers the lane, or adds the source type it needs. Until that release the product uses a registered lane ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
-1. Add an `approvedExceptions` entry to `gds-adoption.json` with `category: "package-coverage-gap"` and a `scope` that lists only the files that load or apply the font. It needs the fields the schema requires (`schemas/gds-adoption.schema.json`) and those `gds-compliance` requires (`EXCEPTION_REQUIRED_FIELDS` in `packages/gds-compliance/index.js`); `gds-compliance validate-manifest` names any that are missing. Name the locales the face covers in `reason`, and set `exitCondition` to the face becoming a registered lane.
-2. Load the face with `font-display: swap` (`display: 'swap'` in `next/font`), so text is never invisible while it loads.
-3. Hand the family to the theme through a CSS custom property defined on `<html>`. Mantine declares `--mantine-font-family` on `:root` (`GdsProvider`'s `cssVariablesSelector` defaults to `:root`), so a variable defined on a lower element does not reach it.
-4. Keep a lane stack after the brand family and give the `var()` a fallback. Non-Latin text then still renders, and an undefined variable resolves to the lane stack. Without the fallback, an undefined variable invalidates the whole declaration and the text inherits the browser's default font.
-
-```ts
-// theme.ts
-import { createPublicBrandTheme, resolveGdsFontLane } from '@sovereignsquad/gds-theme/client';
-
-const lane = resolveGdsFontLane('inter');
-
-export const appTheme = createPublicBrandTheme({
-  overrides: {
-    headings: { fontFamily: `var(--font-brand-display, ${lane.heading}), ${lane.heading}` },
-  },
-});
-```
-
-Per-tenant or per-page faces (a partner face on one report) have no lane mechanism; scope the exception to that surface.
-
-#### `next/font`
-
-`next/font` output is not a lane. Use it only for an unregistered brand face under the exception above: set `display: 'swap'` and a `variable`, put the font's `variable` class on `<html>` in the root layout, and read the variable in the theme as shown above. Do not use it for Inter, which `styles.css` already loads, or for a face that is already a lane.
-
-```tsx
-// app/layout.tsx (excerpt)
-import { Anton } from 'next/font/google';
-
-const brandDisplay = Anton({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-brand-display' });
-
-// <html lang="en" className={brandDisplay.variable}>
-```
+`next/font` output is not a lane. Do not use it for Inter, which `styles.css` already loads, or for a face that is already a lane.
 
 ## 5. Required governance setup
 
@@ -556,7 +527,7 @@ gds-compliance validate-manifest --manifest ./gds-adoption.json
 gds-compliance check --manifest ./gds-adoption.json
 ```
 
-`validate-manifest` reads only the manifest and fails on schema or exception-metadata errors. `check` reports the same errors and also scans the repository. Call the CLI in CI: a local script around the exported `validateManifest` covers the manifest only and is not a substitute.
+`validate-manifest` reads only the manifest and fails on schema errors. `check` reports the same errors and also scans the repository. Call the CLI in CI: a local script around the exported `validateManifest` covers the manifest only and is not a substitute.
 
 Add it as an actual CI step, not just a command a developer might remember to run locally —
 extend the [CI (GitHub Actions) setup](#ci-github-actions-setup) job below with:
@@ -571,12 +542,11 @@ If the check currently fails on adoption day, that is not a reason to skip wirin
 [Required verification before adoption](#6-required-verification-before-adoption)'s "compliance
 failure" guidance below for how to land the CI gate before the repo is fully clean.
 
-For repos targeting true GDS-only enforcement:
+The manifest can also list the canonical primitives as an inventory. The list does not change what the check reports:
 
 ```json
 {
   "compliance": {
-    "strictMode": true,
     "approvedShellPrimitives": ["DiscoveryShell"],
     "approvedDetailPrimitives": ["DetailProfileShell"],
     "approvedListingPrimitives": ["ListingCard"],
@@ -622,7 +592,7 @@ Expected failure handling:
 - peer conflict: run `npm ls <peer>` for each package in the [peer list](#peer-dependencies), then reinstall the supported peer line instead of forcing resolution
 - `401`/`403` on install: see [Troubleshooting `401`/`403` on install](#troubleshooting-401403-on-install) below
 - registry propagation after publish: rerun `GDS_REGISTRY_RETRIES=8 GDS_REGISTRY_DELAY_MS=7000 npm run verify:published:availability`, then `npm run verify:published:consumer`
-- compliance failure: keep `strictMode` disabled until the failing local shell/card/action/detail adapter is migrated or declared as a temporary exception with owner, review date, tests, and exit condition
+- compliance failure: use the GDS part or token each finding names, set a brand choice in the theme, or open a GDS issue ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)). The check has no switch and no exception
 
 ### Troubleshooting `401`/`403` on install
 
@@ -657,8 +627,8 @@ Use this only while the registry the app installs from is unavailable: npmjs.com
    ```
 
 2. **Dependencies.** Point each `@sovereignsquad/*` package the app uses at its tarball (`"file:vendor/gds/<filename>"`) in `dependencies` or `devDependencies`, and repeat the runtime entries under `overrides`, so the packages' own `@sovereignsquad/*` dependencies and peers resolve to the same tarballs instead of the registry.
-3. **Record.** Add an `approvedExceptions` entry to `gds-adoption.json`: `category: "runtime-constraint"`, `status: "temporary"`, an `owner`, a `reviewDate` that is the removal date, and an `exitCondition` that names the registry recovery. `gds-compliance validate-manifest` names any other required field you omit.
-4. **Exit.** When `npm view @sovereignsquad/gds version` succeeds again, restore the registry versions, remove the `overrides` entries, delete `vendor/gds/`, reinstall, and remove the exception.
+3. **Record.** Open an issue in the app's repository with an owner and a removal date. The tarballs are the unmodified packages, so the check result does not change.
+4. **Exit.** When `npm view @sovereignsquad/gds version` succeeds again, restore the registry versions, remove the `overrides` entries, delete `vendor/gds/`, reinstall, and close the issue.
 
 ### CI (GitHub Actions) setup
 
@@ -748,14 +718,13 @@ Do not:
   upgrade — the vendored copy just gets older. Use the [deployment-host build step
   recipe](#getting-github_token-into-a-deployment-hosts-build) above instead of vendoring; it
   solves the same underlying problem (getting the token into a hosted build) without losing
-  update visibility. The one exception is the [registry-outage
-  fallback](#registry-outage-bounded-vendored-fallback), which is recorded with an owner, a
-  removal date and an exit condition; a fallback still in place after its removal date is this
+  update visibility. The [registry-outage
+  fallback](#registry-outage-bounded-vendored-fallback) uses the unmodified tarballs of one
+  release until its removal date; a fallback still in place after its removal date is this
   mistake.
 - keep a second active token or primitive system alive
 - invent local shell, card, or action wrappers when the canonical GDS primitive already exists
 - mix `server` and `client` entrypoints arbitrarily
-- enable strict mode before the canonical primitives are actually adopted
 - assume a missing local implementation means the GDS contract does not exist; check the live pattern catalog and SSOT first
 - reimplement `gds-compliance`'s checks by hand because installing the real package hit friction
   (registry auth, environment constraints) — a hand-rolled duplicate never receives upstream

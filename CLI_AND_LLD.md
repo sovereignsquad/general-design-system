@@ -18,7 +18,6 @@ npm run verify:theme-tokens
 npm run verify:forced-colors-runtime
 npm run verify:link-color-runtime
 gds-compliance adoption-report --manifest ./gds-adoption.json --format md
-gds-compliance expire-check --manifest ./gds-adoption.json
 gds-theme-tokens validate --format text
 ```
 
@@ -141,12 +140,10 @@ Source:
 
 Flow:
 
-1. `runManifestValidation(...)` parses the manifest and applies the packaged schema (draft 2020-12, `ajv` 8, a runtime dependency of `gds-compliance`) and the exception-metadata rules. `scripts/generate-compliance-schema.mjs` copies the schema into the package, and its test fails on drift. `validate-manifest` stops here.
-   `runComplianceCheck(...)` includes those findings, lists repository files (`walkRepository`: default, structural and git ignore skips, then `compliance.ignorePaths`), scans repo drift, and validates exception metadata.
-2. `createExceptionLifecycleReport(...)` summarizes dependency-boundary ownership, risk, enforcement mode, and expiry buckets.
-3. `createAdoptionReport(...)` combines compliance findings and exception debt into a governed adoption score.
-4. `gds-compliance adoption-report` emits text, JSON, Markdown, or HTML evidence for product-owner review.
-5. `gds-compliance expire-check` fails CI when dependency-boundary exceptions are past `removeBy` with `enforcementMode: "error"`.
+1. `runManifestValidation(...)` parses the manifest and applies the packaged schema (draft 2020-12, `ajv` 8, a runtime dependency of `gds-compliance`). `scripts/generate-compliance-schema.mjs` copies the schema into the package, and its test fails on drift. `validate-manifest` stops here.
+   `runComplianceCheck(...)` includes those findings, lists repository files (`walkRepository`: default, structural and git ignore skips), decides which ignored files the interface uses (`interface-files.js`), and scans script (`source-rules.js`, `source-values.js`, `direct-imports.js`), stylesheets and pages (`css-values.js`, `html-values.js`) and local copies of GDS parts. Manifest exceptions, baselines and switches produce a warning (`superseded-manifest.js`) and change nothing.
+2. `createAdoptionReport(...)` turns the findings into an adoption score.
+3. `gds-compliance adoption-report` emits text, JSON, Markdown, or HTML evidence for product-owner review.
 
 ## Theme Token Operations LLD
 

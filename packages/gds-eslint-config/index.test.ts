@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { Linter, RuleTester } from 'eslint';
 import tseslint from 'typescript-eslint';
-import { createGdsConfig } from './index.js';
+import { createGdsConfig, resolveAllowedImports } from './index.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
 
 function getRule(name: string, options = {}) {
@@ -16,6 +16,17 @@ function createRulesFor(options: Record<string, unknown>) {
 }
 
 const ruleTester = new RuleTester();
+ruleTester.run('no-forbidden-ui-imports', getRule('no-forbidden-ui-imports', { allowedImports: ['lucide-react'] }), {
+  valid: [{ code: "import { Button } from '@sovereignsquad/gds';" }],
+  invalid: [{ code: "import { X } from 'lucide-react';", errors: 1 }],
+});
+
+describe('resolveAllowedImports', () => {
+  it('allows nothing, whatever the manifest says', () => {
+    expect(resolveAllowedImports({ approvedExceptions: [{ allowImports: ['lucide-react'] }] })).toEqual([]);
+  });
+});
+
 ruleTester.run('require-exported-jsdoc', getRule('require-exported-jsdoc'), {
   valid: [
     { code: '/**\n * Does a thing.\n */\nexport function Foo() {}' },

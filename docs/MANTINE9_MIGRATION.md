@@ -44,7 +44,7 @@ npm install @mantine/dates@^9
 
 ### Consumer-side raw Mantine usage to migrate
 
-A direct `@mantine/core` import is off-governance without an approved exception; [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](../DEPENDENCY_GOVERNANCE.md#mantine-boundary) lists the GDS entries and replacements. The GDS passthroughs (`TextInput` and the other names re-exported by `packages/gds-core/src/GdsPrimitives.tsx`) are Mantine components, so the same props apply to them. The following props need attention for Mantine 9:
+A direct `@mantine/core` import is not allowed; [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](../DEPENDENCY_GOVERNANCE.md#mantine-boundary) lists the GDS entries and replacements. The GDS passthroughs (`TextInput` and the other names re-exported by `packages/gds-core/src/GdsPrimitives.tsx`) are Mantine components, so the same props apply to them. The following props need attention for Mantine 9:
 
 ```tsx
 // Mantine 8 — icon prop (removed in 9)

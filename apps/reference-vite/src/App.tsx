@@ -1,21 +1,28 @@
-import { Anchor, AspectRatio, Button, Image, Stack, Text } from '@mantine/core';
 import {
-  AccessRecoveryPanel,
   AccentPanel,
+  AccessRecoveryPanel,
+  Anchor,
   BrowseSurface,
+  Button,
   ConsumerSection,
   CtaButtonGroup,
+  DocsCodeBlock,
   DocsPageShell,
   EditorialCard,
   EditorialHero,
   FeatureBand,
+  LabelText,
   MediaField,
+  MediaWithFallback,
+  MetadataText,
   PlaceholderPanel,
   PublicBrandFooter,
   PublicProductCard,
   PublicShell,
   SimpleDataTable,
+  Stack,
   StatsSection,
+  TextInput,
   ThemeToggle,
 } from '@sovereignsquad/gds-core/client';
 
@@ -60,12 +67,7 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
             { id: 'theme', label: 'Theme toggle enabled' },
           ]}
           media={
-            <AspectRatio ratio={16 / 11}>
-              <Image
-                src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"
-                alt="Restaurant interior with warm lighting"
-              />
-            </AspectRatio>
+            <MediaWithFallback ratio={16 / 11} src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80" alt="Restaurant interior with warm lighting" />
           }
         />
         <CtaButtonGroup
@@ -73,9 +75,7 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
           secondary={<Button variant="default">Read compatibility</Button>}
           tertiary={<Button variant="subtle">Review adoption manifest</Button>}
         />
-        <Text component="pre" style={{ whiteSpace: 'pre-wrap', overflowX: 'auto' }}>
-          {installCode}
-        </Text>
+        <DocsCodeBlock code={installCode} language="bash" title="Install" />
         <FeatureBand
           variant="process"
           items={[
@@ -135,7 +135,7 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
             { id: 'all', label: 'All', active: true },
             { id: 'regional', label: 'Regional' },
           ]}
-          toolbar={{ searchSlot: <input aria-label="Search browse items" /> }}
+          toolbar={{ searchSlot: <TextInput aria-label="Search browse items" /> }}
           mobileFilters={<Button variant="default">Filters</Button>}
           content={(
             <EditorialCard
@@ -165,15 +165,10 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
           label="Shared media field"
           description="Package-native media editing flow with preview and URL entry."
           preview={
-            <AspectRatio ratio={16 / 9}>
-              <Image
-                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
-                alt="Selected menu photography"
-              />
-            </AspectRatio>
+            <MediaWithFallback ratio={16 / 9} src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Selected menu photography" />
           }
           uploadControl={<Button variant="default">Upload asset</Button>}
-          urlInput={<input aria-label="Asset URL" defaultValue="https://example.com/media.jpg" />}
+          urlInput={<TextInput aria-label="Asset URL" defaultValue="https://example.com/media.jpg" />}
           helpText="Use one reviewed media field instead of separate custom upload and preview widgets."
           policyText="Only licensed and approved public imagery may be published."
           value="https://example.com/media.jpg"
@@ -188,12 +183,7 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
         <PublicBrandFooter
           layoutVariant="immersive-media"
           media={
-            <AspectRatio ratio={4 / 3}>
-              <Image
-                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
-                alt="Chef plating a shared tasting menu"
-              />
-            </AspectRatio>
+            <MediaWithFallback ratio={4 / 3} src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Chef plating a shared tasting menu" />
           }
           brandTitle="GDS public footer"
           description="Use the shared footer contract for narrative copy, utility links, and supporting content."
@@ -205,10 +195,10 @@ npm install @mantine/core @mantine/hooks @mantine/modals @mantine/notifications 
           }
           secondary={
             <Stack gap="2xs">
-              <Text fw="var(--gds-weight-bold)">Shared note</Text>
-              <Text size="sm" c="dimmed">
+              <LabelText>Shared note</LabelText>
+              <MetadataText>
                 Quote-led or media-led closing surfaces no longer require local footer layout forks.
-              </Text>
+              </MetadataText>
             </Stack>
           }
           legal="© Sovereign Squad. Vite reference consumer."

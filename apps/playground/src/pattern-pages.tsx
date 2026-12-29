@@ -415,7 +415,7 @@ function ListingFrameworkDemo() {
     <GdsStack gap="sm">
       <DataToolbar
         searchSlot={(
-          <input
+          <TextInput
             aria-label="Search dataset"
             value={state.search}
             onChange={(event) => dispatch({ type: 'set-search', value: event.currentTarget.value })}
@@ -1508,21 +1508,19 @@ function EmojiModeDemo() {
               </GdsBox>
             )}
           />
-          <GdsInline gap="md" align="start">
+          <GdsGrid gap="md" columns={{ base: 1, xs: 2 }}>
             {EMOJI_MODE_CATEGORIES.map((category) => (
-              <GdsStack key={category.key} gap="xs" align="center">
-                <GdsBox w={160}>
-                  <GdsGeneratedThumbnail
-                    seed={`emoji-demo-${category.key}`}
-                    categories={[{ key: category.key, label: category.label, icon: category.icon as never }]}
-                    paletteSource="category"
-                    category={category.accent}
-                  />
-                </GdsBox>
+              <GdsStack key={category.key} gap="xs">
+                <GdsGeneratedThumbnail
+                  seed={`emoji-demo-${category.key}`}
+                  categories={[{ key: category.key, label: category.label, icon: category.icon as never }]}
+                  paletteSource="category"
+                  category={category.accent}
+                />
                 <BodyText>{category.label} — thumbnail stays Tabler</BodyText>
               </GdsStack>
             ))}
-          </GdsInline>
+          </GdsGrid>
         </GdsStack>
       </GdsIconStyleContext.Provider>
     </SectionPanel>
@@ -1536,74 +1534,64 @@ function GeneratedThumbnailDemo() {
       title="Generated card thumbnails"
       description="GdsGeneratedThumbnail composes a deterministic, zero-network SVG+HTML thumbnail from a listing's own category data — no image hosting, no AI image generation. paletteSource=&quot;theme&quot; (default, left two cards) reads the active theme's brand colors, so switching themes above restyles these along with everything else. paletteSource=&quot;category&quot; opts into the fixed curated-accent system instead, for consumers who want category color to stay stable across theme changes. The last card is badges=&quot;none&quot;: motif only, which is what a card renders when a listing has no photo — a badge there would repeat the title the card already prints beneath it."
     >
-      <GdsInline gap="md" align="start">
-        <GdsStack gap="xs" align="center">
-          <GdsBox w={220}>
-            <GdsGeneratedThumbnail
-              seed="demo-listing-1"
-              badges="ranked"
-              categories={[
-                { key: 'coffee', label: 'Coffee', icon: 'Location' },
-                { key: 'painting', label: 'Painting', icon: 'Gallery' },
-                { key: 'choir', label: 'Choir', icon: 'Users' },
-              ]}
-            />
-          </GdsBox>
+      <GdsGrid gap="md" columns={{ base: 1, xs: 2 }}>
+        <GdsStack gap="xs">
+          <GdsGeneratedThumbnail
+            seed="demo-listing-1"
+            badges="ranked"
+            categories={[
+              { key: 'coffee', label: 'Coffee', icon: 'Location' },
+              { key: 'painting', label: 'Painting', icon: 'Gallery' },
+              { key: 'choir', label: 'Choir', icon: 'Users' },
+            ]}
+          />
           <BodyText>paletteSource="theme" (default)</BodyText>
         </GdsStack>
-        <GdsStack gap="xs" align="center">
-          <GdsBox w={220}>
-            <GdsGeneratedThumbnail
-              seed="demo-listing-2"
-              categories={[{ key: 'art', label: 'Art', icon: 'Gallery' }]}
-            />
-          </GdsBox>
+        <GdsStack gap="xs">
+          <GdsGeneratedThumbnail
+            seed="demo-listing-2"
+            categories={[{ key: 'art', label: 'Art', icon: 'Gallery' }]}
+          />
           <BodyText>Single category, no secondary badges</BodyText>
         </GdsStack>
-        <GdsStack gap="xs" align="center">
-          <GdsBox w={220}>
-            <GdsGeneratedThumbnail
-              seed="demo-listing-3"
-              categories={[
-                { key: 'wellness', label: 'Wellness', icon: 'Favorite' },
-                { key: 'massage', label: 'Massage', icon: 'Time' },
-              ]}
-              paletteSource="category"
-              category="teal"
-              shade="deep"
-            />
-          </GdsBox>
+        <GdsStack gap="xs">
+          <GdsGeneratedThumbnail
+            seed="demo-listing-3"
+            categories={[
+              { key: 'wellness', label: 'Wellness', icon: 'Favorite' },
+              { key: 'massage', label: 'Massage', icon: 'Time' },
+            ]}
+            paletteSource="category"
+            category="teal"
+            shade="deep"
+          />
           <BodyText>paletteSource="category" (teal / deep)</BodyText>
         </GdsStack>
 
-        <GdsStack gap="xs" align="center">
-          <GdsBox w={220}>
-            <GdsGeneratedThumbnail
-              seed="demo-listing-fallback"
-              categories={[{ key: 'listing', label: 'Riverside choir', icon: 'Gallery' }]}
-              badges="none"
-            />
-          </GdsBox>
+        <GdsStack gap="xs">
+          <GdsGeneratedThumbnail
+            seed="demo-listing-fallback"
+            categories={[{ key: 'listing', label: 'Riverside choir', icon: 'Gallery' }]}
+            badges="none"
+          />
           <MetadataText>badges=&quot;none&quot; — the fallback-image case</MetadataText>
         </GdsStack>
 
-        <GdsStack gap="xs" align="center">
-          <GdsBox w={220}>
-            <GdsGeneratedThumbnail
-              seed="demo-listing-interactive"
-              categories={[
-                { key: 'coffee', label: 'Coffee', icon: 'Location', onSelect: setSelectedCategory },
-                { key: 'painting', label: 'Painting', icon: 'Gallery', onSelect: setSelectedCategory },
-              ]}
-              tintWithBackground="var(--gds-bg-canvas)"
-              mixRatio={0.65}
-            />
-          </GdsBox>
+        <GdsStack gap="xs">
+          <GdsGeneratedThumbnail
+            seed="demo-listing-interactive"
+            categories={[
+              { key: 'coffee', label: 'Coffee', icon: 'Location', onSelect: setSelectedCategory },
+              { key: 'painting', label: 'Painting', icon: 'Gallery', onSelect: setSelectedCategory },
+            ]}
+            tintWithBackground="var(--gds-bg-canvas)"
+            mixRatio={0.65}
+          />
           <MetadataText>
             {selectedCategory ? `Selected: ${selectedCategory}` : 'Tap a badge — onSelect + tintWithBackground'}
           </MetadataText>
         </GdsStack>
-      </GdsInline>
+      </GdsGrid>
       <GdsStack gap="xs" mt="md">
         <BodyText>Every aspect ratio in the vocabulary:</BodyText>
         <BodyText>
@@ -1611,21 +1599,19 @@ function GeneratedThumbnailDemo() {
           the motif recomposes for the geometry rather than stretching. All four render here so
           none of them is a claim without a proof.
         </BodyText>
-        <GdsInline gap="md" align="start">
+        <GdsGrid gap="md" columns={{ base: 1, xs: 2 }}>
           {(['3:2', '16:9', '4:3', '1:1'] as const).map((ratio) => (
-            <GdsStack key={ratio} gap="xs" align="center">
-              <GdsBox w={ratio === '1:1' ? 160 : 220}>
-                <GdsGeneratedThumbnail
-                  seed={`ratio-proof-${ratio}`}
-                  aspectRatio={ratio}
-                  badges="none"
-                  categories={[{ key: 'gardening', label: 'Gardening', icon: 'Habit' }]}
-                />
-              </GdsBox>
+            <GdsStack key={ratio} gap="xs">
+              <GdsGeneratedThumbnail
+                seed={`ratio-proof-${ratio}`}
+                aspectRatio={ratio}
+                badges="none"
+                categories={[{ key: 'gardening', label: 'Gardening', icon: 'Habit' }]}
+              />
               <MetadataText>{ratio}</MetadataText>
             </GdsStack>
           ))}
-        </GdsInline>
+        </GdsGrid>
       </GdsStack>
     </SectionPanel>
   );
@@ -2090,7 +2076,7 @@ function FormArchitectureDemo() {
         <GdsStack gap="sm">
           <FormErrorSummary />
           <FormField label="Title" description="Use shared form fields for all labels and errors.">
-            <input
+            <TextInput
               id="title"
               aria-label="Title"
               aria-describedby="title-error"
@@ -2395,7 +2381,7 @@ function KanbanBoardDemo() {
         stickyColumnHeaders
         title={
           <InlineText>
-            <GdsIcons.Grid size="1rem" /> Sprint board
+            <GdsIcons.Grid size="var(--gds-icon-size-sm)" /> Sprint board
           </InlineText>
         }
         boardLabel="Sprint board"
@@ -4343,7 +4329,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'stats-strip':
       return <StatsStrip stats={[{ label: 'Routes', value: 8, diff: 12 }, { label: 'Exports', value: 92, diff: 4 }, { label: 'Mismatches', value: 0, diff: 0 }]} />;
     case 'info-card':
-      return <InfoCard title="Coverage" value="Export tracked" description="Admin information card with governed emphasis." icon={<GdsIcons.Info size="1rem" />} />;
+      return <InfoCard title="Coverage" value="Export tracked" description="Admin information card with governed emphasis." icon={<GdsIcons.Info size="var(--gds-icon-size-sm)" />} />;
     case 'semantic-nav-link':
       return (
         <SidebarNav ariaLabel="Semantic admin navigation">
@@ -4831,7 +4817,7 @@ export function PatternFamilyPage({ family }: { family: PatternFamily }) {
             {
               id: 'governance-rules',
               title: 'Governance rules',
-              description: 'Review strict adoption boundaries, exceptions, and deletion expectations.',
+              description: 'Review the alignment rule and what to delete.',
               href: '/general-design-system/governance',
             },
             {

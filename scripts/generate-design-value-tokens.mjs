@@ -17,6 +17,7 @@ const FAMILIES = {
   fontSize: [`font-size-${STEPS}`],
   lineHeight: [`line-height-${STEPS}`],
   weight: ['weight-(?:regular|medium|semibold|bold)'],
+  stroke: ['stroke-width', 'stroke-width-accent'],
   size: [
     'control-height-(?:xs|sm|md|lg|xl)', 'avatar-size-(?:2xs|2xl)', 'icon-size-(?:xs|sm|md|lg|action)',
     'layout-(?!grid-columns|sheet-top-radius)[a-z-]+', 'stroke-width', 'focus-ring-width',

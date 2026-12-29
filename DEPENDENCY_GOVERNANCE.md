@@ -4,18 +4,18 @@ Status: Active SSOT
 Version: 7.14.0
 Last updated: 2026-10-01
 
-GDS is dependency-governed, not dependency-free. React, Mantine, and Tabler are accepted only behind GDS-owned contracts, release gates, and exception lifecycle rules.
+GDS is dependency-governed, not dependency-free. React, Mantine, and Tabler are accepted only behind GDS-owned contracts and release gates.
 
-Scope: which dependencies GDS accepts and the contracts and exception rules around them. The advisory policy that `npm run audit:dependencies` enforces is in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md).
+Scope: which dependencies GDS accepts and the contracts around them. The advisory policy that `npm run audit:dependencies` enforces is in [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md).
 
 ## Dependency Classes
 
 | Class | Packages | Public authority | Consumer rule |
 |---|---|---|---|
 | Platform | `react`, `react-dom` | Required React runtime foundation | Consumers install compatible peers directly |
-| Primitive engine | `@mantine/core`, `@mantine/hooks`, `@mantine/modals`, `@mantine/notifications`, `@mantine/dates`, `dayjs` | GDS implementation engine for accessible primitives, overlays, forms, layout, theme runtime, and date/time input | Consumers use GDS exports, including the sanctioned passthroughs. A direct `@mantine/core` import is off-governance in every consumer and needs an approved exception; tooling enforces this only in part (see [Mantine boundary](#mantine-boundary)). `@mantine/dates` and `dayjs` are peer dependencies (not regular dependencies) like the rest of this class, since `@mantine/dates` shares the same single-Mantine-instance context requirement as `@mantine/core`, and `dayjs` must be a single shared instance across the host app for locale/plugin configuration to apply consistently |
+| Primitive engine | `@mantine/core`, `@mantine/hooks`, `@mantine/modals`, `@mantine/notifications`, `@mantine/dates`, `dayjs` | GDS implementation engine for accessible primitives, overlays, forms, layout, theme runtime, and date/time input | Consumers use GDS exports, including the sanctioned passthroughs. A direct `@mantine/core` import is not allowed in any consumer (see [Mantine boundary](#mantine-boundary)). `@mantine/dates` and `dayjs` are peer dependencies (not regular dependencies) like the rest of this class, since `@mantine/dates` shares the same single-Mantine-instance context requirement as `@mantine/core`, and `dayjs` must be a single shared instance across the host app for locale/plugin configuration to apply consistently |
 | Asset | `@tabler/icons-react` | Internal icon source behind semantic GDS icon APIs | Consumers use `GdsIcon`, `GdsIcons`, or semantic actions instead of direct Tabler imports |
-| Interaction engine | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` | Internal pointer/touch/keyboard drag-and-drop engine for `KanbanBoard`'s opt-in `enableDrag` interaction | Fully encapsulated inside `KanbanBoard.client.tsx` — never a public GDS export or a consumer-facing import; no dependency-boundary exception applies since consumers have no legitimate direct-import path to gate |
+| Interaction engine | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` | Internal pointer/touch/keyboard drag-and-drop engine for `KanbanBoard`'s opt-in `enableDrag` interaction | Fully encapsulated inside `KanbanBoard.client.tsx` — never a public GDS export or a consumer-facing import |
 | Content engine | `@tiptap/core`, `@tiptap/pm`, `@tiptap/react`, `@tiptap/starter-kit` | Internal rich-text editing engine for `GdsRichTextEditor` | Fully encapsulated inside `GdsRichTextEditor.client.tsx` — never a public GDS export or a consumer-facing import; consumers get/set HTML strings through `GdsRichTextEditor`'s props only, never Tiptap's `Editor`/extension APIs directly |
 | Tooling | `eslint`, `typescript`, `vite`, `vitest`, `tsup`, compatibility/audit tooling | Build, validation, docs, and compliance only | Tooling does not become runtime UI authority |
 
@@ -28,7 +28,7 @@ A dependency replacement or package-native rewrite is justified only when at lea
 - security advisory affecting production runtime with no acceptable mitigation
 - unacceptable bundle or performance cost measured in a release report
 - abandoned dependency or incompatible license change
-- repeated governance exceptions proving a missing GDS contract
+- repeated consumer issues proving a missing GDS contract
 
 Preference alone is not a replacement trigger.
 
@@ -52,16 +52,13 @@ Dependency boundaries are also classified:
 
 `@mantine/core` follows [Mantine boundary](#mantine-boundary), which applies to every consumer.
 
-Strict consumers may not import the other dependency UI packages directly in protected surfaces:
+The other dependency UI packages follow the same rule: consumers use the GDS export.
 
-- `@mantine/hooks`
-- `@mantine/notifications`
-- `@mantine/dates`
-- `@tabler/icons-react`
+- `@mantine/hooks`: `useGdsBreakpoint` and `useGdsReducedMotion` replace `useMediaQuery` and `useReducedMotion`. The other hooks render nothing and stay allowed.
+- `@mantine/form`, `@mantine/modals`, `@mantine/notifications`, `@mantine/dates` and `@mantine/dropzone`: the GDS form, dialog, toast, date and upload parts.
+- `@tabler/icons-react` and every other icon library: `GdsIcon` and `GdsIcons`.
 
-Allowed direct usage must be narrow, reviewed, and represented as a `dependency-boundary` exception in `gds-adoption.json`.
-
-Tooling covers less than this rule. The built-in `gds-compliance` checks cover only `@mantine/core` and `@tabler/icons-react` imports, and only when `compliance.strictMode` is `true`. Other packages are checked only when a consumer lists them in `compliance.bannedImports`. Scanner scope: [COMPLIANCE_TOOLKIT.md, "Scanner scope"](COMPLIANCE_TOOLKIT.md#scanner-scope).
+`gds-compliance check` reports a direct import of a name GDS replaces as an error and names the replacement (`MANTINE_PARTS` and `TABLER_PARTS` in `packages/gds-compliance/gds-parts.js`). A name GDS has no part for is the warning `strict.import.no-gds-part`: open a GDS issue. No manifest entry allows an import ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ## Mantine boundary
 
@@ -87,18 +84,16 @@ Mantine style props (`c`, `p*`, `m*`, `variant`, `color`, `size`, `radius` and t
 
 ### Direct `@mantine/core` imports
 
-A direct `@mantine/core` import is off-governance in every consumer, whatever `compliance.strictMode` is. Each one needs an approved exception in `gds-adoption.json`: `dependency-boundary` for a reviewed direct dependency (contract below), or `package-coverage-gap` where the replacement table lists no GDS export.
+A direct `@mantine/core` import is not allowed in any consumer ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 A consumer-side barrel that re-exports `@mantine/core` components under a GDS-looking path (for example `components/gds/Primitives.tsx`) is a local adapter, not a GDS entry. Declare it in `localAdapters` and point every name GDS re-exports at the GDS entry instead.
 
-Enforcement at this version:
+Enforcement:
 
-- `gds-compliance check` reports `strict.import.mantine-core` only when `compliance.strictMode` is `true`. It matches `from '@mantine/core'` statements (named, type-only and re-export forms). It does not match side-effect imports, `require()` or dynamic `import()`, and it skips files under `packages/gds-core/`, `packages/gds-admin/` and `packages/gds-theme/`.
-- Under strict mode an exception suppresses the finding only when its `status` is `approved` or `temporary` (`getSuppressionDecision` in `packages/gds-compliance/index.js`). A `dependency-boundary` exception in status `active` or `removing` does not.
-- Under strict mode, `strict.local-gds-adapter` reports any scanned file whose path contains `components/gds/` and that is not declared in `localAdapters`.
-- In any mode, listing `@mantine/core` in `compliance.bannedImports` makes `gds-compliance` report each direct import statement as `forbidden-import`. An exception's `dependency` or `allowImports` entry exempts that specifier in every file, not only inside the exception's `scope`.
-- `@sovereignsquad/gds-eslint-config` does not cover `@mantine/core`. `gds/no-forbidden-ui-imports` checks the fixed `DEFAULT_FORBIDDEN_IMPORTS` list in `packages/gds-eslint-config/index.js`, and the config has no option to add a specifier.
-- Without `strictMode` or that `bannedImports` entry, a direct `@mantine/core` import produces no tool signal.
+- `gds-compliance check` always reports `strict.import.mantine-core`, for named, default, namespace and re-export forms, `require()` and dynamic `import()`. Type-only imports render nothing and are not reported.
+- `strict.import.mantine-styles` reports a Mantine stylesheet imported in script or CSS.
+- `strict.local-gds-adapter` reports any file whose path contains `components/gds/` and that is not declared in `localAdapters`.
+- `@sovereignsquad/gds-eslint-config` does not cover `@mantine/core`.
 
 Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets are a separate rule: the GDS stylesheet (`@sovereignsquad/gds/styles.css`, or `@sovereignsquad/gds-theme/styles.css` for split installs) already imports Mantine's core and notifications sheets, so a consumer does not import them directly ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md), section 3). The other Mantine packages follow [Import Boundary](#import-boundary).
 
@@ -111,48 +106,19 @@ Scope: this rule covers `@mantine/core` component imports. Mantine stylesheets a
 | `Avatar` | `GdsGeneratedAvatar` | Photo from `src`, with an initials mark derived from `name` while there is no photo or it fails to load. Exported from the root entries only (`@sovereignsquad/gds`, `@sovereignsquad/gds-core`). |
 | `Burger` | No standalone export | `DiscoveryShell` and `DocsShell` render their own labelled navigation toggle. |
 | `Card` | `ListingCard`, `SectionPanel`, `InfoCard` (`@sovereignsquad/gds-admin`) | |
-| `ColorSchemeScript` | No GDS export | The Next.js layout in [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) imports it from `@mantine/core`. Under `strictMode` that file reports `strict.import.mantine-core` unless an exception covers it. |
+| `ColorSchemeScript` | `getGdsAppearanceScript` (`@sovereignsquad/gds-theme/server`) | Returns the text of the inline `<head>` script; the Next.js layout in [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) shows it. |
 | `Drawer` | `GdsDrawer`, `AdminDetailDrawer` (`@sovereignsquad/gds-admin`) | Outside an `OverlayManagerProvider`, `GdsDrawer` works standalone (focus trap, escape and outside-click policy) with a development warning; stacking, the overlay registry and close blocking need the provider. |
 | `FileInput` | `MediaField`, `UploadDropzone`, `AdminFileUpload` (`@sovereignsquad/gds-admin`) | |
 | `Grid` | `GdsGrid`, or the `SimpleGrid` passthrough | |
 | `Image` | `MediaWithFallback`, `GdsMediaFrame` | `MediaWithFallback` requires `alt` and renders a fallback when the image fails. |
 | `NavLink` | `SidebarNavItem`, `SemanticNavLink` (`@sovereignsquad/gds-admin`) | |
 | `Paper` | `SectionPanel` | |
-| `Skeleton` | No GDS export | `StateBlock` with `variant="loading"` covers a loading state; `MediaWithFallback` shows a shimmer while its image loads. |
+| `Skeleton` | `GdsSkeleton` | `StateBlock` with `variant="loading"` covers a whole loading state. |
 | `Text` | `BodyText`, `MetadataText`, `LabelText`, `InlineText` | These take `children`, `id`, `className`, `role` and `component`. `BodyText`, `MetadataText` and `LabelText` also take `lineClamp` (1 to 6 lines; `lineClamp={1}` replaces `truncate`) and `ta` (`start`, `center`, `end`). Size, weight, colour and line height belong to the role and have no prop. |
 | `Title` | `PageTitle`, `SectionTitle`, `CardTitle` | `order` sets the heading level (defaults 1, 2 and 3); there is no `size` prop. |
-| `UnstyledButton` | No GDS export | Use `SemanticButton`, or the `Button` or `ActionIcon` passthrough. |
+| `UnstyledButton` | `SemanticButton`, `Button`, `ActionIcon` | No GDS export removes the button's look. |
 
-Exports without a package named come from `@sovereignsquad/gds-core`; every export in the table is also available from `@sovereignsquad/gds`. No gate checks this table against the package exports.
-
-## Dependency-Boundary Exception Contract
-
-```json
-{
-  "surface": "Legacy icon bridge",
-  "category": "dependency-boundary",
-  "scope": ["src/icons/legacy/*.tsx"],
-  "dependency": "@tabler/icons-react",
-  "allowImports": ["@tabler/icons-react"],
-  "reason": "Migration bridge while semantic GDS icon coverage is completed.",
-  "allowedImplementation": ["Imports remain confined to the reviewed bridge layer"],
-  "mustStillUse": ["GDS action semantics", "GDS spacing and color tokens"],
-  "mustNotDo": ["Import Tabler icons from feature UI", "Use the bridge as permanent icon policy"],
-  "a11yRequirements": ["Icon-only controls keep accessible names"],
-  "testingRequirements": ["Bridge usage is covered by import-boundary verification"],
-  "observabilityRequirements": ["Dependency-risk report lists the active exception"],
-  "owner": "platform-ui",
-  "reviewDate": "2026-08-31",
-  "replacementIssue": "https://github.com/sovereignsquad/general-design-system/issues/299",
-  "exitCondition": "Remove once GDS semantic icon registry covers the requested symbols.",
-  "rollbackPlan": "Revert the bridge and replace feature usage with GdsIcon/GdsIcons.",
-  "riskLevel": "medium",
-  "enforcementMode": "error",
-  "status": "active"
-}
-```
-
-`gds-compliance` rejects a `dependency-boundary` exception that omits any field in `DEPENDENCY_BOUNDARY_REQUIRED_FIELDS` (`packages/gds-compliance/index.js`). Under `compliance.strictMode`, an exception in status `active` does not suppress `strict.import.*` findings; see [Mantine boundary](#mantine-boundary).
+Exports without a package named come from `@sovereignsquad/gds-core`; every export in the table is also available from `@sovereignsquad/gds`. `packages/gds-compliance/gds-parts.test.js` checks this table against the check and the package exports.
 
 ## Operational Gates
 
@@ -163,4 +129,4 @@ Required release evidence:
 - `npm run verify:mantine`
 - `npm run verify:release`
 
-The dependency-risk report separates workspace packages from third-party runtime peers, dev tooling, optional native bindings, active exceptions, and accepted advisories.
+The dependency-risk report separates workspace packages from third-party runtime peers, dev tooling, optional native bindings, and accepted advisories.

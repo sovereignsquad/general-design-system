@@ -47,6 +47,4 @@ Do not start this migration until the GDS release owner confirms `npm run verify
 
 ### When an issue appears
 
-- If migration fails, keep `strictMode` false until the exception is resolved.
-- Add a narrow exception in `gds-adoption.json` with a clear owner/review date/exit condition.
-- Remove the exception as soon as the canonical surface is adopted.
+- If GDS cannot meet a requirement, open a GDS issue and keep the installed version until the release that adds it ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).

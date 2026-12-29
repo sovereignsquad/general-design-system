@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ColorSchemeScript } from '@mantine/core';
+import { getGdsAppearanceScript } from '@sovereignsquad/gds-theme/server';
 import '@sovereignsquad/gds-theme/styles.css';
 import './globals.css';
 import Providers from './providers';
@@ -10,9 +10,9 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <ColorSchemeScript defaultColorScheme="light" />
+        <script dangerouslySetInnerHTML={{ __html: getGdsAppearanceScript({ defaults: { colorScheme: 'light' } }) }} />
       </head>
       <body>
         <Providers>{children}</Providers>

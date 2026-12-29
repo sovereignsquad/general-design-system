@@ -1,7 +1,6 @@
 'use client';
 
-import { Button } from '@mantine/core';
-import { CtaButtonGroup, DocsCodeBlock, ThemeToggle } from '@sovereignsquad/gds-core/client';
+import { Button, CtaButtonGroup, DocsCodeBlock, ThemeToggle } from '@sovereignsquad/gds-core/client';
 
 export function ClientPanel() {
   return (

@@ -34,10 +34,10 @@ This project consumes **`@sovereignsquad/gds`** (the General Design System) for 
 - Don't use raw Mantine primitives, raw HTML/CSS controls, or another UI framework where a GDS contract exists.
 - Don't write custom CSS classes, raw hex/rgb colors, or hard-coded spacing (e.g. `16px`) in feature code.
 - Don't create page-local variants of shared shells, cards, toolbars, auth panels, or state blocks — promote a contract instead.
-- Don't mix light/dark surfaces on one shell without a documented exception.
+- Don't mix light/dark surfaces on one shell.
 
 ## Where to look
 
 - Component props: each package's TypeScript types (`<Name>Props`).
 - Patterns & rules: GDS `FOUNDATION.md`, `COMPONENTS_AND_PATTERNS.md`, `GOVERNANCE_AND_ADOPTION.md`.
-- PROJECT-SPECIFIC: list your wrapper components, local theme path, and any approved dependency-boundary exceptions here.
+- PROJECT-SPECIFIC: list your local theme path here. No exceptions exist: a need GDS cannot meet is a GDS issue (GOVERNANCE_AND_ADOPTION.md, Full Alignment Rule).

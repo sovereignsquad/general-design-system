@@ -25,7 +25,7 @@ describe('playground overview page', () => {
     expect(screen.getByLabelText('Name')).toBeTruthy();
     expect(screen.getByLabelText('Email')).toBeTruthy();
     expect(screen.getByLabelText('Organization (optional)')).toBeTruthy();
-    expect(screen.getByLabelText('Request type')).toBeTruthy();
+    expect(screen.getByLabelText('Request type', { selector: 'input' })).toBeTruthy();
     expect(screen.getByLabelText('What capability is missing?')).toBeTruthy();
     expect(screen.getByLabelText('How will this help your product?')).toBeTruthy();
     expect(screen.getByText('Triage and repository hygiene')).toBeTruthy();

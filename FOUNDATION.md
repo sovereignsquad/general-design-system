@@ -20,7 +20,7 @@ Last updated: 2026-08-08
 
 Mantine is the only approved foundational UI system for product applications.
 
-Mantine UI may be reviewed as a Mantine-native reference library, but it is not a competing design system. Any borrowed idea must be rebuilt through this GDS, the GDS-owned theme contract, and approved GDS primitives or narrow dependency-boundary exceptions.
+Mantine UI may be reviewed as a Mantine-native reference library, but it is not a competing design system. Any borrowed idea must be rebuilt through this GDS, the GDS-owned theme contract, and approved GDS primitives.
 
 ### Root Composition & Theme Ownership
 Every product must have one canonical root UI composition utilizing `MantineProvider`, `ModalsProvider`, and Mantine's notification system. 
@@ -35,7 +35,6 @@ When styling Mantine surfaces, enforce this exact order of preference:
 2. **Mantine props**: E.g., `c="dimmed"` (secondary text: `--gds-text-secondary`, or `--gds-vibe-muted` under a theme preset), `mt="md"`.
 3. **Mantine APIs**: `classNames` or `styles`.
 4. **Shared Utility CSS**: Narrow, documented global layout classes.
-5. **Exception CSS**: Scoped, documented exceptions.
 
 **Prohibited**: 
 - Large custom CSS/Tailwind islands that rebuild core layout or component styling.
@@ -65,7 +64,7 @@ Readable UI is mandatory. Visual mood never outranks whether a human can read an
 
 ## 5. Primitive & Wrapper Policy
 
-Projects should prefer shipped GDS contracts directly. Mantine remains an implementation engine behind GDS; direct Mantine primitive usage in strict consumer surfaces requires a reviewed dependency-boundary exception with owner, expiry, testing, accessibility, observability, rollback, and replacement metadata.
+Projects should prefer shipped GDS contracts directly. Mantine remains an implementation engine behind GDS; a consumer never imports it directly ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 - **App Shell & Page Header**: Thin wrapper **required**. Shell, navigation, and title rhythm are product-defining.
 - **Buttons & Forms**: Thin wrapper **recommended** if the project requires standardized variants, analytics hooks, or consistent validation layouts.

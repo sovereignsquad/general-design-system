@@ -152,7 +152,7 @@ For a value with no step, use the nearest step that exists. If none fits, record
 - Each value in a responsive object (`{ base: …, md: … }`) follows the same table.
 - `0` and `none` are allowed wherever `GdsLayoutToken` is accepted.
 - A value between two steps rounds to the nearer step.
-- `ImageResponse` and Open Graph image routes render outside the React DOM theme. They fall under the certificate, email and OG rendering exception in [`EXCEPTION_SURFACES.md`](../EXCEPTION_SURFACES.md#permanent-or-likely-long-lived-exceptions).
+- `ImageResponse` and Open Graph image routes render outside the React DOM theme. Take their values from GDS exports: [`EXCEPTION_SURFACES.md`](../EXCEPTION_SURFACES.md#output-that-loads-no-stylesheet).
 
 Text sizes are `rem`-based, so they follow the user's browser font size; do not set font sizes in `px` (WCAG 1.4.4). Visual size and heading level are separate: a heading role keeps its size when `order` changes, and a larger visual size never requires a different heading level (WCAG 1.3.1).
 
@@ -164,7 +164,7 @@ Do not use raw inline values:
 <div style={{ color: '#111', padding: '17px', borderRadius: 13 }} />
 ```
 
-Of the three values in this example, `gds/no-raw-design-values` reports only the color; the padding string and the numeric radius pass lint. `gds-compliance` reports the color as `forbidden-color` in every mode; with `compliance.strictMode: true` it also reports the file under `strict.raw-color`, `strict.inline-color`, `strict.non-token-radius` and `strict.inline-style`.
+Of the three values in this example, `gds/no-raw-design-values` reports only the color; the padding string and the numeric radius pass lint. `gds-compliance check` reports the color as `strict.raw-color` and the padding and radius as `strict.raw-value`.
 
 Do not hide content with unlabelled CSS:
 
@@ -182,7 +182,7 @@ Use the safe styling helpers instead so color, spacing, radius, overflow, and vi
 
 ## Global CSS in a GDS app
 
-A consumer stylesheet reaches every GDS and Mantine element its selectors match. These rules apply to every stylesheet the app loads: global CSS, CSS Modules and injected `<style>` elements. Each rule has an identifier for reviews and exception records.
+A consumer stylesheet reaches every GDS and Mantine element its selectors match. These rules apply to every stylesheet the app loads: global CSS, CSS Modules and injected `<style>` elements. Each rule has an identifier for reviews.
 
 | Identifier | Rule | Why it breaks GDS | Governed path |
 |---|---|---|---|
@@ -208,12 +208,12 @@ These have no governed fix on this version:
 ### Special cases
 
 - **User-generated HTML** (CMS output, rendered Markdown): render it in `GdsProse`, which styles headings, lists, links, quotes, code, tables and media from tokens. Add no element rules of your own. GdsProse does not sanitise; sanitise untrusted HTML first. For a Markdown string use `GdsMarkdown`, which shows raw HTML as text.
-- **Third-party widgets that need global CSS**: scope the rules to the widget's root element, and declare the stylesheet as an `approvedExceptions` entry in `gds-adoption.json`.
+- **Third-party widgets that need global CSS**: scope the rules to the widget's root element and use tokens in it. `gds-compliance check` reads it like any stylesheet.
 - **Reading a Mantine variable** (a z-index tier, a scheme color) is allowed; `global-css.mantine-variables` forbids assignment only.
 
 ## Compliance Scanner Behavior
 
-`gds-compliance` reports `strict.inline-style` for a source file that contains a `style={{` attribute. It runs only when `compliance.strictMode` is `true` in `gds-adoption.json`; with strict mode off or absent, it does not run (see [`COMPLIANCE_TOOLKIT.md`](../COMPLIANCE_TOOLKIT.md#covered-rule-classes)). Its remediation points to:
+`gds-compliance check` reports `strict.inline-style` for a `style` attribute that sets a fixed value. A value computed at runtime (a drag position, a percentage) and a custom property pass. Its remediation points to:
 
 - `GdsSafeBox`
 - `GdsMediaFrame`
@@ -238,7 +238,7 @@ A clean lint run therefore does not show that spacing, sizes and type are tokeni
 
 With the default configuration neither tool reads stylesheets, and no other rule in [Global CSS in a GDS app](#global-css-in-a-gds-app) is enforced by either tool.
 
-The `inline-styles` codemod remains dry-run classification only and emits governed exception stubs for cases that require design-token review.
+The `inline-styles` codemod remains dry-run classification only.
 
 ## Accessibility
 
@@ -254,7 +254,7 @@ The `inline-styles` codemod remains dry-run classification only and emits govern
 ## Operational Behavior
 
 - invalid styling values fail at TypeScript compile time
-- `strict.inline-style` runs only when `compliance.strictMode` is `true`
+- `strict.inline-style` always runs and has no exception ([Full Alignment Rule](../GOVERNANCE_AND_ADOPTION.md#full-alignment-rule))
 - no secrets, credentials, user data, or source contents are emitted by helpers
 - rollback is additive: revert the helper usage or pin the previous package version
 

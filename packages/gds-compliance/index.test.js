@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createAdoptionReport, createExceptionLifecycleReport, formatAdoptionReport, formatReport, runComplianceCheck } from './index.js';
+import { createAdoptionReport, formatAdoptionReport, formatReport, runComplianceCheck } from './index.js';
 
 const tempDirs = [];
 
@@ -28,8 +28,8 @@ afterEach(() => {
   }
 });
 
-describe('@sovereignsquad/gds-compliance strict mode', () => {
-  it('flags local shell adapters and Mantine AppShell wrappers in strict mode', () => {
+describe('@sovereignsquad/gds-compliance rules', () => {
+  it('flags local shell adapters and Mantine AppShell wrappers', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
@@ -42,7 +42,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         owner: 'platform-ui',
         lastReviewedAt: '2026-05-27',
         compliance: {
-          strictMode: true,
           approvedShellPrimitives: ['DiscoveryShell'],
         },
       }, null, 2),
@@ -62,7 +61,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(rules).toContain('strict.import.mantine-core');
   });
 
-  it('flags strict consumer import, raw control, browser dialog, raw table, and inline-style drift', () => {
+  it('flags consumer imports, raw controls, browser dialogs, raw tables and hand-written styles', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
@@ -74,7 +73,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         migrationStatus: 'partial',
         owner: 'platform-ui',
         lastReviewedAt: '2026-06-06',
-        compliance: { strictMode: true },
+        compliance: {},
       }, null, 2),
       'src/AdminPage.tsx': `
         import { Button } from '@mantine/core';
@@ -95,101 +94,12 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(rules).toContain('strict.browser-dialog');
     expect(rules).toContain('strict.raw-table');
     expect(rules).toContain('strict.inline-style');
-    expect(rules).toContain('strict.inline-color');
     expect(rules).toContain('strict.raw-color');
-    expect(rules).toContain('strict.non-token-radius');
+    expect(rules).toContain('strict.raw-value');
     expect(report.findings.find((finding) => finding.rule === 'strict.inline-style')?.message).toContain('GdsSafeBox');
   });
 
-  it('allows raw brand values only in declared strict theme ownership lanes', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '3.8.0',
-        productArchetype: 'public',
-        requiredContracts: ['GdsProvider'],
-        localAdapters: [],
-        approvedExceptions: [],
-        migrationStatus: 'governed',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-06-30',
-        compliance: {
-          strictMode: true,
-          themeOwnershipPaths: ['src/theme/**'],
-        },
-      }, null, 2),
-      'src/theme/brand.ts': `
-        export const brand = { gold: '#d7a433', radius: 12 };
-      `,
-      'src/cards/LocalCard.tsx': `
-        export function LocalCard() {
-          return <section style={{ backgroundColor: '#d7a433', borderRadius: 12 }}>Card</section>;
-        }
-      `,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const strictFindings = report.findings.filter((finding) => finding.rule.startsWith('strict.'));
-    const themeFindings = strictFindings.filter((finding) => finding.file === 'src/theme/brand.ts');
-    const cardRules = strictFindings.filter((finding) => finding.file === 'src/cards/LocalCard.tsx').map((finding) => finding.rule);
-
-    expect(themeFindings).toEqual([]);
-    expect(cardRules).toEqual(expect.arrayContaining([
-      'strict.raw-color',
-      'strict.inline-color',
-      'strict.non-token-radius',
-    ]));
-  });
-
-  it('suppresses strict drift only when the exception category and status match the violation family', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '3.2.0',
-        productArchetype: 'public',
-        requiredContracts: ['PublicCaptureFlow'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Capture hardware controls',
-            category: 'runtime-constraint',
-            scope: ['src/capture/HardwareControls.tsx'],
-            reason: 'Native hardware controls are temporarily runtime-owned.',
-            allowedImplementation: ['Bounded hardware slot'],
-            mustStillUse: ['PublicCaptureFlow'],
-            mustNotDo: ['Replace GDS shell'],
-            owner: 'platform-ui',
-            reviewDate: '2026-06-06',
-            exitCondition: 'Replace once hardware controls are package-native.',
-            status: 'temporary',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-06-06',
-        compliance: { strictMode: true },
-      }, null, 2),
-      'src/capture/HardwareControls.tsx': `
-        export function HardwareControls() {
-          window.confirm('Retry?');
-          return <button>Runtime control</button>;
-        }
-      `,
-      'src/capture/Unrelated.tsx': `
-        import { IconTrash } from '@tabler/icons-react';
-        export function Unrelated() { return <IconTrash />; }
-      `,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const strictFindings = report.findings.filter((finding) => finding.rule.startsWith('strict.'));
-
-    expect(strictFindings.map((finding) => finding.rule)).not.toContain('strict.browser-dialog');
-    expect(strictFindings.map((finding) => finding.rule)).not.toContain('strict.raw-control');
-    expect(strictFindings.map((finding) => finding.rule)).toContain('strict.import.tabler-icons');
-  });
-
-  it('flags local card, upload, reporting, and auth wrappers in strict mode', () => {
+  it('flags local card, upload, reporting, and auth wrappers', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
@@ -207,7 +117,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         owner: 'platform-ui',
         lastReviewedAt: '2026-05-31',
         compliance: {
-          strictMode: true,
           approvedListingPrimitives: ['ListingCard'],
           approvedMediaPrimitives: ['MediaField', 'UploadDropzone'],
           approvedReportingPrimitives: ['ReportingSection', 'ChartTokenPanel'],
@@ -243,7 +152,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(rules).toContain('strict.access.local-auth-wrapper');
   });
 
-  it('flags local admin layout and form wrapper shims in strict mode', () => {
+  it('flags local admin layout and form wrapper shims', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
@@ -256,7 +165,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         owner: 'platform-ui',
         lastReviewedAt: '2026-06-07',
         compliance: {
-          strictMode: true,
           approvedAdminPrimitives: ['AdminCrudForm', 'AdminFormSection', 'AdminFormActions', 'AdminTextInput'],
         },
       }, null, 2),
@@ -276,7 +184,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(rules).toContain('strict.admin.local-wrapper');
   });
 
-  it('allows admin pages that consume canonical GDS admin primitives in strict mode', () => {
+  it('allows admin pages that consume canonical GDS admin primitives', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
         schemaVersion: 1,
@@ -289,7 +197,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         owner: 'platform-ui',
         lastReviewedAt: '2026-06-07',
         compliance: {
-          strictMode: true,
           approvedAdminPrimitives: ['AdminCrudForm', 'AdminFormSection', 'AdminFormActions', 'AdminTextInput'],
         },
       }, null, 2),
@@ -324,7 +231,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         owner: 'platform-ui',
         lastReviewedAt: '2026-06-07',
         compliance: {
-          strictMode: true,
           approvedAdminPrimitives: ['AdminCrudForm', 'AdminTextInput'],
         },
       }, null, 2),
@@ -339,201 +245,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
     expect(report.findings.map((finding) => finding.rule)).toContain('strict.admin.local-wrapper');
-  });
-
-  it('passes strict mode when adapters are approved exceptions and no local wrappers exist', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'hybrid',
-        requiredContracts: ['DiscoveryShell', 'ActionBar'],
-        localAdapters: [{ contract: 'DetailProfileShell', path: 'src/gds/detail.tsx', status: 'exception' }],
-        approvedExceptions: [],
-        migrationStatus: 'governed',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-27',
-        compliance: {
-          strictMode: true,
-          approvedDetailPrimitives: ['DetailProfileShell'],
-          approvedTemporaryExceptions: ['DetailProfileShell'],
-        },
-      }, null, 2),
-      'src/gds/detail.tsx': `export const placeholder = true;`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.filter((finding) => finding.rule.startsWith('strict.'))).toHaveLength(0);
-  });
-
-  it('fails legacy approved exceptions that do not use the canonical exception contract', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'public',
-        requiredContracts: ['PublicShell'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Map embed',
-            reason: 'Third-party map engine remains outside canonical GDS scope.',
-            owner: 'platform-ui',
-            reviewDate: '2026-05-27',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-27',
-      }, null, 2),
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.map((finding) => finding.rule)).toContain('exception-required-fields');
-  });
-
-  it('fails approved exceptions that use over-broad scope patterns', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'hybrid',
-        requiredContracts: ['DiscoveryShell'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Playback runtime',
-            category: 'runtime-constraint',
-            scope: ['src/**'],
-            reason: 'Playback still depends on a runtime outside canonical package scope.',
-            allowedImplementation: ['PlaybackSurface with bounded runtime slot'],
-            mustStillUse: ['GDS layout tokens'],
-            mustNotDo: ['Replace the GDS public shell'],
-            owner: 'platform-ui',
-            reviewDate: '2026-05-27',
-            exitCondition: 'Replace once playback runtime can move into the package line.',
-            status: 'temporary',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-27',
-      }, null, 2),
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.map((finding) => finding.rule)).toContain('exception-broad-scope');
-  });
-
-  it('fails stale approved exceptions whose scope no longer matches repository files', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'public',
-        requiredContracts: ['MapPanel'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Legacy creator stylesheet',
-            category: 'product-authored-experience',
-            scope: ['src/creator/theme.css.ts'],
-            reason: 'Creator-authored experience styling remains temporarily local.',
-            allowedImplementation: ['Bounded creator canvas only'],
-            mustStillUse: ['GDS public shell', 'GDS consent controls'],
-            mustNotDo: ['Replace shared app chrome'],
-            a11yRequirements: ['Shared controls stay keyboard accessible'],
-            testingRequirements: ['Fallback experience remains covered'],
-            observabilityRequirements: ['Broken theme load is visible to operators'],
-            owner: 'platform-ui',
-            reviewDate: '2026-05-28',
-            exitCondition: 'Replace with packaged creator theme lane.',
-            status: 'temporary',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-28',
-      }, null, 2),
-      'src/app/page.tsx': `export default function Page() { return null; }`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.map((finding) => finding.rule)).toContain('exception-scope-no-matches');
-  });
-
-  it('fails local exception adapters that are not covered by an approved exception scope', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'hybrid',
-        requiredContracts: ['PublicShell'],
-        localAdapters: [
-          { contract: 'CreatorExperienceShell', path: 'src/creator/CreatorExperienceShell.tsx', status: 'exception' },
-        ],
-        approvedExceptions: [
-          {
-            surface: 'Creator canvas css',
-            category: 'product-authored-experience',
-            scope: ['src/creator/theme/*.ts'],
-            reason: 'Creator-authored experience styling remains temporarily local.',
-            allowedImplementation: ['Bounded creator canvas only'],
-            mustStillUse: ['GDS public shell', 'GDS consent controls'],
-            mustNotDo: ['Replace shared app chrome'],
-            a11yRequirements: ['Shared controls stay keyboard accessible'],
-            testingRequirements: ['Fallback experience remains covered'],
-            observabilityRequirements: ['Broken theme load is visible to operators'],
-            owner: 'platform-ui',
-            reviewDate: '2026-05-28',
-            exitCondition: 'Replace with packaged creator theme lane.',
-            status: 'temporary',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-28',
-      }, null, 2),
-      'src/creator/CreatorExperienceShell.tsx': `export function CreatorExperienceShell() { return null; }`,
-      'src/creator/theme/tokens.ts': `export const themeToken = true;`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.map((finding) => finding.rule)).toContain('exception-adapter-outside-scope');
-  });
-
-  it('requires accessibility, testing, and observability metadata for creator-authored experience exceptions', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '2.6.7',
-        productArchetype: 'public',
-        requiredContracts: ['PublicShell'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Creator-owned public canvas',
-            category: 'product-authored-experience',
-            scope: ['src/creator/canvas.tsx'],
-            reason: 'A creator-owned branded experience canvas remains temporarily local.',
-            allowedImplementation: ['Bounded creator canvas only'],
-            mustStillUse: ['GDS public shell'],
-            mustNotDo: ['Replace GDS app chrome'],
-            owner: 'platform-ui',
-            reviewDate: '2026-05-28',
-            exitCondition: 'Replace once the shared creator canvas lane lands.',
-            status: 'temporary',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-05-28',
-      }, null, 2),
-      'src/creator/canvas.tsx': `export const creatorCanvas = true;`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.map((finding) => finding.rule)).toContain('exception-product-authored-metadata');
   });
 
   it('flags direct consumer extendGdsTheme usage in declared theme ownership files', () => {
@@ -931,59 +642,6 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
     expect(report.findings.map((finding) => finding.rule)).toContain('manifest.invalidComplianceConfig');
   });
 
-  it('tracks dependency-boundary lifecycle metadata and flags expired removeBy dates', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        schemaVersion: 1,
-        gdsVersion: '3.4.14',
-        productArchetype: 'hybrid',
-        requiredContracts: ['GdsIcon'],
-        localAdapters: [],
-        approvedExceptions: [
-          {
-            surface: 'Legacy icon bridge',
-            category: 'dependency-boundary',
-            scope: ['src/icons/*.tsx'],
-            dependency: 'lucide-react',
-            reason: 'Temporary icon bridge remains in use during migration.',
-            replacementIssue: 'https://github.com/sovereignsquad/general-design-system/issues/299',
-            rollbackPlan: 'Delete the bridge and move the remaining consumers to GdsIcon.',
-            riskLevel: 'high',
-            enforcementMode: 'error',
-            allowedImplementation: ['Bridge-only import boundary'],
-            mustStillUse: ['GDS semantics'],
-            mustNotDo: ['Spread direct lucide imports into feature code'],
-            a11yRequirements: ['Icon-only controls preserve accessible names'],
-            testingRequirements: ['Bridge import coverage remains green'],
-            observabilityRequirements: ['Bridge usage appears in adoption reports'],
-            owner: 'platform-ui',
-            reviewDate: '2026-06-01',
-            removeBy: '2026-06-10',
-            exitCondition: 'Remove after the icon migration completes.',
-            status: 'active',
-          },
-        ],
-        migrationStatus: 'partial',
-        owner: 'platform-ui',
-        lastReviewedAt: '2026-06-01',
-      }, null, 2),
-      'src/icons/LegacyIcon.tsx': `export const LegacyIcon = true;`,
-    });
-
-    const report = runComplianceCheck({
-      manifestPath: join(fixture, 'gds-adoption.json'),
-      currentDate: '2026-06-14',
-    });
-
-    const rules = report.findings.map((finding) => finding.rule);
-    expect(rules).toContain('dependency-boundary.remove-by-expired');
-
-    const lifecycle = createExceptionLifecycleReport(report.manifest, { currentDate: '2026-06-14' });
-    expect(lifecycle.dependencyBoundaryCount).toBe(1);
-    expect(lifecycle.items[0].expiryBucket).toBe('expired');
-    expect(lifecycle.items[0].riskLevel).toBe('high');
-  });
-
   it('creates adoption reports with score, debt, and markdown output', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({
@@ -996,7 +654,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         migrationStatus: 'partial',
         owner: 'platform-ui',
         lastReviewedAt: '2026-06-14',
-        compliance: { strictMode: true },
+        compliance: {},
       }, null, 2),
       'src/AdminPage.tsx': `
         import { Button } from '@mantine/core';
@@ -1031,7 +689,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         migrationStatus: 'governed',
         owner: 'platform-ui',
         lastReviewedAt: '2026-05-27',
-        compliance: { strictMode: true },
+        compliance: {},
       }, null, 2),
       'src/commented.tsx': `
         // Was static-reference under #600: the frame was built (#609) rather than staged.
@@ -1069,7 +727,7 @@ describe('@sovereignsquad/gds-compliance strict mode', () => {
         migrationStatus: 'governed',
         owner: 'platform-ui',
         lastReviewedAt: '2026-11-16',
-        compliance: { strictMode: true },
+        compliance: {},
       }, null, 2),
       'src/components.tsx': `
         import { Button, Select, Table, Textarea } from '@sovereignsquad/gds-core';
@@ -1104,18 +762,19 @@ const REQUIRED_MANIFEST_FIELDS = {
   lastReviewedAt: '2026-05-27',
 };
 
-describe('@sovereignsquad/gds-compliance basic (non-strict) raw-color scan', () => {
-  it('flags a bare hex/rgb literal outside theme/token files with no strictMode set', () => {
+describe('@sovereignsquad/gds-compliance raw colours', () => {
+  it('flags a bare hex/rgb literal that a chart renders', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
       'src/lib/chartTheme.ts': `export const palette = ['#3b82f6', '#10b981'];`,
+      'src/Chart.tsx': `import { Bar } from 'recharts'; import { palette } from './lib/chartTheme'; export const A = () => <Bar fill={palette[0]} />;`,
     });
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const findings = report.findings.filter((finding) => finding.rule === 'forbidden-color');
+    const findings = report.findings.filter((finding) => finding.rule === 'strict.raw-color');
 
     expect(findings).toHaveLength(1);
-    expect(findings[0].file).toContain('chartTheme.ts');
+    expect(findings[0].file).toBe('src/Chart.tsx:1');
   });
 
   it('does not flag a URL fragment that starts with hex letters', () => {
@@ -1125,17 +784,17 @@ describe('@sovereignsquad/gds-compliance basic (non-strict) raw-color scan', () 
     });
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.filter((finding) => finding.rule === 'forbidden-color')).toHaveLength(0);
+    expect(report.findings.filter((finding) => finding.rule === 'strict.raw-color')).toHaveLength(0);
   });
 
   it('still flags a hex colour followed by punctuation', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
-      'src/app/colors.ts': `export const c = { border: '1px solid #add', fill: '#abcdef;' };`,
+      'src/app/colors.ts': `export const c = { border: '1px solid #add' };`,
     });
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    expect(report.findings.filter((finding) => finding.rule === 'forbidden-color')).toHaveLength(1);
+    expect(report.findings.filter((finding) => finding.rule === 'strict.raw-color')).toHaveLength(1);
   });
 
   it('does not flag a hex/rgb literal used only as a var() fallback', () => {
@@ -1145,7 +804,7 @@ describe('@sovereignsquad/gds-compliance basic (non-strict) raw-color scan', () 
     });
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const findings = report.findings.filter((finding) => finding.rule === 'forbidden-color');
+    const findings = report.findings.filter((finding) => finding.rule === 'strict.raw-color');
 
     expect(findings).toHaveLength(0);
   });
@@ -1153,45 +812,16 @@ describe('@sovereignsquad/gds-compliance basic (non-strict) raw-color scan', () 
   it('still flags a bare literal on a line that also has an unrelated var() fallback', () => {
     const fixture = createFixture({
       'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
-      'src/app/mixed.ts': `const x = { a: "var(--x, #fff)", b: "#123456" };`,
+      'src/app/mixed.ts': `const cardStyle = { color: "var(--x, #fff)", background: "#123456" };`,
     });
 
     const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const findings = report.findings.filter((finding) => finding.rule === 'forbidden-color');
+    const findings = report.findings.filter((finding) => finding.rule === 'strict.raw-color');
 
     expect(findings).toHaveLength(1);
     expect(findings[0].file).toContain('mixed.ts');
   });
 
-  it('does not flag a var() fallback with a nested-parens value (documented v1 limitation)', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({ ...REQUIRED_MANIFEST_FIELDS, compliance: {} }, null, 2),
-      'src/app/alpha.ts': `export const style = { color: "var(--x, rgba(0,0,0,0.5))" };`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const findings = report.findings.filter((finding) => finding.rule === 'forbidden-color');
-
-    // rgba(...) inside the fallback is a nested paren the v1 masking regex does not unwrap, so
-    // this still matches RAW_COLOR_PATTERN on the inner "rgba(" -- asserted explicitly so any
-    // future change to this behavior is a deliberate, visible test update either direction.
-    expect(findings).toHaveLength(1);
-  });
-
-  it('exempts a raw-color literal declared under compliance.themeOwnershipPaths, matching the strict-mode exemption', () => {
-    const fixture = createFixture({
-      'gds-adoption.json': JSON.stringify({
-        ...REQUIRED_MANIFEST_FIELDS,
-        compliance: { themeOwnershipPaths: ['src/lib/chartTheme.ts'] },
-      }, null, 2),
-      'src/lib/chartTheme.ts': `export const palette = ['#3b82f6', '#10b981'];`,
-    });
-
-    const report = runComplianceCheck({ manifestPath: join(fixture, 'gds-adoption.json') });
-    const findings = report.findings.filter((finding) => finding.rule === 'forbidden-color');
-
-    expect(findings).toHaveLength(0);
-  });
 });
 
 describe('@sovereignsquad/gds-compliance design-rule scan (issue #652)', () => {

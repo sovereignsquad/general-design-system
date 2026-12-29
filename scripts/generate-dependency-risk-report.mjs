@@ -98,29 +98,6 @@ function collectStaleness(thirdPartyPackageNames) {
   };
 }
 
-function collectExceptions() {
-  const manifests = [
-    'apps/playground/gds-adoption.json',
-    'apps/reference-vite/gds-adoption.json',
-    'apps/reference-next/gds-adoption.json',
-    'TEMPLATES/gds-adoption.json.template',
-  ];
-  return manifests.flatMap((path) => {
-    const manifest = readJson(path);
-    return (manifest.approvedExceptions ?? [])
-      .filter((exception) => exception.dependency || exception.category === 'dependency-boundary')
-      .map((exception) => ({
-        manifest: path,
-        surface: exception.surface,
-        category: exception.category,
-        dependency: exception.dependency ?? null,
-        owner: exception.owner,
-        reviewDate: exception.reviewDate,
-        status: exception.status,
-      }));
-  });
-}
-
 const dependencies = workspacePackageJsons.flatMap((path) => {
   const manifest = readJson(path);
   const workspace = manifest.name ?? path;
@@ -134,7 +111,6 @@ const dependencies = workspacePackageJsons.flatMap((path) => {
 
 const productionAudit = runAudit(['--omit=dev']);
 const fullAudit = runAudit([]);
-const exceptions = collectExceptions();
 const thirdPartyPackageNames = new Set(dependencies.filter((entry) => entry.thirdParty).map((entry) => entry.name));
 const staleness = collectStaleness(thirdPartyPackageNames);
 const report = {
@@ -145,13 +121,10 @@ const report = {
     thirdPartyPeerDependencies: dependencies.filter((entry) => entry.thirdParty && entry.category === 'peerDependencies').length,
     thirdPartyDevDependencies: dependencies.filter((entry) => entry.thirdParty && entry.category === 'devDependencies').length,
     optionalNativeBindings: dependencies.filter((entry) => entry.category === 'optionalDependencies').length,
-    activeDependencyExceptions: exceptions.filter((entry) => ['temporary', 'approved', 'active'].includes(entry.status)).length,
-    expiredDependencyExceptions: exceptions.filter((entry) => entry.status === 'expired').length,
     productionVulnerabilities: Number(productionAudit.metadata?.vulnerabilities?.total ?? 0),
     totalVulnerabilities: Number(fullAudit.metadata?.vulnerabilities?.total ?? 0),
   },
   dependencies,
-  exceptions,
   // Staleness/deprecation is WARN-and-record, not a release-blocking gate:
   // flipping every outdated or soft-deprecated dependency into a hard
   // failure overnight would create an unplannable cascade of forced
@@ -171,13 +144,8 @@ if (report.summary.productionVulnerabilities > 0) {
   process.exit(1);
 }
 
-if (report.summary.expiredDependencyExceptions > 0) {
-  console.error(`Dependency risk report failed: ${report.summary.expiredDependencyExceptions} expired dependency exceptions.`);
-  process.exit(1);
-}
-
 writeFileSync(resolve(root, 'dependency-risk-report.json'), `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Dependency risk report passed for ${version}: ${report.summary.thirdPartyPeerDependencies} peer dependency declarations, ${report.summary.activeDependencyExceptions} active dependency exception(s), ${report.summary.productionVulnerabilities} production vulnerabilities.`);
+console.log(`Dependency risk report passed for ${version}: ${report.summary.thirdPartyPeerDependencies} peer dependency declarations, ${report.summary.productionVulnerabilities} production vulnerabilities.`);
 
 if (staleness.deprecatedPackages.length > 0) {
   // console.log, not console.warn: this is a recorded, informational

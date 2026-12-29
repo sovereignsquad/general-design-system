@@ -218,9 +218,8 @@ Required render order:
 
 Required documentation path:
 
-- declare the exception in `gds-adoption.json` with category `product-authored-experience`
-- keep `scope` narrow to the actual canvas files
-- include `a11yRequirements`, `testingRequirements`, and `observabilityRequirements`
+- render the canvas through `CreatorThemeBoundary`; creator CSS is stored content, never source code ([EXCEPTION_SURFACES.md](EXCEPTION_SURFACES.md#creator-canvas-styled-from-stored-data))
+- test accessibility and record diagnostics for the canvas
 - describe what shared controls must remain governed outside the canvas
 
 Products still own storage and moderation, but they may not use that as justification for replacing GDS-owned application structure.
@@ -272,7 +271,7 @@ Behaviour of `validateCreatorCss` with the default policy:
 | Raw colours only warn, and only hex and `rgb()`/`rgba()` are detected. | Named colours and `hsl()` raise nothing. |
 | The default `script` selector pattern matches any selector containing that text. | A class such as `.description` is rejected as `creator-css-blocked-selector`. |
 
-Consent, legal and recovery controls therefore render outside the canvas (required render order above), and the product's `product-authored-experience` exception covers their visibility and focus visibility in `a11yRequirements` and `testingRequirements`.
+Consent, legal and recovery controls therefore render outside the canvas (required render order above), and the product tests their visibility and focus visibility with stored CSS applied.
 
 ## Runtime-authored styling and the document root
 
@@ -281,7 +280,7 @@ Styling authored at runtime by a creator, tenant or admin never writes to `:root
 - Root attributes and root custom properties belong to the theme runtime: `GdsProvider`, `useGdsThemePresetState`, `getGdsThemePresetDocument` (a fixed preset rendered on the server), and the Mantine provider they wrap.
 - Admin- or tenant-configured shell styling is a theme-lane change, not a runtime root write.
 - Report styling that also feeds a print or PDF path scopes its variables to the report root element.
-- `<meta name="theme-color">` is browser chrome outside any canvas. GDS ships no API for it; it is product-owned.
+- `<meta name="theme-color">` is browser chrome outside any canvas. Its value comes from the active theme: `resolveGdsVibeTheme(id).primary`, or a colour of the theme passed to `GdsProvider`.
 
 ## State colours
 
@@ -363,8 +362,8 @@ and pushes every consuming app to rediscover and solve that locally.
 The lanes are the module-private array in `packages/gds-theme/src/font-lanes.ts`; read them with
 `getGdsFontLanes()`. There is no registration API. `GdsFontLaneSource` has two members,
 `'system'` and `'google-fonts-compatible'`: no self-hosted, `next/font` or CSS-variable source
-exists, and per-tenant fonts have no lane mechanism. A brand font that is not a lane follows the
-exception path in [`INSTALLATION_GUIDE.md`, Unregistered brand font](INSTALLATION_GUIDE.md#unregistered-brand-font).
+exists, and per-tenant fonts have no lane mechanism. A brand font that is not a lane is
+brought to GDS as an issue: [`INSTALLATION_GUIDE.md`, Unregistered brand font](INSTALLATION_GUIDE.md#unregistered-brand-font).
 
 - `createBrandTheme`'s `fonts` input is not a lane: its families are written into the theme's
   font stacks without a lane check, and nothing loads them.
@@ -393,7 +392,7 @@ network-dependent assertion already exempted elsewhere in the chain.
 - a product may default to dark when that is part of its deliberate shell identity
 - a dark-only product pins the scheme with recipe (a) in [Colour scheme](#colour-scheme). No theme option declares a theme dark-only; the pin is the runtime `forceColorScheme` prop, and a theme validated in one scheme only can fall below AA contrast in the other
 - dark products must still provide readable tokens for text, paper, card, alert, table, and link surfaces
-- mixed-mode islands remain exceptions, not the default layout strategy
+- mixed-mode islands belong to theme previews and editors
 - preset styles must set `--mantine-color-text` and `--mantine-color-dimmed` from `--gds-vibe-text` and `--gds-vibe-muted` on body, shell, card, and paper surfaces so nested Mantine components cannot keep stale light-mode foregrounds on dark backgrounds
 - lanes without a preset set `--mantine-color-dimmed` from `--gds-text-secondary` and `--mantine-color-text` from `--gds-text-primary`, on `body` and on the `GdsProvider` scope (`[data-gds-provider-scope]`), so a theme's own role values apply; forced colours map them to `GrayText` and `CanvasText`. `verify:token-contrast-scoring` scores the lanes' tokens and `verify:default-lane-axis-runtime` measures the rendered text, in light and dark
 - dark and dark-forward VibeTheme controls must use `--gds-vibe-control` and `--gds-vibe-control-text` for inputs, default buttons, and code-like surfaces rather than assuming the base Mantine default variant remains readable
@@ -552,7 +551,7 @@ Release blocking policy:
 - `npm run verify:forced-colors-runtime` is mandatory for release verification
 - source-level owned-contrast compliance must fail if route code declares owned-contrast markers directly instead of using the package helper
 - if a route-level preview or mixed-theme surface fails owned contrast or preview isolation, rollback to the previous stable release line and keep the board item open
-- exceptions require a documented package-owned helper or primitive, never a route-local style patch
+- a missing helper or primitive is added to the package, never patched in a route
 
 Forced-colors contract:
 
@@ -724,7 +723,7 @@ Rules:
   certificates) only, never UI text.
 - use `@sovereignsquad/gds-theme/client` in client providers; use `@sovereignsquad/gds-theme/server` for theme objects during server rendering of client components (it loads `@mantine/core`); use `@sovereignsquad/gds-theme/tokens` for token, preset-data, contrast and PWA helpers in Next.js route handlers, server components and other code that must not load Mantine or React
 - do not call `withGdsMotion()` unless product marketing explicitly wants shared hover motion
-- keep provider-branded OAuth colors in documented exception surfaces, not in `primaryColor`
+- keep provider-branded OAuth colors in `SocialAuthButtons`, not in `primaryColor`
 
 What GDS does not provide for this shape:
 

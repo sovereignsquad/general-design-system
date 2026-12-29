@@ -1,6 +1,6 @@
 # GDS Codemods
 
-Reference codemods live here. They are intentionally narrow, AST-classified, idempotent, and only patch patterns that are mechanically safe. Unsupported cases are reported as manual follow-ups with governed exception stubs instead of being partially rewritten.
+Reference codemods live here. They are intentionally narrow, AST-classified, idempotent, and only patch patterns that are mechanically safe. Unsupported cases are reported as manual follow-ups instead of being partially rewritten.
 
 ## Transforms
 
@@ -14,7 +14,7 @@ Current transforms:
 | `mantine-imports` | Rewrites safe `TextInput`, `Textarea`, `Checkbox`, and `Select` imports/usages to `AdminTextInput`, `AdminTextarea`, `AdminCheckbox`, and `AdminSelect`. | Reports Mantine `Button`, `ActionIcon`, `Alert`, and `Table` usages with GDS replacement guidance. |
 | `tabler-icons` | Rewrites known one-to-one Tabler icons to `GdsIcons.*`. | Reports icons that require semantic product review. |
 | `raw-controls` | Rewrites labelled self-closing `input`, checkbox `input`, `textarea`, and `select` controls to GDS admin fields while preserving ARIA and validation attributes. | Reports unlabelled, non-self-closing, or structurally ambiguous controls. |
-| `inline-styles` | Dry-run classification only. | Emits token/component-prop migration guidance and exception stubs for inline style authority. |
+| `inline-styles` | Dry-run classification only. | Emits token/component-prop migration guidance for inline style authority. |
 | `alerts-confirms` | Rewrites simple Mantine `Alert` surfaces to `InlineAlert`. | Reports blocking `alert()` and `confirm()` calls for `GdsToastProvider` / `GdsConfirmProvider` migration. |
 | `tables` | Removes simple Mantine `Table` import authority and adds `AdminDataTable` import for follow-up mapping. | Reports raw tables requiring caption, row-header, mobile, sorting, loading, empty, and error state review. |
 
@@ -26,7 +26,6 @@ scan files
   -> classify matching imports/tags/calls
   -> apply only safe textual patches
   -> emit GdsCodemodResult
-  -> create exception stubs for manual follow-ups
   -> rerun idempotently after manual fixes
 ```
 
@@ -44,7 +43,7 @@ Write changes:
 node scripts/codemods/run-codemod.mjs raw-controls ./src --write
 ```
 
-Attach owner and expiry metadata to generated exception stubs:
+Set the owner and target date of the plan:
 
 ```bash
 node scripts/codemods/run-codemod.mjs inline-styles ./src --owner=@checkout-team --remove-by=2026-10-01
@@ -74,16 +73,14 @@ interface GdsCodemodResult {
     skipped: number;
     manualFollowUps: number;
     failedTransforms: number;
-    exceptionsCreated: number;
   };
   changedFiles: string[];
   skippedFiles: Array<{ file: string; reason: string }>;
   manualFollowUps: GdsMigrationFinding[];
-  exceptionStubs: GdsExceptionStub[];
 }
 ```
 
-`GdsExceptionStub` entries include owner, reason, scope, replacement, expiry, accessibility, testing, observability, and rollback fields so teams can paste them into `gds-adoption.json` only when a reviewed temporary exception is justified.
+Each manual follow-up names its replacement. When GDS has none, open a GDS issue ([Full Alignment Rule](../../GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ## Accessibility Requirements
 
@@ -99,7 +96,7 @@ interface GdsCodemodResult {
 node scripts/verify-codemods.mjs
 ```
 
-The verifier exercises supported dry-run/write paths, idempotency, unsupported syntax reporting, accessibility attribute preservation, CLI report shape, and exception-stub metadata.
+The verifier exercises supported dry-run/write paths, idempotency, unsupported syntax reporting, accessibility attribute preservation, and CLI report shape.
 
 ## Rollback / Recovery
 

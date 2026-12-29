@@ -165,7 +165,7 @@ describe('playground pattern registry', () => {
     expect(screen.getAllByLabelText('Preset').length).toBeGreaterThan(0);
     expect(screen.getAllByLabelText('Preview color scheme').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'Open theme governance' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Open exception-surface rules' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Open external-runtime rules' })).toBeTruthy();
   });
 
   it('keeps the auth shell example below its entry heading', () => {

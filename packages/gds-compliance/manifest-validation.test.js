@@ -87,7 +87,7 @@ describe('schema validation', () => {
       ...valid(),
       localAdapters: [null, { status: 'active' }],
       approvedExceptions: { surface: 'x' },
-      compliance: { strictMode: true, protectedSurfacePaths: 'src', approvedShellPrimitives: 4, bannedImports: [null] },
+      compliance: { protectedSurfacePaths: 'src', approvedShellPrimitives: 4, bannedImports: [null] },
     });
     const rules = runComplianceCheck({ manifestPath }).findings.map((finding) => finding.rule);
 
@@ -95,26 +95,8 @@ describe('schema validation', () => {
     expect(rules).toContain('manifest.invalidComplianceConfig');
   });
 
-  it('adds no conditional branch errors to a category-less exception', () => {
-    const findings = schemaFindings(validateManifest({
-      ...valid(),
-      approvedExceptions: [{ surface: 's', reason: 'r', owner: 'o', reviewDate: '2027-01-01' }],
-    }));
-
-    expect(findings).toEqual([]);
-  });
-
   it('accepts $schema', () => {
     expect(validateManifest({ ...valid(), $schema: './node_modules/@sovereignsquad/gds-compliance/gds-adoption.schema.json' })).toEqual([]);
-  });
-
-  it('applies the exception rules that need no repository', () => {
-    const rules = validateManifest({
-      ...valid(),
-      approvedExceptions: [{ surface: 's', reason: 'r', owner: 'o', reviewDate: '2027-01-01' }],
-    }).map((finding) => finding.rule);
-
-    expect(rules).toEqual(['exception-required-fields']);
   });
 
   it.each([
@@ -129,7 +111,7 @@ describe('schema validation', () => {
 
 describe('validate-manifest', () => {
   it('reads the manifest only', () => {
-    const manifestPath = fixture(valid(), "export const c = '#abcdef';\n");
+    const manifestPath = fixture(valid(), "document.body.style.color = '#abcdef';\n");
 
     expect(cli('validate-manifest', manifestPath, '--current-date', '2030-01-01').status).toBe(0);
     expect(cli('check', manifestPath).status).toBe(1);
@@ -169,7 +151,7 @@ describe('skippedAdapters', () => {
     const report = runComplianceCheck({ manifestPath: fixture({ ...valid(), localAdapters: adapters }) });
 
     expect(report.skippedAdapters.map((entry) => entry.status)).toEqual(['planned', 'deprecated', 'brand-composition']);
-    expect(report.skippedAdapters[0].reason).toBe('status planned: not checked for path existence or strict rules');
+    expect(report.skippedAdapters[0].reason).toBe('status planned: not checked as an adapter');
     expect(report.findings.map((finding) => finding.rule).sort()).toEqual(['manifest.schema.enum', 'missing-adapter']);
     expect(formatReport(report)).toContain('Skipped adapters:\n- X (src/missing.tsx): status planned');
   });

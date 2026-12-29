@@ -172,7 +172,7 @@ This is the intended stable consumer path for products that want direct package 
 - if `npm install` fails peer resolution, inspect the consumer's Mantine and React graph before using overrides
 - if a published version is temporarily invisible, use bounded registry retries through `GDS_REGISTRY_RETRIES` and `GDS_REGISTRY_DELAY_MS`
 - if npm publication is blocked, release assets may be used from `gds-v<VERSION>` as a temporary fallback only
-- if compliance fails, fix the local contract drift or declare a temporary exception; do not bypass the manifest check in CI
+- if compliance fails, fix the finding or open a GDS issue ([Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)); do not bypass the check in CI
 
 ## Canonical migration note
 
@@ -236,7 +236,7 @@ These fixtures are verified through `npm run verify:references` and act as the l
 ## Compatibility evidence
 
 - `npm run verify:mantine` packs `@sovereignsquad/gds`, `@sovereignsquad/gds-theme`, `@sovereignsquad/gds-core`, and `@sovereignsquad/gds-admin`, installs them into clean temporary consumers using Mantine `7.17.8` with React `18.3.1`, plus Mantine `8.3.6` and `9.2.1` with React `19.2.0`, then runs `tsc --noEmit`.
-- `npm run audit:dependencies` verifies production audit cleanliness and generates `dependency-risk-report.json` with direct/peer/dev dependency categories, active dependency exceptions, and release evidence commands.
+- `npm run audit:dependencies` verifies production audit cleanliness and generates `dependency-risk-report.json` with direct/peer/dev dependency categories, and release evidence commands.
 - `apps/reference-next` remains the typed App Router reference fixture. `npm run build:app-router --workspace=reference-next` is kept as an explicit non-gating harness while the upstream `/404` / `/_error` prerender failure on Next `15.5.x` is still reproducible even against a trivial reference route tree.
 
 See [VERIFIED_CONSUMER_INSTALL_PROOF.md](VERIFIED_CONSUMER_INSTALL_PROOF.md) for the consumer-facing proof summary.

@@ -153,7 +153,7 @@ enforcement points, source-level only — neither has visibility into rendered p
   a `.background` assignment, or a `background:` declaration inside a string or template. It's opt-in (`accentBackgroundVariables`, backed
   by the generated `ACCENT_BACKGROUND_VARIABLES` list) since the rule has no built-in default
   list — see `packages/gds-eslint-config/README.md` for the option shape and
-  `allowedAccentBackgrounds` (the reviewed exceptions this repo's own source already needs: a
+  `allowedAccentBackgrounds` (the small fills this repo's own source needs: a
   CTA fill, a badge fill, an active-tab indicator — the intended small-surface use of an
   accent token, not a scarcity violation).
 - **CI-time, without running the app**: `gds-compliance check-design-rules` (below) scans

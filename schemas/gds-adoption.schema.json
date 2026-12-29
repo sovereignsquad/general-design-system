@@ -10,7 +10,6 @@
     "productArchetype",
     "requiredContracts",
     "localAdapters",
-    "approvedExceptions",
     "migrationStatus",
     "owner",
     "lastReviewedAt"
@@ -80,133 +79,10 @@
     },
     "approvedExceptions": {
       "type": "array",
+      "deprecated": true,
+      "description": "No effect. The check allows no violation; entries are listed as exception-without-effect until they are removed. Rule: GOVERNANCE_AND_ADOPTION.md, Full Alignment Rule.",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["surface", "reason", "owner", "reviewDate"],
-        "properties": {
-          "surface": { "type": "string", "minLength": 1 },
-          "category": {
-            "type": "string",
-            "enum": [
-              "runtime-constraint",
-              "product-authored-experience",
-              "package-coverage-gap",
-              "migration-bridge",
-              "dependency-boundary"
-            ]
-          },
-          "scope": {
-            "description": "Globs relative to the manifest directory, matched against every repository file outside the skipped paths: `*` within one segment, `**` across segments. The file types the rules read are listed under Scanner scope in COMPLIANCE_TOOLKIT.md.",
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "dependency": { "type": "string", "minLength": 1 },
-          "allowImports": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "reason": { "type": "string", "minLength": 1 },
-          "replacementIssue": { "type": "string", "minLength": 1 },
-          "rollbackPlan": { "type": "string", "minLength": 1 },
-          "riskLevel": {
-            "type": "string",
-            "enum": ["low", "medium", "high", "critical"]
-          },
-          "enforcementMode": {
-            "type": "string",
-            "enum": ["warn", "error"]
-          },
-          "allowedImplementation": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "mustStillUse": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "mustNotDo": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "a11yRequirements": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "testingRequirements": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "observabilityRequirements": {
-            "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "uniqueItems": true
-          },
-          "owner": { "type": "string", "minLength": 1 },
-          "reviewDate": {
-            "type": "string",
-            "description": "Date as YYYY-MM-DD.",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-          },
-          "exitCondition": { "type": "string", "minLength": 1 },
-          "status": {
-            "type": "string",
-            "enum": ["temporary", "approved", "deprecated", "removed", "active", "expired", "removing"]
-          },
-          "removeBy": {
-            "type": "string",
-            "description": "Date as YYYY-MM-DD.",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-          }
-        },
-        "allOf": [
-          {
-            "if": {
-              "required": ["category"],
-              "properties": {
-                "category": {
-                  "const": "product-authored-experience"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "a11yRequirements",
-                "testingRequirements",
-                "observabilityRequirements"
-              ]
-            }
-          },
-          {
-            "if": {
-              "required": ["category"],
-              "properties": {
-                "category": {
-                  "const": "dependency-boundary"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "dependency",
-                "replacementIssue",
-                "rollbackPlan",
-                "riskLevel",
-                "enforcementMode",
-                "a11yRequirements",
-                "testingRequirements",
-                "observabilityRequirements"
-              ]
-            }
-          }
-        ]
+        "type": "object"
       }
     },
     "compliance": {
@@ -235,25 +111,29 @@
           "uniqueItems": true
         },
         "ignorePaths": {
+          "description": "Globs, relative to the manifest directory, for tests, generated output and vendored files. `*` matches within one segment and `**` across segments. A file the application loads or renders is checked even when a pattern matches it; see Scanner scope in COMPLIANCE_TOOLKIT.md.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true,
-          "description": "Globs, relative to the manifest directory, for files that are not first-party source, such as committed build output. `*` matches within one segment and `**` across segments. A pattern must not hide a protected surface or every file of an exception scope."
+          "uniqueItems": true
         },
         "strictMode": {
+          "description": "No effect. Every rule always runs.",
+          "deprecated": true,
           "type": "boolean"
         },
         "rawCssValues": {
           "type": "object",
+          "deprecated": true,
           "additionalProperties": false,
-          "required": ["enabled"],
-          "description": "The strict.raw-css-value rule, which reads .css files for hand-written sizes, colour literals and !important. Off unless enabled.",
+          "description": "No effect. Stylesheets are always checked, and a baseline allows nothing.",
           "properties": {
-            "enabled": { "type": "boolean" },
+            "enabled": {
+              "type": "boolean"
+            },
             "baseline": {
               "type": "string",
               "minLength": 1,
-              "description": "JSON file, relative to the manifest directory, of accepted findings. gds-compliance update-baseline creates it and only ever shrinks it."
+              "description": "No effect. Delete the file and fix the findings it held."
             }
           }
         },
@@ -268,48 +148,52 @@
           }
         },
         "approvedShellPrimitives": {
+          "description": "Inventory of the shell parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
         "approvedDetailPrimitives": {
+          "description": "Inventory of the detail parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
         "approvedListingPrimitives": {
+          "description": "Inventory of the listing parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
         "approvedActionPrimitives": {
+          "description": "Inventory of the action parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
         },
         "approvedMediaPrimitives": {
+          "description": "Inventory of the media parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true,
-          "description": "Media contracts accepted as local adapters. Read only when strictMode is true."
+          "uniqueItems": true
         },
         "approvedReportingPrimitives": {
+          "description": "Inventory of the reporting parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true,
-          "description": "Reporting contracts accepted as local adapters. Read only when strictMode is true."
+          "uniqueItems": true
         },
         "approvedAccessPrimitives": {
+          "description": "Inventory of the access parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true,
-          "description": "Access contracts accepted as local adapters. Read only when strictMode is true."
+          "uniqueItems": true
         },
         "approvedAdminPrimitives": {
+          "description": "Inventory of the admin parts the application uses. It does not change the result of the check.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true,
-          "description": "Admin contracts accepted as local adapters. Read only when strictMode is true."
+          "uniqueItems": true
         },
         "localizedRouteCoverage": {
           "type": "array",
@@ -330,6 +214,8 @@
           }
         },
         "approvedTemporaryExceptions": {
+          "description": "No effect. Entries are listed as exception-without-effect until they are removed.",
+          "deprecated": true,
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
@@ -340,6 +226,7 @@
           "uniqueItems": true
         },
         "themeOwnershipPaths": {
+          "description": "Files that call the GDS theme API. The list records where the theme is set and exempts nothing.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true

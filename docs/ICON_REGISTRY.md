@@ -117,7 +117,7 @@ When no key means what a surface needs:
 - Do not use a key whose meaning differs from the concept. A stand-in icon tells every reader the wrong meaning, and an informative stand-in without a `label` also gets the wrong accessible name from its default label.
 - Until a key exists, render the visible text label with no icon. GDS designates no neutral placeholder key.
 - Request the key: open a GDS issue that names the concept, the surfaces that need it, and a candidate Tabler icon. Registry keys are drawn from `@tabler/icons-react`.
-- If a product must ship a vendor icon before the key exists, record it as a `package-coverage-gap` approved exception. A direct `@tabler/icons-react` import trips `strict.import.tabler-icons` in strict mode; the exception's required fields are listed in [`BADGE_SYSTEM.md`, "Composing icons `GdsIcons` doesn't have"](BADGE_SYSTEM.md#composing-icons-gdsicons-doesnt-have).
+- A product that needs an icon the registry lacks opens a GDS issue. Do not import it from an icon library: `gds-compliance check` reports every such import ([Full Alignment Rule](../GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ## Glyphs GDS owns
 
@@ -180,7 +180,7 @@ The `tabler-icons` codemod rewrites safe one-to-one imports to `GdsIcons.*` and 
 
 ## Compliance Scanner Behavior
 
-When `compliance.strictMode` is `true`, `gds-compliance` flags direct `@tabler/icons-react` imports as `strict.import.tabler-icons`. Approved replacement paths are:
+`gds-compliance check` reports direct `@tabler/icons-react` imports as `strict.import.tabler-icons`, and other icon libraries as `strict.import.icon-library`. Replacement paths are:
 
 - `GdsIcon`
 - `GdsIcons`

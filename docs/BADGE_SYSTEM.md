@@ -192,10 +192,9 @@ import { GdsMapPinBadge } from '@sovereignsquad/gds-core';
 
 - `accent` — one of the curated 10 (never a free color; this is what makes
   categories distinguishable on a map at a glance).
-- `icon` — a canonical `GdsIcons` key, **or** any externally-sourced icon
-  element. Categories like sports/hobbies/interests routinely have no
-  `GdsIcons` equivalent, so external sourcing (`package-coverage-gap`
-  exception) is expected here, not a compliance gap to work around.
+- `icon` — a canonical `GdsIcons` key, or an element that draws artwork the
+  product holds as data (an uploaded club mark). Sports come from
+  `GDS_SPORT_IDENTITIES`. A category glyph GDS lacks is a GDS issue.
 - `label` — required, and must be a real accessible name you write, **never**
   derived from the icon's own import or display name. (A real example: Tabler's
   `IconBallFootball` component displays as `"BallFootball"` — using that as
@@ -326,19 +325,14 @@ and that's deliberate, not an oversight — `GdsIcon` withholds the
 position layers against each other and against the base mark, so the stack
 takes whatever icon element a consumer hands it, `GdsIcons` member or not.
 
-This is the same vocabulary gap `GdsMapPinBadge` already documents above
-(sports/hobbies/interest categories `GdsIcons` has no entry for) — compose
-them as `GdsBadgeStackLayer` children directly, the same way an
-externally-sourced icon element is already sanctioned for `GdsMapPinBadge`'s
-own `icon` prop:
+Use the glyph GDS exports for each layer:
 
 ```tsx
-import { GdsBadgeStack, GdsBadgeStackLayer } from '@sovereignsquad/gds-core';
-import { IconBallFootball } from '@tabler/icons-react';
+import { GdsBadgeStack, GdsBadgeStackLayer, GdsIcons } from '@sovereignsquad/gds-core';
 
-<GdsBadgeStack label="Football club member">
+<GdsBadgeStack label="Club champion">
   <GdsBadgeStackLayer>
-    <IconBallFootball />
+    <GdsIcons.Trophy />
   </GdsBadgeStackLayer>
 </GdsBadgeStack>
 ```
@@ -348,18 +342,8 @@ a layer's icon came from: give the stack a `label` and the *whole* stack
 becomes `role="img"` with that label — individual layers are never labeled
 on their own — or omit `label` and the whole stack is `aria-hidden`.
 
-A direct `@tabler/icons-react` import like the one above still trips
-`gds-compliance`'s `strict.import.tabler-icons` rule outside
-`packages/gds-core/`, `packages/gds-admin/`, and `packages/gds-theme/` —
-exactly as it should. That isn't a compliance gap to route around; it's
-what the rule's own `package-coverage-gap` exception category exists for.
-Declare it in `gds-adoption.json`'s `approvedExceptions`: the entry needs
-the base fields every approved exception carries (`surface`, `reason`,
-`owner`, `reviewDate`) plus the fields a `package-coverage-gap` exception
-itself requires (`category: 'package-coverage-gap'`, `scope`,
-`allowedImplementation`, `mustStillUse`, `mustNotDo`, `exitCondition`,
-`status`) — see `packages/gds-compliance/index.js`'s
-`EXCEPTION_REQUIRED_FIELDS` for the enforced schema.
+A direct icon-library import is not allowed in a client. When `GdsIcons` lacks a glyph, open a
+GDS issue ([Full Alignment Rule](../GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)).
 
 ## Hand-built shape+icon compositions must match `GdsBadge`'s own contract
 

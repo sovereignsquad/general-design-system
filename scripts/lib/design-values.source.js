@@ -6,6 +6,9 @@ const FAMILIES_BY_PROPERTY = [
   ['weight', /^font-weight$/],
   ['zIndex', /^z-index$/],
   ['tracking', /^letter-spacing$/],
+  ['stroke', /^(?:border(?:-(?:top|right|bottom|left|block|inline))?(?:-(?:start|end))?|outline|column-rule)(?:-width)?$|^outline-offset$/],
+  ['shadow', /^(?:box|text)-shadow$/],
+  ['motion', /^(?:transition|animation)(?:-duration|-delay)?$/],
   ['size', /^(?:(?:min|max)-)?(?:width|height|inline-size|block-size)$|^(?:flex|flex-basis|grid-template-columns|grid-template-rows|grid-auto-columns|grid-auto-rows)$/],
 ];
 
@@ -13,6 +16,8 @@ const FAMILIES_BY_PROPERTY = [
 const UNITLESS_PROPERTIES = new Set(['flex', 'grid-template-columns', 'grid-template-rows', 'grid-auto-columns', 'grid-auto-rows']);
 
 const RAW_LENGTH = /(?<![\w.#-])[-+]?(\d+(?:\.\d+)?|\.\d+)(px|rem|pt|pc|cm|mm|q|in|(?:[dsl])?v(?:h|w|i|b|min|max))(?![\w-])/gi;
+const RAW_TRACKING = /(?<![\w.#-])[-+]?(\d+(?:\.\d+)?|\.\d+)(px|r?em|ch)(?![\w-])/gi;
+const RAW_TIME = /(?<![\w.#-])-?(\d+(?:\.\d+)?|\.\d+)m?s(?![\w-])/gi;
 const BARE_NUMBER = /^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 
 /** The design family of a kebab-case CSS property, or null when its values are not checked. */
@@ -42,15 +47,16 @@ export function stripReferences(value) {
 }
 
 /**
- * The hand-written values in one declaration: lengths other than 0, and for `font-weight`,
- * `line-height` and `z-index` a plain number (`line-height: 1` and every 0 are allowed).
+ * The hand-written values in one declaration: lengths other than 0, durations of a transition or
+ * animation, and for `font-weight`, `line-height` and `z-index` a plain number (`line-height: 1`
+ * and every 0 are allowed).
  * A custom property is checked for lengths only.
  */
 export function findRawValues(property, value) {
   const family = property.startsWith('--') ? 'custom' : propertyFamily(property);
   if (!family) return [];
   const text = stripReferences(value).replace(/!\s*important/gi, ' ').trim();
-  const found = [...text.matchAll(RAW_LENGTH)].filter((match) => Number(match[1]) !== 0).map((match) => match[0].toLowerCase());
+  const found = [...text.matchAll({ motion: RAW_TIME, tracking: RAW_TRACKING }[family] ?? RAW_LENGTH)].filter((match) => Number(match[1]) !== 0).map((match) => match[0].toLowerCase());
   if (BARE_NUMBER.test(text) && Number(text) !== 0) {
     if (family === 'weight' || family === 'zIndex' || (family === 'lineHeight' && Number(text) !== 1)) found.push(text);
   }
@@ -58,7 +64,7 @@ export function findRawValues(property, value) {
 }
 
 const FAMILY_LABELS = {
-  spacing: 'spacing', radius: 'radius', fontSize: 'font size', lineHeight: 'line height', weight: 'weight', size: 'size',
+  spacing: 'spacing', radius: 'radius', fontSize: 'font size', lineHeight: 'line height', weight: 'weight', stroke: 'stroke', size: 'size',
 };
 
 function inPixels(raw) {
@@ -89,10 +95,12 @@ export function findToken(family, raw, property = 'width') {
 
 /** One sentence naming the token to use for `raw` in `property`. */
 export function suggestToken(property, raw) {
-  if (property.startsWith('--')) return 'Reference a --gds-* token, or move the definition to the theme file.';
+  if (property.startsWith('--')) return 'Reference a --gds-* token, or set the value in the theme through the GDS theme API.';
   const family = propertyFamily(property);
   if (family === 'zIndex') return 'Use a gdsZIndexToken tier, such as var(--mantine-z-index-popover).';
-  if (family === 'tracking') return 'Set letter spacing in the theme file.';
+  if (family === 'tracking') return 'Set letter spacing in the theme through the GDS theme API.';
+  if (family === 'shadow') return 'Use a --gds-elevation-* token.';
+  if (family === 'motion') return 'Use a --gds-motion-duration-* token.';
   if (/v(?:h|w|i|b|min|max)$/.test(raw)) return 'Use var(--gds-viewport-height) or a --gds-layout-* token.';
   const token = findToken(family, raw, property);
   const sign = raw.startsWith('-') ? '-' : '';
@@ -102,5 +110,5 @@ export function suggestToken(property, raw) {
     const unit = family === 'weight' || family === 'lineHeight' ? '' : 'px';
     return `No ${FAMILY_LABELS[family]} token equals it; the nearest is ${reference} (${sign}${token.value}${unit}).`;
   }
-  return `No GDS ${FAMILY_LABELS[family] ?? 'size'} token equals it; define it in the theme file and reference the variable.`;
+  return `No GDS ${FAMILY_LABELS[family] ?? 'size'} token equals it; use a GDS part that owns this size, or open a GDS issue.`;
 }

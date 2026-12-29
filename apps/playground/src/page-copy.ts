@@ -31,7 +31,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Explore themes', description: 'Test the shipped presets and the governed brand-theme generator in the live theme lab.', href: '/general-design-system/themes', badge: 'Theme explorer' },
         { id: 'install', title: 'Install GDS', description: 'Copy the npm commands, provider setup, and verification contract used by real adopters.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Open live proofs', description: 'Inspect runtime surfaces for shells, cards, auth, actions, food, playback, and analytics.', href: '/general-design-system/live-proofs', badge: 'Live proofs' },
-        { id: 'governance', title: 'Read governance', description: 'Understand strict mode, approved exceptions, and the rule that reusable needs belong in GDS rather than local app code.', href: '/general-design-system/governance', badge: 'Rulebook' },
+        { id: 'governance', title: 'Read governance', description: 'Understand the full alignment rule: a product keeps no value, override or copied part of its own, and a missing part is added to GDS.', href: '/general-design-system/governance', badge: 'Rulebook' },
     ],
   },
   de: {
@@ -64,7 +64,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Themes erkunden', description: 'Teste ausgelieferte Presets und den gesteuerten Brand-Theme-Generator im Live-Lab.', href: '/general-design-system/themes', badge: 'Theme-Explorer' },
         { id: 'install', title: 'GDS installieren', description: 'Übernimm npm-Befehle, Provider-Setup und Verifikationsvertrag aus realen Adopter-Pfaden.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Live-Proofs öffnen', description: 'Prüfe Runtime-Flächen für Shells, Karten, Auth, Aktionen, Food, Playback und Analytics.', href: '/general-design-system/live-proofs', badge: 'Live-Beweise' },
-        { id: 'governance', title: 'Governance lesen', description: 'Verstehe Strict Mode, freigegebene Ausnahmen und die Regel, dass Wiederverwendbares in GDS gehört.', href: '/general-design-system/governance', badge: 'Regelwerk' },
+        { id: 'governance', title: 'Governance lesen', description: 'Verstehe die Regel der vollständigen Ausrichtung: Ein Produkt behält keine eigenen Werte, Überschreibungen oder kopierten Teile, und ein fehlendes Teil kommt in GDS dazu.', href: '/general-design-system/governance', badge: 'Regelwerk' },
       ],
     },
   es: {
@@ -97,7 +97,7 @@ export const overviewCopy = {
       { id: 'themes', title: 'Explorar temas', description: 'Prueba los presets publicados y el generador de brand-theme gobernado en el laboratorio de temas.', href: '/general-design-system/themes', badge: 'Explorador de temas' },
       { id: 'install', title: 'Instalar GDS', description: 'Copia los comandos npm, la configuración del provider y el contrato de verificación usado por adoptantes reales.', href: '/general-design-system/install', badge: 'npm' },
       { id: 'demos', title: 'Abrir pruebas en vivo', description: 'Inspecciona superficies de runtime para shells, tarjetas, auth, acciones, food, playback y analytics.', href: '/general-design-system/live-proofs', badge: 'Pruebas en vivo' },
-      { id: 'governance', title: 'Leer gobernanza', description: 'Comprende el modo estricto, excepciones aprobadas y la regla de que las necesidades reutilizables pertenezcan a GDS en lugar de al código local.', href: '/general-design-system/governance', badge: 'Libro de reglas' },
+      { id: 'governance', title: 'Leer gobernanza', description: 'Comprende la regla de alineación completa: un producto no conserva valores, sobrescrituras ni partes copiadas propias, y la parte que falta se añade a GDS.', href: '/general-design-system/governance', badge: 'Libro de reglas' },
     ],
   },
   fr: {
@@ -130,7 +130,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Explorer les thèmes', description: 'Testez les presets livrés et le générateur de thème de marque gouverné dans le labo live.', href: '/general-design-system/themes', badge: 'Explorateur de thèmes' },
         { id: 'install', title: 'Installer GDS', description: 'Copiez les commandes npm, le setup provider et le contrat de vérification utilisés par les adopteurs réels.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Ouvrir les épreuves en direct', description: 'Inspectez les surfaces runtime pour shells, cartes, auth, actions, food, playback et analytics.', href: '/general-design-system/live-proofs', badge: 'Preuves en direct' },
-        { id: 'governance', title: 'Lire la gouvernance', description: 'Comprenez le mode strict, les exceptions approuvées et la règle qui impose les besoins réutilisables dans GDS.', href: '/general-design-system/governance', badge: 'Règles' },
+        { id: 'governance', title: 'Lire la gouvernance', description: 'Comprenez la règle d’alignement complet : un produit ne garde aucune valeur, surcharge ou copie de composant, et une partie manquante est ajoutée à GDS.', href: '/general-design-system/governance', badge: 'Règles' },
       ],
     },
     it: {
@@ -163,7 +163,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Esplora i temi', description: 'Testa preset rilasciati e generatore brand-theme governato nel laboratorio live.', href: '/general-design-system/themes', badge: 'Theme explorer' },
         { id: 'install', title: 'Installa GDS', description: 'Copia comandi npm, setup provider e contratto di verifica usati da adopter reali.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Apri prove dal vivo', description: 'Ispeziona superfici runtime per shell, card, auth, azioni, food, playback e analytics.', href: '/general-design-system/live-proofs', badge: 'Prove dal vivo' },
-        { id: 'governance', title: 'Leggi governance', description: 'Comprendi strict mode, eccezioni approvate e la regola che i bisogni riutilizzabili appartengono a GDS.', href: '/general-design-system/governance', badge: 'Regole' },
+        { id: 'governance', title: 'Leggi governance', description: 'Scopri la regola di allineamento completo: un prodotto non conserva valori, override o parti copiate propri, e una parte mancante viene aggiunta a GDS.', href: '/general-design-system/governance', badge: 'Regole' },
       ],
     },
     ru: {
@@ -196,7 +196,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Открыть темы', description: 'Тестируйте поставленные presets и управляемый brand-theme generator в live theme lab.', href: '/general-design-system/themes', badge: 'Theme explorer' },
         { id: 'install', title: 'Установить GDS', description: 'Скопируйте npm-команды, provider setup и verification contract из реальных adoption paths.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Открыть живые доказательства', description: 'Проверяйте runtime-поверхности для shell, карточек, auth, действий, food, playback и analytics.', href: '/general-design-system/live-proofs', badge: 'Живые доказательства' },
-        { id: 'governance', title: 'Читать governance', description: 'Изучите strict mode, утвержденные исключения и правило: переиспользуемые потребности принадлежат GDS.', href: '/general-design-system/governance', badge: 'Правила' },
+        { id: 'governance', title: 'Читать governance', description: 'Изучите правило полного соответствия: продукт не хранит собственных значений, переопределений и скопированных частей, а недостающая часть добавляется в GDS.', href: '/general-design-system/governance', badge: 'Правила' },
       ],
     },
     he: {
@@ -229,7 +229,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'חקר ערכות עיצוב', description: 'בדקו presets שפורסמו ואת מחולל ה-brand-theme המנוהל במעבדה החיה.', href: '/general-design-system/themes', badge: 'Theme explorer' },
         { id: 'install', title: 'התקנת GDS', description: 'העתיקו פקודות npm, provider setup וחוזה אימות שמשמשים מאמצים אמיתיים.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'פתיחת דמואים חיים', description: 'בדקו משטחי runtime עבור shells, כרטיסים, auth, פעולות, food, playback ו-analytics.', href: '/general-design-system/live-proofs', badge: 'דמואים חיים' },
-        { id: 'governance', title: 'קריאת governance', description: 'הבינו strict mode, חריגות מאושרות והכלל שצרכים לשימוש חוזר שייכים ל-GDS.', href: '/general-design-system/governance', badge: 'כללים' },
+        { id: 'governance', title: 'קריאת governance', description: 'הכירו את כלל ההתאמה המלאה: מוצר אינו שומר ערך, דריסה או חלק מועתק משלו, וחלק חסר מתווסף ל-GDS.', href: '/general-design-system/governance', badge: 'כללים' },
       ],
     },
     ar: {
@@ -262,7 +262,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'استكشاف الثيمات', description: 'اختبر presets المنشورة ومولد brand-theme المحكوم داخل المختبر الحي.', href: '/general-design-system/themes', badge: 'مستكشف الثيمات' },
         { id: 'install', title: 'تثبيت GDS', description: 'انسخ أوامر npm وإعداد provider وعقد التحقق المستخدم في مسارات اعتماد حقيقية.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'فتح العروض الحية', description: 'افحص أسطح runtime للـ shells والبطاقات وauth والإجراءات وfood وplayback وanalytics.', href: '/general-design-system/live-proofs', badge: 'عروض حية' },
-        { id: 'governance', title: 'قراءة الحوكمة', description: 'افهم strict mode والاستثناءات المعتمدة والقاعدة التي تجعل الاحتياجات القابلة لإعادة الاستخدام جزءا من GDS.', href: '/general-design-system/governance', badge: 'القواعد' },
+        { id: 'governance', title: 'قراءة الحوكمة', description: 'افهم قاعدة التوافق الكامل: لا يحتفظ المنتج بأي قيمة أو تجاوز أو جزء منسوخ خاص به، ويُضاف الجزء الناقص إلى GDS.', href: '/general-design-system/governance', badge: 'القواعد' },
       ],
     },
     hu: {
@@ -295,7 +295,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'Témák felfedezése', description: 'Teszteld a kiadott preseteket és a governed brand-theme generátort az élő theme laborban.', href: '/general-design-system/themes', badge: 'Theme explorer' },
         { id: 'install', title: 'GDS telepítése', description: 'Másold a valódi adoptáló útvonalak npm parancsait, provider setupját és verification contractját.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'Élő demók megnyitása', description: 'Ellenőrizd a shell, card, auth, action, food, playback és analytics runtime felületeket.', href: '/general-design-system/live-proofs', badge: 'Élő demók' },
-        { id: 'governance', title: 'Governance olvasása', description: 'Értsd meg a strict mode-ot, approved exceptionöket és a szabályt, hogy az újrahasználható igények a GDS-be tartoznak.', href: '/general-design-system/governance', badge: 'Szabályzat' },
+        { id: 'governance', title: 'Governance olvasása', description: 'Ismerd meg a teljes igazodás szabályát: egy termék nem tart meg saját értéket, felülírást vagy másolt elemet, a hiányzó elem pedig a GDS-be kerül.', href: '/general-design-system/governance', badge: 'Szabályzat' },
       ],
     },
     zh: {
@@ -328,7 +328,7 @@ export const overviewCopy = {
         { id: 'themes', title: '探索主题', description: '在实时主题实验室中测试附带的预设和受管理的品牌主题生成器。', href: '/general-design-system/themes', badge: '主题浏览器' },
         { id: 'install', title: '安装GDS', description: '复制真实采用者使用的 npm 命令、提供程序设置和验证合约。', href: '/general-design-system/install', badge: '新项目管理' },
         { id: 'demos', title: '打开现场样张', description: '检查运行时表面的 shell、卡片、身份验证、操作、食物、播放和分析。', href: '/general-design-system/live-proofs', badge: '现场样张' },
-        { id: 'governance', title: '阅读治理', description: '了解严格模式、批准的例外情况以及可重用需求属于 GDS 而不是本地应用代码的规则。', href: '/general-design-system/governance', badge: '规则手册' },
+        { id: 'governance', title: '阅读治理', description: '了解完全对齐规则：产品不保留自己的数值、覆盖样式或复制的部件，缺少的部件会加入 GDS。', href: '/general-design-system/governance', badge: '规则手册' },
     ],
   },
     ko: {
@@ -361,7 +361,7 @@ export const overviewCopy = {
         { id: 'themes', title: '테마 탐색', description: '라이브 테마 랩에서 제공된 사전 설정과 관리되는 브랜드 테마 생성기를 테스트해 보세요.', href: '/general-design-system/themes', badge: '테마 탐색기' },
         { id: 'install', title: 'GDS 설치', description: '실제 채택자가 사용하는 npm 명령, 공급자 설정 및 확인 계약을 복사합니다.', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: '실시간 교정본 열기', description: '셸, 카드, 인증, 작업, 음식, 재생 및 분석에 대한 런타임 표면을 검사합니다.', href: '/general-design-system/live-proofs', badge: '실시간 교정' },
-        { id: 'governance', title: '거버넌스 읽기', description: '엄격 모드, 승인된 예외, 재사용 가능한 요구 사항이 로컬 앱 코드가 아닌 GDS에 속한다는 규칙을 이해하세요.', href: '/general-design-system/governance', badge: '규칙서' },
+        { id: 'governance', title: '거버넌스 읽기', description: '완전 정렬 규칙을 알아보세요. 제품은 자체 값, 재정의, 복사한 부품을 두지 않으며, 없는 부품은 GDS에 추가됩니다.', href: '/general-design-system/governance', badge: '규칙서' },
     ],
   },
     ja: {
@@ -394,7 +394,7 @@ export const overviewCopy = {
         { id: 'themes', title: 'テーマを探る', description: '付属のプリセットと管理されたブランド テーマ ジェネレーターをライブ テーマ ラボでテストします。', href: '/general-design-system/themes', badge: 'テーマエクスプローラー' },
         { id: 'install', title: 'GDSのインストール', description: '実際のアダプターが使用する npm コマンド、プロバイダーのセットアップ、および検証コントラクトをコピーします。', href: '/general-design-system/install', badge: 'npm' },
         { id: 'demos', title: 'ライブプルーフを開く', description: 'ランタイム サーフェスのシェル、カード、認証、アクション、フード、再生、分析を検査します。', href: '/general-design-system/live-proofs', badge: 'ライブプルーフ' },
-        { id: 'governance', title: 'ガバナンスを読む', description: '厳密モード、承認された例外、および再利用可能なニーズがローカル アプリ コードではなく GDS に属するというルールを理解します。', href: '/general-design-system/governance', badge: 'ルールブック' },
+        { id: 'governance', title: 'ガバナンスを読む', description: '完全準拠ルールを確認します。製品は独自の値、上書き、コピーした部品を持たず、足りない部品は GDS に追加します。', href: '/general-design-system/governance', badge: 'ルールブック' },
     ],
   },
   } as const;
@@ -1039,9 +1039,9 @@ export const rulebookCopy = {
     en: {
       title: 'Governance',
       eyebrow: 'How to follow the rules properly',
-      lead: 'GDS adoption is deliberately strict: if a need is reusable, it should become a package-owned contract. If it is not reusable, it should stay narrow and reviewable or be deleted.',
+      lead: 'GDS adoption is deliberately strict: a product keeps no value, override or copied part of its own. A need GDS cannot meet is brought to GDS as an issue.',
       requireTitle: 'What we require',
-      requireDescription: 'The shared rules exist to prevent local design systems from growing inside product codebases. Dependency governance is explicit: every React, Mantine and Tabler boundary is declared, and each exception carries an owner and an expiry date.',
+      requireDescription: 'The shared rules exist to prevent local design systems from growing inside product codebases. React, Mantine and Tabler stay behind GDS parts, and no client has an exception.',
       implementedTitle: 'What gets implemented in GDS',
       implementedDescription: 'Reusable surfaces belong in packages, not in the app layer.',
       changedTitle: `What changed in ${targetGdsVersion}`,
@@ -1054,9 +1054,9 @@ export const rulebookCopy = {
     de: {
       title: 'Governance',
       eyebrow: 'So werden die Regeln korrekt angewendet',
-      lead: 'Die GDS-Einführung ist bewusst streng: Wenn ein Bedarf wiederverwendbar ist, gehört er als paket-eigener Contract in GDS. Wenn er nicht wiederverwendbar ist, bleibt er eng begrenzt, überprüfbar oder wird entfernt.',
+      lead: 'Die GDS-Einführung ist bewusst streng: Ein Produkt behält keine eigenen Werte, Überschreibungen oder kopierten Teile. Was GDS nicht leisten kann, wird als Issue an GDS gemeldet.',
       requireTitle: 'Was wir verlangen',
-      requireDescription: 'Die gemeinsamen Regeln sollen verhindern, dass lokale Designsysteme innerhalb der Produktcodebasen wachsen. Die Abhängigkeitsverwaltung ist explizit: Jede React-, Mantine- und Tabler-Grenze wird deklariert und jede Ausnahme trägt einen Besitzer und ein Ablaufdatum.',
+      requireDescription: 'Die gemeinsamen Regeln verhindern, dass lokale Designsysteme in den Codebasen der Produkte entstehen. React, Mantine und Tabler bleiben hinter GDS-Teilen, und kein Client hat eine Ausnahme.',
       implementedTitle: 'Was in GDS implementiert wird',
       implementedDescription: 'Wiederverwendbare Flächen gehören in Pakete, nicht in die App-Schicht.',
       changedTitle: `Was sich in ${targetGdsVersion} geändert hat`,
@@ -1069,9 +1069,9 @@ export const rulebookCopy = {
     fr: {
       title: 'Gouvernance',
       eyebrow: 'Comment appliquer correctement les règles',
-      lead: 'L’adoption de GDS est volontairement stricte : si un besoin est réutilisable, il doit devenir un contrat possédé par les packages. Sinon, il doit rester limité, vérifiable, ou être supprimé.',
+      lead: 'L’adoption de GDS est volontairement stricte : un produit ne garde aucune valeur, surcharge ou copie de composant. Un besoin que GDS ne couvre pas est signalé à GDS par une issue.',
       requireTitle: 'Ce que nous exigeons',
-      requireDescription: 'Les règles partagées existent pour empêcher les systèmes de conception locaux de se développer au sein des bases de code des produits. La gouvernance des dépendances est explicite : chaque limite de React, Mantine et Tabler est déclarée, et chaque exception porte un propriétaire et une date d\'expiration.',
+      requireDescription: 'Les règles partagées empêchent la création de systèmes de conception locaux dans le code des produits. React, Mantine et Tabler restent derrière les composants GDS, et aucun client n’a d’exception.',
       implementedTitle: 'Ce qui est implémenté dans GDS',
       implementedDescription: 'Les surfaces réutilisables appartiennent aux packages, pas à la couche applicative.',
       changedTitle: `Ce qui a changé en ${targetGdsVersion}`,
@@ -1084,9 +1084,9 @@ export const rulebookCopy = {
     it: {
       title: 'Governance',
       eyebrow: 'Come seguire correttamente le regole',
-      lead: 'L’adozione GDS è volutamente rigorosa: se un bisogno è riusabile deve diventare un contratto di package. Se non è riusabile, deve restare stretto, verificabile o essere eliminato.',
+      lead: 'L’adozione di GDS è volutamente rigorosa: un prodotto non conserva valori, override o parti copiate propri. Un’esigenza che GDS non copre viene segnalata a GDS con una issue.',
       requireTitle: 'Cosa richiediamo',
-      requireDescription: 'Le regole condivise esistono per impedire che i sistemi di progettazione locale crescano all\'interno delle basi di codice dei prodotti. La governance delle dipendenze è esplicita: ogni confine di React, Mantine e Tabler è dichiarato e ogni eccezione porta un proprietario e una data di scadenza.',
+      requireDescription: 'Le regole condivise impediscono che nascano sistemi di design locali nel codice dei prodotti. React, Mantine e Tabler restano dietro le parti GDS e nessun client ha eccezioni.',
       implementedTitle: 'Cosa viene implementato in GDS',
       implementedDescription: 'Le superfici riusabili appartengono ai package, non al layer applicativo.',
       changedTitle: `Cosa è cambiato nella ${targetGdsVersion}`,
@@ -1099,9 +1099,9 @@ export const rulebookCopy = {
     es: {
       title: 'Gobernanza',
       eyebrow: 'Cómo seguir las reglas correctamente',
-      lead: 'La adopción de GDS es deliberadamente estricta: si una necesidad es reutilizable, debe convertirse en un contrato de paquete propio de GDS. Si no es reutilizable, debe mantenerse acotada, revisable o eliminarse.',
+      lead: 'La adopción de GDS es deliberadamente estricta: un producto no conserva valores, sobrescrituras ni partes copiadas propias. Una necesidad que GDS no cubre se lleva a GDS como issue.',
       requireTitle: 'Lo que requerimos',
-      requireDescription: 'Las reglas compartidas existen para evitar que los sistemas de diseño locales crezcan dentro de las bases de código de los productos. El gobierno de la dependencia es explícito: cada límite de React, Mantine y Tabler se declara, y cada excepción tiene un propietario y una fecha de vencimiento.',
+      requireDescription: 'Las reglas compartidas evitan que crezcan sistemas de diseño locales en el código de los productos. React, Mantine y Tabler quedan detrás de las partes de GDS y ningún cliente tiene excepciones.',
       implementedTitle: 'Qué se implementa en GDS',
       implementedDescription: 'Las superficies reutilizables pertenecen a paquetes, no a la capa de aplicación.',
       changedTitle: `Qué cambió en ${targetGdsVersion}`,
@@ -1114,9 +1114,9 @@ export const rulebookCopy = {
     ru: {
       title: 'Управление',
       eyebrow: 'Как правильно следовать правилам',
-      lead: 'Внедрение GDS намеренно строгое: если потребность переиспользуемая, она должна стать package-owned контрактом. Если нет, она должна оставаться узкой, проверяемой или быть удалена.',
+      lead: 'Внедрение GDS намеренно строгое: продукт не хранит собственных значений, переопределений и скопированных частей. Потребность, которую GDS не покрывает, передаётся в GDS как issue.',
       requireTitle: 'Что мы требуем',
-      requireDescription: 'Общие правила существуют для предотвращения роста локальных систем проектирования внутри кодовых баз продуктов. Управление зависимостями является явным: каждая граница React, Mantine и Tabler объявлена, и каждое исключение имеет владельца и дату истечения срока действия.',
+      requireDescription: 'Общие правила не дают локальным дизайн-системам расти в коде продуктов. React, Mantine и Tabler остаются за компонентами GDS, и ни у одного клиента нет исключений.',
       implementedTitle: 'Что реализуется в GDS',
       implementedDescription: 'Переиспользуемые поверхности принадлежат пакетам, а не слою приложения.',
       changedTitle: `Что изменилось в ${targetGdsVersion}`,
@@ -1129,9 +1129,9 @@ export const rulebookCopy = {
     he: {
       title: 'ממשל',
       eyebrow: 'איך לפעול לפי הכללים בצורה נכונה',
-      lead: 'האימוץ של GDS מחמיר בכוונה: צורך שניתן לשימוש חוזר חייב להפוך לחוזה בבעלות החבילות. אם אינו כזה, עליו להישאר מצומצם, ניתן לבקרה או להימחק.',
+      lead: 'האימוץ של GDS קפדני במכוון: מוצר אינו שומר ערך, דריסה או חלק מועתק משלו. צורך ש-GDS אינו יכול לענות עליו מובא ל-GDS כ-issue.',
       requireTitle: 'מה אנחנו דורשים',
-      requireDescription: 'הכללים המשותפים קיימים כדי למנוע ממערכות עיצוב מקומיות לצמוח בתוך בסיסי קוד של מוצרים. ממשל התלות הוא מפורש: כל גבול React, Mantine ו-Tabler מוצהר, וכל חריג נושא בעלים ותאריך תפוגה.',
+      requireDescription: 'הכללים המשותפים מונעים ממערכות עיצוב מקומיות לצמוח בקוד של המוצרים. React, Mantine ו-Tabler נשארים מאחורי רכיבי GDS, ולאף לקוח אין חריגה.',
       implementedTitle: 'מה ממומש בתוך GDS',
       implementedDescription: 'משטחים לשימוש חוזר שייכים לחבילות ולא לשכבת האפליקציה.',
       changedTitle: `מה השתנה ב-${targetGdsVersion}`,
@@ -1144,9 +1144,9 @@ export const rulebookCopy = {
     ar: {
       title: 'الحوكمة',
       eyebrow: 'كيفية اتباع القواعد بشكل صحيح',
-      lead: 'اعتماد GDS صارم عمدًا: إذا كانت الحاجة قابلة لإعادة الاستخدام فيجب أن تصبح عقدًا مملوكًا للحزم. وإن لم تكن كذلك، يجب أن تبقى ضيقة وقابلة للمراجعة أو تُحذف.',
+      lead: 'اعتماد GDS صارم عن قصد: لا يحتفظ المنتج بأي قيمة أو تجاوز أو جزء منسوخ خاص به. وأي حاجة لا يستطيع GDS تلبيتها تُرفع إليه كمشكلة (issue).',
       requireTitle: 'ما الذي نطلبه',
-      requireDescription: 'توجد القواعد المشتركة لمنع أنظمة التصميم المحلية من النمو داخل قواعد تعليمات المنتج. حوكمة التبعية واضحة: يتم الإعلان عن كل حدود React وMantine وTabler، وكل استثناء يحمل مالكًا وتاريخ انتهاء الصلاحية.',
+      requireDescription: 'تمنع القواعد المشتركة نمو أنظمة تصميم محلية داخل شيفرة المنتجات. تبقى React وMantine وTabler خلف مكونات GDS، ولا يملك أي عميل استثناءً.',
       implementedTitle: 'ما الذي يتم تنفيذه في GDS',
       implementedDescription: 'الأسطح القابلة لإعادة الاستخدام تنتمي إلى الحزم وليس إلى طبقة التطبيق.',
       changedTitle: `ما الذي تغير في ${targetGdsVersion}`,
@@ -1159,9 +1159,9 @@ export const rulebookCopy = {
     hu: {
       title: 'Irányítás',
       eyebrow: 'Hogyan kövesd helyesen a szabályokat',
-      lead: 'A GDS bevezetése szándékosan szigorú: ami újrahasznosítható, annak package-owned szerződéssé kell válnia. Ami nem az, maradjon szűk, ellenőrizhető vagy kerüljön törlésre.',
+      lead: 'A GDS bevezetése szándékosan szigorú: egy termék nem tart meg saját értéket, felülírást vagy másolt elemet. Amit a GDS nem tud teljesíteni, azt issue-ként a GDS-hez kell bejelenteni.',
       requireTitle: 'Mit követelünk meg',
-      requireDescription: 'A megosztott szabályok azért léteznek, hogy megakadályozzák a helyi tervezési rendszerek növekedését a termékkódbázisokon belül. A függőségi irányítás egyértelmű: minden React, Mantine és Tabler határ deklarálva van, és minden kivételnek van tulajdonosa és lejárati dátuma.',
+      requireDescription: 'A közös szabályok megakadályozzák, hogy helyi designrendszerek nőjenek a termékek kódjában. A React, a Mantine és a Tabler a GDS elemei mögött marad, és egyetlen kliensnek sincs kivétele.',
       implementedTitle: 'Mi kerül a GDS-be',
       implementedDescription: 'Az újrahasznosítható felületek a csomagokhoz tartoznak, nem az alkalmazási réteghez.',
       changedTitle: `Mi változott a ${targetGdsVersion}-ben`,
@@ -1174,9 +1174,9 @@ export const rulebookCopy = {
     zh: {
       title: '治理',
       eyebrow: '如何正确遵守规则',
-      lead: 'GDS 的采用是故意严格的：如果需求是可重用的，它应该成为包拥有的合同。如果它不可重用，则应保持狭窄且可审查或删除。',
+      lead: 'GDS 的采用要求有意从严：产品不保留自己的数值、覆盖样式或复制的部件。GDS 无法满足的需求以 issue 的形式提交给 GDS。',
       requireTitle: '我们需要什么',
-      requireDescription: '共享规则的存在是为了防止本地设计系统在产品代码库内部增长。依赖治理是明确的：每个 React、Mantine 和 Tabler 边界都被声明，每个异常都带有一个所有者和一个到期日期。',
+      requireDescription: '共享规则防止本地设计系统在产品代码库中滋长。React、Mantine 和 Tabler 都位于 GDS 部件之后，任何客户端都没有例外。',
       implementedTitle: 'GDS 中实施了什么',
       implementedDescription: '可重用表面属于包，而不是应用程序层。',
       changedTitle: `${targetGdsVersion} 中发生了什么变化`,
@@ -1189,9 +1189,9 @@ export const rulebookCopy = {
     ko: {
       title: '통치',
       eyebrow: '규칙을 올바르게 따르는 방법',
-      lead: 'GDS 채택은 의도적으로 엄격합니다. 필요가 재사용 가능한 경우 패키지 소유 계약이 되어야 합니다. 재사용할 수 없는 경우 범위를 좁혀 검토 가능한 상태로 유지하거나 삭제해야 합니다.',
+      lead: 'GDS 도입은 의도적으로 엄격합니다. 제품은 자체 값, 재정의, 복사한 부품을 두지 않습니다. GDS가 충족하지 못하는 요구는 GDS에 이슈로 등록합니다.',
       requireTitle: '우리가 요구하는 것',
-      requireDescription: '로컬 디자인 시스템이 제품 코드베이스 내에서 성장하는 것을 방지하기 위해 공유 규칙이 존재합니다. 종속성 거버넌스는 명시적입니다. 모든 React, Mantine 및 Tabler 경계가 선언되고 각 예외에는 소유자와 만료 날짜가 포함됩니다.',
+      requireDescription: '공유 규칙은 제품 코드베이스 안에서 로컬 디자인 시스템이 자라는 것을 막습니다. React, Mantine, Tabler는 GDS 부품 뒤에 있으며 어떤 클라이언트에도 예외가 없습니다.',
       implementedTitle: 'GDS에서 구현되는 사항',
       implementedDescription: '재사용 가능한 표면은 앱 레이어가 아닌 패키지에 속합니다.',
       changedTitle: `${targetGdsVersion}에서 변경된 사항`,
@@ -1204,9 +1204,9 @@ export const rulebookCopy = {
     ja: {
       title: 'ガバナンス',
       eyebrow: 'ルールを正しく守るには',
-      lead: 'GDS の導入は意図的に厳密です。再利用可能なニーズがある場合は、パッケージ所有の契約にする必要があります。再利用できない場合は、範囲を限定してレビュー可能にしておくか、削除する必要があります。',
+      lead: 'GDS の採用は意図的に厳格です。製品は独自の値、上書き、コピーした部品を持ちません。GDS で満たせない要件は issue として GDS に提出します。',
       requireTitle: '私たちが求めるもの',
-      requireDescription: '共有ルールは、ローカル設計システムが製品コードベース内で拡大するのを防ぐために存在します。依存関係のガバナンスは明示的です。React、Mantine、Tabler のすべての境界が宣言され、各例外には所有者と有効期限が付けられます。',
+      requireDescription: '共有ルールは、製品のコードベース内にローカルのデザインシステムが育つのを防ぎます。React、Mantine、Tabler は GDS の部品の背後にあり、例外を持つクライアントはありません。',
       implementedTitle: 'GDS に実装されるもの',
       implementedDescription: '再利用可能なサーフェスは、アプリ層ではなくパッケージに属します。',
       changedTitle: `${targetGdsVersion} での変更点`,
@@ -1423,7 +1423,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: 'Open theme governance', description: 'Read the canonical theme-lane rules and the creator-authored boundary.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Open exception-surface rules', description: 'Read the narrow exception contract for surfaces that cannot yet be covered directly.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Open external-runtime rules', description: 'See how charts, maps, cameras and embeds share a surface with GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     de: {
@@ -1443,7 +1443,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: 'Theme-Governance öffnen', description: 'Lies die kanonischen Theme-Lane-Regeln und die creator-authored Grenze.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Exception-Surface-Regeln öffnen', description: 'Lies den engen Exception-Vertrag für Surfaces, die noch nicht direkt abgedeckt werden können.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Regeln für externe Laufzeiten öffnen', description: 'So teilen sich Diagramme, Karten, Kameras und Einbettungen eine Fläche mit GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     es: {
@@ -1463,7 +1463,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: 'Abrir governance de tema', description: 'Lee las reglas canónicas de theme-lanes y el límite creator-authored.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Abrir reglas de excepción de superficies', description: 'Lee el contrato de excepción estrecha para superficies aún no cubiertas directamente.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Abrir las reglas de motores externos', description: 'Consulta cómo gráficos, mapas, cámaras y contenidos incrustados comparten una superficie con GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     hu: {
@@ -1483,7 +1483,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: 'Theme governance megnyitása', description: 'Olvasd el a kanonikus theme-lane szabályokat és a creator-authored határt.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Exception-surface szabályok megnyitása', description: 'Olvasd el a szűk exception contractot azokhoz a surface-ekhez, amelyek még nem fedhetők le közvetlenül.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Külső futtatókörnyezetek szabályainak megnyitása', description: 'Így osztoznak a diagramok, térképek, kamerák és beágyazások egy felületen a GDS-szel.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     zh: {
@@ -1503,7 +1503,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: '开放主题治理', description: '阅读规范的主题通道规则和创作者创作的边界。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: '打开异常表面规则', description: '对于尚不能直接覆盖的表面，请阅读狭义例外合同。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: '打开外部运行时规则', description: '了解图表、地图、相机和嵌入内容如何与 GDS 共用一个界面。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     ko: {
@@ -1523,7 +1523,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: '개방형 테마 거버넌스', description: '표준 테마 레인 규칙과 제작자가 작성한 경계를 읽어보세요.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: '예외 표면 규칙 열기', description: '아직 직접적으로 적용할 수 없는 표면에 대한 좁은 예외 계약을 읽어보세요.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: '외부 런타임 규칙 열기', description: '차트, 지도, 카메라, 임베드가 GDS와 한 화면을 어떻게 나누는지 확인하세요.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     ja: {
@@ -1543,7 +1543,7 @@ export const themePageLists = {
       ],
       links: [
         { id: 'theme-governance', title: 'オープンテーマのガバナンス', description: '正規のテーマレーンのルールと作成者が作成した境界を読んでください。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'オープンな例外表面ルール', description: 'まだ直接カバーできない表面については、狭い例外契約をお読みください。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: '外部ランタイムのルールを開く', description: 'グラフ、地図、カメラ、埋め込みが GDS と画面を共有する方法を確認します。', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
   };
@@ -1566,7 +1566,7 @@ export const themePageListOverrides = {
       ],
       links: [
         { id: 'theme-governance', title: 'Ouvrir la gouvernance thème', description: 'Lire les règles canoniques des theme lanes et la limite creator-authored.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Ouvrir les règles d’exception', description: 'Lire le contrat d’exception étroit pour les surfaces pas encore couvertes directement.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Ouvrir les règles des moteurs externes', description: 'Voir comment graphiques, cartes, caméras et contenus intégrés partagent une surface avec GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     it: {
@@ -1586,7 +1586,7 @@ export const themePageListOverrides = {
       ],
       links: [
         { id: 'theme-governance', title: 'Apri governance tema', description: 'Leggi le regole canoniche delle theme lane e il confine creator-authored.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Apri regole exception surface', description: 'Leggi il contratto stretto per superfici non ancora coperte direttamente.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Apri le regole per i runtime esterni', description: 'Scopri come grafici, mappe, fotocamere e contenuti incorporati condividono una superficie con GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     ru: {
@@ -1606,7 +1606,7 @@ export const themePageListOverrides = {
       ],
       links: [
         { id: 'theme-governance', title: 'Открыть governance темы', description: 'Прочитайте канонические правила theme-lane и creator-authored границу.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'Открыть правила exception surface', description: 'Прочитайте узкий exception-контракт для поверхностей без прямого покрытия.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'Открыть правила для внешних сред', description: 'Как графики, карты, камеры и встроенное содержимое делят поверхность с GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     he: {
@@ -1626,7 +1626,7 @@ export const themePageListOverrides = {
       ],
       links: [
         { id: 'theme-governance', title: 'פתיחת governance לתמות', description: 'קראו את כללי theme-lane הקנוניים ואת גבול creator-authored.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'פתיחת כללי exception surface', description: 'קראו את חוזה החריגים הצר עבור surfaces שלא מכוסים ישירות עדיין.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'פתיחת הכללים לסביבות ריצה חיצוניות', description: 'ראו כיצד תרשימים, מפות, מצלמות ותוכן מוטמע חולקים משטח עם GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
     ar: {
@@ -1646,7 +1646,7 @@ export const themePageListOverrides = {
       ],
       links: [
         { id: 'theme-governance', title: 'فتح حوكمة الثيم', description: 'اقرأ قواعد theme-lane القياسية وحدود creator-authored.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/THEME_GOVERNANCE.md' },
-        { id: 'exception-rules', title: 'فتح قواعد exception surface', description: 'اقرأ عقد الاستثناء الضيق للأسطح غير المغطاة مباشرة بعد.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
+        { id: 'external-runtimes', title: 'فتح قواعد بيئات التشغيل الخارجية', description: 'تعرّف على كيفية مشاركة المخططات والخرائط والكاميرات والمحتوى المضمّن مساحة واحدة مع GDS.', href: 'https://github.com/sovereignsquad/general-design-system/blob/main/EXCEPTION_SURFACES.md' },
       ],
     },
   };

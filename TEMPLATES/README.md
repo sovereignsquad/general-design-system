@@ -24,7 +24,7 @@ Use them to:
 - initialize a new Mantine-only app structure
 - align an existing project on provider/theme shape
 - standardize thin wrappers and page-level layout patterns
-- declare machine-readable GDS adoption state and compliance exceptions
+- declare machine-readable GDS adoption state
 
 ## Root setup
 

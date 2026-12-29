@@ -9,7 +9,7 @@ This repository ships the public API reference from `apps/playground/src/api-ref
 - `@sovereignsquad/gds-core` owns public surfaces, docs surfaces, feedback, forms, tables, playback, media, layout, icon, and state primitives.
 - `@sovereignsquad/gds-admin` owns operator CRUD, resource manager, admin table, overlay, and admin shell contracts.
 - `@sovereignsquad/gds-a11y` owns optional Playwright/axe accessibility CI helpers for consumer repositories.
-- `@sovereignsquad/gds-compliance` owns manifest validation, strict drift scanning, exception lifecycle reporting, and adoption scoring.
+- `@sovereignsquad/gds-compliance` owns manifest validation, drift scanning, and adoption scoring.
 
 ## Compliance and Adoption API
 
@@ -17,8 +17,7 @@ This repository ships the public API reference from `apps/playground/src/api-ref
 
 - `runComplianceCheck({ manifestPath, currentDate? })`
 - `formatReport(report, format?)`
-- `createExceptionLifecycleReport(manifest, { currentDate? })`
-- `formatExceptionLifecycleReport(report, format?)`
+- `createExceptionLifecycleReport`, `formatExceptionLifecycleReport` and `updateCssBaseline` are deprecated ([DEPRECATIONS_AND_MIGRATIONS.md](DEPRECATIONS_AND_MIGRATIONS.md#compliance-exceptions-baselines-and-switches-removed-from-the-check-800-1289))
 - `createAdoptionReport(report, { currentDate? })`
 - `formatAdoptionReport(report, format?)`
 
@@ -27,8 +26,7 @@ CLI entrypoints:
 - `gds-compliance check`
 - `gds-compliance validate-manifest`
 - `gds-compliance adoption-report`
-- `gds-compliance exceptions`
-- `gds-compliance expire-check`
+- `gds-compliance exceptions`, `expire-check` and `update-baseline` (deprecated)
 
 ## Theme Operations API
 

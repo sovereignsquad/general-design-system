@@ -52,7 +52,7 @@ active -> deprecated -> removal-ready -> removed
 ## Consumer migration expectations
 
 - adopt the replacement contract before the removal target release
-- declare temporary local adapters and exceptions in `gds-adoption.json`
+- keep no local copy, wrapper or exception while you wait: [Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)
 - rerun compliance checks after each migration step
 
 ## Accessibility expectations
@@ -83,8 +83,33 @@ If a deprecation is introduced too early:
 |---|---|
 | `manifest.schema.enum` on `productArchetype`, `migrationStatus`, adapter `status` or `supportedEntryPoints` | Use one of the values the message lists |
 | `manifest.schema.pattern` on `lastReviewedAt`, `reviewDate`, `removeBy` or `gdsVersion` | Write dates as `YYYY-MM-DD` and the version as `MAJOR.MINOR.PATCH` |
-| `manifest.schema.additionalProperties` | Remove the field. `exitCondition` belongs on an `approvedExceptions` entry, not a local adapter. `scopedBannedImports` and `plannedBannedImports` are not supported ([#833](https://github.com/sovereignsquad/general-design-system/issues/833)). `strictViolationFamilies` was never read |
+| `manifest.schema.additionalProperties` | Remove the field. `scopedBannedImports` and `plannedBannedImports` are not supported ([#833](https://github.com/sovereignsquad/general-design-system/issues/833)). `strictViolationFamilies` was never read |
 | `manifest.schema.type`, `required`, `minLength`, `minItems`, `uniqueItems` | Correct the value at the reported `path` |
+
+### Compliance exceptions, baselines and switches removed from the check (8.0.0, #1289)
+
+- `contract`:
+  - `gds-adoption.json` fields `approvedExceptions`, `compliance.approvedTemporaryExceptions`, `compliance.strictMode` and `compliance.rawCssValues`
+  - commands `gds-compliance exceptions`, `expire-check` and `update-baseline`
+  - exports `createExceptionLifecycleReport`, `formatExceptionLifecycleReport` and `updateCssBaseline` of `@sovereignsquad/gds-compliance`
+  - option `allowedImports` and export `resolveAllowedImports` of `@sovereignsquad/gds-eslint-config`
+- `replacement`: `gds-compliance check` with no allowance, and the route in the [Full Alignment Rule](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule)
+- `deprecatedIn`: 8.0.0. The names stay so that manifests and CI scripts still parse; none of them changes a result from 8.0.0 on
+- `removalTarget`: 10.0.0
+- `detectionRule`: `exception-without-effect` (`warn`) for each manifest entry, a notice on standard error for each command, and the `@deprecated` TSDoc tag on the exports
+- `migrationGuide`: the steps under [Upgrade to the full check](#upgrade-to-the-full-check)
+- `riskLevel`: high. A repository that passed because of an exception, a baseline or strict mode being off fails until its findings are fixed
+
+#### Upgrade to the full check
+
+1. Update to the last 7.x release first and adopt the tokens, sizes and parts it adds.
+2. Install the new `@sovereignsquad/gds-compliance` as a development dependency on a branch and run `npx gds-compliance check --manifest ./gds-adoption.json --format json`. Every finding has a file, a line and the GDS name to use.
+3. Fix by rule. `strict.import.*`: import the named GDS part. `strict.raw-value`, `strict.raw-color` and `strict.raw-css-value`: use the named token. `strict.raw-control` and `strict.raw-table`: use the GDS control. `strict.internal-selector` and `strict.style-override`: delete the rule and use a prop or the theme. `strict.raw-breakpoint`: use a GDS breakpoint.
+4. Move brand colours, fonts and radii into `createPublicBrandTheme` or `createBrandTheme`.
+5. Open a GDS issue for each requirement GDS cannot meet and stay on the installed version until the release that meets it.
+6. Delete `approvedExceptions`, `approvedTemporaryExceptions`, `strictMode`, `rawCssValues` and the baseline file. Remove `expire-check`, `exceptions` and `update-baseline` from CI and keep `check`.
+7. Read the notices. An `ignore-path-not-applied` notice names a pattern that covers a file of the interface: remove the pattern or fix the file.
+8. Test the changed screens by keyboard, in both colour schemes and at 200% text size. Replacing a raw control with a GDS one changes its label, focus ring and height.
 
 ## Root setup
 
@@ -180,7 +205,7 @@ If a deprecation is introduced too early:
 
 ### `Fieldset` joins the sanctioned Mantine passthroughs (unreleased, #1202)
 
-`Fieldset` and `FieldsetProps` are exported by every `gds-core` entry. Replace a `Fieldset` import from `@mantine/core` with the GDS one and remove its `gds-adoption.json` exception.
+`Fieldset` and `FieldsetProps` are exported by every `gds-core` entry. Replace a `Fieldset` import from `@mantine/core` with the GDS one.
 
 ## Registry deprecations
 

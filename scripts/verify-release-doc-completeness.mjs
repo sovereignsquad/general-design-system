@@ -46,6 +46,7 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'mentionListMaxRows', since: '7.14.0', surface: 'chat composer mention list cap' },
   { marker: 'numericDesignValues', since: '7.14.0', surface: 'ESLint check for hand-written numbers' },
   { marker: 'rawCssValues', since: '7.14.0', surface: 'compliance check for hand-written CSS values' },
+  { marker: 'Full Alignment Rule', since: '8.0.0', surface: 'compliance check without exceptions' },
 ];
 
 const contentsByFile = Object.fromEntries(

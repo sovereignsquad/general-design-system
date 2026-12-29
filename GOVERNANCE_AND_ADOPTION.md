@@ -6,13 +6,34 @@ Last updated: 2026-10-01
 
 This document defines how products adopt the design system, enforce compliance, and migrate legacy UI. 
 
+## Full Alignment Rule
+
+This is the only statement of the rule. Other documents link here.
+
+1. A client keeps no value, override or copied part of its own.
+2. A client requirement that GDS cannot meet is brought to GDS as an issue, and GDS changes when the requirement is strong: a user need, accessibility, a device or browser limit, or a need that is general enough for another client. A pure brand choice belongs in the client's theme, through the theme API.
+
+There is no exception, baseline or temporary allowance, for any client. `gds-compliance check` fails on every violation it finds, and nothing in `gds-adoption.json` changes that result.
+
+For each finding, in this order:
+
+1. Use the GDS part or token the finding names.
+2. Set a brand choice in the theme (`createPublicBrandTheme`, `createBrandTheme` or a shipped preset; [THEME_GOVERNANCE.md](THEME_GOVERNANCE.md)).
+3. [Open a GDS issue](https://github.com/sovereignsquad/general-design-system/issues) with the user need, the surface and the browsers or devices. The client waits for the release that adds the part; it does not build its own in the meantime.
+
+A value that cannot come from CSS is derived from a GDS export: the web app manifest from `getGdsWebAppManifest`, a `theme-color` meta tag from a resolved theme colour (`resolveGdsVibeTheme(id).primary`), and a media query in code from `gdsBreakpointByAlias` or `useGdsBreakpoint`.
+
+Data is not a design value. Content a person wrote, a colour a person picked, artwork, SVG path data and test fixtures stay as they are.
+
+What the check reads, and its limits: [COMPLIANCE_TOOLKIT.md](COMPLIANCE_TOOLKIT.md).
+
 ## 1. Project Adoption Contract
 
 New projects must use this design system immediately. Legacy projects must begin migrating and acknowledge this repository as the Single Source of Truth (SSOT).
 
 ### Required Local Statement
 Every adopting project must include the following statement in their primary developer documentation:
-> `/Users/Shared/Projects/general-design-system` is the single source of truth for design, UI, and UX. Project-local files describe only implementation adapter details, migration state, validation commands, and approved exceptions.
+> `/Users/Shared/Projects/general-design-system` is the single source of truth for design, UI, and UX. Project-local files describe only implementation adapter details, migration state, and validation commands.
 
 ### Local Adapter Requirements
 The local adapter must document:
@@ -20,10 +41,10 @@ The local adapter must document:
 - The consumed GDS version and package-install path.
 - Local wrapper component locations.
 - Local paths for every required pattern-service contract: shell, page header, product card, metric card, data toolbar, responsive data view, auth shell, article shell, and state block where applicable.
-- Known exceptions and the migration backlog.
+- The migration backlog.
 - Path to the machine-readable `gds-adoption.json` manifest when the repo is on the formal compliance path.
 
-**Compliance Definition:** A project is compliant when this directory is documented as the SSOT, Mantine is the *only* foundational UI primitive system, tokens come exclusively from the shared project theme, and legacy CSS/primitives have been deleted or reduced to documented narrow exceptions.
+**Compliance Definition:** A project is compliant when this directory is documented as the SSOT, Mantine is the *only* foundational UI primitive system, tokens come exclusively from the shared project theme, and `gds-compliance check` reports no error. The [Full Alignment Rule](#full-alignment-rule) applies.
 
 ### Authority Conflict Rule
 
@@ -70,10 +91,10 @@ Projects must actively enforce the Mantine-only policy to prevent design-system 
 ### Minimum Enforcement Layers
 - **Adoption Manifest**: Every mature adopter should declare a `gds-adoption.json` file. `gds-compliance validate-manifest` validates it against `schemas/gds-adoption.schema.json`, which the package ships.
 - **Shared Lint Config**: `@sovereignsquad/gds-eslint-config` should be the default enforcement package for raw design value and forbidden import checks. It covers only the forms listed in [COMPLIANCE_TOOLKIT.md, "Lint scope"](COMPLIANCE_TOOLKIT.md#lint-scope).
-- **Compliance CLI**: `gds-compliance validate-manifest` validates the manifest (schema and exception metadata); `gds-compliance check` adds adapter paths and repo-level drift.
+- **Compliance CLI**: `gds-compliance validate-manifest` validates the manifest (schema); `gds-compliance check` adds adapter paths and repo-level drift.
 - **Compliance Config**: `gds-adoption.json` may declare `compliance.documentationPaths`, `compliance.staleDocumentationReferences`, `compliance.protectedSurfacePaths`, and `compliance.bannedImports` so shared tooling can catch stale SSOT references, protected-surface drift (in [the file types the rules read](COMPLIANCE_TOOLKIT.md#scanner-scope); other declared paths are reported as not scanned), and lingering legacy UI dependencies without product-local scripts.
 - **Theme Governance Config**: `gds-adoption.json` may declare `compliance.approvedThemeLanes` and `compliance.themeOwnershipPaths` so shared tooling can flag non-canonical branding-layer theme ownership in consumer repos.
-- **Strict GDS-only Mode**: Repos that have already migrated to canonical shells, actions, listings, and detail surfaces should enable `compliance.strictMode` so local shell adapters, local button wrappers, and other prohibited surface drift fail fast.
+- **Every rule always runs**: `gds-compliance check` has no strict mode to turn on and no option that turns a rule off ([Full Alignment Rule](#full-alignment-rule)).
 - **Compliance Toolkit Contract**: Use [COMPLIANCE_TOOLKIT.md](COMPLIANCE_TOOLKIT.md) as the normative package + CI contract for `@sovereignsquad/gds-eslint-config` and `@sovereignsquad/gds-compliance`.
 
 ## Feature Request Intake
@@ -101,7 +122,7 @@ Promote a request to a GitHub issue only when it can become a reusable GDS contr
 - **Responsive Localization Checks**: Public shells, docs shells, navigation bars, toolbars, and action clusters must be tested with localized labels at mobile width before release. Header brands must be truncation-safe, action controls must remain inside the viewport, and no translated label may push another control off-screen. The official site enforces this through `npm run verify:accessibility-runtime` with Russian, German, Hebrew, and Arabic header cases.
 - **Adapter Inventory Checks**: Periodic verification that required local contract paths still exist and still map to the declared responsibilities.
 - **GDS-only Source Gate (Mandatory)**: For the official GDS website consumer (`apps/playground`), CI must fail if core route files import from `@mantine/core` directly or use inline `style={{...}}` objects. This is enforced by `scripts/verify-playground-gds-only.mjs` through `npm run verify:references`.
-- **No Policy Bypass Rule**: If any verification gate fails, releases and board closure are blocked until the drift is fixed or an explicit reviewed exception contract is added.
+- **No Policy Bypass Rule**: If any verification gate fails, releases and board closure are blocked until the drift is fixed.
 
 ## 5. Canonical Adoption Path
 
@@ -109,7 +130,7 @@ Use [ADOPTION_AND_MIGRATION_PLAYBOOK.md](ADOPTION_AND_MIGRATION_PLAYBOOK.md) as 
 
 ### Pull Request Checklist
 Reviewers must ask:
-- Does this use shipped GDS contracts first, importing Mantine components only through GDS (the sanctioned passthroughs or a GDS replacement), with any direct `@mantine/core` or Tabler import behind an approved exception? Rule: [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
+- Does this use shipped GDS contracts first, importing Mantine components and icons only through GDS? Rule: [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
 - Could theme defaults solve this instead of local override logic?
 - Does this use the documented server-safe/client-safe import path for the target runtime?
 - If runtime theme or typography switching is present, does it persist serializable theme intent across direct links, static-host fallback reloads, browser refreshes, and route remounts?
@@ -117,54 +138,6 @@ Reviewers must ask:
 - Does this use an existing local pattern-service contract instead of inventing a page-local version?
 - Does the component remain keyboard and screen-reader usable?
 - Did any hard-coded design value (CSS) enter feature code?
-
-### Exception Rule
-Exceptions must be documented in the local project adapter. The note must include:
-- Reason and Scope
-- User Impact
-- Removal condition / expiration
-Exceptions must remain narrow. Do not promote a one-off exception into a shared primitive unless documented here first.
-
-For machine-readable governance and CI enforcement, `gds-adoption.json` should use the canonical exception contract fields:
-
-- `surface`
-- `category`
-- narrow `scope`
-- `reason`
-- `allowedImplementation`
-- `mustStillUse`
-- `mustNotDo`
-- `a11yRequirements`
-- `testingRequirements`
-- `observabilityRequirements`
-- `owner`
-- `reviewDate`
-- `exitCondition`
-- `status`
-
-Use `category` to distinguish runtime constraints, product-authored experiences, package coverage gaps, dependency boundaries, and short-lived migration bridges. Broad file globs are not acceptable exception scope.
-
-For `product-authored-experience` exceptions, the manifest must also declare:
-
-- `a11yRequirements`
-- `testingRequirements`
-- `observabilityRequirements`
-
-Those creator-authored lanes may style only the bounded experience canvas. They may not replace GDS-owned shell, navigation, consent, legal, or recovery chrome.
-
-If a consumer needs an approved dependency-level exception such as `lucide-react`, the exception should also appear in `gds-adoption.json` with:
-
-- `dependency`
-- optional `allowImports`
-- `reason`
-- `owner`
-- `reviewDate`
-- `replacementIssue`
-- `rollbackPlan`
-
-Shared lint/gds-compliance tooling may use that manifest-level allowlist to keep the default GDS guardrails active without forcing a repo to abandon the shared tooling entirely.
-
-Dependency-boundary exceptions must use `category: "dependency-boundary"` when the exception permits direct imports from an implementation dependency such as Mantine, Tabler, or a temporary icon bridge. They must also define accessibility, testing, observability, exit, and rollback requirements so the exception remains operationally owned. A direct `@mantine/core` import is off-governance in every consumer, whatever `compliance.strictMode` is; the rule, its enforcement limits and the GDS replacements are in [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
 
 Recommended compliance path:
 
@@ -175,16 +148,15 @@ Recommended compliance path:
 5. migrate to canonical shell/action/listing/detail primitives
 6. declare the approved theme lanes and theme ownership paths once provider/theme files are stable
 7. fail CI on `gds-compliance check`
-8. enable `strictMode` once the repo is ready for true GDS-only enforcement
 
-Before declaring a new local surface gap, teams must check both:
+Before opening an issue for a missing part, teams must check both:
 
 - [COMPONENTS_AND_PATTERNS.md](COMPONENTS_AND_PATTERNS.md)
 - `https://sovereignsquad.github.io/general-design-system/patterns`
 
 The markdown document is the normative contract. The GitHub Pages pattern catalog is the live visual proof and demo inventory for those contracts.
 
-Strict mode should approve the canonical lanes explicitly:
+Use the canonical lanes:
 
 - `DiscoveryShell`
 - `DetailProfileShell`
@@ -221,7 +193,7 @@ Reference policies:
 ### Project Adoption Manifest Rule
 
 - New and actively governed consumers should include `gds-adoption.json`.
-- The manifest must record the consumed GDS version, required contracts, local adapters, approved exceptions, and migration state.
+- The manifest must record the consumed GDS version, required contracts, local adapters, and migration state.
 - Compliance tooling must treat the manifest as the machine-readable contract for repo-level validation.
 
 ## 5. Cross-Project Pattern Service Adoption
@@ -233,11 +205,11 @@ Required adoption behavior:
 1. Identify the repeated workflow problem.
 2. Review Mantine and Mantine UI examples only as Mantine-native references.
 3. Document the GDS-level behavior contract before broad implementation.
-4. Implement through shipped GDS primitives or a narrow, approved dependency-boundary exception when a direct implementation dependency is temporarily unavoidable.
+4. Implement through shipped GDS primitives. When one is missing, open a GDS issue ([Full Alignment Rule](#full-alignment-rule)).
 5. Delete or freeze older local variants.
 6. Add enforcement so the project cannot silently fork the pattern again.
 
-Cross-project recommendations in `PATTERN_SERVICE_MODEL.md` must be reviewed during project planning. Product-local plans may sequence the work differently, but they may not reject the shared contracts without a documented exception.
+Cross-project recommendations in `PATTERN_SERVICE_MODEL.md` must be reviewed during project planning. Product-local plans may sequence the work differently, but they may not reject the shared contracts.
 
 ## 6. Portfolio Operations
 
@@ -253,7 +225,7 @@ The GDS is a service, not just a rulebook. It must be operated across the portfo
 
 - review the portfolio matrix at the start of any new migration planning effort
 - update project plans when a phase is completed or materially re-scoped
-- review stale exceptions, stale status, and unresolved authority conflicts at least monthly or once per release train
+- review stale status and unresolved authority conflicts at least monthly or once per release train
 
 ### Priority Rules
 

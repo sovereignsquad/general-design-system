@@ -83,13 +83,11 @@ which compositions are count-driven and how each degrades.*
 
 ## 10. Where literal values may live
 
-*The narrow, named exceptions to "everything reads tokens" — each with the reason its output
-has no stylesheet or theme in scope. GDS's own allowlist is in `COMPLIANCE_TOOLKIT.md`
-("Where a literal value is allowed to live"); a handoff's list must be at least as narrow.*
+*In a client, only the arguments of a GDS theme factory. Output with no stylesheet in scope reads a
+GDS export: `COMPLIANCE_TOOLKIT.md`, "Where a literal value is allowed to live".*
 
-> **Micro-example:** "Only under the theme path. Three places genuinely need plain hex because
-> their output has no stylesheet and no theme in scope: map paint expressions, generated SVG
-> data URIs, and the PWA manifest. Everything else reads tokens."
+> **Micro-example:** "Brand colours go to `createPublicBrandTheme` in the theme file. The PWA manifest
+> comes from `getGdsWebAppManifest`. Everything else reads tokens."
 
 ## 11. Files in this bundle
 

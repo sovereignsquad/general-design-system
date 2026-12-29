@@ -1,13 +1,19 @@
 // Calls to the browser's alert(), confirm() and prompt().
-import { expressionEnd, literals } from './declarations.js';
+import { expressionEnd } from './declarations.js';
 import { parseImports } from './import-parser.js';
 import { parseSource } from './source-tokens.js';
 
 const DIALOGS = new Set(['alert', 'confirm', 'prompt']);
 const GLOBAL_OBJECTS = new Set(['window', 'globalThis', 'self']);
 const BLOCK_KEYWORDS = new Set(['if', 'while', 'for', 'switch', 'with']);
-const HANDLER_MARKUP = /<script\b|<[a-z][^>]*\son[a-z]+\s*=|javascript:/i;
+const HANDLER_MARKUP = /<script\b|<[a-z][^>]*\son[a-z]+\s*=|<[a-z][^>]*=\s*["']?javascript:/i;
 const DIALOG_IN_MARKUP = /(?<![\w.$])(?:(?:window|globalThis|self)\.)?(?:alert|confirm|prompt)\(/;
+
+/** Whether markup text calls a browser dialog from a script, an event handler or an address. */
+export const isDialogMarkup = (html) => HANDLER_MARKUP.test(html) && DIALOG_IN_MARKUP.test(html);
+
+/** Whether an address runs a browser dialog. */
+export const isDialogAddress = (address) => /^\s*javascript:/i.test(address) && DIALOG_IN_MARKUP.test(address);
 
 /** Dialog names bound by a parameter list or destructuring pattern between `start` and `end`. */
 function patternNames(parsed, start, end, names = []) {
@@ -212,10 +218,6 @@ function isDefinition(parsed, i) {
 export function hasBrowserDialog(content) {
   const parsed = parseSource(content);
   const { tokens } = parsed;
-  for (const { text } of literals(parsed)) {
-    if (HANDLER_MARKUP.test(text) && DIALOG_IN_MARKUP.test(text)) return true;
-  }
-
   let bindings;
   const isBound = (name, at) => {
     bindings ??= findBindings(parsed, content);

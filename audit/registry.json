@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "9e49772aee4e59648821966ad20a25c5dc55ddb1",
+  "commit": "594fd1b39ed459a326098750b6df46298e6978c7",
   "counts": {
     "token-published": 580,
     "token-declared": 519,
@@ -14445,7 +14445,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 46
+        "line": 57
       }
     },
     {
@@ -14454,7 +14454,7 @@
       "name": "--gds-state-danger",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 46
+        "line": 57
       }
     },
     {
@@ -14463,7 +14463,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 60
+        "line": 71
       }
     },
     {
@@ -14472,7 +14472,7 @@
       "name": "--gds-state-danger",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 64
+        "line": 75
       }
     },
     {
@@ -14481,7 +14481,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 68
+        "line": 79
       }
     },
     {
@@ -14490,7 +14490,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 74
+        "line": 85
       }
     },
     {
@@ -14499,7 +14499,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 75
+        "line": 86
       }
     },
     {
@@ -14508,7 +14508,7 @@
       "name": "--gds-brand-accent",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 172
+        "line": 183
       }
     },
     {
@@ -14517,7 +14517,7 @@
       "name": "--gds-badge-validation",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 172
+        "line": 183
       }
     },
     {
@@ -14526,7 +14526,7 @@
       "name": "--gds-state-success",
       "source": {
         "file": "packages/gds-eslint-config/index.test.ts",
-        "line": 172
+        "line": 183
       }
     },
     {

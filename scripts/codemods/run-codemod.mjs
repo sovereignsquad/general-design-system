@@ -32,7 +32,7 @@ const transformMetadata = {
     package: '@sovereignsquad/gds-admin',
   },
   'inline-styles': {
-    description: 'Classify inline style authority and emit governed exception stubs for manual token migration.',
+    description: 'Classify inline style authority for manual token migration.',
     package: '@sovereignsquad/gds-core',
   },
   'alerts-confirms': {
@@ -197,24 +197,6 @@ function classifyFinding({ transform, file, rule, message, replacement, severity
     severity,
     message,
     replacement,
-  };
-}
-
-function createExceptionStub(finding, options) {
-  return {
-    surface: `${finding.transform}:${relative(process.cwd(), finding.file)}`,
-    category: finding.transform === 'inline-styles' ? 'product-authored-experience' : 'migration-bridge',
-    status: 'temporary',
-    owner: options.owner,
-    reason: finding.message,
-    scope: [relative(process.cwd(), finding.file)],
-    replacement: finding.replacement,
-    removeBy: options.removeBy,
-    reviewDate: options.removeBy,
-    accessibility: 'Manual follow-up must preserve labels, keyboard order, focus visibility, semantic roles, and contrast before the exception can be removed.',
-    testing: 'Run build, unit tests, route verification, gds-compliance, and the relevant accessibility evidence gate after migration.',
-    observability: 'Track migration completion and any runtime fallback without logging private user data.',
-    rollback: 'Revert the codemod patch from git diff or restore the previous package version if a released migration causes adoption risk.',
   };
 }
 
@@ -421,8 +403,8 @@ function transformInlineStyles(content, file) {
       transform: 'inline-styles',
       file,
       rule: 'inline-style-authority',
-      message: `Inline style on <${tag.tagName}> must move to GDS tokens, component props, or a narrow reviewed exception.`,
-      replacement: 'GDS token/primitive prop or approved exception-surface contract',
+      message: `Inline style on <${tag.tagName}> must move to GDS tokens or component props.`,
+      replacement: 'GDS token or component prop, or a GDS issue when neither exists',
     })),
     state: 'manual-follow-up',
     reason: 'inline styles require design-token review',
@@ -536,12 +518,10 @@ function buildReport({ plan, files, fileResults, failures, options }) {
       skipped: skippedFiles.length,
       manualFollowUps: manualFollowUps.length,
       failedTransforms: failures.length,
-      exceptionsCreated: manualFollowUps.length,
     },
     changedFiles: changedFiles.map((file) => relative(process.cwd(), file)),
     skippedFiles: skippedFiles.map((entry) => ({ ...entry, file: relative(process.cwd(), entry.file) })),
     manualFollowUps,
-    exceptionStubs: manualFollowUps.map((finding) => createExceptionStub({ ...finding, file: resolve(finding.file) }, options)),
     failures,
     observability: {
       event: 'gds.codemod.completed',

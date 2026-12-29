@@ -4,6 +4,28 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Full alignment for every client (breaking, needs a major release, #1289)
+
+- `gds-compliance check` fails on every value, override or copied part an application keeps of its own. Every rule always runs. No exception, baseline, strict-mode switch or path exemption changes the result. The rule is stated once, in [`GOVERNANCE_AND_ADOPTION.md`](GOVERNANCE_AND_ADOPTION.md#full-alignment-rule).
+- It reads values where they are rendered: JSX props, style objects, CSS text, stylesheets, HTML pages and web app manifests, followed through constants, functions and imports. Content, picked colours, SVG path data and tests are data and are not reported.
+- New rules: `strict.raw-value`, `strict.style-override`, `strict.internal-selector`, `strict.raw-breakpoint`, `strict.import.mantine`, `strict.import.mantine-styles`, `strict.import.icon-library` and the warning `strict.import.no-gds-part`. `forbidden-color`, `strict.inline-color` and `strict.non-token-radius` are now part of `strict.raw-color` and `strict.raw-value`.
+- `compliance.ignorePaths` covers tests, generated output and vendored files. A listed file that the interface uses is checked, and a notice names it.
+- Exceptions and baselines left in a manifest are listed as `exception-without-effect` with what to do.
+- Every finding has a file and a line. A failing report ends with the route: the GDS part, the theme, or a GDS issue.
+- `@sovereignsquad/gds-eslint-config` ignores `allowedImports`.
+- Deprecated, removed in 10.0.0: the manifest fields, commands and exports listed in [`DEPRECATIONS_AND_MIGRATIONS.md`](DEPRECATIONS_AND_MIGRATIONS.md#compliance-exceptions-baselines-and-switches-removed-from-the-check-800-1289).
+- The reference site and both reference apps use GDS inputs, selects, buttons and layout sizes in the places the check found.
+- The codemods no longer write exception stubs, and `dependency-risk-report.json` no longer lists exceptions.
+
+### Migration
+
+1. Adopt the last 7.x release, then run `npx gds-compliance check --manifest ./gds-adoption.json` from the new version.
+2. Fix each finding with the part or token it names, or set a brand choice in the theme.
+3. Open a GDS issue for a requirement GDS cannot meet, and stay on the installed version until it is met.
+4. Delete the exceptions, the baseline and the `strictMode` and `rawCssValues` fields, and remove `expire-check` and `update-baseline` from CI.
+
+All steps: [Upgrade to the full check](DEPRECATIONS_AND_MIGRATIONS.md#upgrade-to-the-full-check).
+
 ### Buttons have no hidden overflow in Firefox
 
 - A `Button` no longer reports a `scrollWidth` wider than itself: the loading layer stays inside the border. At 200% text size the overflow was 2px in Firefox. (#1280)

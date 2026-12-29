@@ -10,7 +10,7 @@ afterAll(() => fixtures.forEach((dir) => rmSync(dir, { recursive: true, force: t
 function rules(source) {
   const dir = mkdtempSync(join(tmpdir(), 'gds-precision-'));
   fixtures.push(dir);
-  writeFileSync(join(dir, 'gds-adoption.json'), JSON.stringify({ productArchetype: 'public', compliance: { strictMode: true } }));
+  writeFileSync(join(dir, 'gds-adoption.json'), JSON.stringify({ productArchetype: 'public' }));
   mkdirSync(join(dir, 'src'));
   writeFileSync(join(dir, 'src/A.tsx'), source);
   return runComplianceCheck({ manifestPath: join(dir, 'gds-adoption.json') }).findings
@@ -96,7 +96,7 @@ describe('strict.browser-dialog is binding-aware (#779)', () => {
 });
 
 describe('colour literals (#779)', () => {
-  const colored = ['forbidden-color', 'strict.raw-color'];
+  const colored = ['strict.raw-color'];
 
   it.each([
     "export const tags = ['#b2b', '#feed'];",
@@ -120,32 +120,38 @@ describe('colour literals (#779)', () => {
   });
 
   it.each([
-    "export const palette = ['#3b82f6', '#10b981'];",
-    "export const word = '#facade';",
-    "export const s = { color: '#fff' };",
     "export const a = <Box c=\"#123\" />;",
-    "export const s = { color: 'hsl(210 50% 40%)' };",
-    "export const s = 'hsla(210, 50%, 40%, 0.5)';",
-    "export const s = { color: 'oklch(0.6 0.1 200)' };",
-    "export const s = { color: 'rebeccapurple' };",
     "export const a = <Box sx={{ '&:hover': { color: 'red' } }} />;",
     "export const a = <Table styles={{ td: { backgroundColor: 'white' } }} />;",
     "const cardStyle = { color: 'red' };",
     "const s: CSSProperties = { color: 'red' };",
     'export const a = <font color="red" />;',
-    "export const s = { fill: 'navy' };",
-    "export const s = { backgroundColor: active ? 'tomato' : 'var(--gds-bg-page)' };",
     "export const s = { borderTopColor: 'navy' };",
     "export const s = { border: '1px solid red' };",
     "export const s = { boxShadow: '0 0 4px #000' };",
-    "export const s = { background: 'linear-gradient(white, var(--gds-bg-page))' };",
-    "export const css = `.x { color: rebeccapurple; }`;",
-    "export const css = 'color: #abc';",
     'export const a = <path fill="red" />;',
     "export const svg = '<svg><path fill=\"#000\" /></svg>';",
-    "const primaryColor = '#abc';",
+    "const cardStyle = { color: 'hsl(210 50% 40%)' };",
+    "const cardStyle = { color: 'oklch(0.6 0.1 200)' };",
+    "const cardStyle = { backgroundColor: active ? 'tomato' : 'var(--gds-bg-page)' };",
+    "const cardStyle = { background: 'linear-gradient(white, var(--gds-bg-page))' };",
+    "const text = `.x { color: rebeccapurple; }`; export const a = <style>{text}</style>;",
+    "const ink = '#abc'; export const a = <path fill={ink} />;",
+    "import { Bar } from 'recharts'; const palette = ['#3b82f6', '#10b981']; export const a = <Bar fill={palette[0]} />;",
+    "canvas.getContext('2d').fillStyle = '#facade';",
   ])('reports %s', (source) => {
-    expect(rules(source)).toEqual(colored);
+    expect(rules(source)).toEqual(expect.arrayContaining(colored));
+  });
+
+  it.each([
+    "export const palette = ['#3b82f6', '#10b981'];",
+    "export const word = '#facade';",
+    "export const seed = { color: '#fff' };",
+    "export const presets = [{ name: 'Ink', value: '#111111' }]; export const a = <ColorSwatchField value={value} colors={presets} />;",
+    "export const post = { body: 'width: 12px and #abc in a sentence' };",
+    "export const a = <path d=\"M12 4a8 8 0 1 0 0 16\" fill=\"currentColor\" />;",
+  ])('leaves data alone in %s', (source) => {
+    expect(rules(source)).toEqual([]);
   });
 
   it('reports a theme colour name in an inline style', () => {

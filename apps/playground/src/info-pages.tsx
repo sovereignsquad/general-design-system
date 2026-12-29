@@ -9,6 +9,9 @@ import {
   DocsPageShell,
   FeatureBand,
   FormField,
+  Select,
+  Textarea,
+  TextInput,
   GdsInlineLink,
   getGdsMaturitySummary,
   getGdsRecommendedMaturityCapabilities,
@@ -212,9 +215,7 @@ const complianceCode = `{
     "DetailProfileShell"
   ],
   "localAdapters": [],
-  "approvedExceptions": [],
   "compliance": {
-    "strictMode": true,
     "approvedShellPrimitives": ["DiscoveryShell"],
     "approvedDetailPrimitives": ["DetailProfileShell"],
     "approvedListingPrimitives": ["ListingCard"],
@@ -341,7 +342,7 @@ Reference checks:
 
 If any contract is missing locally, use:
 - gds-compliance findings
-- local exception with approved exception contract (temporary only).`;
+- a GDS issue: https://github.com/sovereignsquad/general-design-system/issues`;
 
 
 export function AiPage() {
@@ -539,7 +540,7 @@ export function RequestFeaturePage() {
           />
           <GdsStack gap="sm">
             <FormField label="Name">
-              <input
+              <TextInput
                 id="gds-feature-name"
                 aria-label="Name"
                 value={name}
@@ -548,7 +549,7 @@ export function RequestFeaturePage() {
               />
             </FormField>
             <FormField label="Email">
-              <input
+              <TextInput
                 id="gds-feature-email"
                 aria-label="Email"
                 type="email"
@@ -558,7 +559,7 @@ export function RequestFeaturePage() {
               />
             </FormField>
             <FormField label="Organization (optional)">
-              <input
+              <TextInput
                 id="gds-feature-org"
                 aria-label="Organization"
                 value={organization}
@@ -567,21 +568,23 @@ export function RequestFeaturePage() {
               />
             </FormField>
             <FormField label="Request type">
-              <select
+              <Select
                 id="gds-feature-type"
                 aria-label="Request type"
                 value={requestType}
-                onChange={(event) => setRequestType(event.currentTarget.value)}
-              >
-                <option value="missing-component">Missing component</option>
-                <option value="missing-pattern">Missing pattern</option>
-                <option value="docs-question">Documentation question</option>
-                <option value="compliance-question">Compliance question</option>
-                <option value="unsupported-product-specific">Unsupported product-specific request</option>
-              </select>
+                onChange={(next) => setRequestType(next ?? 'missing-component')}
+                allowDeselect={false}
+                data={[
+                  { value: 'missing-component', label: 'Missing component' },
+                  { value: 'missing-pattern', label: 'Missing pattern' },
+                  { value: 'docs-question', label: 'Documentation question' },
+                  { value: 'compliance-question', label: 'Compliance question' },
+                  { value: 'unsupported-product-specific', label: 'Unsupported product-specific request' },
+                ]}
+              />
             </FormField>
             <FormField label="What capability is missing?">
-              <textarea
+              <Textarea
                 id="gds-feature-what"
                 aria-label="What capability is missing?"
                 value={useCase}
@@ -591,7 +594,7 @@ export function RequestFeaturePage() {
               />
             </FormField>
             <FormField label="How will this help your product?">
-              <textarea
+              <Textarea
                 id="gds-feature-benefit"
                 aria-label="How will this help your product?"
                 value={benefit}
@@ -601,7 +604,7 @@ export function RequestFeaturePage() {
               />
             </FormField>
             <FormField label="Urgency">
-              <input
+              <TextInput
                 id="gds-feature-urgency"
                 aria-label="Urgency"
                 value={urgency}
@@ -1418,9 +1421,9 @@ export function RulebookPage() {
               description: 'Shells, listings, actions, detail surfaces, auth, embeds, and feedback should adopt the canonical primitives before any local composition.',
             },
             {
-              id: 'exceptions',
-              title: 'Keep exceptions narrow',
-              description: 'When a product truly needs an exception, the scope, owner, testing, accessibility, and exit condition must be explicit.',
+              id: 'missing-parts',
+              title: 'Bring missing parts to GDS',
+              description: 'A need GDS cannot meet becomes a GDS issue. The product keeps no value, override or copied part of its own.',
             },
             {
               id: 'delete',
@@ -1460,9 +1463,9 @@ export function RulebookPage() {
               description: 'The API reference now marks export stability and whether a public entry is a GDS contract, Mantine-backed, Tabler-backed, or tooling-only.',
             },
             {
-              id: 'dependency-exceptions',
-              title: 'Exception lifecycle',
-              description: 'Strict consumers need owner, expiry, replacement issue, testing, accessibility, observability, rollback, and recovery metadata for direct dependency imports.',
+              id: 'one-rule',
+              title: 'One rule for every product',
+              description: 'The compliance check fails on every hand-written value, direct Mantine or icon import and local control. No setting turns a rule off.',
             },
           ]}
         />

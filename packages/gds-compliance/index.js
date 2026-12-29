@@ -1,98 +1,31 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { extname, dirname, join, resolve } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, dirname, resolve } from 'node:path';
 import { findAccentBackgrounds } from './accent-background.js';
 import { hasBrowserDialog } from './browser-dialogs.js';
-import { hasRawColor } from './color-literals.js';
-import { compareWithBaseline, readCssBaseline, writeCssBaseline } from './css-baseline.js';
-import { findRawCssValues } from './css-values.js';
-import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
-import { findUnresolvedHtmlVars } from './standalone-html.js';
-import {
-  hasRequiredExceptionFields, listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile,
-} from './manifest-validation.js';
-import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkipReason, skippedNameReason, walkRepository } from './scan-scope.js';
+import { isColorLiteral } from './color-literals.js';
+import { findRawCssValues, isStylesheet } from './css-values.js';
+import { findDirectImports } from './direct-imports.js';
 import { ACCENT_BACKGROUND_VARIABLES } from './generated-accent-background-vars.js';
+import { findRawHtmlValues } from './html-values.js';
+import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports, readImports } from './import-parser.js';
+import { collectInterface } from './interface-files.js';
+import { listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile } from './manifest-validation.js';
+import { DEFAULT_IGNORED_DIRECTORIES, describeSkip, findSkipReason } from './scan-scope.js';
+import { findSourceViolations } from './source-rules.js';
+import { createLocator } from './source-tokens.js';
+import { findUnresolvedHtmlVars } from './standalone-html.js';
+import { ALIGNMENT_ROUTE, findSupersededEntries, supersededEntries } from './superseded-manifest.js';
 
 /** File extensions the source rules read, compared case-insensitively. */
-export const scannedExtensions = Object.freeze(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
-const INLINE_COLOR_STYLE_PATTERN = /style\s*=\s*\{\s*\{[\s\S]{0,700}\b(?:color|background|backgroundColor|borderColor|fill|stroke)\s*:\s*['"`](?!var\(|currentColor\b|inherit\b|transparent\b|unset\b|none\b)[^'"`]+['"`]/;
-// Matches `var(--token, <fallback>)` where <fallback> is a plain value or one hsl()/oklch()
-// function without nested parens. A literal used only as a var() fallback is not a styling authority --
-// the variable is -- so it must not count the way a bare literal does. INLINE_COLOR_STYLE_PATTERN already excludes var(...) for JSX style={{}}; this
-// brings the scan used by the basic and strict raw-color rules to the same standard.
-const VAR_FALLBACK_WRAPPER_PATTERN = /var\(\s*--[\w-]+\s*,\s*(?:(?:hsla?|oklch)\([^()]*\)|[^()])*\)/g;
-
-function stripVarFallbacksForColorScan(content) {
-  // Blank the fallback segment only, preserving string length so any future line/column
-  // reporting stays correct. A bare literal elsewhere in the same file is unaffected.
-  return content.replace(VAR_FALLBACK_WRAPPER_PATTERN, (full) =>
-    full.replace(/(--[\w-]+\s*,\s*)(.*)(\))$/s, (_m, prefix, fallback, suffix) =>
-      prefix + fallback.replace(/[^\s]/g, ' ') + suffix));
-}
-const NON_TOKEN_RADIUS_PATTERN = /\b(?:borderRadius|radius)\s*[:=]\s*(?:\{\s*)?(?:['"]?\d+(?:\.\d+)?(?:px|rem)?['"]?|\d+(?:\.\d+)?)/;
+export const scannedExtensions = Object.freeze(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts']);
 const IMPORT_SOURCE_PATTERN = /(?:import\s+[^'"]*?from\s*|import\s*)['"]([^'"]+)['"]/g;
-const DEFAULT_FORBIDDEN_IMPORTS = ['@/components/ui/', '@radix-ui/', 'tailwindcss', 'lucide-react'];
-const STRICT_RULE_METADATA = {
-  'strict.import.mantine-core': {
-    family: 'package-import',
-    allowedExceptionCategories: ['package-coverage-gap', 'migration-bridge', 'dependency-boundary'],
-    remediation: 'Use package-native GDS primitives instead of direct @mantine/core imports in consumer code.',
-  },
-  'strict.import.tabler-icons': {
-    family: 'package-import',
-    allowedExceptionCategories: ['package-coverage-gap', 'migration-bridge', 'dependency-boundary'],
-    remediation: 'Use GdsIcon, GdsIcons, or semantic GDS actions instead of direct @tabler/icons-react imports.',
-  },
-  'strict.raw-control': {
-    family: 'raw-control',
-    allowedExceptionCategories: ['runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use GDS form, button, action, or public-flow primitives for raw controls.',
-  },
-  'strict.browser-dialog': {
-    family: 'runtime-control',
-    allowedExceptionCategories: ['runtime-constraint', 'migration-bridge'],
-    remediation: 'Use GDS confirmation and notification contracts instead of alert(), window.confirm(), or prompt().',
-  },
-  'strict.raw-table': {
-    family: 'raw-table',
-    allowedExceptionCategories: ['package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use AdminDataTable, AdminAnalyticsTable, SimpleDataTable, or AdvancedDataTable.',
-  },
-  'strict.inline-style': {
-    family: 'inline-style',
-    allowedExceptionCategories: ['runtime-constraint', 'product-authored-experience', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use GdsSafeBox, GdsMediaFrame, GdsOverflowFrame, GdsResponsiveVisibility, GDS layout primitives, or declare a narrow approved exception.',
-  },
-  'strict.raw-color': {
-    family: 'raw-color',
-    allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Move color authority into GDS theme tokens or a reviewed theme ownership lane; consumer code must not contain app-local colour literals.',
-  },
-  'strict.inline-color': {
-    family: 'inline-color',
-    allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use semantic GDS tokens, component props, or a governed GDS styling primitive instead of inline color/background/fill/stroke literals.',
-  },
-  'strict.non-token-radius': {
-    family: 'radius-token',
-    allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use GDS radius tokens or package-native component radius props instead of raw numeric radius values in consumer code.',
-  },
-  'strict.raw-css-value': {
-    family: 'raw-css-value',
-    allowedExceptionCategories: ['product-authored-experience', 'runtime-constraint', 'package-coverage-gap', 'migration-bridge'],
-    remediation: 'Replace hand-written stylesheet values with GDS tokens, or keep definitions in a theme ownership file.',
-  },
-  'strict.local-gds-adapter': {
-    family: 'local-adapter',
-    allowedExceptionCategories: ['package-coverage-gap', 'migration-bridge'],
-    remediation: 'Declare the adapter in gds-adoption.json or migrate to a package-native GDS contract.',
-  },
-  'strict.admin.local-wrapper': {
-    family: 'admin-wrapper',
-    allowedExceptionCategories: ['package-coverage-gap', 'migration-bridge'],
-    remediation: 'Use package-native GDS admin, core, and semantic primitives instead of product-local admin layout, form, card, badge, button, breadcrumb, or field wrappers.',
-  },
+const DEFAULT_FORBIDDEN_IMPORTS = ['@/components/ui/', '@radix-ui/', 'tailwindcss'];
+const REMEDIATION = {
+  'strict.raw-control': 'Use GDS form, button, action, or public-flow primitives for raw controls.',
+  'strict.browser-dialog': 'Use GDS confirmation and notification contracts instead of alert(), window.confirm(), or prompt().',
+  'strict.raw-table': 'Use AdminDataTable, AdminAnalyticsTable, SimpleDataTable, or AdvancedDataTable.',
+  'strict.local-gds-adapter': 'Declare the adapter in gds-adoption.json or migrate to a package-native GDS contract.',
+  'strict.admin.local-wrapper': 'Use package-native GDS admin, core, and semantic primitives instead of product-local admin layout, form, card, badge, button, breadcrumb, or field wrappers.',
 };
 const DEFAULT_STALE_DOCUMENTATION_REFERENCES = [
   '/Users/Shared/Projects/GENERAL_DESIGN_SYSTEM',
@@ -114,45 +47,10 @@ function parseDateInput(value) {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function daysBetween(now, future) {
-  return Math.ceil((future.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-}
-
 export { validateManifest };
 
 function getCurrentDate(input) {
   return parseDateInput(input) ?? new Date();
-}
-
-/** The exception rules that depend on the current date. */
-function validateRemovalDates(manifest, currentDate) {
-  const findings = [];
-
-  for (const exception of manifest.approvedExceptions ?? []) {
-    if (exception.category === 'dependency-boundary' && hasRequiredExceptionFields(exception)) {
-      const removeBy = parseDateInput(exception.removeBy);
-      if (removeBy) {
-        const remainingDays = daysBetween(currentDate, removeBy);
-        if (remainingDays < 0) {
-          findings.push({
-            rule: 'dependency-boundary.remove-by-expired',
-            severity: exception.enforcementMode === 'warn' ? 'warn' : 'error',
-            file: exception.surface,
-            message: `Dependency-boundary exception "${exception.surface}" passed removeBy ${exception.removeBy}. Remove the bypass or renew reviewed governance metadata.`,
-          });
-        } else if (remainingDays <= 14) {
-          findings.push({
-            rule: 'dependency-boundary.remove-by-soon',
-            severity: 'warn',
-            file: exception.surface,
-            message: `Dependency-boundary exception "${exception.surface}" reaches removeBy ${exception.removeBy} in ${remainingDays} day(s).`,
-          });
-        }
-      }
-    }
-  }
-
-  return findings;
 }
 
 function summarizeFindingSeverity(findings) {
@@ -166,89 +64,40 @@ function summarizeFindingSeverity(findings) {
   }, { errors: 0, warnings: 0 });
 }
 
+/**
+ * The manifest entries that no longer change the result of the check.
+ *
+ * @deprecated Deprecated in 8.0.0. Removed in 10.0.0. No exception is accepted; fix the entries it lists.
+ */
 export function createExceptionLifecycleReport(manifest, options = {}) {
-  const currentDate = getCurrentDate(options.currentDate);
-  const exceptions = manifest.approvedExceptions ?? [];
-  const dependencyExceptions = exceptions.filter((entry) => entry.category === 'dependency-boundary');
-  const items = dependencyExceptions.map((entry) => {
-    const removeBy = parseDateInput(entry.removeBy);
-    const remainingDays = removeBy ? daysBetween(currentDate, removeBy) : null;
-    const expiryBucket =
-      entry.status === 'expired' || (remainingDays != null && remainingDays < 0)
-        ? 'expired'
-        : remainingDays != null && remainingDays <= 14
-          ? 'expiring-soon'
-          : remainingDays != null
-            ? 'scheduled'
-            : 'unscheduled';
-
-    return {
-      surface: entry.surface,
-      owner: entry.owner ?? 'unknown',
-      dependency: entry.dependency ?? 'unknown',
-      replacementIssue: entry.replacementIssue ?? null,
-      status: entry.status ?? 'unknown',
-      riskLevel: entry.riskLevel ?? 'unknown',
-      enforcementMode: entry.enforcementMode ?? 'error',
-      removeBy: entry.removeBy ?? null,
-      expiryBucket,
-      remainingDays,
-    };
-  });
-
-  const countsByRisk = {};
-  const countsByOwner = {};
-  const countsByExpiryBucket = {};
-
-  for (const item of items) {
-    countsByRisk[item.riskLevel] = (countsByRisk[item.riskLevel] ?? 0) + 1;
-    countsByOwner[item.owner] = (countsByOwner[item.owner] ?? 0) + 1;
-    countsByExpiryBucket[item.expiryBucket] = (countsByExpiryBucket[item.expiryBucket] ?? 0) + 1;
-  }
-
+  const items = supersededEntries(manifest);
   return {
-    checkedAt: currentDate.toISOString().slice(0, 10),
-    totalExceptions: exceptions.length,
-    dependencyBoundaryCount: items.length,
-    countsByRisk,
-    countsByOwner,
-    countsByExpiryBucket,
+    checkedAt: getCurrentDate(options.currentDate).toISOString().slice(0, 10),
+    totalExceptions: items.length,
     items,
   };
 }
 
+/** The findings of `runComplianceCheck` as a score, a status and next steps. */
 export function createAdoptionReport(report, options = {}) {
-  const lifecycle = createExceptionLifecycleReport(report.manifest, options);
   const { errors, warnings } = summarizeFindingSeverity(report.findings);
-  const suppressedExceptionDebt = lifecycle.items.reduce((count, item) => (
-    item.expiryBucket === 'expired' || item.expiryBucket === 'expiring-soon' ? count + 1 : count
-  ), 0);
-  const score = Math.max(0, 100 - (errors * 15) - (warnings * 4) - (suppressedExceptionDebt * 6));
-  const status = score >= 90 ? 'excellent' : score >= 70 ? 'at-risk' : 'blocked';
+  const score = Math.max(0, 100 - (errors * 15) - (warnings * 4));
 
   return {
     ...(report.scanScope ? { scanScope: report.scanScope } : {}),
-    checkedAt: lifecycle.checkedAt,
+    checkedAt: getCurrentDate(options.currentDate).toISOString().slice(0, 10),
     owner: report.manifest.owner,
     score,
-    status,
+    status: errors > 0 ? 'blocked' : score >= 90 ? 'excellent' : 'at-risk',
     findings: {
       errors,
       warnings,
       total: report.findings.length,
     },
-    exceptionDebt: {
-      total: lifecycle.dependencyBoundaryCount,
-      expiringSoon: lifecycle.countsByExpiryBucket['expiring-soon'] ?? 0,
-      expired: lifecycle.countsByExpiryBucket.expired ?? 0,
-    },
     topRemediationSteps: [
-      errors > 0 ? 'Resolve blocking compliance findings before promotion.' : null,
-      lifecycle.countsByExpiryBucket.expired ? 'Remove or renew expired dependency-boundary exceptions.' : null,
-      lifecycle.countsByExpiryBucket['expiring-soon'] ? 'Backfill replacement work for exceptions nearing removeBy.' : null,
-      warnings > 0 ? 'Triage remaining warnings and convert accepted gaps into governed exceptions.' : null,
+      errors > 0 ? ALIGNMENT_ROUTE : null,
+      warnings > 0 ? 'Resolve the remaining warnings, and open a GDS issue for each part GDS does not export.' : null,
     ].filter(Boolean),
-    lifecycle,
   };
 }
 
@@ -292,11 +141,7 @@ function matchesScope(relativePath, scopes) {
   return scopes.some((scope) => globToRegExp(scope).test(normalizedRelativePath));
 }
 
-function isForbiddenImport(source, allowedImports, forbiddenImports) {
-  if (allowedImports.has(source)) {
-    return false;
-  }
-
+function isForbiddenImport(source, forbiddenImports) {
   return forbiddenImports.some((entry) => {
     if (entry.endsWith('/')) {
       return source.startsWith(entry);
@@ -361,45 +206,6 @@ function stripComments(source, { blankStrings = false } = {}) {
   return out;
 }
 
-function scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot) {
-  const findings = [];
-  const content = stripComments(readFileSync(filePath, 'utf8'));
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
-  const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
-
-  if (!isThemeOwnedPath(relativePath, manifest) && hasRawColor(stripVarFallbacksForColorScan(content))) {
-    findings.push({
-      rule: 'forbidden-color',
-      severity: 'error',
-      file: filePath,
-      message: 'Raw color literal found outside approved theme/token files.',
-    });
-  }
-
-  for (const { name, line } of findUnresolvedHtmlVars(content)) {
-    findings.push({
-      rule: 'standalone-html-unresolved-var',
-      severity: 'warn',
-      file: `${relativePath}:${line}`,
-      message: `Standalone HTML references "${name}" without loading the GDS stylesheet, so the variable does not resolve. Link the stylesheet, define the value, or serve the page through GDS.`,
-    });
-  }
-
-  for (const match of content.matchAll(IMPORT_SOURCE_PATTERN)) {
-    const source = match[1];
-    if (source && isForbiddenImport(source, allowedImports, forbiddenImports)) {
-      findings.push({
-        rule: 'forbidden-import',
-        severity: 'error',
-        file: filePath,
-        message: `Forbidden UI import detected (${source}); use canonical GDS surfaces instead.`,
-      });
-    }
-  }
-
-  return findings;
-}
-
 function scanDocumentationFile(filePath, staleReferences) {
   const findings = [];
   const content = readFileSync(filePath, 'utf8');
@@ -430,6 +236,8 @@ function inferStrictSurface(contract) {
   if (normalized.includes('admin') || normalized.includes('form') || normalized.includes('crud') || normalized.includes('workspace')) return 'admin';
   return null;
 }
+
+const CHART_LIBRARIES = /^(?:recharts|chart\.js|react-chartjs-2|d3(?:-[\w-]+)?|@nivo\/[\w-]+|victory|echarts(?:-for-react)?|apexcharts|react-apexcharts|highcharts(?:-react-official)?|@visx\/[\w-]+|plotly\.js|react-plotly\.js)(?:\/|$)/;
 
 const ADMIN_LOCAL_WRAPPER_NAMES = [
   'Anchor',
@@ -467,132 +275,126 @@ function isAdminStrictSource({ manifest, filePath }) {
     || /(?:^|\/)admin\//.test(normalizedPath);
 }
 
-function hasLocalAdminWrapperSignature(content) {
-  const wrapperAlternation = ADMIN_LOCAL_WRAPPER_NAMES.join('|');
-  const localDefinitionPattern = new RegExp(`(?:function|const|let|var)\\s+(?:${wrapperAlternation})\\b|(?:${wrapperAlternation})\\.Group\\s*=|Grid\\.Col\\s*=`);
-  if (localDefinitionPattern.test(content)) {
-    return true;
-  }
-
-  const localImportPattern = new RegExp(`import\\s+\\{[^}]*\\b(?:${wrapperAlternation})\\b[^}]*\\}\\s+from\\s+['"](?:\\.|\\.\\.|@/|~/|src/|components/)`);
-  return localImportPattern.test(content);
+function hasLocalAdminWrapperSignature(code, imports) {
+  const names = ADMIN_LOCAL_WRAPPER_NAMES.join('|');
+  return new RegExp(`(?:function|const|let|var)\\s+(?:${names})\\b|(?:${names})\\.Group\\s*=|Grid\\.Col\\s*=`).test(code)
+    || imports.some(({ specifier, named }) => /^(?:\.|@\/|~\/|src\/|components\/)/.test(specifier)
+      && named.some(({ imported }) => ADMIN_LOCAL_WRAPPER_NAMES.includes(imported)));
 }
 
-function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
+/** The source with string and template text blanked: sample code held as text declares nothing. */
+function codeOutsideStrings({ source, tokens }) {
+  let out = '';
+  let from = 0;
+  for (const { type, start, end } of tokens) {
+    if (type !== 'str') continue;
+    out += source.slice(from, start) + ' '.repeat(end - start);
+    from = end;
+  }
+  return out + source.slice(from);
+}
+
+/** Rules for local copies of a GDS part: adapters, shells, cards, uploads, charts, access and admin wrappers. */
+function scanLocalParts({ manifest, sources }) {
   const findings = [];
-  const strict = manifest.compliance ?? {};
-  const approvedBySurface = {
-    shell: new Set(strict.approvedShellPrimitives ?? []),
-    detail: new Set(strict.approvedDetailPrimitives ?? []),
-    listing: new Set(strict.approvedListingPrimitives ?? []),
-    action: new Set(strict.approvedActionPrimitives ?? []),
-    media: new Set(strict.approvedMediaPrimitives ?? []),
-    reporting: new Set(strict.approvedReportingPrimitives ?? []),
-    access: new Set(strict.approvedAccessPrimitives ?? []),
-    admin: new Set(strict.approvedAdminPrimitives ?? []),
-  };
-  const approvedTemporaryExceptions = new Set(strict.approvedTemporaryExceptions ?? []);
+  const byPath = new Map(sources.map((source) => [source.path, source]));
 
-  for (const adapter of manifest.localAdapters ?? []) {
-    if (!['active', 'exception'].includes(adapter.status)) {
-      continue;
-    }
-
+  for (const adapter of manifest.localAdapters) {
+    if (!isCheckedAdapter(adapter)) continue;
     const surface = inferStrictSurface(adapter.contract);
-    if (!surface) {
-      continue;
-    }
-
-    if (approvedBySurface[surface].has(adapter.contract) || approvedTemporaryExceptions.has(adapter.contract)) {
-      continue;
-    }
+    const source = byPath.get(manifestPathForm(adapter.path));
+    if (!surface || !source) continue;
+    const rendersGds = source.module.imports.some(({ specifier, typeOnly }) => !typeOnly && /^@sovereignsquad\/gds(?:-|\/|$)/.test(specifier));
+    if (rendersGds) continue;
 
     findings.push({
       rule: `strict.${surface}.local-adapter`,
       severity: 'error',
       file: adapter.path,
-      message: `Strict mode forbids local ${surface} adapter "${adapter.contract}". Migrate to the approved GDS primitive or declare a reviewed temporary exception.`,
+      message: `Local ${surface} adapter "${adapter.contract}" renders no GDS part, so it is a copy. Render the GDS part in it, or replace it with the GDS part.`,
     });
   }
 
-  for (const filePath of sourceFiles) {
-    const raw = readFileSync(filePath, 'utf8');
-    const content = stripComments(raw);
-    const imports = parseImports(raw);
+  for (const { path: filePath, text, module: { imports, parsed } } of sources) {
+    const content = stripComments(text);
+    const code = stripComments(codeOutsideStrings(parsed));
+    const rendersNative = (name) => nativeElements(parsed, name).length > 0;
+    const rendersMarkup = rendersNative(/^[a-zA-Z]/);
     const usesMantine = (name) => importsAny(imports, content, '@mantine/core', [name]);
     const usesGds = (...names) => importsAny(imports, content, GDS_ENTRY_SPECIFIER, names);
 
     if (usesMantine('AppShell')
-      || (/<MantineAppShell\b/.test(content) && !localNames(imports, GDS_ENTRY_SPECIFIER, 'AppShell').includes('MantineAppShell'))) {
+      || (/<MantineAppShell\b/.test(code) && !localNames(imports, GDS_ENTRY_SPECIFIER, 'AppShell').includes('MantineAppShell'))) {
       findings.push({
         rule: 'strict.shell.mantine-app-shell',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local Mantine AppShell wrappers. Use DiscoveryShell or the approved GDS shell wrapper.',
+        message: 'Local Mantine AppShell wrappers are not allowed. Use DiscoveryShell or the approved GDS shell wrapper.',
       });
     }
 
-    if (/(interface|type)\s+\w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*\s*[\{=]|export function \w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*/.test(content)
+    if (/(interface|type)\s+\w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*\s*[\{=]|export function \w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*/.test(code)
       && usesMantine('Button')
       && !usesGds('ActionBar')) {
       findings.push({
         rule: 'strict.action.legacy-wrapper',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local button/action wrapper implementations. Use the canonical GDS ActionBar and semantic actions.',
+        message: 'Do not write local button/action wrapper implementations. Use the canonical GDS ActionBar and semantic actions.',
       });
     }
 
-    if (/export function \w*(Listing|Venue|Event|Community|Product|Card)\w*\s*\(/.test(content)
+    if (/export function \w*(Listing|Venue|Event|Community|Product|Card)\w*\s*\(/.test(code)
       && usesMantine('Card')
       && !usesGds('ListingCard', 'PublicProductCard', 'PublicFoodCard', 'MediaCard')) {
       findings.push({
         rule: 'strict.listing.local-card-wrapper',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local listing/card wrappers backed by Mantine Card. Use ListingCard, PublicProductCard, PublicFoodCard, or MediaCard.',
+        message: 'Do not write local listing/card wrappers backed by Mantine Card. Use ListingCard, PublicProductCard, PublicFoodCard, or MediaCard.',
       });
     }
 
-    if (/export function \w*(Upload|Media|Asset|ImagePicker|Dropzone)\w*\s*\(/.test(content)
-      && (/<input[^>]+type=["']file["']/.test(content) || /\bDropzone\b/.test(content))
+    if (/export function \w*(Upload|Media|Asset|ImagePicker|Dropzone)\w*\s*\(/.test(code)
+      && ((rendersNative(/^input$/) && /<input[^>]+type=["']file["']/.test(content)) || /\bDropzone\b/.test(code))
       && !usesGds('MediaField', 'UploadDropzone')) {
       findings.push({
         rule: 'strict.media.local-upload-wrapper',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local media/upload wrappers. Use MediaField and UploadDropzone while keeping storage logic product-owned.',
+        message: 'Do not write local media/upload wrappers. Use MediaField and UploadDropzone while keeping storage logic product-owned.',
       });
     }
 
-    if (/export function \w*(Report|Chart|Evidence|Analytics|Metric)\w*\s*\(/.test(content)
-      && (/\bChart\b|recharts|chart\.js|<canvas\b|svg\s+role=["']img["']/.test(content))
+    if (/export function \w*(Report|Chart|Evidence|Analytics|Metric)\w*\s*\(/.test(code)
+      && (imports.some(({ specifier }) => CHART_LIBRARIES.test(specifier)) || rendersNative(/^canvas$/) || (rendersNative(/^svg$/) && /<svg\s[^>]*role=["']img["']/.test(content)))
       && !usesGds('ReportingSection', 'PeriodSelector', 'EvidencePanel', 'ChartTokenPanel', 'StatsSection', 'MetricCard')) {
       findings.push({
         rule: 'strict.reporting.local-chart-wrapper',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local reporting/chart wrappers without the GDS reporting contract. Use ReportingSection, EvidencePanel, PeriodSelector, and ChartTokenPanel.',
+        message: 'Do not write local reporting/chart wrappers without the GDS reporting contract. Use ReportingSection, EvidencePanel, PeriodSelector, and ChartTokenPanel.',
       });
     }
 
-    if (/export function \w*(Auth|Login|Social|AccessDenied|Protected|Recovery)\w*\s*\(/.test(content)
+    if (/export function \w*(Auth|Login|Social|AccessDenied|Protected|Recovery)\w*\s*\(/.test(code)
+      && rendersMarkup
       && (/\b(google|apple|github|microsoft|facebook)\b/i.test(content) || /Access denied|Sign in required|Session expired/i.test(content))
       && !usesGds('AuthShell', 'ProviderIdentityButton', 'ProviderIdentityButtonGroup', 'SocialAuthButtons', 'AccessSummary', 'AccessRecoveryPanel')) {
       findings.push({
         rule: 'strict.access.local-auth-wrapper',
         severity: 'error',
         file: filePath,
-        message: 'Strict mode forbids local auth/access wrappers. Use AuthShell, provider identity controls, AccessSummary, and AccessRecoveryPanel.',
+        message: 'Do not write local auth/access wrappers. Use AuthShell, provider identity controls, AccessSummary, and AccessRecoveryPanel.',
       });
     }
 
-    if (isAdminStrictSource({ manifest, filePath }) && hasLocalAdminWrapperSignature(content)) {
+    if (rendersMarkup && isAdminStrictSource({ manifest, filePath }) && hasLocalAdminWrapperSignature(code, imports)) {
       findings.push({
         rule: 'strict.admin.local-wrapper',
         severity: 'error',
         file: filePath,
-        message: STRICT_RULE_METADATA['strict.admin.local-wrapper'].remediation,
+        message: REMEDIATION['strict.admin.local-wrapper'],
       });
     }
   }
@@ -605,73 +407,31 @@ function manifestPathForm(value) {
   return normalizePath(String(value)).replace(/^(?:\.\/)+/, '').replace(/\/+$/, '').replace(/^\.$/, '');
 }
 
-/** Directory holding every file a scope glob can match. */
-function staticDirectory(pattern) {
-  const segments = manifestPathForm(pattern).split('/');
-  const wildcard = segments.findIndex((segment) => segment.includes('*'));
-  return segments.slice(0, wildcard === -1 ? -1 : wildcard).join('/');
-}
-
-function hasMatchingFile(manifestRoot, directory, pattern) {
-  return readdirSync(resolve(manifestRoot, directory), { withFileTypes: true })
-    .some((entry) => !entry.isDirectory() && matchesScope(directory ? `${directory}/${entry.name}` : entry.name, [pattern]));
-}
-
-/** Skip reasons for a scope, from the paths it names and the git-ignored paths it matches. */
-function explainUnmatchedScope(manifestRoot, scope, gitIgnored) {
-  const pattern = manifestPathForm(scope);
-  const wildcard = pattern.includes('*');
-  if (!wildcard && !existsSync(resolve(manifestRoot, pattern))) return [];
-  const directory = wildcard ? staticDirectory(pattern) : pattern;
-  const reason = findSkipReason(manifestRoot, directory, gitIgnored);
-  // git also lists a directory that merely holds nothing but ignored directories, so a
-  // scope limited to one directory's own files needs a matching file there.
-  const ownFilesOnly = wildcard && pattern.lastIndexOf('/') < pattern.indexOf('*') && !pattern.includes('**');
-  if (reason === 'git-ignore' && ownFilesOnly && !hasMatchingFile(manifestRoot, directory, pattern)) return [];
-  if (reason) return [reason];
-  const segments = pattern.split('/');
-  if (!wildcard || segments.includes('..')) return [];
-
-  // Directory names written after the first wildcard, which no single path can be read for.
-  const named = segments.slice(segments.findIndex((segment) => segment.includes('*')) + 1, -1)
-    .map(skippedNameReason)
-    .filter(Boolean);
-  if (named.length) return named;
-
-  // git lists a wholly ignored directory as one entry, which is not a file the scope matches.
-  return [...gitIgnored].some((path) => matchesScope(path, [pattern]) && statSync(resolve(manifestRoot, path)).isFile())
-    ? ['git-ignore']
-    : [];
-}
+const isCheckedAdapter = ({ status }) => status === 'active' || status === 'exception';
 
 function isWithin(path, directory) {
   return directory === '' || path === directory || path.startsWith(`${directory}/`);
 }
 
-/** Declared paths that exist but that no source rule reads. */
-function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored }) {
-  const notices = [];
-  const isRead = rawCssConfig(manifest) ? (path) => isScanned(path) || isStylesheet(path) : isScanned;
-  const extensionOf = (path) => extname(path).toLowerCase();
-
-  for (const exception of manifest.approvedExceptions ?? []) {
-    for (const path of repositoryFiles) {
-      if (!isRead(path) && matchesScope(path, exception.scope ?? [])) {
-        notices.push({
-          rule: 'path-not-scanned', field: 'approvedExceptions[].scope', surface: exception.surface, path, extension: extensionOf(path),
-        });
-      }
-    }
-  }
+/** Declared paths that exist but that no source rule reads, and ignore patterns that cover interface files. */
+function collectNotices({ manifestRoot, manifest, files, walked, notApplied }) {
+  const isRead = (path) => isScanned(path) || isStylesheet(path) || isHtml(path);
+  const notices = notApplied.map(({ pattern, files: covered, reason }) => ({
+    rule: 'ignore-path-not-applied',
+    field: 'compliance.ignorePaths',
+    path: pattern,
+    files: covered,
+    reason: `checked anyway: ${covered.slice(0, 3).join(', ')}${covered.length > 3 ? ` and ${covered.length - 3} more` : ''}; ${reason}`,
+  }));
 
   for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
     const surface = manifestPathForm(surfacePath);
     const absolutePath = resolve(manifestRoot, surface);
     if (!existsSync(absolutePath)) continue;
-    if (repositoryFiles.some((path) => isWithin(path, surface) && isRead(path))) continue;
+    if (files.some((path) => isWithin(path, surface) && isRead(path))) continue;
 
-    const reason = findSkipReason(manifestRoot, surface, gitIgnored);
-    const extension = statSync(absolutePath).isFile() ? extensionOf(surface) : null;
+    const reason = findSkipReason(manifestRoot, surface, walked.ignored);
+    const extension = statSync(absolutePath).isFile() ? extname(surface).toLowerCase() : null;
     notices.push({
       rule: 'path-not-scanned',
       field: 'compliance.protectedSurfacePaths',
@@ -684,305 +444,78 @@ function collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored })
   return notices;
 }
 
-function validateIgnorePaths({ ignorePaths, manifest, repositoryFiles }) {
-  const findings = [];
-  const report = (message) => findings.push({ rule: 'ignore-path-hides-governed-surface', severity: 'error', message });
+const isHtml = (path) => /\.html?$/i.test(path);
 
-  for (const pattern of ignorePaths) {
-    for (const surfacePath of manifest.compliance?.protectedSurfacePaths ?? []) {
-      const surface = manifestPathForm(surfacePath);
-      if (matchesScope(surface, [pattern])
-        || repositoryFiles.some((path) => isWithin(path, surface) && matchesScope(path, [pattern]))) {
-        report(`compliance.ignorePaths entry "${pattern}" hides protected surface "${surfacePath}". Narrow the pattern.`);
-      }
+const CSS_RULES = { selector: 'strict.internal-selector', breakpoint: 'strict.raw-breakpoint', import: 'strict.import.mantine-styles' };
+
+/** Hand-written values in stylesheets, HTML pages and web app manifests. */
+function scanDocuments({ files, read }) {
+  const located = (path, findings) => findings.map(({ kind, line, message }) => ({
+    rule: CSS_RULES[kind] ?? 'strict.raw-css-value', severity: 'error', file: `${path}:${line}`, message,
+  }));
+  return files.flatMap((path) => {
+    if (isStylesheet(path)) return located(path, findRawCssValues(read(path), { preprocessor: !/\.css$/i.test(path) }));
+    if (isHtml(path)) return located(path, findRawHtmlValues(read(path)));
+    if (/\.webmanifest$|(?:^|\/)manifest\.json$/i.test(path)) {
+      return located(path, [...read(path).matchAll(/"(theme_color|background_color)"\s*:\s*"([^"]*)"/g)]
+        .filter(([, , value]) => isColorLiteral(value))
+        .map((match) => ({
+          line: read(path).slice(0, match.index).split('\n').length,
+          message: `Colour literal ${match[2]} in ${match[1]}. Generate the web app manifest with getGdsWebAppManifest from the GDS theme colours.`,
+        })));
     }
-  }
-
-  for (const exception of manifest.approvedExceptions ?? []) {
-    const matches = repositoryFiles.filter((path) => matchesScope(path, exception.scope ?? []));
-    if (matches.length && matches.every((path) => matchesScope(path, ignorePaths))) {
-      report(`compliance.ignorePaths hides every file in the scope of approved exception "${exception.surface}". Narrow the pattern or remove the exception.`);
-    }
-  }
-
-  return findings;
-}
-
-function validateApprovedExceptionsAgainstRepo({ manifestRoot, manifest, walkedFiles, gitIgnored }) {
-  const findings = [];
-
-  for (const exception of manifest.approvedExceptions ?? []) {
-    const scopes = exception.scope ?? [];
-    // A scope hidden only by `compliance.ignorePaths` is reported by validateIgnorePaths.
-    if (!scopes.length || walkedFiles.some((path) => matchesScope(path, scopes))) {
-      continue;
-    }
-
-    const reasons = new Set(scopes.flatMap((scope) => explainUnmatchedScope(manifestRoot, scope, gitIgnored)).map(describeSkip));
-    findings.push({
-      rule: 'exception-scope-no-matches',
-      severity: 'error',
-      file: exception.surface,
-      message: reasons.size
-        ? `Approved exception "${exception.surface}" matches no scanned file. Its scope points at paths that are not scanned because of ${[...reasons].join(' and ')}. Remove the exception or point it at first-party source.`
-        : `Approved exception "${exception.surface}" does not match any files in the repository (${scopes.join(', ')}). Remove the stale exception or narrow it to the real implementation path.`,
-    });
-  }
-
-  for (const adapter of manifest.localAdapters ?? []) {
-    if (adapter.status !== 'exception') {
-      continue;
-    }
-
-    const normalizedAdapterPath = normalizePath(adapter.path).replace(/^\.\//, '');
-    const coveredByApprovedException = (manifest.approvedExceptions ?? []).some((exception) =>
-      matchesScope(normalizedAdapterPath, exception.scope ?? []));
-
-    if (!coveredByApprovedException) {
-      findings.push({
-        rule: 'exception-adapter-outside-scope',
-        severity: 'error',
-        file: adapter.path,
-        message: `Local adapter exception "${adapter.contract}" is not covered by any approved exception scope. Tie exception adapters to a reviewed narrow exception instead of leaving local authority unbounded.`,
-      });
-    }
-  }
-
-  return findings;
-}
-
-function isCoveredByApprovedException(relativePath, approvedExceptions = []) {
-  return approvedExceptions.some((exception) => matchesScope(relativePath, exception.scope ?? []));
-}
-
-function getSuppressionDecision({ rule, relativePath, manifest }) {
-  const metadata = STRICT_RULE_METADATA[rule];
-  if (!metadata) {
-    return { suppressed: false, reason: 'Rule has no suppression metadata.' };
-  }
-
-  const candidates = (manifest.approvedExceptions ?? []).filter((exception) =>
-    matchesScope(relativePath, exception.scope ?? []));
-
-  for (const exception of candidates) {
-    if (!['approved', 'temporary'].includes(exception.status)) {
-      continue;
-    }
-    if (!metadata.allowedExceptionCategories.includes(exception.category)) {
-      continue;
-    }
-    return { suppressed: true, exceptionSurface: exception.surface };
-  }
-
-  if (candidates.length > 0) {
-    return {
-      suppressed: false,
-      reason: `Matching exception scope exists, but category/status does not allow ${metadata.family}.`,
-    };
-  }
-
-  return { suppressed: false, reason: 'No approved exception scope matched.' };
-}
-
-function pushStrictFinding({ findings, manifest, normalizedRoot, filePath, rule, message, severity = 'error' }) {
-  const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
-  const decision = getSuppressionDecision({ rule, relativePath, manifest });
-  if (decision.suppressed) {
-    return;
-  }
-  findings.push({
-    rule,
-    severity,
-    file: relativePath,
-    message,
+    return [];
   });
 }
 
-function isThemeOwnedPath(relativePath, manifest) {
-  return /(?:^|\/)(?:theme|tokens)\//.test(relativePath)
-    || matchesScope(relativePath, manifest.compliance?.themeOwnershipPaths ?? []);
-}
-
-function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
-  const findings = [];
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
-
-  for (const filePath of sourceFiles) {
-    const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
-    const content = stripComments(readFileSync(filePath, 'utf8'));
-    const inGdsPackage = /(^|\/)packages\/gds-(?:core|admin|theme)\//.test(relativePath);
-    const inDocumentation = /\.(md|mdx)$/.test(relativePath) || /(^|\/)docs\//.test(relativePath);
-    const themeOwnedPath = isThemeOwnedPath(relativePath, manifest);
-
-    if (!inGdsPackage && /from\s+['"]@mantine\/core['"]/.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.import.mantine-core',
-        message: `${STRICT_RULE_METADATA['strict.import.mantine-core'].remediation}`,
-      });
-    }
-
-    if (!inGdsPackage && /from\s+['"]@tabler\/icons-react['"]/.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.import.tabler-icons',
-        message: `${STRICT_RULE_METADATA['strict.import.tabler-icons'].remediation}`,
-      });
-    }
-
-    // Case-sensitive here and in strict.raw-table: JSX intrinsic elements are lowercase;
-    // `<Button>`, `<Select>`, `<Table>` are components.
-    if (!inDocumentation && hasRawControl(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.raw-control',
-        message: `${STRICT_RULE_METADATA['strict.raw-control'].remediation}`,
-      });
-    }
-
-    if (hasBrowserDialog(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.browser-dialog',
-        message: `${STRICT_RULE_METADATA['strict.browser-dialog'].remediation}`,
-      });
-    }
-
-    if (!inDocumentation && /<(table|th|td)\b/.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.raw-table',
-        message: `${STRICT_RULE_METADATA['strict.raw-table'].remediation}`,
-      });
-    }
-
-    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && hasRawColor(stripVarFallbacksForColorScan(content))) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.raw-color',
-        message: `${STRICT_RULE_METADATA['strict.raw-color'].remediation}`,
-      });
-    }
-
-    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && INLINE_COLOR_STYLE_PATTERN.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.inline-color',
-        message: `${STRICT_RULE_METADATA['strict.inline-color'].remediation}`,
-      });
-    }
-
-    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && NON_TOKEN_RADIUS_PATTERN.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.non-token-radius',
-        message: `${STRICT_RULE_METADATA['strict.non-token-radius'].remediation}`,
-      });
-    }
-
-    if (/style\s*=\s*\{\s*\{/.test(content)) {
-      pushStrictFinding({
-        findings,
-        manifest,
-        normalizedRoot,
-        filePath,
-        rule: 'strict.inline-style',
-        severity: manifest.compliance?.strictMode === true ? 'error' : 'warn',
-        message: `${STRICT_RULE_METADATA['strict.inline-style'].remediation}`,
-      });
-    }
-
-    if (/components\/gds\//.test(relativePath)) {
-      const declared = (manifest.localAdapters ?? []).some((adapter) => normalizePath(adapter.path).replace(/^\.\//, '') === relativePath);
-      if (!declared) {
-        pushStrictFinding({
-          findings,
-          manifest,
-          normalizedRoot,
-          filePath,
-          rule: 'strict.local-gds-adapter',
-          message: `${STRICT_RULE_METADATA['strict.local-gds-adapter'].remediation}`,
-        });
-      }
-    }
-  }
-
-  return findings;
-}
-
-const isStylesheet = (path) => extname(path).toLowerCase() === '.css';
-
-/** `compliance.rawCssValues` when the rule is switched on, or null. */
-function rawCssConfig(manifest) {
-  const config = manifest.compliance?.rawCssValues;
-  return config?.enabled === true ? config : null;
-}
-
-/** Findings of `strict.raw-css-value` that exceptions and theme ownership leave, before the baseline. */
-function scanStylesheets({ manifest, stylesheets, manifestRoot }) {
-  return stylesheets.flatMap((path) => {
-    const inGdsPackage = /(^|\/)packages\/gds-(?:core|admin|theme)\//.test(path);
-    const inDocumentation = /(^|\/)docs\//.test(path);
-    if (inGdsPackage || inDocumentation || isThemeOwnedPath(path, manifest)
-      || getSuppressionDecision({ rule: 'strict.raw-css-value', relativePath: path, manifest }).suppressed) {
-      return [];
-    }
-    return findRawCssValues(readFileSync(join(manifestRoot, path), 'utf8')).map((finding) => ({ ...finding, file: path }));
+/** Native JSX elements whose name matches `name`, as token indexes. */
+function nativeElements({ tokens }, name) {
+  return tokens.flatMap((token, i) => {
+    const tag = tokens[i + 1];
+    if (token.type !== 'punct' || token.value !== '<' || tag?.type !== 'id' || tag.start !== token.end || !name.test(tag.value)) return [];
+    const previous = tokens[i - 1];
+    // `Array<string>` and `a<b` continue an expression.
+    const continues = previous && previous.end === token.start && (previous.type === 'id' || previous.value === ')' || previous.value === ']');
+    return continues ? [] : [i + 1];
   });
 }
 
-const asCssFinding = ({ file, line, message }) => ({ rule: 'strict.raw-css-value', severity: 'error', file: `${file}:${line}`, message });
+/** Rules for one source file: imports, native controls, dialogs, tables and hand-written values. */
+function scanSource({ path, text, module, forbiddenImports, manifest }) {
+  const findings = [];
+  const { parsed } = module;
+  const { tokens, source } = parsed;
+  const locate = createLocator(source);
+  const report = (rule, line, message, severity = 'error') => findings.push({ rule, severity, file: `${path}:${line}`, message });
+  const lineOf = (index) => locate(tokens[index].start).line;
 
-function checkStylesheets({ manifest, config, stylesheets, manifestRoot }) {
-  const found = scanStylesheets({ manifest, stylesheets, manifestRoot });
-  if (!config.baseline) return found.map(asCssFinding);
-
-  let entries;
-  try {
-    entries = readCssBaseline(resolve(manifestRoot, config.baseline)) ?? [];
-  } catch {
-    return [{
-      rule: 'raw-css-baseline-invalid',
-      severity: 'error',
-      file: config.baseline,
-      message: `Baseline "${config.baseline}" cannot be read. Delete it and run gds-compliance update-baseline.`,
-    }, ...found.map(asCssFinding)];
+  for (const { specifier, index } of readImports(parsed)) {
+    if (isForbiddenImport(specifier, forbiddenImports)) {
+      report('forbidden-import', lineOf(index), `Forbidden UI import detected (${specifier}); use canonical GDS surfaces instead.`);
+    }
   }
+  for (const { rule, severity, index, message } of findDirectImports(parsed)) report(rule, lineOf(index), message, severity);
+  for (const { rule, line, message } of findSourceViolations(module)) report(rule, line, message);
 
-  const { fresh, stale } = compareWithBaseline(found, entries);
-  return [
-    ...fresh.map(asCssFinding),
-    ...stale.map((entry) => ({
-      rule: 'raw-css-baseline-stale',
-      severity: 'error',
-      file: config.baseline,
-      message: `The baseline allows ${entry.count} more "${entry.property}: ${entry.value}" (${entry.kind}) in ${entry.file} than the file holds. Run gds-compliance update-baseline to shrink it.`,
-    })),
-  ];
+  for (const index of nativeElements(parsed, /^(?:button|input|select|textarea)$/)) {
+    // `<input type="hidden">` renders nothing.
+    const attributes = source.slice(tokens[index].end, findTagEnd(source, tokens[index].end));
+    if (tokens[index].value === 'input' && /(?<![\w-])type\s*=\s*(?:\{\s*)?["'`]hidden["'`]/.test(attributes)) continue;
+    report('strict.raw-control', lineOf(index), REMEDIATION['strict.raw-control']);
+  }
+  for (const index of nativeElements(parsed, /^table$/)) report('strict.raw-table', lineOf(index), REMEDIATION['strict.raw-table']);
+
+  if (hasBrowserDialog(stripComments(text))) {
+    findings.push({ rule: 'strict.browser-dialog', severity: 'error', file: path, message: REMEDIATION['strict.browser-dialog'] });
+  }
+  for (const { name, line } of findUnresolvedHtmlVars(stripComments(text))) {
+    report('standalone-html-unresolved-var', line,
+      `Standalone HTML references "${name}" without loading the GDS stylesheet, so the variable does not resolve. Link the stylesheet, define the value, or serve the page through GDS.`, 'warn');
+  }
+  if (/components\/gds\//.test(path) && !manifest.localAdapters.some((adapter) => manifestPathForm(adapter.path) === path)) {
+    findings.push({ rule: 'strict.local-gds-adapter', severity: 'error', file: path, message: REMEDIATION['strict.local-gds-adapter'] });
+  }
+  return findings;
 }
 
 function normalizeProviderId(value) {
@@ -1058,16 +591,6 @@ function findTagEnd(content, start) {
     }
   }
   return index;
-}
-
-/** A native control other than `<input type="hidden">`, which renders nothing. */
-function hasRawControl(content) {
-  return [...content.matchAll(/<(button|input|select|textarea)\b/g)].some((match) => {
-    if (match[1] !== 'input') return true;
-    const start = match.index + match[0].length;
-    const attributes = content.slice(start, findTagEnd(content, start));
-    return !/(?<![\w-])type\s*=\s*(?:\{\s*)?\\?["'`]hidden\\?["'`]/.test(attributes);
-  });
 }
 
 /** Reads each `<Name ...>children</Name>` or `<Name ... />` element, skipping `>` inside braces and quotes. */
@@ -1252,57 +775,40 @@ function scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }) {
   return findings;
 }
 
-function findThemeOwnershipFiles({ manifestRoot, sourceFiles, themeOwnershipPaths = [] }) {
-  if (!themeOwnershipPaths.length) {
-    return [];
-  }
-
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
-  return sourceFiles.filter((absolutePath) => {
-    const relativePath = normalizePath(absolutePath).replace(`${normalizedRoot}/`, '');
-    return themeOwnershipPaths.some((scope) => matchesScope(relativePath, [scope]));
-  });
-}
-
-function scanThemeGovernance({ manifestRoot, manifest, sourceFiles }) {
+/** A local theme built beside the GDS theme API, anywhere in the application. */
+function scanThemeGovernance({ manifest, sources }) {
+  const approvedThemeLanes = manifest.compliance?.approvedThemeLanes ?? DEFAULT_APPROVED_THEME_LANES;
+  const lanes = approvedThemeLanes.length ? approvedThemeLanes : DEFAULT_APPROVED_THEME_LANES;
   const findings = [];
-  const approvedThemeLanes = new Set(manifest.compliance?.approvedThemeLanes ?? DEFAULT_APPROVED_THEME_LANES);
-  const themeOwnershipPaths = manifest.compliance?.themeOwnershipPaths ?? [];
-  const themeFiles = findThemeOwnershipFiles({ manifestRoot, sourceFiles, themeOwnershipPaths });
-  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
 
-  for (const filePath of themeFiles) {
-    const content = stripComments(readFileSync(filePath, 'utf8'));
-    const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
+  for (const { path, module: { imports, parsed: { tokens } } } of sources) {
+    const uses = (specifier, names) => names.some((name) => localNames(imports, specifier, name)
+      .some((local) => tokens.some((token, i) => token.type === 'id' && token.value === local.split('.').at(-1) && tokens[i + 1]?.value === '(')));
 
-    if (isCoveredByApprovedException(relativePath, manifest.approvedExceptions ?? [])) {
-      continue;
-    }
-
-    const importsExtendHelper = parseImports(content).some((entry) => !entry.typeOnly && !entry.reExport
-      && /^@sovereignsquad\/gds(?:-theme)?(?:\/(?:client|server))?$/.test(entry.specifier)
-      && entry.named.some((binding) => binding.imported === 'extendGdsTheme'));
-    if (importsExtendHelper) {
+    if (imports.some((entry) => !entry.typeOnly && !entry.reExport && GDS_THEME_SPECIFIER.test(entry.specifier)
+      && entry.named.some((binding) => binding.imported === 'extendGdsTheme'))) {
       findings.push({
         rule: 'theme.noncanonical-extend-helper',
         severity: 'error',
-        file: relativePath,
-        message: `Theme ownership file "${relativePath}" imports extendGdsTheme(...). Consumer repos must use approved theme lanes (${[...approvedThemeLanes].join(', ')}) instead of a custom branding-layer helper.`,
+        file: path,
+        message: `"${path}" imports extendGdsTheme(...). Use an approved theme lane (${lanes.join(', ')}) instead of a custom branding-layer helper.`,
       });
     }
 
-    if (/\b(createTheme|mergeMantineTheme|mergeThemeOverrides)\s*\(/.test(content)) {
+    if (uses('@mantine/core', ['createTheme', 'mergeMantineTheme', 'mergeThemeOverrides'])) {
       findings.push({
         rule: 'theme.parallel-branding-layer',
         severity: 'error',
-        file: relativePath,
-        message: `Theme ownership file "${relativePath}" creates a local Mantine theme layer outside the approved GDS theme lanes. Use a shipped preset or createPublicBrandTheme(...) instead of a parallel branding authority.`,
+        file: path,
+        message: `"${path}" creates a Mantine theme outside the approved GDS theme lanes. Use a shipped preset or createPublicBrandTheme(...) instead of a parallel branding authority.`,
       });
     }
   }
 
   return findings;
 }
+
+const GDS_THEME_SPECIFIER = /^@sovereignsquad\/gds(?:-theme)?(?:\/(?:client|server))?$/;
 
 function loadManifest(manifestPath) {
   const absoluteManifestPath = resolve(manifestPath);
@@ -1329,53 +835,36 @@ export function runManifestValidation({ manifestPath }) {
 /**
  * Runs `runManifestValidation` and then the repository rules, so its findings include every
  * manifest finding. A manifest that is not a JSON object is not scanned, and the report then
- * has no `scanScope`. `notices` lists declared paths no rule reads.
+ * has no `scanScope`. `notices` lists declared paths no rule reads and ignore patterns that cover
+ * interface files. No manifest entry allows a violation.
  */
-export function runComplianceCheck({ manifestPath, currentDate }) {
+export function runComplianceCheck({ manifestPath }) {
   const manifestRoot = dirname(resolve(manifestPath));
   const { isObject, report } = loadManifest(manifestPath);
   if (!isObject) {
     return { ...report, notices: [] };
   }
   const { manifest, findings, skippedAdapters } = report;
-  const resolvedCurrentDate = getCurrentDate(currentDate);
-  const allowedImports = new Set();
-  const documentationPaths = manifest.compliance?.documentationPaths ?? [];
+  const compliance = manifest.compliance ?? {};
+  const protectedSurfacePaths = compliance.protectedSurfacePaths ?? [];
   const staleDocumentationReferences = [
     ...DEFAULT_STALE_DOCUMENTATION_REFERENCES,
-    ...(manifest.compliance?.staleDocumentationReferences ?? []),
+    ...(compliance.staleDocumentationReferences ?? []),
   ];
-  const protectedSurfacePaths = manifest.compliance?.protectedSurfacePaths ?? [];
-  const forbiddenImports = [
-    ...DEFAULT_FORBIDDEN_IMPORTS,
-    ...(manifest.compliance?.bannedImports ?? []),
-  ];
-  const strictMode = manifest.compliance?.strictMode === true;
+  const forbiddenImports = [...DEFAULT_FORBIDDEN_IMPORTS, ...(compliance.bannedImports ?? [])];
 
-  for (const exception of manifest.approvedExceptions ?? []) {
-    if (exception.dependency) {
-      allowedImports.add(exception.dependency);
-    }
-    for (const value of exception.allowImports ?? []) {
-      allowedImports.add(value);
+  for (const adapter of manifest.localAdapters) {
+    if (isCheckedAdapter(adapter) && !existsSync(resolve(manifestRoot, adapter.path))) {
+      findings.push({
+        rule: 'missing-adapter',
+        severity: 'error',
+        file: adapter.path,
+        message: `Declared adapter path does not exist: ${adapter.path}`,
+      });
     }
   }
 
-  for (const adapter of manifest.localAdapters ?? []) {
-    if (adapter.status === 'active' || adapter.status === 'exception') {
-      const adapterPath = resolve(manifestRoot, adapter.path);
-      if (!existsSync(adapterPath)) {
-        findings.push({
-          rule: 'missing-adapter',
-          severity: 'error',
-          file: adapter.path,
-          message: `Declared adapter path does not exist: ${adapter.path}`,
-        });
-      }
-    }
-  }
-
-  for (const documentationPath of documentationPaths) {
+  for (const documentationPath of compliance.documentationPaths ?? []) {
     const absoluteDocumentationPath = resolve(manifestRoot, documentationPath);
     if (!existsSync(absoluteDocumentationPath)) {
       findings.push({
@@ -1391,8 +880,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   }
 
   for (const protectedSurfacePath of protectedSurfacePaths) {
-    const absoluteProtectedSurfacePath = resolve(manifestRoot, manifestPathForm(protectedSurfacePath));
-    if (!existsSync(absoluteProtectedSurfacePath)) {
+    if (!existsSync(resolve(manifestRoot, manifestPathForm(protectedSurfacePath)))) {
       findings.push({
         rule: 'missing-protected-surface',
         severity: 'error',
@@ -1402,98 +890,61 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     }
   }
 
-  const walked = walkRepository(manifestRoot);
-  const declaredIgnorePaths = manifest.compliance?.ignorePaths;
-  const ignorePaths = Array.isArray(declaredIgnorePaths)
-    ? declaredIgnorePaths.filter((entry) => typeof entry === 'string' && entry.length > 0)
+  const ignorePaths = Array.isArray(compliance.ignorePaths)
+    ? compliance.ignorePaths.filter((entry) => typeof entry === 'string' && entry.length > 0)
     : [];
-  const repositoryFiles = walked.files.filter((path) => !matchesScope(path, ignorePaths));
-  const sourceFiles = repositoryFiles
-    .filter(isScanned)
-    .map((path) => join(manifestRoot, path));
-  findings.push(...validateIgnorePaths({ ignorePaths, manifest, repositoryFiles: walked.files }));
-  for (const filePath of sourceFiles) {
-    findings.push(...scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot));
-  }
+  const protectedPaths = protectedSurfacePaths.map(manifestPathForm);
+  const { files, read, moduleOf, notApplied, walked, testFileCount } = collectInterface({
+    root: manifestRoot, ignorePaths, protectedPaths, matches: matchesScope,
+  });
+  const sources = files.filter(isScanned).map((path) => ({ path, text: read(path), module: moduleOf(path) }));
+  const sourceFiles = sources.map(({ path }) => resolve(manifestRoot, path));
 
-  findings.push(...validateRemovalDates(manifest, resolvedCurrentDate));
-  findings.push(...validateApprovedExceptionsAgainstRepo({
-    manifestRoot,
-    manifest,
-    walkedFiles: walked.files,
-    gitIgnored: walked.ignored,
-  }));
-  findings.push(...scanThemeGovernance({ manifestRoot, manifest, sourceFiles }));
+  for (const source of sources) findings.push(...scanSource({ ...source, forbiddenImports, manifest }));
+  findings.push(...scanDocuments({ files, read }));
+  findings.push(...scanLocalParts({ manifest, sources }));
+  findings.push(...scanThemeGovernance({ manifest, sources }));
   findings.push(...scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }));
   findings.push(...scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }));
 
-  if (protectedSurfacePaths.length) {
-    const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, manifestPathForm(value))));
-
-    for (const filePath of sourceFiles) {
-      const normalizedFilePath = normalizePath(filePath);
-      const isProtectedSurface = normalizedProtectedSurfacePaths.some((protectedSurfacePath) =>
-        normalizedFilePath === protectedSurfacePath || normalizedFilePath.startsWith(`${protectedSurfacePath}/`));
-
-      if (!isProtectedSurface) {
-        continue;
-      }
-
-      const content = stripComments(readFileSync(filePath, 'utf8'));
-      if (/className\s*=\s*["'`][^"'`]*(?:bg-|text-|border-|rounded-|shadow-|grid |flex |px-|py-|mx-|my-)/.test(content)) {
-        findings.push({
-          rule: 'protected-surface-utility-drift',
-          severity: 'warn',
-          file: filePath,
-          message: 'Protected surface contains utility-style className tokens. Prefer canonical GDS surfaces or Mantine-native styling for governed files.',
-        });
-      }
+  for (const { path, text } of sources) {
+    if (!protectedPaths.some((surface) => isWithin(path, surface))) continue;
+    if (/className\s*=\s*["'`][^"'`]*(?:bg-|text-|border-|rounded-|shadow-|grid |flex |px-|py-|mx-|my-)/.test(stripComments(text))) {
+      findings.push({
+        rule: 'protected-surface-utility-drift',
+        severity: 'warn',
+        file: path,
+        message: 'Protected surface contains utility-style className tokens. Prefer canonical GDS surfaces for governed files.',
+      });
     }
   }
-
-  if (strictMode) {
-    findings.push(...runStrictCompliance({ manifest, manifestRoot, sourceFiles }));
-    findings.push(...scanStrictConsumerViolations({ manifest, manifestRoot, sourceFiles }));
-  }
-
-  const rawCss = rawCssConfig(manifest);
-  const stylesheets = rawCss ? repositoryFiles.filter(isStylesheet) : [];
-  if (rawCss) {
-    findings.push(...checkStylesheets({ manifest, config: rawCss, stylesheets, manifestRoot }));
-  }
+  findings.push(...findSupersededEntries(manifest));
 
   return {
     manifest,
     findings,
     skippedAdapters,
-    notices: collectNotices({ manifestRoot, manifest, repositoryFiles, gitIgnored: walked.ignored }),
+    notices: collectNotices({ manifestRoot, manifest, files, walked, notApplied }),
     scanScope: {
       defaultIgnoredDirectories: [...DEFAULT_IGNORED_DIRECTORIES],
       structuralSkips: walked.structuralSkips,
       gitIgnoreApplied: walked.gitIgnoreApplied,
       ignorePaths,
-      scannedFileCount: sourceFiles.length,
-      ...(rawCss ? { scannedStylesheetCount: stylesheets.length } : {}),
+      scannedFileCount: sources.length,
+      scannedStylesheetCount: files.filter(isStylesheet).length,
+      scannedPageCount: files.filter(isHtml).length,
+      testFileCount,
     },
   };
 }
 
 /**
- * Creates or shrinks the `compliance.rawCssValues.baseline` file. A new file records every
- * finding; an existing one only loses entries. `refused` counts findings it does not accept.
+ * Throws: there is no baseline to update.
+ *
+ * @deprecated Deprecated in 8.0.0. Removed in 10.0.0. Fix the findings of `runComplianceCheck` instead.
  */
-export function updateCssBaseline({ manifestPath }) {
-  const manifestRoot = dirname(resolve(manifestPath));
-  const { isObject, report: { manifest } } = loadManifest(manifestPath);
-  const config = isObject ? rawCssConfig(manifest) : null;
-  if (!config?.baseline) {
-    throw new Error('Set compliance.rawCssValues to { "enabled": true, "baseline": "<file>.json" } before updating a baseline.');
-  }
-  const ignorePaths = manifest.compliance.ignorePaths ?? [];
-  const stylesheets = walkRepository(manifestRoot).files.filter((path) => isStylesheet(path) && !matchesScope(path, ignorePaths));
-  const path = resolve(manifestRoot, config.baseline);
-  const found = scanStylesheets({ manifest, stylesheets, manifestRoot });
-  return { baseline: config.baseline, ...writeCssBaseline(path, found, readCssBaseline(path)) };
+export function updateCssBaseline() {
+  throw new Error(`Baselines no longer allow a violation, so there is nothing to update. ${ALIGNMENT_ROUTE}`);
 }
 
 export function formatReport(report, format = 'text') {
@@ -1510,6 +961,9 @@ export function formatReport(report, format = 'text') {
       }),
     ]
     : [`GDS compliance check passed for ${report.manifest.owner}.`];
+  if (report.scanScope && report.findings.some(({ severity }) => severity === 'error')) {
+    lines.push(`To fix: ${ALIGNMENT_ROUTE}`);
+  }
   if (report.skippedAdapters?.length) {
     lines.push('Skipped adapters:', ...report.skippedAdapters.map((adapter) => `- ${adapter.contract} (${adapter.path}): ${adapter.reason}`));
   }
@@ -1520,49 +974,33 @@ export function formatReport(report, format = 'text') {
     }));
   }
   if (report.scanScope) {
-    const { scannedFileCount, scannedStylesheetCount, gitIgnoreApplied } = report.scanScope;
-    const stylesheets = scannedStylesheetCount === undefined ? '' : ` and ${scannedStylesheetCount} stylesheet(s)`;
-    lines.push(`Scanned ${scannedFileCount} source file(s)${stylesheets}; git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
+    const { scannedFileCount, scannedStylesheetCount, scannedPageCount, testFileCount, gitIgnoreApplied } = report.scanScope;
+    lines.push(`Scanned ${scannedFileCount} source file(s), ${scannedStylesheetCount} stylesheet(s) and ${scannedPageCount} HTML page(s); ${testFileCount} test file(s) left out; git ignore rules ${gitIgnoreApplied ? 'applied' : 'not applied'}.`);
   }
 
   return lines.join('\n');
 }
 
+/** @deprecated Deprecated in 8.0.0. Removed in 10.0.0. See `createExceptionLifecycleReport`. */
 export function formatExceptionLifecycleReport(report, format = 'text') {
   if (format === 'json') {
     return JSON.stringify(report, null, 2);
   }
 
-  if (format === 'md') {
-    const rows = report.items.map((item) =>
-      `| ${item.surface} | ${item.owner} | ${item.dependency} | ${item.riskLevel} | ${item.enforcementMode} | ${item.status} | ${item.removeBy ?? '-'} | ${item.expiryBucket} |`);
-    return [
-      '# GDS Exception Lifecycle Report',
-      '',
-      `Checked at: ${report.checkedAt}`,
-      '',
-      '| Surface | Owner | Dependency | Risk | Enforcement | Status | Remove by | Expiry bucket |',
-      '| --- | --- | --- | --- | --- | --- | --- | --- |',
-      ...(rows.length > 0 ? rows : ['| None | - | - | - | - | - | - | - |']),
-    ].join('\n');
-  }
-
+  const title = 'Manifest entries that no longer allow a violation';
   if (format === 'html') {
-    const rows = report.items.map((item) => `<tr><td>${item.surface}</td><td>${item.owner}</td><td>${item.dependency}</td><td>${item.riskLevel}</td><td>${item.enforcementMode}</td><td>${item.status}</td><td>${item.removeBy ?? '-'}</td><td>${item.expiryBucket}</td></tr>`).join('');
-    return `<!doctype html><html><body><h1>GDS Exception Lifecycle Report</h1><p>Checked at: ${report.checkedAt}</p><table><thead><tr><th>Surface</th><th>Owner</th><th>Dependency</th><th>Risk</th><th>Enforcement</th><th>Status</th><th>Remove by</th><th>Expiry bucket</th></tr></thead><tbody>${rows || '<tr><td colspan="8">None</td></tr>'}</tbody></table></body></html>`;
-  }
-
-  if (report.items.length === 0) {
-    return `GDS exception lifecycle check passed for ${report.checkedAt}; no dependency-boundary exceptions declared.`;
+    const items = report.items.map(({ field, entry }) => `<li>${escapeHtml(field)}: ${escapeHtml(entry)}</li>`).join('');
+    return `<!doctype html><html><body><h1>${title}</h1><p>Checked at: ${report.checkedAt}</p><ul>${items || '<li>None</li>'}</ul></body></html>`;
   }
 
   return [
-    `GDS exception lifecycle report (${report.checkedAt})`,
-    `- dependency-boundary exceptions: ${report.dependencyBoundaryCount}`,
-    ...report.items.map((item) =>
-      `- ${item.surface} | owner=${item.owner} | dependency=${item.dependency} | risk=${item.riskLevel} | enforcement=${item.enforcementMode} | status=${item.status} | removeBy=${item.removeBy ?? '-'} | bucket=${item.expiryBucket}`),
+    format === 'md' ? `# ${title}\n` : `${title} (${report.checkedAt})`,
+    ...(report.items.length ? report.items.map(({ field, entry }) => `- ${field}: ${entry}`) : ['- None']),
+    ...(report.items.length ? [ALIGNMENT_ROUTE] : []),
   ].join('\n');
 }
+
+const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
 export function formatAdoptionReport(report, format = 'text') {
   if (format === 'json') {
@@ -1578,7 +1016,6 @@ export function formatAdoptionReport(report, format = 'text') {
       `- Score: ${report.score}`,
       `- Status: ${report.status}`,
       `- Findings: ${report.findings.total} total (${report.findings.errors} errors, ${report.findings.warnings} warnings)`,
-      `- Exception debt: ${report.exceptionDebt.total} total (${report.exceptionDebt.expired} expired, ${report.exceptionDebt.expiringSoon} expiring soon)`,
       '',
       '## Top remediation steps',
       ...report.topRemediationSteps.map((step) => `- ${step}`),
@@ -1586,7 +1023,7 @@ export function formatAdoptionReport(report, format = 'text') {
   }
 
   if (format === 'html') {
-    return `<!doctype html><html><body><h1>GDS Adoption Report</h1><p>Checked at: ${report.checkedAt}</p><ul><li>Owner: ${report.owner}</li><li>Score: ${report.score}</li><li>Status: ${report.status}</li><li>Findings: ${report.findings.total} total (${report.findings.errors} errors, ${report.findings.warnings} warnings)</li><li>Exception debt: ${report.exceptionDebt.total} total (${report.exceptionDebt.expired} expired, ${report.exceptionDebt.expiringSoon} expiring soon)</li></ul><h2>Top remediation steps</h2><ul>${report.topRemediationSteps.map((step) => `<li>${step}</li>`).join('')}</ul></body></html>`;
+    return `<!doctype html><html><body><h1>GDS Adoption Report</h1><p>Checked at: ${report.checkedAt}</p><ul><li>Owner: ${report.owner}</li><li>Score: ${report.score}</li><li>Status: ${report.status}</li><li>Findings: ${report.findings.total} total (${report.findings.errors} errors, ${report.findings.warnings} warnings)</li></ul><h2>Top remediation steps</h2><ul>${report.topRemediationSteps.map((step) => `<li>${step}</li>`).join('')}</ul></body></html>`;
   }
 
   return [
@@ -1595,7 +1032,6 @@ export function formatAdoptionReport(report, format = 'text') {
     `- score: ${report.score}`,
     `- status: ${report.status}`,
     `- findings: ${report.findings.total} total (${report.findings.errors} errors, ${report.findings.warnings} warnings)`,
-    `- exception debt: ${report.exceptionDebt.total} total (${report.exceptionDebt.expired} expired, ${report.exceptionDebt.expiringSoon} expiring soon)`,
     ...report.topRemediationSteps.map((step) => `- remediation: ${step}`),
   ].join('\n');
 }

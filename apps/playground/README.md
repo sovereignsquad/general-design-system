@@ -6,7 +6,7 @@ The `playground` app is the canonical public website for General Design System d
 
 - `https://sovereignsquad.github.io/general-design-system/` — overview and positioning
 - `/install` — install and verification playbook
-- `/governance` — rules for GDS adoption and local exceptions
+- `/governance` — rules for GDS adoption
 - `/themes` — theme explorer and lane comparison (legacy `/tokens`)
 - `/patterns` — pattern catalog and family routes. Each demo has a Usage panel whose code `scripts/generate-pattern-usage.mjs` derives from the demo's source in `src/pattern-pages.tsx`; `verify:pattern-usage` fails when it is stale.
 - `/live-proofs` and family routes for shipped runtime proofs
