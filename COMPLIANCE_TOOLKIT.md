@@ -213,7 +213,7 @@ It reports numbers and lengths in `px`, `rem`, `pt`, physical units and viewport
 `strict.raw-css-value` reads every `.css` file in [scanner scope](#scanner-scope) and reports, at `file:line`:
 
 - the numbers and lengths the lint rule reports, in spacing, size, type, radius and `z-index` declarations, and lengths in custom properties
-- colour literals (hex, colour functions, and named colours in a colour or custom property)
+- colour literals (hex, colour functions that write a channel, and named colours in a colour or custom property); `rgb(var(--brand-rgb), 0.5)` takes its channels from a token and passes
 - `!important`
 
 Selectors, `@media`, `@container` and `@supports` conditions, `@font-face` and `@property` descriptors, comments, `var()` and `env()` fallbacks, `url()` and strings are not read. `theme/`, `tokens/` and `docs/` directories, the GDS packages and `themeOwnershipPaths` are exempt; an `approvedExceptions` entry of category `product-authored-experience`, `runtime-constraint`, `package-coverage-gap` or `migration-bridge` in status `approved` or `temporary` exempts its scope. It is not reported twice with `strict.non-token-radius`, which reads script files only. `.scss`, `.less` and other preprocessor files are not read.

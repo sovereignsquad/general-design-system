@@ -75,6 +75,12 @@ describe(RULE, () => {
     expect(messages('const a = <Box style={{ zIndex: 6 }} />;')[0]).toContain('gdsZIndexToken');
   });
 
+  it('keeps the sign of a negative value', () => {
+    expect(messages('const a = <Stack mt={-16} />;')).toEqual([
+      'Raw value -16px in mt. Use calc(-1 * var(--gds-space-md)). As a prop: mt="-md".',
+    ]);
+  });
+
   it('is off unless numericDesignValues is set', () => {
     expect(lint('const a = <Stack gap={4} />;', {})).toEqual([]);
   });

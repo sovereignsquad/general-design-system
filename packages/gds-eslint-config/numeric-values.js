@@ -113,7 +113,11 @@ export const noRawNumericDesignValuesRule = {
         if (!raw.length) continue;
         let suggestion = suggestToken(property, raw[0]);
         const token = suggestion.match(/var\(--gds-space-([a-z0-9-]+)\)/)?.[1];
-        if (written && token && SPACE_PROPERTY.test(property)) suggestion += ` As a prop: ${written}="${token}".`;
+        // Mantine negates a spacing name with a leading minus; only a margin can be negative.
+        const sign = raw[0].startsWith('-') ? '-' : '';
+        if (written && token && SPACE_PROPERTY.test(property) && (!sign || property.startsWith('margin'))) {
+          suggestion += ` As a prop: ${written}="${sign}${token}".`;
+        }
         context.report({ node, messageId: 'rawValue', data: { raw: raw.join(', '), property: written ?? property, suggestion } });
       }
     };

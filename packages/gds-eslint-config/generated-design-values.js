@@ -178,10 +178,12 @@ export function suggestToken(property, raw) {
   if (family === 'tracking') return 'Set letter spacing in the theme file.';
   if (/(?:vh|vw|vmin|vmax)$/.test(raw)) return 'Use var(--gds-viewport-height) or a --gds-layout-* token.';
   const token = findToken(family, raw, property);
-  if (token?.exact) return `Use var(${token.name}).`;
+  const sign = raw.startsWith('-') ? '-' : '';
+  const reference = token && (sign ? `calc(-1 * var(${token.name}))` : `var(${token.name})`);
+  if (token?.exact) return `Use ${reference}.`;
   if (token) {
     const unit = family === 'weight' || family === 'lineHeight' ? '' : 'px';
-    return `No ${FAMILY_LABELS[family]} token equals it; the nearest is var(${token.name}) (${token.value}${unit}).`;
+    return `No ${FAMILY_LABELS[family]} token equals it; the nearest is ${reference} (${sign}${token.value}${unit}).`;
   }
   return `No GDS ${FAMILY_LABELS[family] ?? 'size'} token equals it; define it in the theme file and reference the variable.`;
 }
