@@ -281,7 +281,7 @@ Styling authored at runtime by a creator, tenant or admin never writes to `:root
 - Root attributes and root custom properties belong to the theme runtime: `GdsProvider`, `useGdsThemePresetState`, `getGdsThemePresetDocument` (a fixed preset rendered on the server), and the Mantine provider they wrap.
 - Admin- or tenant-configured shell styling is a theme-lane change, not a runtime root write.
 - Report styling that also feeds a print or PDF path scopes its variables to the report root element.
-- `<meta name="theme-color">` is browser chrome outside any canvas. GDS ships no API for it; it is product-owned.
+- `<meta name="theme-color">` is browser chrome outside any canvas. `getGdsThemeColorMeta(theme)` returns its light and dark values ([`docs/PWA_VIEWPORT_POLICY.md`](docs/PWA_VIEWPORT_POLICY.md#pwa-thin-build-helpers-458)); writing the tag is product-owned.
 
 ## State colours
 
