@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button, Group, SegmentedControl, SimpleGrid, Stack, Switch, Text } from '@mantine/core';
-import { IconCheck } from '@tabler/icons-react';
 import { GdsBadge } from './GdsBadge';
+import { GdsIcon } from './icons';
 import { GdsActionIcon, GdsButton } from './GdsButton';
 import { GdsVocabulary } from './vocabulary';
 import type { SemanticActionDefinition } from './vocabulary';
@@ -225,7 +225,7 @@ export function GdsButtonFeedbackReference() {
               <GdsButton key={variant} tone={tone} variant={variant} data-gds-button-variant-probe={tone === 'primary' ? undefined : `tone-${tone}-${variant}`}>{`${tone} ${variant}`}</GdsButton>
             ))}
             <GdsActionIcon tone={tone} variant="light" aria-label={tone}>
-              <IconCheck size="1rem" />
+              <GdsIcon icon="Success" size="xs" decorative />
             </GdsActionIcon>
           </Group>
         ))}

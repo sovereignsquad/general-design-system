@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "be333e91f70f8720e462292aa34c84455605814c",
+  "commit": "d8ac5ccca62c8d996f6fac4ba5f88870c89224dd",
   "counts": {
     "token-published": 580,
     "token-declared": 519,
@@ -62785,7 +62785,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3403
+        "line": 3408
       }
     },
     {
@@ -62794,7 +62794,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3403
+        "line": 3408
       }
     },
     {

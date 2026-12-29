@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Button } from '@mantine/core';
 import { screen } from '@testing-library/react';
 import { renderWithGds } from '../../../test-utils/render';
 import { GdsCountBadge } from './GdsCountBadge';
@@ -24,6 +25,11 @@ describe('GdsCountBadge anchorFit="full"', () => {
   it('marks a dot', () => {
     renderWithGds(<GdsCountBadge anchorFit="full" dot anchor={<button type="button">News</button>} />);
     expect(document.querySelector('[data-gds-count-anchor-slot="dot"]')).toBeTruthy();
+  });
+
+  it('lets a full-width anchor fill the wrapper', () => {
+    renderWithGds(<GdsCountBadge anchorFit="full" value={3} anchor={<Button fullWidth>Inbox, 3 unread</Button>} />);
+    expect(document.querySelector('[data-gds-count-anchor] > [data-block]')).toBeTruthy();
   });
 
   it('keeps the scaled mark as the default', () => {

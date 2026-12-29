@@ -3384,6 +3384,11 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   display: inline-flex;
   vertical-align: middle;
 }
+/* A full-width anchor keeps its container's width. */
+[data-gds-count-anchor]:has(> [data-block]) {
+  display: flex;
+  width: 100%;
+}
 [data-gds-count-anchor-slot] {
   position: absolute;
   inset-block-start: 0;
