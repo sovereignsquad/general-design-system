@@ -77,6 +77,8 @@ The keyboard counts as open when all of these hold:
 - a text field has the focus (text-like inputs, text areas and editable content, unless read-only or `inputmode="none"`);
 - the visible height is more than 120px below the height without the keyboard, which leaves out browser toolbars.
 
+While such a field has the focus, the visible area is also compared four times a second, because iOS can move it without sending an event.
+
 It works whether the browser lays the keyboard over the page or resizes the page (`interactive-widget=resizes-content`, and some Android browsers). A pinch zoom keeps the last answer. After a field loses the focus the state is held for 400ms, so a tap on a button lands; a short viewport report that outlives it, as iOS can send, is then ignored.
 
 Limits: a field inside a frame is not detected, and nothing is detected while the page is already pinch zoomed. The browser gate (`verify:keyboard-runtime`) simulates the viewport; test on real phones before relying on it.

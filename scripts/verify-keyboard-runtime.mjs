@@ -69,6 +69,7 @@ const SIMULATED_VIEWPORT = `(() => {
   read('scale', () => state.scale ?? 1);
   Object.defineProperty(window, 'visualViewport', { configurable: true, value: viewport });
   window.__keyboard = (next) => { Object.assign(state, next); viewport.dispatchEvent(new Event('resize')); };
+  window.__silentKeyboard = (next) => { Object.assign(state, next); };
 })();`;
 
 const PROBE = `(() => {
@@ -149,6 +150,15 @@ try {
     state = await probe();
     expect(`${label}: closed despite a stale report`, [state.open, state.headerTop, state.footer], [false, 0, true]);
   }
+
+  await open('sim');
+  await focus('Message');
+  await wait(2000);
+  await evaluate(client, 'window.__silentKeyboard({ height: 508, offsetTop: 100 })');
+  await settle();
+  const late = await probe();
+  expect('late change without an event', [late.open, late.headerTop, late.footer], [true, 100, false]);
+  within('late change without an event', late, 100, 608);
 
   await open('sim&floor');
   await focus('Message');

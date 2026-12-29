@@ -94,6 +94,38 @@ describe('useGdsKeyboard', () => {
     expect(result.current.open).toBe(true);
   });
 
+  it('picks up a late change that sends no event, and does nothing while nothing moves', () => {
+    const { result } = renderHook(() => useGdsKeyboard());
+    const node = document.createElement('div');
+    const { result: fill } = renderHook(() => useGdsViewportFill());
+    const measured = vi.spyOn(node, 'getBoundingClientRect');
+    act(() => fill.current.ref(node));
+    const field = add('textarea');
+    focus(field);
+    wait(5000);
+    // One watch for both hooks, once the late reports are over.
+    expect(vi.getTimerCount()).toBe(1);
+    measured.mockClear();
+    const before = result.current;
+    wait(5000);
+    expect(measured).not.toHaveBeenCalled();
+    expect(result.current).toBe(before);
+
+    Object.assign(viewport, { height: 508, offsetTop: 100 });
+    wait(250);
+    expect(result.current).toMatchObject({ open: true, visibleTop: 100, visibleHeight: 508 });
+    expect(fill.current.keyboardInset).toBe(236);
+    expect(measured).toHaveBeenCalledTimes(1);
+
+    act(() => field.blur());
+    wait(1000);
+    expect(vi.getTimerCount()).toBe(0);
+    measured.mockClear();
+    Object.assign(viewport, { height: 600, offsetTop: 0 });
+    wait(5000);
+    expect(measured).not.toHaveBeenCalled();
+  });
+
   it('holds while a button takes the focus, then closes although the viewport still reports short', () => {
     const { result } = renderHook(() => useGdsKeyboard());
     focus(add('input'));

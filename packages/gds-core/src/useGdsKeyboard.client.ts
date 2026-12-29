@@ -39,6 +39,8 @@ const SHORT_SCREEN_PX = parseFloat(gdsHeightBreakpointByAlias.short) * 16;
 const BLUR_GRACE_MS = 400;
 // Phone browsers can report the new viewport late, or send no event at all.
 const LATE_REPORT_MS = [100, 450, 1000];
+// iOS can move the visible area later still, with no event.
+const WATCH_MS = 250;
 const NO_KEYBOARD_INPUTS = new Set(['button', 'checkbox', 'color', 'date', 'datetime-local', 'file', 'hidden', 'image', 'month', 'radio', 'range', 'reset', 'submit', 'time', 'week']);
 
 const CLOSED: GdsKeyboardSnapshot = { open: false, visibleTop: 0, visibleHeight: undefined, inset: 0, field: null, shortLandscape: false };
@@ -79,7 +81,40 @@ export function readGdsVisibleViewport(): { top: number; height: number } {
   return stale ? { top: 0, height: window.innerHeight } : { top, height };
 }
 
-/** Calls `measure` on every change of the visible viewport or the focus, and again for late reports. */
+const watchers = new Set<() => void>();
+let watch: number | undefined;
+let watched = '';
+
+function visibleArea(): string {
+  const viewport = window.visualViewport;
+  return [viewport?.width ?? window.innerWidth, viewport?.height ?? window.innerHeight, viewport?.offsetTop ?? 0, viewport?.scale ?? 1].join(' ');
+}
+
+function stopWatch() {
+  window.clearInterval(watch);
+  watch = undefined;
+}
+
+/** One watch for every subscriber: compares the visible area while a touch device's text field has the focus. */
+function startWatch() {
+  if (watch !== undefined || watchers.size === 0 || !touch() || !focusedField()) return;
+  watched = visibleArea();
+  watch = window.setInterval(() => {
+    if (!focusedField()) {
+      stopWatch();
+      return;
+    }
+    const area = visibleArea();
+    if (area === watched) return;
+    watched = area;
+    watchers.forEach((measure) => measure());
+  }, WATCH_MS);
+}
+
+/**
+ * Calls `measure` on every change of the visible viewport or the focus, again for late reports, and
+ * for a change without an event while a text field has the focus.
+ */
 export function subscribeGdsViewport(measure: () => void): () => void {
   let timers: number[] = [];
   const settle = () => {
@@ -87,8 +122,13 @@ export function subscribeGdsViewport(measure: () => void): () => void {
     timers.forEach((timer) => window.clearTimeout(timer));
     timers = LATE_REPORT_MS.map((delay) => window.setTimeout(measure, delay));
   };
+  const focus = () => {
+    settle();
+    startWatch();
+  };
   const blur = () => {
     lastBlurAt = Date.now();
+    stopWatch();
     settle();
   };
   const targets: Array<[EventTarget | null | undefined, string, () => void]> = [
@@ -97,11 +137,15 @@ export function subscribeGdsViewport(measure: () => void): () => void {
     [window, 'resize', settle],
     [window, 'orientationchange', settle],
     [window, 'scroll', measure],
-    [document, 'focusin', settle],
+    [document, 'focusin', focus],
     [document, 'focusout', blur],
   ];
   targets.forEach(([target, type, listener]) => target?.addEventListener(type, listener, { passive: true }));
+  watchers.add(measure);
+  startWatch();
   return () => {
+    watchers.delete(measure);
+    if (watchers.size === 0) stopWatch();
     timers.forEach((timer) => window.clearTimeout(timer));
     targets.forEach(([target, type, listener]) => target?.removeEventListener(type, listener));
   };
