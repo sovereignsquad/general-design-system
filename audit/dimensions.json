@@ -386,11 +386,11 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1825
+        "atoms": 1827
       },
       {
         "kind": "prop",
-        "atoms": 1545
+        "atoms": 1546
       },
       {
         "kind": "variant",

@@ -93,6 +93,7 @@ export type { GdsStoredThemePresetState, GdsThemePresetSelection, GdsThemeScheme
 // ── Provider & overlay adapter ──
 export { GdsProvider } from './GdsProvider';
 export type { GdsProviderProps } from './GdsProvider';
+export type { GdsSafeAreaSides } from './safe-area-sides.client';
 export { OverlayAdapterProvider, useOverlayAdapter, mantineOverlayAdapter, defaultGdsOverlayConfig } from './overlay-adapter';
 export type { OverlayAdapter, GdsOverlayConfig, GdsOverlayPlacement, GdsOverlayRole, GdsOverlayDismissReason } from './overlay-adapter';
 

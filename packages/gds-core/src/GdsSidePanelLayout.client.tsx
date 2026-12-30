@@ -74,6 +74,7 @@ export function GdsSidePanelLayout({
         h={fillHeight ? '100%' : undefined}
         flex={fillHeight ? 1 : undefined}
         mih={fillHeight ? 0 : undefined}
+        data-gds-side-panel-fill={fillHeight || undefined}
         data-gds-side-panel-layout={docked ? 'docked' : 'full'}
       >
         <Box flex={1} miw={0} mih={fillHeight ? 0 : undefined} style={fillHeight ? { overflow: 'auto' } : undefined}>

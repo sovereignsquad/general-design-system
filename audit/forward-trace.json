@@ -5,7 +5,7 @@
   "obligationsSatisfied": {
     "listed": 555,
     "demoed": 426,
-    "explained": 279,
+    "explained": 281,
     "variationsShown": 548,
     "useCase": 175
   },
@@ -2027,38 +2027,6 @@
     {
       "token": "--gds-safe-area-inset-top",
       "role": "safe-area-inset-top",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-safe-area-inset-right",
-      "role": "safe-area-inset-right",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-safe-area-inset-left",
-      "role": "safe-area-inset-left",
       "declaredIn": [
         "styles.css"
       ],
@@ -4997,8 +4965,38 @@
       ]
     },
     {
+      "token": "--gds-safe-area-inset-right",
+      "role": "safe-area-inset-right",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-safe-area-inset-bottom",
       "role": "safe-area-inset-bottom",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-safe-area-inset-left",
+      "role": "safe-area-inset-left",
       "declaredIn": [
         "styles.css"
       ],

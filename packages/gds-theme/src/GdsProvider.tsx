@@ -6,6 +6,7 @@ import { MantineProvider, DirectionProvider, Box, useComputedColorScheme } from 
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { GdsAccessibilityModeProvider, type GdsAccessibilityModeSettings } from './accessibility-mode.client';
+import { useGdsCameraSideInset, type GdsSafeAreaSides } from './safe-area-sides.client';
 import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
@@ -26,6 +27,13 @@ export interface GdsProviderProps {
    * reader turns it on with `GdsAccessibilityModeSwitch`, and the choice is remembered on the device.
    */
   accessibilityMode?: GdsAccessibilityModeSettings;
+  /**
+   * `camera` keeps the left or right safe-area inset only on the side of the camera when a phone
+   * whose browser reports the same inset on both sides is held sideways. Everything that reads the
+   * `--gds-safe-area-inset-*` tokens follows, such as a shell with `safeArea="all"`. Applied once
+   * the app runs, and only by a provider with `applyDocumentColorScheme`. Defaults to `both`.
+   */
+  safeAreaSides?: GdsSafeAreaSides;
   /** Active locale id; drives translations and text direction. Defaults to `'en'`. */
   locale?: string;
   /** Translation dictionary keyed by message id. */
@@ -257,6 +265,7 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
 export function GdsProvider({
   children,
   accessibilityMode,
+  safeAreaSides = 'both',
   locale = 'en',
   messages = {},
   theme = gdsTheme,
@@ -302,6 +311,7 @@ export function GdsProvider({
     }
     onAfterThemeApply?.(themeIdentity);
   }, [themeIdentity, mode, onBeforeThemeApply, onAfterThemeApply]);
+  useGdsCameraSideInset(safeAreaSides === 'camera' && applyDocumentColorScheme);
   const isRtl = isGdsRtlLocale(locale);
   const dir = isRtl ? 'rtl' : 'ltr';
   const appliesLanguage = applyDocumentLanguage ?? applyDocumentColorScheme;
