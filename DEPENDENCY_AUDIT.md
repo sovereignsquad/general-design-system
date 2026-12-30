@@ -50,6 +50,10 @@ Owner: GDS platform. Review cadence: re-run `npm run audit:dependencies` and
 re-triage this table at least once per minor release, or sooner if a
 deprecation notice appears (`staleness.deprecatedPackages` non-empty).
 
+## Resolved 2026-12-30 (#1299)
+
+- `minimatch` GHSA-p9q2-3w37-w9wr (production, through `@sovereignsquad/gds-eslint-config` → `eslint@10` → `@eslint/config-array`; affects 11.0.0 to 11.0.24): root override `minimatch` raised from `11.0.10` to `11.0.25`. That version needs `brace-expansion` `^5.1.6`, so its override moves from `5.0.12` to `5.1.6`.
+
 ## Resolved 2026-12-05 (#1058)
 
 - `minimatch` GHSA-3924-r96c-gp9w (production, through `@sovereignsquad/gds-eslint-config` → `eslint@10` → `@eslint/config-array`; affects 11.0.6 to 11.0.9): root override `minimatch` raised from `11.0.8` to `11.0.10`.
