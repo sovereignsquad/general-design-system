@@ -106,7 +106,11 @@ export function createEngineClient(url) {
     'Page.bringToFront': async () => { await page.bringToFront(); return {}; },
     'Page.navigate': async ({ url: target }) => {
       try {
-        await page.goto(target, { waitUntil: 'load' });
+        await page.goto(target, { waitUntil: 'commit' });
+        // A late load event is not a failure: the gate's readiness check decides, as over CDP.
+        await page.waitForLoadState('load', { timeout: NAVIGATION_TIMEOUT_MS }).catch((error) => {
+          if (error.name !== 'TimeoutError') throw error;
+        });
       } catch (error) {
         // CDP returns once navigation starts; a redirect the page makes itself is not a failure.
         if (!/interrupted by another navigation/i.test(error.message)) throw error;

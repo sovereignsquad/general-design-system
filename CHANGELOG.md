@@ -2,6 +2,12 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Nightly checks in Firefox and WebKit (#1307)
+
+- A late `load` event no longer fails a runtime gate in Firefox or WebKit: the gate's own readiness check decides, as it does in Chromium. A page that cannot be reached still fails.
+
 ## 7.16.0 - 2026-12-30 — Dialog landmark and hidden column names
 
 ### Dialog landmark and hidden column names (#1302)
