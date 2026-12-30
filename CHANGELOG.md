@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Step content and long questionnaires in the wizard (#1314)
+
+- `GdsWizardStepper` takes the content of the active step as its children, between the title and the buttons.
+- For a flow with many steps: `stepNavigation="none"` leaves out the row of step buttons, `progress` shows another measure than the position with a line of text under it, and a step can name its `section` above the title.
+- `titleOrder` sets the heading level, `focusTitle` moves the focus to the title at each change of step, `canGoBack` keeps Back on the first step, and `showOptionalNote={false}` leaves out the "Optional step" note. The defaults keep the earlier behaviour.
+- Back and Save & Next move through `onStepChange` when they have no handler of their own, as Skip does. Before, they did nothing without one.
+
 ## 7.17.0 - 2026-12-30 — Enlarged headers, filled side panels and the unread total
 
 ### Enlarged text and the side of the camera (#1304)

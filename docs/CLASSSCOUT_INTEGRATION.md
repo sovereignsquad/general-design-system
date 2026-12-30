@@ -144,7 +144,7 @@ import {
 
 - Brand actions: `SemanticButton brandVariant="primary" | "secondary" | "accent" | "disabled"` maps to Class USA semantic tokens and keeps filled action contrast AA-safe.
 - Selection: `PillBar` covers macro region tabs, `SoftChipGroup` covers compact neighborhood taxonomy, and `FilterChipGroup` covers active age/day/activity filters. All are controlled radio groups with horizontal mobile overflow.
-- Forms: `GdsSegmentedControl` uses scroll or wrap overflow for mobile tabs, `GdsSlider` defaults to a 1-10 scale, `GdsRatingScale` supports 1-5 and 1-10 scales, and `GdsWizardStepper` provides the mobile Save & Next progression pattern.
+- Forms: `GdsSegmentedControl` uses scroll or wrap overflow for mobile tabs, `GdsSlider` defaults to a 1-10 scale, `GdsRatingScale` supports 1-5 and 1-10 scales, and `GdsWizardStepper` provides the mobile Save & Next progression pattern, with the form of the step as its children.
 - Overlays: `GdsDialog` and `GdsSidePanel` are aliases over the governed modal/drawer runtime with focus trap, restore, escape policy, and portal theming.
 - Reporting: the chart wrappers share `GdsChart` shell semantics: summary copy, accessible table fallback, loading/empty/sparse/error states, reduced-motion-safe SVG renderers, semantic series tokens, and opt-in large-series decimation.
 - Listing cards: `ListingCard` supports `compact`, `density`, `saved`, `price`, `rating`, `saveAction`, `shareAction`, `score`, `reason`, and action footer slots. Saved, price, and rating visuals read `--gds-brand-accent-action`, `--gds-price`, and `--gds-star`.

@@ -1401,6 +1401,13 @@ textarea:focus-visible,
   outline-offset: var(--gds-focus-ring-offset) !important;
 }
 
+/* The title of a wizard step takes the focus so that it is read out. It cannot be operated, so it
+   shows no ring. */
+[data-gds-step-title]:focus,
+[data-gds-step-title]:focus-visible {
+  outline: none !important;
+}
+
 /* A link inside running text is underlined at rest, so it is told apart from the sentence
    without colour (WCAG 1.4.1). Ungated, like the focus ring above. An explicit
    `underline="never"` and text-tone navigation are left alone. */

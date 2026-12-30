@@ -527,6 +527,15 @@ function FormControlFamilyDemo() {
     new Date('2026-08-07'),
   ]);
 
+  const [question, setQuestion] = useState<number>(0);
+  const answers = useGdsForm({ initialValues: { goal: '', tools: '', contact: '' }, onSubmit: async () => undefined });
+  const questions = [
+    { id: 'goal', title: 'What should improve first?', section: 'Your work', optional: true },
+    { id: 'tools', title: 'Which tools do you use?', section: 'Your work', optional: true },
+    { id: 'contact', title: 'How may we contact you?', section: 'Contact', optional: true },
+  ] as const;
+  const answered = Object.values(answers.snapshot.fields).filter((field) => field.value).length;
+
   const wizardSteps = [
     { id: 'profile', title: 'Profile', description: 'Confirm patient identity and clinic.' },
     { id: 'metrics', title: 'Metrics', description: 'Capture readiness and recovery scores.', optional: true },
@@ -608,9 +617,25 @@ function FormControlFamilyDemo() {
           steps={wizardSteps}
           activeStep={wizardStep}
           onStepChange={setWizardStep}
-          onBack={() => setWizardStep((current) => Math.max(0, current - 1))}
-          onSaveNext={() => setWizardStep((current) => Math.min(wizardSteps.length - 1, current + 1))}
         />
+      </SectionPanel>
+      <SectionPanel title="Questionnaire" description="One question at a time, with the answer above the buttons. The bar shows how many questions are answered.">
+        <GdsWizardStepper
+          ariaLabel="Questionnaire"
+          steps={[...questions]}
+          activeStep={question}
+          stepNavigation="none"
+          showOptionalNote={false}
+          titleOrder={3}
+          progress={{ value: (answered / questions.length) * 100, label: 'Questions answered', text: `${question + 1} / ${questions.length}` }}
+          onStepChange={setQuestion}
+        >
+          <TextInput
+            label="Your answer"
+            value={String(answers.snapshot.fields[questions[question].id].value)}
+            onChange={(event) => answers.setFieldValue(questions[question].id, event.currentTarget.value)}
+          />
+        </GdsWizardStepper>
       </SectionPanel>
       <SectionPanel title="Date and time inputs" description="Governed date/time/date-range pickers wrapping @mantine/dates behind a GDS-owned contract.">
         <GdsStack gap="md">
