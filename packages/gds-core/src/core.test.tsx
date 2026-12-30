@@ -2,7 +2,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { MantineProvider, Modal, Text, Title } from '@mantine/core';
+import { Drawer, MantineProvider, Modal, Text, Title } from '@mantine/core';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
@@ -1222,6 +1222,14 @@ describe('@sovereignsquad/gds-core', () => {
 
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([['Modal', Modal], ['Drawer', Drawer]])('adds no banner landmark with an open %s', async (_name, Overlay) => {
+    renderWithGds(<Overlay opened onClose={() => {}} title="User details">Body</Overlay>);
+
+    const dialog = await screen.findByRole('dialog', { name: 'User details' });
+    expect(dialog.querySelector('header')).toBeNull();
+    expect(dialog.querySelector('.mantine-Modal-header, .mantine-Drawer-header')?.tagName).toBe('DIV');
   });
 
   it('stacks a provider confirmation above an already-open page modal', async () => {

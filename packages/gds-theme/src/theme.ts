@@ -384,6 +384,10 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         title: { fontWeight: 'var(--gds-weight-semibold)' },
       },
     },
+    // The title row is a `<header>` in Mantine, which counts as a second page banner because the
+    // dialog role takes its section out of the sectioning elements.
+    ModalHeader: { defaultProps: { component: 'div' } },
+    DrawerHeader: { defaultProps: { component: 'div' } },
     // A scroll area whose content overflows must be reachable from the keyboard (WCAG 2.1.1):
     // the viewport is focusable, so arrow keys scroll it even when it holds nothing focusable.
     ScrollArea: {

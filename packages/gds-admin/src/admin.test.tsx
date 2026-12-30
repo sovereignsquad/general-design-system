@@ -76,6 +76,22 @@ describe('@sovereignsquad/gds-admin', () => {
     expect(screen.getByText('Paused')).toBeInTheDocument();
   });
 
+  it('names a column for screen readers only with hideLabel', () => {
+    renderWithGds(
+      <DataTable
+        columns={[
+          { key: 'select', label: 'Select', hideLabel: true, render: () => <input type="checkbox" aria-label="Select Alpha" /> },
+          { key: 'name', label: 'Name' },
+        ]}
+        data={[{ name: 'Alpha' }]}
+      />,
+    );
+
+    expect(screen.getByRole('columnheader', { name: 'Select' })).toBeInTheDocument();
+    expect(screen.getByText('Select')).toHaveClass('mantine-VisuallyHidden-root');
+    expect(screen.getByText('Name')).not.toHaveClass('mantine-VisuallyHidden-root');
+  });
+
   it('renders localized empty-state messaging for empty tables', () => {
     renderWithGds(<DataTable columns={[{ key: 'name', label: 'Name' }]} data={[]} />, {
       messages: { 'gds.state.emptyData': 'Keine Daten verfügbar.' },

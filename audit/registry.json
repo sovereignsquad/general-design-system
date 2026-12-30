@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "3ff210888a88dcee3ac320b49438e44417fa2dc8",
+  "commit": "0752c1464d90ad1780ba7bc71e970d86678fdc57",
   "counts": {
     "token-published": 580,
     "token-declared": 540,
@@ -14787,7 +14787,7 @@
       "name": "--gds-layout-sidebar-width",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 1979
+        "line": 1987
       }
     },
     {
@@ -14796,7 +14796,7 @@
       "name": "--gds-layout-header-height",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 1980
+        "line": 1988
       }
     },
     {
@@ -14805,7 +14805,7 @@
       "name": "--gds-badge-soft-warning",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 3385
+        "line": 3393
       }
     },
     {
@@ -14814,7 +14814,7 @@
       "name": "--gds-badge-soft-warning-fg",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 3386
+        "line": 3394
       }
     },
     {
@@ -14823,7 +14823,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5113
+        "line": 5121
       }
     },
     {
@@ -14832,7 +14832,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5114
+        "line": 5122
       }
     },
     {
@@ -14841,7 +14841,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-core/src/core.test.tsx",
-        "line": 5122
+        "line": 5130
       }
     },
     {
@@ -25335,7 +25335,7 @@
       "name": "--gds-control-height-md",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 417
+        "line": 421
       }
     },
     {
@@ -25344,7 +25344,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 548
+        "line": 552
       }
     },
     {
@@ -25353,7 +25353,7 @@
       "name": "--gds-bg-canvas",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 548
+        "line": 552
       }
     },
     {
@@ -25362,7 +25362,7 @@
       "name": "--gds-text-body",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 554
+        "line": 558
       }
     },
     {
@@ -25371,7 +25371,7 @@
       "name": "--gds-text-primary",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 554
+        "line": 558
       }
     },
     {
@@ -25380,7 +25380,7 @@
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 554
+        "line": 558
       }
     },
     {
@@ -25389,7 +25389,7 @@
       "name": "--gds-text-secondary",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 554
+        "line": 558
       }
     },
     {
@@ -25398,7 +25398,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/src/theme.ts",
-        "line": 563
+        "line": 567
       }
     },
     {

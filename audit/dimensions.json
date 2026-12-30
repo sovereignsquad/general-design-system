@@ -336,7 +336,7 @@
     "mantineVarsGdsDeclares": 16,
     "mantineVarsGdsConsumes": 90,
     "mantineVarsGdsConsumesButNeverDeclares": 80,
-    "mantineComponentsWithGdsDefaults": 38,
+    "mantineComponentsWithGdsDefaults": 40,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -363,6 +363,8 @@
       "Chip",
       "Modal",
       "Drawer",
+      "ModalHeader",
+      "DrawerHeader",
       "ScrollArea",
       "Table",
       "Badge",

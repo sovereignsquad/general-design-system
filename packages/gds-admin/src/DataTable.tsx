@@ -1,7 +1,7 @@
 'use client';
 
 import type { Key, ReactNode } from 'react';
-import { Table, Paper, LoadingOverlay } from '@mantine/core';
+import { Table, Paper, LoadingOverlay, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { GdsTableScrollContainer, StateBlock } from '@sovereignsquad/gds-core';
 
@@ -11,6 +11,8 @@ export interface DataTableColumn<T> {
   key: string;
   /** Header cell text. */
   label: string;
+  /** Keeps the header text for screen readers only, for a column of checkboxes or row actions; defaults to `false`. */
+  hideLabel?: boolean;
   /** Custom cell renderer; falls back to `item[key]` when omitted. */
   render?: (item: T) => ReactNode;
 }
@@ -54,7 +56,7 @@ export function DataTable<T extends Record<string, unknown>>({ data, columns, lo
         <Table.Thead>
           <Table.Tr>
             {columns.map((col) => (
-              <Table.Th key={col.key}>{col.label}</Table.Th>
+              <Table.Th key={col.key}>{col.hideLabel ? <VisuallyHidden>{col.label}</VisuallyHidden> : col.label}</Table.Th>
             ))}
           </Table.Tr>
         </Table.Thead>
