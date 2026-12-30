@@ -622,7 +622,7 @@ function FormControlFamilyDemo() {
           onSaveNext={() => setWizardStep((current) => Math.min(wizardSteps.length - 1, current + 1))}
         />
       </SectionPanel>
-      <SectionPanel title="Questionnaire" description="One question at a time: the answer stands above the buttons, and progress counts the answers.">
+      <SectionPanel title="Questionnaire" description="One question at a time, with the answer above the buttons. The bar shows how many questions are answered.">
         <GdsWizardStepper
           ariaLabel="Questionnaire"
           steps={questions}
@@ -630,7 +630,7 @@ function FormControlFamilyDemo() {
           stepNavigation="none"
           showOptionalNote={false}
           titleOrder={3}
-          progress={{ value: (answered / questions.length) * 100, label: 'Answered questions', text: `${question + 1} / ${questions.length}` }}
+          progress={{ value: (answered / questions.length) * 100, label: 'Questions answered', text: `${question + 1} / ${questions.length}` }}
           onBack={() => setQuestion((current) => Math.max(0, current - 1))}
           onSkip={nextQuestion}
           onSaveNext={nextQuestion}

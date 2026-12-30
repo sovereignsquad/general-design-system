@@ -9,6 +9,10 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "一次显示一个问题，答案位于按钮上方。进度条显示已回答的问题数。",
+    "Your work": "您的工作",
+    "How may we contact you?": "我们可以如何联系您？",
+    "What should improve first?": "首先应该改进什么？",
     "Write a note": "写备注",
     "Note for the team": "给团队的备注",
     "The text stays here if you close this window before saving.": "如果在保存前关闭此窗口，文本仍会保留在这里。",
@@ -199,6 +203,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "通过带标签的字段、内联验证和一项提交操作收集结构化输入。对于日期，请使用 GdsDateInput（一天）、GdsDateTimeInput（日期和时间）或 GdsDateRangeInput（一段日期）。对于通过电子邮件或短信发送的验证码，请使用 GdsOneTimeCodeInput。",
   },
   ko: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "질문은 한 번에 하나씩 표시되며 답변란은 버튼 위에 있습니다. 막대는 답변한 질문 수를 보여 줍니다.",
+    "Your work": "귀하의 업무",
+    "How may we contact you?": "어떻게 연락드리면 될까요?",
+    "What should improve first?": "무엇을 먼저 개선해야 하나요?",
     "Write a note": "메모 작성",
     "Note for the team": "팀에 남기는 메모",
     "The text stays here if you close this window before saving.": "저장하기 전에 이 창을 닫아도 텍스트는 여기에 남아 있습니다.",
@@ -382,6 +390,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "레이블이 지정된 필드, 인라인 유효성 검사 및 하나의 제출 작업을 통해 구조화된 입력을 수집합니다. 날짜에는 GdsDateInput(하루), GdsDateTimeInput(날짜 및 시간) 또는 GdsDateRangeInput(날짜 범위)을 사용합니다. 이메일이나 문자 메시지로 전송된 코드에는 GdsOneTimeCodeInput을 사용하세요.",
   },
   ar: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "سؤال واحد في كل مرة، والإجابة فوق الأزرار. يوضح الشريط عدد الأسئلة التي تمت الإجابة عنها.",
     "Write a note": "كتابة ملاحظة",
     "Note for the team": "ملاحظة للفريق",
     "The text stays here if you close this window before saving.": "يبقى النص هنا إذا أغلقت هذه النافذة قبل الحفظ.",
@@ -507,6 +516,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "اجمع المدخلات المنظمة باستخدام حقول ذات تسميات وتحقق مضمن وإجراء إرسال واحد. للتواريخ، استخدم GdsDateInput (يوم واحد) أو GdsDateTimeInput (يوم ووقت) أو GdsDateRangeInput (فترة من الأيام). لرمز مرسل عبر البريد الإلكتروني أو رسالة نصية، استخدم GdsOneTimeCodeInput.",
   },
   de: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "Eine Frage nach der anderen, die Antwort steht über den Schaltflächen. Der Balken zeigt, wie viele Fragen beantwortet sind.",
+    "What should improve first?": "Was sollte zuerst besser werden?",
     "Write a note": "Notiz schreiben",
     "Note for the team": "Notiz für das Team",
     "The text stays here if you close this window before saving.": "Der Text bleibt hier erhalten, wenn Sie dieses Fenster vor dem Speichern schließen.",
@@ -637,6 +648,11 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Sign-in fields": "Anmeldefelder",
   },
   es: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "Una pregunta a la vez, con la respuesta encima de los botones. La barra muestra cuántas preguntas se han respondido.",
+    "Your work": "Su trabajo",
+    "Your answer": "Su respuesta",
+    "Which tools do you use?": "¿Qué herramientas utiliza?",
+    "What should improve first?": "¿Qué debería mejorar primero?",
     "Write a note": "Escribir una nota",
     "Note for the team": "Nota para el equipo",
     "The text stays here if you close this window before saving.": "El texto se conserva aquí si cierras esta ventana antes de guardar.",
@@ -758,6 +774,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Introduzca su contraseña",
   },
   fr: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "Une question à la fois, avec la réponse au-dessus des boutons. La barre indique le nombre de questions auxquelles vous avez répondu.",
+    "Your answer": "Votre réponse",
     "Write a note": "Écrire une note",
     "Note for the team": "Note pour l’équipe",
     "The text stays here if you close this window before saving.": "Le texte reste ici si vous fermez cette fenêtre avant d’enregistrer.",
@@ -880,6 +898,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The code does not match. Try again.": "Le code ne correspond pas. Réessayez.",
   },
   he: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "שאלה אחת בכל פעם, והתשובה מעל הכפתורים. הסרגל מראה על כמה שאלות כבר ענו.",
+    "Questionnaire": "שאלון",
+    "What should improve first?": "מה כדאי לשפר קודם?",
     "Write a note": "כתיבת הערה",
     "Note for the team": "הערה לצוות",
     "The text stays here if you close this window before saving.": "הטקסט נשאר כאן אם סוגרים את החלון לפני השמירה.",
@@ -1002,6 +1023,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "One field for a numeric code: number keyboard, autofill of the received code, and paste with spaces or dashes.": "שדה אחד לקוד מספרי: מקלדת מספרים, מילוי אוטומטי של הקוד שהתקבל והדבקה עם רווחים או מקפים.",
   },
   hu: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "Egyszerre egy kérdés, a válasz a gombok felett. A sáv azt mutatja, hány kérdésre van már válasz.",
+    "Your work": "Az Ön munkája",
+    "Your answer": "Az Ön válasza",
+    "What should improve first?": "Min javítsunk először?",
     "Write a note": "Megjegyzés írása",
     "Note for the team": "Megjegyzés a csapatnak",
     "The text stays here if you close this window before saving.": "A szöveg itt marad, ha mentés előtt bezárja ezt az ablakot.",
@@ -1134,6 +1159,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "Gyűjtsön strukturált adatokat címkézett mezőkkel, soron belüli ellenőrzéssel és egyetlen küldési művelettel. Dátumokhoz használja a GdsDateInput (egy nap), a GdsDateTimeInput (nap és időpont) vagy a GdsDateRangeInput (több napos időszak) komponenst. E-mailben vagy SMS-ben küldött kódhoz használja a GdsOneTimeCodeInput komponenst.",
   },
   it: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "Una domanda alla volta, con la risposta sopra i pulsanti. La barra mostra a quante domande si è risposto.",
+    "What should improve first?": "Che cosa dovrebbe migliorare per prima?",
     "Write a note": "Scrivi una nota",
     "Note for the team": "Nota per il team",
     "The text stays here if you close this window before saving.": "Il testo resta qui se chiudi questa finestra prima di salvare.",
@@ -1255,6 +1282,12 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Enter your password": "Inserisci la password",
   },
   ja: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "質問は一度に 1 つずつ表示され、回答欄はボタンの上にあります。バーは回答済みの質問数を示します。",
+    "Your work": "あなたの仕事",
+    "Your answer": "あなたの回答",
+    "How may we contact you?": "どのようにご連絡すればよいですか？",
+    "What should improve first?": "最初に改善すべきことは何ですか？",
+    "Which tools do you use?": "どのツールを使っていますか？",
     "Write a note": "メモを書く",
     "Note for the team": "チームへのメモ",
     "The text stays here if you close this window before saving.": "保存する前にこのウィンドウを閉じても、テキストはここに残ります。",
@@ -1373,6 +1406,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Collect structured input with labelled fields, inline validation and one submit action. For dates, use GdsDateInput (one day), GdsDateTimeInput (a day and a time) or GdsDateRangeInput (a span of days). For a code sent by e-mail or text message, use GdsOneTimeCodeInput.": "ラベル付きフィールド、インライン検証、および 1 つの送信アクションを使用して構造化入力を収集します。日付には、GdsDateInput (1 日)、GdsDateTimeInput (日付と時刻)、または GdsDateRangeInput (日付の範囲) を使用します。電子メールまたはテキスト メッセージで送信されるコードには、GdsOneTimeCodeInput を使用します。",
   },
   ru: {
+    "One question at a time, with the answer above the buttons. The bar shows how many questions are answered.": "По одному вопросу за раз, ответ — над кнопками. Полоса показывает, на сколько вопросов дан ответ.",
+    "Questionnaire": "Анкета",
     "Write a note": "Написать заметку",
     "Note for the team": "Заметка для команды",
     "The text stays here if you close this window before saving.": "Текст останется здесь, если закрыть это окно до сохранения.",
