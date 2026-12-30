@@ -151,6 +151,34 @@ export function subscribeGdsViewport(measure: () => void): () => void {
   };
 }
 
+/**
+ * Returns a page that has nothing to scroll to its top whenever the browser leaves it scrolled. The
+ * page stays where it is while a text field has the focus, while pinch-zoomed, and when it holds more
+ * than its `main` region.
+ */
+export function keepGdsPageAtTop(): () => void {
+  const rest = () => {
+    if (!(window.scrollY > 0) || focusedField() || isGdsPinchZoomed()) return;
+    const root = document.documentElement;
+    // iOS can report either height without the status bar.
+    const page = Math.max(root.clientHeight, document.querySelector('main')?.offsetHeight ?? 0);
+    if (root.scrollHeight - page <= 1) window.scrollTo(0, 0);
+  };
+  rest();
+  const unsubscribeViewport = subscribeGdsViewport(rest);
+  // Coming back from the background sends no scroll or resize.
+  window.addEventListener('pageshow', rest);
+  document.addEventListener('visibilitychange', rest);
+  // The keyboard's closing animation can scroll the page late.
+  const late = LATE_REPORT_MS.map((delay) => window.setTimeout(rest, delay));
+  return () => {
+    unsubscribeViewport();
+    window.removeEventListener('pageshow', rest);
+    document.removeEventListener('visibilitychange', rest);
+    late.forEach((timer) => window.clearTimeout(timer));
+  };
+}
+
 let snapshot = CLOSED;
 // The visible height with no keyboard, for the current window width.
 let full: { width: number; height: number } | undefined;

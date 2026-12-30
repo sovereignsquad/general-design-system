@@ -98,6 +98,70 @@ describe('DiscoveryShell contentLayout="anchored"', () => {
     expect(main().querySelector('[data-gds-anchored-content]')).toHaveTextContent('Content');
   });
 
+  describe('a page the browser left scrolled', () => {
+    let top = 0;
+    let page = 844;
+    const back = vi.fn((_x: number, y: number) => { top = y; });
+    const original = Object.getOwnPropertyDescriptor(window, 'scrollY');
+    const leftAt = (value: number, target: EventTarget, type: string) => act(() => {
+      top = value;
+      target.dispatchEvent(new Event(type));
+    });
+    beforeEach(() => {
+      top = 0;
+      page = 844;
+      back.mockClear();
+      Object.defineProperty(window, 'scrollY', { configurable: true, get: () => top });
+      vi.spyOn(window, 'scrollTo').mockImplementation(back as unknown as typeof window.scrollTo);
+      vi.spyOn(document.documentElement, 'clientHeight', 'get').mockImplementation(() => 764);
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockImplementation(() => page);
+      vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function offset(this: HTMLElement) { return this.tagName === 'MAIN' ? 844 : 0; });
+    });
+    afterEach(() => { if (original) Object.defineProperty(window, 'scrollY', original); });
+    const shell = (contentLayout?: 'anchored') => renderWithGds(<DiscoveryShell contentLayout={contentLayout} sidebar={<a href="/">Home</a>}><input aria-label="Name" /></DiscoveryShell>);
+
+    it('goes back to the top at any time, without a keyboard', () => {
+      top = 80;
+      shell('anchored');
+      expect(top).toBe(0);
+      for (const [target, type] of [[window, 'scroll'], [window, 'pageshow'], [document, 'visibilitychange']] as const) {
+        leftAt(80, target, type);
+        expect(top, type).toBe(0);
+      }
+    });
+
+    it('stays while a field has the focus, when there is more to scroll to, and in a page-layout shell', () => {
+      const view = shell('anchored');
+      const field = screen.getByLabelText('Name');
+      act(() => field.focus());
+      leftAt(80, window, 'scroll');
+      expect(top).toBe(80);
+      act(() => field.blur());
+      expect(top).toBe(0);
+      page = 900;
+      leftAt(80, window, 'scroll');
+      expect(top).toBe(80);
+      view.unmount();
+      page = 844;
+      shell();
+      leftAt(80, window, 'scroll');
+      expect(top).toBe(80);
+    });
+  });
+
+  it('keeps absolutely placed content inside the parts that scroll', () => {
+    renderWithGds(<DiscoveryShell contentLayout="anchored" sidebar={<a href="/">Home</a>}><GdsAnchoredLayout>Content</GdsAnchoredLayout></DiscoveryShell>);
+    expect(main().querySelector<HTMLElement>('[data-gds-anchored-content]')!.style.position).toBe('relative');
+    expect(region().style.position).toBe('relative');
+  });
+
+  it('leaves the tab stops of the navigation to its links', () => {
+    const { container } = renderWithGds(<DiscoveryShell navigation="top" sidebar={<a href="/">Home</a>}>Content</DiscoveryShell>);
+    const viewport = container.querySelector('[data-gds-top-navigation] .mantine-ScrollArea-viewport');
+    expect(viewport).not.toBeNull();
+    expect(viewport).not.toHaveAttribute('tabindex');
+  });
+
   it('leaves a page-layout shell as it was', () => {
     renderWithGds(<DiscoveryShell sidebar={<a href="/">Home</a>}><p>Content</p></DiscoveryShell>);
     expect(main().style.height).toBe('');

@@ -2,6 +2,14 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### An anchored page stays in place (#1320)
+
+- `DiscoveryShell contentLayout="anchored"` returns to the top whenever the browser leaves the page scrolled, also when an installed iPhone app comes back from the background. Before, it did so only right after the keyboard closed, and a page left scrolled showed an empty band above the bottom bar.
+- Visually hidden text and other absolutely placed content stays inside the scrolling parts of an anchored shell and of `GdsAnchoredLayout`. Before, it made the page scroll on tablets and desktops.
+- The scrolling strips around the navigation links are no tab stops of their own. In Safari a tap on a link gave them the focus, and a clipped focus ring showed as two lines at the ends of the bottom bar.
+
 ## 7.18.0 - 2026-12-30 — Step content and long questionnaires
 
 ### Step content and long questionnaires in the wizard (#1314)

@@ -2,7 +2,7 @@
 import '@sovereignsquad/gds-theme/styles.css';
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, TextInput } from '@mantine/core';
+import { Button, TextInput, VisuallyHidden } from '@mantine/core';
 import { ChatThread, DiscoveryShell, GdsAnchoredLayout, GdsChatComposer, GdsMessageThread } from '@sovereignsquad/gds-core';
 import { GdsProvider } from '@sovereignsquad/gds-theme';
 
@@ -31,7 +31,7 @@ const screens = {
     messages: numbers.map((index) => ({ id: String(index), role: index % 2 ? 'user' : 'assistant', content: text(index) })),
   }),
   log: () => h(GdsAnchoredLayout, { followLatest: true, label: 'Log', bottom: h(Composer) },
-    numbers.map((index) => h('p', { key: index }, text(index)))),
+    numbers.map((index) => h('p', { key: index }, text(index), h(VisuallyHidden, null, 'Read')))),
 };
 
 const shell = h(DiscoveryShell, {
