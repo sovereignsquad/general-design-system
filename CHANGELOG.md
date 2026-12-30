@@ -36,6 +36,10 @@ All notable policy changes to the General Design System are recorded here.
 - **Compliance scanner.** The control, table, inline-style and import rules no longer read text in strings, templates and regular expressions, or a type argument such as `readTable<table>()`. HTML built as a string is no longer reported.
 - New gate `verify:consumer-theme-runtime` checks the visible points above in Chrome for brands of every form, every preset and the default theme.
 
+### Dependency advisories resolved (#1328)
+
+- `ws` updated to `8.23.4` within jsdom's range (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, dev-only).
+
 ## 7.18.1 - 2026-12-30 — Anchored pages, the Inter font and error borders
 
 ### An anchored page stays in place (#1320)
