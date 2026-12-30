@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, NavLink, Stack, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { formatGdsCount } from './GdsCountAnchor';
 import { GdsCountBadge } from './GdsCountBadge';
 import { GdsIcons } from './icons';
 import { GdsSheet } from './OverlayManager.client';
@@ -15,7 +16,7 @@ export interface GdsContextSwitcherItem {
   secondary?: ReactNode;
   /** Avatar or icon before the label. */
   mark?: ReactNode;
-  /** Marks the entry as having something unread. */
+  /** Marks the entry as having something unread. The phone button adds up the `count` of these entries. */
   unread?: boolean;
   /** Number shown at the end of the entry, such as its new messages. Nothing shows at 0. */
   count?: number;
@@ -113,8 +114,9 @@ function ContextList({ items, value, onSelect, label }: {
 
 /**
  * Switches between contexts: a rail of entries on wide screens, a button opening a sheet on
- * phones. Each entry takes a second line, a count and an unread mark; arrow keys, Home and End move
- * between entries.
+ * phones. The button shows the unread `count` of the other entries, or a dot when they have none, and
+ * keeps the current name on one line. Each entry takes a second line, a count and an unread mark;
+ * arrow keys, Home and End move between entries.
  *
  * @example
  * <GdsContextSwitcher presentation="rail" items={spaces} value={spaceId} onChange={setSpaceId} />
@@ -137,7 +139,13 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
   }
 
   const current = items.find((item) => item.id === value);
-  const unreadElsewhere = items.some((item) => item.unread && item.id !== value);
+  const unreadItems = items.filter((item) => item.unread && item.id !== value);
+  const unreadElsewhere = unreadItems.length > 0;
+  const counted = unreadItems.filter((item) => item.count);
+  const unreadCount = counted.reduce((sum, item) => sum + (item.count ?? 0), 0);
+  // Entries that count different things have no common name for the total.
+  const countLabel = counted.every((item) => item.countLabel === counted[0].countLabel) ? counted[0]?.countLabel : undefined;
+  const unreadText = t('gds.contextSwitcher.unread', 'Unread');
 
   return (
     <Box hiddenFrom={breakpoint} data-gds-context-switcher="button" miw={0}>
@@ -148,7 +156,11 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
         rightSection={(
           <>
             <GdsIcons.ChevronDown size="1rem" aria-hidden />
-            {unreadElsewhere ? <Box component="span" data-gds-context-unread="" aria-hidden /> : null}
+            {unreadCount ? (
+              <Box component="span" data-gds-context-total="" aria-hidden>
+                <GdsCountBadge value={unreadCount} label="" tone="info" live={false} />
+              </Box>
+            ) : unreadElsewhere ? <Box component="span" data-gds-context-unread="" aria-hidden /> : null}
           </>
         )}
         aria-label={current ? `${label}: ${prefix ? `${prefix} ` : ''}${current.label}` : label}
@@ -157,14 +169,14 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
         aria-describedby={unreadElsewhere ? unreadNoteId : undefined}
         onClick={() => setOpened(true)}
       >
-        {prefix && current ? (
+        {current ? (
           <span data-gds-context-current="">
-            <span data-gds-context-prefix="">{prefix}</span>
+            {prefix ? <span data-gds-context-prefix="">{prefix}</span> : null}
             <span data-gds-context-name="">{current.label}</span>
           </span>
-        ) : current?.label}
+        ) : null}
       </Button>
-      {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
+      {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{unreadCount ? `${unreadText}: ${[formatGdsCount(unreadCount).display, countLabel].filter(Boolean).join(' ')}` : unreadText}</VisuallyHidden> : null}
       <GdsSheet id={`gds-context-sheet-${sheetId}`} opened={opened} onClose={() => setOpened(false)} title={label}>
         <ContextList
           items={items}

@@ -3581,6 +3581,7 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 
 [data-gds-context-current] > * {
   min-width: 0;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   line-height: var(--mantine-line-height-md);
@@ -3591,11 +3592,21 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   color: var(--gds-text-meta);
 }
 
-html[data-gds-accessibility-mode='on'] [data-gds-context-current] {
-  flex-wrap: wrap;
+[data-gds-context-total] {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: var(--gds-space-2xs, 0.25rem);
 }
 
-/* A shell header scrolls sideways in accessibility mode: the name of the context stays in view. */
+/* The enlarged button keeps its one line for the name rather than for its own padding. */
+html[data-gds-accessibility-mode='on'] [data-gds-context-switcher='button'] .mantine-Button-root {
+  padding-inline: var(--gds-space-2xs, 0.25rem);
+}
+html[data-gds-accessibility-mode='on'] [data-gds-context-switcher='button'] [data-position='right'] {
+  margin-inline-start: var(--gds-space-2xs, 0.25rem);
+}
+
+/* The one line of the button in an enlarged shell header goes to the name of the context. */
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-context-prefix] {
   display: none;
 }
