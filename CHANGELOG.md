@@ -4,6 +4,11 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Dialog landmark and hidden column names (#1302)
+
+- The title row of `Modal` and `Drawer` is a `div`. As a `<header>` it counted as a second page banner while the dialog was open.
+- `DataTableColumn` takes `hideLabel`: the column's `label` is kept for screen readers only, for a column of checkboxes or row actions.
+
 ### Dependencies: minimatch 11.0.25 (#1299)
 
 - `npm audit --omit=dev` reported GHSA-p9q2-3w37-w9wr in `minimatch` 11.0.0 to 11.0.24, reached through `@sovereignsquad/gds-eslint-config` → `eslint` 10. The root override moves from `11.0.10` to `11.0.25`, and `brace-expansion` to `5.1.6`, which it needs; `npm audit` reports nothing.
