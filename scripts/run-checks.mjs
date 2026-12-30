@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { releaseChain, shardSteps, stepsOfTier } from './lib/check-tiers.mjs';
+import { parseShard, releaseChain, shardSteps, stepsOfTier } from './lib/check-tiers.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const arg = (name) => {
@@ -23,8 +23,7 @@ if (!['change', 'browser'].includes(tier)) fail('Usage: run-checks.mjs --tier ch
 let steps = stepsOfTier(releaseChain(JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))), tier);
 const shard = arg('--shard');
 if (shard) {
-  const [index, total] = shard.split('/').map(Number);
-  if (!(index >= 1 && index <= total)) fail(`Invalid --shard ${shard}`);
+  const { index, total } = parseShard(shard);
   steps = shardSteps(steps, index, total);
 }
 if (tier === 'browser') steps = ['npm run build', ...steps];

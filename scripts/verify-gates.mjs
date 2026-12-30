@@ -7,12 +7,13 @@
 //
 // --runtime runs RUNTIME_GATE_MUTANTS instead: mutants of the browser-driven gates, each of which
 // rebuilds the playground (output: audit/gate-mutation-score-runtime.json). GDS_GATES_ONLY (comma-
-// separated npm script names) limits either mode to those gates.
+// separated npm script names) limits either mode to those gates, and --shard k/n to one part of them.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { GATE_MUTANTS, RUNTIME_GATE_MUTANTS, EXEMPTIONS, KNOWN_SURVIVORS } from './audit/gate-mutants.config.mjs';
+import { parseShard, shardMutants } from './lib/check-tiers.mjs';
 import { checkGateCoverage, readReleaseChain } from './lib/gate-coverage.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -20,7 +21,9 @@ const TIMEOUT_MS = 180000;
 const REBUILD_TIMEOUT_MS = 600000;
 const RUNTIME = process.argv.includes('--runtime');
 const ONLY = (process.env.GDS_GATES_ONLY ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-const SUITE = (RUNTIME ? RUNTIME_GATE_MUTANTS : GATE_MUTANTS).filter((entry) => !ONLY.length || ONLY.includes(entry.npmScript));
+const SHARD = process.argv.includes('--shard') ? parseShard(process.argv[process.argv.indexOf('--shard') + 1]) : null;
+const SELECTED = (RUNTIME ? RUNTIME_GATE_MUTANTS : GATE_MUTANTS).filter((entry) => !ONLY.length || ONLY.includes(entry.npmScript));
+const SUITE = SHARD ? shardMutants(SELECTED, SHARD.index, SHARD.total) : SELECTED;
 const SCORE_FILE = RUNTIME ? 'audit/gate-mutation-score-runtime.json' : 'audit/gate-mutation-score.json';
 const today = () => new Date();
 
@@ -89,7 +92,7 @@ const gateBaseline = (entry) => {
   return baselineExit.get(entry.npmScript);
 };
 
-console.log(`Gate mutation suite (issue 580)${RUNTIME ? ' — runtime gates' : ''}${ONLY.length ? ` — only ${ONLY.join(', ')}` : ''}\n`);
+console.log(`Gate mutation suite (issue 580)${RUNTIME ? ' — runtime gates' : ''}${ONLY.length ? ` — only ${ONLY.join(', ')}` : ''}${SHARD ? ` — part ${SHARD.index} of ${SHARD.total}` : ''}\n`);
 
 for (const entry of SUITE) {
   for (const mutant of entry.mutants) {
@@ -173,8 +176,8 @@ const invalid = results.filter((r) => r.status === 'INVALID');
 const score = applicable.length ? +(killed.length / applicable.length * 100).toFixed(1) : 0;
 
 mkdirSync(join(ROOT, 'audit'), { recursive: true });
-// A run limited by GDS_GATES_ONLY measures a subset, so it does not overwrite the score.
-if (!ONLY.length) writeFileSync(join(ROOT, SCORE_FILE), JSON.stringify({
+// A run limited by GDS_GATES_ONLY or --shard measures a subset, so it does not overwrite the score.
+if (!ONLY.length && !SHARD) writeFileSync(join(ROOT, SCORE_FILE), JSON.stringify({
   releaseChainGates: chain.length,
   gatesWithMutants: SUITE.length,
   gatesExempted: Object.keys(EXEMPTIONS).length,

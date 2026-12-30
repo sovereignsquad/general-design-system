@@ -40,12 +40,16 @@ jobs:
         run: npm run verify:gates
 
   # Mutants of the browser-driven gates (#1017). Each one rebuilds the playground and runs its
-  # gate against the built site, about an hour in all, so they run here, in parallel with
-  # validate, rather than inside verify:release.
+  # gate against the built site, over two hours in all, so they run here, split across machines,
+  # rather than inside verify:release.
   runtime-gate-mutants:
-    name: runtime gate mutants
+    name: runtime gate mutants (${{ matrix.part }}/3)
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -66,7 +70,7 @@ jobs:
         run: npm run build
 
       - name: Mutate the runtime gates
-        run: npm run verify:gates:runtime
+        run: npm run verify:gates:runtime -- --shard ${{ matrix.part }}/3
 
   # The runtime gates in RUNTIME_ENGINE_GATES, run in Firefox (Gecko) and WebKit through
   # Playwright (#1060). verify:release runs them in Chrome.
@@ -110,7 +114,8 @@ jobs:
   report:
     name: report a failure
     needs: [gate-mutants, runtime-gate-mutants, runtime-engines]
-    if: failure()
+    # A job over its time limit counts as cancelled, which failure() does not see.
+    if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     permissions:
       issues: write
