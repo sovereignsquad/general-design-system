@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.15.0 - 2026-12-30 — Anchored bottom layout, sign-in parts and client parts
 
 ### Dependencies: minimatch 11.0.25 (#1299)
 
