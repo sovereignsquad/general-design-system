@@ -62,6 +62,7 @@ export type { GdsAmbientTheme } from './theme-runtime';
 export type { GdsStoredThemePresetState, GdsThemePresetSelection, GdsThemeScheme, UseGdsThemePresetStateOptions, UseGdsThemePresetStateResult } from './theme-runtime';
 export { GdsProvider } from './GdsProvider';
 export type { GdsProviderProps } from './GdsProvider';
+export type { GdsSafeAreaSides } from './safe-area-sides.client';
 export { OverlayAdapterProvider, useOverlayAdapter, mantineOverlayAdapter, defaultGdsOverlayConfig } from './overlay-adapter';
 export type { OverlayAdapter, GdsOverlayConfig, GdsOverlayPlacement, GdsOverlayRole, GdsOverlayDismissReason } from './overlay-adapter';
 export { GdsI18nContext, useGdsTranslation } from './i18n';

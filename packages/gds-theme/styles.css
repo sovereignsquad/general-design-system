@@ -66,6 +66,13 @@
   --gds-safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --gds-safe-area-inset-left: env(safe-area-inset-left, 0px);
 }
+/* `safeAreaSides="camera"`: the side away from the camera has nothing to keep clear of. */
+html[data-gds-safe-area-camera='left'] {
+  --gds-safe-area-inset-right: 0px;
+}
+html[data-gds-safe-area-camera='right'] {
+  --gds-safe-area-inset-left: 0px;
+}
 /* Bottom toasts sit above a phone bottom bar while one is on screen. */
 html:has([data-gds-bottom-bar]) [data-gds-toast-viewport^='bottom'] {
   margin-bottom: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
@@ -2598,12 +2605,26 @@ html[data-gds-accessibility-mode='on'] .mantine-Button-root [data-position],
 html[data-gds-accessibility-mode='on'] .mantine-Button-root[data-gds-brand-button='gradient'] {
   font-size: var(--gds-font-size-sm) !important;
 }
-/* A header row wider than the screen scrolls, so no control is squeezed or cut off. */
+/* A header row wider than the screen wraps onto more rows, so no control is squeezed, cut off or
+   out of sight; the shell gives the header their height. A part starts from the width of its content,
+   up to a whole row. Only a row that cannot wrap, such as a grid of fixed columns, still scrolls. */
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content {
   overflow-x: auto;
 }
-html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
-  min-width: max-content !important;
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content > *,
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content .mantine-Group-root {
+  flex-wrap: wrap !important;
+  max-width: 100%;
+}
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * > *,
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content .mantine-Group-root > * {
+  flex-basis: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clamp] {
+  display: block;
+  overflow: visible;
 }
 /* gds:accessibility-mode-spacing:start */
 /* At phone width the wide spacing steps fall back to small ones, so the content keeps the screen.
@@ -2628,6 +2649,14 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
   html[data-gds-accessibility-mode='on'] main .mantine-Stack-root > * {
     max-width: 100%;
     min-width: 0;
+  }
+  /* Wrapped, a row takes the height of its content: the parts of a filled layout would stop
+     scrolling and grow past the screen. */
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root[data-gds-side-panel-fill] {
+    flex-wrap: nowrap;
+  }
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root[data-gds-side-panel-fill] > [data-gds-side-panel-docked] {
+    max-width: 50%;
   }
 }
 /* gds:accessibility-mode-spacing:end */
@@ -3559,6 +3588,7 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 
 [data-gds-context-current] > * {
   min-width: 0;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   line-height: var(--mantine-line-height-md);
@@ -3569,11 +3599,21 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   color: var(--gds-text-meta);
 }
 
-html[data-gds-accessibility-mode='on'] [data-gds-context-current] {
-  flex-wrap: wrap;
+[data-gds-context-total] {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: var(--gds-space-2xs, 0.25rem);
 }
 
-/* A shell header scrolls sideways in accessibility mode: the name of the context stays in view. */
+/* The enlarged button keeps its one line for the name rather than for its own padding. */
+html[data-gds-accessibility-mode='on'] [data-gds-context-switcher='button'] .mantine-Button-root {
+  padding-inline: var(--gds-space-2xs, 0.25rem);
+}
+html[data-gds-accessibility-mode='on'] [data-gds-context-switcher='button'] [data-position='right'] {
+  margin-inline-start: var(--gds-space-2xs, 0.25rem);
+}
+
+/* The one line of the button in an enlarged shell header goes to the name of the context. */
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-context-prefix] {
   display: none;
 }

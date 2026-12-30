@@ -1,10 +1,10 @@
 {
-  "evaluated": 1615,
+  "evaluated": 1616,
   "gapCount": 333,
   "excludedCount": 99,
   "byKind": {
     "prop": {
-      "evaluated": 1450,
+      "evaluated": 1451,
       "gaps": 299
     },
     "variant": {
@@ -878,7 +878,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -892,7 +892,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -906,7 +906,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -920,7 +920,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -934,7 +934,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -948,7 +948,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 87
+        "line": 88
       },
       "unmet": [
         {
@@ -4070,7 +4070,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4084,7 +4084,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4098,7 +4098,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4112,7 +4112,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4126,7 +4126,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4140,7 +4140,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4154,7 +4154,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {
@@ -4168,7 +4168,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/PublicShell.tsx",
-        "line": 44
+        "line": 45
       },
       "unmet": [
         {

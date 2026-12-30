@@ -164,7 +164,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 Context switcher (`GdsContextSwitcher`):
 
 - The entries are buttons in a labelled navigation landmark; the current one has `aria-current`. The list is one tab stop and `ArrowUp`, `ArrowDown`, `Home` and `End` move between entries.
-- The unread mark carries the text "Unread"; the phone button is described as unread when another context is.
+- The unread mark carries the text "Unread"; the phone button is described as unread when another context is, with the total of their counts, for example "Unread: 12 new messages". The total is named only when every counted entry has the same `countLabel`.
 - A `count` is read with its `countLabel`, for example "4 new messages". The `prefix` is part of the phone button's name.
 - The `footer` is outside the navigation landmark and has its own tab stops.
 

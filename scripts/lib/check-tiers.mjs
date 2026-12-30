@@ -20,6 +20,7 @@ const SECONDS = {
   'npm run verify:rendering-runtime': 125,
   'npm run verify:forced-colors-runtime': 97,
   'npm run verify:word-wrap-runtime': 64,
+  'npm run verify:enlarged-text-runtime': 75,
 };
 const DEFAULT_SECONDS = 20;
 

@@ -9,6 +9,7 @@ import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
+import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
 import { gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Header presentation variant for {@link PublicShell}. */
@@ -196,9 +197,13 @@ export function PublicShell({
     headerVariant === 'compact' ? 'var(--gds-shell-height-header-compact, 64px)'
       : headerVariant === 'branded-quiet' ? 'var(--gds-shell-height-header-branded-quiet, 88px)'
         : 'var(--gds-layout-header-height-tall, 72px)';
-  const headerHeight = headerVariant === 'default'
+  const headerRow = useGdsHeaderContentHeight(enlarged);
+  const oneRowHeaderHeight = headerVariant === 'default'
     ? `max(${scaled(baseHeaderHeight)}, var(--gds-layout-header-min-height, 3.25rem))`
     : scaled(baseHeaderHeight);
+  const headerHeight = headerRow.height
+    ? `max(${oneRowHeaderHeight}, calc(${headerRow.height}px + 2 * var(--gds-space-${headerVariant === 'branded-quiet' ? 'section-gap-tight' : '2xs'})))`
+    : oneRowHeaderHeight;
   const mainPadding = headerVariant === 'compact' ? 'section-gap-loose' : 'section-gap-xloose';
   const usesBottomTabNavigation = mobileNavigationMode === 'bottom-tab' && Boolean(navItems?.length);
   const usesInlineMobileNavigation =
@@ -244,10 +249,11 @@ export function PublicShell({
       padding={0}
     >
       {landmark.skipLink}
-      <AppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)' }} withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
-        <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0} style={sideGutters}>
+      <AppShell.Header style={{ paddingTop: 'var(--gds-safe-area-inset-top, 0px)', ...(headerRow.tall ? { position: 'absolute' } : undefined) }} withBorder={headerBordered} className={classNames?.header} data-header-variant={headerVariant}>
+        <Container className="gds-shell-header-content" size={containerSize} h="100%" py={headerVariant === 'branded-quiet' ? 'section-gap-tight' : 0} style={enlarged ? { ...sideGutters, display: 'flex', flexDirection: 'column', justifyContent: 'center' } : sideGutters}>
           <Group
-            h="100%"
+            ref={headerRow.contentRef}
+            h={enlarged ? undefined : '100%'}
             justify="space-between"
             wrap="nowrap"
             gap={headerVariant === 'compact' ? 'inline-gap-tight' : 'inline-gap-loose'}

@@ -106,7 +106,8 @@ A product that locks zoom offers its reader the accessibility mode: render `GdsA
 - The mode is stored in `localStorage` (`gds-accessibility-mode`, or `accessibilityMode.storageKey`) and the size under the same key with `-text-size`; `onChange` and `onTextSizeChange` report changes.
 - The outermost `GdsProvider` applies it to the document; nested providers share it.
 - The scale is the root font size (`--gds-text-scale` on `html[data-gds-accessibility-mode='on']`, one value per step), so `rem` sizes follow. Shells scale their pixel header, sidebar and bar sizes by the same value. Sizes an application sets in pixels do not follow.
-- Up to 48em wide, `--gds-space-md` and `--gds-space-lg` to `--gds-space-3xl` take the small steps, and rows inside `main` wrap. A shell header row wider than the screen scrolls sideways.
+- Up to 48em wide, `--gds-space-md` and `--gds-space-lg` to `--gds-space-3xl` take the small steps, and rows inside `main` wrap. `GdsSidePanelLayout fillHeight` does not wrap: it keeps its height, and a docked panel takes at most half its width.
+- A shell header row wider than the screen wraps, and the header grows to hold the rows. Taller than a third of the screen, it scrolls away with the page; with `contentLayout="anchored"` the page does not scroll, so keep the text in that header short. A row inside it that cannot wrap, such as a nested `Flex` or a grid of fixed columns, scrolls sideways: use `Group`.
 - The mode is applied after the page loads, and media queries keep the reader's browser text size, so layout breakpoints do not move.
 
 ## Input-focus auto-zoom — a separate mechanism, guarded by default
@@ -197,5 +198,23 @@ already there; a `DiscoveryShell` side navigation widens by the part of the inse
 not cover. Left and right are physical, so the layout is correct in both directions. Remove the
 application's own side padding when opting in, and any top inset added to `headerHeight`: the shell
 adds it. `PublicFlowShell` is a card, so give it `safeArea` only where it reaches the screen edges.
-Both side insets are applied as the phone reports them; GDS does not detect which side the camera
-is on.
+
+#### Only the side of the camera
+
+Held sideways, an iPhone reports the same inset on the left and on the right, although the camera is
+on one side. By default both are applied as reported. `safeAreaSides="camera"` on `GdsProvider` keeps
+the inset only on the side of the camera:
+
+```tsx
+<GdsProvider safeAreaSides="camera">
+```
+
+- It sets `--gds-safe-area-inset-left` or `--gds-safe-area-inset-right` to 0, so everything that reads
+  the tokens follows. A shell with `safeArea="all"` then has its own padding on that side.
+- It acts only while both insets are equal and above zero. A browser that reports a camera on one
+  side by itself is left alone.
+- The side comes from `window.orientation`, or `screen.orientation.angle` where that is missing.
+- It is applied once the app runs. A page rendered on the server first shows both insets.
+- Content comes closer to the rounded corners on the other side. Keep `both` where controls sit at
+  the very edge.
+- The browser check emulates insets and rotation. Test on a real phone, turned both ways.

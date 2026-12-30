@@ -86,6 +86,32 @@ describe('GdsContextSwitcher (#1197)', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('button: adds up the counts of the other unread contexts, and names the total', () => {
+    const counted = [
+      { id: 'a', label: 'North', count: 5, countLabel: 'new messages', unread: true },
+      { id: 'b', label: 'South', count: 4, countLabel: 'new messages', unread: true },
+      { id: 'c', label: 'West', count: 8, countLabel: 'new messages', unread: true },
+      { id: 'd', label: 'East', count: 30, countLabel: 'new messages' },
+    ];
+    const button = (list: GdsContextSwitcherItem[]) => <GdsContextSwitcher presentation="button" items={list} value="a" onChange={() => {}} />;
+    const { rerender } = renderWithGds(button(counted));
+    const trigger = screen.getByRole('button', { name: 'Switch context: North' });
+    const total = () => trigger.querySelector('[data-gds-context-total] [data-gds-count-badge]');
+    expect(total()).toHaveTextContent(/^12$/);
+    expect(trigger).toHaveAccessibleDescription('Unread: 12 new messages');
+    expect(trigger.querySelector('[data-gds-context-unread]')).toBeNull();
+    rerender(button(counted.map((item) => (item.id === 'c' ? { ...item, countLabel: 'new tasks' } : item))));
+    expect(trigger).toHaveAccessibleDescription('Unread: 12');
+    rerender(button(items));
+    expect(total()).toBeNull();
+    expect(trigger.querySelector('[data-gds-context-unread]')).not.toBeNull();
+  });
+
+  it('button: keeps the name in the part that is shortened to one line', () => {
+    renderWithGds(<GdsContextSwitcher presentation="button" items={items} value="a" onChange={() => {}} />);
+    expect(screen.getByRole('button').querySelector('[data-gds-context-current] > [data-gds-context-name]')).toHaveTextContent('North');
+  });
+
   it('puts the prefix before the current context, also in the name of the button', () => {
     renderWithGds(<GdsContextSwitcher presentation="button" items={items} value="a" onChange={() => {}} prefix="Harbour school /" />);
     const trigger = screen.getByRole('button', { name: 'Switch context: Harbour school / North' });
