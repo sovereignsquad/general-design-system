@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Dependencies: minimatch 11.0.25 (#1299)
+
+- `npm audit --omit=dev` reported GHSA-p9q2-3w37-w9wr in `minimatch` 11.0.0 to 11.0.24, reached through `@sovereignsquad/gds-eslint-config` → `eslint` 10. The root override moves from `11.0.10` to `11.0.25`, and `brace-expansion` to `5.1.6`, which it needs; `npm audit` reports nothing.
+
 ### Chat, list and task parts (#1289)
 
 - `GdsMessageThread` takes `formatTime` and `formatDay` for its times and day separators, and a `ref` with `scrollToMessage(id)`.
