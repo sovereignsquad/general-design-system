@@ -107,6 +107,33 @@ describe.each(installedEngines())('%s engine session through launchBrowser', (en
     }
   }, 60000);
 
+  it('returns from a page whose load event never comes, and fails on one that cannot be reached', async () => {
+    const previous = process.env.GDS_RUNTIME_ENGINE;
+    process.env.GDS_RUNTIME_ENGINE = engine;
+    const session = await launchBrowser({ tmpPrefix: 'gds-engine-test-', portBase: 9000, portRange: 10, windowSize: '800,600', verificationLabel: 'engine-test' });
+    const server = createServer((request, response) => {
+      if (request.url !== '/') return;
+      response.setHeader('content-type', 'text/html');
+      response.end('<p>shown</p><img src="/never" alt="">');
+    });
+    await new Promise((done) => server.listen(0, '127.0.0.1', done));
+    const url = `http://127.0.0.1:${server.address().port}/`;
+    try {
+      const client = await createCdpClient(session.webSocketDebuggerUrl);
+      await client.send('Page.navigate', { url });
+      expect(await evaluate(client, 'document.querySelector("p").textContent + " " + document.readyState')).toBe('shown interactive');
+      server.closeAllConnections();
+      await new Promise((done) => server.close(done));
+      await expect(client.send('Page.navigate', { url })).rejects.toThrow();
+    } finally {
+      server.closeAllConnections();
+      server.close();
+      await session.close();
+      if (previous === undefined) delete process.env.GDS_RUNTIME_ENGINE;
+      else process.env.GDS_RUNTIME_ENGINE = previous;
+    }
+  }, 60000);
+
   it('clips a screenshot in page coordinates on a scrolled page', async () => {
     const previous = process.env.GDS_RUNTIME_ENGINE;
     process.env.GDS_RUNTIME_ENGINE = engine;
