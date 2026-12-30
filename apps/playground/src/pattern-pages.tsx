@@ -528,13 +528,13 @@ function FormControlFamilyDemo() {
   ]);
 
   const [question, setQuestion] = useState<number>(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const answers = useGdsForm({ initialValues: { goal: '', tools: '', contact: '' }, onSubmit: async () => undefined });
   const questions = [
     { id: 'goal', title: 'What should improve first?', section: 'Your work', optional: true },
     { id: 'tools', title: 'Which tools do you use?', section: 'Your work', optional: true },
     { id: 'contact', title: 'How may we contact you?', section: 'Contact', optional: true },
-  ];
-  const answered = questions.filter(({ id }) => answers[id]?.trim()).length;
+  ] as const;
+  const answered = Object.values(answers.snapshot.fields).filter((field) => field.value).length;
   const nextQuestion = () => setQuestion((current) => Math.min(questions.length - 1, current + 1));
 
   const wizardSteps = [
@@ -625,7 +625,7 @@ function FormControlFamilyDemo() {
       <SectionPanel title="Questionnaire" description="One question at a time, with the answer above the buttons. The bar shows how many questions are answered.">
         <GdsWizardStepper
           ariaLabel="Questionnaire"
-          steps={questions}
+          steps={[...questions]}
           activeStep={question}
           stepNavigation="none"
           showOptionalNote={false}
@@ -637,11 +637,8 @@ function FormControlFamilyDemo() {
         >
           <TextInput
             label="Your answer"
-            value={answers[questions[question].id] ?? ''}
-            onChange={(event) => {
-              const { value } = event.currentTarget;
-              setAnswers((current) => ({ ...current, [questions[question].id]: value }));
-            }}
+            value={String(answers.snapshot.fields[questions[question].id].value)}
+            onChange={(event) => answers.setFieldValue(questions[question].id, event.currentTarget.value)}
           />
         </GdsWizardStepper>
       </SectionPanel>
