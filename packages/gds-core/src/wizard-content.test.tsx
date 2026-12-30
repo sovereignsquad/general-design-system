@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
@@ -79,6 +80,16 @@ describe('GdsWizardStepper content', () => {
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus();
     await userEvent.click(screen.getByRole('button', { name: 'Save & Next' }));
     expect(document.activeElement).toContainElement(screen.getByRole('heading', { name: 'Photo' }));
+  });
+
+  it('draws no ring around the title, after the rule that rings every focusable element', () => {
+    render({ focusTitle: true });
+    expect(document.activeElement).toHaveAttribute('data-gds-step-title');
+    const css = readFileSync('packages/gds-theme/styles.css', 'utf8');
+    const ring = css.indexOf('[tabindex]:focus-visible');
+    const title = css.search(/\[data-gds-step-title\]:focus,\s*\[data-gds-step-title\]:focus-visible \{\s*outline: none !important;/);
+    expect(ring).toBeGreaterThan(-1);
+    expect(title).toBeGreaterThan(ring);
   });
 
   it('leaves the focus alone by default', () => {

@@ -298,7 +298,7 @@ export function GdsWizardStepper({
       ) : null}
       <Stack gap="text-gap-tight">
         {current.section ? <LabelText>{current.section}</LabelText> : null}
-        <Box ref={title} tabIndex={focusTitle ? -1 : undefined}>
+        <Box ref={title} tabIndex={focusTitle ? -1 : undefined} data-gds-step-title>
           <GdsTitle order={titleOrder}>{current.title}</GdsTitle>
         </Box>
         {current.description ? <Text size="sm" c="dimmed">{current.description}</Text> : null}

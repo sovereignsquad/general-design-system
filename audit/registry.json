@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "5e810f5342b95bd01906accabd1015415d865a15",
+  "commit": "6b911b5b3c28c64dcb350398686af78e2c2ddb29",
   "counts": {
     "token-published": 580,
     "token-declared": 540,
@@ -13,7 +13,7 @@
     "motion-shipped": 93,
     "motion-keyframes": 48,
     "motion-reduced-guard": 3,
-    "interaction-state": 52,
+    "interaction-state": 53,
     "locale-pack-package": 12,
     "locale-pack-site": 11,
     "route": 30,
@@ -11142,7 +11142,7 @@
       "name": "--text-color",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1483
+        "line": 1490
       }
     },
     {
@@ -11151,7 +11151,7 @@
       "name": "--gds-vibe-card",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1766
+        "line": 1773
       }
     },
     {
@@ -11160,7 +11160,7 @@
       "name": "--mantine-color-body",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1912
+        "line": 1919
       }
     },
     {
@@ -11169,7 +11169,7 @@
       "name": "--ghost",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2535
+        "line": 2542
       }
     },
     {
@@ -11178,7 +11178,7 @@
       "name": "--gds-text-scale",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2553
+        "line": 2560
       }
     },
     {
@@ -11187,7 +11187,7 @@
       "name": "--gds-vibe-swatch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2849
+        "line": 2856
       }
     },
     {
@@ -11196,7 +11196,7 @@
       "name": "--mark-offset",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2927
+        "line": 2934
       }
     },
     {
@@ -11205,7 +11205,7 @@
       "name": "--description-color",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3053
+        "line": 3060
       }
     },
     {
@@ -11214,7 +11214,7 @@
       "name": "--button-justify",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3401
+        "line": 3408
       }
     },
     {
@@ -11223,7 +11223,7 @@
       "name": "--container-size-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3451
+        "line": 3458
       }
     },
     {
@@ -11232,7 +11232,7 @@
       "name": "--container-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3452
+        "line": 3459
       }
     },
     {
@@ -11241,7 +11241,7 @@
       "name": "--container-size-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3453
+        "line": 3460
       }
     },
     {
@@ -11250,7 +11250,7 @@
       "name": "--container-size-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3454
+        "line": 3461
       }
     },
     {
@@ -11259,7 +11259,7 @@
       "name": "--container-size-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3455
+        "line": 3462
       }
     },
     {
@@ -12474,7 +12474,7 @@
       "name": "--mantine-color-dimmed",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1479
+        "line": 1486
       }
     },
     {
@@ -12483,7 +12483,7 @@
       "name": "--gds-vibe-danger",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1486
+        "line": 1493
       }
     },
     {
@@ -12492,7 +12492,7 @@
       "name": "--gds-vibe-action-gradient-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1707
+        "line": 1714
       }
     },
     {
@@ -12501,7 +12501,7 @@
       "name": "--gds-vibe-action-gradient",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1708
+        "line": 1715
       }
     },
     {
@@ -12510,7 +12510,7 @@
       "name": "--gds-local-background",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1770
+        "line": 1777
       }
     },
     {
@@ -12519,7 +12519,7 @@
       "name": "--gds-local-radius",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1772
+        "line": 1779
       }
     },
     {
@@ -12528,7 +12528,7 @@
       "name": "--gds-reaction-hover-lift",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2092
+        "line": 2099
       }
     },
     {
@@ -12537,7 +12537,7 @@
       "name": "--gds-reaction-pressed-lift",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2097
+        "line": 2104
       }
     },
     {
@@ -12546,7 +12546,7 @@
       "name": "--gds-reaction-pressed-scale",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2097
+        "line": 2104
       }
     },
     {
@@ -12555,7 +12555,7 @@
       "name": "--gds-motion-duration-slow",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2176
+        "line": 2183
       }
     },
     {
@@ -12564,7 +12564,7 @@
       "name": "--gds-motion-ease-exit",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2176
+        "line": 2183
       }
     },
     {
@@ -12573,7 +12573,7 @@
       "name": "--gds-motion-duration-base",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2181
+        "line": 2188
       }
     },
     {
@@ -12582,7 +12582,7 @@
       "name": "--gds-motion-ease-emphasis",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2181
+        "line": 2188
       }
     },
     {
@@ -12591,7 +12591,7 @@
       "name": "--gds-motion-duration-slower",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2185
+        "line": 2192
       }
     },
     {
@@ -12600,7 +12600,7 @@
       "name": "--gds-motion-ease-entrance",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2198
+        "line": 2205
       }
     },
     {
@@ -12609,7 +12609,7 @@
       "name": "--gds-motion-duration-ambient",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2202
+        "line": 2209
       }
     },
     {
@@ -12618,7 +12618,7 @@
       "name": "--mantine-z-index-overlay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2452
+        "line": 2459
       }
     },
     {
@@ -12627,7 +12627,7 @@
       "name": "--gds-tour-spotlight-radius",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2457
+        "line": 2464
       }
     },
     {
@@ -12636,7 +12636,7 @@
       "name": "--gds-overlay-scrim",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2458
+        "line": 2465
       }
     },
     {
@@ -12645,7 +12645,7 @@
       "name": "--gds-radius-modal",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2480
+        "line": 2487
       }
     },
     {
@@ -12654,7 +12654,7 @@
       "name": "--mantine-color-text",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2482
+        "line": 2489
       }
     },
     {
@@ -12663,7 +12663,7 @@
       "name": "--mantine-color-gray-3",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2483
+        "line": 2490
       }
     },
     {
@@ -12672,7 +12672,7 @@
       "name": "--mantine-shadow-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2484
+        "line": 2491
       }
     },
     {
@@ -12681,7 +12681,7 @@
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2491
+        "line": 2498
       }
     },
     {
@@ -12690,7 +12690,7 @@
       "name": "--mantine-color-gray-4",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2539
+        "line": 2546
       }
     },
     {
@@ -12699,7 +12699,7 @@
       "name": "--mantine-primary-color-contrast",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2543
+        "line": 2550
       }
     },
     {
@@ -12708,7 +12708,7 @@
       "name": "--button-height",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2585
+        "line": 2592
       }
     },
     {
@@ -12717,7 +12717,7 @@
       "name": "--gds-line-height-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2595
+        "line": 2602
       }
     },
     {
@@ -12726,7 +12726,7 @@
       "name": "--mantine-line-height-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2595
+        "line": 2602
       }
     },
     {
@@ -12735,7 +12735,7 @@
       "name": "--gds-safe-area-inset-top",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2690
+        "line": 2697
       }
     },
     {
@@ -12744,7 +12744,7 @@
       "name": "--gds-safe-area-inset-left",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2693
+        "line": 2700
       }
     },
     {
@@ -12753,7 +12753,7 @@
       "name": "--gds-safe-area-inset-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2696
+        "line": 2703
       }
     },
     {
@@ -12762,7 +12762,7 @@
       "name": "--gds-badge-stack-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2705
+        "line": 2712
       }
     },
     {
@@ -12771,7 +12771,7 @@
       "name": "--gds-badge-stack-layer-scale",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2716
+        "line": 2723
       }
     },
     {
@@ -12780,7 +12780,7 @@
       "name": "--gds-bg-surface",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2784
+        "line": 2791
       }
     },
     {
@@ -12789,7 +12789,7 @@
       "name": "--gds-radius-pill",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2956
+        "line": 2963
       }
     },
     {
@@ -12798,7 +12798,7 @@
       "name": "--gds-vibe-swatch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2958
+        "line": 2965
       }
     },
     {
@@ -12807,7 +12807,7 @@
       "name": "--gds-elevation-card",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2968
+        "line": 2975
       }
     },
     {
@@ -12816,7 +12816,7 @@
       "name": "--gds-elevation-panel",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2973
+        "line": 2980
       }
     },
     {
@@ -12825,7 +12825,7 @@
       "name": "--gds-radius-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2987
+        "line": 2994
       }
     },
     {
@@ -12834,7 +12834,7 @@
       "name": "--gds-control-gap",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3020
+        "line": 3027
       }
     },
     {
@@ -12843,7 +12843,7 @@
       "name": "--gds-control-gap-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3020
+        "line": 3027
       }
     },
     {
@@ -12852,7 +12852,7 @@
       "name": "--gds-control-icon-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3026
+        "line": 3033
       }
     },
     {
@@ -12861,7 +12861,7 @@
       "name": "--gds-control-icon-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3026
+        "line": 3033
       }
     },
     {
@@ -12870,7 +12870,7 @@
       "name": "--gds-nav-hover-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3037
+        "line": 3044
       }
     },
     {
@@ -12879,7 +12879,7 @@
       "name": "--gds-nav-active-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3042
+        "line": 3049
       }
     },
     {
@@ -12888,7 +12888,7 @@
       "name": "--gds-nav-active-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3043
+        "line": 3050
       }
     },
     {
@@ -12897,7 +12897,7 @@
       "name": "--gds-nav-active-indicator",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3044
+        "line": 3051
       }
     },
     {
@@ -12906,7 +12906,7 @@
       "name": "--gds-font-family-body",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3111
+        "line": 3118
       }
     },
     {
@@ -12915,7 +12915,7 @@
       "name": "--gds-line-height-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3118
+        "line": 3125
       }
     },
     {
@@ -12924,7 +12924,7 @@
       "name": "--gds-font-family-display",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3123
+        "line": 3130
       }
     },
     {
@@ -12933,7 +12933,7 @@
       "name": "--gds-weight-bold",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3124
+        "line": 3131
       }
     },
     {
@@ -12942,7 +12942,7 @@
       "name": "--gds-font-size-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3126
+        "line": 3133
       }
     },
     {
@@ -12951,7 +12951,7 @@
       "name": "--gds-heading-max-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3126
+        "line": 3133
       }
     },
     {
@@ -12960,7 +12960,7 @@
       "name": "--gds-line-height-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3126
+        "line": 3133
       }
     },
     {
@@ -12969,7 +12969,7 @@
       "name": "--gds-font-size-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3127
+        "line": 3134
       }
     },
     {
@@ -12978,7 +12978,7 @@
       "name": "--gds-line-height-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3127
+        "line": 3134
       }
     },
     {
@@ -12987,7 +12987,7 @@
       "name": "--gds-text-link",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3147
+        "line": 3154
       }
     },
     {
@@ -12996,7 +12996,7 @@
       "name": "--gds-font-family-mono",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3155
+        "line": 3162
       }
     },
     {
@@ -13005,7 +13005,7 @@
       "name": "--gds-radius-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3159
+        "line": 3166
       }
     },
     {
@@ -13014,7 +13014,7 @@
       "name": "--gds-radius-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3164
+        "line": 3171
       }
     },
     {
@@ -13023,7 +13023,7 @@
       "name": "--gds-weight-semibold",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3180
+        "line": 3187
       }
     },
     {
@@ -13032,7 +13032,7 @@
       "name": "--gds-badge-soft-info",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3224
+        "line": 3231
       }
     },
     {
@@ -13041,7 +13041,7 @@
       "name": "--gds-badge-soft-info-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3225
+        "line": 3232
       }
     },
     {
@@ -13050,7 +13050,7 @@
       "name": "--gds-badge-solid-info",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3229
+        "line": 3236
       }
     },
     {
@@ -13059,7 +13059,7 @@
       "name": "--gds-badge-solid-info-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3230
+        "line": 3237
       }
     },
     {
@@ -13068,7 +13068,7 @@
       "name": "--gds-surface-tint",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3266
+        "line": 3273
       }
     },
     {
@@ -13077,7 +13077,7 @@
       "name": "--mantine-spacing-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3310
+        "line": 3317
       }
     },
     {
@@ -13086,7 +13086,7 @@
       "name": "--mantine-spacing-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3310
+        "line": 3317
       }
     },
     {
@@ -13095,7 +13095,7 @@
       "name": "--mantine-font-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3311
+        "line": 3318
       }
     },
     {
@@ -13104,7 +13104,7 @@
       "name": "--mantine-color-default-hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3349
+        "line": 3356
       }
     },
     {
@@ -13113,7 +13113,7 @@
       "name": "--badge-height",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3418
+        "line": 3425
       }
     },
     {
@@ -13122,7 +13122,7 @@
       "name": "--badge-radius",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3424
+        "line": 3431
       }
     },
     {
@@ -13131,7 +13131,7 @@
       "name": "--gds-line-height-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3425
+        "line": 3432
       }
     },
     {
@@ -13140,7 +13140,7 @@
       "name": "--gds-layout-container-width-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3451
+        "line": 3458
       }
     },
     {
@@ -13149,7 +13149,7 @@
       "name": "--gds-layout-container-width-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3452
+        "line": 3459
       }
     },
     {
@@ -13158,7 +13158,7 @@
       "name": "--gds-layout-container-width-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3453
+        "line": 3460
       }
     },
     {
@@ -13167,7 +13167,7 @@
       "name": "--gds-layout-container-width-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3454
+        "line": 3461
       }
     },
     {
@@ -13176,7 +13176,7 @@
       "name": "--gds-layout-container-width-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3455
+        "line": 3462
       }
     },
     {
@@ -13185,7 +13185,7 @@
       "name": "--gds-icon-size-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3464
+        "line": 3471
       }
     },
     {
@@ -13194,7 +13194,7 @@
       "name": "--gds-icon-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3465
+        "line": 3472
       }
     },
     {
@@ -13203,7 +13203,7 @@
       "name": "--gds-icon-size-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3466
+        "line": 3473
       }
     },
     {
@@ -13212,7 +13212,7 @@
       "name": "--gds-icon-size-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3467
+        "line": 3474
       }
     },
     {
@@ -13221,7 +13221,7 @@
       "name": "--gds-icon-size-action",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3468
+        "line": 3475
       }
     },
     {
@@ -13230,7 +13230,7 @@
       "name": "--gds-icon-size-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3469
+        "line": 3476
       }
     },
     {
@@ -13239,7 +13239,7 @@
       "name": "--gds-icon-size-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3470
+        "line": 3477
       }
     },
     {
@@ -13248,7 +13248,7 @@
       "name": "--gds-icon-size-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3471
+        "line": 3478
       }
     },
     {
@@ -13257,7 +13257,7 @@
       "name": "--gds-space-card-padding-2xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3477
+        "line": 3484
       }
     },
     {
@@ -13266,7 +13266,7 @@
       "name": "--gds-space-card-padding-tight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3478
+        "line": 3485
       }
     },
     {
@@ -13275,7 +13275,7 @@
       "name": "--gds-space-inline-gap-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3489
+        "line": 3496
       }
     },
     {
@@ -13284,7 +13284,7 @@
       "name": "--gds-space-card-padding-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3521
+        "line": 3528
       }
     },
     {
@@ -13293,7 +13293,7 @@
       "name": "--gds-space-stack-gap-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3547
+        "line": 3554
       }
     },
     {
@@ -13302,7 +13302,7 @@
       "name": "--gds-stroke-width-divider",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3549
+        "line": 3556
       }
     },
     {
@@ -13311,7 +13311,7 @@
       "name": "--gds-border-subtle",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3549
+        "line": 3556
       }
     },
     {
@@ -13320,7 +13320,7 @@
       "name": "--gds-space-inline-gap-2xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3585
+        "line": 3592
       }
     },
     {
@@ -63707,7 +63707,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2063
+        "line": 2070
       }
     },
     {
@@ -63716,7 +63716,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2074
+        "line": 2081
       }
     },
     {
@@ -63725,7 +63725,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2176
+        "line": 2183
       }
     },
     {
@@ -63734,7 +63734,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2181
+        "line": 2188
       }
     },
     {
@@ -63743,7 +63743,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2185
+        "line": 2192
       }
     },
     {
@@ -63752,7 +63752,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2189
+        "line": 2196
       }
     },
     {
@@ -63761,7 +63761,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2193
+        "line": 2200
       }
     },
     {
@@ -63770,7 +63770,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2198
+        "line": 2205
       }
     },
     {
@@ -63779,7 +63779,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2202
+        "line": 2209
       }
     },
     {
@@ -63788,7 +63788,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2206
+        "line": 2213
       }
     },
     {
@@ -63797,7 +63797,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2210
+        "line": 2217
       }
     },
     {
@@ -63806,7 +63806,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2214
+        "line": 2221
       }
     },
     {
@@ -63815,7 +63815,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2266
+        "line": 2273
       }
     },
     {
@@ -63824,7 +63824,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2267
+        "line": 2274
       }
     },
     {
@@ -63833,7 +63833,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2268
+        "line": 2275
       }
     },
     {
@@ -63842,7 +63842,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2269
+        "line": 2276
       }
     },
     {
@@ -63851,7 +63851,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2270
+        "line": 2277
       }
     },
     {
@@ -63860,7 +63860,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2271
+        "line": 2278
       }
     },
     {
@@ -63869,7 +63869,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2272
+        "line": 2279
       }
     },
     {
@@ -63878,7 +63878,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2273
+        "line": 2280
       }
     },
     {
@@ -63887,7 +63887,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2274
+        "line": 2281
       }
     },
     {
@@ -63896,7 +63896,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2275
+        "line": 2282
       }
     },
     {
@@ -63905,7 +63905,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2276
+        "line": 2283
       }
     },
     {
@@ -63914,7 +63914,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2277
+        "line": 2284
       }
     },
     {
@@ -63923,7 +63923,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2278
+        "line": 2285
       }
     },
     {
@@ -63932,7 +63932,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2279
+        "line": 2286
       }
     },
     {
@@ -63941,7 +63941,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2280
+        "line": 2287
       }
     },
     {
@@ -63950,7 +63950,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2281
+        "line": 2288
       }
     },
     {
@@ -63959,7 +63959,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2282
+        "line": 2289
       }
     },
     {
@@ -63968,7 +63968,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2283
+        "line": 2290
       }
     },
     {
@@ -63977,7 +63977,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2284
+        "line": 2291
       }
     },
     {
@@ -63986,7 +63986,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2285
+        "line": 2292
       }
     },
     {
@@ -63995,7 +63995,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2286
+        "line": 2293
       }
     },
     {
@@ -64004,7 +64004,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2287
+        "line": 2294
       }
     },
     {
@@ -64013,7 +64013,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2288
+        "line": 2295
       }
     },
     {
@@ -64022,7 +64022,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2289
+        "line": 2296
       }
     },
     {
@@ -64031,7 +64031,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2290
+        "line": 2297
       }
     },
     {
@@ -64040,7 +64040,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2292
+        "line": 2299
       }
     },
     {
@@ -64049,7 +64049,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2293
+        "line": 2300
       }
     },
     {
@@ -64058,7 +64058,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2294
+        "line": 2301
       }
     },
     {
@@ -64067,7 +64067,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2295
+        "line": 2302
       }
     },
     {
@@ -64076,7 +64076,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2296
+        "line": 2303
       }
     },
     {
@@ -64085,7 +64085,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2298
+        "line": 2305
       }
     },
     {
@@ -64094,7 +64094,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2299
+        "line": 2306
       }
     },
     {
@@ -64103,7 +64103,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2300
+        "line": 2307
       }
     },
     {
@@ -64112,7 +64112,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2301
+        "line": 2308
       }
     },
     {
@@ -64121,7 +64121,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2303
+        "line": 2310
       }
     },
     {
@@ -64130,7 +64130,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2305
+        "line": 2312
       }
     },
     {
@@ -64139,7 +64139,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2306
+        "line": 2313
       }
     },
     {
@@ -64148,7 +64148,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2307
+        "line": 2314
       }
     },
     {
@@ -64157,7 +64157,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2308
+        "line": 2315
       }
     },
     {
@@ -64166,7 +64166,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2309
+        "line": 2316
       }
     },
     {
@@ -64175,7 +64175,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2310
+        "line": 2317
       }
     },
     {
@@ -64184,7 +64184,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2312
+        "line": 2319
       }
     },
     {
@@ -64193,7 +64193,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2313
+        "line": 2320
       }
     },
     {
@@ -64202,7 +64202,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2314
+        "line": 2321
       }
     },
     {
@@ -64211,7 +64211,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2315
+        "line": 2322
       }
     },
     {
@@ -64220,7 +64220,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2316
+        "line": 2323
       }
     },
     {
@@ -64229,7 +64229,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2317
+        "line": 2324
       }
     },
     {
@@ -64238,7 +64238,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2318
+        "line": 2325
       }
     },
     {
@@ -64247,7 +64247,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2319
+        "line": 2326
       }
     },
     {
@@ -64256,7 +64256,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2320
+        "line": 2327
       }
     },
     {
@@ -64265,7 +64265,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2321
+        "line": 2328
       }
     },
     {
@@ -64274,7 +64274,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2322
+        "line": 2329
       }
     },
     {
@@ -64283,7 +64283,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2323
+        "line": 2330
       }
     },
     {
@@ -64292,7 +64292,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2325
+        "line": 2332
       }
     },
     {
@@ -64301,7 +64301,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2326
+        "line": 2333
       }
     },
     {
@@ -64310,7 +64310,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2327
+        "line": 2334
       }
     },
     {
@@ -64319,7 +64319,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2328
+        "line": 2335
       }
     },
     {
@@ -64328,7 +64328,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2329
+        "line": 2336
       }
     },
     {
@@ -64337,7 +64337,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2330
+        "line": 2337
       }
     },
     {
@@ -64346,7 +64346,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2331
+        "line": 2338
       }
     },
     {
@@ -64355,7 +64355,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2332
+        "line": 2339
       }
     },
     {
@@ -64364,7 +64364,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2333
+        "line": 2340
       }
     },
     {
@@ -64373,7 +64373,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2334
+        "line": 2341
       }
     },
     {
@@ -64382,7 +64382,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2335
+        "line": 2342
       }
     },
     {
@@ -64391,7 +64391,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2336
+        "line": 2343
       }
     },
     {
@@ -64400,7 +64400,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2337
+        "line": 2344
       }
     },
     {
@@ -64409,7 +64409,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2340
+        "line": 2347
       }
     },
     {
@@ -64418,7 +64418,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2341
+        "line": 2348
       }
     },
     {
@@ -64427,7 +64427,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2342
+        "line": 2349
       }
     },
     {
@@ -64436,7 +64436,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2343
+        "line": 2350
       }
     },
     {
@@ -64445,7 +64445,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2344
+        "line": 2351
       }
     },
     {
@@ -64454,7 +64454,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2345
+        "line": 2352
       }
     },
     {
@@ -64463,7 +64463,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2346
+        "line": 2353
       }
     },
     {
@@ -64472,7 +64472,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2368
+        "line": 2375
       }
     },
     {
@@ -64481,7 +64481,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2369
+        "line": 2376
       }
     },
     {
@@ -64490,7 +64490,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2459
+        "line": 2466
       }
     },
     {
@@ -64499,7 +64499,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2485
+        "line": 2492
       }
     },
     {
@@ -64508,7 +64508,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2753
+        "line": 2760
       }
     },
     {
@@ -64517,7 +64517,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2969
+        "line": 2976
       }
     },
     {
@@ -64526,7 +64526,7 @@
       "name": "gds-chat-typing",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2076
+        "line": 2083
       }
     },
     {
@@ -64535,7 +64535,7 @@
       "name": "gds-button-fly-off",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2126
+        "line": 2133
       }
     },
     {
@@ -64544,7 +64544,7 @@
       "name": "gds-button-turn-out",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2131
+        "line": 2138
       }
     },
     {
@@ -64553,7 +64553,7 @@
       "name": "gds-button-pop-in",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2136
+        "line": 2143
       }
     },
     {
@@ -64562,7 +64562,7 @@
       "name": "gds-button-pop",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2142
+        "line": 2149
       }
     },
     {
@@ -64571,7 +64571,7 @@
       "name": "gds-button-draw",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2147
+        "line": 2154
       }
     },
     {
@@ -64580,7 +64580,7 @@
       "name": "gds-button-spin",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2152
+        "line": 2159
       }
     },
     {
@@ -64589,7 +64589,7 @@
       "name": "gds-button-bob-down",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2156
+        "line": 2163
       }
     },
     {
@@ -64598,7 +64598,7 @@
       "name": "gds-button-bob-up",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2161
+        "line": 2168
       }
     },
     {
@@ -64607,7 +64607,7 @@
       "name": "gds-button-shake",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2166
+        "line": 2173
       }
     },
     {
@@ -64616,7 +64616,7 @@
       "name": "gds-button-ring",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2227
+        "line": 2234
       }
     },
     {
@@ -64625,7 +64625,7 @@
       "name": "gds-button-clapper",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2228
+        "line": 2235
       }
     },
     {
@@ -64634,7 +64634,7 @@
       "name": "gds-button-rock",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2229
+        "line": 2236
       }
     },
     {
@@ -64643,7 +64643,7 @@
       "name": "gds-button-turn",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2230
+        "line": 2237
       }
     },
     {
@@ -64652,7 +64652,7 @@
       "name": "gds-button-quarter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2231
+        "line": 2238
       }
     },
     {
@@ -64661,7 +64661,7 @@
       "name": "gds-button-rewind",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2232
+        "line": 2239
       }
     },
     {
@@ -64670,7 +64670,7 @@
       "name": "gds-button-blink",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2233
+        "line": 2240
       }
     },
     {
@@ -64679,7 +64679,7 @@
       "name": "gds-button-nudge-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2234
+        "line": 2241
       }
     },
     {
@@ -64688,7 +64688,7 @@
       "name": "gds-button-nudge-left",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2235
+        "line": 2242
       }
     },
     {
@@ -64697,7 +64697,7 @@
       "name": "gds-button-nudge-up-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2236
+        "line": 2243
       }
     },
     {
@@ -64706,7 +64706,7 @@
       "name": "gds-button-nudge-down-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2237
+        "line": 2244
       }
     },
     {
@@ -64715,7 +64715,7 @@
       "name": "gds-button-drop",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2238
+        "line": 2245
       }
     },
     {
@@ -64724,7 +64724,7 @@
       "name": "gds-button-bounce",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2239
+        "line": 2246
       }
     },
     {
@@ -64733,7 +64733,7 @@
       "name": "gds-button-celebrate",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2240
+        "line": 2247
       }
     },
     {
@@ -64742,7 +64742,7 @@
       "name": "gds-button-scribble",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2241
+        "line": 2248
       }
     },
     {
@@ -64751,7 +64751,7 @@
       "name": "gds-button-swing",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2242
+        "line": 2249
       }
     },
     {
@@ -64760,7 +64760,7 @@
       "name": "gds-button-flip",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2243
+        "line": 2250
       }
     },
     {
@@ -64769,7 +64769,7 @@
       "name": "gds-button-page",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2244
+        "line": 2251
       }
     },
     {
@@ -64778,7 +64778,7 @@
       "name": "gds-button-shutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2245
+        "line": 2252
       }
     },
     {
@@ -64787,7 +64787,7 @@
       "name": "gds-button-flicker",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2246
+        "line": 2253
       }
     },
     {
@@ -64796,7 +64796,7 @@
       "name": "gds-button-squeeze",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2247
+        "line": 2254
       }
     },
     {
@@ -64805,7 +64805,7 @@
       "name": "gds-button-wave",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2248
+        "line": 2255
       }
     },
     {
@@ -64814,7 +64814,7 @@
       "name": "gds-button-launch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2249
+        "line": 2256
       }
     },
     {
@@ -64823,7 +64823,7 @@
       "name": "gds-button-orbit",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2250
+        "line": 2257
       }
     },
     {
@@ -64832,7 +64832,7 @@
       "name": "gds-button-separate-a",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2251
+        "line": 2258
       }
     },
     {
@@ -64841,7 +64841,7 @@
       "name": "gds-button-separate-b",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2252
+        "line": 2259
       }
     },
     {
@@ -64850,7 +64850,7 @@
       "name": "gds-button-slide-in",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2253
+        "line": 2260
       }
     },
     {
@@ -64859,7 +64859,7 @@
       "name": "gds-button-fade-sequence",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2254
+        "line": 2261
       }
     },
     {
@@ -64868,7 +64868,7 @@
       "name": "gds-button-grow",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2255
+        "line": 2262
       }
     },
     {
@@ -64877,7 +64877,7 @@
       "name": "gds-button-lid",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2256
+        "line": 2263
       }
     },
     {
@@ -64886,7 +64886,7 @@
       "name": "gds-button-flap",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2257
+        "line": 2264
       }
     },
     {
@@ -64895,7 +64895,7 @@
       "name": "gds-button-knob",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2258
+        "line": 2265
       }
     },
     {
@@ -64904,7 +64904,7 @@
       "name": "gds-button-sweep",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2259
+        "line": 2266
       }
     },
     {
@@ -64913,7 +64913,7 @@
       "name": "gds-button-needle",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2260
+        "line": 2267
       }
     },
     {
@@ -64922,7 +64922,7 @@
       "name": "gds-button-draw-long",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2261
+        "line": 2268
       }
     },
     {
@@ -64931,7 +64931,7 @@
       "name": "gds-button-swap-up",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2262
+        "line": 2269
       }
     },
     {
@@ -64940,7 +64940,7 @@
       "name": "gds-button-swap-down",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2263
+        "line": 2270
       }
     },
     {
@@ -64949,7 +64949,7 @@
       "name": "gds-button-breathe",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2264
+        "line": 2271
       }
     },
     {
@@ -64958,7 +64958,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2348
+        "line": 2355
       }
     },
     {
@@ -64967,7 +64967,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2750
+        "line": 2757
       }
     },
     {
@@ -64976,7 +64976,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2964
+        "line": 2971
       }
     },
     {
@@ -65165,7 +65165,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1958
+        "line": 1407
       }
     },
     {
@@ -65174,7 +65174,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1960
+        "line": 1965
       }
     },
     {
@@ -65183,7 +65183,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1962
+        "line": 1967
       }
     },
     {
@@ -65192,7 +65192,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1964
+        "line": 1969
       }
     },
     {
@@ -65201,7 +65201,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1966
+        "line": 1971
       }
     },
     {
@@ -65210,7 +65210,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1968
+        "line": 1973
       }
     },
     {
@@ -65219,7 +65219,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1970
+        "line": 1975
       }
     },
     {
@@ -65228,7 +65228,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1972
+        "line": 1977
       }
     },
     {
@@ -65237,7 +65237,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1974
+        "line": 1979
       }
     },
     {
@@ -65246,7 +65246,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1976
+        "line": 1981
       }
     },
     {
@@ -65255,7 +65255,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1978
+        "line": 1983
       }
     },
     {
@@ -65264,16 +65264,16 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 1980
+        "line": 1985
       }
     },
     {
-      "id": "interaction-state:disabled#6542",
+      "id": "interaction-state:focus-visible#6542",
       "kind": "interaction-state",
-      "name": "disabled",
+      "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2017
+        "line": 1987
       }
     },
     {
@@ -65282,7 +65282,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2019
+        "line": 2024
       }
     },
     {
@@ -65291,7 +65291,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2020
+        "line": 2026
       }
     },
     {
@@ -65300,58 +65300,58 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2021
+        "line": 2027
       }
     },
     {
-      "id": "interaction-state:hover#6546",
-      "kind": "interaction-state",
-      "name": "hover",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 2091
-      }
-    },
-    {
-      "id": "interaction-state:disabled#6547",
+      "id": "interaction-state:disabled#6546",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2091
+        "line": 2028
       }
     },
     {
-      "id": "interaction-state:active#6548",
+      "id": "interaction-state:hover#6547",
+      "kind": "interaction-state",
+      "name": "hover",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2098
+      }
+    },
+    {
+      "id": "interaction-state:disabled#6548",
+      "kind": "interaction-state",
+      "name": "disabled",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2098
+      }
+    },
+    {
+      "id": "interaction-state:active#6549",
       "kind": "interaction-state",
       "name": "active",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2096
+        "line": 2103
       }
     },
     {
-      "id": "interaction-state:disabled#6549",
+      "id": "interaction-state:disabled#6550",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2096
+        "line": 2103
       }
     },
     {
-      "id": "interaction-state:focus-visible#6550",
+      "id": "interaction-state:focus-visible#6551",
       "kind": "interaction-state",
       "name": "focus-visible",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 2528
-      }
-    },
-    {
-      "id": "interaction-state:hover#6551",
-      "kind": "interaction-state",
-      "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 2535
@@ -65363,43 +65363,43 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2787
+        "line": 2542
       }
     },
     {
-      "id": "interaction-state:focus-visible#6553",
+      "id": "interaction-state:hover#6553",
+      "kind": "interaction-state",
+      "name": "hover",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2794
+      }
+    },
+    {
+      "id": "interaction-state:focus-visible#6554",
       "kind": "interaction-state",
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2790
+        "line": 2797
       }
     },
     {
-      "id": "interaction-state:hover#6554",
+      "id": "interaction-state:hover#6555",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2971
+        "line": 2978
       }
     },
     {
-      "id": "interaction-state:disabled#6555",
+      "id": "interaction-state:disabled#6556",
       "kind": "interaction-state",
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2971
-      }
-    },
-    {
-      "id": "interaction-state:hover#6556",
-      "kind": "interaction-state",
-      "name": "hover",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3036
+        "line": 2978
       }
     },
     {
@@ -65408,7 +65408,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3040
+        "line": 3043
       }
     },
     {
@@ -65417,38 +65417,47 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3348
+        "line": 3047
       }
     },
     {
-      "id": "interaction-state:focus-visible#6559",
-      "kind": "interaction-state",
-      "name": "focus-visible",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3623
-      }
-    },
-    {
-      "id": "interaction-state:disabled#6560",
-      "kind": "interaction-state",
-      "name": "disabled",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3661
-      }
-    },
-    {
-      "id": "interaction-state:hover#6561",
+      "id": "interaction-state:hover#6559",
       "kind": "interaction-state",
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3661
+        "line": 3355
       }
     },
     {
-      "id": "locale-pack-package:ar#6562",
+      "id": "interaction-state:focus-visible#6560",
+      "kind": "interaction-state",
+      "name": "focus-visible",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3630
+      }
+    },
+    {
+      "id": "interaction-state:disabled#6561",
+      "kind": "interaction-state",
+      "name": "disabled",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3668
+      }
+    },
+    {
+      "id": "interaction-state:hover#6562",
+      "kind": "interaction-state",
+      "name": "hover",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3668
+      }
+    },
+    {
+      "id": "locale-pack-package:ar#6563",
       "kind": "locale-pack-package",
       "name": "ar",
       "source": {
@@ -65458,7 +65467,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:de#6563",
+      "id": "locale-pack-package:de#6564",
       "kind": "locale-pack-package",
       "name": "de",
       "source": {
@@ -65468,7 +65477,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:en#6564",
+      "id": "locale-pack-package:en#6565",
       "kind": "locale-pack-package",
       "name": "en",
       "source": {
@@ -65478,7 +65487,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:es#6565",
+      "id": "locale-pack-package:es#6566",
       "kind": "locale-pack-package",
       "name": "es",
       "source": {
@@ -65488,7 +65497,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:fr#6566",
+      "id": "locale-pack-package:fr#6567",
       "kind": "locale-pack-package",
       "name": "fr",
       "source": {
@@ -65498,7 +65507,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:he#6567",
+      "id": "locale-pack-package:he#6568",
       "kind": "locale-pack-package",
       "name": "he",
       "source": {
@@ -65508,7 +65517,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:hu#6568",
+      "id": "locale-pack-package:hu#6569",
       "kind": "locale-pack-package",
       "name": "hu",
       "source": {
@@ -65518,7 +65527,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:it#6569",
+      "id": "locale-pack-package:it#6570",
       "kind": "locale-pack-package",
       "name": "it",
       "source": {
@@ -65528,7 +65537,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:ja#6570",
+      "id": "locale-pack-package:ja#6571",
       "kind": "locale-pack-package",
       "name": "ja",
       "source": {
@@ -65538,7 +65547,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:ko#6571",
+      "id": "locale-pack-package:ko#6572",
       "kind": "locale-pack-package",
       "name": "ko",
       "source": {
@@ -65548,7 +65557,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:ru#6572",
+      "id": "locale-pack-package:ru#6573",
       "kind": "locale-pack-package",
       "name": "ru",
       "source": {
@@ -65558,7 +65567,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-package:zh#6573",
+      "id": "locale-pack-package:zh#6574",
       "kind": "locale-pack-package",
       "name": "zh",
       "source": {
@@ -65568,7 +65577,7 @@
       "keyCount": 591
     },
     {
-      "id": "locale-pack-site:ar#6574",
+      "id": "locale-pack-site:ar#6575",
       "kind": "locale-pack-site",
       "name": "ar",
       "source": {
@@ -65578,7 +65587,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:de#6575",
+      "id": "locale-pack-site:de#6576",
       "kind": "locale-pack-site",
       "name": "de",
       "source": {
@@ -65588,7 +65597,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:es#6576",
+      "id": "locale-pack-site:es#6577",
       "kind": "locale-pack-site",
       "name": "es",
       "source": {
@@ -65598,7 +65607,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:fr#6577",
+      "id": "locale-pack-site:fr#6578",
       "kind": "locale-pack-site",
       "name": "fr",
       "source": {
@@ -65608,7 +65617,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:he#6578",
+      "id": "locale-pack-site:he#6579",
       "kind": "locale-pack-site",
       "name": "he",
       "source": {
@@ -65618,7 +65627,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:hu#6579",
+      "id": "locale-pack-site:hu#6580",
       "kind": "locale-pack-site",
       "name": "hu",
       "source": {
@@ -65628,7 +65637,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:it#6580",
+      "id": "locale-pack-site:it#6581",
       "kind": "locale-pack-site",
       "name": "it",
       "source": {
@@ -65638,7 +65647,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:ja#6581",
+      "id": "locale-pack-site:ja#6582",
       "kind": "locale-pack-site",
       "name": "ja",
       "source": {
@@ -65648,7 +65657,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:ko#6582",
+      "id": "locale-pack-site:ko#6583",
       "kind": "locale-pack-site",
       "name": "ko",
       "source": {
@@ -65658,7 +65667,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:ru#6583",
+      "id": "locale-pack-site:ru#6584",
       "kind": "locale-pack-site",
       "name": "ru",
       "source": {
@@ -65668,7 +65677,7 @@
       "keyCount": 2757
     },
     {
-      "id": "locale-pack-site:zh#6584",
+      "id": "locale-pack-site:zh#6585",
       "kind": "locale-pack-site",
       "name": "zh",
       "source": {
@@ -65678,7 +65687,7 @@
       "keyCount": 2757
     },
     {
-      "id": "route:/live-proofs/full-screen-chat#6585",
+      "id": "route:/live-proofs/full-screen-chat#6586",
       "kind": "route",
       "name": "/live-proofs/full-screen-chat",
       "source": {
@@ -65687,7 +65696,7 @@
       }
     },
     {
-      "id": "route:*#6586",
+      "id": "route:*#6587",
       "kind": "route",
       "name": "*",
       "source": {
@@ -65696,7 +65705,7 @@
       }
     },
     {
-      "id": "route:/#6587",
+      "id": "route:/#6588",
       "kind": "route",
       "name": "/",
       "source": {
@@ -65705,7 +65714,7 @@
       }
     },
     {
-      "id": "route:/patterns#6588",
+      "id": "route:/patterns#6589",
       "kind": "route",
       "name": "/patterns",
       "source": {
@@ -65714,7 +65723,7 @@
       }
     },
     {
-      "id": "route:/foundations#6589",
+      "id": "route:/foundations#6590",
       "kind": "route",
       "name": "/foundations",
       "source": {
@@ -65723,7 +65732,7 @@
       }
     },
     {
-      "id": "route:/patterns/public#6590",
+      "id": "route:/patterns/public#6591",
       "kind": "route",
       "name": "/patterns/public",
       "source": {
@@ -65732,7 +65741,7 @@
       }
     },
     {
-      "id": "route:/patterns/operations#6591",
+      "id": "route:/patterns/operations#6592",
       "kind": "route",
       "name": "/patterns/operations",
       "source": {
@@ -65741,7 +65750,7 @@
       }
     },
     {
-      "id": "route:/patterns/data#6592",
+      "id": "route:/patterns/data#6593",
       "kind": "route",
       "name": "/patterns/data",
       "source": {
@@ -65750,7 +65759,7 @@
       }
     },
     {
-      "id": "route:/patterns/access#6593",
+      "id": "route:/patterns/access#6594",
       "kind": "route",
       "name": "/patterns/access",
       "source": {
@@ -65759,7 +65768,7 @@
       }
     },
     {
-      "id": "route:/patterns/feedback#6594",
+      "id": "route:/patterns/feedback#6595",
       "kind": "route",
       "name": "/patterns/feedback",
       "source": {
@@ -65768,7 +65777,7 @@
       }
     },
     {
-      "id": "route:/components#6595",
+      "id": "route:/components#6596",
       "kind": "route",
       "name": "/components",
       "source": {
@@ -65777,7 +65786,7 @@
       }
     },
     {
-      "id": "route:/systems#6596",
+      "id": "route:/systems#6597",
       "kind": "route",
       "name": "/systems",
       "source": {
@@ -65786,7 +65795,7 @@
       }
     },
     {
-      "id": "route:/coverage#6597",
+      "id": "route:/coverage#6598",
       "kind": "route",
       "name": "/coverage",
       "source": {
@@ -65795,7 +65804,7 @@
       }
     },
     {
-      "id": "route:/api#6598",
+      "id": "route:/api#6599",
       "kind": "route",
       "name": "/api",
       "source": {
@@ -65804,7 +65813,7 @@
       }
     },
     {
-      "id": "route:/maturity#6599",
+      "id": "route:/maturity#6600",
       "kind": "route",
       "name": "/maturity",
       "source": {
@@ -65813,7 +65822,7 @@
       }
     },
     {
-      "id": "route:/use-cases#6600",
+      "id": "route:/use-cases#6601",
       "kind": "route",
       "name": "/use-cases",
       "source": {
@@ -65822,7 +65831,7 @@
       }
     },
     {
-      "id": "route:/install#6601",
+      "id": "route:/install#6602",
       "kind": "route",
       "name": "/install",
       "source": {
@@ -65831,7 +65840,7 @@
       }
     },
     {
-      "id": "route:/governance#6602",
+      "id": "route:/governance#6603",
       "kind": "route",
       "name": "/governance",
       "source": {
@@ -65840,7 +65849,7 @@
       }
     },
     {
-      "id": "route:/themes#6603",
+      "id": "route:/themes#6604",
       "kind": "route",
       "name": "/themes",
       "source": {
@@ -65849,7 +65858,7 @@
       }
     },
     {
-      "id": "route:/live-proofs#6604",
+      "id": "route:/live-proofs#6605",
       "kind": "route",
       "name": "/live-proofs",
       "source": {
@@ -65858,7 +65867,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/surfaces#6605",
+      "id": "route:/live-proofs/surfaces#6606",
       "kind": "route",
       "name": "/live-proofs/surfaces",
       "source": {
@@ -65867,7 +65876,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/layouts#6606",
+      "id": "route:/live-proofs/layouts#6607",
       "kind": "route",
       "name": "/live-proofs/layouts",
       "source": {
@@ -65876,7 +65885,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/semantics#6607",
+      "id": "route:/live-proofs/semantics#6608",
       "kind": "route",
       "name": "/live-proofs/semantics",
       "source": {
@@ -65885,7 +65894,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/food#6608",
+      "id": "route:/live-proofs/food#6609",
       "kind": "route",
       "name": "/live-proofs/food",
       "source": {
@@ -65894,7 +65903,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/playback#6609",
+      "id": "route:/live-proofs/playback#6610",
       "kind": "route",
       "name": "/live-proofs/playback",
       "source": {
@@ -65903,7 +65912,7 @@
       }
     },
     {
-      "id": "route:/live-proofs/analytics#6610",
+      "id": "route:/live-proofs/analytics#6611",
       "kind": "route",
       "name": "/live-proofs/analytics",
       "source": {
@@ -65912,7 +65921,7 @@
       }
     },
     {
-      "id": "route:/request-feature#6611",
+      "id": "route:/request-feature#6612",
       "kind": "route",
       "name": "/request-feature",
       "source": {
@@ -65921,7 +65930,7 @@
       }
     },
     {
-      "id": "route:/ai#6612",
+      "id": "route:/ai#6613",
       "kind": "route",
       "name": "/ai",
       "source": {
@@ -65930,7 +65939,7 @@
       }
     },
     {
-      "id": "route:/releases#6613",
+      "id": "route:/releases#6614",
       "kind": "route",
       "name": "/releases",
       "source": {
@@ -65939,7 +65948,7 @@
       }
     },
     {
-      "id": "route:/style-profiles#6614",
+      "id": "route:/style-profiles#6615",
       "kind": "route",
       "name": "/style-profiles",
       "source": {
@@ -65948,7 +65957,7 @@
       }
     },
     {
-      "id": "pattern:stable-shell#6615",
+      "id": "pattern:stable-shell#6616",
       "kind": "pattern",
       "name": "stable-shell",
       "source": {
@@ -65957,7 +65966,7 @@
       }
     },
     {
-      "id": "pattern:primary-navigation#6616",
+      "id": "pattern:primary-navigation#6617",
       "kind": "pattern",
       "name": "primary-navigation",
       "source": {
@@ -65966,7 +65975,7 @@
       }
     },
     {
-      "id": "pattern:mobile-navigation#6617",
+      "id": "pattern:mobile-navigation#6618",
       "kind": "pattern",
       "name": "mobile-navigation",
       "source": {
@@ -65975,7 +65984,7 @@
       }
     },
     {
-      "id": "pattern:page-headers#6618",
+      "id": "pattern:page-headers#6619",
       "kind": "pattern",
       "name": "page-headers",
       "source": {
@@ -65984,7 +65993,7 @@
       }
     },
     {
-      "id": "pattern:theme-toggle#6619",
+      "id": "pattern:theme-toggle#6620",
       "kind": "pattern",
       "name": "theme-toggle",
       "source": {
@@ -65993,7 +66002,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-mode#6620",
+      "id": "pattern:accessibility-mode#6621",
       "kind": "pattern",
       "name": "accessibility-mode",
       "source": {
@@ -66002,7 +66011,7 @@
       }
     },
     {
-      "id": "pattern:form-field#6621",
+      "id": "pattern:form-field#6622",
       "kind": "pattern",
       "name": "form-field",
       "source": {
@@ -66011,7 +66020,7 @@
       }
     },
     {
-      "id": "pattern:game-board-tile#6622",
+      "id": "pattern:game-board-tile#6623",
       "kind": "pattern",
       "name": "game-board-tile",
       "source": {
@@ -66020,7 +66029,7 @@
       }
     },
     {
-      "id": "pattern:shell-contracts#6623",
+      "id": "pattern:shell-contracts#6624",
       "kind": "pattern",
       "name": "shell-contracts",
       "source": {
@@ -66029,7 +66038,7 @@
       }
     },
     {
-      "id": "pattern:discovery-shell#6624",
+      "id": "pattern:discovery-shell#6625",
       "kind": "pattern",
       "name": "discovery-shell",
       "source": {
@@ -66038,7 +66047,7 @@
       }
     },
     {
-      "id": "pattern:sidebar-navigation#6625",
+      "id": "pattern:sidebar-navigation#6626",
       "kind": "pattern",
       "name": "sidebar-navigation",
       "source": {
@@ -66047,7 +66056,7 @@
       }
     },
     {
-      "id": "pattern:dashboards#6626",
+      "id": "pattern:dashboards#6627",
       "kind": "pattern",
       "name": "dashboards",
       "source": {
@@ -66056,7 +66065,7 @@
       }
     },
     {
-      "id": "pattern:forms#6627",
+      "id": "pattern:forms#6628",
       "kind": "pattern",
       "name": "forms",
       "source": {
@@ -66065,7 +66074,7 @@
       }
     },
     {
-      "id": "pattern:admin-editor-flows#6628",
+      "id": "pattern:admin-editor-flows#6629",
       "kind": "pattern",
       "name": "admin-editor-flows",
       "source": {
@@ -66074,7 +66083,7 @@
       }
     },
     {
-      "id": "pattern:search-filters-lists#6629",
+      "id": "pattern:search-filters-lists#6630",
       "kind": "pattern",
       "name": "search-filters-lists",
       "source": {
@@ -66083,7 +66092,7 @@
       }
     },
     {
-      "id": "pattern:destructive-actions#6630",
+      "id": "pattern:destructive-actions#6631",
       "kind": "pattern",
       "name": "destructive-actions",
       "source": {
@@ -66092,7 +66101,7 @@
       }
     },
     {
-      "id": "pattern:pattern-service-reuse#6631",
+      "id": "pattern:pattern-service-reuse#6632",
       "kind": "pattern",
       "name": "pattern-service-reuse",
       "source": {
@@ -66101,7 +66110,7 @@
       }
     },
     {
-      "id": "pattern:maturity-capabilities#6632",
+      "id": "pattern:maturity-capabilities#6633",
       "kind": "pattern",
       "name": "maturity-capabilities",
       "source": {
@@ -66110,7 +66119,7 @@
       }
     },
     {
-      "id": "pattern:semantic-actions#6633",
+      "id": "pattern:semantic-actions#6634",
       "kind": "pattern",
       "name": "semantic-actions",
       "source": {
@@ -66119,7 +66128,7 @@
       }
     },
     {
-      "id": "pattern:detail-surfaces#6634",
+      "id": "pattern:detail-surfaces#6635",
       "kind": "pattern",
       "name": "detail-surfaces",
       "source": {
@@ -66128,7 +66137,7 @@
       }
     },
     {
-      "id": "pattern:embed-surfaces#6635",
+      "id": "pattern:embed-surfaces#6636",
       "kind": "pattern",
       "name": "embed-surfaces",
       "source": {
@@ -66137,7 +66146,7 @@
       }
     },
     {
-      "id": "pattern:buttons#6636",
+      "id": "pattern:buttons#6637",
       "kind": "pattern",
       "name": "buttons",
       "source": {
@@ -66146,7 +66155,7 @@
       }
     },
     {
-      "id": "pattern:choice-chips#6637",
+      "id": "pattern:choice-chips#6638",
       "kind": "pattern",
       "name": "choice-chips",
       "source": {
@@ -66155,7 +66164,7 @@
       }
     },
     {
-      "id": "pattern:icon-buttons#6638",
+      "id": "pattern:icon-buttons#6639",
       "kind": "pattern",
       "name": "icon-buttons",
       "source": {
@@ -66164,7 +66173,7 @@
       }
     },
     {
-      "id": "pattern:inputs#6639",
+      "id": "pattern:inputs#6640",
       "kind": "pattern",
       "name": "inputs",
       "source": {
@@ -66173,7 +66182,7 @@
       }
     },
     {
-      "id": "pattern:selects-combobox#6640",
+      "id": "pattern:selects-combobox#6641",
       "kind": "pattern",
       "name": "selects-combobox",
       "source": {
@@ -66182,7 +66191,7 @@
       }
     },
     {
-      "id": "pattern:checkboxes-radios#6641",
+      "id": "pattern:checkboxes-radios#6642",
       "kind": "pattern",
       "name": "checkboxes-radios",
       "source": {
@@ -66191,7 +66200,7 @@
       }
     },
     {
-      "id": "pattern:product-cards#6642",
+      "id": "pattern:product-cards#6643",
       "kind": "pattern",
       "name": "product-cards",
       "source": {
@@ -66200,7 +66209,7 @@
       }
     },
     {
-      "id": "pattern:public-product-cards#6643",
+      "id": "pattern:public-product-cards#6644",
       "kind": "pattern",
       "name": "public-product-cards",
       "source": {
@@ -66209,7 +66218,7 @@
       }
     },
     {
-      "id": "pattern:media-card#6644",
+      "id": "pattern:media-card#6645",
       "kind": "pattern",
       "name": "media-card",
       "source": {
@@ -66218,7 +66227,7 @@
       }
     },
     {
-      "id": "pattern:accent-panels#6645",
+      "id": "pattern:accent-panels#6646",
       "kind": "pattern",
       "name": "accent-panels",
       "source": {
@@ -66227,7 +66236,7 @@
       }
     },
     {
-      "id": "pattern:metric-cards#6646",
+      "id": "pattern:metric-cards#6647",
       "kind": "pattern",
       "name": "metric-cards",
       "source": {
@@ -66236,7 +66245,7 @@
       }
     },
     {
-      "id": "pattern:data-toolbars#6647",
+      "id": "pattern:data-toolbars#6648",
       "kind": "pattern",
       "name": "data-toolbars",
       "source": {
@@ -66245,7 +66254,7 @@
       }
     },
     {
-      "id": "pattern:state-blocks#6648",
+      "id": "pattern:state-blocks#6649",
       "kind": "pattern",
       "name": "state-blocks",
       "source": {
@@ -66254,7 +66263,7 @@
       }
     },
     {
-      "id": "pattern:surface-presentation#6649",
+      "id": "pattern:surface-presentation#6650",
       "kind": "pattern",
       "name": "surface-presentation",
       "source": {
@@ -66263,7 +66272,7 @@
       }
     },
     {
-      "id": "pattern:action-bar#6650",
+      "id": "pattern:action-bar#6651",
       "kind": "pattern",
       "name": "action-bar",
       "source": {
@@ -66272,7 +66281,7 @@
       }
     },
     {
-      "id": "pattern:listing-card#6651",
+      "id": "pattern:listing-card#6652",
       "kind": "pattern",
       "name": "listing-card",
       "source": {
@@ -66281,7 +66290,7 @@
       }
     },
     {
-      "id": "pattern:share-button-group#6652",
+      "id": "pattern:share-button-group#6653",
       "kind": "pattern",
       "name": "share-button-group",
       "source": {
@@ -66290,7 +66299,7 @@
       }
     },
     {
-      "id": "pattern:public-food-card#6653",
+      "id": "pattern:public-food-card#6654",
       "kind": "pattern",
       "name": "public-food-card",
       "source": {
@@ -66299,7 +66308,7 @@
       }
     },
     {
-      "id": "pattern:food-menu-section#6654",
+      "id": "pattern:food-menu-section#6655",
       "kind": "pattern",
       "name": "food-menu-section",
       "source": {
@@ -66308,7 +66317,7 @@
       }
     },
     {
-      "id": "pattern:map-panel#6655",
+      "id": "pattern:map-panel#6656",
       "kind": "pattern",
       "name": "map-panel",
       "source": {
@@ -66317,7 +66326,7 @@
       }
     },
     {
-      "id": "pattern:detail-profile-shell#6656",
+      "id": "pattern:detail-profile-shell#6657",
       "kind": "pattern",
       "name": "detail-profile-shell",
       "source": {
@@ -66326,7 +66335,7 @@
       }
     },
     {
-      "id": "pattern:detail-facts-provider-cta#6657",
+      "id": "pattern:detail-facts-provider-cta#6658",
       "kind": "pattern",
       "name": "detail-facts-provider-cta",
       "source": {
@@ -66335,7 +66344,7 @@
       }
     },
     {
-      "id": "pattern:trust-layer#6658",
+      "id": "pattern:trust-layer#6659",
       "kind": "pattern",
       "name": "trust-layer",
       "source": {
@@ -66344,7 +66353,7 @@
       }
     },
     {
-      "id": "pattern:public-flow-shell#6659",
+      "id": "pattern:public-flow-shell#6660",
       "kind": "pattern",
       "name": "public-flow-shell",
       "source": {
@@ -66353,7 +66362,7 @@
       }
     },
     {
-      "id": "pattern:playback-surface#6660",
+      "id": "pattern:playback-surface#6661",
       "kind": "pattern",
       "name": "playback-surface",
       "source": {
@@ -66362,7 +66371,7 @@
       }
     },
     {
-      "id": "pattern:public-shells#6661",
+      "id": "pattern:public-shells#6662",
       "kind": "pattern",
       "name": "public-shells",
       "source": {
@@ -66371,7 +66380,7 @@
       }
     },
     {
-      "id": "pattern:public-nav#6662",
+      "id": "pattern:public-nav#6663",
       "kind": "pattern",
       "name": "public-nav",
       "source": {
@@ -66380,7 +66389,7 @@
       }
     },
     {
-      "id": "pattern:auth-shells#6663",
+      "id": "pattern:auth-shells#6664",
       "kind": "pattern",
       "name": "auth-shells",
       "source": {
@@ -66389,7 +66398,7 @@
       }
     },
     {
-      "id": "pattern:social-auth-buttons#6664",
+      "id": "pattern:social-auth-buttons#6665",
       "kind": "pattern",
       "name": "social-auth-buttons",
       "source": {
@@ -66398,7 +66407,7 @@
       }
     },
     {
-      "id": "pattern:provider-identity-buttons#6665",
+      "id": "pattern:provider-identity-buttons#6666",
       "kind": "pattern",
       "name": "provider-identity-buttons",
       "source": {
@@ -66407,7 +66416,7 @@
       }
     },
     {
-      "id": "pattern:article-shells#6666",
+      "id": "pattern:article-shells#6667",
       "kind": "pattern",
       "name": "article-shells",
       "source": {
@@ -66416,7 +66425,7 @@
       }
     },
     {
-      "id": "pattern:docs-page-shell#6667",
+      "id": "pattern:docs-page-shell#6668",
       "kind": "pattern",
       "name": "docs-page-shell",
       "source": {
@@ -66425,7 +66434,7 @@
       }
     },
     {
-      "id": "pattern:docs-shell#6668",
+      "id": "pattern:docs-shell#6669",
       "kind": "pattern",
       "name": "docs-shell",
       "source": {
@@ -66434,7 +66443,7 @@
       }
     },
     {
-      "id": "pattern:page-templates#6669",
+      "id": "pattern:page-templates#6670",
       "kind": "pattern",
       "name": "page-templates",
       "source": {
@@ -66443,7 +66452,7 @@
       }
     },
     {
-      "id": "pattern:usage-guidance#6670",
+      "id": "pattern:usage-guidance#6671",
       "kind": "pattern",
       "name": "usage-guidance",
       "source": {
@@ -66452,7 +66461,7 @@
       }
     },
     {
-      "id": "pattern:site-search#6671",
+      "id": "pattern:site-search#6672",
       "kind": "pattern",
       "name": "site-search",
       "source": {
@@ -66461,7 +66470,7 @@
       }
     },
     {
-      "id": "pattern:reference-section#6672",
+      "id": "pattern:reference-section#6673",
       "kind": "pattern",
       "name": "reference-section",
       "source": {
@@ -66470,7 +66479,7 @@
       }
     },
     {
-      "id": "pattern:reference-link-grid#6673",
+      "id": "pattern:reference-link-grid#6674",
       "kind": "pattern",
       "name": "reference-link-grid",
       "source": {
@@ -66479,7 +66488,7 @@
       }
     },
     {
-      "id": "pattern:reference-locale-notice#6674",
+      "id": "pattern:reference-locale-notice#6675",
       "kind": "pattern",
       "name": "reference-locale-notice",
       "source": {
@@ -66488,7 +66497,7 @@
       }
     },
     {
-      "id": "pattern:reference-theme-explorer#6675",
+      "id": "pattern:reference-theme-explorer#6676",
       "kind": "pattern",
       "name": "reference-theme-explorer",
       "source": {
@@ -66497,7 +66506,7 @@
       }
     },
     {
-      "id": "pattern:pin-system#6676",
+      "id": "pattern:pin-system#6677",
       "kind": "pattern",
       "name": "pin-system",
       "source": {
@@ -66506,7 +66515,7 @@
       }
     },
     {
-      "id": "pattern:gds-map#6677",
+      "id": "pattern:gds-map#6678",
       "kind": "pattern",
       "name": "gds-map",
       "source": {
@@ -66515,7 +66524,7 @@
       }
     },
     {
-      "id": "pattern:accent-contrast-matrix#6678",
+      "id": "pattern:accent-contrast-matrix#6679",
       "kind": "pattern",
       "name": "accent-contrast-matrix",
       "source": {
@@ -66524,7 +66533,7 @@
       }
     },
     {
-      "id": "pattern:design-rule-profile-panel#6679",
+      "id": "pattern:design-rule-profile-panel#6680",
       "kind": "pattern",
       "name": "design-rule-profile-panel",
       "source": {
@@ -66533,7 +66542,7 @@
       }
     },
     {
-      "id": "pattern:reference-site-shell#6680",
+      "id": "pattern:reference-site-shell#6681",
       "kind": "pattern",
       "name": "reference-site-shell",
       "source": {
@@ -66542,7 +66551,7 @@
       }
     },
     {
-      "id": "pattern:editorial-hero#6681",
+      "id": "pattern:editorial-hero#6682",
       "kind": "pattern",
       "name": "editorial-hero",
       "source": {
@@ -66551,7 +66560,7 @@
       }
     },
     {
-      "id": "pattern:feature-band#6682",
+      "id": "pattern:feature-band#6683",
       "kind": "pattern",
       "name": "feature-band",
       "source": {
@@ -66560,7 +66569,7 @@
       }
     },
     {
-      "id": "pattern:browse-surface#6683",
+      "id": "pattern:browse-surface#6684",
       "kind": "pattern",
       "name": "browse-surface",
       "source": {
@@ -66569,7 +66578,7 @@
       }
     },
     {
-      "id": "pattern:editorial-cards#6684",
+      "id": "pattern:editorial-cards#6685",
       "kind": "pattern",
       "name": "editorial-cards",
       "source": {
@@ -66578,7 +66587,7 @@
       }
     },
     {
-      "id": "pattern:generated-imagery#6685",
+      "id": "pattern:generated-imagery#6686",
       "kind": "pattern",
       "name": "generated-imagery",
       "source": {
@@ -66587,7 +66596,7 @@
       }
     },
     {
-      "id": "pattern:logo-lockup#6686",
+      "id": "pattern:logo-lockup#6687",
       "kind": "pattern",
       "name": "logo-lockup",
       "source": {
@@ -66596,7 +66605,7 @@
       }
     },
     {
-      "id": "pattern:consumer-sections#6687",
+      "id": "pattern:consumer-sections#6688",
       "kind": "pattern",
       "name": "consumer-sections",
       "source": {
@@ -66605,7 +66614,7 @@
       }
     },
     {
-      "id": "pattern:consumer-dashboard-grid#6688",
+      "id": "pattern:consumer-dashboard-grid#6689",
       "kind": "pattern",
       "name": "consumer-dashboard-grid",
       "source": {
@@ -66614,7 +66623,7 @@
       }
     },
     {
-      "id": "pattern:media-fields#6689",
+      "id": "pattern:media-fields#6690",
       "kind": "pattern",
       "name": "media-fields",
       "source": {
@@ -66623,7 +66632,7 @@
       }
     },
     {
-      "id": "pattern:content-operations-editor#6690",
+      "id": "pattern:content-operations-editor#6691",
       "kind": "pattern",
       "name": "content-operations-editor",
       "source": {
@@ -66632,7 +66641,7 @@
       }
     },
     {
-      "id": "pattern:admin-app-shell#6691",
+      "id": "pattern:admin-app-shell#6692",
       "kind": "pattern",
       "name": "admin-app-shell",
       "source": {
@@ -66641,7 +66650,7 @@
       }
     },
     {
-      "id": "pattern:editor-scaffold#6692",
+      "id": "pattern:editor-scaffold#6693",
       "kind": "pattern",
       "name": "editor-scaffold",
       "source": {
@@ -66650,7 +66659,7 @@
       }
     },
     {
-      "id": "pattern:kanban-board#6693",
+      "id": "pattern:kanban-board#6694",
       "kind": "pattern",
       "name": "kanban-board",
       "source": {
@@ -66659,7 +66668,7 @@
       }
     },
     {
-      "id": "pattern:form-section#6694",
+      "id": "pattern:form-section#6695",
       "kind": "pattern",
       "name": "form-section",
       "source": {
@@ -66668,7 +66677,7 @@
       }
     },
     {
-      "id": "pattern:workspace-header#6695",
+      "id": "pattern:workspace-header#6696",
       "kind": "pattern",
       "name": "workspace-header",
       "source": {
@@ -66677,7 +66686,7 @@
       }
     },
     {
-      "id": "pattern:section-panels#6696",
+      "id": "pattern:section-panels#6697",
       "kind": "pattern",
       "name": "section-panels",
       "source": {
@@ -66686,7 +66695,7 @@
       }
     },
     {
-      "id": "pattern:public-brand-footer#6697",
+      "id": "pattern:public-brand-footer#6698",
       "kind": "pattern",
       "name": "public-brand-footer",
       "source": {
@@ -66695,7 +66704,7 @@
       }
     },
     {
-      "id": "pattern:public-site-footer#6698",
+      "id": "pattern:public-site-footer#6699",
       "kind": "pattern",
       "name": "public-site-footer",
       "source": {
@@ -66704,7 +66713,7 @@
       }
     },
     {
-      "id": "pattern:filter-drawer#6699",
+      "id": "pattern:filter-drawer#6700",
       "kind": "pattern",
       "name": "filter-drawer",
       "source": {
@@ -66713,7 +66722,7 @@
       }
     },
     {
-      "id": "pattern:docs-code-blocks#6700",
+      "id": "pattern:docs-code-blocks#6701",
       "kind": "pattern",
       "name": "docs-code-blocks",
       "source": {
@@ -66722,7 +66731,7 @@
       }
     },
     {
-      "id": "pattern:release-notes#6701",
+      "id": "pattern:release-notes#6702",
       "kind": "pattern",
       "name": "release-notes",
       "source": {
@@ -66731,7 +66740,7 @@
       }
     },
     {
-      "id": "pattern:cta-button-groups#6702",
+      "id": "pattern:cta-button-groups#6703",
       "kind": "pattern",
       "name": "cta-button-groups",
       "source": {
@@ -66740,7 +66749,7 @@
       }
     },
     {
-      "id": "pattern:upload-surfaces#6703",
+      "id": "pattern:upload-surfaces#6704",
       "kind": "pattern",
       "name": "upload-surfaces",
       "source": {
@@ -66749,7 +66758,7 @@
       }
     },
     {
-      "id": "pattern:access-summaries#6704",
+      "id": "pattern:access-summaries#6705",
       "kind": "pattern",
       "name": "access-summaries",
       "source": {
@@ -66758,7 +66767,7 @@
       }
     },
     {
-      "id": "pattern:access-recovery-panels#6705",
+      "id": "pattern:access-recovery-panels#6706",
       "kind": "pattern",
       "name": "access-recovery-panels",
       "source": {
@@ -66767,7 +66776,7 @@
       }
     },
     {
-      "id": "pattern:access-gates#6706",
+      "id": "pattern:access-gates#6707",
       "kind": "pattern",
       "name": "access-gates",
       "source": {
@@ -66776,7 +66785,7 @@
       }
     },
     {
-      "id": "pattern:placeholder-panels#6707",
+      "id": "pattern:placeholder-panels#6708",
       "kind": "pattern",
       "name": "placeholder-panels",
       "source": {
@@ -66785,7 +66794,7 @@
       }
     },
     {
-      "id": "pattern:simple-data-tables#6708",
+      "id": "pattern:simple-data-tables#6709",
       "kind": "pattern",
       "name": "simple-data-tables",
       "source": {
@@ -66794,7 +66803,7 @@
       }
     },
     {
-      "id": "pattern:admin-data-table#6709",
+      "id": "pattern:admin-data-table#6710",
       "kind": "pattern",
       "name": "admin-data-table",
       "source": {
@@ -66803,7 +66812,7 @@
       }
     },
     {
-      "id": "pattern:responsive-data-view#6710",
+      "id": "pattern:responsive-data-view#6711",
       "kind": "pattern",
       "name": "responsive-data-view",
       "source": {
@@ -66812,7 +66821,7 @@
       }
     },
     {
-      "id": "pattern:stats-strip#6711",
+      "id": "pattern:stats-strip#6712",
       "kind": "pattern",
       "name": "stats-strip",
       "source": {
@@ -66821,7 +66830,7 @@
       }
     },
     {
-      "id": "pattern:info-card#6712",
+      "id": "pattern:info-card#6713",
       "kind": "pattern",
       "name": "info-card",
       "source": {
@@ -66830,7 +66839,7 @@
       }
     },
     {
-      "id": "pattern:semantic-nav-link#6713",
+      "id": "pattern:semantic-nav-link#6714",
       "kind": "pattern",
       "name": "semantic-nav-link",
       "source": {
@@ -66839,7 +66848,7 @@
       }
     },
     {
-      "id": "pattern:empty-state#6714",
+      "id": "pattern:empty-state#6715",
       "kind": "pattern",
       "name": "empty-state",
       "source": {
@@ -66848,7 +66857,7 @@
       }
     },
     {
-      "id": "pattern:stats-sections#6715",
+      "id": "pattern:stats-sections#6716",
       "kind": "pattern",
       "name": "stats-sections",
       "source": {
@@ -66857,7 +66866,7 @@
       }
     },
     {
-      "id": "pattern:tree-view#6716",
+      "id": "pattern:tree-view#6717",
       "kind": "pattern",
       "name": "tree-view",
       "source": {
@@ -66866,7 +66875,7 @@
       }
     },
     {
-      "id": "pattern:bulk-action-bar#6717",
+      "id": "pattern:bulk-action-bar#6718",
       "kind": "pattern",
       "name": "bulk-action-bar",
       "source": {
@@ -66875,7 +66884,7 @@
       }
     },
     {
-      "id": "pattern:thread-list#6718",
+      "id": "pattern:thread-list#6719",
       "kind": "pattern",
       "name": "thread-list",
       "source": {
@@ -66884,7 +66893,7 @@
       }
     },
     {
-      "id": "pattern:message-thread#6719",
+      "id": "pattern:message-thread#6720",
       "kind": "pattern",
       "name": "message-thread",
       "source": {
@@ -66893,7 +66902,7 @@
       }
     },
     {
-      "id": "pattern:analytics-template#6720",
+      "id": "pattern:analytics-template#6721",
       "kind": "pattern",
       "name": "analytics-template",
       "source": {
@@ -66902,7 +66911,7 @@
       }
     },
     {
-      "id": "pattern:asset-manager-template#6721",
+      "id": "pattern:asset-manager-template#6722",
       "kind": "pattern",
       "name": "asset-manager-template",
       "source": {
@@ -66911,7 +66920,7 @@
       }
     },
     {
-      "id": "pattern:workspace-inbox-template#6722",
+      "id": "pattern:workspace-inbox-template#6723",
       "kind": "pattern",
       "name": "workspace-inbox-template",
       "source": {
@@ -66920,7 +66929,7 @@
       }
     },
     {
-      "id": "pattern:reporting-contracts#6723",
+      "id": "pattern:reporting-contracts#6724",
       "kind": "pattern",
       "name": "reporting-contracts",
       "source": {
@@ -66929,7 +66938,7 @@
       }
     },
     {
-      "id": "pattern:alerts#6724",
+      "id": "pattern:alerts#6725",
       "kind": "pattern",
       "name": "alerts",
       "source": {
@@ -66938,7 +66947,7 @@
       }
     },
     {
-      "id": "pattern:loaders-skeletons#6725",
+      "id": "pattern:loaders-skeletons#6726",
       "kind": "pattern",
       "name": "loaders-skeletons",
       "source": {
@@ -66947,7 +66956,7 @@
       }
     },
     {
-      "id": "pattern:tab-nav#6726",
+      "id": "pattern:tab-nav#6727",
       "kind": "pattern",
       "name": "tab-nav",
       "source": {
@@ -66956,7 +66965,7 @@
       }
     },
     {
-      "id": "pattern:pull-to-refresh#6727",
+      "id": "pattern:pull-to-refresh#6728",
       "kind": "pattern",
       "name": "pull-to-refresh",
       "source": {
@@ -66965,7 +66974,7 @@
       }
     },
     {
-      "id": "pattern:sortable-list#6728",
+      "id": "pattern:sortable-list#6729",
       "kind": "pattern",
       "name": "sortable-list",
       "source": {
@@ -66974,7 +66983,7 @@
       }
     },
     {
-      "id": "pattern:multi-choice-controls#6729",
+      "id": "pattern:multi-choice-controls#6730",
       "kind": "pattern",
       "name": "multi-choice-controls",
       "source": {
@@ -66983,7 +66992,7 @@
       }
     },
     {
-      "id": "pattern:unsaved-changes#6730",
+      "id": "pattern:unsaved-changes#6731",
       "kind": "pattern",
       "name": "unsaved-changes",
       "source": {
@@ -66992,7 +67001,7 @@
       }
     },
     {
-      "id": "pattern:task-row#6731",
+      "id": "pattern:task-row#6732",
       "kind": "pattern",
       "name": "task-row",
       "source": {
@@ -67001,7 +67010,7 @@
       }
     },
     {
-      "id": "pattern:swipe-actions#6732",
+      "id": "pattern:swipe-actions#6733",
       "kind": "pattern",
       "name": "swipe-actions",
       "source": {
@@ -67010,7 +67019,7 @@
       }
     },
     {
-      "id": "pattern:notifications#6733",
+      "id": "pattern:notifications#6734",
       "kind": "pattern",
       "name": "notifications",
       "source": {
@@ -67019,7 +67028,7 @@
       }
     },
     {
-      "id": "pattern:motion-system#6734",
+      "id": "pattern:motion-system#6735",
       "kind": "pattern",
       "name": "motion-system",
       "source": {
@@ -67028,7 +67037,7 @@
       }
     },
     {
-      "id": "pattern:shape-elevation#6735",
+      "id": "pattern:shape-elevation#6736",
       "kind": "pattern",
       "name": "shape-elevation",
       "source": {
@@ -67037,7 +67046,7 @@
       }
     },
     {
-      "id": "pattern:density-spacing#6736",
+      "id": "pattern:density-spacing#6737",
       "kind": "pattern",
       "name": "density-spacing",
       "source": {
@@ -67046,7 +67055,7 @@
       }
     },
     {
-      "id": "pattern:theme-geometry#6737",
+      "id": "pattern:theme-geometry#6738",
       "kind": "pattern",
       "name": "theme-geometry",
       "source": {
@@ -67055,7 +67064,7 @@
       }
     },
     {
-      "id": "pattern:icon-system#6738",
+      "id": "pattern:icon-system#6739",
       "kind": "pattern",
       "name": "icon-system",
       "source": {
@@ -67064,7 +67073,7 @@
       }
     },
     {
-      "id": "pattern:activity-pictograms#6739",
+      "id": "pattern:activity-pictograms#6740",
       "kind": "pattern",
       "name": "activity-pictograms",
       "source": {
@@ -67073,7 +67082,7 @@
       }
     },
     {
-      "id": "pattern:typography#6740",
+      "id": "pattern:typography#6741",
       "kind": "pattern",
       "name": "typography",
       "source": {
@@ -67082,7 +67091,7 @@
       }
     },
     {
-      "id": "pattern:color-theming#6741",
+      "id": "pattern:color-theming#6742",
       "kind": "pattern",
       "name": "color-theming",
       "source": {
@@ -67091,7 +67100,7 @@
       }
     },
     {
-      "id": "pattern:accessibility-floor#6742",
+      "id": "pattern:accessibility-floor#6743",
       "kind": "pattern",
       "name": "accessibility-floor",
       "source": {
@@ -67100,7 +67109,7 @@
       }
     },
     {
-      "id": "pattern:button-feedback#6743",
+      "id": "pattern:button-feedback#6744",
       "kind": "pattern",
       "name": "button-feedback",
       "source": {
@@ -67109,7 +67118,7 @@
       }
     },
     {
-      "id": "pattern:badges#6744",
+      "id": "pattern:badges#6745",
       "kind": "pattern",
       "name": "badges",
       "source": {
@@ -67118,7 +67127,7 @@
       }
     },
     {
-      "id": "pattern:modals#6745",
+      "id": "pattern:modals#6746",
       "kind": "pattern",
       "name": "modals",
       "source": {
@@ -67127,7 +67136,7 @@
       }
     },
     {
-      "id": "pattern:drawers#6746",
+      "id": "pattern:drawers#6747",
       "kind": "pattern",
       "name": "drawers",
       "source": {
@@ -67136,7 +67145,7 @@
       }
     },
     {
-      "id": "pattern:small-screen-priority#6747",
+      "id": "pattern:small-screen-priority#6748",
       "kind": "pattern",
       "name": "small-screen-priority",
       "source": {
@@ -67145,7 +67154,7 @@
       }
     },
     {
-      "id": "pattern:table-responsive-strategies#6748",
+      "id": "pattern:table-responsive-strategies#6749",
       "kind": "pattern",
       "name": "table-responsive-strategies",
       "source": {
@@ -67154,7 +67163,7 @@
       }
     },
     {
-      "id": "pattern:mobile-action-density#6749",
+      "id": "pattern:mobile-action-density#6750",
       "kind": "pattern",
       "name": "mobile-action-density",
       "source": {
@@ -67163,7 +67172,7 @@
       }
     },
     {
-      "id": "pattern:searchable-selection#6750",
+      "id": "pattern:searchable-selection#6751",
       "kind": "pattern",
       "name": "searchable-selection",
       "source": {
@@ -67172,7 +67181,7 @@
       }
     },
     {
-      "id": "pattern:vocabulary-extension-lane#6751",
+      "id": "pattern:vocabulary-extension-lane#6752",
       "kind": "pattern",
       "name": "vocabulary-extension-lane",
       "source": {
@@ -67181,7 +67190,7 @@
       }
     },
     {
-      "id": "pattern:partner-discovery-system#6752",
+      "id": "pattern:partner-discovery-system#6753",
       "kind": "pattern",
       "name": "partner-discovery-system",
       "source": {
@@ -67190,7 +67199,7 @@
       }
     },
     {
-      "id": "pattern:bottom-tab-navigation#6753",
+      "id": "pattern:bottom-tab-navigation#6754",
       "kind": "pattern",
       "name": "bottom-tab-navigation",
       "source": {
@@ -67199,7 +67208,7 @@
       }
     },
     {
-      "id": "pattern:searchable-select#6754",
+      "id": "pattern:searchable-select#6755",
       "kind": "pattern",
       "name": "searchable-select",
       "source": {
@@ -67208,7 +67217,7 @@
       }
     },
     {
-      "id": "pattern:fit-score-chip#6755",
+      "id": "pattern:fit-score-chip#6756",
       "kind": "pattern",
       "name": "fit-score-chip",
       "source": {
@@ -67217,7 +67226,7 @@
       }
     },
     {
-      "id": "pattern:conversation-surface#6756",
+      "id": "pattern:conversation-surface#6757",
       "kind": "pattern",
       "name": "conversation-surface",
       "source": {
@@ -67226,7 +67235,7 @@
       }
     },
     {
-      "id": "pattern:meaning-badge#6757",
+      "id": "pattern:meaning-badge#6758",
       "kind": "pattern",
       "name": "meaning-badge",
       "source": {
@@ -67235,7 +67244,7 @@
       }
     },
     {
-      "id": "pattern:media-with-fallback#6758",
+      "id": "pattern:media-with-fallback#6759",
       "kind": "pattern",
       "name": "media-with-fallback",
       "source": {
@@ -67244,7 +67253,7 @@
       }
     },
     {
-      "id": "pattern:number-stepper#6759",
+      "id": "pattern:number-stepper#6760",
       "kind": "pattern",
       "name": "number-stepper",
       "source": {
@@ -67253,7 +67262,7 @@
       }
     },
     {
-      "id": "pattern:ai-search-card#6760",
+      "id": "pattern:ai-search-card#6761",
       "kind": "pattern",
       "name": "ai-search-card",
       "source": {
@@ -67262,7 +67271,7 @@
       }
     },
     {
-      "id": "pattern:hero-search-panel#6761",
+      "id": "pattern:hero-search-panel#6762",
       "kind": "pattern",
       "name": "hero-search-panel",
       "source": {
@@ -67271,7 +67280,7 @@
       }
     },
     {
-      "id": "pattern:quick-start-card#6762",
+      "id": "pattern:quick-start-card#6763",
       "kind": "pattern",
       "name": "quick-start-card",
       "source": {
@@ -67280,7 +67289,7 @@
       }
     },
     {
-      "id": "theme:amber#6763",
+      "id": "theme:amber#6764",
       "kind": "theme",
       "name": "amber",
       "source": {
@@ -67289,7 +67298,7 @@
       }
     },
     {
-      "id": "theme:gilded#6764",
+      "id": "theme:gilded#6765",
       "kind": "theme",
       "name": "gilded",
       "source": {
@@ -67298,7 +67307,7 @@
       }
     },
     {
-      "id": "theme:aurora#6765",
+      "id": "theme:aurora#6766",
       "kind": "theme",
       "name": "aurora",
       "source": {
@@ -67307,7 +67316,7 @@
       }
     },
     {
-      "id": "theme:brand#6766",
+      "id": "theme:brand#6767",
       "kind": "theme",
       "name": "brand",
       "source": {
@@ -67316,7 +67325,7 @@
       }
     },
     {
-      "id": "theme:harbor#6767",
+      "id": "theme:harbor#6768",
       "kind": "theme",
       "name": "harbor",
       "source": {
@@ -67325,7 +67334,7 @@
       }
     },
     {
-      "id": "theme:cobalt#6768",
+      "id": "theme:cobalt#6769",
       "kind": "theme",
       "name": "cobalt",
       "source": {
@@ -67334,7 +67343,7 @@
       }
     },
     {
-      "id": "theme:colorblind-safe#6769",
+      "id": "theme:colorblind-safe#6770",
       "kind": "theme",
       "name": "colorblind-safe",
       "source": {
@@ -67343,7 +67352,7 @@
       }
     },
     {
-      "id": "theme:coral#6770",
+      "id": "theme:coral#6771",
       "kind": "theme",
       "name": "coral",
       "source": {
@@ -67352,7 +67361,7 @@
       }
     },
     {
-      "id": "theme:cosmic#6771",
+      "id": "theme:cosmic#6772",
       "kind": "theme",
       "name": "cosmic",
       "source": {
@@ -67361,7 +67370,7 @@
       }
     },
     {
-      "id": "theme:dark-public#6772",
+      "id": "theme:dark-public#6773",
       "kind": "theme",
       "name": "dark-public",
       "source": {
@@ -67370,7 +67379,7 @@
       }
     },
     {
-      "id": "theme:default#6773",
+      "id": "theme:default#6774",
       "kind": "theme",
       "name": "default",
       "source": {
@@ -67379,7 +67388,7 @@
       }
     },
     {
-      "id": "theme:editorial#6774",
+      "id": "theme:editorial#6775",
       "kind": "theme",
       "name": "editorial",
       "source": {
@@ -67388,7 +67397,7 @@
       }
     },
     {
-      "id": "theme:flat-surface#6775",
+      "id": "theme:flat-surface#6776",
       "kind": "theme",
       "name": "flat-surface",
       "source": {
@@ -67397,7 +67406,7 @@
       }
     },
     {
-      "id": "theme:forest#6776",
+      "id": "theme:forest#6777",
       "kind": "theme",
       "name": "forest",
       "source": {
@@ -67406,7 +67415,7 @@
       }
     },
     {
-      "id": "theme:ochre#6777",
+      "id": "theme:ochre#6778",
       "kind": "theme",
       "name": "ochre",
       "source": {
@@ -67415,7 +67424,7 @@
       }
     },
     {
-      "id": "theme:high-contrast#6778",
+      "id": "theme:high-contrast#6779",
       "kind": "theme",
       "name": "high-contrast",
       "source": {
@@ -67424,7 +67433,7 @@
       }
     },
     {
-      "id": "theme:mint#6779",
+      "id": "theme:mint#6780",
       "kind": "theme",
       "name": "mint",
       "source": {
@@ -67433,7 +67442,7 @@
       }
     },
     {
-      "id": "theme:monochrome#6780",
+      "id": "theme:monochrome#6781",
       "kind": "theme",
       "name": "monochrome",
       "source": {
@@ -67442,7 +67451,7 @@
       }
     },
     {
-      "id": "theme:neon-night#6781",
+      "id": "theme:neon-night#6782",
       "kind": "theme",
       "name": "neon-night",
       "source": {
@@ -67451,7 +67460,7 @@
       }
     },
     {
-      "id": "theme:oceanic#6782",
+      "id": "theme:oceanic#6783",
       "kind": "theme",
       "name": "oceanic",
       "source": {
@@ -67460,7 +67469,7 @@
       }
     },
     {
-      "id": "theme:orchid#6783",
+      "id": "theme:orchid#6784",
       "kind": "theme",
       "name": "orchid",
       "source": {
@@ -67469,7 +67478,7 @@
       }
     },
     {
-      "id": "theme:meadow#6784",
+      "id": "theme:meadow#6785",
       "kind": "theme",
       "name": "meadow",
       "source": {
@@ -67478,7 +67487,7 @@
       }
     },
     {
-      "id": "theme:partner-discovery#6785",
+      "id": "theme:partner-discovery#6786",
       "kind": "theme",
       "name": "partner-discovery",
       "source": {
@@ -67487,7 +67496,7 @@
       }
     },
     {
-      "id": "theme:royal#6786",
+      "id": "theme:royal#6787",
       "kind": "theme",
       "name": "royal",
       "source": {
@@ -67496,7 +67505,7 @@
       }
     },
     {
-      "id": "theme:ruby#6787",
+      "id": "theme:ruby#6788",
       "kind": "theme",
       "name": "ruby",
       "source": {
@@ -67505,7 +67514,7 @@
       }
     },
     {
-      "id": "theme:skyline#6788",
+      "id": "theme:skyline#6789",
       "kind": "theme",
       "name": "skyline",
       "source": {
@@ -67514,7 +67523,7 @@
       }
     },
     {
-      "id": "theme:sunset#6789",
+      "id": "theme:sunset#6790",
       "kind": "theme",
       "name": "sunset",
       "source": {
@@ -67523,7 +67532,7 @@
       }
     },
     {
-      "id": "theme:warm#6790",
+      "id": "theme:warm#6791",
       "kind": "theme",
       "name": "warm",
       "source": {
@@ -67532,7 +67541,7 @@
       }
     },
     {
-      "id": "theme:wireframe#6791",
+      "id": "theme:wireframe#6792",
       "kind": "theme",
       "name": "wireframe",
       "source": {
@@ -67541,7 +67550,7 @@
       }
     },
     {
-      "id": "theme:linen#6792",
+      "id": "theme:linen#6793",
       "kind": "theme",
       "name": "linen",
       "source": {
@@ -67550,7 +67559,7 @@
       }
     },
     {
-      "id": "accent:plum#6793",
+      "id": "accent:plum#6794",
       "kind": "accent",
       "name": "plum",
       "source": {
@@ -67560,7 +67569,7 @@
       "value": "#7c3a6e"
     },
     {
-      "id": "accent:indigo#6794",
+      "id": "accent:indigo#6795",
       "kind": "accent",
       "name": "indigo",
       "source": {
@@ -67570,7 +67579,7 @@
       "value": "#3f4d9e"
     },
     {
-      "id": "accent:ocean#6795",
+      "id": "accent:ocean#6796",
       "kind": "accent",
       "name": "ocean",
       "source": {
@@ -67580,7 +67589,7 @@
       "value": "#1f6e8c"
     },
     {
-      "id": "accent:teal#6796",
+      "id": "accent:teal#6797",
       "kind": "accent",
       "name": "teal",
       "source": {
@@ -67590,7 +67599,7 @@
       "value": "#0f766e"
     },
     {
-      "id": "accent:forest#6797",
+      "id": "accent:forest#6798",
       "kind": "accent",
       "name": "forest",
       "source": {
@@ -67600,7 +67609,7 @@
       "value": "#2f6b3a"
     },
     {
-      "id": "accent:bronze#6798",
+      "id": "accent:bronze#6799",
       "kind": "accent",
       "name": "bronze",
       "source": {
@@ -67610,7 +67619,7 @@
       "value": "#8a5a00"
     },
     {
-      "id": "accent:terracotta#6799",
+      "id": "accent:terracotta#6800",
       "kind": "accent",
       "name": "terracotta",
       "source": {
@@ -67620,7 +67629,7 @@
       "value": "#b04a2f"
     },
     {
-      "id": "accent:magenta#6800",
+      "id": "accent:magenta#6801",
       "kind": "accent",
       "name": "magenta",
       "source": {
@@ -67630,7 +67639,7 @@
       "value": "#a52a6c"
     },
     {
-      "id": "accent:slate#6801",
+      "id": "accent:slate#6802",
       "kind": "accent",
       "name": "slate",
       "source": {
@@ -67640,7 +67649,7 @@
       "value": "#52606d"
     },
     {
-      "id": "accent:grape#6802",
+      "id": "accent:grape#6803",
       "kind": "accent",
       "name": "grape",
       "source": {
