@@ -14,7 +14,7 @@ import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
-import { useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
+import { keepGdsPageAtTop, useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
 export interface DiscoveryShellState {
@@ -173,6 +173,9 @@ export type GdsKeyboardOpenBehavior = 'none' | 'hide-bottom-bar' | 'fit';
 
 /** Keeps a focus ring at the edge of the shell's scroll areas from being cut off. */
 const FOCUS_RING_ROOM = 'max(0px, var(--gds-focus-ring-width, 2px) + var(--gds-focus-ring-offset, 2px))';
+// No tab stop of their own: the links inside are the stops. Safari gives a tapped link's focus to the
+// nearest focusable box around it, which would then draw a clipped focus ring.
+const NAVIGATION_VIEWPORT = {};
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
 
@@ -329,23 +332,11 @@ export function DiscoveryShell({
     keyboard.field?.scrollIntoView?.({ block: 'nearest' });
   }, [fit, keyboard.field, keyboard.visibleHeight, headerHidden]);
 
-  // iOS can leave the page scrolled after the keyboard closes, though an anchored page has nothing
-  // to scroll to.
-  const keyboardWasOpen = useRef(false);
+  // An anchored page has nothing to scroll to, though iOS can leave it scrolled: after the keyboard
+  // closes, and when the app comes back from the background.
   useEffect(() => {
-    if (!anchored) return undefined;
-    if (keyboard.open) {
-      keyboardWasOpen.current = true;
-      return undefined;
-    }
-    if (!keyboardWasOpen.current) return undefined;
-    keyboardWasOpen.current = false;
-    const rest = () => {
-      if (window.scrollY > 0 && document.documentElement.scrollHeight - window.innerHeight <= 1) window.scrollTo(0, 0);
-    };
-    rest();
-    const late = window.setTimeout(rest, 450);
-    return () => window.clearTimeout(late);
+    if (!anchored || keyboard.open) return undefined;
+    return keepGdsPageAtTop();
   }, [anchored, keyboard.open]);
 
   // Escape closes the open mobile navigation and returns focus to its toggle.
@@ -496,7 +487,7 @@ export function DiscoveryShell({
           }
         }}
       >
-        <ScrollArea h="100%" type="auto">
+        <ScrollArea h="100%" type="auto" viewportProps={NAVIGATION_VIEWPORT}>
           <Box
             h="100%"
             style={
@@ -525,7 +516,7 @@ export function DiscoveryShell({
           }}
         >
           {bottomBar && !footer ? (
-            <ScrollArea id={navbarId} h="100%" type="auto" scrollbars="x" px="panel-padding" {...sideGutters} data-gds-nav-orientation="horizontal">
+            <ScrollArea id={navbarId} h="100%" type="auto" viewportProps={NAVIGATION_VIEWPORT} scrollbars="x" px="panel-padding" {...sideGutters} data-gds-nav-orientation="horizontal">
               <Group h={bottomBarHeight} wrap="nowrap">
                 <GdsNavPresentationProvider value={HORIZONTAL_NAV}>{sidebar}</GdsNavPresentationProvider>
               </Group>
@@ -549,7 +540,7 @@ export function DiscoveryShell({
             ref={topNavigationRef}
             id={navbarId}
             display={topNavigationHidden ? 'none' : undefined}
-            type="auto"
+            type="auto" viewportProps={NAVIGATION_VIEWPORT}
             scrollbars="x"
             mb="section-gap-tight"
             style={anchored ? { flex: 'none' } : undefined}
@@ -560,7 +551,8 @@ export function DiscoveryShell({
           </ScrollArea>
         ) : null}
         {anchored ? (
-          <Box data-gds-anchored-content="" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto', padding: FOCUS_RING_ROOM, margin: `calc(-1 * ${FOCUS_RING_ROOM})` }}>
+          // Positioned, so that absolutely placed content scrolls with it instead of lengthening the page.
+          <Box data-gds-anchored-content="" style={{ position: 'relative', display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, overflowY: 'auto', padding: FOCUS_RING_ROOM, margin: `calc(-1 * ${FOCUS_RING_ROOM})` }}>
             {children}
           </Box>
         ) : children}

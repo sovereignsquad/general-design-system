@@ -191,6 +191,10 @@ try {
       check(label, Boolean(state.footer), 'the bottom bar or footer is not shown');
       check(label, state.fromEnd <= 1 && !state.jump, `did not open at the end (${state.fromEnd}px away)`);
 
+      // The page cannot be scrolled away from under the header and the bottom bar.
+      await run('window.scrollTo(0, 80)');
+      anchored(`${label}, page scrolled`, await probe());
+
       const before = state.bottom;
       await scrollUp();
       state = await probe();
@@ -225,6 +229,14 @@ try {
       check(`${label}, keyboard closed`, Boolean(state.footer), 'the bottom bar did not come back');
     }
   }
+
+  // iOS leaves the page scrolled though it has nothing to scroll to; a taller page stands in for that.
+  const [upright] = SIZES;
+  await open(`screen=log&${upright.chrome}`, upright);
+  await run("document.body.insertAdjacentHTML('beforeend', '<div id=\"room\" style=\"height:80px\"></div>'); window.scrollTo(0, 80)");
+  check('left scrolled', await evaluate(client, 'window.scrollY') > 0, 'the stand-in did not scroll the page');
+  await run(`Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: ${upright.height} }); document.dispatchEvent(new Event('visibilitychange'))`);
+  check('left scrolled', await evaluate(client, 'window.scrollY') === 0, 'the page stayed scrolled, with an empty band above the bottom bar');
 
   // A swipe on a message, reading back, without and with the keyboard.
   const [phone] = SIZES;
