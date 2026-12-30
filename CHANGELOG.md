@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.16.0 - 2026-12-30 — Dialog landmark and hidden column names
 
 ### Dialog landmark and hidden column names (#1302)
 

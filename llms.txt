@@ -141,6 +141,7 @@ Start a full page from a governed page template when one matches the task, befor
 - One-time codes: `GdsOneTimeCodeInput` (`length`, `onComplete`, `error`), one field with autofill and paste. Do not build separate boxes. `GdsDivider` with `label` separates sign-in methods.
 - File button: `GdsFileButton` (`accept`, `multiple`, `onFiles`). Do not style a file input.
 - Colours for a manifest, a `theme-color` tag or a build script: `getGdsThemeColors(theme)` and `getGdsThemeColorMeta(theme)` from `@sovereignsquad/gds-theme/tokens`. Do not copy hex values.
+- Table columns of checkboxes or row actions: give `DataTableColumn` a `label` and `hideLabel`, which keeps the name for screen readers. Do not leave `label` empty.
 - Screen height: `useGdsViewportHeight()` is `short`, `regular` or `tall` (`gdsHeightBreakpointByAlias`); no device widths or height queries of your own.
 - Person avatar: `GdsGeneratedAvatar` (`src`, `size`, `ringTone`, decorative `frame` artwork). Do not draw your own rings.
 - Breakpoints: `useGdsBreakpoint('md')` is `true` from the theme's `md` width up (`false` before mount). Do not write your own media queries. Group related fields with `Fieldset` (`legend`, `disabled`).

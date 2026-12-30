@@ -55,6 +55,8 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'GdsFileButton', since: '7.15.0', surface: 'button that opens the file dialog' },
   { marker: 'useGdsPointer', since: '7.15.0', surface: 'pointer and orientation hooks' },
   { marker: 'getGdsThemeColors', since: '7.15.0', surface: 'theme colours for manifests and build scripts' },
+  // 7.16.0 — hidden column names
+  { marker: 'hideLabel', since: '7.16.0', surface: 'DataTable column name for screen readers only' },
 ];
 
 const contentsByFile = Object.fromEntries(
