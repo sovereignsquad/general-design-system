@@ -2612,12 +2612,12 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content {
   overflow-x: auto;
 }
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content > *,
-html[data-gds-accessibility-mode='on'] .gds-shell-header-content :is(.mantine-Group-root, .mantine-Flex-root) {
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content .mantine-Group-root {
   flex-wrap: wrap !important;
   max-width: 100%;
 }
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * > *,
-html[data-gds-accessibility-mode='on'] .gds-shell-header-content :is(.mantine-Group-root, .mantine-Flex-root) > * {
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content .mantine-Group-root > * {
   flex-basis: auto !important;
   min-width: 0 !important;
   max-width: 100%;

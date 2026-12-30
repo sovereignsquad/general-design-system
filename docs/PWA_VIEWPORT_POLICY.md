@@ -107,7 +107,7 @@ A product that locks zoom offers its reader the accessibility mode: render `GdsA
 - The outermost `GdsProvider` applies it to the document; nested providers share it.
 - The scale is the root font size (`--gds-text-scale` on `html[data-gds-accessibility-mode='on']`, one value per step), so `rem` sizes follow. Shells scale their pixel header, sidebar and bar sizes by the same value. Sizes an application sets in pixels do not follow.
 - Up to 48em wide, `--gds-space-md` and `--gds-space-lg` to `--gds-space-3xl` take the small steps, and rows inside `main` wrap. `GdsSidePanelLayout fillHeight` does not wrap: it keeps its height, and a docked panel takes at most half its width.
-- A shell header row wider than the screen wraps, and the header grows to hold the rows. Taller than a third of the screen, it scrolls away with the page; with `contentLayout="anchored"` the page does not scroll, so keep the text in that header short. A row that cannot wrap, such as a grid of fixed columns, scrolls sideways.
+- A shell header row wider than the screen wraps, and the header grows to hold the rows. Taller than a third of the screen, it scrolls away with the page; with `contentLayout="anchored"` the page does not scroll, so keep the text in that header short. A row inside it that cannot wrap, such as a nested `Flex` or a grid of fixed columns, scrolls sideways: use `Group`.
 - The mode is applied after the page loads, and media queries keep the reader's browser text size, so layout breakpoints do not move.
 
 ## Input-focus auto-zoom — a separate mechanism, guarded by default
