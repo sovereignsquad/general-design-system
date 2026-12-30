@@ -2643,6 +2643,14 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
     max-width: 100%;
     min-width: 0;
   }
+  /* Wrapped, a row takes the height of its content: the parts of a filled layout would stop
+     scrolling and grow past the screen. */
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root[data-gds-side-panel-fill] {
+    flex-wrap: nowrap;
+  }
+  html[data-gds-accessibility-mode='on'] main .mantine-Group-root[data-gds-side-panel-fill] > [data-gds-side-panel-docked] {
+    max-width: 50%;
+  }
 }
 /* gds:accessibility-mode-spacing:end */
 .gds-accessibility-switch__body,
