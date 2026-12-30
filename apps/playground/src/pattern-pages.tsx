@@ -535,7 +535,6 @@ function FormControlFamilyDemo() {
     { id: 'contact', title: 'How may we contact you?', section: 'Contact', optional: true },
   ] as const;
   const answered = Object.values(answers.snapshot.fields).filter((field) => field.value).length;
-  const nextQuestion = () => setQuestion((current) => Math.min(questions.length - 1, current + 1));
 
   const wizardSteps = [
     { id: 'profile', title: 'Profile', description: 'Confirm patient identity and clinic.' },
@@ -618,8 +617,6 @@ function FormControlFamilyDemo() {
           steps={wizardSteps}
           activeStep={wizardStep}
           onStepChange={setWizardStep}
-          onBack={() => setWizardStep((current) => Math.max(0, current - 1))}
-          onSaveNext={() => setWizardStep((current) => Math.min(wizardSteps.length - 1, current + 1))}
         />
       </SectionPanel>
       <SectionPanel title="Questionnaire" description="One question at a time, with the answer above the buttons. The bar shows how many questions are answered.">
@@ -631,9 +628,7 @@ function FormControlFamilyDemo() {
           showOptionalNote={false}
           titleOrder={3}
           progress={{ value: (answered / questions.length) * 100, label: 'Questions answered', text: `${question + 1} / ${questions.length}` }}
-          onBack={() => setQuestion((current) => Math.max(0, current - 1))}
-          onSkip={nextQuestion}
-          onSaveNext={nextQuestion}
+          onStepChange={setQuestion}
         >
           <TextInput
             label="Your answer"

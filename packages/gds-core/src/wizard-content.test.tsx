@@ -92,6 +92,26 @@ describe('GdsWizardStepper content', () => {
     expect(title).toBeGreaterThan(ring);
   });
 
+  it('moves by itself through onStepChange when Back and Save & Next have no handler', async () => {
+    const onStepChange = vi.fn();
+    render({ activeStep: 1, onStepChange, onBack: undefined, onSaveNext: undefined });
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save & Next' }));
+    expect(onStepChange.mock.calls).toEqual([[0], [2]]);
+  });
+
+  it('leaves the move to the handlers when they are given', async () => {
+    const onStepChange = vi.fn();
+    const onBack = vi.fn();
+    const onSaveNext = vi.fn();
+    render({ activeStep: 1, onStepChange, onBack, onSaveNext });
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save & Next' }));
+    expect(onBack).toHaveBeenCalledTimes(1);
+    expect(onSaveNext).toHaveBeenCalledTimes(1);
+    expect(onStepChange).not.toHaveBeenCalled();
+  });
+
   it('leaves the focus alone by default', () => {
     render();
     expect(document.body).toHaveFocus();
