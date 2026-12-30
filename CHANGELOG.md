@@ -8,6 +8,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - A late `load` event no longer fails a runtime gate in Firefox or WebKit: the gate's own readiness check decides, as it does in Chromium. A page that cannot be reached still fails.
 
+### Nightly mutants of the browser gates run in three parts (#1310)
+
+- The `runtime gate mutants` job of GDS Nightly outgrew its limit of two and a half hours and was stopped. `verify:gates:runtime` takes `--shard k/n`, and the workflow runs three parts side by side.
+- A nightly job stopped at its time limit is reported in an issue, as a failed one is.
+
 ## 7.16.0 - 2026-12-30 — Dialog landmark and hidden column names
 
 ### Dialog landmark and hidden column names (#1302)

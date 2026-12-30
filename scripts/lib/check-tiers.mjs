@@ -37,15 +37,32 @@ export function stepsOfTier(chain, tier) {
   return chain.filter((step) => tierOf(step) === tier);
 }
 
-/** Longest step first onto the lightest shard; each shard keeps chain order. */
-export function shardSteps(steps, index, total) {
+// Seconds to rebuild the playground for one runtime mutant.
+const REBUILD_SECONDS = 75;
+
+const stepSeconds = (step) => SECONDS[step] ?? DEFAULT_SECONDS;
+
+/** Longest step first onto the lightest shard; each shard keeps the given order. */
+export function shardSteps(steps, index, total, weight = stepSeconds) {
   const loads = Array.from({ length: total }, () => 0);
   const owner = new Map();
-  const weight = (step) => SECONDS[step] ?? DEFAULT_SECONDS;
   for (const step of [...steps].sort((a, b) => weight(b) - weight(a))) {
     const lightest = loads.indexOf(Math.min(...loads));
     owner.set(step, lightest);
     loads[lightest] += weight(step);
   }
   return steps.filter((step) => owner.get(step) === index - 1);
+}
+
+/** Splits the entries of a mutation suite: a gate runs once clean and once per mutant. */
+export function shardMutants(entries, index, total) {
+  return shardSteps(entries, index, total, ({ npmScript, mutants }) =>
+    stepSeconds(`npm run ${npmScript}`) * (mutants.length + 1) + REBUILD_SECONDS * mutants.length);
+}
+
+/** Reads `k/n`; throws on a shard that does not exist. */
+export function parseShard(text) {
+  const [index, total] = String(text).split('/').map(Number);
+  if (!(Number.isInteger(index) && Number.isInteger(total) && index >= 1 && index <= total)) throw new Error(`Invalid --shard ${text}`);
+  return { index, total };
 }

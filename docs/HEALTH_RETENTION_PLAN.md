@@ -91,7 +91,7 @@ The browser-driven gates (`verify:*-runtime`, `verify:badge-contrast`) and
 `verify:next-server-components` read the built playground or a packed install, so each of their
 mutants rebuilds the package it plants a defect in and the playground, then runs the gate. Those
 mutants live in `RUNTIME_GATE_MUTANTS` and run as `npm run verify:gates:runtime`, in the separate
-`runtime gate mutants` CI job (about an hour), with scores in
+`runtime gate mutants` jobs of GDS Nightly, one part each (`--shard k/n`). A run of the whole suite writes its scores to
 `audit/gate-mutation-score-runtime.json`. `GDS_GATES_ONLY=<npm script>[,...]` limits either suite
 to the named gates and writes no score.
 
