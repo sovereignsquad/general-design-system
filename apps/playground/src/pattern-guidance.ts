@@ -41,6 +41,7 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     whenNotToUse: 'When items move between groups, use KanbanBoard. When the order follows a value such as a date or a name, sort the data instead.',
     states: [
       { name: 'While dragging', description: 'A row being moved is raised, and its position is announced as it moves.' },
+      { name: 'Not saved', description: 'The row goes back to its old place, and the row and a screen reader say so.' },
       { name: 'Disabled', description: 'The list reads in order and shows no move controls.' },
     ],
     dos: ['Store the new sequence that onMove reports, together with the neighbouring items.'],
@@ -65,6 +66,17 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     ],
     dos: ['Warn only while the values differ from the saved ones, so that undoing an edit removes the warning.'],
     donts: ['Do not use it to keep readers on a page for any other reason.'],
+  },
+  'task-row': {
+    whenToUse: 'A list of things to finish, each with a few facts and actions of its own.',
+    whenNotToUse: 'For a choice among options, or for a row that only links to another page.',
+    states: [
+      { name: 'Open', description: 'The checkbox is empty and the title is plain.' },
+      { name: 'Done', description: 'The checkbox is checked and the title is struck through.' },
+      { name: 'Narrow', description: 'The text takes its own line under the checkbox and the actions.' },
+    ],
+    dos: ['State the meaning of the edge colour in words, in the second line.'],
+    donts: ['Do not put a second card around a row that is already in one. Use the plain surface there.'],
   },
   'swipe-actions': {
     whenToUse: 'Rows in a list read on a phone, where the same few actions are used often.',

@@ -4,6 +4,22 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Chat, list and task parts (#1289)
+
+- `GdsMessageThread` takes `formatTime` and `formatDay` for its times and day separators, and a `ref` with `scrollToMessage(id)`.
+- `GdsMessageThread` with `height` goes to the end when the reader sends a message while reading older ones. A message from someone else still keeps the place.
+- `GdsChatComposer inputProps` passes attributes, handlers and a `ref` to the text field. The field is now described by its character counter, and marked invalid when the text is too long.
+- `GdsPullToRefresh` gives its content `--gds-pull-to-refresh-offset`, the height of the header row and a failure message above it.
+- `GdsSortableList` takes `onDragStart`, `onDragCancel` and `onDragEnd`; `moveControls="menu"`, which opens Move up and Move down from the handle; and `rowProps` for the look of a row.
+- `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`. Moves are saved one after the other, each against the order that was saved.
+- In accessibility mode the handle of `GdsSortableList` no longer blocks pinch zoom: a second finger puts the row back and zooms the page.
+- `GdsSwipeActions` takes `group`, so that one row at a time shows its buttons, and `onOpenChange`. Its buttons grow with the reader's text size, as `GdsActionMenu growWithText` does.
+- `GdsContextSwitcher` takes `count` and `countLabel` for an entry, a `footer` under the entries, and a `prefix` on the button, which is shortened before the current entry is.
+- `useGdsConfirm().prompt` takes `multiline` for several lines, and `onChange` to keep a draft.
+- New `GdsBrandScope`: gives a part of the page one brand colour, fitted to the light and dark surfaces so that white, black and pale colours stay visible. `getGdsBrandScopeColors` returns the fitted colours.
+- `GdsMeter tone` takes a brand, state or category colour from the theme. `GdsGeneratedAvatar fill="flat"` paints one colour with its own text colour.
+- New `GdsTaskRow`: accent edge, checkbox, title, second line, actions and details, laid out by the row's own width.
+
 ### Anchored bottom layout
 
 - `DiscoveryShell contentLayout="anchored"` gives the content exactly the height between the header and the bottom bar or footer, without measuring, so the page does not scroll. Its `keyboardBehavior` defaults to `fit`, and the content then ends on the phone keyboard. (#1279)
@@ -13,6 +29,7 @@ All notable policy changes to the General Design System are recorded here.
 - The anchored content keeps room for a focus ring at its edges, so the ring of the message box is drawn whole. (#1279)
 - The reference site opens an anchored chat as its own full screen at `/live-proofs/full-screen-chat`, to try on a phone. (#1279)
 - The browser checks count a visible anchored layout as page content, beside cards, panels and marked surfaces. A page still needs readable text. (#1279)
+- The link colour check measures after colour transitions have ended. (#1289)
 
 ### The header and the focused field stay visible above a phone keyboard
 

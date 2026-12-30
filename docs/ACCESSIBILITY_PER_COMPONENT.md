@@ -165,11 +165,14 @@ Context switcher (`GdsContextSwitcher`):
 
 - The entries are buttons in a labelled navigation landmark; the current one has `aria-current`. The list is one tab stop and `ArrowUp`, `ArrowDown`, `Home` and `End` move between entries.
 - The unread mark carries the text "Unread"; the phone button is described as unread when another context is.
+- A `count` is read with its `countLabel`, for example "4 new messages". The `prefix` is part of the phone button's name.
+- The `footer` is outside the navigation landmark and has its own tab stops.
 
 Confirmation and prompt dialogs:
 
 - The text field is labelled; a typed-target label contains the target name, isolated with `<bdi>`, and its description says the button is enabled when the text matches.
 - Focus starts in the field, Enter submits only while the button is enabled and not during input-method composition, and focus returns to the invoking control.
+- In a `multiline` prompt Enter starts a new line; Ctrl or Command with Enter submits. The Save button does the same without a shortcut.
 - A validation message is tied to the field with `aria-invalid` and `aria-describedby`.
 
 Browse canvas (`GdsBrowseCanvas`):

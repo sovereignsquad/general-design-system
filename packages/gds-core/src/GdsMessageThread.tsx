@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden, type StackProps } from '@mantine/core';
 import { GDS_ACCENT_NAMES, useGdsReducedMotion, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
@@ -70,7 +70,7 @@ export interface GdsMessageThreadProps {
   ariaLabel: string;
   /**
    * Makes the thread its own scroll area of this block size. It then follows the newest message
-   * only while the reader is at the end, keeps the reader's place through re-renders and older
+   * only while the reader is at the end or when the reader sends it, keeps the reader's place through re-renders and older
    * messages, and offers a button back to the latest one, in its own row below the messages.
    */
   height?: number | string;
@@ -102,6 +102,23 @@ export interface GdsMessageThreadProps {
   showSelfAvatar?: boolean;
   /** `compact` draws system messages as one small line of muted text. Defaults to `bubble`. */
   systemVariant?: 'bubble' | 'compact';
+  /** Writes a message's time. Defaults to the short time of the GDS locale. */
+  formatTime?: (date: Date) => string;
+  /**
+   * Writes the date of a day separator, such as "Today". A new separator starts where the text
+   * changes. Defaults to the date of the GDS locale, with one separator for each day.
+   */
+  formatDay?: (date: Date) => string;
+}
+
+/** What a `ref` on {@link GdsMessageThread} gives. */
+export interface GdsMessageThreadHandle {
+  /**
+   * Shows a message in the middle of the visible part, or from its start when it is taller, and
+   * moves the focus to it unless a text field has the focus. The thread then stops following the
+   * newest message. Returns `false` when the message is not among `messages`: load it first.
+   */
+  scrollToMessage: (id: string) => boolean;
 }
 
 const BUBBLE_WIDTHS = {
@@ -218,32 +235,55 @@ function MessageRow({ swipe, zoomed, still, ...props }: StackProps & ComponentPr
  * Markdown in a tinted bubble take the bubble's text colour. Every message carries the sender
  * and time for assistive technology. For
  * user and assistant chat use `ChatThread`, which this does not change.
+ *
+ * @example
+ * ```tsx
+ * const thread = useRef<GdsMessageThreadHandle>(null);
+ * <GdsMessageThread ref={thread} messages={messages} selfId={me} ariaLabel="Release planning" height="100%" />
+ * <Button onClick={() => thread.current?.scrollToMessage(replyToId)}>Show the original message</Button>
+ * ```
  */
-export function GdsMessageThread({
+export const GdsMessageThread = forwardRef<GdsMessageThreadHandle, GdsMessageThreadProps>(function GdsMessageThread({
   messages, selfId, ariaLabel, height, restoreKey, reactionOptions = [], onReactionToggle,
   hasOlder = false, loadingOlder = false, onLoadOlder,
   bubbleWidth = 'default', actionsPlacement = 'beside', showSelfAvatar = false, systemVariant = 'bubble',
-  swipeActions = false,
-}: GdsMessageThreadProps) {
+  swipeActions = false, formatTime, formatDay,
+}, ref) {
   const { t, locale } = useGdsTranslation();
   const { prefersReducedMotion } = useGdsReducedMotion();
   const zoomed = useGdsPinchZoomed(swipeActions);
   const youLabel = t('gds.messageThread.you', 'You');
   const scrolls = height !== undefined;
-  const { viewportRef, contentRef, atEnd, remember, toEnd, unpin } = useReadingPosition(scrolls, restoreKey);
+  const { viewportRef, contentRef, atEnd, remember, follow, toEnd, unpin, show } = useReadingPosition(scrolls, restoreKey);
+  const lastId = useRef<string>(undefined);
+  useLayoutEffect(() => {
+    const seen = messages.findIndex((message) => message.id === lastId.current);
+    lastId.current = messages.at(-1)?.id;
+    // The reader's own new message ends the reading of older ones.
+    if (scrolls && seen >= 0 && messages.slice(seen + 1).some((message) => !message.system && message.senderId === selfId)) follow();
+  });
+  const logRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => ({
+    scrollToMessage: (id) => {
+      const message = [...(logRef.current?.querySelectorAll<HTMLElement>('[data-gds-message-id]') ?? [])].find((row) => row.dataset.gdsMessageId === id);
+      if (!message) return false;
+      show(message);
+      return true;
+    },
+  }));
 
   const rows: ReactNode[] = [];
   let previousDay = '';
   let previousSender = '';
   for (const message of messages) {
     const date = new Date(message.createdAt);
-    const day = dayKey(date);
+    const day = formatDay ? formatDay(date) : dayKey(date);
     if (day !== previousDay) {
       rows.push(
         <Divider
-          key={`day-${day}`}
+          key={formatDay ? `day-${dayKey(date)}-${day}` : `day-${day}`}
           role="separator"
-          label={formatGdsDate(date, { locale, dateStyle: 'medium' })}
+          label={formatDay ? day : formatGdsDate(date, { locale, dateStyle: 'medium' })}
           labelPosition="center"
           data-gds-message-day=""
         />,
@@ -254,7 +294,7 @@ export function GdsMessageThread({
     const isSelf = !message.system && message.senderId === selfId;
     const showHeader = !message.system && message.senderId !== previousSender;
     previousSender = message.system ? '' : message.senderId;
-    const time = formatGdsDate(date, { locale, timeStyle: 'short' });
+    const time = formatTime ? formatTime(date) : formatGdsDate(date, { locale, timeStyle: 'short' });
     const sender = message.system ? t('gds.messageThread.system', 'System message') : isSelf ? youLabel : message.senderName;
     const colours = senderColours(message.senderId, message.senderAccent);
     const notice = Boolean(message.system) && systemVariant === 'compact';
@@ -362,7 +402,7 @@ export function GdsMessageThread({
     </Button>
   ) : null;
   const log = (
-    <Stack gap="stack-gap-tight" role="log" aria-label={ariaLabel} aria-live="polite" aria-busy={loadingOlder || undefined} data-gds-message-thread="">
+    <Stack ref={logRef} gap="stack-gap-tight" role="log" aria-label={ariaLabel} aria-live="polite" aria-busy={loadingOlder || undefined} data-gds-message-thread="">
       {rows}
     </Stack>
   );
@@ -386,4 +426,4 @@ export function GdsMessageThread({
       {atEnd ? null : <GdsJumpToLatest onJump={toEnd} />}
     </Box>
   );
-}
+});

@@ -2,7 +2,6 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import { gdsHeightBreakpointByAlias } from './breakpoints';
-import { COARSE_POINTER_QUERY } from './coarse-pointer';
 import { isGdsPinchZoomed } from './pinch-zoom';
 
 /** What {@link useGdsKeyboard} reports. Sizes are CSS pixels of the layout viewport. */
@@ -62,7 +61,7 @@ function focusedField(): HTMLElement | null {
   return element.isContentEditable || element.getAttribute('contenteditable') === 'true' || element.getAttribute('contenteditable') === '' ? element : null;
 }
 
-const touch = () => window.matchMedia?.(COARSE_POINTER_QUERY).matches === true;
+const touch = () => window.matchMedia?.('(pointer: coarse)').matches === true;
 
 /**
  * The visible part of the layout viewport. On a touch screen, a short report that outlives the

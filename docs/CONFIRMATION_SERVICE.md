@@ -99,7 +99,7 @@ Risk copy must include:
 
 ## Text input
 
-`prompt` asks for one line of text, such as a new name, in place of `window.prompt`.
+`prompt` asks for text, such as a new name or a reason, in place of `window.prompt`.
 
 ```tsx
 const name = await confirm.prompt({
@@ -115,6 +115,8 @@ if (name !== null) await rename(project.id, name);
 - It resolves to the value, or to `null` on cancel, Escape, overlay close, or when another request replaces it.
 - `required` (default `true`) keeps the button disabled while the field is empty; `trim` (default `true`) removes surrounding spaces.
 - `validate` returns `true` or the message shown under the field; it may be asynchronous.
+- `multiline` shows a field for several lines. Enter starts a new line, and Ctrl or Command with Enter submits.
+- `onChange` receives the text as it is typed. Keep it and pass it as the next `defaultValue`, and a draft survives a cancel.
 - Events carry the request `id`, never the value. Multi-field input belongs in a form inside an overlay.
 
 Do not use vague labels such as "Are you sure?" without target and consequence.

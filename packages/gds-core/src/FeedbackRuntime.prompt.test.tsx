@@ -88,6 +88,34 @@ describe('useGdsConfirm().prompt (#826)', () => {
     expect(fireEvent.keyDown(await field(), { key: 'Enter', isComposing: true })).toBe(false);
   });
 
+  it('takes several lines, keeps the draft and submits with Ctrl and Enter', async () => {
+    const { user } = setup();
+    const drafts: string[] = [];
+    const ask = () => api.prompt({ title: 'Reason', label: 'Project name', multiline: true, defaultValue: drafts.at(-1), onChange: (value) => drafts.push(value) });
+    const cancelled = open(ask);
+    await waitFor(async () => expect(await field()).toHaveFocus());
+    await user.keyboard('Late{Enter}delivery');
+    expect((await field()).tagName).toBe('TEXTAREA');
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(cancelled).toEqual([null]));
+    expect(drafts.at(-1)).toBe('Late\ndelivery');
+
+    const settled = open(ask);
+    const input = await field() as HTMLTextAreaElement;
+    await waitFor(() => expect(input).toHaveFocus());
+    expect(input.selectionStart).toBe(input.value.length);
+    await user.keyboard('!{Control>}{Enter}{/Control}');
+    await waitFor(() => expect(settled).toEqual(['Late\ndelivery!']));
+  });
+
+  it('does not submit an empty required multiline value with Ctrl and Enter', async () => {
+    const { user } = setup();
+    const settled = open(() => api.prompt({ title: 'Reason', label: 'Project name', multiline: true }));
+    await user.type(await field(), ' {Control>}{Enter}{/Control}');
+    expect(settled).toEqual([]);
+    expect(save()).toBeDisabled();
+  });
+
   it('settles an open confirmation when a prompt replaces it, and the reverse', async () => {
     setup();
     const confirmed = open(() => api.confirm({ title: 'Publish', message: 'Now?' }));

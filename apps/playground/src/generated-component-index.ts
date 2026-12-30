@@ -2037,6 +2037,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsTaskRow",
+    "status": "registered",
+    "home": {
+      "id": "task-row",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsTelemetryProvider",
     "status": "registered",
     "home": {

@@ -66,6 +66,8 @@ A sheet or notice takes a height token from the product:
 
 `--gds-chat-mention-list-max-height`, set on or above a `GdsChatComposer`, caps its mention list. The list still shows whole rows, never more than fit the visible viewport. `mentionListMaxRows` caps the row count.
 
+`--gds-pull-to-refresh-offset` is written by `GdsPullToRefresh` and read inside its content: the height of the header row and a failure message above the content. Do not set it.
+
 ## Sizes that grow with large text
 
 Control heights are pixel values and do not follow the accessibility text size. A minimum tap size
@@ -223,7 +225,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-field-min-width` | Offered for the `miw` of a field in a row of fields: 9rem, at most the container |
 | `--gds-layout-board-column-width-compact` | Column width of `KanbanBoard` with `columnWidth="compact"` (14rem) |
 | `--gds-heading-max-size` | Size an enlarged heading stops growing at: 10% of the viewport width, at least the largest heading at 100% text |
-| `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe (3px) |
+| `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe and the `GdsTaskRow` edge (3px) |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |
 | `--gds-layout-content-width` | Used for the content column width of `PublicShell` and `ArticleShell`; `initial` (structure `contentWidth: auto`) keeps each shell's own width |
 | `--gds-stroke-width` | Used for border width of bordered `Card` and `Paper`, default inputs, disclosure items and the card header rule |

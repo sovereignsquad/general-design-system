@@ -44,6 +44,8 @@ export * from './GdsSortableList.client';
 export * from './GdsChoiceControls';
 export * from './GdsUnsavedChanges.client';
 export * from './GdsSwipeActions.client';
+export * from './GdsTaskRow';
+export type { GdsAccentColorName } from './GdsAccentColor.shared';
 export * from './useGdsBreakpoint.client';
 export * from './useGdsViewportHeight.client';
 export * from './useGdsPointer.client';

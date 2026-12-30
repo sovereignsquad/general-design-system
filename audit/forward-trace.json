@@ -4,10 +4,10 @@
   "cellsEvaluated": 2790,
   "obligationsSatisfied": {
     "listed": 555,
-    "demoed": 425,
+    "demoed": 426,
     "explained": 279,
     "variationsShown": 548,
-    "useCase": 174
+    "useCase": 175
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 169,
-  "tokensWithGaps": 389,
+  "tokensSatisfyingAll": 170,
+  "tokensWithGaps": 388,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -4083,22 +4083,6 @@
       ]
     },
     {
-      "token": "--gds-control-height-md-scaled",
-      "role": "control-height-md-scaled",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-control-height-lg-scaled",
       "role": "control-height-lg-scaled",
       "declaredIn": [
@@ -5504,6 +5488,21 @@
       ]
     },
     {
+      "token": "--gds-control-height-md-scaled",
+      "role": "control-height-md-scaled",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-layout-sidebar-width",
       "role": "layout-sidebar-width",
       "declaredIn": [
@@ -5903,21 +5902,6 @@
       ]
     },
     {
-      "token": "--gds-brand-primary-fg",
-      "role": "brand-primary-fg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-brand-accent",
       "role": "brand-accent",
       "declaredIn": [
@@ -5937,7 +5921,8 @@
       "token": "--gds-brand-accent-fg",
       "role": "brand-accent-fg",
       "declaredIn": [
-        "styles.css"
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -5968,7 +5953,8 @@
       "token": "--gds-brand-accent-action-fg",
       "role": "brand-accent-action-fg",
       "declaredIn": [
-        "styles.css"
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,
@@ -8270,6 +8256,20 @@
       "role": "badge-soft-primary-fg",
       "declaredIn": [
         "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-brand-primary-fg",
+      "role": "brand-primary-fg",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
       ],
       "listed": true,
       "demoed": true,

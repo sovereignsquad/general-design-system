@@ -93,5 +93,24 @@ export function useReadingPosition(enabled: boolean, restoreKey?: string) {
     if (viewport) position.current = { atEnd: false, anchor: readAnchor(viewport) };
   };
 
-  return { viewportRef, contentRef, atEnd, remember, follow, toEnd, unpin };
+  /** Brings `element` into view, in the scroll area or in the page, and focuses it. */
+  const show = (element: HTMLElement) => {
+    const viewport = enabled ? viewportRef.current : null;
+    if (viewport) {
+      const area = viewport.getBoundingClientRect();
+      const box = element.getBoundingClientRect();
+      position.current = { atEnd: false };
+      viewport.scrollTop += box.top - area.top - Math.max(0, (area.height - box.height) / 2);
+      remember();
+      element.scrollIntoView?.({ block: 'nearest' });
+    } else {
+      element.scrollIntoView?.({ block: element.offsetHeight > window.innerHeight ? 'start' : 'center' });
+    }
+    if (typing()) return;
+    element.tabIndex = -1;
+    element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true });
+    element.focus({ preventScroll: true });
+  };
+
+  return { viewportRef, contentRef, atEnd, remember, follow, toEnd, unpin, show };
 }

@@ -252,6 +252,17 @@ describe('the refresh', () => {
     expect(onRefresh).toHaveBeenCalledTimes(2);
   });
 
+  it('tells the content how much room the header and a failure message take', async () => {
+    const heights = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.hasAttribute('data-gds-pull-header') ? 44 : this.textContent === 'Could not refresh' ? 20 : 0;
+    });
+    const { body, item } = setup({ onRefresh: () => Promise.reject(new Error('offline')) });
+    expect(body.style.getPropertyValue('--gds-pull-to-refresh-offset')).toBe('44px');
+    await swipe(item());
+    expect(body.style.getPropertyValue('--gds-pull-to-refresh-offset')).toBe('64px');
+    heights.mockRestore();
+  });
+
   it('shows a refresh the caller controls and blocks a second one', async () => {
     const onRefresh = vi.fn();
     const view = (refreshing: boolean) => (

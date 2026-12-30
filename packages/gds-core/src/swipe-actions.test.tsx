@@ -123,4 +123,40 @@ describe('GdsSwipeActions', () => {
     swipe(80);
     expect(action()).toBeTruthy();
   });
+
+  it('shows one row of a group at a time and reports it', () => {
+    const events: string[] = [];
+    const row = (name: string, group?: string) => (
+      <GdsSwipeActions key={name} label={name} group={group} onOpenChange={(isOpen) => events.push(`${name} ${isOpen}`)} actions={[{ id: 'archive', label: `Archive ${name}`, onSelect: () => {} }]}>
+        <span>{name}</span>
+      </GdsSwipeActions>
+    );
+    renderWithGds(<>{row('one', 'inbox')}{row('two', 'inbox')}{row('other', 'sent')}{row('alone')}</>);
+    const swipe = (name: string) => {
+      const surface = screen.getByText(name).closest('[data-gds-swipe-row]')!;
+      const base = { pointerId: 1, pointerType: 'touch', isPrimary: true, clientY: 100 };
+      fireEvent.pointerDown(surface, { ...base, clientX: 200 });
+      fireEvent.pointerMove(surface, { ...base, clientX: 120 });
+      fireEvent.pointerUp(surface, { ...base, clientX: 120 });
+    };
+    const shown = () => screen.queryAllByRole('button', { name: /^Archive/ }).map((button) => button.textContent);
+    swipe('one');
+    swipe('one');
+    swipe('other');
+    swipe('alone');
+    expect(shown()).toEqual(['Archive one', 'Archive other', 'Archive alone']);
+    swipe('two');
+    expect(shown()).toEqual(['Archive two', 'Archive other', 'Archive alone']);
+    expect(events).toEqual(['one true', 'other true', 'alone true', 'one false', 'two true']);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Actions for one' }));
+    expect(shown()).toEqual(['Archive other', 'Archive alone']);
+  });
+
+  it('has buttons that grow with the text size', () => {
+    const { toggle, swipe } = setup();
+    expect(toggle.style.minBlockSize).toBe('var(--gds-control-height-md-scaled)');
+    swipe(-80);
+    expect(action()!.style.minHeight).toBe('var(--gds-control-height-md-scaled)');
+  });
 });

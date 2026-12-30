@@ -278,7 +278,8 @@ function opaqueOn(surface: string, canvas: string): string {
   return opaque ? toRgbString(opaque) : canvas;
 }
 
-function separated(color: string, surfaces: readonly string[], dark: boolean, minRatio: number): string {
+/** Moves `color` toward white (dark) or black (light) until it stands `minRatio` off every surface. */
+export function separated(color: string, surfaces: readonly string[], dark: boolean, minRatio: number): string {
   // Each pass moves the colour one way, so a later surface never undoes an earlier one.
   let result = color;
   for (let pass = 0; pass < 2; pass += 1) {

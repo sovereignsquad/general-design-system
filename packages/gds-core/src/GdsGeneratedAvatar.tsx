@@ -8,6 +8,7 @@ import {
 } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
+import { gdsAccentColor, type GdsAccentColorName } from './GdsAccentColor.shared';
 import { gdsAvatarInitials } from './GdsGeneratedAvatar.shared';
 
 /**
@@ -40,22 +41,26 @@ const SET_SIZES: Record<GdsAvatarSize, string> = {
 export const GDS_AVATAR_FILL_PERCENT = 45;
 
 /** A ring colour: a brand or state role, or a category accent. */
-export type GdsAvatarRingTone = 'brand' | 'brand-accent' | 'success' | 'warning' | 'danger' | 'info' | GdsBadgeAccentName;
-
-const ROLE_RINGS: Partial<Record<GdsAvatarRingTone, string>> = {
-  brand: 'var(--gds-brand-primary)',
-  'brand-accent': 'var(--gds-brand-accent)',
-  success: 'var(--gds-state-success)',
-  warning: 'var(--gds-state-warning)',
-  danger: 'var(--gds-state-danger)',
-  info: 'var(--gds-state-info)',
-};
+export type GdsAvatarRingTone = GdsAccentColorName;
 
 function ringStyle(tone: GdsAvatarRingTone): CSSProperties {
   // An outline, not a shadow: it follows the avatar's shape and survives forced colours.
   return {
-    outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${ROLE_RINGS[tone] ?? `var(--gds-accent-${tone}-base)`}`,
+    outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${gdsAccentColor(tone)}`,
     outlineOffset: 'var(--gds-avatar-ring-width, 0.125rem)',
+  };
+}
+
+/** One colour and the text on it. Custom colours have no text token, so they are darkened under white. */
+function flatPaint(
+  palette: GdsGeneratedPaletteColors,
+  { paletteSource, category, shade = 'base', colors }: Pick<GdsGeneratedAvatarProps, 'paletteSource' | 'category' | 'shade' | 'colors'>,
+  underText: (color: string) => string,
+) {
+  if (colors) return { fill: underText(palette.primary), text: 'var(--mantine-color-white)' };
+  return {
+    fill: palette.primary,
+    text: paletteSource === 'category' ? `var(--gds-accent-${category}-${shade}-on)` : 'var(--gds-brand-primary-fg)',
   };
 }
 
@@ -88,6 +93,11 @@ export interface GdsGeneratedAvatarProps {
   /** Full palette override — the escape hatch the other generated surfaces already share. */
   colors?: GdsGeneratedPaletteColors;
   /**
+   * `gradient` (default) runs between the two palette colours. `flat` paints one colour with the
+   * text colour that belongs to it, and suits a brand whose gradient ends in a pale tone.
+   */
+  fill?: 'gradient' | 'flat';
+  /**
    * Draws a ring around the avatar. Colour is not announced: state what the ring means in text
    * or in `name`.
    */
@@ -115,7 +125,7 @@ export interface GdsGeneratedAvatarProps {
  * ```
  */
 export function GdsGeneratedAvatar({
-  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, ringTone, frame, className, style,
+  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, fill = 'gradient', ringTone, frame, className, style,
 }: GdsGeneratedAvatarProps) {
   const gradientId = useId();
   // Keyed by URL, so a new `src` is tried again.
@@ -135,16 +145,19 @@ export function GdsGeneratedAvatar({
   const [x2, y2] = [Math.round(50 + Math.cos(rad) * 50), Math.round(50 + Math.sin(rad) * 50)];
   const [x1, y1] = [100 - x2, 100 - y2];
 
+  const flat = fill === 'flat' ? flatPaint(palette, { paletteSource, category, shade, colors }, underText) : undefined;
   const content = (
     <>
       <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
-        <defs>
-          <linearGradient id={gradientId} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
-            <stop offset="0%" stopColor={underText(palette.primary)} />
-            <stop offset="100%" stopColor={underText(palette.accent)} />
-          </linearGradient>
-        </defs>
-        <rect width="48" height="48" fill={`url(#${gradientId})`} />
+        {flat ? null : (
+          <defs>
+            <linearGradient id={gradientId} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
+              <stop offset="0%" stopColor={underText(palette.primary)} />
+              <stop offset="100%" stopColor={underText(palette.accent)} />
+            </linearGradient>
+          </defs>
+        )}
+        <rect width="48" height="48" fill={flat ? flat.fill : `url(#${gradientId})`} />
         {initials ? (
           <text
             x="24"
@@ -154,7 +167,7 @@ export function GdsGeneratedAvatar({
             fontFamily="var(--mantine-font-family, sans-serif)"
             fontWeight={600}
             fontSize={initials.length > 1 ? 17 : 20}
-            fill="var(--mantine-color-white)"
+            fill={flat ? flat.text : 'var(--mantine-color-white)'}
           >
             {initials}
           </text>

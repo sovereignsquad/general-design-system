@@ -324,7 +324,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Dashboard & Panel Surfaces',
     summary: 'Metric and progress cards expose value hierarchy, trend semantics, and mobile-safe prioritization. GdsMeter renders a static score with real role="meter" semantics, distinct from a progress bar.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'MetricCard / GdsStatFigure / ProgressCard / GdsMeter',
+    sourceComponent: 'MetricCard / GdsStatFigure / ProgressCard / GdsMeter / GdsBrandScope',
   },
   {
     id: 'data-toolbars',
@@ -1163,6 +1163,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     summary: 'A form asks before its unsaved changes are lost to a link, a router navigation, a reload or a closed tab.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsUnsavedChangesDialog',
+  },
+  {
+    id: 'task-row',
+    title: 'Task Row',
+    docSection: 'Core Component Contracts',
+    family: 'components',
+    section: 'Controls & Inputs',
+    summary: 'A row for a task, a ticket or an order: an accent edge, a checkbox, a title with a second line, actions and details. It changes its layout by its own width, so it fits a phone, a side column and a sortable row.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsTaskRow',
   },
   {
     id: 'swipe-actions',

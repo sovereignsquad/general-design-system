@@ -1,6 +1,6 @@
 import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useHref, useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
@@ -53,6 +53,7 @@ import {
   GdsThreadList,
   GdsMention,
   GdsMessageThread,
+  type GdsMessageThreadHandle,
   GdsAnalyticsTemplate,
   GdsAssetManagerTemplate,
   GdsWorkspaceInboxTemplate,
@@ -141,6 +142,7 @@ import {
   createGdsNotificationId,
   BannerNotice,
   BoundedPreviewSurface,
+  Box,
   InlineAlert,
   PlaybackSurface,
   PeriodSelector,
@@ -210,6 +212,7 @@ import {
   useGdsUnsavedChangesGuard,
   createGdsLinkNavigationAdapter,
   GdsSwipeActions,
+  GdsTaskRow,
   GdsSortableList,
   useGdsConfirm,
   GdsConfirmProvider,
@@ -259,7 +262,7 @@ import {
 } from '@sovereignsquad/gds-core';
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
-import { VibeThemePicker, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
+import { VibeThemePicker, GdsBrandScope, getGdsThemeColors, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
 import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
@@ -950,38 +953,44 @@ function MessageThreadDemo() {
   const [older, setOlder] = useState(false);
   const [liked, setLiked] = useState(false);
   const [pinned, setPinned] = useState('');
+  const thread = useRef<GdsMessageThreadHandle>(null);
   return (
-    <GdsMessageThread
-      ariaLabel="Release planning"
-      selfId="you"
-      height={420}
-      actionsPlacement="beside"
-      swipeActions
-      hasOlder={!older}
-      onLoadOlder={() => setOlder(true)}
-      reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
-      onReactionToggle={() => setLiked(!liked)}
-      messages={[
-        ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
-        ...THREAD_HISTORY.map((message) => ({
-          ...message,
-          actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
-          reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
-        })),
-        { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
-          <GdsStack gap="xs">
-            <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
-            {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
-          </GdsStack>
-        ), createdAt: '2026-11-14T08:10:00' },
-        ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
-      ]}
-    />
+    <GdsStack gap="sm">
+      <Button variant="default" onClick={() => thread.current?.scrollToMessage('m2')}>Show the first question</Button>
+      <GdsMessageThread
+        ref={thread}
+        ariaLabel="Release planning"
+        selfId="you"
+        height={420}
+        actionsPlacement="beside"
+        swipeActions
+        hasOlder={!older}
+        onLoadOlder={() => setOlder(true)}
+        reactionOptions={[{ id: 'up', name: 'Thumbs up', symbol: '👍' }]}
+        onReactionToggle={() => setLiked(!liked)}
+        messages={[
+          ...(older ? [{ id: 'm0', senderId: 'lee', senderName: 'Engineering lead', content: 'Planning starts today.', createdAt: '2026-11-12T16:00:00' }] : []),
+          ...THREAD_HISTORY.map((message) => ({
+            ...message,
+            actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(message.id) }],
+            reactions: message.id === 'm4' && liked ? [{ id: 'up', name: 'Thumbs up', symbol: '👍', count: 1, reacted: true }] : undefined,
+          })),
+          { id: 'm5', senderId: 'system', senderName: 'System', system: true, collapsible: true, content: (
+            <GdsStack gap="xs">
+              <BodyText>Nightly checks passed on every route. No route failed, no route was skipped, and no warning was reported.</BodyText>
+              {REPORT_ROUTES.map((route) => <BodyText key={route}>{route}</BodyText>)}
+            </GdsStack>
+          ), createdAt: '2026-11-14T08:10:00' },
+          ...(pinned ? [{ id: 'm6', senderId: 'system', senderName: 'System', system: true, content: 'Message pinned.', createdAt: '2026-11-14T08:11:00' }] : []),
+        ]}
+      />
+    </GdsStack>
   );
 }
 
 function CompactMessageThreadDemo() {
   const [pinned, setPinned] = useState(false);
+  const { locale } = useGdsTranslation();
   return (
     <GdsMessageThread
       ariaLabel="Conversation with the design lead"
@@ -990,6 +999,8 @@ function CompactMessageThreadDemo() {
       actionsPlacement="below"
       showSelfAvatar
       systemVariant="compact"
+      formatTime={(date) => new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)}
+      formatDay={(date) => new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}
       messages={[
         { ...THREAD_HISTORY[2], actions: [{ id: 'pin', label: 'Pin', onSelect: () => setPinned(true) }] },
         { ...THREAD_HISTORY[3], tone: 'success', senderAccent: 'forest' },
@@ -1142,9 +1153,12 @@ function OverlayAliasDemo() {
 function ConfirmServiceDemo() {
   const { prompt, confirmDestructive } = useGdsConfirm();
   const [name, setName] = useState('Launch plan');
+  const [note, setNote] = useState('');
+  const draft = useRef('');
   return (
     <GdsStack gap="sm">
       <BodyText>Project name: {name}</BodyText>
+      {note ? <BodyText>{note}</BodyText> : null}
       <GdsInline gap="sm">
         <SemanticButton
           action="edit"
@@ -1153,6 +1167,23 @@ function ConfirmServiceDemo() {
           onClick={async () => {
             const next = await prompt({ title: 'Rename project', label: 'Project name', defaultValue: name, maxLength: 40 });
             if (next !== null) setName(next);
+          }}
+        />
+        <SemanticButton
+          action="edit"
+          label="Write a note"
+          variant="default"
+          onClick={async () => {
+            const next = await prompt({
+              title: 'Note for the team',
+              label: 'Note',
+              description: 'The text stays here if you close this window before saving.',
+              multiline: true,
+              defaultValue: draft.current,
+              onChange: (value) => { draft.current = value; },
+              maxLength: 400,
+            });
+            if (next !== null) setNote(next);
           }}
         />
         <SemanticButton
@@ -1168,8 +1199,43 @@ function ConfirmServiceDemo() {
 
 const DEMO_CONTEXTS = [
   { id: 'design', label: 'Design', secondary: 'Shared library' },
-  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true },
+  { id: 'support', label: 'Support', secondary: 'Customer requests', unread: true, count: 4, countLabel: 'new messages' },
 ];
+
+const DEMO_BRAND_COLOURS = [
+  { name: 'White brand colour', color: getGdsThemeColors('high-contrast').light.surface },
+  { name: 'Black brand colour', color: getGdsThemeColors('high-contrast').dark.page },
+  { name: 'Gold brand colour', color: getGdsThemeColors('gilded').dark.brand },
+  { name: 'Blue brand colour', color: getGdsThemeColors('cobalt').light.brand },
+];
+
+function MeterColourDemo() {
+  return (
+    <GdsStack gap="md">
+      <GdsStack gap="xs">
+        <MetadataText>Storage used, 45 percent: plenty of space</MetadataText>
+        <GdsMeter value={45} label="Storage used" valueText="45 percent, plenty of space" tone="success" />
+        <MetadataText>Seats taken, 92 percent: almost full</MetadataText>
+        <GdsMeter value={92} label="Seats taken" valueText="92 percent, almost full" tone="warning" />
+      </GdsStack>
+      <BodyText>One brand colour per block, for example the colour of a customer. Each is made darker or lighter only as far as it needs to show on a light or a dark page.</BodyText>
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+        {DEMO_BRAND_COLOURS.map(({ name, color }) => (
+          <GdsBrandScope key={color} color={color}>
+            <GdsStack gap="xs">
+              <GdsInline gap="sm" align="center">
+                <GdsGeneratedAvatar name="Ada Lovelace" fill="flat" size="md" />
+                <BodyText>{name}</BodyText>
+              </GdsInline>
+              <GdsMeter value={60} label="Questions answered" tone="brand" />
+              <Button>Continue</Button>
+            </GdsStack>
+          </GdsBrandScope>
+        ))}
+      </GdsGrid>
+    </GdsStack>
+  );
+}
 
 function DiscoveryShellDemo() {
   const [context, setContext] = useState('design');
@@ -1178,13 +1244,13 @@ function DiscoveryShellDemo() {
       <DiscoveryShell
         header={(
           <GdsInline gap="sm">
-            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
-            <BodyText>Catalog workspace</BodyText>
+            <GdsContextSwitcher presentation="button" items={DEMO_CONTEXTS} value={context} onChange={setContext} prefix="Harbour School /" footer={(close) => <Button variant="default" fullWidth onClick={close}>Add a workspace</Button>} />
+            <Box visibleFrom="sm"><BodyText>Catalog workspace</BodyText></Box>
           </GdsInline>
         )}
         sidebar={(
           <GdsStack gap="sm">
-          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} />
+          <GdsContextSwitcher presentation="rail" items={DEMO_CONTEXTS} value={context} onChange={setContext} footer={<Button variant="default" fullWidth>Add a workspace</Button>} />
           <SidebarNav ariaLabel="Reference navigation">
             <SidebarNavSection label="Primary">
               <SidebarNavItem action="dashboard" href="/general-design-system/live-proofs/surfaces" active />
@@ -1677,9 +1743,11 @@ function GeneratedIdentityDemo() {
       <GdsInline gap="md" align="center">
         <GdsGeneratedAvatar name="Grace Hopper" size="xl" ringTone="brand" />
         <GdsGeneratedAvatar name="Ada Lovelace" size="xl" ringTone="success" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="flat" />
+        <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="gradient" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
       </GdsInline>
-      <BodyText>The third row shows two ring colours and artwork around an avatar.</BodyText>
+      <BodyText>The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
@@ -2933,6 +3001,22 @@ function SortableListDemo() {
     { id: 'wrap', label: 'Questions and wrap-up' },
   ]);
   const [lastMove, setLastMove] = useState('');
+  const [rooms, setRooms] = useState([
+    { id: 'hall', label: 'Main hall' },
+    { id: 'meeting', label: 'Small meeting room' },
+    { id: 'terrace', label: 'Garden terrace' },
+  ]);
+  const [failNext, setFailNext] = useState(false);
+
+  // Stands in for a request that saves the order.
+  const saveRooms = async (order: string[]) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    if (failNext) {
+      setFailNext(false);
+      throw new Error('offline');
+    }
+    setRooms((current) => order.map((id) => current.find((room) => room.id === id)!));
+  };
 
   return (
     <SectionPanel
@@ -2949,7 +3033,57 @@ function SortableListDemo() {
           }}
         />
         <MetadataText>Latest change: {lastMove || '—'}</MetadataText>
+        <BodyText>Drag a row by its handle, or tap the handle for a menu with Move up and Move down. The order changes for good only after it is saved.</BodyText>
+        <GdsSortableList
+          label="Room list"
+          items={rooms}
+          moveControls="menu"
+          rowProps={{ p: 'card-padding-xtight', bg: 'var(--gds-bg-surface)' }}
+          onMove={({ order }) => saveRooms(order)}
+        />
+        <Checkbox label="Let the next save fail" checked={failNext} onChange={(event) => setFailNext(event.currentTarget.checked)} />
       </GdsStack>
+    </SectionPanel>
+  );
+}
+
+function TaskRowDemo() {
+  const [tasks, setTasks] = useState([
+    { id: 'room', title: 'Book the seminar room for the spring course', meta: 'Facilities, due Friday', accent: 'ocean' as const, done: false },
+    { id: 'badges', title: 'Print name badges', meta: 'Front desk, due Monday', accent: 'forest' as const, done: true },
+    { id: 'menu', title: 'Confirm the lunch menu', meta: 'Catering, due today', accent: 'terracotta' as const, done: false },
+  ]);
+  const [open, setOpen] = useState<string | null>('room');
+  const row = (task: (typeof tasks)[number], surface: 'card' | 'plain') => (
+    <GdsTaskRow
+      key={task.id}
+      title={task.title}
+      meta={task.meta}
+      accent={task.accent}
+      surface={surface}
+      done={task.done}
+      onDoneChange={(done) => setTasks((current) => current.map((entry) => (entry.id === task.id ? { ...entry, done } : entry)))}
+      onOpen={() => setOpen((current) => (current === task.id ? null : task.id))}
+      expanded={open === task.id}
+      current={surface === 'card' && open === task.id}
+      actions={<GdsActionMenu label={task.title} actions={[{ id: 'details', label: 'Show or hide details', onSelect: () => setOpen((current) => (current === task.id ? null : task.id)) }]} />}
+    >
+      {open === task.id ? <BodyText>Ask for a room with a projector and space for twenty people.</BodyText> : null}
+    </GdsTaskRow>
+  );
+
+  return (
+    <SectionPanel title="Task Row" description="Check a task, open its details, or use its menu. In a narrow column the text moves under the checkbox and the menu.">
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+        <GdsStack gap="xs">{tasks.map((task) => row(task, 'card'))}</GdsStack>
+        <GdsSortableList
+          label="Task order"
+          items={tasks.map((task) => ({ id: task.id, label: task.title, content: row(task, 'plain') }))}
+          moveControls="menu"
+          rowProps={{ p: 'card-padding-2xtight' }}
+          onMove={({ order }) => setTasks((current) => order.map((id) => current.find((task) => task.id === id)!))}
+        />
+      </GdsGrid>
     </SectionPanel>
   );
 }
@@ -3025,6 +3159,7 @@ function SwipeActionsDemo() {
           <GdsSwipeActions
             key={item}
             label={item}
+            group="swipe-demo"
             actions={[{ id: 'archive', label: 'Archive', onSelect: () => setItems((current) => current.filter((entry) => entry !== item)) }]}
           >
             <BodyText>{item}</BodyText>
@@ -3710,6 +3845,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
             <MetadataText>Fit score — a static measurement, role=&quot;meter&quot; not role=&quot;progressbar&quot;</MetadataText>
             <GdsMeter value={72} label="Fit score" />
           </GdsStack>
+          <MeterColourDemo />
         </GdsStack>
       );
     case 'data-toolbars':
@@ -4663,6 +4799,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <MultiChoiceControlsDemo />;
     case 'unsaved-changes':
       return <UnsavedChangesDemo />;
+    case 'task-row':
+      return <TaskRowDemo />;
     case 'swipe-actions':
       return <SwipeActionsDemo />;
     case 'tab-nav':

@@ -40,6 +40,8 @@ export { getGdsVibeThemes, resolveGdsVibeTheme, getGdsThemeLayoutStructure, getG
 export { applyGdsStyleProfile, getGdsStyleProfileCssVariables, normalizeGdsStyleProfile, GDS_STYLE_PROFILES, GDS_STYLE_PROFILE_IDS, GDS_UTILITY_RADIUS_CAP, GDS_UTILITY_RADIUS_ROLES, type GdsStyleProfile, type GdsStyleProfileDefinition } from './style-profiles';
 export type { GdsVibeTheme, GdsAiAccentLane } from './vibe-themes';
 export { GdsVibeThemeScope } from './VibeThemeScope';
+export { getGdsBrandScopeColors } from './brand-scope';
+export type { GdsBrandScopeSchemeColors } from './brand-scope';
 export type { GdsVibeThemeScopeProps } from './VibeThemeScope';
 export { createGdsThemeAccessibilityReport, validateGdsThemeAccessibility } from './accessibility-report';
 export type { GdsAccessibilityFindingSeverity, GdsContrastCheck, GdsContrastFinding, GdsContrastMode, GdsContrastRole, GdsForcedColorRole, GdsThemeAccessibilityReport } from './accessibility-report';

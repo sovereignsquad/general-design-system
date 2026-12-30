@@ -1,7 +1,6 @@
 'use client';
 
 import { useMediaQuery } from '@mantine/hooks';
-import { COARSE_POINTER_QUERY } from './coarse-pointer';
 
 /** Accuracy of the primary pointer: a finger is `coarse`, a mouse, trackpad or pen is `fine`. */
 export type GdsPointer = 'coarse' | 'fine';
@@ -17,5 +16,5 @@ export type GdsPointer = 'coarse' | 'fine';
  * ```
  */
 export function useGdsPointer(): GdsPointer {
-  return useMediaQuery(COARSE_POINTER_QUERY, false) ? 'coarse' : 'fine';
+  return useMediaQuery('(pointer: coarse)', false) ? 'coarse' : 'fine';
 }

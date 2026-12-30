@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, NavLink, Stack, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { GdsCountBadge } from './GdsCountBadge';
 import { GdsIcons } from './icons';
 import { GdsSheet } from './OverlayManager.client';
 
@@ -16,6 +17,10 @@ export interface GdsContextSwitcherItem {
   mark?: ReactNode;
   /** Marks the entry as having something unread. */
   unread?: boolean;
+  /** Number shown at the end of the entry, such as its new messages. Nothing shows at 0. */
+  count?: number;
+  /** What `count` counts, for assistive technology, e.g. `new messages`. */
+  countLabel?: string;
 }
 
 /** Props for {@link GdsContextSwitcher}. */
@@ -36,6 +41,16 @@ export interface GdsContextSwitcherProps {
   breakpoint?: 'xs' | 'sm' | 'md' | 'lg';
   /** Names the list, the button and the sheet. */
   label?: string;
+  /**
+   * Content under the entries, such as a button that adds a context. A function receives `close`,
+   * which closes the sheet of the `button` presentation.
+   */
+  footer?: ReactNode | ((close: () => void) => ReactNode);
+  /**
+   * Text before the current context on the button, such as the organisation it belongs to. It is
+   * shortened before the context is.
+   */
+  prefix?: string;
 }
 
 function ContextList({ items, value, onSelect, label }: {
@@ -78,7 +93,12 @@ function ContextList({ items, value, onSelect, label }: {
           label={item.label}
           description={item.secondary}
           leftSection={item.mark}
-          rightSection={item.unread ? (
+          rightSection={item.count ? (
+            <>
+              <GdsCountBadge value={item.count} label={item.countLabel ?? ''} tone={item.unread ? 'info' : 'neutral'} live={false} />
+              {item.unread ? <VisuallyHidden>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
+            </>
+          ) : item.unread ? (
             <Box component="span" data-gds-context-unread="">
               <VisuallyHidden>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden>
             </Box>
@@ -93,23 +113,25 @@ function ContextList({ items, value, onSelect, label }: {
 
 /**
  * Switches between contexts: a rail of entries on wide screens, a button opening a sheet on
- * phones. Each entry takes a second line and an unread mark; arrow keys, Home and End move
+ * phones. Each entry takes a second line, a count and an unread mark; arrow keys, Home and End move
  * between entries.
  *
  * @example
  * <GdsContextSwitcher presentation="rail" items={spaces} value={spaceId} onChange={setSpaceId} />
  */
-export function GdsContextSwitcher({ items, value, onChange, presentation, breakpoint = 'sm', label: labelProp }: GdsContextSwitcherProps) {
+export function GdsContextSwitcher({ items, value, onChange, presentation, breakpoint = 'sm', label: labelProp, footer, prefix }: GdsContextSwitcherProps) {
   const { t } = useGdsTranslation();
   const label = labelProp ?? t('gds.contextSwitcher.label', 'Switch context');
   const [opened, setOpened] = useState(false);
   const unreadNoteId = useId();
   const sheetId = useId();
+  const under = typeof footer === 'function' ? footer(() => setOpened(false)) : footer;
 
   if (presentation === 'rail') {
     return (
       <Box visibleFrom={breakpoint} data-gds-context-switcher="rail">
         <ContextList items={items} value={value} onSelect={onChange} label={label} />
+        {under ? <Box mt="stack-gap-xtight" data-gds-context-footer="">{under}</Box> : null}
       </Box>
     );
   }
@@ -129,13 +151,18 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
             {unreadElsewhere ? <Box component="span" data-gds-context-unread="" aria-hidden /> : null}
           </>
         )}
-        aria-label={current ? `${label}: ${current.label}` : label}
+        aria-label={current ? `${label}: ${prefix ? `${prefix} ` : ''}${current.label}` : label}
         aria-haspopup="dialog"
         aria-expanded={opened}
         aria-describedby={unreadElsewhere ? unreadNoteId : undefined}
         onClick={() => setOpened(true)}
       >
-        {current?.label}
+        {prefix && current ? (
+          <span data-gds-context-current="">
+            <span data-gds-context-prefix="">{prefix}</span>
+            <span data-gds-context-name="">{current.label}</span>
+          </span>
+        ) : current?.label}
       </Button>
       {unreadElsewhere ? <VisuallyHidden id={unreadNoteId}>{t('gds.contextSwitcher.unread', 'Unread')}</VisuallyHidden> : null}
       <GdsSheet id={`gds-context-sheet-${sheetId}`} opened={opened} onClose={() => setOpened(false)} title={label}>
@@ -148,6 +175,7 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
             onChange(id);
           }}
         />
+        {under ? <Box mt="stack-gap-tight" data-gds-context-footer="">{under}</Box> : null}
       </GdsSheet>
     </Box>
   );

@@ -531,6 +531,7 @@ export const de = {
   'gds.sortable.pickedUp': "{item} aufgenommen, Position {position} von {total}",
   'gds.sortable.over': "{item} befindet sich an Position {position} von {total}",
   'gds.sortable.cancelled': "Verschieben abgebrochen. {item} ist wieder an Position {position} von {total}",
+  'gds.sortable.notSaved': "Die Verschiebung wurde nicht gespeichert. {item} ist wieder an Position {position} von {total}",
   'gds.wizard.optionalStep': "Optionaler Schritt",
   'gds.wizard.skip': "Überspringen",
   'gds.unsavedChanges.title': "Nicht gespeicherte Änderungen",
