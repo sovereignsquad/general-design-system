@@ -10,6 +10,12 @@ describe('structure option of a preset', () => {
     expect({ ...theme, other: undefined }).toEqual({ ...resolveGdsThemePreset('high-contrast'), other: undefined });
   });
 
+  it('gives the page the replaced width and column count, and nothing else', () => {
+    expect(resolveGdsThemePreset('high-contrast', { structure: { contentWidth: 'narrow', gridColumns: 6 } }).other?.gdsCssVariables)
+      .toEqual({ '--gds-layout-content-width': 'var(--container-size-sm)', '--gds-layout-grid-columns': '6' });
+    expect(resolveGdsThemePreset('high-contrast', { structure: { navigation: 'sidebar' } }).other?.gdsCssVariables).toBeUndefined();
+  });
+
   it('leaves the shared preset theme alone', () => {
     resolveGdsThemePreset('high-contrast', { structure: { navigation: 'sidebar' } });
     expect(resolveGdsThemePreset('high-contrast').other?.gdsLayoutStructure).toBeUndefined();

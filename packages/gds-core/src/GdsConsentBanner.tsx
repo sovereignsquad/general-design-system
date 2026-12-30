@@ -23,12 +23,6 @@ export interface GdsConsentBannerProps {
   details?: ReactNode;
   /** Defaults to "Details". */
   detailsLabel?: string;
-  /**
-   * `bottom` (default) stays at the bottom of the screen while the page scrolls and comes to rest
-   * after the content. Render it last in the page. `inline` stays where it is rendered, such as in
-   * the bottom block of an anchored layout.
-   */
-  placement?: 'bottom' | 'inline';
   className?: string;
 }
 
@@ -37,16 +31,19 @@ export interface GdsConsentBannerProps {
  * `onAccept` or `onReject`, decides when to ask, and removes the banner. Nothing is preselected, the
  * page stays usable, and the banner takes no focus.
  *
+ * It stands where it is rendered and covers nothing: first in the page content, or in the bottom
+ * block of a `GdsAnchoredLayout` to keep it in view at the bottom.
+ *
  * @example
  * {consent === undefined ? (
  *   <GdsConsentBanner description="We count visits to improve the shop." onAccept={() => save(true)} onReject={() => save(false)} />
  * ) : null}
  */
-export function GdsConsentBanner({ description, title, onAccept, onReject, acceptLabel, rejectLabel, details, detailsLabel, placement = 'bottom', className }: GdsConsentBannerProps) {
+export function GdsConsentBanner({ description, title, onAccept, onReject, acceptLabel, rejectLabel, details, detailsLabel, className }: GdsConsentBannerProps) {
   const { t } = useGdsTranslation();
   const titleId = useId();
   return (
-    <section data-gds-consent={placement} aria-labelledby={titleId} className={className}>
+    <section data-gds-consent="" aria-labelledby={titleId} className={className}>
       <div data-gds-consent-text="" tabIndex={0} role="group" aria-labelledby={titleId}>
         <GdsTitle order={2} size="h4" id={titleId}>{title ?? t('gds.consent.title', 'Your privacy')}</GdsTitle>
         <Text component="div" size="sm">{description}</Text>

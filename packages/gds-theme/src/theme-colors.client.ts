@@ -16,7 +16,8 @@ export function useGdsThemeColors(): GdsThemeSchemeColors {
   const ambient = useGdsAmbientTheme();
   const scope = useGdsThemeScope();
   const brandVariables = useMantineTheme().other?.gdsCssVariables as Record<string, string> | undefined;
-  if (!scope && brandVariables) return getGdsThemeColors({ cssVariables: brandVariables })[ambient.colorScheme];
+  // Only `createBrandTheme` carries every colour read here; other themes may carry a few variables.
+  if (!scope && brandVariables?.['--gds-brand-primary']) return getGdsThemeColors({ cssVariables: brandVariables })[ambient.colorScheme];
   const { preset, colorScheme } = scope ?? ambient;
   return getGdsThemeColors(normalizeGdsThemePresetId(preset as GdsThemePresetId))[colorScheme];
 }

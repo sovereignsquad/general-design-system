@@ -1109,7 +1109,7 @@ const theme = resolveGdsThemePreset('high-contrast', { structure: { navigation: 
 A server-rendered app passes it to `getGdsThemePresetDocument('high-contrast', { structure: { navigation: 'sidebar' } })`,
 and a preview to `GdsVibeThemeScope structure`. A brand theme declares it as
 `createBrandTheme({ …, axes: { layout: { structure: { navigation: 'sidebar' } } } })`. For one shell only,
-use its `navigation` prop. The option travels as `theme.other.gdsLayoutStructure`; do not write that
+use its `navigation` prop. The option travels as `theme.other.gdsLayoutStructure`, with `contentWidth` and `gridColumns` also as custom properties; do not write that
 field by hand. It belongs to the theme object, so it stays when the reader picks another preset in a
 theme picker.
 

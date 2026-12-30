@@ -76,6 +76,7 @@ export function GdsPictureChoiceGroup<T extends string = string>(props: GdsPictu
                 value={option.value}
                 checked={selected(option.value)}
                 disabled={off}
+                required={required && !props.multiple}
                 aria-invalid={props.multiple && error ? true : undefined}
                 aria-describedby={option.description ? `${id}${option.value}` : undefined}
                 aria-labelledby={`${id}${option.value}name`}

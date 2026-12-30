@@ -3,7 +3,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { createBrandTheme, GdsProvider, GdsVibeThemeScope, useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
+import { createBrandTheme, createPublicBrandTheme, GdsProvider, GdsVibeThemeScope, resolveGdsThemePreset, useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
 import { renderWithGds } from '../../../test-utils/render';
 import { BoundedPreviewSurface } from './BoundedPreviewSurface';
 import { DiscoveryShell } from './DiscoveryShell';
@@ -124,6 +124,7 @@ describe('GdsPictureChoiceGroup', () => {
     expect(within(group).getByRole('radio', { name: 'Box' })).toHaveAccessibleDescription('80 g');
     expect(within(group).queryByRole('img')).toBeNull();
     expect(within(group).getByRole('radio', { name: 'Tin' })).toBeDisabled();
+    expect(within(group).getByRole('radio', { name: 'Box' })).toBeRequired();
     await userEvent.click(screen.getByText('Jar', { selector: '[id]' }));
     expect(onChange).toHaveBeenCalledWith('jar');
   });
@@ -208,6 +209,16 @@ describe('GdsColorField', () => {
   });
 });
 
+describe('GdsColorField swatches', () => {
+  it.each([
+    ['a preset with a replaced content width', resolveGdsThemePreset('high-contrast', { structure: { contentWidth: 'narrow' } })],
+    ['a public brand theme with a canvas colour', createPublicBrandTheme({ canvas: '#f8f7f4' })],
+  ])('render in %s', (_name, theme) => {
+    const html = renderToString(<GdsProvider theme={theme}><GdsColorField label="Colour" value={null} onChange={() => {}} /></GdsProvider>);
+    expect(html).toContain('Colour');
+  });
+});
+
 describe('GdsConsentBanner', () => {
   it('has two buttons of one look and only reports the answer', async () => {
     const onAccept = vi.fn();
@@ -237,6 +248,11 @@ describe('icons and page structure', () => {
     const Probe = () => <output>{useGdsLayoutStructure().navigation}</output>;
     renderWithGds(<GdsVibeThemeScope presetId="high-contrast" structure={{ navigation: 'drawer' }}><Probe /></GdsVibeThemeScope>);
     expect(screen.getByRole('status')).toHaveTextContent('drawer');
+  });
+
+  it('gives a scope the replaced content width', () => {
+    const { container } = renderWithGds(<GdsVibeThemeScope presetId="high-contrast" structure={{ contentWidth: 'narrow' }}>x</GdsVibeThemeScope>);
+    expect((container.querySelector('[data-gds-vibe-theme-scope]') as HTMLElement).style.getPropertyValue('--gds-layout-content-width')).toBe('var(--container-size-sm)');
   });
 });
 

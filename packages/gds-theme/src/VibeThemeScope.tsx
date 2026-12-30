@@ -1,4 +1,4 @@
-import type { GdsLayoutStructure } from './axes';
+import { gdsStructureVariables, type GdsLayoutStructure } from './axes';
 import type { CSSProperties, ReactNode } from 'react';
 import { getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsThemePresetId } from './theme-presets';
@@ -44,6 +44,7 @@ export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = '
   const id = normalizeGdsThemePresetId(presetId);
   const variables = {
     ...getGdsVibeThemeCssVariables(id, scheme, { styleProfile }),
+    ...gdsStructureVariables(structure ?? {}),
     // Mantine emits its font families once, at the root; point them at this scope's lanes.
     '--mantine-font-family': 'var(--gds-font-family-body)',
     '--mantine-font-family-headings': 'var(--gds-font-family-display)',

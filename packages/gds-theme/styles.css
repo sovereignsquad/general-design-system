@@ -4279,23 +4279,6 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   color: var(--gds-text-primary);
 }
 
-[data-gds-consent='bottom'] {
-  --gds-consent-bar: 0px;
-  position: sticky;
-  bottom: calc(var(--gds-consent-bar) + max(var(--gds-space-xs), var(--gds-safe-area-inset-bottom)));
-  z-index: var(--mantine-z-index-app, 100);
-  box-shadow: var(--mantine-shadow-lg);
-}
-
-html:has([data-gds-bottom-bar]) [data-gds-consent='bottom'] {
-  --gds-consent-bar: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
-}
-@media (max-width: 47.99em) {
-  html:has([data-gds-tab-bar]:not([data-gds-viewport-frame] *)) [data-gds-consent='bottom'] {
-    --gds-consent-bar: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
-  }
-}
-
 [data-gds-consent-text] {
   display: flex;
   flex-direction: column;

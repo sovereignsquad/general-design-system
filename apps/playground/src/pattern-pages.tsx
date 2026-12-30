@@ -3275,7 +3275,6 @@ function ConsentBannerDemo() {
       <GdsStack gap="md">
         {answer === null ? (
           <GdsConsentBanner
-            placement="inline"
             description="We would like to count visits, to see which pages help. Nothing is counted until you accept."
             details="We store the page address and the time, without your name or address."
             onAccept={() => setAnswer('Accepted')}

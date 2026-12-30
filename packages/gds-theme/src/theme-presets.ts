@@ -5,7 +5,7 @@ import { createBrandTheme } from './brand-tokens';
 import { gdsThemePresetRegistry } from './presets';
 import type { GdsThemePresetCatalogEntry, GdsThemePresetMantineFactories } from './presets/define';
 import { normalizeGdsThemePresetId, type GdsDeprecatedThemePresetId } from './presets/aliases';
-import { resolveGdsLayoutStructure, type GdsLayoutStructure } from './axes';
+import { gdsStructureVariables, resolveGdsLayoutStructure, type GdsLayoutStructure } from './axes';
 import { getGdsThemeLayoutStructure } from './vibe-themes';
 
 /** Identifier of a registered GDS theme preset, derived from `gdsThemePresetRegistry`. */
@@ -87,7 +87,15 @@ export function resolveGdsThemePreset(presetId: GdsThemePresetId, options?: GdsT
     : resolveRegisteredMantineTheme(id);
   if (!options?.structure) return theme;
   const gdsLayoutStructure = resolveGdsLayoutStructure({ structure: { ...getGdsThemeLayoutStructure(id), ...options.structure } }, id);
-  return { ...theme, other: { ...theme.other, gdsLayoutStructure } };
+  const variables = gdsStructureVariables(options.structure);
+  return {
+    ...theme,
+    other: {
+      ...theme.other,
+      gdsLayoutStructure,
+      ...(Object.keys(variables).length ? { gdsCssVariables: { ...theme.other?.gdsCssVariables, ...variables } } : {}),
+    },
+  };
 }
 
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */

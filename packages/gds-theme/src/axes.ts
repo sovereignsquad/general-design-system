@@ -783,6 +783,13 @@ const GDS_CONTENT_WIDTH_VALUES: Record<GdsContentWidthMode, string> = {
   wide: 'var(--container-size-xl)',
   full: '100%',
 };
+/** The custom properties a replaced page structure needs: the ones of the fields in `replaced` that CSS reads. */
+export function gdsStructureVariables(replaced: Partial<GdsLayoutStructure>): Record<string, string> {
+  return {
+    ...(replaced.gridColumns === undefined ? {} : { '--gds-layout-grid-columns': String(replaced.gridColumns) }),
+    ...(replaced.contentWidth === undefined ? {} : { '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[replaced.contentWidth] }),
+  };
+}
 /** Every content width mode. */
 export const GDS_CONTENT_WIDTH_MODES: readonly GdsContentWidthMode[] = ['auto', 'narrow', 'standard', 'wide', 'full'];
 
