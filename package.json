@@ -160,7 +160,7 @@
     "typescript": "^5.4.5",
     "vitest": "^4.1.12"
   },
-  "version": "7.17.0",
+  "version": "7.18.0",
   "overrides": {
     "tsup": {
       "esbuild": "0.28.1"
