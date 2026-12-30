@@ -94,7 +94,7 @@ const universalScriptFallback = universalFamilies.map((family) => `"${family}"`)
 const systemSans = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const sansFallback = `Inter, ${universalScriptFallback}, ${systemSans}`;
 const serifFallback = `Georgia, "Times New Roman", ${universalScriptFallback}, serif`;
-const monoFallback = `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, ${universalScriptFallback}, monospace`;
+const monoFallback = `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, ${universalScriptFallback}`;
 
 // Every lane covers every locale, so both sets resolve to the full catalog. Kept as named
 // bindings so the lane table reads by intent; derived rather than written so they cannot

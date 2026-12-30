@@ -1,13 +1,13 @@
 {
   "tokenUniverse": 558,
-  "darkSiblingsExcluded": 37,
+  "darkSiblingsExcluded": 39,
   "cellsEvaluated": 2790,
   "obligationsSatisfied": {
     "listed": 555,
     "demoed": 426,
     "explained": 281,
     "variationsShown": 548,
-    "useCase": 175
+    "useCase": 173
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 170,
-  "tokensWithGaps": 388,
+  "tokensSatisfyingAll": 168,
+  "tokensWithGaps": 390,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -6224,6 +6224,36 @@
       ]
     },
     {
+      "token": "--gds-neutral-page",
+      "role": "neutral-page",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-neutral-panel",
+      "role": "neutral-panel",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-support",
       "role": "support",
       "declaredIn": [
@@ -8360,32 +8390,6 @@
       "role": "vibe-swatch",
       "declaredIn": [
         "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": true,
-      "gaps": []
-    },
-    {
-      "token": "--gds-neutral-page",
-      "role": "neutral-page",
-      "declaredIn": [
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": true,
-      "gaps": []
-    },
-    {
-      "token": "--gds-neutral-panel",
-      "role": "neutral-panel",
-      "declaredIn": [
         "ts-emitter"
       ],
       "listed": true,

@@ -18,7 +18,22 @@ describe('role-keyed createBrandTheme (#756)', () => {
     const named = Object.keys(createBrandTheme('class-usa').cssVariables);
     const keys = Object.keys(createBrandTheme({ roles: minimal }).cssVariables);
     expect(named.filter((key) => !keys.includes(key))).toEqual([]);
-    expect(keys.filter((key) => !named.includes(key)).sort()).toEqual(['--gds-action-fill-fg', '--gds-action-fill-fg-dark']);
+    expect(keys.filter((key) => !named.includes(key)).sort()).toEqual([
+      '--gds-action-fill-fg', '--gds-action-fill-fg-dark',
+      '--gds-neutral-page', '--gds-neutral-page-dark', '--gds-neutral-panel', '--gds-neutral-panel-dark',
+    ]);
+  });
+
+  it('paints the page and its panels, replaced colours included, unless the neutral token is set (#1324)', () => {
+    const derived = createBrandTheme({ roles: full }).cssVariables;
+    expect(derived['--gds-neutral-page']).toBe(full.page);
+    expect(derived['--gds-neutral-page-dark']).toBe(derived['--gds-bg-page-dark']);
+    expect(derived['--gds-neutral-panel']).toBe(full.surface);
+    expect(derived['--gds-neutral-panel-dark']).toBe(derived['--gds-bg-card-dark']);
+    const replaced = createBrandTheme({ roles: full, cssVariables: { '--gds-bg-page': '#ece4d2', '--gds-neutral-panel': '#ffffff' } });
+    expect(replaced.cssVariables['--gds-neutral-page']).toBe('#ece4d2');
+    expect(replaced.cssVariables['--gds-neutral-panel']).toBe('#ffffff');
+    expect((replaced.mantineTheme.other as { gdsCssVariables: unknown }).gdsCssVariables).toEqual(replaced.cssVariables);
   });
 
   it('paints supplied values verbatim and carries the variables on the theme', () => {

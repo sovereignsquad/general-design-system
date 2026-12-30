@@ -71,14 +71,15 @@ export function ProductCard({
       <Stack gap={contract.gap}>
         {media}
 
-        <Group justify="space-between" align="flex-start" wrap="nowrap" data-gds-card-header="">
-          <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap">
+        <Group justify="space-between" align="flex-start" data-gds-card-header="">
+          {/* Status and menu keep their size; when they leave the title less than this, they take a row of their own. */}
+          <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap" flex={1} miw="55%">
             {icon ? (
               <ThemeIcon variant="light" size="xl" radius="var(--gds-radius-badge)" aria-hidden>
                 {icon}
               </ThemeIcon>
             ) : null}
-            <Stack gap="text-gap-tight">
+            <Stack gap="text-gap-tight" miw={0}>
               <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
               {description ? (
                 <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
@@ -88,9 +89,9 @@ export function ProductCard({
             </Stack>
           </Group>
 
-          <Group gap="inline-gap-xtight" align="center" wrap="nowrap">
+          <Group gap="inline-gap-xtight" align="center" wrap="nowrap" flex="none" maw="100%" ms="auto">
             {typeof status === 'string' ? (
-              <Badge variant="light">{status}</Badge>
+              <Badge variant="light" miw={0}>{status}</Badge>
             ) : (
               status
             )}

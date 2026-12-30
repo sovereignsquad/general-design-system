@@ -5,6 +5,7 @@ import { hasBrowserDialog } from './browser-dialogs.js';
 import { hasRawColor } from './color-literals.js';
 import { compareWithBaseline, readCssBaseline, writeCssBaseline } from './css-baseline.js';
 import { findRawCssValues } from './css-values.js';
+import { parseSource, readCode } from './source-tokens.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
 import {
@@ -467,15 +468,15 @@ function isAdminStrictSource({ manifest, filePath }) {
     || /(?:^|\/)admin\//.test(normalizedPath);
 }
 
-function hasLocalAdminWrapperSignature(content) {
+function hasLocalAdminWrapperSignature(content, code) {
   const wrapperAlternation = ADMIN_LOCAL_WRAPPER_NAMES.join('|');
   const localDefinitionPattern = new RegExp(`(?:function|const|let|var)\\s+(?:${wrapperAlternation})\\b|(?:${wrapperAlternation})\\.Group\\s*=|Grid\\.Col\\s*=`);
-  if (localDefinitionPattern.test(content)) {
+  if (localDefinitionPattern.test(code)) {
     return true;
   }
 
-  const localImportPattern = new RegExp(`import\\s+\\{[^}]*\\b(?:${wrapperAlternation})\\b[^}]*\\}\\s+from\\s+['"](?:\\.|\\.\\.|@/|~/|src/|components/)`);
-  return localImportPattern.test(content);
+  const localImportPattern = new RegExp(`import\\s+\\{[^}]*\\b(?:${wrapperAlternation})\\b[^}]*\\}\\s+from\\s+['"](?:\\.|\\.\\.|@/|~/|src/|components/)`, 'g');
+  return [...content.matchAll(localImportPattern)].some((match) => code.startsWith('import', match.index));
 }
 
 function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
@@ -516,9 +517,10 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
   }
 
   for (const filePath of sourceFiles) {
-    const raw = readFileSync(filePath, 'utf8');
-    const content = stripComments(raw);
-    const imports = parseImports(raw);
+    const parsed = parseSource(readFileSync(filePath, 'utf8'));
+    const code = readCode(parsed);
+    const content = stripComments(parsed.source);
+    const imports = parseImports(parsed.source);
     const usesMantine = (name) => importsAny(imports, content, '@mantine/core', [name]);
     const usesGds = (...names) => importsAny(imports, content, GDS_ENTRY_SPECIFIER, names);
 
@@ -532,7 +534,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (/(interface|type)\s+\w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*\s*[\{=]|export function \w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*/.test(content)
+    if (/(interface|type)\s+\w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*\s*[\{=]|export function \w*(ActionBar|ButtonGroup|ButtonStack|Cta)\w*/.test(code)
       && usesMantine('Button')
       && !usesGds('ActionBar')) {
       findings.push({
@@ -543,7 +545,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (/export function \w*(Listing|Venue|Event|Community|Product|Card)\w*\s*\(/.test(content)
+    if (/export function \w*(Listing|Venue|Event|Community|Product|Card)\w*\s*\(/.test(code)
       && usesMantine('Card')
       && !usesGds('ListingCard', 'PublicProductCard', 'PublicFoodCard', 'MediaCard')) {
       findings.push({
@@ -554,7 +556,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (/export function \w*(Upload|Media|Asset|ImagePicker|Dropzone)\w*\s*\(/.test(content)
+    if (/export function \w*(Upload|Media|Asset|ImagePicker|Dropzone)\w*\s*\(/.test(code)
       && (/<input[^>]+type=["']file["']/.test(content) || /\bDropzone\b/.test(content))
       && !usesGds('MediaField', 'UploadDropzone')) {
       findings.push({
@@ -565,7 +567,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (/export function \w*(Report|Chart|Evidence|Analytics|Metric)\w*\s*\(/.test(content)
+    if (/export function \w*(Report|Chart|Evidence|Analytics|Metric)\w*\s*\(/.test(code)
       && (/\bChart\b|recharts|chart\.js|<canvas\b|svg\s+role=["']img["']/.test(content))
       && !usesGds('ReportingSection', 'PeriodSelector', 'EvidencePanel', 'ChartTokenPanel', 'StatsSection', 'MetricCard')) {
       findings.push({
@@ -576,7 +578,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (/export function \w*(Auth|Login|Social|AccessDenied|Protected|Recovery)\w*\s*\(/.test(content)
+    if (/export function \w*(Auth|Login|Social|AccessDenied|Protected|Recovery)\w*\s*\(/.test(code)
       && (/\b(google|apple|github|microsoft|facebook)\b/i.test(content) || /Access denied|Sign in required|Session expired/i.test(content))
       && !usesGds('AuthShell', 'ProviderIdentityButton', 'ProviderIdentityButtonGroup', 'SocialAuthButtons', 'AccessSummary', 'AccessRecoveryPanel')) {
       findings.push({
@@ -587,7 +589,7 @@ function runStrictCompliance({ manifest, manifestRoot, sourceFiles }) {
       });
     }
 
-    if (isAdminStrictSource({ manifest, filePath }) && hasLocalAdminWrapperSignature(content)) {
+    if (isAdminStrictSource({ manifest, filePath }) && hasLocalAdminWrapperSignature(content, code)) {
       findings.push({
         rule: 'strict.admin.local-wrapper',
         severity: 'error',
@@ -809,12 +811,14 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
 
   for (const filePath of sourceFiles) {
     const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
-    const content = stripComments(readFileSync(filePath, 'utf8'));
+    const parsed = parseSource(readFileSync(filePath, 'utf8'));
+    const code = readCode(parsed);
+    const content = stripComments(parsed.source);
     const inGdsPackage = /(^|\/)packages\/gds-(?:core|admin|theme)\//.test(relativePath);
     const inDocumentation = /\.(md|mdx)$/.test(relativePath) || /(^|\/)docs\//.test(relativePath);
     const themeOwnedPath = isThemeOwnedPath(relativePath, manifest);
 
-    if (!inGdsPackage && /from\s+['"]@mantine\/core['"]/.test(content)) {
+    if (!inGdsPackage && readsFrom(parsed, '@mantine/core')) {
       pushStrictFinding({
         findings,
         manifest,
@@ -825,7 +829,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (!inGdsPackage && /from\s+['"]@tabler\/icons-react['"]/.test(content)) {
+    if (!inGdsPackage && readsFrom(parsed, '@tabler/icons-react')) {
       pushStrictFinding({
         findings,
         manifest,
@@ -838,7 +842,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
 
     // Case-sensitive here and in strict.raw-table: JSX intrinsic elements are lowercase;
     // `<Button>`, `<Select>`, `<Table>` are components.
-    if (!inDocumentation && hasRawControl(content)) {
+    if (!inDocumentation && findNativeTags(code, parsed.source, RAW_CONTROLS).some(isVisibleControl)) {
       pushStrictFinding({
         findings,
         manifest,
@@ -860,7 +864,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (!inDocumentation && /<(table|th|td)\b/.test(content)) {
+    if (!inDocumentation && findNativeTags(code, parsed.source, RAW_TABLE_TAGS).length > 0) {
       pushStrictFinding({
         findings,
         manifest,
@@ -904,7 +908,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (/style\s*=\s*\{\s*\{/.test(content)) {
+    if (/style\s*=\s*\{\s*\{/.test(code)) {
       pushStrictFinding({
         findings,
         manifest,
@@ -1060,14 +1064,31 @@ function findTagEnd(content, start) {
   return index;
 }
 
-/** A native control other than `<input type="hidden">`, which renders nothing. */
-function hasRawControl(content) {
-  return [...content.matchAll(/<(button|input|select|textarea)\b/g)].some((match) => {
-    if (match[1] !== 'input') return true;
+const RAW_CONTROLS = ['button', 'input', 'select', 'textarea'];
+const RAW_TABLE_TAGS = ['table', 'th', 'td'];
+
+/** True when the code imports or re-exports from `specifier`. */
+function readsFrom({ tokens }, specifier) {
+  return tokens.some((token, index) => token.type === 'str' && token.value === specifier
+    && tokens[index - 1]?.type === 'id' && tokens[index - 1].value === 'from');
+}
+
+/**
+ * The native elements named in `names`, with their attributes. Text in a string is not an element,
+ * and neither is a type argument such as `readTable<table>()`, which nothing closes.
+ */
+function findNativeTags(code, source, names) {
+  return [...code.matchAll(new RegExp(`<(${names.join('|')})\\b`, 'g'))].flatMap((match) => {
     const start = match.index + match[0].length;
-    const attributes = content.slice(start, findTagEnd(content, start));
-    return !/(?<![\w-])type\s*=\s*(?:\{\s*)?\\?["'`]hidden\\?["'`]/.test(attributes);
+    const attributes = source.slice(start, findTagEnd(source, start));
+    const closed = attributes.trimEnd().endsWith('/') || code.includes(`</${match[1]}`);
+    return !closed && /[\w$]/.test(code[match.index - 1] ?? '') ? [] : [{ name: match[1], attributes }];
   });
+}
+
+/** `<input type="hidden">` renders nothing. */
+function isVisibleControl({ name, attributes }) {
+  return name !== 'input' || !/(?<![\w-])type\s*=\s*(?:\{\s*)?["'`]hidden["'`]/.test(attributes);
 }
 
 /** Reads each `<Name ...>children</Name>` or `<Name ... />` element, skipping `>` inside braces and quotes. */
