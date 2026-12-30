@@ -23,7 +23,7 @@ function fixture({ scope, protectedSurfacePaths, files = {} } = {}) {
   tempDirs.push(dir);
   const manifest = {
     schemaVersion: 1,
-    gdsVersion: '7.15.0',
+    gdsVersion: '7.16.0',
     productArchetype: 'public',
     requiredContracts: ['PageHeader'],
     localAdapters: [],
