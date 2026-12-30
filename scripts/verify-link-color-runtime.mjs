@@ -13,7 +13,7 @@
 // the gate cannot pass on a page with nothing to measure.
 
 import {
-  createCdpClient, evaluate, launchBrowser, startPreviewServer, wait, waitForReady,
+  createCdpClient, evaluate, launchBrowser, startPreviewServer, wait, waitForCondition, waitForReady,
 } from './lib/browser-runtime.mjs';
 
 const { getGdsThemePresets } = await import('../packages/gds-theme/dist/index.mjs');
@@ -109,6 +109,8 @@ async function verifyCase(client, { route }, preset, scheme) {
   await evaluate(client, `localStorage.setItem('gds-reference-theme-selection', JSON.stringify({ preset: ${JSON.stringify(preset)}, colorScheme: ${JSON.stringify(scheme)}, primaryColor: 'blue', focusRing: true, editorialSerif: false, fontLane: 'inter' })); location.reload();`);
   await wait(400);
   await waitForReady(client);
+  // Applying the preset starts colour transitions, and a computed colour is read mid-fade until they end.
+  await waitForCondition(client, `document.documentElement.getAttribute('data-gds-theme-preset') === ${JSON.stringify(preset)} && !document.getAnimations().some((animation) => animation instanceof CSSTransition && animation.playState === 'running')`);
   return evaluate(client, measure);
 }
 
