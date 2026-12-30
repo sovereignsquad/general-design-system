@@ -66,6 +66,13 @@
   --gds-safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
   --gds-safe-area-inset-left: env(safe-area-inset-left, 0px);
 }
+/* `safeAreaSides="camera"`: the side away from the camera has nothing to keep clear of. */
+html[data-gds-safe-area-camera='left'] {
+  --gds-safe-area-inset-right: 0px;
+}
+html[data-gds-safe-area-camera='right'] {
+  --gds-safe-area-inset-left: 0px;
+}
 /* Bottom toasts sit above a phone bottom bar while one is on screen. */
 html:has([data-gds-bottom-bar]) [data-gds-toast-viewport^='bottom'] {
   margin-bottom: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
