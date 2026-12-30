@@ -11,6 +11,10 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsContextSwitcher presentation="button"` shows the sum of the `count` of the other unread contexts, in its description too. Without a `count` it shows the dot, as before. A long name stays on one line and is shortened, also in accessibility mode; the name of the button and the sheet have it in full.
 - `GdsProvider` takes `safeAreaSides="camera"`: on a phone held sideways that reports the same inset on both sides, only the side of the camera keeps it. The default `both` changes nothing.
 
+### Nightly checks in Firefox and WebKit (#1307)
+
+- A late `load` event no longer fails a runtime gate in Firefox or WebKit: the gate's own readiness check decides, as it does in Chromium. A page that cannot be reached still fails.
+
 ## 7.16.0 - 2026-12-30 — Dialog landmark and hidden column names
 
 ### Dialog landmark and hidden column names (#1302)
