@@ -10,7 +10,6 @@ All notable policy changes to the General Design System are recorded here.
 - Visually hidden text and other absolutely placed content stays inside the scrolling parts of an anchored shell and of `GdsAnchoredLayout`. Before, it made the page scroll on tablets and desktops.
 - The scrolling strips around the navigation links are no tab stops of their own. In Safari a tap on a link gave them the focus, and a clipped focus ring showed as two lines at the ends of the bottom bar.
 
-<<<<<<< HEAD
 ### Inter loads in webpack builds (#1319)
 
 - `styles.css` imports the Inter font from a file of its own, `fonts.css`, before the Mantine styles. A Next.js production build of a Pages Router app with webpack left the font `@import` behind the Mantine rules, where a browser ignores it, so text fell back to a device font.
@@ -24,8 +23,6 @@ All notable policy changes to the General Design System are recorded here.
 - A field marked only with `aria-invalid`, as `FormField` marks a control with the message outside it, shows it too. So do checkboxes, radios, switches, native fields and `UploadDropzone`.
 - New gate `verify:invalid-field-border-runtime` reads the computed border of every kind of field in every theme.
 
-=======
->>>>>>> c7053e795bb64fc932fefaf2757961a5c7a2ead3
 ## 7.18.0 - 2026-12-30 — Step content and long questionnaires
 
 ### Step content and long questionnaires in the wizard (#1314)
