@@ -2,6 +2,25 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Poster hero, product art, new fields and a consent banner (#1325)
+
+- `EditorialHero layout="poster"` is a full-width band: a very large headline on the theme's dark band or, with `tone="brand"`, its brand colour, and a media side with a diagonal split and a round `badge`. The sides stack in a narrow space. The default stays the card.
+- `EditorialHero mediaFit="fill"` stretches a picture or video over the whole media column, in both layouts.
+- `FeatureBand variant="facts"` shows short terms and values on one dark or brand-coloured band.
+- `PublicShell hero` takes content that spans the whole width under the header.
+- New `GdsProductArt` and `GdsProductArtGroup` draw a box, jar, tin or pouch in the theme's colours, with the product's name on the label, for products without a photo.
+- New `GdsColorField`: a typed hex code with validation, the device's colour picker and suggested theme colours. `clearable` allows no colour.
+- New `GdsPictureChoiceGroup`: tiles with a picture, for one choice or, with `multiple`, several. The layout size `tile` (9rem) is its narrow column, also for `GdsGrid minColumnWidth`.
+- New `GdsConsentBanner`: accept and reject look the same, details fold away, and the app keeps the answer.
+- New icons `Branch` and `Database`.
+- `resolveGdsThemePreset(id, { structure: { navigation: 'sidebar' } })` changes the place of the navigation, or another part of the page structure, and keeps the rest of the preset. `getGdsThemePresetDocument` and `GdsVibeThemeScope` take the same `structure`.
+- New role tokens `--gds-bg-brand`, `--gds-text-on-brand`, `--gds-inverse-action` and `--gds-inverse-action-fg`, at 4.5:1 for text and 3:1 for fills in every preset, in light and dark. `createBrandTheme` measures them, also when a theme replaces one.
+- A theme sets the poster headline with `axes.type.posterTitle` (size, line height, tracking, weight).
+- A page shell inside `BoundedPreviewSurface` no longer changes the header and navigation offsets of the shell around it, or takes them over.
+- `getGdsThemeColors` also returns `accent` and `inverse`, and `useGdsThemeColors()` returns the colours of the active theme.
+
 ## 7.18.1 - 2026-12-30 — Anchored pages, the Inter font and error borders
 
 ### An anchored page stays in place (#1320)

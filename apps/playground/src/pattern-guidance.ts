@@ -57,6 +57,56 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Give every colour a name that says which colour it is.'],
     donts: ['Do not rely on colour to say which option is chosen.'],
   },
+  'poster-hero': {
+    whenToUse: 'The front page of a shop or a campaign.',
+    whenNotToUse: 'On a page people work in use a page header.',
+    states: [
+      { name: 'Dark ground', description: 'The headline stands on the dark band and the media side takes the brand colour.' },
+      { name: 'Brand ground', description: 'The headline stands on the brand colour and the media side is dark.' },
+    ],
+    dos: ['Keep the headline to a few words.'],
+    donts: ['Do not set the size of the headline on the page. The theme sets it.'],
+  },
+  'product-art': {
+    whenToUse: 'A product without a photo, in a card or on the media side of a hero.',
+    whenNotToUse: 'When a photo of the product exists.',
+    states: [
+      { name: 'Framed', description: 'The pack stands on a quiet ground that fills a card.' },
+      { name: 'Group', description: 'Up to four packs stand side by side.' },
+    ],
+    dos: ['Mark it as decorative where the product name is written beside it.'],
+    donts: ['Do not use it for something that is not sold in a pack.'],
+  },
+  'picture-choice': {
+    whenToUse: 'A few options that are easier to tell apart by picture than by name.',
+    whenNotToUse: 'For options without a meaningful picture use a plain list or chips.',
+    states: [
+      { name: 'Selected', description: 'A check mark appears together with a thicker border.' },
+      { name: 'Invalid', description: 'The tiles take the error colour and a message says what to do.' },
+    ],
+    dos: ['Give every tile a name that says what the picture shows.'],
+    donts: ['Do not put a button or a link inside a tile.'],
+  },
+  'color-field': {
+    whenToUse: 'Any colour is allowed, such as a brand or label colour.',
+    whenNotToUse: 'For a choice from a fixed set use the colour samples alone.',
+    states: [
+      { name: 'Invalid', description: 'A message under the field says how to write the code. The last valid colour stays.' },
+      { name: 'Empty', description: 'The sample is struck through. Only a clearable field accepts it.' },
+    ],
+    dos: ['Offer the colours people need most as suggested colours.'],
+    donts: ['Do not save a colour for text without checking its contrast.'],
+  },
+  'consent-banner': {
+    whenToUse: 'The app stores or shares something that needs agreement first.',
+    whenNotToUse: 'For a message that needs no answer use a notification.',
+    states: [
+      { name: 'Asking', description: 'Both buttons look the same and nothing is chosen in advance.' },
+      { name: 'Answered', description: 'The app removes the banner and keeps the answer.' },
+    ],
+    dos: ['Offer a way to change the answer later, such as a link in the footer.'],
+    donts: ['Do not store anything before the answer.'],
+  },
   'unsaved-changes': {
     whenToUse: 'A form where typed work is lost if the reader leaves before saving.',
     whenNotToUse: 'When the form saves as the reader types, or holds too little to matter.',

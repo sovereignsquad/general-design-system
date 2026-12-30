@@ -1016,11 +1016,31 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:poster-hero",
+    "title": "Poster Hero",
+    "href": "/patterns/public#entry-poster-hero",
+    "group": "Patterns",
+    "description": "The poster layout is a full-width band with a very large headline and a brand-coloured media side.",
+    "keywords": [
+      "Editorial & Brand Storytelling"
+    ]
+  },
+  {
     "id": "pattern:feature-band",
     "title": "Feature Band",
     "href": "/patterns/public#entry-feature-band",
     "group": "Patterns",
     "description": "Trust, service, and value strips must use a shared multi-column public band contract.",
+    "keywords": [
+      "Editorial & Brand Storytelling"
+    ]
+  },
+  {
+    "id": "pattern:product-art",
+    "title": "Product Art",
+    "href": "/patterns/public#entry-product-art",
+    "group": "Patterns",
+    "description": "A drawn box, jar, tin or pouch in the theme’s colours, with the product’s name on the label, for a product without a photo.",
     "keywords": [
       "Editorial & Brand Storytelling"
     ]
@@ -1497,6 +1517,36 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "description": "Buttons for choosing several options and named colour samples for choosing one colour.",
     "keywords": [
       "Controls & Inputs"
+    ]
+  },
+  {
+    "id": "pattern:picture-choice",
+    "title": "Picture Choice",
+    "href": "/components#entry-picture-choice",
+    "group": "Patterns",
+    "description": "Tiles with a picture and a name, for choosing one or several.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
+    "id": "pattern:color-field",
+    "title": "Colour Field",
+    "href": "/components#entry-color-field",
+    "group": "Patterns",
+    "description": "A colour typed as a code, picked with the colour picker of the device, or taken from suggested colours.",
+    "keywords": [
+      "Controls & Inputs"
+    ]
+  },
+  {
+    "id": "pattern:consent-banner",
+    "title": "Consent Banner",
+    "href": "/patterns/feedback#entry-consent-banner",
+    "group": "Patterns",
+    "description": "Asks for consent with two equal buttons and room for details.",
+    "keywords": [
+      "Overlays & Feedback"
     ]
   },
   {
@@ -2427,9 +2477,9 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:FeatureBand",
     "title": "FeatureBand",
-    "href": "/patterns/public#entry-feature-band",
+    "href": "/patterns/public#entry-poster-hero",
     "group": "Components",
-    "description": "Feature Band · Editorial & Brand Storytelling",
+    "description": "Poster Hero · Editorial & Brand Storytelling",
     "keywords": []
   },
   {
@@ -2852,6 +2902,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsColorField",
+    "title": "GdsColorField",
+    "href": "/components#entry-color-field",
+    "group": "Components",
+    "description": "Colour Field · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsColorSwatchGroup",
     "title": "GdsColorSwatchGroup",
     "href": "/components#component-GdsColorSwatchGroup",
@@ -2897,6 +2955,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsConfirmProvider",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsConsentBanner",
+    "title": "GdsConsentBanner",
+    "href": "/patterns/feedback#entry-consent-banner",
+    "group": "Components",
+    "description": "Consent Banner · Overlays & Feedback",
     "keywords": []
   },
   {
@@ -3512,6 +3578,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsPictureChoiceGroup",
+    "title": "GdsPictureChoiceGroup",
+    "href": "/components#entry-picture-choice",
+    "group": "Components",
+    "description": "Picture Choice · Controls & Inputs",
+    "keywords": []
+  },
+  {
     "id": "component:GdsPinSystemReference",
     "title": "GdsPinSystemReference",
     "href": "/patterns/public#entry-pin-system",
@@ -3525,6 +3599,22 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsPlural",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsProductArt",
+    "title": "GdsProductArt",
+    "href": "/patterns/public#entry-product-art",
+    "group": "Components",
+    "description": "Product Art · Editorial & Brand Storytelling",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsProductArtGroup",
+    "title": "GdsProductArtGroup",
+    "href": "/patterns/public#entry-poster-hero",
+    "group": "Components",
+    "description": "Poster Hero · Editorial & Brand Storytelling",
     "keywords": []
   },
   {
