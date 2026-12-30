@@ -2,6 +2,15 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Enlarged text and the side of the camera (#1304)
+
+- In accessibility mode the header of `DiscoveryShell`, `DocsShell`, `PublicShell` and the admin `AppShell` wraps onto more rows instead of scrolling sideways, so every action in it is in view. The header grows with its rows and the page starts below it. A header taller than a third of the screen scrolls away with the page, and with `contentLayout="anchored"` it stays.
+- `GdsSidePanelLayout fillHeight` keeps its height in accessibility mode on phones: the content and a docked panel each scroll on their own again, and a docked panel takes at most half the width.
+- `GdsContextSwitcher presentation="button"` shows the sum of the `count` of the other unread contexts, in its description too. Without a `count` it shows the dot, as before. A long name stays on one line and is shortened, also in accessibility mode; the name of the button and the sheet have it in full.
+- `GdsProvider` takes `safeAreaSides="camera"`: on a phone held sideways that reports the same inset on both sides, only the side of the camera keeps it. The default `both` changes nothing.
+
 ## 7.15.0 - 2026-12-30 — Anchored bottom layout, sign-in parts and client parts
 
 ### Dependencies: minimatch 11.0.25 (#1299)
