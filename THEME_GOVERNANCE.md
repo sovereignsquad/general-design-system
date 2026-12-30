@@ -387,8 +387,11 @@ exception path in [`INSTALLATION_GUIDE.md`, Unregistered brand font](INSTALLATIO
   `inter` for an unknown id, and `resolveGdsTypographyTokens` throws `GdsAxisError` when a
   typography axis names an unregistered lane.
 - `packages/gds-theme/styles.css` loads Inter on every page that imports it, so a second Inter
-  load (`next/font`, a `<link>` or `@import`) requests the same family twice. No variant of the
-  stylesheet omits that import.
+  load of the app's own (`next/font` or `@import`) requests the same family twice. No variant of
+  the stylesheet omits that import. The `@import` of the font stays alone in
+  `packages/gds-theme/fonts.css`, as its first statement: webpack lifts a file that starts with
+  such an `@import` to the top of the bundle, with everything else in that file.
+  `verify:umbrella-stylesheets` checks it in production builds.
 
 ### Enforcement
 
@@ -1223,7 +1226,7 @@ const { selection, setPreset, setScheme, setFontLane, reset } = useGdsThemePrese
 Runtime rule:
 
 - `useGdsThemePresetState(...)` must set `data-gds-theme-preset`, `data-gds-theme-runtime`, `data-gds-font-lane`, `data-mantine-color-scheme`, and the `--gds-vibe-*` CSS variables on the document root.
-- `useGdsThemePresetState(...)` also loads the active font lane's web font: the default `'inter'` lane's font is loaded statically by `packages/gds-theme/styles.css`, which requests Inter only and none of the Noto families the lane's `cssImportUrl` names; every other lane is loaded on demand via a single non-blocking `<link id="gds-font-lane-stylesheet">`, added/swapped/removed as the lane changes. The package stylesheet must never statically `@import` more than the default lane's font — that duplicates each lane's own governed `cssImportUrl` (font-lanes.ts) by hand and defeats every lane's declared `loadStrategy: 'non-blocking-stylesheet'`.
+- `useGdsThemePresetState(...)` also loads the active font lane's web font: the default `'inter'` lane's font is loaded statically by `packages/gds-theme/styles.css` (through `fonts.css`), which requests Inter only and none of the Noto families the lane's `cssImportUrl` names; every other lane is loaded on demand via a single non-blocking `<link id="gds-font-lane-stylesheet">`, added/swapped/removed as the lane changes. The package stylesheet must never statically `@import` more than the default lane's font — that duplicates each lane's own governed `cssImportUrl` (font-lanes.ts) by hand and defeats every lane's declared `loadStrategy: 'non-blocking-stylesheet'`.
 - The official site must use the selected VibeTheme across the whole shell, not only inside the Theme Lab card.
 - VibeTheme visuals must be CSS-only: gradients, color-mix, surface variables, and component tokens are allowed; pixel/image backgrounds are not the default theme mechanism.
 - `cosmic` is the sanctioned high-saturation reference lane. If teams need a dramatic multicolour app vibe, start from `cosmic` instead of building route-local image or gradient systems.
@@ -1238,7 +1241,7 @@ needs no DOM, so the server renders all of it on the first paint:
 |---|---|
 | `htmlAttributes` | on `<html>`: `data-gds-theme-preset`, `data-mantine-color-scheme`, `data-gds-font-lane`, `data-gds-style-profile`, and `data-gds-sketch` for a sketch preset. The preset rules in `styles.css` are keyed on `html[data-gds-theme-preset]`, so they must be on `<html>` itself. |
 | `css` | in a `<style>` element in `<head>`: the `getGdsVibeThemeCssVariables` values for both schemes, under `:root[data-gds-theme-preset='<id>']` and its `[data-mantine-color-scheme='dark']` variant. |
-| `fontStylesheetUrls` | one `<link rel="stylesheet">` each: the preset's font lanes other than Inter, which `styles.css` loads. |
+| `fontStylesheetUrls` | one `<link rel="stylesheet">` each: every font lane the preset uses, Inter included. |
 | `theme` | `GdsProvider`'s `theme`: `resolveGdsThemePreset(id)` with `other.gdsPresetId` set. |
 
 ```tsx

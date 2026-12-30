@@ -6,8 +6,10 @@
 // - an umbrella stylesheet is anything but one import of its gds-theme counterpart;
 // - with pnpm (isolated linker, hoist=false) or npm, @sovereignsquad/gds/styles.css or
 //   /dates.css does not resolve from the consumer;
-// - a Vite production build (pnpm and npm) or a Next.js App Router production build (pnpm) drops
-//   the stylesheet rules;
+// - a Vite production build (pnpm and npm) or a Next.js production build (pnpm; Turbopack and
+//   webpack) drops the stylesheet rules;
+// - a page of one of those builds (App Router and Pages Router) links no stylesheet that starts
+//   with the @import of the static font lane, or has the GDS rules before the Mantine rules;
 // - an install or build prints a warning.
 //
 // Needs the packages built first (npm run build) and network access to the npm registry.
@@ -19,13 +21,19 @@ import { join, resolve } from 'node:path';
 
 import { UMBRELLA_CONSUMER } from './lib/tested-versions.mjs';
 import {
+  NEXT_PAGES,
   STYLESHEETS,
   checkBuiltCss,
   checkCommandOutput,
+  checkStaticFontLane,
+  checkStylesheetOrder,
   checkUmbrellaStylesheet,
   consumerManifest,
+  leadingImports,
   pnpmWorkspaceYaml,
   readCss,
+  readCssFiles,
+  readLinkedCss,
   writeNextApp,
   writeResolveProbe,
   writeViteApp,
@@ -36,6 +44,9 @@ const PACKAGES = ['gds-theme', 'gds-core', 'gds-admin', 'gds'];
 const { pnpm, vite, next, react } = UMBRELLA_CONSUMER;
 
 const failures = STYLESHEETS.flatMap((name) => checkUmbrellaStylesheet(name, readFileSync(join(root, 'packages/gds', name), 'utf8')));
+const fontUrl = leadingImports(readFileSync(join(root, 'packages/gds-theme/fonts.css'), 'utf8'))
+  .map((statement) => /https:\/\/[^'")]+/.exec(statement)?.[0]).find(Boolean);
+if (!fontUrl) failures.push('packages/gds-theme/fonts.css has no font @import.');
 const work = mkdtempSync(join(tmpdir(), 'gds-umbrella-css-'));
 
 /** Returns stdout and stderr together: npm, Vite and Next write warnings to either. */
@@ -93,14 +104,24 @@ try {
     const dates = datesExpectation(join(app, 'node_modules'));
     failures.push(...checkCommandOutput(exec(['vite', 'build'], `${manager}: vite build`), `${manager}: vite build`));
     failures.push(...checkBuiltCss(readCss(join(app, 'dist')), `${manager} + Vite`, [dates]));
+    const sheets = readCssFiles(join(app, 'dist'));
+    failures.push(...checkStaticFontLane(sheets, fontUrl, `${manager} + Vite`), ...checkStylesheetOrder(sheets, `${manager} + Vite`));
 
     if (manager === 'pnpm') {
       writeNextApp(app);
-      // Under CI, Next warns when this directory is missing; the consumer is always a cold build.
-      mkdirSync(join(app, '.next', 'cache'), { recursive: true });
-      const built = exec(['next', 'build'], 'pnpm: next build');
-      failures.push(...checkCommandOutput(built, 'pnpm: next build'));
-      failures.push(...checkBuiltCss(readCss(join(app, '.next/static')), 'pnpm + Next.js'));
+      for (const bundler of ['turbopack', 'webpack']) {
+        const label = `pnpm + Next.js (${bundler})`;
+        rmSync(join(app, '.next'), { recursive: true, force: true });
+        // Under CI, Next warns when this directory is missing; the consumer is always a cold build.
+        mkdirSync(join(app, '.next', 'cache'), { recursive: true });
+        const built = exec(['next', 'build', `--${bundler}`], `${label}: next build`);
+        failures.push(...checkCommandOutput(built, `${label}: next build`));
+        failures.push(...checkBuiltCss(readCss(join(app, '.next/static')), label));
+        for (const [router, page] of Object.entries(NEXT_PAGES)) {
+          const linked = readLinkedCss(readFileSync(join(app, '.next/server', page), 'utf8'), join(app, '.next'));
+          failures.push(...checkStaticFontLane(linked, fontUrl, `${label}, ${router}`), ...checkStylesheetOrder(linked, `${label}, ${router}`));
+        }
+      }
     }
   }
 } catch (error) {
@@ -114,4 +135,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`Umbrella stylesheet verification passed: styles.css and dates.css resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds.`);
+console.log(`Umbrella stylesheet verification passed: styles.css and dates.css resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds (Turbopack and webpack, App Router and Pages Router) with the static font import first and the GDS rules after Mantine's.`);

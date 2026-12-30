@@ -60,6 +60,22 @@ export const GATE_MUTANTS = [
         replace: 'body { margin: 0; }\n@import',
         once: true,
       },
+      {
+        id: 'umbrella-stylesheets-detect-font-import-behind-a-comment',
+        claim: 'Detects a font stylesheet that webpack no longer lifts above the Mantine rules, because it does not start with its @import',
+        file: 'packages/gds-theme/fonts.css',
+        find: '@import url(',
+        replace: '/* Inter */\n@import url(',
+        once: true,
+      },
+      {
+        id: 'umbrella-stylesheets-detect-gds-rules-before-mantine',
+        claim: 'Detects a font @import at the top of styles.css, which makes webpack lift the GDS rules above the Mantine rules',
+        file: 'packages/gds-theme/styles.css',
+        find: '/*\n * fonts.css loads the static font lane.',
+        replace: "@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');\n/*\n * fonts.css loads the static font lane.",
+        once: true,
+      },
     ],
   },
   {
@@ -1341,6 +1357,25 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-theme'],
+    }],
+  },
+  {
+    npmScript: 'verify:invalid-field-border-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'invalid-field-border-detects-preset-border-winning',
+      claim: 'Detects an invalid field whose border keeps the colour a preset paints on every field',
+      file: 'packages/gds-theme/styles.css',
+      find: 'border-color: var(--gds-state-danger) !important;',
+      replace: 'border-color: var(--gds-state-danger);',
+      once: true,
+    }, {
+      id: 'invalid-field-border-detects-ignored-aria-invalid',
+      claim: 'Detects a Mantine field marked only with aria-invalid that shows no error border',
+      file: 'packages/gds-theme/styles.css',
+      find: "  .mantine-Input-input[aria-invalid='true'],\n",
+      replace: '',
+      once: true,
     }],
   },
   {

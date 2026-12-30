@@ -58,7 +58,7 @@ Known limitations must stay visible in the registry. They are not allowed to hid
 
 ## Error Text Contrast
 
-Error text reads `--gds-text-danger` from `@sovereignsquad/gds-theme/styles.css`, which is also Mantine's error colour (`--mantine-color-error`). It is Mantine `red.9` in light and `red.2` in dark. `packages/gds-theme/src/error-text-contrast.test.ts` holds it at 4.5:1 or better on the canvas, page, surface, card, raised and sidebar roles and the preset canvas and surface colours, in every preset and in both colour schemes, and fails if component text uses a raw red step. Card gradients and tinted fills that a consumer adds are not measured. `--gds-state-danger` stays the colour for state fills and borders.
+Error text reads `--gds-text-danger` from `@sovereignsquad/gds-theme/styles.css`, which is also Mantine's error colour (`--mantine-color-error`). It is Mantine `red.9` in light and `red.2` in dark. `packages/gds-theme/src/error-text-contrast.test.ts` holds it at 4.5:1 or better on the canvas, page, surface, card, raised and sidebar roles and the preset canvas and surface colours, in every preset and in both colour schemes, and fails if component text uses a raw red step. Card gradients and tinted fills that a consumer adds are not measured. `--gds-state-danger` stays the colour for state fills and borders. `verify:invalid-field-border-runtime` holds it at 3:1 or better as the border of an invalid field, against the field or, for a checkbox, radio or switch, against the preset canvas, in every preset and in both colour schemes.
 
 ## Verification
 

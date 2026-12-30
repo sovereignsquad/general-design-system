@@ -175,7 +175,7 @@ export function isGdsFontLaneId(id: unknown): id is GdsFontLaneId {
   return typeof id === 'string' && lanes.some((lane) => lane.id === id);
 }
 
-/** The one lane whose font `styles.css` loads statically; every other lane needs its own stylesheet link. */
+/** The one lane whose font `styles.css` also loads, through an `@import`; every other lane needs its own stylesheet link. */
 export const GDS_STATIC_FONT_LANE: GdsFontLaneId = 'inter';
 
 /** Resolves a lane by id, falling back to the first lane (`inter`) for unknown/nullish ids. */

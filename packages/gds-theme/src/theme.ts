@@ -252,7 +252,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       }),
     },
     Switch: {
-      classNames: { labelWrapper: 'gds-choice-label' },
+      classNames: { labelWrapper: 'gds-choice-label', track: 'gds-switch-track' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('switch', ['height', 'width', 'thumb-size', 'track-label-padding', 'label-font-size'], controlStep(props.size, 'sm')) ?? {},
       }),

@@ -54,6 +54,7 @@
     "dist",
     "bin",
     "styles.css",
+    "fonts.css",
     "dates.css"
   ],
   "scripts": {

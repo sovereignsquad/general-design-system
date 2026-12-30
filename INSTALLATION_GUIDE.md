@@ -159,7 +159,7 @@ Every recipe in this guide assumes a React app that bundles the GDS stylesheet (
 
 | Surface | What GDS ships for it at this version | What to depend on | Contracts that still apply | Interim path |
 |---|---|---|---|---|
-| Non-React app (server templates, Python, static HTML) | No linkable stylesheet, no token CSS file and no static component markup. `styles.css` opens with bare-specifier `@import`s of the Mantine stylesheets, which only a bundler resolves, so a `<link>` to it does not work. | No GDS runtime package. Do not pin GDS packages the app cannot import. In `gds-adoption.json`, omit `supportedEntryPoints` or declare `[]`. | Accessibility duties and route scanning (below) | Runtime-constrained mirror (below) |
+| Non-React app (server templates, Python, static HTML) | No linkable stylesheet, no token CSS file and no static component markup. `styles.css` has bare-specifier `@import`s of the Mantine stylesheets, which only a bundler resolves, so a `<link>` to it does not work. | No GDS runtime package. Do not pin GDS packages the app cannot import. In `gds-adoption.json`, omit `supportedEntryPoints` or declare `[]`. | Accessibility duties and route scanning (below) | Runtime-constrained mirror (below) |
 | HTML emitted outside the React tree by a React app (API-route error pages, magic-link failures) | No helper renders a GDS page as a standalone HTML response. | The app's existing GDS packages | Same as the app's routes | Route and redirect (below) |
 | Third-party UI runtime that takes a token map instead of CSS (for example a Gradio theme) | No export shaped for third-party theme APIs. `getGdsVibeThemeCssVariables` returns CSS custom properties only. | No GDS runtime package in that runtime | Accessibility duties and route scanning (below) | Runtime-constrained mirror (below), using the same generated values as the page CSS |
 
@@ -434,7 +434,7 @@ Never copy `styles.css` into the app, whole or in part, to get past a bundler er
 | A second provider | `GdsProvider` already renders Mantine's `MantineProvider`, `ModalsProvider` and `Notifications` (`packages/gds-theme/src/GdsProvider.tsx`). Another `MantineProvider` gives its subtree a different theme and can write its own `--mantine-*` variables to `:root`; another `Notifications` adds a second notification region. | Mount exactly one `GdsProvider` per React root and none of those three components yourself. |
 | The deprecated theme factory | `extendGdsTheme(...)` is `@deprecated` and kept for internal composition only. In a file listed in `compliance.themeOwnershipPaths`, `gds-compliance` reports it as `theme.noncanonical-extend-helper`, and a call to Mantine's `createTheme`, `mergeMantineTheme` or `mergeThemeOverrides` as `theme.parallel-branding-layer`. Outside those files nothing reports either. | Use a canonical theme lane: `gdsTheme`, `gdsDarkPublicTheme`, `gdsFlatSurfaceTheme`, `gdsEditorialPublicTheme` or `createPublicBrandTheme(...)`. |
 | A hand-copied fork of `styles.css` | The app gets none of the stylesheet's later fixes or tokens. Rules and tokens the fork lacks behave as if the stylesheet were missing. | Delete the fork and import the package stylesheet. |
-| Inter loaded again | `styles.css` already loads Inter (see [Font lanes](#font-lanes)). A second load through `next/font`, a `<link>` or an `@import` requests the same family twice. | Remove the second load. |
+| Inter loaded again | `styles.css` already loads Inter (see [Font lanes](#font-lanes)). A second load through `next/font` or an `@import` requests the same family twice. | Remove the second load. Keep the links from `fontStylesheetUrls`. |
 
 ## 4. How to use the packages correctly
 
@@ -492,7 +492,16 @@ Before introducing a new local surface contract, verify the live catalog first:
 
 ### Font lanes
 
-`styles.css` loads one font: Inter, through the `fonts.googleapis.com` `@import` at the top of `packages/gds-theme/styles.css`, which also sets the requested weights. That import requests Inter only. The default `inter` lane's stack (`resolveGdsFontLane('inter').body`) names Noto families after Inter for scripts Inter does not cover, and those render only where the device already has them. Do not load Inter again through `next/font`, a `<link>` or an `@import`; GDS has no option to drop its own Inter import at this version.
+`styles.css` loads one font: Inter, the static lane. It first imports `packages/gds-theme/fonts.css`, which holds only the `fonts.googleapis.com` `@import` and sets the requested weights. That import requests Inter only. The default `inter` lane's stack (`resolveGdsFontLane('inter').body`) names Noto families after Inter for scripts Inter does not cover, and those render only where the device already has them. Do not load Inter again through `next/font` or an `@import` of your own; GDS has no option to drop its own Inter import at this version.
+
+| App | What loads the fonts |
+|---|---|
+| Uses the default lane, built with Vite or Next.js (Turbopack or webpack, App Router or Pages Router) | `styles.css` loads Inter. Nothing to add. |
+| Renders one preset with `getGdsThemePresetDocument` | A `<link rel="stylesheet">` for each entry of `fontStylesheetUrls`. The list has every lane the preset uses, Inter included. |
+| Switches presets or lanes with `useGdsThemePresetState` | `styles.css` loads Inter, and the hook adds a `<link>` for every other lane in use. |
+| Uses another bundler, or binds a lane with `applyGdsFontLane` | A `<link rel="stylesheet">` to `resolveGdsFontLane(id).cssImportUrl`, for Inter with the id `GDS_STATIC_FONT_LANE`. |
+
+A browser ignores an `@import` that follows a rule, so a bundler that leaves the font `@import` in the middle of its output loads no Inter. `npm run verify:umbrella-stylesheets` checks the Vite and Next.js builds named above. In any other build, look for a request to `fonts.gstatic.com` in the network panel; how the text looks proves nothing on a device that has Inter installed. When `styles.css` and a `<link>` both load Inter, the browser downloads the font file once.
 
 - `getGdsFontLanes()` returns the registered lanes, each with its fallback stack, locale coverage, `source`, `loadStrategy` and, for web fonts, `cssImportUrl`. It is the list; this guide does not copy it.
 - `resolveGdsFontLane(id)` falls back to `inter` for an unknown or empty id, and `isGdsFontLaneId(id)` tests one. A stored preference (cookie, database row) holds a lane id, never a family name.

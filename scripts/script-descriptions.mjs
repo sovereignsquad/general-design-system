@@ -55,7 +55,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:gates': "plants a defect for each gate and fails when a gate still passes",
   'verify:server-entry-boundaries': "checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components",
   'verify:next-server-components': "installs the packed packages into a Next.js App Router fixture and builds it",
-  'verify:umbrella-stylesheets': "installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve or a production build drops them",
+  'verify:umbrella-stylesheets': "installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve, or when a Vite or Next.js production build drops them, the Inter font or their order",
   'verify:smoke-import-surface': "checks, before publishing, the imports used by the published-consumer smoke test",
   'verify:tokens-entry': "checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine",
   'verify:boundary': "runs the boundary suite that keeps the public type and install surface owned by GDS",
@@ -102,5 +102,6 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:default-lane-axis-runtime': "checks computed styles for axis tokens without the preset runtime",
   'verify:theme-preset-ssr-runtime': "checks that a fixed preset is complete on the server-rendered first paint",
   'verify:theme-geometry-runtime': "checks that each preset renders the geometry it declares",
+  'verify:invalid-field-border-runtime': "checks that the border of every kind of invalid field takes the error colour in every theme, in light, dark and forced colours",
   'verify:component-catalog-parity': "fails when a public component is neither in the pattern registry nor exempted",
 };

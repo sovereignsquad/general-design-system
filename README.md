@@ -380,7 +380,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:gates` — plants a defect for each gate and fails when a gate still passes
 - `npm run verify:server-entry-boundaries` — checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components
 - `npm run verify:next-server-components` — installs the packed packages into a Next.js App Router fixture and builds it
-- `npm run verify:umbrella-stylesheets` — installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve or a production build drops them
+- `npm run verify:umbrella-stylesheets` — installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve, or when a Vite or Next.js production build drops them, the Inter font or their order
 - `npm run verify:smoke-import-surface` — checks, before publishing, the imports used by the published-consumer smoke test
 - `npm run verify:tokens-entry` — checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine
 - `npm run verify:boundary` — runs the boundary suite that keeps the public type and install surface owned by GDS
@@ -427,6 +427,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:default-lane-axis-runtime` — checks computed styles for axis tokens without the preset runtime
 - `npm run verify:theme-preset-ssr-runtime` — checks that a fixed preset is complete on the server-rendered first paint
 - `npm run verify:theme-geometry-runtime` — checks that each preset renders the geometry it declares
+- `npm run verify:invalid-field-border-runtime` — checks that the border of every kind of invalid field takes the error colour in every theme, in light, dark and forced colours
 - `npm run verify:component-catalog-parity` — fails when a public component is neither in the pattern registry nor exempted
 <!-- gds:commands:end -->
 
