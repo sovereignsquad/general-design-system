@@ -1,7 +1,7 @@
 # Chart Tokens
 
 Status: Active SSOT
-Version: 7.18.0
+Version: 7.18.1
 Last updated: 2026-11-13
 
 The `--gds-chart-*` roles colour the GDS chart renderers (`GdsAreaChart`, `GdsLineChart` and the

@@ -1,7 +1,7 @@
 {
   "name": "reference-vite",
   "private": true,
-  "version": "7.18.0",
+  "version": "7.18.1",
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
@@ -11,8 +11,8 @@
     "@floating-ui/core": "^1.7.5",
     "@mantine/core": "^7.9.0",
     "@mantine/hooks": "^7.9.0",
-    "@sovereignsquad/gds-core": "7.18.0",
-    "@sovereignsquad/gds-theme": "7.18.0",
+    "@sovereignsquad/gds-core": "7.18.1",
+    "@sovereignsquad/gds-theme": "7.18.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
