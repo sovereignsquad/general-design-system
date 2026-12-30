@@ -110,6 +110,8 @@ export * from './DocsPageShell';
 export * from './GdsBreadcrumbs';
 export * from './GdsTabNav';
 export * from './EditorialHero';
+export * from './GdsGeneratedThumbnail';
+export * from './GdsGeneratedHero';
 export * from './FeatureBand';
 export * from './MapPanel';
 export * from './PublicFlowShell';

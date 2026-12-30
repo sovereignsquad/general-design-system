@@ -32,7 +32,7 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 388,
+      "measured": 390,
       "value": 391,
       "direction": "max",
       "unit": "count",
@@ -62,7 +62,7 @@
     },
     {
       "key": "undeclaredMantineDependencies",
-      "measured": 70,
+      "measured": 69,
       "value": 70,
       "direction": "max",
       "unit": "count",

@@ -3,6 +3,7 @@ import { Group, Stack, Text } from '@mantine/core';
 
 /** Props for {@link PublicSiteFooter}. */
 export interface PublicSiteFooterProps {
+  /** Main content line; text or block content. */
   children?: ReactNode;
   /** Secondary meta line (e.g. copyright), shown dimmed below the main content. */
   meta?: ReactNode;
@@ -12,10 +13,10 @@ export interface PublicSiteFooterProps {
 export function PublicSiteFooter({ children, meta }: PublicSiteFooterProps) {
   return (
     <Stack component="footer" gap="stack-gap-xtight">
-      {children ? <Text size="sm">{children}</Text> : null}
+      {children ? <Text component="div" size="sm">{children}</Text> : null}
       {meta ? (
         <Group gap="inline-gap-tight">
-          <Text size="xs" c="dimmed">
+          <Text component="div" size="xs" c="dimmed">
             {meta}
           </Text>
         </Group>

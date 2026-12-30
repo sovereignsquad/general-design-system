@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text, GridCol } from '@mantine/core';
+import { AspectRatio, Box, Button, Grid, Group, Paper, Skeleton, Stack, Text, GridCol } from '@mantine/core';
 import { GdsPageTitle } from './GdsExampleScope.client';
 import { AccentPanel } from './AccentPanel';
 import { CtaButtonGroup } from './CtaButtonGroup';
@@ -79,70 +79,28 @@ function resolveActionVariant(
 }
 
 function HeroAction({ action, variant }: { action: EditorialHeroAction; variant: 'filled' | 'default' | 'subtle' }) {
-  const content = (
-    <Anchor
-      href={action.href}
-      onClick={action.onClick}
-      aria-disabled={action.disabled || action.loading || undefined}
-      underline="never"
-      data-gds-link-tone="text"
-      c={variant === 'filled' ? 'white' : undefined}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
-        borderRadius: 'var(--gds-radius-button)',
-        fontWeight: 600,
-        minHeight: '2.5rem',
-        border: variant === 'default' ? '1px solid var(--mantine-color-default-border)' : '1px solid transparent',
-        background:
-          variant === 'filled'
-            ? 'var(--mantine-color-violet-filled)'
-            : variant === 'subtle'
-              ? 'transparent'
-              : 'var(--mantine-color-default)',
-        opacity: action.disabled ? 0.6 : 1,
-        pointerEvents: action.disabled ? 'none' : undefined,
-      }}
-    >
-      {action.loading ? 'Loading…' : action.label}
-    </Anchor>
-  );
+  const inactive = Boolean(action.disabled || action.loading);
+  // Without `variant` Mantine fills the button, and a preset whose primary is red still paints it as the primary.
+  const shared = { variant: variant === 'filled' ? undefined : variant, size: 'md', loading: action.loading, 'data-gds-button-wrap': '' } as const;
 
-  if (!action.href) {
+  if (action.href) {
+    // A link has no disabled state: without a target it cannot be followed or focused.
     return (
-      <Box
-        component="button"
-        type="button"
-        onClick={action.onClick}
-        disabled={action.disabled || action.loading}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 'var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)',
-          borderRadius: 'var(--gds-radius-button)',
-          fontWeight: 600,
-          minHeight: '2.5rem',
-          border: variant === 'default' ? '1px solid var(--mantine-color-default-border)' : '1px solid transparent',
-          background:
-            variant === 'filled'
-              ? 'var(--mantine-color-violet-filled)'
-              : variant === 'subtle'
-                ? 'transparent'
-                : 'var(--mantine-color-default)',
-          color: variant === 'filled' ? 'white' : 'inherit',
-          cursor: action.disabled ? 'not-allowed' : 'pointer',
-          opacity: action.disabled ? 0.6 : 1,
-        }}
+      <Button
+        {...shared}
+        component="a"
+        {...(inactive ? { role: 'link', 'aria-disabled': true, 'data-disabled': true } : { href: action.href, onClick: action.onClick })}
       >
-        {action.loading ? 'Loading…' : action.label}
-      </Box>
+        {action.label}
+      </Button>
     );
   }
 
-  return content;
+  return (
+    <Button {...shared} type="button" disabled={action.disabled} onClick={action.onClick}>
+      {action.label}
+    </Button>
+  );
 }
 
 function LoadingHero({ compact }: { compact: boolean }) {

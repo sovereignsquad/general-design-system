@@ -51,6 +51,12 @@ The role form takes `primary`, `page` and `text`, and optionally `accent`, `succ
 
 The deprecated five-colour form, `createBrandTheme({ brandColors, fonts })`, maps onto it: `navy` to `primary` and `text`, `terracotta` to `accent`, `sage` to `success`, `cream` to `page` and `slate` to `textSecondary`. In the dark scheme `primary` is `cream`.
 
+A `primary` per scheme needs a shade per scheme, since one ramp step cannot hold two colours. When `primaryShade` is one number, the light primary sits on it and the dark one two steps away: `6` gives `{ light: 6, dark: 8 }`.
+
+**Page and panels.** `GdsProvider` paints the `page` colour on the page and the `surface` colour on `Paper` and `Card`: the role and five-colour forms set `--gds-neutral-page` and `--gds-neutral-panel` from `--gds-bg-page` and `--gds-bg-card`, in both schemes. Set a neutral token in `cssVariables` to paint something else. A dark `page` stays dark in the light scheme, where Mantine's input backgrounds are white; run such a brand with `forceColorScheme="dark"`. The named forms take no page colour and keep the Mantine page.
+
+**Label of a filled button.** `--gds-action-fill-fg` is measured against the primary. When Mantine's next shade does not carry that label at 4.5:1, the hover fill moves away from the label instead: lighter under a dark label, darker under a light one. The same holds for a filled control with Mantine's `autoContrast`, in every theme built on `gdsTheme`. A label set by hand, and the white label Mantine uses without `autoContrast`, are not measured.
+
 ### What `GdsProvider` does with `theme`
 
 `theme` replaces `gdsTheme`; it is not merged onto it. `GdsProvider` adds only the governed `light` variant resolver (`withGdsGovernedVariants`) and passes the result to `MantineProvider`, which merges it onto Mantine's own defaults. A theme that does not descend from `gdsTheme` renders without what `gdsTheme` defines in `packages/gds-theme/src/theme.ts`:
@@ -78,7 +84,7 @@ The channel that puts brand `--gds-*` role values on the page.
 
 `theme.other.gdsCssVariables` entries named `--gds-neutral-*` replace Mantine's neutral variables, which the role tokens do not reach. A base name applies to the light scheme and its `-dark` twin to the dark scheme; an unset scheme keeps the Mantine default. The values are not contrast-checked: the consumer measures them.
 
-Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps.
+Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps. `createBrandTheme` with `roles` or `brandColors` sets the page and panel tokens itself.
 
 | Token | Use |
 | --- | --- |
@@ -588,7 +594,6 @@ Under a theme preset, a Mantine `Anchor` takes the link colour `--gds-vibe-link`
 
 Links that read in the text colour on purpose carry `data-gds-link-tone="text"`:
 - the card-title link in `ReferenceLinkGrid`;
-- `EditorialHero` actions, which are drawn as buttons;
 - the `EditorialCard` arrow;
 - `PublicNav` items;
 - `BottomTabBar` items.

@@ -3,6 +3,7 @@ import { displayContrastRatio, roundContrastRatio, wcagLuminance, wcagRatio } fr
 import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@mantine/core';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme, gdsTheme } from './theme';
+import { withReadableFilledHover } from './filled-hover';
 import { blend, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
 import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
@@ -830,6 +831,11 @@ function contrastErrors(findings: GdsBrandContrastFinding[]): GdsTokenValidation
   }));
 }
 
+/** A primary per scheme needs a shade per scheme: one ramp step cannot hold both colours. */
+function singlePrimaryShade(shade: number, perScheme: boolean): { light: number; dark: number } {
+  return { light: shade, dark: perScheme ? (shade <= 7 ? shade + 2 : shade - 2) : shade };
+}
+
 function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'brand'): RoleBrandThemeResult {
   const inputFindings = validateRoles(opts.roles);
   if (inputFindings.length > 0) {
@@ -838,7 +844,7 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
   const perScheme = typeof opts.roles.primary === 'object' && !Array.isArray(opts.roles.primary);
   const shade = typeof opts.primaryShade === 'object'
     ? opts.primaryShade
-    : { light: opts.primaryShade ?? 6, dark: opts.primaryShade ?? (perScheme ? 8 : 6) };
+    : singlePrimaryShade(opts.primaryShade ?? 6, perScheme);
   const schemes = resolveGdsBrandSchemeColors(opts.roles, shade);
 
   const axes = resolveBrandAxes({}, opts);
@@ -850,6 +856,14 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
 
   const extra = readCssVariableOptions(opts.cssVariables);
   const variables = { ...cssVariables, ...extra };
+  // The page and the panels on it take the brand's own colours, replaced ones included.
+  const painted = {
+    ...cssVariables,
+    '--gds-neutral-page': variables['--gds-bg-page'],
+    '--gds-neutral-page-dark': variables['--gds-bg-page-dark'],
+    '--gds-neutral-panel': variables['--gds-bg-card'],
+    '--gds-neutral-panel-dark': variables['--gds-bg-card-dark'],
+  };
   const measured = measureRoleContrast(schemes, cssVariables);
   const fills = { [ROLE_FILL]: schemes.light.primary, [`${ROLE_FILL}-dark`]: schemes.dark.primary };
   const replaced = measureReplacedPairs(ROLE_PAIRS, { ...variables, ...fills }, extra);
@@ -876,16 +890,15 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
     primaryColor: 'brand',
     primaryShade: shade as MantineTheme['primaryShade'],
     colors,
-    // A filled primary button labels itself with the measured foreground.
+    // A filled primary button labels itself with the measured foreground, at rest and on hover.
     variantColorResolver: (input) => {
-      const base = gdsTheme.variantColorResolver!(input);
-      return input.variant === 'filled' && (!input.color || input.color === 'brand')
-        ? { ...base, color: 'var(--gds-action-fill-fg)' }
-        : base;
+      if (input.variant !== 'filled' || (input.color && input.color !== 'brand')) return gdsTheme.variantColorResolver!(input);
+      const base = gdsTheme.variantColorResolver!({ ...input, autoContrast: false });
+      return withReadableFilledHover({ ...base, color: 'var(--gds-action-fill-fg)' }, input.theme, 'brand');
     },
     other: {
       gdsBrandThemeId: themeId,
-      gdsCssVariables: cssVariables,
+      gdsCssVariables: painted,
       ...brandLayoutStructure(axes, opts, themeId),
     },
   };
@@ -900,7 +913,7 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
     new Set([schemes.light.accent, schemes.dark.accent].map(normalizeColorLiteral)));
 
   const tokenGraph = buildRoleTokenGraph(schemes, cssVariables);
-  return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile, contrast: { ok: findings.length === 0, findings } };
+  return { ...withCssVariables(mantineTheme, painted, extra), tokenGraph, designRuleProfile, contrast: { ok: findings.length === 0, findings } };
 }
 
 function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {}): BrandThemeResult {
