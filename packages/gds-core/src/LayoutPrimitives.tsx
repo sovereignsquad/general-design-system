@@ -11,8 +11,8 @@ export type GdsLayoutBreakpoint = 'base' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
  * `2xl` is 1.5× `xl`.
  */
 export type GdsLayoutToken = 0 | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | GdsSpaceRoleKey;
-/** Width/size token: the spacing tokens plus named content widths (`aside`, `content`, `narrow`, `page`, `wide`) and `full` (100%). */
-export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
+/** Width/size token: the spacing tokens plus named content widths (`tile`, `aside`, `content`, `narrow`, `page`, `wide`) and `full` (100%). */
+export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'tile' | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
 /** Either a single value applied at all breakpoints, or a partial per-breakpoint map. */
 export type GdsResponsiveValue<T> = T | Partial<Record<GdsLayoutBreakpoint, T>>;
 /** Cross-axis (`align-items`) alignment keyword. */
@@ -163,6 +163,7 @@ const sizeTokenMap: Record<GdsLayoutSize, string> = {
   lg: 'var(--mantine-spacing-lg)',
   xl: 'var(--mantine-spacing-xl)',
   '2xl': 'calc(var(--mantine-spacing-xl) * 1.5)',
+  tile: '9rem',
   aside: '18rem',
   content: '42rem',
   narrow: '56rem',

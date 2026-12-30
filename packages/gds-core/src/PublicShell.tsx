@@ -52,6 +52,11 @@ export interface PublicShellProps {
   actions?: ReactNode;
   footer?: ReactNode;
   mobileNavigation?: ReactNode;
+  /**
+   * Content that spans the whole width of the shell, directly under the header and above the page
+   * content, such as a poster `EditorialHero` with its facts band.
+   */
+  hero?: ReactNode;
   children: ReactNode;
   headerBordered?: boolean;
   compact?: boolean;
@@ -97,6 +102,9 @@ export interface PublicShellProps {
 }
 
 const navigationActivationSelector = 'a[href], button, [role="menuitem"], [data-gds-nav-close]';
+
+/** The container size behind each content width of a theme; `full` has none. */
+const CONTENT_WIDTH_CONTAINER = { auto: 'lg', narrow: 'sm', standard: 'md', wide: 'xl', full: 'xl' } as const;
 
 function isNavigationActivationTarget(target: EventTarget | null) {
   return target instanceof HTMLElement && Boolean(target.closest(navigationActivationSelector));
@@ -168,6 +176,7 @@ export function PublicShell({
   actions,
   footer,
   mobileNavigation,
+  hero,
   children,
   headerBordered = true,
   compact = false,
@@ -191,6 +200,10 @@ export function PublicShell({
         : 'sheet');
   const resolvedNavigation = navigation ?? (navItems ? <PublicNav items={navItems} activeId={activeNavId} /> : null);
   const containerSize = maxContentWidth ?? (compact ? 'md' : 'var(--gds-layout-content-width, var(--container-size-lg))');
+  // A full-width band in the hero slot lines its text up with the container below it.
+  const bandWidth = typeof maxContentWidth === 'number' ? `${maxContentWidth}px`
+    : !maxContentWidth && !compact && structure.contentWidth === 'full' ? '100cqi'
+      : `var(--gds-layout-container-width-${maxContentWidth ?? (compact ? 'md' : CONTENT_WIDTH_CONTAINER[structure.contentWidth])})`;
   const { enabled: enlarged } = useGdsAccessibilityMode();
   const scaled = (size: string) => (enlarged ? `calc(${size} * var(--gds-text-scale))` : size);
   const baseHeaderHeight =
@@ -301,6 +314,7 @@ export function PublicShell({
           },
         } : undefined)}
       >
+        {hero ? <div data-gds-shell-hero="" style={{ '--gds-band-content-width': bandWidth } as CSSProperties}>{hero}</div> : null}
         <Container
           size={containerSize}
           pt={centredTopPadding}

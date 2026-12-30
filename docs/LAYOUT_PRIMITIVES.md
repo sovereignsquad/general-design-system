@@ -54,7 +54,7 @@ The accepted values are the types in `packages/gds-core/src/LayoutPrimitives.tsx
 
 - breakpoints (`GdsLayoutBreakpoint`): `base`, `xs`, `sm`, `md`, `lg`, `xl`
 - spacing for `gap`, `padding`, `margin` and `bleed` (`GdsLayoutToken`): `0`, `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`. `2xl` is `xl × 1.5`, declared by the layout primitives separately from the density-axis `2xl`. `3xl` is not accepted.
-- widths for `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth` and `GdsGrid` `minColumnWidth` (`GdsLayoutSize`): the spacing names except `0`, plus `aside`, `content`, `narrow`, `page`, `wide`, `full`. The named widths are fixed `rem` values, not axis tokens.
+- widths for `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth` and `GdsGrid` `minColumnWidth` (`GdsLayoutSize`): the spacing names except `0`, plus `tile` (a narrow column for picture tiles), `aside`, `content`, `narrow`, `page`, `wide`, `full`. The named widths are fixed `rem` values, not axis tokens.
 
 How these steps compare with Mantine props, `safeStyle` and the axis variables, and which values have no step, is in [`SAFE_STYLING.md`](SAFE_STYLING.md#spacing-size-and-type-steps-by-prop).
 

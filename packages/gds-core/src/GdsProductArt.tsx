@@ -1,0 +1,134 @@
+import type { CSSProperties } from 'react';
+import { gdsSeededRandom } from './generated-art-engine';
+import { gdsLongestWord } from './poster-text';
+
+/** Pack a product is drawn as. */
+export type GdsProductArtShape = 'box' | 'jar' | 'tin' | 'pouch';
+
+/** Theme colour of a drawn pack. `inverse` is the theme's dark band, `surface` its card. */
+export type GdsProductArtTone = 'brand' | 'inverse' | 'accent' | 'surface';
+
+/** What one drawn pack shows. */
+export interface GdsProductArtPack {
+  /** Product name, printed on the label. */
+  name: string;
+  /** Defaults to one picked from the name, always the same for the same name. */
+  shape?: GdsProductArtShape;
+  /** Defaults to one picked from the name. */
+  tone?: GdsProductArtTone;
+  /** Short line above the name, such as the category. */
+  eyebrow?: string;
+  /** Short line below the name, such as the weight. */
+  detail?: string;
+}
+
+/** Props for {@link GdsProductArt}. */
+export interface GdsProductArtProps extends GdsProductArtPack {
+  /** Centres the pack on a quiet 4:3 ground, ready for a card's media slot. */
+  framed?: boolean;
+  /** Accessible name; defaults to the product name. */
+  label?: string;
+  /** Hides the picture from assistive technology. Use it where the name is written beside it. */
+  decorative?: boolean;
+  className?: string;
+}
+
+/** Props for {@link GdsProductArtGroup}. */
+export interface GdsProductArtGroupProps {
+  /** Packs, start to end; the first four are drawn. */
+  products: GdsProductArtPack[];
+  /** Accessible name; defaults to the product names. */
+  label?: string;
+  /** Hides the drawing from assistive technology, for names that are written beside it. */
+  decorative?: boolean;
+  className?: string;
+}
+
+const SHAPES: GdsProductArtShape[] = ['box', 'jar', 'tin', 'pouch'];
+const TONES: GdsProductArtTone[] = ['brand', 'inverse', 'accent', 'surface'];
+
+/** Drawings share a width of 100 units; each has its own height. */
+const HEIGHT: Record<GdsProductArtShape, number> = { box: 122, jar: 122, tin: 84, pouch: 138 };
+
+const DRAWING = {
+  box: (
+    <>
+      <path data-part="shade" d="M84 20 97 9v98l-13 11Z" />
+      <path data-part="light" d="M4 20 17 9h80L84 20Z" />
+      <path data-part="body" d="M4 20h80v98H4Z" />
+    </>
+  ),
+  jar: (
+    <>
+      <path data-part="body" d="M10 26h80v76q0 16-16 16H26q-16 0-16-16Z" />
+      <path data-part="light" d="M14 31h4v70q0 5 2 9-6-2-6-10Z" />
+      <rect data-part="lid" x="5" y="5" width="90" height="19" rx="3" />
+    </>
+  ),
+  tin: (
+    <>
+      <path data-part="body" d="M4 15v55q0 11 46 11t46-11V15Z" />
+      <path data-part="shade" d="M88 15h8v55q0 4-8 7Z" />
+      <ellipse data-part="lid" cx="50" cy="14" rx="46" ry="10" />
+      <ellipse data-part="rim" cx="50" cy="13" rx="38" ry="6.5" />
+    </>
+  ),
+  pouch: (
+    <>
+      <path data-part="body" d="M7 17h86l-3 60 5 57H5l5-57Z" />
+      <path data-part="shade" d="M5 134q45-17 90 0Z" />
+      <path data-part="lid" d="M6 4h88v13H6Z" />
+      <path data-part="rim" d="M12 10.5h76" />
+    </>
+  ),
+} satisfies Record<GdsProductArtShape, unknown>;
+
+const pick = <T,>(options: T[], random: () => number) => options[Math.floor(random() * options.length)];
+
+function Pack({ name, shape, tone, eyebrow, detail }: GdsProductArtPack) {
+  const random = gdsSeededRandom(name);
+  const defaults = { shape: pick(SHAPES, random), tone: pick(TONES, random) };
+  const drawn = shape ?? defaults.shape;
+  return (
+    <span
+      data-gds-product-pack={drawn}
+      data-tone={tone ?? defaults.tone}
+      style={{ '--gds-pack-ratio': `100 / ${HEIGHT[drawn]}`, '--gds-poster-word': gdsLongestWord(name) } as CSSProperties}
+    >
+      <svg viewBox={`0 0 100 ${HEIGHT[drawn]}`} aria-hidden="true" focusable="false">{DRAWING[drawn]}</svg>
+      <span data-gds-product-label="">
+        {eyebrow ? <span data-gds-product-line="" dir="auto">{eyebrow}</span> : null}
+        <span data-gds-product-name="" dir="auto">{name}</span>
+        {detail ? <span data-gds-product-line="" dir="auto">{detail}</span> : null}
+      </span>
+    </span>
+  );
+}
+
+const semantics = (label: string, decorative: boolean) => (decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label });
+
+/**
+ * A drawn product pack for a product without a photo: a box, jar, tin or pouch in the theme's
+ * colours with the product's name on the label. It scales with the width it is given.
+ *
+ * @example
+ * <GdsProductArt name="Fig jam" shape="jar" tone="brand" detail="220 g" framed />
+ */
+export function GdsProductArt({ framed = false, label, decorative = false, className, ...pack }: GdsProductArtProps) {
+  return (
+    <span data-gds-product-art={framed ? 'framed' : 'plain'} className={className} {...semantics(label ?? pack.name, decorative)}>
+      <Pack {...pack} />
+    </span>
+  );
+}
+
+/** One to four drawn packs side by side, each a little tilted, such as for the media side of a hero. */
+export function GdsProductArtGroup({ products, label, decorative = false, className }: GdsProductArtGroupProps) {
+  const packs = products.slice(0, 4);
+  const names = packs.map((pack) => pack.name).join(', ');
+  return (
+    <span data-gds-product-art="group" data-count={packs.length} className={className} {...semantics(label ?? names, decorative)}>
+      {packs.map((pack, index) => <Pack key={`${pack.name}-${index}`} {...pack} />)}
+    </span>
+  );
+}

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Box, Paper } from '@mantine/core';
 import { GdsExampleScope } from './GdsExampleScope.client';
+import { ShellVariableScope } from './ShellVariableScope.client';
 
 /** Props for {@link BoundedPreviewSurface}. */
 export interface BoundedPreviewSurfaceProps {
@@ -14,7 +15,8 @@ export interface BoundedPreviewSurfaceProps {
 /**
  * Contains fixed-position preview internals so shell demos cannot paint over the
  * surrounding docs route on narrow screens. Its content is a {@link GdsExampleScope}: a page
- * shell inside titles itself with an `h2` and leaves `document.title` alone.
+ * shell inside titles itself with an `h2` and leaves `document.title` alone, and its header and
+ * navigation sizes do not reach the shell of the page around it.
  */
 export function BoundedPreviewSurface({
   children,
@@ -39,7 +41,9 @@ export function BoundedPreviewSurface({
         }}
       >
         <Box data-gds-bounded-preview-surface-inner style={{ inlineSize: '100%', minHeight: '100%' }}>
-          <GdsExampleScope>{children}</GdsExampleScope>
+          <ShellVariableScope>
+            <GdsExampleScope>{children}</GdsExampleScope>
+          </ShellVariableScope>
         </Box>
       </Box>
     </Paper>

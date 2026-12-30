@@ -2,8 +2,11 @@ import type { ReactNode } from 'react';
 import { Anchor, AspectRatio, Box, Grid, Group, Paper, Skeleton, Stack, Text, GridCol } from '@mantine/core';
 import { GdsPageTitle } from './GdsExampleScope.client';
 import { AccentPanel } from './AccentPanel';
+import { EditorialHeroPoster, type EditorialHeroBadge } from './EditorialHeroPoster';
 import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
+
+export type { EditorialHeroBadge } from './EditorialHeroPoster';
 
 /** A call-to-action rendered in the hero; links when `href` is set, otherwise a button. First action defaults to primary. */
 export type EditorialHeroAction = {
@@ -40,6 +43,22 @@ export interface EditorialHeroProps {
   mediaPosition?: 'right' | 'left';
   /** Overlay fade applied over the media. Defaults to `soft-start`. */
   mediaFade?: 'none' | 'soft-start' | 'background-blend' | 'background-match' | 'mask-soft-edge';
+  /**
+   * `fill` stretches the picture or video over the whole media column and crops it to fit; `natural`
+   * (default) keeps its own size.
+   */
+  mediaFit?: 'natural' | 'fill';
+  /**
+   * `poster` is a full-width band: a large headline on `tone`, and a media side in the other colour
+   * with a diagonal split. The two sides stack in a narrow space. Render it outside the page's
+   * padding, such as in the `hero` slot of `PublicShell`. Defaults to `card`. A poster takes no
+   * `mediaFade` or `surfaceVariant`, and draws no placeholder when `media` is left out.
+   */
+  layout?: 'card' | 'poster';
+  /** Ground of a poster's headline: the theme's dark band (default) or its brand colour. */
+  tone?: 'inverse' | 'brand';
+  /** Round tilted mark on the media side of a poster. */
+  badge?: EditorialHeroBadge;
   /** Text/content alignment. Defaults to `start`. */
   align?: 'start' | 'center';
   /** Tighter spacing/padding. Defaults to `false`. */
@@ -187,11 +206,13 @@ function MediaFrame({
   media,
   mediaAlt,
   mediaFade,
+  fill,
   className,
 }: {
   media?: ReactNode;
   mediaAlt?: string;
   mediaFade: EditorialHeroProps['mediaFade'];
+  fill: boolean;
   className?: string;
 }) {
   let overlayBackground: string | null = null;
@@ -215,6 +236,7 @@ function MediaFrame({
       component="figure"
       m={0}
       className={className}
+      data-gds-hero-media-fill={fill ? '' : undefined}
       style={{
         position: 'relative',
         overflow: 'hidden',
@@ -244,7 +266,11 @@ function MediaFrame({
  * CTAs with a media figure, on a bordered surface. Renders a skeleton while
  * `loading`, and an error panel in place of the media when `error` is set.
  */
-export function EditorialHero({
+export function EditorialHero(props: EditorialHeroProps) {
+  return props.layout === 'poster' ? <EditorialHeroPoster {...props} actions={props.actions ?? []} /> : <EditorialHeroCard {...props} />;
+}
+
+function EditorialHeroCard({
   eyebrow,
   title,
   description,
@@ -254,6 +280,7 @@ export function EditorialHero({
   mediaAlt,
   mediaPosition = 'right',
   mediaFade = 'soft-start',
+  mediaFit = 'natural',
   align = 'start',
   compact = false,
   loading = false,
@@ -333,7 +360,7 @@ export function EditorialHero({
       {error}
     </AccentPanel>
   ) : (
-    <MediaFrame media={media} mediaAlt={mediaAlt} mediaFade={mediaFade} className={classNames?.media} />
+    <MediaFrame media={media} mediaAlt={mediaAlt} mediaFade={mediaFade} fill={mediaFit === 'fill'} className={classNames?.media} />
   );
 
   const textCol = (
@@ -343,7 +370,7 @@ export function EditorialHero({
   );
 
   const mediaCol = (
-    <GridCol span={{ base: 12, md: 6 }} order={{ base: 2, md: mediaPosition === 'left' ? 1 : 2 }}>
+    <GridCol span={{ base: 12, md: 6 }} order={{ base: 2, md: mediaPosition === 'left' ? 1 : 2 }} style={mediaFit === 'fill' ? { alignSelf: 'stretch' } : undefined}>
       {mediaSlot}
     </GridCol>
   );
