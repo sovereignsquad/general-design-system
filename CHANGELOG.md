@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.17.0 - 2026-12-30 — Enlarged headers, filled side panels and the unread total
 
 ### Enlarged text and the side of the camera (#1304)
 

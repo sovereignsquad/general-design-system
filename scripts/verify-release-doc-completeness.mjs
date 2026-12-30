@@ -57,6 +57,8 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'getGdsThemeColors', since: '7.15.0', surface: 'theme colours for manifests and build scripts' },
   // 7.16.0 — hidden column names
   { marker: 'hideLabel', since: '7.16.0', surface: 'DataTable column name for screen readers only' },
+  // 7.17.0 — enlarged headers and the camera side
+  { marker: 'safeAreaSides', since: '7.17.0', surface: 'side inset only beside the camera' },
 ];
 
 const contentsByFile = Object.fromEntries(
