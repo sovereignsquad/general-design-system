@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { GdsDocumentTitleProvider } from './GdsDocumentTitle.client';
 import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Text, Transition, VisuallyHidden } from '@mantine/core';
 import type { NativeSelectProps } from '@mantine/core';
-import { useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsContentWidthMode, GdsHeaderAlign } from '@sovereignsquad/gds-theme';
 import { DiscoveryShell } from './DiscoveryShell';
 import type { GdsKeyboardOpenBehavior } from './DiscoveryShell';
@@ -166,6 +166,8 @@ export function DocsShell({
   const structure = useGdsLayoutStructure();
   const contentWidth = contentWidthProp ?? structure.contentWidth;
   const centered = (headerAlignProp ?? structure.headerAlign) === 'center';
+  // Enlarged, the brand and the actions take a row each once they no longer fit side by side.
+  const { enabled: enlarged } = useGdsAccessibilityMode();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { t } = useGdsTranslation();
   const inlineNavId = `gds-docs-shell-inline-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -197,9 +199,11 @@ export function DocsShell({
           style={{
             alignItems: 'center',
             columnGap: 'var(--gds-space-inline-gap-xtight)',
-            display: 'grid',
-            gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
-            overflow: 'hidden',
+            ...(enlarged ? { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between' } : {
+              display: 'grid',
+              gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
+              overflow: 'hidden',
+            }),
           }}
         >
           <Group
@@ -209,7 +213,7 @@ export function DocsShell({
             wrap="nowrap"
             miw={0}
             justify={centered ? 'center' : undefined}
-            style={{ overflow: 'hidden', gridColumn: centered ? 2 : undefined }}
+            style={enlarged ? undefined : { overflow: 'hidden', gridColumn: centered ? 2 : undefined }}
           >
             {mobileNavigationMode === 'inline-collapse' && mobileNavigation ? (
               <>
@@ -252,9 +256,7 @@ export function DocsShell({
               maw="100%"
               style={{
                 display: 'block',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
+                ...(enlarged ? undefined : { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
               }}
             >
               {compactBrand ? (
@@ -276,8 +278,8 @@ export function DocsShell({
             wrap="nowrap"
             justify="flex-end"
             miw={0}
-            style={{ overflow: 'hidden', gridColumn: centered ? 3 : undefined }}
-            maw={{ base: compactBrand ? '64vw' : '46vw', sm: '40vw' }}
+            style={enlarged ? undefined : { overflow: 'hidden', gridColumn: centered ? 3 : undefined }}
+            maw={enlarged ? '100%' : { base: compactBrand ? '64vw' : '46vw', sm: '40vw' }}
           >
             {actions}
           </Group>

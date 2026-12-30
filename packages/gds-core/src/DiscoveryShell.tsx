@@ -13,6 +13,7 @@ import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
+import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
 import { useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
@@ -113,6 +114,8 @@ export interface DiscoveryShellProps {
    * Header height; defaults to `var(--gds-layout-header-height, 60px)`, or
    * `var(--gds-layout-header-height-tall, 72px)` when the header style is `tall`, and the default
    * is never below `var(--gds-layout-header-min-height, 3.25rem)`. A value given here is used as is.
+   * In accessibility mode the height follows the text size, and the header grows when its content
+   * wraps onto more rows. Taller than a third of the screen, it scrolls away with the page.
    */
   headerHeight?: number | string;
   /** Main-content padding; defaults to "md". */
@@ -168,7 +171,7 @@ export type GdsShellContentLayout = 'page' | 'anchored';
 /** See `DiscoveryShellProps.keyboardBehavior`. */
 export type GdsKeyboardOpenBehavior = 'none' | 'hide-bottom-bar' | 'fit';
 
-/** Keeps a focus ring at the edge of the anchored scroll area from being cut off. */
+/** Keeps a focus ring at the edge of the shell's scroll areas from being cut off. */
 const FOCUS_RING_ROOM = 'max(0px, var(--gds-focus-ring-width, 2px) + var(--gds-focus-ring-offset, 2px))';
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
@@ -235,11 +238,12 @@ export function DiscoveryShell({
     ? `min(${typeof scaledSidebarWidth === 'number' ? `${scaledSidebarWidth}px` : scaledSidebarWidth}, 50%)`
     : baseSidebarWidth;
   // The floor wraps the scaled default: a rem value inside it would stop the scaling.
-  const headerHeight = headerHeightProp !== undefined
+  const baseHeaderHeight = headerHeightProp !== undefined
     ? scaled(headerHeightProp)
     : `max(${scaled(headerStyle === 'tall'
       ? 'var(--gds-layout-header-height-tall, 72px)'
       : 'var(--gds-layout-header-height, 60px)')}, var(--gds-layout-header-min-height, 3.25rem))`;
+  const headerContent = useGdsHeaderContentHeight(enlarged);
   const { t } = useGdsTranslation();
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");
@@ -256,6 +260,15 @@ export function DiscoveryShell({
   // `hidden` closes the desktop column until the header toggle opens it, like `desktopCollapsible`.
   const collapsibleAtDesktop = desktopCollapsible || sidebarStyle === 'hidden';
   const overlaysContent = (isMobile && !bottomBar) || drawerAtEveryWidth;
+  // A tall header leaves too little of the screen to the page and to the open navigation: it
+  // scrolls away with the page, and shows its toggle only while the navigation is open.
+  const headerToggleOnly = headerContent.tall && overlaysContent && opened;
+  const headerReleased = headerContent.tall && !headerToggleOnly && !anchored;
+  // A sidebar beside the content goes with the header, at the height of the whole screen.
+  const navigationReleased = headerReleased && !overlaysContent;
+  const headerHeight = headerContent.height && !headerToggleOnly
+    ? `max(${typeof baseHeaderHeight === 'number' ? rem(baseHeaderHeight) : baseHeaderHeight}, ${headerContent.height}px)`
+    : baseHeaderHeight;
   const footerAtThisWidth = bottomBar || (Boolean(footer) && phoneNavigation !== 'bottom-bar');
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
@@ -272,7 +285,8 @@ export function DiscoveryShell({
   // The top safe-area inset is added above the header's content.
   const insetHeaderHeight = `calc(${typeof headerHeight === 'number' ? rem(headerHeight) : headerHeight} + var(--gds-safe-area-inset-top, 0px))`;
   const headerOffset = headerHidden ? '0px' : insetHeaderHeight;
-  const scrollOffset = fit ? `calc(${keyboard.visibleTop}px + ${headerOffset})` : headerOffset;
+  const heldHeaderOffset = headerReleased ? '0px' : headerOffset;
+  const scrollOffset = fit ? `calc(${keyboard.visibleTop}px + ${heldHeaderOffset})` : heldHeaderOffset;
   const keyboardInset = fit ? keyboard.inset : 0;
   const bottomBarHeight = scaled('var(--gds-layout-bottom-bar-height, 64px)');
   const footerBarHeight = bottomBar ? bottomBarHeight : scaled('var(--gds-layout-footer-height, 68px)');
@@ -427,11 +441,12 @@ export function DiscoveryShell({
         style={{
           paddingTop: 'var(--gds-safe-area-inset-top, 0px)',
           // A keyboard can push the layout viewport up; the header follows the visible top.
-          ...(fit ? { top: keyboard.visibleTop } : undefined),
+          ...(fit && !headerReleased ? { top: keyboard.visibleTop } : undefined),
+          ...(headerReleased ? { position: 'absolute' } : undefined),
           ...(headerHidden ? { visibility: 'hidden' } : undefined),
         }}
       >
-        <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" {...sideGutters}>
+        <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" align={headerReleased ? 'flex-start' : 'center'} {...sideGutters}>
           {hideMobileNavigationToggle || bottomBar ? null : (
             <Burger
               ref={mobileToggleRef}
@@ -455,7 +470,11 @@ export function DiscoveryShell({
               aria-controls={navbarId}
             />
           ) : null}
-          <Box className="gds-shell-header-content" style={{ flex: 1, minWidth: 0 }}>
+          <Box
+            ref={headerContent.contentRef}
+            className="gds-shell-header-content"
+            style={{ flex: 1, minWidth: 0, ...(enlarged ? { padding: FOCUS_RING_ROOM, margin: `0 calc(-1 * ${FOCUS_RING_ROOM})` } : undefined), ...(headerToggleOnly ? { visibility: 'hidden' } : undefined) }}
+          >
             {header}
           </Box>
         </Group>
@@ -467,7 +486,7 @@ export function DiscoveryShell({
         p="panel-padding"
         data-gds-mobile-navbar-open={isMobile && opened ? 'true' : undefined}
         {...navigationPadding}
-        style={openMobileNavbarStyle}
+        style={navigationReleased ? { position: 'absolute', height: '100dvh' } : openMobileNavbarStyle}
         onClickCapture={(event) => {
           if (closeMobileNavigationOnItemSelect && opened && overlaysContent && isNavigationActivationTarget(event.target)) {
             close();

@@ -2598,12 +2598,26 @@ html[data-gds-accessibility-mode='on'] .mantine-Button-root [data-position],
 html[data-gds-accessibility-mode='on'] .mantine-Button-root[data-gds-brand-button='gradient'] {
   font-size: var(--gds-font-size-sm) !important;
 }
-/* A header row wider than the screen scrolls, so no control is squeezed or cut off. */
+/* A header row wider than the screen wraps onto more rows, so no control is squeezed, cut off or
+   out of sight; the shell gives the header their height. A part starts from the width of its content,
+   up to a whole row. Only a row that cannot wrap, such as a grid of fixed columns, still scrolls. */
 html[data-gds-accessibility-mode='on'] .gds-shell-header-content {
   overflow-x: auto;
 }
-html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * {
-  min-width: max-content !important;
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content > *,
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content :is(.mantine-Group-root, .mantine-Flex-root) {
+  flex-wrap: wrap !important;
+  max-width: 100%;
+}
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content > * > *,
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content :is(.mantine-Group-root, .mantine-Flex-root) > * {
+  flex-basis: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clamp] {
+  display: block;
+  overflow: visible;
 }
 /* gds:accessibility-mode-spacing:start */
 /* At phone width the wide spacing steps fall back to small ones, so the content keeps the screen.
