@@ -75,7 +75,8 @@ export interface GdsSortableListProps {
    *
    * To save the order first, return a promise and reorder `items` before it resolves. The list shows
    * the new order meanwhile and announces the move when the promise resolves. When it rejects, the row
-   * goes back and the failure is shown and announced.
+   * goes back and the failure is shown and announced. A move made while another is being saved waits
+   * for it, and is then reported against the order that was saved.
    */
   onMove: (move: GdsSortableMove) => unknown;
   /** Called with the reason when the promise of `onMove` rejects. */
@@ -84,7 +85,7 @@ export interface GdsSortableListProps {
   onDragStart?: (id: string) => void;
   /** Called when a picked up row is put back without a move, such as with Escape. */
   onDragCancel?: (id: string) => void;
-  /** Called when a picked up row is dropped, after `onMove`. `move` is `null` when it did not move. */
+  /** Called when a picked up row is dropped, after `onMove` unless the move waits for another to be saved. `move` is `null` when it did not move. */
   onDragEnd?: (id: string, move: GdsSortableMove | null) => void;
   /** Accessible name of the list. */
   label: string;
@@ -295,8 +296,10 @@ export function GdsSortableList({
   const savedIds = savedItems.map((item) => item.id);
   const ids = pending.reduce(withMove, savedIds);
   const items = pending.length ? ids.map((id) => savedItems.find((item) => item.id === id)!) : savedItems;
-  const latest = useRef({ savedIds, pending });
-  latest.current = { savedIds, pending };
+  const queue = useRef<PendingMove[]>([]);
+  const running = useRef<PendingMove | null>(null);
+  const mounted = useRef(true);
+  const latest = useRef<{ savedIds: string[]; saveNext: () => void }>({ savedIds, saveNext: () => {} });
 
   const fill = (text: string, id: string, at: number) =>
     text
@@ -319,16 +322,17 @@ export function GdsSortableList({
       ?.focus();
   });
 
-  /** Reports a move. Returns whether it is being saved, so that nothing is announced yet. */
-  const report = (move: GdsSortableMove): boolean => {
-    setFailure(null);
-    const result = onMove(move);
-    if (!(result instanceof Promise)) return false;
-    const entry: PendingMove = { id: move.id, previousId: move.previousId, nextId: move.nextId };
-    setAnnouncement('');
-    setPending((current) => [...current, entry]);
-    const settle = (text: (order: string[]) => string) => {
-      const rest = latest.current.pending.filter((other) => other !== entry);
+  const track = (entry: PendingMove, move: GdsSortableMove, result: Promise<unknown>) => {
+    running.current = entry;
+    const settle = (saved: boolean, text: (order: string[]) => string) => {
+      running.current = null;
+      queue.current = queue.current.filter((other) => other !== entry);
+      if (!mounted.current) {
+        // `items` no longer arrives, so the order that is saved is kept here.
+        if (saved) latest.current.savedIds = withMove(latest.current.savedIds, entry);
+        latest.current.saveNext();
+        return;
+      }
       // Going back re-inserts rows, which drops focus from the control in use.
       const active = document.activeElement;
       const row = active?.closest('[data-gds-sortable-item]');
@@ -339,13 +343,13 @@ export function GdsSortableList({
           control: direction ? `[data-gds-sortable-step="${direction}"]` : '[data-gds-sortable-handle]',
         };
       }
-      setPending((current) => current.filter((other) => other !== entry));
-      setAnnouncement(text(rest.reduce(withMove, latest.current.savedIds)));
+      setPending(queue.current);
+      setAnnouncement(text(queue.current.reduce(withMove, latest.current.savedIds)));
     };
     result.then(
-      () => settle(() => movedText(move.id, move.to)),
+      () => settle(true, () => movedText(move.id, move.to)),
       (error: unknown) => {
-        settle((order) => {
+        settle(false, (order) => {
           const text = fill(t('gds.sortable.notSaved', 'The move was not saved. {item} is back at position {position} of {total}'), move.id, order.indexOf(move.id));
           setFailure({ id: move.id, text });
           return text;
@@ -353,6 +357,46 @@ export function GdsSortableList({
         onMoveError?.(error, move);
       },
     );
+  };
+
+  /** Starts the next waiting move, against the order that is saved by now. */
+  const saveNext = () => {
+    while (!running.current && queue.current.length > 0) {
+      const entry = queue.current[0]!;
+      const base = latest.current.savedIds;
+      const move = gdsSortableMove(base, base.indexOf(entry.id), withMove(base, entry).indexOf(entry.id));
+      if (move) {
+        track(entry, move, new Promise((resolve) => { resolve(onMove(move)); }));
+      } else {
+        // The row is already there, or gone.
+        queue.current = queue.current.slice(1);
+        if (mounted.current) setPending(queue.current);
+      }
+    }
+  };
+  latest.current = { savedIds, saveNext };
+  // Runs after the render that brings the saved order in `items`.
+  useEffect(() => latest.current.saveNext());
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      latest.current.saveNext();
+    };
+  }, []);
+
+  /** Reports a move. Returns whether it is being saved, so that nothing is announced yet. */
+  const report = (move: GdsSortableMove): boolean => {
+    setFailure(null);
+    const entry: PendingMove = { id: move.id, previousId: move.previousId, nextId: move.nextId };
+    if (queue.current.length === 0) {
+      const result = onMove(move);
+      if (!(result instanceof Promise)) return false;
+      track(entry, move, result);
+    }
+    queue.current = [...queue.current, entry];
+    setAnnouncement('');
+    setPending(queue.current);
     return true;
   };
 

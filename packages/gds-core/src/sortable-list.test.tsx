@@ -229,6 +229,7 @@ describe('GdsSortableList', () => {
 describe('GdsSortableList saving', () => {
   function save() {
     const saves: { resolve: () => void; reject: (reason: Error) => void }[] = [];
+    const sent: string[][] = [];
     const onMoveError = vi.fn();
     function List() {
       const [items, setItems] = useState(tracks);
@@ -238,15 +239,16 @@ describe('GdsSortableList saving', () => {
           items={items}
           onMoveError={onMoveError}
           onMove={async (move) => {
+            sent.push(move.order);
             await new Promise<void>((resolve, reject) => { saves.push({ resolve, reject }); });
             setItems((current) => move.order.map((id) => current.find((item) => item.id === id)!));
           }}
         />
       );
     }
-    renderWithGds(<List />);
+    const { unmount } = renderWithGds(<List />);
     const order = () => within(screen.getByRole('list', { name: 'Playlist' })).getAllByRole('listitem').map((row) => row.getAttribute('data-gds-sortable-item'));
-    return { saves, onMoveError, order };
+    return { saves, sent, unmount, onMoveError, order };
   }
 
   it('announces a move only after it is saved', async () => {
@@ -286,6 +288,45 @@ describe('GdsSortableList saving', () => {
     expect(order()).toEqual(['b', 'c', 'a']);
     await act(async () => saves[0]!.reject(new Error('offline')));
     expect(order()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('saves one move at a time, each against the order saved before it', async () => {
+    const user = userEvent.setup();
+    const { saves, order, sent } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    expect(order()).toEqual(['b', 'c', 'a']);
+    expect(sent).toEqual([['b', 'a', 'c']]);
+
+    await act(async () => saves[0]!.resolve());
+    expect(order()).toEqual(['b', 'c', 'a']);
+    expect(sent).toEqual([['b', 'a', 'c'], ['b', 'c', 'a']]);
+    await act(async () => saves[1]!.resolve());
+    expect(order()).toEqual(['b', 'c', 'a']);
+    expect(announced()).toContain('Alpha moved to position 3 of 3');
+  });
+
+  it('leaves a failed move out of the order of the next one', async () => {
+    const user = userEvent.setup();
+    const { saves, order, sent } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    await user.click(screen.getByRole('button', { name: 'Move Charlie up' }));
+    await user.click(screen.getByRole('button', { name: 'Move Charlie up' }));
+    expect(order()).toEqual(['c', 'b', 'a']);
+    await act(async () => saves[0]!.reject(new Error('offline')));
+    expect(sent.at(-1)).toEqual(['c', 'a', 'b']);
+    await act(async () => saves[1]!.resolve());
+    expect(order()).toEqual(['c', 'a', 'b']);
+  });
+
+  it('still saves a waiting move after the list is gone', async () => {
+    const user = userEvent.setup();
+    const { saves, sent, unmount } = save();
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    await user.click(screen.getByRole('button', { name: 'Move Alpha down' }));
+    unmount();
+    await act(async () => saves[0]!.resolve());
+    expect(sent).toEqual([['b', 'a', 'c'], ['b', 'c', 'a']]);
   });
 
   it('announces a keyboard drop only after it is saved', async () => {

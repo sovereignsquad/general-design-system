@@ -11,7 +11,7 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsChatComposer inputProps` passes attributes, handlers and a `ref` to the text field. The field is now described by its character counter, and marked invalid when the text is too long.
 - `GdsPullToRefresh` gives its content `--gds-pull-to-refresh-offset`, the height of the header row and a failure message above it.
 - `GdsSortableList` takes `onDragStart`, `onDragCancel` and `onDragEnd`; `moveControls="menu"`, which opens Move up and Move down from the handle; and `rowProps` for the look of a row.
-- `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`.
+- `GdsSortableList onMove` can return a promise: the move is announced once it is saved, and a failed save puts the row back, shows and announces it, and calls `onMoveError`. Moves are saved one after the other, each against the order that was saved.
 - In accessibility mode the handle of `GdsSortableList` no longer blocks pinch zoom: a second finger puts the row back and zooms the page.
 - `GdsSwipeActions` takes `group`, so that one row at a time shows its buttons, and `onOpenChange`. Its buttons grow with the reader's text size, as `GdsActionMenu growWithText` does.
 - `GdsContextSwitcher` takes `count` and `countLabel` for an entry, a `footer` under the entries, and a `prefix` on the button, which is shortened before the current entry is.
