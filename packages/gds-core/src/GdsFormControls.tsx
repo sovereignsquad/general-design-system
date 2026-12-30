@@ -183,9 +183,11 @@ export interface GdsWizardStepperProps {
   steps: GdsWizardStep[];
   /** Index of the currently active step (clamped to a valid range). */
   activeStep: number;
+  /** Called with the step to show: by the step buttons, and by Back, Skip and Save & Next when they have no handler of their own. */
   onStepChange?: (stepIndex: number) => void;
+  /** Called when Back is pressed. Without it, Back moves to the previous step through `onStepChange`. */
   onBack?: () => void;
-  /** Advance/finish handler; the primary button shows a loading state while it resolves. */
+  /** Saves the step and moves on, or finishes. Without it, the button moves to the next step through `onStepChange`, and the last step needs this handler. */
   onSaveNext?: () => void | Promise<void>;
   backLabel?: string;
   saveNextLabel?: string;
@@ -262,9 +264,10 @@ export function GdsWizardStepper({
     return null;
   }
 
-  const skip = !current.optional ? undefined
-    : onSkip ? () => onSkip(safeIndex)
-      : onStepChange && !atLast ? () => onStepChange(safeIndex + 1) : undefined;
+  const forward = onStepChange && !atLast ? () => onStepChange(safeIndex + 1) : undefined;
+  const skip = !current.optional ? undefined : onSkip ? () => onSkip(safeIndex) : forward;
+  const back = onBack ?? (onStepChange && !atFirst ? () => onStepChange(safeIndex - 1) : undefined);
+  const saveNext = onSaveNext ?? forward;
 
   return (
     <Stack gap="form-row-gap" aria-label={ariaLabel}>
@@ -306,7 +309,7 @@ export function GdsWizardStepper({
       </Stack>
       {children}
       <Group justify="space-between" gap="inline-gap-tight">
-        <Button variant="default" onClick={onBack} disabled={loading || !(canGoBack ?? !atFirst)}>
+        <Button variant="default" onClick={back} disabled={loading || !(canGoBack ?? !atFirst)}>
           {backLabel}
         </Button>
         <Group gap="inline-gap-tight">
@@ -315,7 +318,7 @@ export function GdsWizardStepper({
               {skipLabelProp ?? t('gds.wizard.skip', 'Skip')}
             </Button>
           ) : null}
-          <Button onClick={() => { void onSaveNext?.(); }} loading={loading}>
+          <Button onClick={() => { void saveNext?.(); }} loading={loading}>
             {atLast ? finishLabel : saveNextLabel}
           </Button>
         </Group>

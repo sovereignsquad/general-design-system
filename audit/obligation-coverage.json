@@ -1,11 +1,11 @@
 {
   "evaluated": 1624,
-  "gapCount": 333,
+  "gapCount": 331,
   "excludedCount": 100,
   "byKind": {
     "prop": {
       "evaluated": 1457,
-      "gaps": 299
+      "gaps": 297
     },
     "variant": {
       "evaluated": 157,
@@ -1799,34 +1799,6 @@
     },
     {
       "atom": "GdsWizardStepperProps.steps",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "GdsWizardStepperProps.onStepChange",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "GdsWizardStepperProps.onBack",
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
