@@ -12,6 +12,7 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsMessageThread` with `height` shows Jump to latest in its own row below the messages instead of over them, keeps the focused text field focused when it is pressed, and stays at the end when its own area changes size. (#1279)
 - The anchored content keeps room for a focus ring at its edges, so the ring of the message box is drawn whole. (#1279)
 - The reference site opens an anchored chat as its own full screen at `/live-proofs/full-screen-chat`, to try on a phone. (#1279)
+- The browser checks count a visible anchored layout as page content, beside cards, panels and marked surfaces. A page still needs readable text. (#1279)
 
 ### The header and the focused field stay visible above a phone keyboard
 
