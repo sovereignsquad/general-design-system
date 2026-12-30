@@ -1,10 +1,10 @@
 {
-  "consumed": 91,
+  "consumed": 90,
   "governed": 13,
   "delegated": 7,
   "dynamic": 1,
   "laneGoverned": 8,
-  "ungovernedCount": 70,
+  "ungovernedCount": 69,
   "budget": 70,
   "rows": [
     {
@@ -31,7 +31,8 @@
       "declaredIn": "gdsTheme.black",
       "value": "#111827",
       "files": [
-        "packages/gds-core/src/PartnerDiscovery.tsx"
+        "packages/gds-core/src/PartnerDiscovery.tsx",
+        "packages/gds-theme/src/filled-hover.ts"
       ]
     },
     {
@@ -179,7 +180,6 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
-        "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/SafeStyles.tsx"
       ]
     },
@@ -191,7 +191,6 @@
         "packages/gds-core/src/BrowseCanvas.client.tsx",
         "packages/gds-core/src/ChatSurface.tsx",
         "packages/gds-core/src/DetailFactsTable.tsx",
-        "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/GdsChoiceControls.tsx",
         "packages/gds-core/src/GdsLayoutSizesReference.client.tsx",
         "packages/gds-core/src/GdsRichTextEditor.client.tsx",
@@ -578,6 +577,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/ChoiceChip.tsx",
         "packages/gds-core/src/GdsChoiceControls.tsx",
         "packages/gds-core/src/PublicNav.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
@@ -627,19 +627,10 @@
       ]
     },
     {
-      "variable": "--mantine-color-violet-filled",
-      "classification": "ungoverned",
-      "why": "no GDS theme field maps to this variable",
-      "files": [
-        "packages/gds-core/src/EditorialHero.tsx"
-      ]
-    },
-    {
       "variable": "--mantine-color-violet-light",
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
-        "packages/gds-core/src/FeatureBand.tsx",
         "packages/gds-core/src/UploadDropzone.tsx"
       ]
     },

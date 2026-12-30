@@ -245,8 +245,10 @@ export function FilterChipGroup<T extends string = string>({
           onChange={onChange}
           size="micro"
           activeStyle={{
-            color: 'var(--gds-brand-accent-action, var(--gds-brand-accent, var(--gds-vibe-accent, var(--mantine-primary-color-filled))))',
+            // The tint is a background; its paired ink carries the label and the accent the border.
+            color: 'var(--gds-brand-accent-tint-fg, var(--gds-text-primary, var(--mantine-color-text)))',
             background: 'var(--gds-brand-accent-tint, color-mix(in srgb, var(--gds-vibe-accent) 18%, transparent))',
+            border: '1px solid var(--gds-brand-accent-action, var(--gds-brand-accent, var(--gds-vibe-accent, var(--mantine-primary-color-filled))))',
           }}
           inactiveStyle={{
             color: 'var(--gds-text-meta, var(--gds-vibe-muted, var(--mantine-color-gray-7)))',

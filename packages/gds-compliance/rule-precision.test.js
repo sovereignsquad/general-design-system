@@ -7,10 +7,10 @@ import { runComplianceCheck } from './index.js';
 const fixtures = [];
 afterAll(() => fixtures.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
-function rules(source) {
+function rules(source, productArchetype = 'public') {
   const dir = mkdtempSync(join(tmpdir(), 'gds-precision-'));
   fixtures.push(dir);
-  writeFileSync(join(dir, 'gds-adoption.json'), JSON.stringify({ productArchetype: 'public', compliance: { strictMode: true } }));
+  writeFileSync(join(dir, 'gds-adoption.json'), JSON.stringify({ productArchetype, compliance: { strictMode: true } }));
   mkdirSync(join(dir, 'src'));
   writeFileSync(join(dir, 'src/A.tsx'), source);
   return runComplianceCheck({ manifestPath: join(dir, 'gds-adoption.json') }).findings
@@ -33,8 +33,38 @@ describe('strict.raw-control and strict.raw-table (#779)', () => {
     expect(rules(`export const A = () => ${element};`)).toEqual(['strict.raw-control']);
   });
 
-  it('reports native markup inside a string', () => {
-    expect(rules(`export const html = '<button class="x">';`)).toEqual(['strict.raw-control']);
+  it.each([
+    `const html = '<button class="x">';`,
+    'const row = `<table><tr><td>${value}</td></tr></table>`;',
+    'const hint = "Put the <table> after the <select>";',
+    'const pattern = /<table>/;',
+    `const sample = "import { Button } from '@mantine/core'";`,
+    'const sample = `<div style={{ width }}>`;',
+    `export const A = () => <Text title="<input>">Don't</Text>;`,
+  ])('ignores text in a string: %s', (source) => {
+    expect(rules(source)).toEqual([]);
+  });
+
+  it.each([
+    'export function buildTable(rows: Row[]) { return rows; }',
+    'export function readTable<table>(source: table) { return source; }',
+    'const rows = readTable<table>(source);',
+  ])('ignores a function whose name ends in Table: %s', (source) => {
+    expect(rules(source)).toEqual([]);
+  });
+
+  it.each([
+    ['export const A = () => <p>Press<button>Go</button></p>;', 'strict.raw-control'],
+    ['const A = `${render(<table />)}`;', 'strict.raw-table'],
+    [`export const A = () => <p>Don't</p>;\nexport const B = () => <table />; // it's`, 'strict.raw-table'],
+    [`export { Button } from '@mantine/core';`, 'strict.import.mantine-core'],
+  ])('reports the element or import beside text: %s', (source, rule) => {
+    expect(rules(source)).toEqual([rule]);
+  });
+
+  it('ignores a wrapper quoted in a string of an admin app', () => {
+    expect(rules(`const sample = "const Button = () => null; import { Card } from './Card'";`, 'admin')).toEqual([]);
+    expect(rules(`import { Card } from './Card';`, 'admin')).toEqual(['strict.admin.local-wrapper']);
   });
 
   it.each([

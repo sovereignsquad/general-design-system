@@ -334,8 +334,8 @@
   },
   "themeControl": {
     "mantineVarsGdsDeclares": 15,
-    "mantineVarsGdsConsumes": 90,
-    "mantineVarsGdsConsumesButNeverDeclares": 81,
+    "mantineVarsGdsConsumes": 89,
+    "mantineVarsGdsConsumesButNeverDeclares": 80,
     "mantineComponentsWithGdsDefaults": 40,
     "mantineComponentsList": [
       "sizes",

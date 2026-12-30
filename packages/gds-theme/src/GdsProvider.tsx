@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef } from 'react';
-import type { MantineThemeOverride } from '@mantine/core';
+import type { CSSVariablesResolver, MantineThemeOverride } from '@mantine/core';
 import { MantineProvider, DirectionProvider, Box, useComputedColorScheme } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
@@ -12,6 +12,7 @@ import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
 import { GdsI18nContext } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
+import { resolvePrimaryHoverVariables } from './filled-hover';
 import { GDS_NEUTRAL_TOKENS, resolveGdsNeutralVariables } from './neutral-tokens';
 import { GdsIconStyleContext, type GdsBadgeIconStyle } from './icon-style';
 import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } from './overlay-adapter';
@@ -330,7 +331,14 @@ export function GdsProvider({
     };
   }, [appliesLanguage, locale, dir]);
   const themeCssVariables = useMemo(() => getThemeOwnedCssVariables(theme), [theme]);
-  const neutralResolver = useMemo(() => resolveGdsNeutralVariables(themeCssVariables), [themeCssVariables]);
+  const variablesResolver = useMemo<CSSVariablesResolver>(() => {
+    const neutral = resolveGdsNeutralVariables(themeCssVariables);
+    return (resolvedTheme) => {
+      const hover = resolvePrimaryHoverVariables(resolvedTheme);
+      const paint = neutral?.(resolvedTheme);
+      return { variables: {}, light: { ...hover.light, ...paint?.light }, dark: { ...hover.dark, ...paint?.dark } };
+    };
+  }, [themeCssVariables]);
   const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => {
     const apply = (value: GdsMantineColorScheme) => {
       (colorSchemeRootElement?.() ?? document.documentElement).setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(value));
@@ -371,7 +379,7 @@ export function GdsProvider({
         */}
         <GdsIconStyleContext.Provider value={{ badgeIconStyle: defaultBadgeIconStyle }}>
           <MantineProvider
-            cssVariablesResolver={neutralResolver}
+            cssVariablesResolver={variablesResolver}
             /* Light variant governed here, not on the theme object — a caller-supplied
                theme would otherwise drop it silently. */
             theme={withGdsGovernedVariants(theme)}

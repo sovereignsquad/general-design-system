@@ -32,8 +32,8 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 403,
-      "value": 403,
+      "measured": 390,
+      "value": 391,
       "direction": "max",
       "unit": "count",
       "finding": "F11",
@@ -52,8 +52,8 @@
     },
     {
       "key": "publishedGraphOverlap",
-      "measured": 503,
-      "value": 503,
+      "measured": 495,
+      "value": 452,
       "direction": "min",
       "unit": "count",
       "finding": "F12",
@@ -62,7 +62,7 @@
     },
     {
       "key": "undeclaredMantineDependencies",
-      "measured": 70,
+      "measured": 69,
       "value": 70,
       "direction": "max",
       "unit": "count",

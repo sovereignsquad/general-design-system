@@ -210,6 +210,18 @@ export function parseSource(content) {
   return { source, tokens, partners: matchBrackets(tokens) };
 }
 
+/** The source at the same length with comments and the text of strings, templates and regular expressions blanked. */
+export function readCode({ source, tokens }) {
+  const blank = (text) => text.replace(/[^\n]/g, ' ');
+  let code = '';
+  for (const { type, value, start, end } of tokens) {
+    const from = Math.max(start, code.length);
+    code += blank(source.slice(code.length, from));
+    code += type === 'str' || type === 'regex' ? blank(source.slice(from, end)) : value.slice(from - start);
+  }
+  return code + blank(source.slice(code.length));
+}
+
 /** 1-based `line` and `column` for offsets into one source string. */
 export function createLocator(source) {
   const lineStarts = [0];

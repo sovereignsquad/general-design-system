@@ -21,6 +21,21 @@ All notable policy changes to the General Design System are recorded here.
 - A page shell inside `BoundedPreviewSurface` no longer changes the header and navigation offsets of the shell around it, or takes them over.
 - `getGdsThemeColors` also returns `accent` and `inverse`, and `useGdsThemeColors()` returns the colours of the active theme.
 
+### Faults found in consumer apps (#1324)
+
+- **Skip link.** It stays out of sight until it takes the focus. With reduced motion under a theme preset it covered the header, and on a phone with a tall top inset its lower edge showed below the top of the screen.
+- **Code font.** `--gds-font-family-mono` names `monospace` before the Noto families, so code keeps its columns on devices without the listed fonts, such as Linux and Android. The monospaced font lane does the same.
+- **Brand colour.** The filled `EditorialHero` action is a GDS button with the theme's fill, label and hover, and the `FeatureBand` icon and step carry a tint of the theme's primary. Both were violet in every theme. The other hero actions are GDS buttons too, `loading` shows the button spinner, and a disabled or loading link has no target.
+- **Selected filter chip.** `FilterChipGroup` writes the selected label in the ink paired with its tint, and keeps the accent on the border. The accent on its own tint was 3.6:1 to 4.5:1 in the light scheme of most themes.
+- **Button label under the pointer.** A filled button whose label colour is measured, by `createBrandTheme` or by Mantine's `autoContrast`, keeps 4.5:1 on hover. Where the next shade is too close to the label, the hover moves away from it.
+- **Page colour of a brand.** `createBrandTheme` with `roles` or `brandColors` paints `page` on the page and `surface` on `Paper` and `Card`, in both schemes. The page stayed white, or Mantine's dark grey. An app that painted the page itself can drop that rule; `--gds-neutral-page` in `cssVariables` sets another colour for the page.
+- **Primary per scheme.** With one number as `primaryShade`, the dark primary was lost and a dark label sat on the light primary. This was so for every five-colour brand. The dark primary now takes a shade of its own.
+- **Product card status.** `ProductCard` shows a short status in full. When status and menu leave the title less than about half the row, they take a row of their own.
+- **Footer.** `PublicSiteFooter` accepts block content in `children` and `meta` without a hydration error.
+- **Client entry.** `GdsGeneratedThumbnail` and `GdsGeneratedHero` are exported from `@sovereignsquad/gds-core/client` and `@sovereignsquad/gds/client`.
+- **Compliance scanner.** The control, table, inline-style and import rules no longer read text in strings, templates and regular expressions, or a type argument such as `readTable<table>()`. HTML built as a string is no longer reported.
+- New gate `verify:consumer-theme-runtime` checks the visible points above in Chrome for brands of every form, every preset and the default theme.
+
 ## 7.18.1 - 2026-12-30 — Anchored pages, the Inter font and error borders
 
 ### An anchored page stays in place (#1320)

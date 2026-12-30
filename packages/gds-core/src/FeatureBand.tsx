@@ -106,14 +106,12 @@ export function FeatureBand({
               {variant === 'process' ? (
                 <Group>
                   <Text
+                    data-gds-primary-tint=""
                     fw={800}
                     size="sm"
                     px="panel-padding-tight"
                     py="pill-padding"
-                    style={{
-                      borderRadius: 'var(--gds-radius-pill)',
-                      background: 'var(--mantine-color-violet-light)',
-                    }}
+                    style={{ borderRadius: 'var(--gds-radius-pill)' }}
                   >
                     {item.stepLabel ?? `Step ${index + 1}`}
                   </Text>
@@ -122,7 +120,7 @@ export function FeatureBand({
                 item.media
               ) : item.icon ? (
                 <Group>
-                  <ThemeIcon size="xl" radius="var(--gds-radius-badge)" variant="light" color="violet" aria-hidden>
+                  <ThemeIcon size="xl" radius="var(--gds-radius-badge)" variant="light" data-gds-primary-tint="" aria-hidden>
                     {item.icon}
                   </ThemeIcon>
                 </Group>

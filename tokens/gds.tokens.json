@@ -4032,15 +4032,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "default semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -11686,15 +11686,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "high-contrast semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -19355,15 +19355,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "colorblind-safe semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -27024,15 +27024,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "dark-public semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -34708,15 +34708,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "flat-surface semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -42377,15 +42377,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "editorial semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -50031,15 +50031,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "brand semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -57685,15 +57685,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "partner-discovery semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -65339,15 +65339,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "harbor semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -72993,15 +72993,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "ochre semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -80647,15 +80647,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "meadow semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -88346,15 +88346,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "linen semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -96000,15 +96000,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "sunset semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -103654,15 +103654,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "oceanic semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -111308,15 +111308,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "forest semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -118962,15 +118962,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "ruby semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -126616,15 +126616,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "amber semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -134300,15 +134300,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "neon-night semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -141999,15 +141999,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "skyline semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -149698,15 +149698,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "aurora semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -157382,15 +157382,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "coral semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -165051,30 +165051,30 @@
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "mint semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "mint semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -172720,15 +172720,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "orchid semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -180404,15 +180404,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "royal semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -188088,15 +188088,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "warm semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -195742,15 +195742,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "gilded semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -203396,15 +203396,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "cosmic semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -211050,15 +211050,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "monochrome semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -218704,15 +218704,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "wireframe semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }
@@ -226358,15 +226358,15 @@
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
           "$description": "cobalt semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", monospace"
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
               }
             }
           }

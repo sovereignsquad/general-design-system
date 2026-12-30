@@ -391,7 +391,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-font-lane-mono: inter;
   --gds-font-family-body: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gds-font-family-display: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --gds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", monospace;
+  --gds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR";
   --gds-heading-h1-size: calc(2.5rem * var(--mantine-scale));
   --gds-heading-h1-line-height: 1.3;
   --gds-heading-h1-weight: 800;
@@ -2727,10 +2727,11 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
   min-block-size: var(--gds-control-height-md);
 }
 
-/* Shell skip link: parked above the viewport until it takes focus. */
+/* Shell skip link: parked above the viewport until it takes focus. Its position holds it there, since
+   reduced motion removes transforms and a safe area moves the visible place down. */
 .gds-skip-link {
   position: fixed;
-  inset-block-start: var(--gds-space-xs, 0.5rem);
+  inset-block-end: calc(100% + var(--gds-space-xl, 2rem));
   inset-inline-start: var(--gds-space-xs, 0.5rem);
   z-index: calc(var(--mantine-z-index-overlay, 200) + 3);
   display: inline-flex;
@@ -2742,12 +2743,11 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
   border: 1px solid var(--gds-border-card, var(--mantine-color-default-border));
   border-radius: var(--gds-radius-button);
   font-weight: 600;
-  transform: translateY(calc(-100% - var(--gds-space-xl, 2rem)));
 }
 .gds-skip-link:focus {
-  transform: none;
+  inset-block: var(--gds-space-xs, 0.5rem) auto;
 }
-.gds-skip-link[data-gds-safe-area] {
+.gds-skip-link[data-gds-safe-area]:focus {
   inset-block-start: max(var(--gds-space-xs, 0.5rem), var(--gds-safe-area-inset-top, 0px));
 }
 .gds-skip-link[data-gds-safe-area='all'] {
@@ -2755,6 +2755,19 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
 }
 [dir='rtl'] .gds-skip-link[data-gds-safe-area='all'] {
   inset-inline-start: max(var(--gds-space-xs, 0.5rem), var(--gds-safe-area-inset-right, 0px));
+}
+/* A mark tinted with the primary the theme paints on filled buttons. */
+[data-gds-primary-tint] {
+  background: light-dark(
+    color-mix(in srgb, var(--mantine-primary-color-filled) 10%, var(--gds-bg-card)),
+    color-mix(in srgb, var(--mantine-primary-color-filled) 15%, var(--gds-bg-card))
+  );
+}
+html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-tone])) {
+  background: light-dark(
+    color-mix(in srgb, var(--gds-vibe-primary) 10%, var(--gds-bg-card)),
+    color-mix(in srgb, var(--gds-vibe-primary) 15%, var(--gds-bg-card))
+  );
 }
 /* Badge composition stack (GH-488): Font Awesome layering model — a square
    1em-default box with absolutely-positioned, centered layers. Corner layers
@@ -3783,6 +3796,8 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 }
 
 [data-gds-poster-action='subtle'] {
+  padding-inline: 0;
+  border-inline-width: 0;
   border-color: transparent;
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -4088,7 +4103,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 }
 
 [data-gds-product-pack='box'] > [data-gds-product-label] { inset: 18% 18% 5% 6%; }
-[data-gds-product-pack='tin'] > [data-gds-product-label] { inset: 32% 11% 12% 8%; gap: 2cqi; }
+[data-gds-product-pack='tin'] > [data-gds-product-label] { inset: 34% 11% 9% 8%; gap: 1.5cqi; }
 
 [data-gds-product-name] {
   display: -webkit-box;
@@ -4109,7 +4124,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 
 [data-gds-product-pack='tin'] [data-gds-product-name] {
   -webkit-line-clamp: 2;
-  font-size: min(14cqi, calc(125cqi / var(--gds-poster-word)));
+  font-size: min(12cqi, calc(107cqi / var(--gds-poster-word)));
 }
 
 [data-gds-product-line] {

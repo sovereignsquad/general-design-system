@@ -31,6 +31,6 @@ describe('corner shape follows the theme radius roles (#1184)', () => {
     );
     const controls = [...container.querySelectorAll<HTMLElement>('a, button')];
     expect(controls).toHaveLength(2);
-    for (const control of controls) expect(control.style.borderRadius).toBe('var(--gds-radius-button)');
+    for (const control of controls) expect(control.getAttribute('style')).toContain('--button-radius: var(--gds-radius-button)');
   });
 });

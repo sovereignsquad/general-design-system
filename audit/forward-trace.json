@@ -1,11 +1,11 @@
 {
   "tokenUniverse": 582,
-  "darkSiblingsExcluded": 37,
+  "darkSiblingsExcluded": 39,
   "cellsEvaluated": 2910,
   "obligationsSatisfied": {
     "listed": 579,
     "demoed": 450,
-    "explained": 304,
+    "explained": 305,
     "variationsShown": 556,
     "useCase": 200
   },
@@ -4760,22 +4760,6 @@
       ]
     },
     {
-      "token": "--gds-consent-bar",
-      "role": "consent-bar",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": false,
-      "useCase": true,
-      "gaps": [
-        "explained",
-        "variationsShown"
-      ]
-    },
-    {
       "token": "--gds-surface-tint",
       "role": "surface-tint",
       "declaredIn": [
@@ -6391,6 +6375,21 @@
     {
       "token": "--gds-pack-lid",
       "role": "pack-lid",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
+      ]
+    },
+    {
+      "token": "--gds-consent-bar",
+      "role": "consent-bar",
       "declaredIn": [
         "styles.css"
       ],

@@ -279,4 +279,4 @@ in the theme, not these variables: a value on `:root` has no effect where the co
 | `--gds-pack-line` | Used for the outline of a pack |
 | `--gds-pack-lid` | Used for the lid of a pack |
 | `--gds-pack-ratio` | Used for the width to height ratio of a pack shape |
-| `--gds-consent-bar` | Used for the room `GdsConsentBanner` leaves for a bottom bar |
+| `--gds-consent-bar` | Used for the height `GdsConsentBanner` leaves free above a bottom bar; without that bar it is zero |

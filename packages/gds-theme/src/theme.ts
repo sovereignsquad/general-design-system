@@ -2,6 +2,7 @@ import {
   DEFAULT_THEME, createTheme, defaultVariantColorsResolver, mergeMantineTheme,
   type MantineTheme, type MantineThemeOverride, type VariantColorsResolver,
 } from '@mantine/core';
+import { withReadableFilledHover } from './filled-hover';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
 import { contrastRatio, ensureContrast, parseCssColor } from './color-math';
@@ -116,6 +117,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
    */
   variantColorResolver: ((input) => {
     const base = defaultVariantColorsResolver(input);
+    if (input.variant === 'filled') return withReadableFilledHover(base, input.theme, input.color ?? input.theme.primaryColor, input.autoContrast);
     if (input.variant !== 'light' || !input.color) return base;
     const tint = (shade: number, weight: string) =>
       `color-mix(in srgb, var(--mantine-color-${input.color}-${shade}) ${weight}, var(--gds-bg-card))`;

@@ -70,7 +70,7 @@ const MEASURE_FIXTURE = `(() => {
 
 const MEASURE_REFERENCE = `(() => {
   const pill = document.querySelector('[style*="--gds-radius-pill"]');
-  const hero = document.querySelector('[style*="var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding)"]');
+  const hero = document.querySelector('[data-gds-primary-action-slot] .mantine-Button-root');
   const rootStyle = getComputedStyle(document.documentElement);
   return {
     presetAttr: document.documentElement.hasAttribute('data-gds-theme-preset'),
