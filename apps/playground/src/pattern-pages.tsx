@@ -527,6 +527,16 @@ function FormControlFamilyDemo() {
     new Date('2026-08-07'),
   ]);
 
+  const [question, setQuestion] = useState<number>(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const questions = [
+    { id: 'goal', title: 'What should improve first?', section: 'Your work', optional: true },
+    { id: 'tools', title: 'Which tools do you use?', section: 'Your work', optional: true },
+    { id: 'contact', title: 'How may we contact you?', section: 'Contact', optional: true },
+  ];
+  const answered = questions.filter(({ id }) => answers[id]?.trim()).length;
+  const nextQuestion = () => setQuestion((current) => Math.min(questions.length - 1, current + 1));
+
   const wizardSteps = [
     { id: 'profile', title: 'Profile', description: 'Confirm patient identity and clinic.' },
     { id: 'metrics', title: 'Metrics', description: 'Capture readiness and recovery scores.', optional: true },
@@ -611,6 +621,29 @@ function FormControlFamilyDemo() {
           onBack={() => setWizardStep((current) => Math.max(0, current - 1))}
           onSaveNext={() => setWizardStep((current) => Math.min(wizardSteps.length - 1, current + 1))}
         />
+      </SectionPanel>
+      <SectionPanel title="Questionnaire" description="One question at a time: the answer stands above the buttons, and progress counts the answers.">
+        <GdsWizardStepper
+          ariaLabel="Questionnaire"
+          steps={questions}
+          activeStep={question}
+          stepNavigation="none"
+          showOptionalNote={false}
+          titleOrder={3}
+          progress={{ value: (answered / questions.length) * 100, label: 'Answered questions', text: `${question + 1} / ${questions.length}` }}
+          onBack={() => setQuestion((current) => Math.max(0, current - 1))}
+          onSkip={nextQuestion}
+          onSaveNext={nextQuestion}
+        >
+          <TextInput
+            label="Your answer"
+            value={answers[questions[question].id] ?? ''}
+            onChange={(event) => {
+              const { value } = event.currentTarget;
+              setAnswers((current) => ({ ...current, [questions[question].id]: value }));
+            }}
+          />
+        </GdsWizardStepper>
       </SectionPanel>
       <SectionPanel title="Date and time inputs" description="Governed date/time/date-range pickers wrapping @mantine/dates behind a GDS-owned contract.">
         <GdsStack gap="md">

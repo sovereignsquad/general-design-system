@@ -1,10 +1,12 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Box, Button, Group, Progress, SegmentedControl, Slider, Stack, Text } from '@mantine/core';
 import { FormField } from './FormField';
 import { GdsTitle } from './GdsExampleScope.client';
+import { GdsMeter } from './GdsMeter';
+import { LabelText } from './Typography';
 
 /** A single option in a {@link GdsSegmentedControl}. */
 export interface GdsSegmentedControlOption<T extends string = string> {
@@ -162,6 +164,18 @@ export interface GdsWizardStep {
   description?: ReactNode;
   optional?: boolean;
   completed?: boolean;
+  /** Name of the section the step belongs to, above its title. */
+  section?: ReactNode;
+}
+
+/** Progress of a {@link GdsWizardStepper} that is not the position of the active step. */
+export interface GdsWizardProgress {
+  /** Share that is done, from 0 to 100. */
+  value: number;
+  /** Accessible name of the bar. */
+  label: string;
+  /** Line shown under the bar, such as the position and the number of answered questions. */
+  text?: ReactNode;
 }
 
 /** Props for {@link GdsWizardStepper}. */
@@ -183,12 +197,27 @@ export interface GdsWizardStepperProps {
   onSkip?: (stepIndex: number) => void;
   /** Label of the Skip button. Defaults to the translated "Skip". */
   skipLabel?: string;
+  /** Content of the active step, between its title and the buttons. */
+  children?: ReactNode;
+  /** `'none'` leaves out the row of step buttons, for a flow with many steps. Defaults to `'list'`. */
+  stepNavigation?: 'list' | 'none';
+  /** Progress by another measure than the position, such as the answered questions. */
+  progress?: GdsWizardProgress;
+  /** Heading level of the step title. Defaults to 4. */
+  titleOrder?: 2 | 3 | 4 | 5 | 6;
+  /** Moves the focus to the step title when the wizard appears and at each change of step. */
+  focusTitle?: boolean;
+  /** Whether Back works. Defaults to every step but the first; pass `true` when Back leaves the wizard. */
+  canGoBack?: boolean;
+  /** Shows "Optional step" under the title of an optional step. Defaults to `true`. */
+  showOptionalNote?: boolean;
 }
 
 /**
  * Governed multi-step wizard: a progress bar, a scrollable ordered list of step
  * buttons (with `aria-current="step"` on the active one), the current step's
- * title/description, and Back / Save&Next (or Finish) controls. An optional step also offers Skip.
+ * title/description, its content (`children`), and Back / Save&Next (or Finish) controls. An
+ * optional step also offers Skip.
  */
 export function GdsWizardStepper({
   steps,
@@ -203,6 +232,13 @@ export function GdsWizardStepper({
   ariaLabel: ariaLabelProp,
   onSkip,
   skipLabel: skipLabelProp,
+  children,
+  stepNavigation = 'list',
+  progress: ownProgress,
+  titleOrder = 4,
+  focusTitle = false,
+  canGoBack,
+  showOptionalNote = true,
 }: GdsWizardStepperProps) {
   const { t } = useGdsTranslation();
   const backLabel = backLabelProp ?? t('gds.gdsFormControls.backLabel', "Back");
@@ -215,6 +251,12 @@ export function GdsWizardStepper({
   const progress = steps.length <= 1 ? 100 : ((safeIndex + 1) / steps.length) * 100;
   const atFirst = safeIndex === 0;
   const atLast = safeIndex >= steps.length - 1;
+  const title = useRef<HTMLDivElement>(null);
+  const currentId = current?.id;
+
+  useEffect(() => {
+    if (focusTitle && currentId !== undefined) title.current?.focus();
+  }, [focusTitle, currentId]);
 
   if (!steps.length) {
     return null;
@@ -226,32 +268,45 @@ export function GdsWizardStepper({
 
   return (
     <Stack gap="form-row-gap" aria-label={ariaLabel}>
-      <Progress value={progress} radius="var(--gds-radius-pill)" size="sm" aria-label={`${safeIndex + 1} of ${steps.length} steps complete`} />
-      <Group component="ol" gap="inline-gap-xtight" wrap="nowrap" style={{ overflowX: 'auto', padding: 0, margin: 0 }}>
-        {steps.map((step, index) => {
-          const active = index === safeIndex;
-          return (
-            <Box component="li" key={step.id} style={{ listStyle: 'none', minWidth: 120 }}>
-              <Button
-                variant={active ? 'filled' : step.completed ? 'light' : 'default'}
-                size="xs"
-                fullWidth
-                onClick={() => onStepChange?.(index)}
-                aria-current={active ? 'step' : undefined}
-              >
-                {step.title}
-              </Button>
-            </Box>
-          );
-        })}
-      </Group>
+      {ownProgress ? (
+        <Stack gap="text-gap-tight">
+          <GdsMeter value={ownProgress.value} label={ownProgress.label} valueText={`${Math.round(ownProgress.value)}%`} size="sm" />
+          {ownProgress.text ? <Text size="sm" c="dimmed">{ownProgress.text}</Text> : null}
+        </Stack>
+      ) : (
+        <Progress value={progress} radius="var(--gds-radius-pill)" size="sm" aria-label={`${safeIndex + 1} of ${steps.length} steps complete`} />
+      )}
+      {stepNavigation === 'list' ? (
+        <Group component="ol" gap="inline-gap-xtight" wrap="nowrap" style={{ overflowX: 'auto', padding: 0, margin: 0 }}>
+          {steps.map((step, index) => {
+            const active = index === safeIndex;
+            return (
+              <Box component="li" key={step.id} style={{ listStyle: 'none', minWidth: 120 }}>
+                <Button
+                  variant={active ? 'filled' : step.completed ? 'light' : 'default'}
+                  size="xs"
+                  fullWidth
+                  onClick={() => onStepChange?.(index)}
+                  aria-current={active ? 'step' : undefined}
+                >
+                  {step.title}
+                </Button>
+              </Box>
+            );
+          })}
+        </Group>
+      ) : null}
       <Stack gap="text-gap-tight">
-        <GdsTitle order={4}>{current.title}</GdsTitle>
+        {current.section ? <LabelText>{current.section}</LabelText> : null}
+        <Box ref={title} tabIndex={focusTitle ? -1 : undefined}>
+          <GdsTitle order={titleOrder}>{current.title}</GdsTitle>
+        </Box>
         {current.description ? <Text size="sm" c="dimmed">{current.description}</Text> : null}
-        {current.optional ? <Text size="xs" c="dimmed">{t('gds.wizard.optionalStep', 'Optional step')}</Text> : null}
+        {current.optional && showOptionalNote ? <Text size="xs" c="dimmed">{t('gds.wizard.optionalStep', 'Optional step')}</Text> : null}
       </Stack>
+      {children}
       <Group justify="space-between" gap="inline-gap-tight">
-        <Button variant="default" onClick={onBack} disabled={loading || atFirst}>
+        <Button variant="default" onClick={onBack} disabled={loading || !(canGoBack ?? !atFirst)}>
           {backLabel}
         </Button>
         <Group gap="inline-gap-tight">

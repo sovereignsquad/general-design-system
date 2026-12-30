@@ -294,7 +294,7 @@ The table lists each public component whose own source file writes its heading, 
 | `GdsThemeGeometryReference` | `gds-core/src/GdsThemeGeometryReference.tsx` | `h3` | `-` | Display samples |
 | `GdsTourProvider` | `gds-core/src/GdsTour.client.tsx` | `h2` | `-` | Step title while a tour runs |
 | `GdsUsageGuidance` | `gds-core/src/GdsUsageGuidance.tsx` | `h4` | `headingOrder` | 3 to 6 |
-| `GdsWizardStepper` | `gds-core/src/GdsFormControls.tsx` | `h4` | `-` | Current step title |
+| `GdsWizardStepper` | `gds-core/src/GdsFormControls.tsx` | `h4` | `titleOrder` | 2 to 6; current step title |
 | `KanbanBoard` | `gds-core/src/KanbanBoard.client.tsx` | `h3, h4` | `-` | Board and column titles |
 | `MapPanel` | `gds-core/src/MapPanel.tsx` | `h3, h4` | `-` | The `h4` is its state block |
 | `BannerNotice` | `gds-core/src/Notifications.tsx` | `h4` | `-` |  |
