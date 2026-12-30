@@ -26,6 +26,45 @@ export function checkBuiltCss(css, label, extra = []) {
     .map(([, description]) => `${label}: the built CSS lacks ${description}.`);
 }
 
+// A URL can hold semicolons (`wght@400;500`), quoted or not.
+const LEADING_STATEMENT = /^\s*(?:@charset\s+"[^"]*"\s*;|@layer\s[^{;]*;|@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')[^;{}]*;)/;
+
+/** The `@import`s a browser follows: those with no rule before them. */
+export function leadingImports(css) {
+  let rest = css.replace(/^\uFEFF/, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const imports = [];
+  for (let match = LEADING_STATEMENT.exec(rest); match; match = LEADING_STATEMENT.exec(rest)) {
+    if (match[0].trimStart().startsWith('@import')) imports.push(match[0].trim());
+    rest = rest.slice(match[0].length);
+  }
+  return imports;
+}
+
+/** `sheets` are the stylesheets one page links; one of them has to load the static font lane. */
+export function checkStaticFontLane(sheets, fontUrl, label) {
+  return sheets.some((css) => leadingImports(css).some((statement) => statement.includes(fontUrl)))
+    ? []
+    : [`${label}: no linked stylesheet starts with the @import of ${fontUrl}, so a browser never loads the font.`];
+}
+
+/** GDS rules override Mantine's by order, so they have to come later in what a page links. */
+export function checkStylesheetOrder(sheets, label) {
+  const css = sheets.join('\n');
+  const mantine = css.lastIndexOf('.mantine-focus-auto');
+  const gds = css.search(/\[data-gds-viewport-gated=/);
+  return mantine >= 0 && gds > mantine ? [] : [`${label}: the GDS rules do not follow the Mantine rules.`];
+}
+
+/** The contents of the stylesheets a built page links, given the directory its `/_next/` URLs map to. */
+export function readLinkedCss(html, nextDir) {
+  const links = html.match(/<link\b[^>]*>/g) ?? [];
+  return links
+    .filter((link) => /\brel="stylesheet"/.test(link))
+    .map((link) => /\bhref="\/_next\/([^"?]+)/.exec(link)?.[1])
+    .filter(Boolean)
+    .map((path) => readFileSync(join(nextDir, decodeURIComponent(path)), 'utf8'));
+}
+
 export function checkCommandOutput(output, label) {
   const lines = output.split('\n').filter((line) => /\bwarn(ing)?\b|⚠|deprecat/i.test(line));
   return lines.length ? [`${label} printed a warning:\n${lines.join('\n')}`] : [];
@@ -68,11 +107,29 @@ export function writeViteApp(dir) {
   writeFileSync(join(dir, 'main.js'), STYLESHEETS.map((name) => `import '@sovereignsquad/gds/${name}';`).join('\n'));
 }
 
+/** The prerendered page of each Next.js router, by path in `.next/server`. */
+export const NEXT_PAGES = { 'App Router': 'app/index.html', 'Pages Router': 'pages/pages-router.html' };
+
 export function writeNextApp(dir) {
   mkdirSync(join(dir, 'app'), { recursive: true });
+  mkdirSync(join(dir, 'pages'), { recursive: true });
+  // The app's own rules come first, so the font @import is not at the top by position alone.
+  writeFileSync(join(dir, 'own.css'), '.consumer { display: block; }\n');
+  writeFileSync(
+    join(dir, 'pages/_app.js'),
+    `import '../own.css';
+import '@sovereignsquad/gds/styles.css';
+
+export default function App({ Component, pageProps }) {
+  return <Component {...pageProps} />;
+}
+`,
+  );
+  writeFileSync(join(dir, 'pages/pages-router.js'), 'export default function Page() {\n  return <main>GDS</main>;\n}\n');
   writeFileSync(
     join(dir, 'app/layout.js'),
-    `import '@sovereignsquad/gds/styles.css';
+    `import '../own.css';
+import '@sovereignsquad/gds/styles.css';
 
 export default function RootLayout({ children }) {
   return <html lang="en"><body>{children}</body></html>;
@@ -82,9 +139,12 @@ export default function RootLayout({ children }) {
   writeFileSync(join(dir, 'app/page.js'), 'export default function Page() {\n  return <main>GDS</main>;\n}\n');
 }
 
-export function readCss(dir) {
+export function readCssFiles(dir) {
   return readdirSync(dir, { recursive: true })
     .filter((file) => String(file).endsWith('.css'))
-    .map((file) => readFileSync(join(dir, String(file)), 'utf8'))
-    .join('\n');
+    .map((file) => readFileSync(join(dir, String(file)), 'utf8'));
+}
+
+export function readCss(dir) {
+  return readCssFiles(dir).join('\n');
 }

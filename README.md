@@ -1,7 +1,7 @@
 # General Design System
 
 Status: Active SSOT
-Version: 7.18.0
+Version: 7.18.1
 Last updated: 2026-11-17
 
 [![npm](https://img.shields.io/npm/v/@sovereignsquad/gds)](https://www.npmjs.com/package/@sovereignsquad/gds)
@@ -185,6 +185,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 - **Runtime Governance Primitives**: `useGdsForm`, `useGdsFormOrchestration`, `createGdsDraftAdapter`, `GdsSchemaForm`, `createGdsFormFromSchema`, `jsonSchemaToGdsFormSchema`, `openApiToGdsFormSchema`, `zodToGdsFormSchema`, `GdsDataTable`, `useGdsDataTable`, `createGdsTableAdapter`, `serializeGdsTableQuery`, `GdsResourceManager`, `useGdsResourceManager`, `createGdsResourceAdapter`, `GdsAssetManager`, `GdsAssetPreviewCard`, `useGdsAssetUploadQueue`, `createGdsAssetAdapter`, `validateGdsAsset`, `KanbanBoard`, `KanbanColumn`, `KanbanCard` (with `columnSizing="equal"` and `canMoveItem` drop rules for wide boards), `GdsSidePanelLayout`, `useGdsKanbanOrientation`, `getGdsTaskPatterns`, `getGdsTaskPattern`, `validateGdsTaskPatterns`, `GdsAdminDashboardTemplate`, `GdsSettingsTemplate`, `GdsResourceManagerTemplate`, `GdsCrudEditorTemplate`, `GdsAnalyticsTemplate`, `GdsPublicEventTemplate`, `GdsErrorPageTemplate`, `GdsEmptyStateTemplate`, `getGdsPageTemplates`, `getGdsPageTemplate`, `validateGdsPageTemplates`, `createGdsPageTemplateEvent`, `gdsFormReducer`, `GdsFormProvider`, `GdsValidationSummary`, `FormErrorSummary`, `ValidatedFieldMessage`, `GdsNotificationProvider`, `GdsNotificationCenter`, `NotificationCenter`, `useGdsNotifications`, `createGdsNotificationId`, `getGdsNotificationLivePolicy`, `createGdsNotificationAuditEvent`, `OverlayManagerProvider`, `useOverlayManager`, `GdsModal`, `GdsDrawer`, `GdsSheet`, `CommandRegistryProvider`, `CommandPalette`, `useCommandLauncher`, `GdsTelemetryProvider`, `useGdsTelemetry`, `emitGdsEvent`, `createGdsTelemetryAdapter`, `gdsOperationalEventTypes`, and `gdsUxFailureReasons` from `@sovereignsquad/gds-core` — canonical runtime lanes for deterministic form submit/validation behavior, generated schema-backed forms, governed data tables and resource workflows, responsive `KanbanBoard` columns with server-paginated `totalCount` badges, a `ReactNode` column `title`, per-column `renderColumnFooter` (load-more/pagination), and opt-in `collapsible` columns (`collapsedColumnIds`/`onCollapsedChange`), asset upload queues, task-pattern and production page-template contracts, notification queues with retry/announcement/audit semantics, overlay stack governance, keyboard-first quick actions, and privacy-safe UI observability with vendor-neutral adapter boundaries, sampling, payload rejection, retry, and timeout semantics.
 - **7.17.0**: shell headers wrap at large text sizes, `GdsContextSwitcher` shows the unread total on its button, and as an opt-in `GdsProvider safeAreaSides="camera"` keeps the side safe-area inset only on the side of the camera when a phone is held sideways ([policy](docs/PWA_VIEWPORT_POLICY.md#only-the-side-of-the-camera)).
 - **7.18.0**: `GdsWizardStepper` takes the content of the active step as its children, and serves a questionnaire with many steps with `stepNavigation="none"`, a `progress` measure and a `section` for each step.
+- **7.18.1**: an anchored page returns to the top when iOS leaves it scrolled, Inter loads in webpack builds, and an invalid field shows the error colour on its border in every theme.
 - **7.15.0 opt-in additions**: a bottom that stays in place and follows the phone keyboard (`GdsAnchoredLayout`, `contentLayout="anchored"`, `keyboardBehavior`, `useGdsKeyboard`); sign-in parts (`GdsOneTimeCodeInput`, `GdsDivider`); `GdsTaskRow`, `GdsFileButton` and `GdsBrandScope` for one customer colour; reordering that can wait for a save; `swipeActions` on chat messages; `overflow="fit"` for route tabs; device hooks (`useGdsPointer`, `useGdsOrientation`, `useGdsViewportHeight`); `tone` on `GdsButton` and `GdsActionIcon`; more named sizes; and `getGdsThemeColors` for manifests. Colours written with `light-dark()` stay valid in built apps. See [CHANGELOG.md](CHANGELOG.md).
 - **7.16.0**: `DataTableColumn` takes `hideLabel`, which keeps a column's name for screen readers only; the title row of `Modal` and `Drawer` is no longer a second page banner.
 - **7.14.0 opt-in additions**: saved appearance on the first paint (`getGdsAppearanceScript`, `colorSchemeStorageKey`, `safeArea`); task board movement and reading (`reorderable`, `dropOnCollapsed`, `onDragStart`/`onDragEnd`, `stickyColumnHeaders`, card `accent`); text role `lineClamp` and `ta`; named avatar, icon and sheet sizes, `mentionListMaxRows`, brand theme `cssVariables`; and checks for hand-written values (`numericDesignValues`, `rawCssValues`). See [CHANGELOG.md](CHANGELOG.md).
@@ -380,7 +381,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:gates` — plants a defect for each gate and fails when a gate still passes
 - `npm run verify:server-entry-boundaries` — checks that everything a package `/server` or `/client` entry loads on the server is safe for React Server Components
 - `npm run verify:next-server-components` — installs the packed packages into a Next.js App Router fixture and builds it
-- `npm run verify:umbrella-stylesheets` — installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve or a production build drops them
+- `npm run verify:umbrella-stylesheets` — installs the umbrella alone with pnpm and npm and fails when its stylesheets do not resolve, or when a Vite or Next.js production build drops them, the Inter font or their order
 - `npm run verify:smoke-import-surface` — checks, before publishing, the imports used by the published-consumer smoke test
 - `npm run verify:tokens-entry` — checks that `@sovereignsquad/gds-theme/tokens` loads without React or Mantine
 - `npm run verify:boundary` — runs the boundary suite that keeps the public type and install surface owned by GDS
@@ -427,6 +428,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:default-lane-axis-runtime` — checks computed styles for axis tokens without the preset runtime
 - `npm run verify:theme-preset-ssr-runtime` — checks that a fixed preset is complete on the server-rendered first paint
 - `npm run verify:theme-geometry-runtime` — checks that each preset renders the geometry it declares
+- `npm run verify:invalid-field-border-runtime` — checks that the border of every kind of invalid field takes the error colour in every theme, in light, dark and forced colours
 - `npm run verify:component-catalog-parity` — fails when a public component is neither in the pattern registry nor exempted
 <!-- gds:commands:end -->
 

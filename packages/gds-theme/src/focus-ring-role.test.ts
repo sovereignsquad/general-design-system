@@ -70,7 +70,7 @@ describe('canonical focus role (#769)', () => {
     expect(stylesCss).toContain('outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color) !important;');
   });
 
-  it('keeps the input focus border above every !important preset resting input border', () => {
+  it('keeps the input focus border above every !important preset resting input border of a valid field', () => {
     const specificity = (selector: string) => {
       const plain = selector.replace(/:where\([^)]*\)/g, '').replace(/::?placeholder/g, '');
       return [(plain.match(/\[[^\]]*\]|\.[\w-]+|:(?!:)[\w-]+/g) ?? []).length, (plain.match(/(^|[\s>+~])[a-z]+/g) ?? []).length];
@@ -79,7 +79,8 @@ describe('canonical focus role (#769)', () => {
     const focusRule = rules.find((rule) => rule.selectors.some((s) => /\.mantine-Input-input:focus/.test(s)));
     expect(focusRule?.body).toContain('border-color: var(--gds-focus-ring-color) !important;');
     const focusSpec = specificity(focusRule!.selectors.find((s) => /\.mantine-Input-input:focus/.test(s))!);
-    const resting = rules.filter((rule) => /border-color:[^;]*!important/.test(rule.body))
+    // An invalid field keeps its error border in focus.
+    const resting = rules.filter((rule) => /border-color:[^;]*!important/.test(rule.body) && !rule.selectors.some((s) => s.includes('aria-invalid')))
       .flatMap((rule) => rule.selectors)
       .filter((s) => /\.mantine-(Input|NativeSelect|Textarea)-input/.test(s) && !/:focus|::placeholder/.test(s));
     expect(resting.length).toBeGreaterThan(0);

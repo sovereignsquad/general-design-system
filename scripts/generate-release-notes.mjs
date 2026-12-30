@@ -134,6 +134,8 @@ export function parseBlocks(lines, where) {
 }
 
 export function parseChangelog(source) {
+  const marker = /^(?:<{7} |={7}$|>{7} ).*/m.exec(source);
+  if (marker) throw new Error(`Unresolved merge conflict: "${marker[0]}"`);
   const releases = [];
   let current = null;
   let section = null;

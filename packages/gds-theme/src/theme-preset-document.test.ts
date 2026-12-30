@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { getGdsThemePresetDocument } from './theme-preset-document';
 import { getGdsThemePresets, resolveGdsThemePreset } from './theme-presets';
 import { getGdsThemeFontLanes, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
-import { resolveGdsFontLane } from './font-lanes';
+import { GDS_STATIC_FONT_LANE, resolveGdsFontLane } from './font-lanes';
 
 function block(css: string, selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
@@ -46,13 +49,23 @@ describe('getGdsThemePresetDocument (#1093)', () => {
     expect(theme.other?.gdsPresetId).toBe(id);
   });
 
-  it('links the font lanes styles.css does not load', () => {
-    const lanes = getGdsThemeFontLanes('cobalt');
-    const expected = [...new Set([lanes.display, lanes.body, lanes.mono])]
-      .filter((lane) => lane !== 'inter')
-      .map((lane) => resolveGdsFontLane(lane).cssImportUrl)
-      .filter(Boolean);
-    expect(getGdsThemePresetDocument('cobalt').fontStylesheetUrls).toEqual(expected);
-    expect(getGdsThemePresetDocument('cobalt').fontStylesheetUrls.some((url) => url.includes('family=Inter'))).toBe(false);
+  it.each(getGdsThemePresets().map(({ id }) => id))('links every font lane %s uses, the static lane included', (id) => {
+    const lanes = getGdsThemeFontLanes(id);
+    const { fontStylesheetUrls } = getGdsThemePresetDocument(id);
+    expect(fontStylesheetUrls).toEqual([...new Set([lanes.display, lanes.body, lanes.mono])].map((lane) => resolveGdsFontLane(lane).cssImportUrl));
+    // The first family of each text stack comes from a linked stylesheet.
+    for (const stack of [resolveGdsFontLane(lanes.body).body, resolveGdsFontLane(lanes.display).heading]) {
+      const family = stack.split(',')[0].replace(/"/g, '').replace(/ /g, '+');
+      expect(fontStylesheetUrls.some((url) => url.includes(`family=${family}:`) || url.includes(`family=${family}&`))).toBe(true);
+    }
+  });
+
+  it('loads the static lane from fonts.css, imported before the Mantine sheets', () => {
+    const read = (name: string) => readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', name), 'utf8');
+    const family = resolveGdsFontLane(GDS_STATIC_FONT_LANE).body.split(',')[0];
+    expect(read('fonts.css').startsWith(`@import url('https://fonts.googleapis.com/css2?family=${family}:`)).toBe(true);
+    const styles = read('styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(styles.match(/@import[^;]*;/g)).toEqual(["@import './fonts.css';", "@import '@mantine/core/styles.css';", "@import '@mantine/notifications/styles.css';"]);
+    expect(styles.trimStart().startsWith("@import './fonts.css';")).toBe(true);
   });
 });

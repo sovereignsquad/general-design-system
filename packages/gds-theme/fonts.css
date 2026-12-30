@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/*
+ * The static font lane (GDS_STATIC_FONT_LANE in src/font-lanes.ts), in a file of its own with the
+ * `@import` first. webpack leaves the `@import` of a URL inside the file that holds it and lifts a
+ * file to the top of the bundle only when it starts with one. In styles.css the line would end up
+ * behind the Mantine rules, where a browser ignores it, or take the GDS rules above Mantine's.
+ */

@@ -2,13 +2,26 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.18.1 - 2026-12-30 — Anchored pages, the Inter font and error borders
 
 ### An anchored page stays in place (#1320)
 
 - `DiscoveryShell contentLayout="anchored"` returns to the top whenever the browser leaves the page scrolled, also when an installed iPhone app comes back from the background. Before, it did so only right after the keyboard closed, and a page left scrolled showed an empty band above the bottom bar.
 - Visually hidden text and other absolutely placed content stays inside the scrolling parts of an anchored shell and of `GdsAnchoredLayout`. Before, it made the page scroll on tablets and desktops.
 - The scrolling strips around the navigation links are no tab stops of their own. In Safari a tap on a link gave them the focus, and a clipped focus ring showed as two lines at the ends of the bottom bar.
+
+### Inter loads in webpack builds (#1319)
+
+- `styles.css` imports the Inter font from a file of its own, `fonts.css`, before the Mantine styles. A Next.js production build of a Pages Router app with webpack left the font `@import` behind the Mantine rules, where a browser ignores it, so text fell back to a device font.
+- `getGdsThemePresetDocument().fontStylesheetUrls` lists every font lane the preset uses, Inter included. It left Inter out before.
+- The installation guide says what loads the fonts in each kind of app.
+- `verify:umbrella-stylesheets` builds the consumer with Turbopack and webpack, on both Next.js routers, and fails when a page links no stylesheet that starts with the font `@import`, or has the GDS rules before the Mantine rules.
+
+### Invalid fields show the error colour on their border (#1318)
+
+- The border of an invalid field takes `--gds-state-danger` in every theme, in light and dark, at rest and in focus. A preset's own field border covered it before. In forced colours the border takes `Highlight`.
+- A field marked only with `aria-invalid`, as `FormField` marks a control with the message outside it, shows it too. So do checkboxes, radios, switches, native fields and `UploadDropzone`.
+- New gate `verify:invalid-field-border-runtime` reads the computed border of every kind of field in every theme.
 
 ## 7.18.0 - 2026-12-30 — Step content and long questionnaires
 

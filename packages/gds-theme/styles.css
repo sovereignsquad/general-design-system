@@ -1,18 +1,10 @@
+/*
+ * fonts.css loads the static font lane. The other lanes load through a `<link>` from
+ * `useGdsThemePresetState` or `getGdsThemePresetDocument`.
+ */
+@import './fonts.css';
 @import '@mantine/core/styles.css';
 @import '@mantine/notifications/styles.css';
-/*
- * Only the default font lane ('inter', see packages/gds-theme/src/font-lanes.ts)
- * loads statically here — it's the only family the base theme ever renders
- * before a consumer opts into font-lane switching. This used to @import all
- * 10 built-in lanes' families (~46 font-file variants) unconditionally,
- * duplicating font-lanes.ts's own per-lane `cssImportUrl` by hand and
- * ignoring every lane's declared `loadStrategy: 'non-blocking-stylesheet'` —
- * ALL of it blocking, for the 9 out of 10 families nobody was using. The
- * other lanes now load on demand via a non-blocking <link> that
- * `useGdsThemePresetState` manages when a consumer actually switches lanes
- * (see applyDocumentRuntime in theme-runtime.ts).
- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /*
  * A build that lowers `light-dark()` (Lightning CSS, Vite's default) picks the side where a literal
@@ -2440,6 +2432,52 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   html[data-gds-theme-preset] body:not(#gds-never)::before,
   html[data-gds-theme-preset] body:not(#gds-never)::after {
     display: none !important;
+  }
+}
+
+/*
+ * Invalid fields (#1318). The border takes the danger role in every theme, at rest and in focus;
+ * the focus ring is an outline of its own. Mantine marks a field with `data-error`; `aria-invalid`
+ * is the only mark when the message is outside the control. `!important` and the id weight: preset
+ * resting and focus borders are `!important`.
+ */
+:root :is(
+  [data-error] > .mantine-Input-input,
+  .mantine-Input-input[aria-invalid='true'],
+  .mantine-Input-input:has([aria-invalid='true'])
+):where([data-gds-theme-preset] *, :not([data-variant='unstyled'])):not(#gds-never):where(:not([data-gds-fixed-tone])),
+:is(input, select, textarea)[aria-invalid='true']:not(.mantine-Input-input):not(#gds-never):where(:not([data-gds-fixed-tone])),
+input:is([type='checkbox'], [type='radio'])[data-error]:not(#gds-never):where(:not([data-gds-fixed-tone])) {
+  border-color: var(--gds-state-danger) !important;
+}
+
+/* No border to colour: the browser draws the native boxes, and Mantine 9 has no border on a switch.
+   The outline covers the switch's own edge. The focus ring replaces it. */
+input:is([type='checkbox'], [type='radio'])[aria-invalid='true']:not([class*='mantine-']),
+:not(:focus-visible) + .gds-switch-track[data-error]:where(:not([data-gds-fixed-tone])),
+[aria-invalid='true']:not(:focus-visible) + .gds-switch-track:where(:not([data-gds-fixed-tone])) {
+  outline: var(--gds-stroke-width-control) solid var(--gds-state-danger);
+}
+
+:not(:focus-visible) + .gds-switch-track {
+  outline-offset: calc(-1 * var(--gds-stroke-width-control));
+}
+
+@media (forced-colors: active) {
+  :root :is(
+    [data-error] > .mantine-Input-input,
+    .mantine-Input-input[aria-invalid='true'],
+    .mantine-Input-input:has([aria-invalid='true'])
+  ):where([data-gds-theme-preset] *, :not([data-variant='unstyled'])):not(#gds-never),
+  :is(input, select, textarea)[aria-invalid='true']:not(.mantine-Input-input):not(#gds-never),
+  input:is([type='checkbox'], [type='radio'])[data-error]:not(#gds-never),
+  [data-gds-upload-dropzone][aria-invalid='true'] {
+    border-color: Highlight !important;
+  }
+  input:is([type='checkbox'], [type='radio'])[aria-invalid='true']:not([class*='mantine-']),
+  :not(:focus-visible) + .gds-switch-track[data-error],
+  [aria-invalid='true']:not(:focus-visible) + .gds-switch-track {
+    outline-color: Highlight;
   }
 }
 

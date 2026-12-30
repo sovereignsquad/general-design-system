@@ -1,5 +1,5 @@
 import type { MantineThemeOverride } from '@mantine/core';
-import { GDS_STATIC_FONT_LANE, resolveGdsFontLane } from './font-lanes';
+import { resolveGdsFontLane } from './font-lanes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
 import { getGdsThemeFontLanes, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
@@ -17,7 +17,7 @@ export interface GdsThemePresetDocument {
    * `htmlAttributes`. Render it in a `<style>` element in `<head>`.
    */
   css: string;
-  /** Font stylesheets the preset's lanes need, beyond the Inter lane `styles.css` loads. */
+  /** One font stylesheet per lane the preset uses, the static lane included: a build can drop the `@import` in `styles.css`. */
   fontStylesheetUrls: string[];
 }
 
@@ -64,7 +64,6 @@ export function getGdsThemePresetDocument(
   ].join('\n');
 
   const fontStylesheetUrls = [...new Set([lanes.display, lanes.body, lanes.mono])]
-    .filter((id) => id !== GDS_STATIC_FONT_LANE)
     .flatMap((id) => {
       const url = resolveGdsFontLane(id).cssImportUrl;
       return url ? [url] : [];

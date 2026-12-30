@@ -3,8 +3,11 @@ import { describe, expect, it } from 'vitest';
 import {
   checkBuiltCss,
   checkCommandOutput,
+  checkStaticFontLane,
+  checkStylesheetOrder,
   checkUmbrellaStylesheet,
   consumerManifest,
+  leadingImports,
   pnpmWorkspaceYaml,
 } from './lib/umbrella-consumer.mjs';
 
@@ -22,6 +25,24 @@ describe('umbrella stylesheet checks', () => {
     expect(checkBuiltCss(css, 'build')).toEqual([]);
     expect(checkBuiltCss('', 'build')).toHaveLength(4);
     expect(checkBuiltCss(css, 'build', [[/\.m_abc\b/, 'the dates selector']])).toEqual(['build: the built CSS lacks the dates selector.']);
+  });
+
+  it('accepts the font import only where a browser follows it', () => {
+    const url = 'https://fonts.example/css2?family=Inter:wght@400;500&display=swap';
+    for (const statement of [`@import "${url}";`, `@import url('${url}');`, `@import url(${url});`]) {
+      expect(leadingImports(`/* a{} */@charset "utf-8";@layer a, b;${statement}a{}`)).toEqual([statement]);
+      expect(checkStaticFontLane(['a{}', `${statement}a{}`], url, 'build')).toEqual([]);
+      expect(checkStaticFontLane([`a{}${statement}`], url, 'build')).toHaveLength(1);
+      expect(checkStaticFontLane([`@layer a{b{}}${statement}`], url, 'build')).toHaveLength(1);
+    }
+    expect(checkStaticFontLane([], url, 'build')).toHaveLength(1);
+  });
+
+  it('requires the GDS rules after the Mantine rules', () => {
+    const [gds, mantine] = ['[data-gds-viewport-gated=sm]{a:b}', '.mantine-focus-auto{a:b}'];
+    expect(checkStylesheetOrder([mantine, gds], 'build')).toEqual([]);
+    expect(checkStylesheetOrder([gds + mantine], 'build')).toHaveLength(1);
+    expect(checkStylesheetOrder([gds], 'build')).toHaveLength(1);
   });
 
   it('reports install warnings', () => {

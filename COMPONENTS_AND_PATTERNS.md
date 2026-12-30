@@ -1,7 +1,7 @@
 # Components & Patterns
 
 Status: Active SSOT
-Version: 7.18.0
+Version: 7.18.1
 Last updated: 2026-10-01
 
 This document defines the canonical behavior for UI components, workflows, and responsive layouts. Adopting projects may not alter interaction meanings or bypass these required UX patterns.
@@ -133,6 +133,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 ## 2. Common Workflows & Patterns
 
 - **Dashboards**: Prioritize next actions, urgent states, and important exceptions over broad analytics. On mobile, operational priorities load first; charts move lower.
+- **Invalid fields**: The border of a field with `error`, or with `aria-invalid` as `FormField` sets it, takes `--gds-state-danger` in every theme, at rest and in focus; in forced colours it takes `Highlight`. A switch and a native checkbox or radio take the same colour as an outline, which the focus ring replaces. `verify:invalid-field-border-runtime` checks every kind of field in every theme.
 - **Forms**: Validate early but don't punish typing (prefer blur/submit validation for complex forms). Group related fields. Submit buttons must show a loading state to prevent double submission.
 - **Admin & Editor Flows**: Favor dense, predictable information. Bulk actions must show selected counts and consequences. Drafts should survive recoverable failures.
 - **Search, Filters, & Lists**: Place filters near the data they affect. Active filters must be visible and removable. Preserving filters during navigation is a feature, not a bug.
