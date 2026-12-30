@@ -46,6 +46,15 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'mentionListMaxRows', since: '7.14.0', surface: 'chat composer mention list cap' },
   { marker: 'numericDesignValues', since: '7.14.0', surface: 'ESLint check for hand-written numbers' },
   { marker: 'rawCssValues', since: '7.14.0', surface: 'compliance check for hand-written CSS values' },
+  // 7.15.0 — anchored bottom layout, sign-in parts and client parts
+  { marker: 'GdsAnchoredLayout', since: '7.15.0', surface: 'scrolling content above a bottom block that stays in place' },
+  { marker: 'keyboardBehavior', since: '7.15.0', surface: 'shell behaviour while the phone keyboard is open' },
+  { marker: 'GdsOneTimeCodeInput', since: '7.15.0', surface: 'one-time code field' },
+  { marker: 'GdsTaskRow', since: '7.15.0', surface: 'task row' },
+  { marker: 'GdsBrandScope', since: '7.15.0', surface: 'one brand colour for a part of a page' },
+  { marker: 'GdsFileButton', since: '7.15.0', surface: 'button that opens the file dialog' },
+  { marker: 'useGdsPointer', since: '7.15.0', surface: 'pointer and orientation hooks' },
+  { marker: 'getGdsThemeColors', since: '7.15.0', surface: 'theme colours for manifests and build scripts' },
 ];
 
 const contentsByFile = Object.fromEntries(

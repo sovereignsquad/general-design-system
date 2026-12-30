@@ -120,6 +120,8 @@ Start a full page from a governed page template when one matches the task, befor
 - Accessibility mode (125 to 200% text, default 200%, zoom lock lifted, off by default): `GdsAccessibilityModeSwitch`, `useGdsAccessibilityMode()`, `GdsProvider` `accessibilityMode`; see docs/PWA_VIEWPORT_POLICY.md
 - `DiscoveryShell` phone bottom bar (`phoneNavigation="bottom-bar"`): `SidebarNavItem`s stack icon over label and share the width; the document gets `scroll-padding-bottom` while the bar is shown; shell footers and the bar count the bottom safe-area inset once
 - First paint: `getGdsAppearanceScript({ colorSchemeStorageKey, accessibilityStorageKey, forceColorScheme, defaults })` returns an inline `<head>` script (add a `nonce` under a strict CSP) that applies the stored colour scheme, accessibility mode and text size before the app loads; `GdsProvider` `colorSchemeStorageKey` (opt-in) remembers the scheme. THEME_GOVERNANCE.md "Remembering the choice and painting it first"
+- Bottom that stays in place: `DiscoveryShell contentLayout="anchored"` with `GdsAnchoredLayout` (`bottom`, `followLatest`): only the part above scrolls. Do not position a message box or a bar over the page.
+- Phone keyboard: `keyboardBehavior` (`none`, `hide-bottom-bar`, `fit`) on `DiscoveryShell` and `DocsShell`; `useGdsKeyboard()` reports it.
 - Safe areas: `safeArea="all"` on `DiscoveryShell`, `PublicShell`, `AuthShell`, `PublicFlowShell`, `BottomTabBar` adds left and right insets; needs `viewport-fit=cover`. docs/PWA_VIEWPORT_POLICY.md "Safe areas in the shells"
 - Bottom navigation counts: `BottomTabBar` items take `count`, `countLabel` and `countCap` (capped `GdsCountBadge`, part of the tab's accessible name)
 - People: `GdsGeneratedAvatar` (person avatar: `src` photo with initials fallback, `fill="flat"` for one colour, `size` `2xs`-`2xl` from `--gds-avatar-size-*`, not Mantine `Avatar` sizes; `name` is the accessible name)
@@ -136,6 +138,7 @@ Start a full page from a governed page template when one matches the task, befor
 - Rows and panes: `miw="var(--gds-layout-wrap-basis)"` on text beside buttons, `miw="var(--gds-layout-field-min-width)"` on fields in a row, `useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' })` and its `style` on a scrolling pane, `KanbanBoard columnWidth="compact"` for many columns.
 - Side rail on an upright tablet: `--gds-layout-side-rail-width-compact`. Dragged or inactive item: `opacity: var(--gds-opacity-inactive)`. A `GdsIcon` never shrinks in a row; add no `flexShrink`.
 - Touch and orientation: `useGdsPointer()` is `coarse` or `fine`, `useGdsOrientation()` is `portrait` or `landscape`; no `matchMedia` of your own.
+- One-time codes: `GdsOneTimeCodeInput` (`length`, `onComplete`, `error`), one field with autofill and paste. Do not build separate boxes. `GdsDivider` with `label` separates sign-in methods.
 - File button: `GdsFileButton` (`accept`, `multiple`, `onFiles`). Do not style a file input.
 - Colours for a manifest, a `theme-color` tag or a build script: `getGdsThemeColors(theme)` and `getGdsThemeColorMeta(theme)` from `@sovereignsquad/gds-theme/tokens`. Do not copy hex values.
 - Screen height: `useGdsViewportHeight()` is `short`, `regular` or `tall` (`gdsHeightBreakpointByAlias`); no device widths or height queries of your own.
