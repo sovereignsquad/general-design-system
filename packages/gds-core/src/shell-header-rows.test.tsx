@@ -27,6 +27,12 @@ const app = (shell: ReactNode, enlarged = true) => (
 );
 const discovery = (props?: Partial<DiscoveryShellProps>) => <DiscoveryShell header="Brand" sidebar="Nav" {...props}>Page</DiscoveryShell>;
 
+const phoneWidth = () => {
+  window.matchMedia = ((query: string) => ({
+    matches: query.includes('max-width'), media: query, onchange: null, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+};
+
 describe('enlarged shell header (#1304)', () => {
   it.each([
     ['DiscoveryShell', discovery()],
@@ -66,14 +72,21 @@ describe('enlarged shell header (#1304)', () => {
   });
 
   it('shows only the toggle of a tall header while the navigation covers the page', () => {
-    window.matchMedia = ((query: string) => ({
-      matches: query.includes('max-width'), media: query, onchange: null, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
-    })) as unknown as typeof window.matchMedia;
+    phoneWidth();
     contentHeight = 500;
     render(app(discovery({ sidebarOpened: true })));
     expect(headerHeight()).not.toContain('500px');
     expect(header().style.position).toBe('');
     expect(header().querySelector<HTMLElement>('.gds-shell-header-content')?.style.visibility).toBe('hidden');
+  });
+
+  it('keeps a tall header whole and in place while the navigation is open when the toggle is the app\'s own', () => {
+    phoneWidth();
+    contentHeight = 500;
+    render(app(discovery({ sidebarOpened: true, hideMobileNavigationToggle: true })));
+    expect(headerHeight()).toContain('500px');
+    expect(header().style.position).toBe('');
+    expect(header().querySelector<HTMLElement>('.gds-shell-header-content')?.style.visibility).toBe('');
   });
 
   it('gives the brand and the actions of DocsShell a row each instead of cutting them off', () => {

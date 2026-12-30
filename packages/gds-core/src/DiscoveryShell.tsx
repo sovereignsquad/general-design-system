@@ -261,9 +261,12 @@ export function DiscoveryShell({
   const collapsibleAtDesktop = desktopCollapsible || sidebarStyle === 'hidden';
   const overlaysContent = (isMobile && !bottomBar) || drawerAtEveryWidth;
   // A tall header leaves too little of the screen to the page and to the open navigation: it
-  // scrolls away with the page, and shows its toggle only while the navigation is open.
-  const headerToggleOnly = headerContent.tall && overlaysContent && opened;
-  const headerReleased = headerContent.tall && !headerToggleOnly && !anchored;
+  // scrolls away with the page, and shows its toggle only while the navigation is open. A toggle
+  // of the app's own is part of the header content, which then stays whole.
+  const ownToggleShown = (!hideMobileNavigationToggle && !bottomBar) || (drawerAtEveryWidth && hideMobileNavigationToggle && !isMobile);
+  const navigationOverContent = overlaysContent && opened;
+  const headerToggleOnly = headerContent.tall && navigationOverContent && ownToggleShown;
+  const headerReleased = headerContent.tall && !navigationOverContent && !anchored;
   // A sidebar beside the content goes with the header, at the height of the whole screen.
   const navigationReleased = headerReleased && !overlaysContent;
   const headerHeight = headerContent.height && !headerToggleOnly
