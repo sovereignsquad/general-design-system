@@ -1,7 +1,8 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { brandScopeVariables, getGdsBrandScopeColors } from './brand-scope';
+import { getGdsBrandScopeColors } from './brand-scope';
+import { emitBrandScopeCssVariables } from './semantic-token-source';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import type { GdsThemeColorSource } from './theme-colors';
 import type { GdsThemePresetId } from './theme-presets';
@@ -35,7 +36,7 @@ export function GdsBrandScope({ color, theme, className, children }: GdsBrandSco
   const scope = useGdsThemeScope();
   const colors = getGdsBrandScopeColors(color, theme ?? normalizeGdsThemePresetId((scope?.preset ?? ambient.preset) as GdsThemePresetId));
   const pick = (part: 'fill' | 'onFill' | 'text') => (scope ? colors![scope.colorScheme][part] : `light-dark(${colors!.light[part]}, ${colors!.dark[part]})`);
-  const style = colors ? brandScopeVariables({ fill: pick('fill'), onFill: pick('onFill'), text: pick('text') }) : undefined;
+  const style = colors ? emitBrandScopeCssVariables({ fill: pick('fill'), onFill: pick('onFill'), text: pick('text') }) : undefined;
   return (
     <div data-gds-brand-scope={colors ? '' : undefined} className={className} style={style as CSSProperties | undefined}>
       {children}

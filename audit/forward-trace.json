@@ -8580,19 +8580,6 @@
       "gaps": []
     },
     {
-      "token": "--gds-action-outline",
-      "role": "action-outline",
-      "declaredIn": [
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": true,
-      "gaps": []
-    },
-    {
       "token": "--gds-accent",
       "role": "accent",
       "declaredIn": [
@@ -8608,6 +8595,19 @@
     {
       "token": "--gds-text-on-support",
       "role": "text-on-support",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-action-outline",
+      "role": "action-outline",
       "declaredIn": [
         "ts-emitter"
       ],

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "c161dd4b3f7af90e8f51eb5de562382b82bffaf2",
+  "commit": "8820154aee5b5473fb3d811e05d6bcd7da126a85",
   "counts": {
     "token-published": 580,
     "token-declared": 540,
@@ -20789,147 +20789,12 @@
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 52
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-primary-fg#2179",
-      "kind": "token-emitted",
-      "name": "--gds-brand-primary-fg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 53
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-accent#2180",
-      "kind": "token-emitted",
-      "name": "--gds-brand-accent",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 54
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-accent-fg#2181",
-      "kind": "token-emitted",
-      "name": "--gds-brand-accent-fg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 55
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-accent-action#2182",
-      "kind": "token-emitted",
-      "name": "--gds-brand-accent-action",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 56
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-accent-action-fg#2183",
-      "kind": "token-emitted",
-      "name": "--gds-brand-accent-action-fg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 57
-      }
-    },
-    {
-      "id": "token-emitted:--gds-vibe-primary#2184",
-      "kind": "token-emitted",
-      "name": "--gds-vibe-primary",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 58
-      }
-    },
-    {
-      "id": "token-emitted:--gds-vibe-accent#2185",
-      "kind": "token-emitted",
-      "name": "--gds-vibe-accent",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 59
-      }
-    },
-    {
-      "id": "token-emitted:--gds-vibe-link#2186",
-      "kind": "token-emitted",
-      "name": "--gds-vibe-link",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 60
-      }
-    },
-    {
-      "id": "token-emitted:--gds-action-fill-fg#2187",
-      "kind": "token-emitted",
-      "name": "--gds-action-fill-fg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 61
-      }
-    },
-    {
-      "id": "token-emitted:--gds-action-outline#2188",
-      "kind": "token-emitted",
-      "name": "--gds-action-outline",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 62
-      }
-    },
-    {
-      "id": "token-emitted:--gds-primary-action-bg#2189",
-      "kind": "token-emitted",
-      "name": "--gds-primary-action-bg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 64
-      }
-    },
-    {
-      "id": "token-emitted:--gds-primary-action-fg#2190",
-      "kind": "token-emitted",
-      "name": "--gds-primary-action-fg",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 65
-      }
-    },
-    {
-      "id": "token-emitted:--gds-primary-action-hover#2191",
-      "kind": "token-emitted",
-      "name": "--gds-primary-action-hover",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 66
-      }
-    },
-    {
-      "id": "token-emitted:--gds-primary-action-border-color#2192",
-      "kind": "token-emitted",
-      "name": "--gds-primary-action-border-color",
-      "source": {
-        "file": "packages/gds-theme/src/brand-scope.ts",
-        "line": 67
-      }
-    },
-    {
-      "id": "token-emitted:--gds-brand-primary#2193",
-      "kind": "token-emitted",
-      "name": "--gds-brand-primary",
-      "source": {
         "file": "packages/gds-theme/src/brand-tokens.test.ts",
         "line": 28
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2194",
+      "id": "token-emitted:--gds-brand-accent#2179",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -20938,7 +20803,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2195",
+      "id": "token-emitted:--gds-bg-page#2180",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -20947,7 +20812,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-xs#2196",
+      "id": "token-emitted:--gds-radius-xs#2181",
       "kind": "token-emitted",
       "name": "--gds-radius-xs",
       "source": {
@@ -20956,7 +20821,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-sm#2197",
+      "id": "token-emitted:--gds-radius-sm#2182",
       "kind": "token-emitted",
       "name": "--gds-radius-sm",
       "source": {
@@ -20965,7 +20830,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-md#2198",
+      "id": "token-emitted:--gds-radius-md#2183",
       "kind": "token-emitted",
       "name": "--gds-radius-md",
       "source": {
@@ -20974,7 +20839,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-lg#2199",
+      "id": "token-emitted:--gds-radius-lg#2184",
       "kind": "token-emitted",
       "name": "--gds-radius-lg",
       "source": {
@@ -20983,7 +20848,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-xl#2200",
+      "id": "token-emitted:--gds-radius-xl#2185",
       "kind": "token-emitted",
       "name": "--gds-radius-xl",
       "source": {
@@ -20992,7 +20857,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-button#2201",
+      "id": "token-emitted:--gds-radius-button#2186",
       "kind": "token-emitted",
       "name": "--gds-radius-button",
       "source": {
@@ -21001,7 +20866,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2202",
+      "id": "token-emitted:--gds-radius-card#2187",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21010,7 +20875,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-panel#2203",
+      "id": "token-emitted:--gds-radius-panel#2188",
       "kind": "token-emitted",
       "name": "--gds-radius-panel",
       "source": {
@@ -21019,7 +20884,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-badge#2204",
+      "id": "token-emitted:--gds-radius-badge#2189",
       "kind": "token-emitted",
       "name": "--gds-radius-badge",
       "source": {
@@ -21028,7 +20893,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2205",
+      "id": "token-emitted:--gds-brand-primary#2190",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -21037,7 +20902,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2206",
+      "id": "token-emitted:--gds-brand-primary-pressed#2191",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -21046,7 +20911,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2207",
+      "id": "token-emitted:--gds-brand-accent#2192",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21055,7 +20920,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-dark#2208",
+      "id": "token-emitted:--gds-brand-accent-dark#2193",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-dark",
       "source": {
@@ -21064,7 +20929,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2209",
+      "id": "token-emitted:--gds-brand-accent-action#2194",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -21073,7 +20938,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2210",
+      "id": "token-emitted:--gds-bg-card#2195",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21082,7 +20947,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2211",
+      "id": "token-emitted:--gds-border-card#2196",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -21091,7 +20956,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2212",
+      "id": "token-emitted:--gds-brand-accent-action#2197",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -21100,7 +20965,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2213",
+      "id": "token-emitted:--gds-brand-primary#2198",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -21109,7 +20974,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2214",
+      "id": "token-emitted:--gds-text-meta#2199",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -21118,7 +20983,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2215",
+      "id": "token-emitted:--gds-brand-primary-pressed#2200",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -21127,7 +20992,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2216",
+      "id": "token-emitted:--gds-brand-accent#2201",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21136,7 +21001,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2217",
+      "id": "token-emitted:--gds-brand-accent-action#2202",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -21145,7 +21010,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2218",
+      "id": "token-emitted:--gds-bg-card#2203",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21154,7 +21019,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2219",
+      "id": "token-emitted:--gds-border-card#2204",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -21163,7 +21028,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2220",
+      "id": "token-emitted:--gds-brand-accent-action#2205",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -21172,7 +21037,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2221",
+      "id": "token-emitted:--gds-text-primary#2206",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -21181,7 +21046,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2222",
+      "id": "token-emitted:--gds-bg-page#2207",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -21190,7 +21055,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2223",
+      "id": "token-emitted:--gds-brand-primary-pressed#2208",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -21199,7 +21064,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2224",
+      "id": "token-emitted:--gds-text-on-inverse#2209",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -21208,7 +21073,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primaryPressed#2225",
+      "id": "token-emitted:--gds-brand-primaryPressed#2210",
       "kind": "token-emitted",
       "name": "--gds-brand-primaryPressed",
       "source": {
@@ -21217,7 +21082,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-onInverse#2226",
+      "id": "token-emitted:--gds-text-onInverse#2211",
       "kind": "token-emitted",
       "name": "--gds-text-onInverse",
       "source": {
@@ -21226,7 +21091,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2227",
+      "id": "token-emitted:--gds-text-on-inverse#2212",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -21235,7 +21100,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse-dark#2228",
+      "id": "token-emitted:--gds-text-on-inverse-dark#2213",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse-dark",
       "source": {
@@ -21244,7 +21109,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2229",
+      "id": "token-emitted:--gds-brand-accent#2214",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21253,7 +21118,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2230",
+      "id": "token-emitted:--gds-brand-accent#2215",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21262,7 +21127,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2231",
+      "id": "token-emitted:--gds-brand-accent#2216",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21271,7 +21136,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2232",
+      "id": "token-emitted:--gds-radius-card#2217",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21280,7 +21145,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-lg#2233",
+      "id": "token-emitted:--gds-radius-lg#2218",
       "kind": "token-emitted",
       "name": "--gds-radius-lg",
       "source": {
@@ -21289,7 +21154,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-lg#2234",
+      "id": "token-emitted:--gds-radius-lg#2219",
       "kind": "token-emitted",
       "name": "--gds-radius-lg",
       "source": {
@@ -21298,7 +21163,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2235",
+      "id": "token-emitted:--gds-radius-card#2220",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21307,7 +21172,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2236",
+      "id": "token-emitted:--gds-radius-card#2221",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21316,7 +21181,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-gutter#2237",
+      "id": "token-emitted:--gds-app-gutter#2222",
       "kind": "token-emitted",
       "name": "--gds-app-gutter",
       "source": {
@@ -21325,7 +21190,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2238",
+      "id": "token-emitted:--gds-radius-card#2223",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21334,7 +21199,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2239",
+      "id": "token-emitted:--gds-radius-card#2224",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21343,7 +21208,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-other#2240",
+      "id": "token-emitted:--gds-app-other#2225",
       "kind": "token-emitted",
       "name": "--gds-app-other",
       "source": {
@@ -21352,7 +21217,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-gutter#2241",
+      "id": "token-emitted:--gds-app-gutter#2226",
       "kind": "token-emitted",
       "name": "--gds-app-gutter",
       "source": {
@@ -21361,7 +21226,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2242",
+      "id": "token-emitted:--gds-radius-card#2227",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -21370,7 +21235,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-other#2243",
+      "id": "token-emitted:--gds-app-other#2228",
       "kind": "token-emitted",
       "name": "--gds-app-other",
       "source": {
@@ -21379,7 +21244,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2244",
+      "id": "token-emitted:--gds-bg-surface#2229",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -21388,7 +21253,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2245",
+      "id": "token-emitted:--gds-bg-surface-dark#2230",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -21397,7 +21262,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2246",
+      "id": "token-emitted:--gds-bg-surface-dark#2231",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -21406,7 +21271,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2247",
+      "id": "token-emitted:--gds-bg-surface-dark#2232",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -21415,7 +21280,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2248",
+      "id": "token-emitted:--gds-bg-surface#2233",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -21424,7 +21289,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2249",
+      "id": "token-emitted:--gds-bg-surface#2234",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -21433,7 +21298,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2250",
+      "id": "token-emitted:--gds-bg-surface-dark#2235",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -21442,7 +21307,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2251",
+      "id": "token-emitted:--gds-text-body#2236",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -21451,7 +21316,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page-dark#2252",
+      "id": "token-emitted:--gds-bg-page-dark#2237",
       "kind": "token-emitted",
       "name": "--gds-bg-page-dark",
       "source": {
@@ -21460,7 +21325,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2253",
+      "id": "token-emitted:--gds-text-primary#2238",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -21469,7 +21334,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2254",
+      "id": "token-emitted:--gds-brand-accent#2239",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21478,7 +21343,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2255",
+      "id": "token-emitted:--gds-brand-accent#2240",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21487,7 +21352,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-dark#2256",
+      "id": "token-emitted:--gds-brand-accent-dark#2241",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-dark",
       "source": {
@@ -21496,7 +21361,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2257",
+      "id": "token-emitted:--gds-brand-primary#2242",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -21505,7 +21370,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-dark#2258",
+      "id": "token-emitted:--gds-brand-primary-dark#2243",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-dark",
       "source": {
@@ -21514,7 +21379,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-action-fill-fg#2259",
+      "id": "token-emitted:--gds-action-fill-fg#2244",
       "kind": "token-emitted",
       "name": "--gds-action-fill-fg",
       "source": {
@@ -21523,7 +21388,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-action-fill-fg-dark#2260",
+      "id": "token-emitted:--gds-action-fill-fg-dark#2245",
       "kind": "token-emitted",
       "name": "--gds-action-fill-fg-dark",
       "source": {
@@ -21532,7 +21397,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-primary#2261",
+      "id": "token-emitted:--gds-vibe-primary#2246",
       "kind": "token-emitted",
       "name": "--gds-vibe-primary",
       "source": {
@@ -21541,7 +21406,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2262",
+      "id": "token-emitted:--gds-text-primary#2247",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -21550,7 +21415,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary#2263",
+      "id": "token-emitted:--gds-text-secondary#2248",
       "kind": "token-emitted",
       "name": "--gds-text-secondary",
       "source": {
@@ -21559,7 +21424,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-gutter#2264",
+      "id": "token-emitted:--gds-app-gutter#2249",
       "kind": "token-emitted",
       "name": "--gds-app-gutter",
       "source": {
@@ -21568,7 +21433,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-gutter#2265",
+      "id": "token-emitted:--gds-app-gutter#2250",
       "kind": "token-emitted",
       "name": "--gds-app-gutter",
       "source": {
@@ -21577,7 +21442,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-app-gutter#2266",
+      "id": "token-emitted:--gds-app-gutter#2251",
       "kind": "token-emitted",
       "name": "--gds-app-gutter",
       "source": {
@@ -21586,7 +21451,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2267",
+      "id": "token-emitted:--gds-text-on-inverse#2252",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -21595,7 +21460,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-inverse#2268",
+      "id": "token-emitted:--gds-bg-inverse#2253",
       "kind": "token-emitted",
       "name": "--gds-bg-inverse",
       "source": {
@@ -21604,7 +21469,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-x#2269",
+      "id": "token-emitted:--gds-x#2254",
       "kind": "token-emitted",
       "name": "--gds-x",
       "source": {
@@ -21613,7 +21478,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2270",
+      "id": "token-emitted:--gds-bg-canvas#2255",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -21622,7 +21487,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-sidebar#2271",
+      "id": "token-emitted:--gds-bg-sidebar#2256",
       "kind": "token-emitted",
       "name": "--gds-bg-sidebar",
       "source": {
@@ -21631,7 +21496,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2272",
+      "id": "token-emitted:--gds-bg-card#2257",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21640,7 +21505,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2273",
+      "id": "token-emitted:--gds-border-card#2258",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -21649,7 +21514,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2274",
+      "id": "token-emitted:--gds-text-body#2259",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -21658,7 +21523,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2275",
+      "id": "token-emitted:--gds-text-meta#2260",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -21667,7 +21532,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-primary#2276",
+      "id": "token-emitted:--gds-vibe-primary#2261",
       "kind": "token-emitted",
       "name": "--gds-vibe-primary",
       "source": {
@@ -21676,7 +21541,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2277",
+      "id": "token-emitted:--gds-text-primary#2262",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -21685,7 +21550,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2278",
+      "id": "token-emitted:--gds-text-body#2263",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -21694,7 +21559,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary#2279",
+      "id": "token-emitted:--gds-text-secondary#2264",
       "kind": "token-emitted",
       "name": "--gds-text-secondary",
       "source": {
@@ -21703,7 +21568,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2280",
+      "id": "token-emitted:--gds-text-meta#2265",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -21712,7 +21577,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2281",
+      "id": "token-emitted:--gds-bg-page#2266",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -21721,7 +21586,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2282",
+      "id": "token-emitted:--gds-bg-surface#2267",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -21730,7 +21595,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2283",
+      "id": "token-emitted:--gds-bg-card#2268",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21739,7 +21604,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-action-fill-fg#2284",
+      "id": "token-emitted:--gds-action-fill-fg#2269",
       "kind": "token-emitted",
       "name": "--gds-action-fill-fg",
       "source": {
@@ -21748,7 +21613,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-primary#2285",
+      "id": "token-emitted:--gds-vibe-primary#2270",
       "kind": "token-emitted",
       "name": "--gds-vibe-primary",
       "source": {
@@ -21757,7 +21622,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2286",
+      "id": "token-emitted:--gds-brand-accent#2271",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -21766,7 +21631,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2287",
+      "id": "token-emitted:--gds-text-on-inverse#2272",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -21775,7 +21640,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-inverse#2288",
+      "id": "token-emitted:--gds-bg-inverse#2273",
       "kind": "token-emitted",
       "name": "--gds-bg-inverse",
       "source": {
@@ -21784,7 +21649,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-support#2289",
+      "id": "token-emitted:--gds-text-on-support#2274",
       "kind": "token-emitted",
       "name": "--gds-text-on-support",
       "source": {
@@ -21793,7 +21658,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-support#2290",
+      "id": "token-emitted:--gds-support#2275",
       "kind": "token-emitted",
       "name": "--gds-support",
       "source": {
@@ -21802,7 +21667,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2291",
+      "id": "token-emitted:--gds-bg-page#2276",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -21811,7 +21676,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-surface-header-fill#2292",
+      "id": "token-emitted:--gds-surface-header-fill#2277",
       "kind": "token-emitted",
       "name": "--gds-surface-header-fill",
       "source": {
@@ -21820,7 +21685,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2293",
+      "id": "token-emitted:--gds-bg-card#2278",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21829,7 +21694,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-primary#2294",
+      "id": "token-emitted:--gds-vibe-primary#2279",
       "kind": "token-emitted",
       "name": "--gds-vibe-primary",
       "source": {
@@ -21838,7 +21703,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2295",
+      "id": "token-emitted:--gds-text-body#2280",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -21847,7 +21712,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2296",
+      "id": "token-emitted:--gds-bg-card-dark#2281",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -21856,7 +21721,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2297",
+      "id": "token-emitted:--gds-bg-surface-dark#2282",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -21865,7 +21730,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2298",
+      "id": "token-emitted:--gds-bg-card-dark#2283",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -21874,7 +21739,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-soft-neutral-dark#2299",
+      "id": "token-emitted:--gds-badge-soft-neutral-dark#2284",
       "kind": "token-emitted",
       "name": "--gds-badge-soft-neutral-dark",
       "source": {
@@ -21883,7 +21748,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2300",
+      "id": "token-emitted:--gds-bg-card#2285",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21892,7 +21757,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2301",
+      "id": "token-emitted:--gds-bg-card#2286",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21901,7 +21766,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2302",
+      "id": "token-emitted:--gds-bg-card#2287",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21910,7 +21775,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2303",
+      "id": "token-emitted:--gds-bg-card#2288",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21919,7 +21784,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-card#2304",
+      "id": "token-emitted:--gds-vibe-card#2289",
       "kind": "token-emitted",
       "name": "--gds-vibe-card",
       "source": {
@@ -21928,7 +21793,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2305",
+      "id": "token-emitted:--gds-text-body#2290",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -21937,7 +21802,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2306",
+      "id": "token-emitted:--gds-bg-card#2291",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21946,7 +21811,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2307",
+      "id": "token-emitted:--gds-bg-card#2292",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -21955,7 +21820,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-card#2308",
+      "id": "token-emitted:--gds-vibe-card#2293",
       "kind": "token-emitted",
       "name": "--gds-vibe-card",
       "source": {
@@ -21964,7 +21829,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-card#2309",
+      "id": "token-emitted:--gds-vibe-card#2294",
       "kind": "token-emitted",
       "name": "--gds-vibe-card",
       "source": {
@@ -21973,7 +21838,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2310",
+      "id": "token-emitted:--gds-bg-card-dark#2295",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -21982,7 +21847,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2311",
+      "id": "token-emitted:--gds-bg-card-dark#2296",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -21991,7 +21856,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2312",
+      "id": "token-emitted:--gds-bg-card-dark#2297",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -22000,7 +21865,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-grid#2313",
+      "id": "token-emitted:--gds-chart-grid#2298",
       "kind": "token-emitted",
       "name": "--gds-chart-grid",
       "source": {
@@ -22009,7 +21874,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2314",
+      "id": "token-emitted:--gds-bg-card-dark#2299",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -22018,7 +21883,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2315",
+      "id": "token-emitted:--gds-bg-card#2300",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22027,7 +21892,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-1#2316",
+      "id": "token-emitted:--gds-chart-series-1#2301",
       "kind": "token-emitted",
       "name": "--gds-chart-series-1",
       "source": {
@@ -22036,7 +21901,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-1#2317",
+      "id": "token-emitted:--gds-chart-series-1#2302",
       "kind": "token-emitted",
       "name": "--gds-chart-series-1",
       "source": {
@@ -22045,7 +21910,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2318",
+      "id": "token-emitted:--gds-bg-card#2303",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22054,7 +21919,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2319",
+      "id": "token-emitted:--gds-bg-card-dark#2304",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -22063,7 +21928,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2320",
+      "id": "token-emitted:--gds-brand-accent#2305",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -22072,7 +21937,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-dark#2321",
+      "id": "token-emitted:--gds-brand-accent-dark#2306",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-dark",
       "source": {
@@ -22081,7 +21946,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2322",
+      "id": "token-emitted:--gds-bg-card#2307",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22090,7 +21955,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-axis-text#2323",
+      "id": "token-emitted:--gds-chart-axis-text#2308",
       "kind": "token-emitted",
       "name": "--gds-chart-axis-text",
       "source": {
@@ -22099,7 +21964,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-axis-text-dark#2324",
+      "id": "token-emitted:--gds-chart-axis-text-dark#2309",
       "kind": "token-emitted",
       "name": "--gds-chart-axis-text-dark",
       "source": {
@@ -22108,7 +21973,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-3#2325",
+      "id": "token-emitted:--gds-chart-series-3#2310",
       "kind": "token-emitted",
       "name": "--gds-chart-series-3",
       "source": {
@@ -22117,7 +21982,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-axis-text#2326",
+      "id": "token-emitted:--gds-chart-axis-text#2311",
       "kind": "token-emitted",
       "name": "--gds-chart-axis-text",
       "source": {
@@ -22126,7 +21991,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-4#2327",
+      "id": "token-emitted:--gds-chart-series-4#2312",
       "kind": "token-emitted",
       "name": "--gds-chart-series-4",
       "source": {
@@ -22135,7 +22000,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-2#2328",
+      "id": "token-emitted:--gds-chart-series-2#2313",
       "kind": "token-emitted",
       "name": "--gds-chart-series-2",
       "source": {
@@ -22144,7 +22009,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-8#2329",
+      "id": "token-emitted:--gds-chart-series-8#2314",
       "kind": "token-emitted",
       "name": "--gds-chart-series-8",
       "source": {
@@ -22153,7 +22018,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-1#2330",
+      "id": "token-emitted:--gds-chart-series-1#2315",
       "kind": "token-emitted",
       "name": "--gds-chart-series-1",
       "source": {
@@ -22162,7 +22027,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-series-8#2331",
+      "id": "token-emitted:--gds-chart-series-8#2316",
       "kind": "token-emitted",
       "name": "--gds-chart-series-8",
       "source": {
@@ -22171,7 +22036,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-area-opacity-start#2332",
+      "id": "token-emitted:--gds-chart-area-opacity-start#2317",
       "kind": "token-emitted",
       "name": "--gds-chart-area-opacity-start",
       "source": {
@@ -22180,7 +22045,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2333",
+      "id": "token-emitted:--gds-bg-card#2318",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22189,7 +22054,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2334",
+      "id": "token-emitted:--gds-bg-page#2319",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22198,7 +22063,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2335",
+      "id": "token-emitted:--gds-bg-card-dark#2320",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -22207,7 +22072,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page-dark#2336",
+      "id": "token-emitted:--gds-bg-page-dark#2321",
       "kind": "token-emitted",
       "name": "--gds-bg-page-dark",
       "source": {
@@ -22216,7 +22081,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2337",
+      "id": "token-emitted:--gds-brand-accent#2322",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -22225,7 +22090,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2338",
+      "id": "token-emitted:--gds-brand-primary#2323",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -22234,7 +22099,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2339",
+      "id": "token-emitted:--gds-text-meta#2324",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -22243,7 +22108,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2340",
+      "id": "token-emitted:--gds-border-card#2325",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -22252,7 +22117,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2341",
+      "id": "token-emitted:--gds-bg-card#2326",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22261,7 +22126,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2342",
+      "id": "token-emitted:--gds-bg-page#2327",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22270,7 +22135,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-chart-axis-text#2343",
+      "id": "token-emitted:--gds-chart-axis-text#2328",
       "kind": "token-emitted",
       "name": "--gds-chart-axis-text",
       "source": {
@@ -22279,7 +22144,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2344",
+      "id": "token-emitted:--gds-brand-primary#2329",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -22288,7 +22153,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2345",
+      "id": "token-emitted:--gds-brand-primary#2330",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -22297,7 +22162,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2346",
+      "id": "token-emitted:--gds-brand-primary#2331",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -22306,7 +22171,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-fg#2347",
+      "id": "token-emitted:--gds-brand-primary-fg#2332",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-fg",
       "source": {
@@ -22315,7 +22180,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2348",
+      "id": "token-emitted:--gds-bg-card#2333",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22324,7 +22189,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2349",
+      "id": "token-emitted:--gds-bg-canvas#2334",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -22333,7 +22198,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2350",
+      "id": "token-emitted:--gds-bg-page#2335",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22342,7 +22207,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2351",
+      "id": "token-emitted:--gds-brand-accent#2336",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -22351,7 +22216,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring#2352",
+      "id": "token-emitted:--gds-focus-ring#2337",
       "kind": "token-emitted",
       "name": "--gds-focus-ring",
       "source": {
@@ -22360,7 +22225,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2353",
+      "id": "token-emitted:--gds-text-meta#2338",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -22369,7 +22234,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2354",
+      "id": "token-emitted:--gds-bg-card#2339",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22378,7 +22243,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2355",
+      "id": "token-emitted:--gds-bg-card#2340",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22387,7 +22252,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2356",
+      "id": "token-emitted:--gds-text-meta#2341",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -22396,7 +22261,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2357",
+      "id": "token-emitted:--gds-bg-page#2342",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22405,7 +22270,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2358",
+      "id": "token-emitted:--gds-bg-page#2343",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22414,7 +22279,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-button#2359",
+      "id": "token-emitted:--gds-radius-button#2344",
       "kind": "token-emitted",
       "name": "--gds-radius-button",
       "source": {
@@ -22423,7 +22288,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-input#2360",
+      "id": "token-emitted:--gds-radius-input#2345",
       "kind": "token-emitted",
       "name": "--gds-radius-input",
       "source": {
@@ -22432,7 +22297,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-radius-card#2361",
+      "id": "token-emitted:--gds-radius-card#2346",
       "kind": "token-emitted",
       "name": "--gds-radius-card",
       "source": {
@@ -22441,7 +22306,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-elevation-card#2362",
+      "id": "token-emitted:--gds-elevation-card#2347",
       "kind": "token-emitted",
       "name": "--gds-elevation-card",
       "source": {
@@ -22450,7 +22315,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2363",
+      "id": "token-emitted:--gds-bg-canvas#2348",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -22459,7 +22324,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2364",
+      "id": "token-emitted:--gds-bg-page#2349",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22468,7 +22333,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2365",
+      "id": "token-emitted:--gds-bg-surface#2350",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -22477,7 +22342,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2366",
+      "id": "token-emitted:--gds-bg-card#2351",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22486,7 +22351,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-raised#2367",
+      "id": "token-emitted:--gds-bg-raised#2352",
       "kind": "token-emitted",
       "name": "--gds-bg-raised",
       "source": {
@@ -22495,7 +22360,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-sidebar#2368",
+      "id": "token-emitted:--gds-bg-sidebar#2353",
       "kind": "token-emitted",
       "name": "--gds-bg-sidebar",
       "source": {
@@ -22504,7 +22369,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-canvas#2369",
+      "id": "token-emitted:--gds-vibe-canvas#2354",
       "kind": "token-emitted",
       "name": "--gds-vibe-canvas",
       "source": {
@@ -22513,7 +22378,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-surface#2370",
+      "id": "token-emitted:--gds-vibe-surface#2355",
       "kind": "token-emitted",
       "name": "--gds-vibe-surface",
       "source": {
@@ -22522,7 +22387,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2371",
+      "id": "token-emitted:--gds-bg-canvas#2356",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -22531,7 +22396,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring-color#2372",
+      "id": "token-emitted:--gds-focus-ring-color#2357",
       "kind": "token-emitted",
       "name": "--gds-focus-ring-color",
       "source": {
@@ -22540,7 +22405,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring-color#2373",
+      "id": "token-emitted:--gds-focus-ring-color#2358",
       "kind": "token-emitted",
       "name": "--gds-focus-ring-color",
       "source": {
@@ -22549,7 +22414,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-focus#2374",
+      "id": "token-emitted:--gds-vibe-focus#2359",
       "kind": "token-emitted",
       "name": "--gds-vibe-focus",
       "source": {
@@ -22558,7 +22423,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2375",
+      "id": "token-emitted:--gds-bg-page#2360",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22567,7 +22432,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2376",
+      "id": "token-emitted:--gds-bg-card#2361",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22576,7 +22441,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring#2377",
+      "id": "token-emitted:--gds-focus-ring#2362",
       "kind": "token-emitted",
       "name": "--gds-focus-ring",
       "source": {
@@ -22585,7 +22450,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2378",
+      "id": "token-emitted:--gds-bg-page#2363",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22594,7 +22459,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring-color#2379",
+      "id": "token-emitted:--gds-focus-ring-color#2364",
       "kind": "token-emitted",
       "name": "--gds-focus-ring-color",
       "source": {
@@ -22603,7 +22468,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-probe-clear#2380",
+      "id": "token-emitted:--gds-probe-clear#2365",
       "kind": "token-emitted",
       "name": "--gds-probe-clear",
       "source": {
@@ -22612,7 +22477,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring-color#2381",
+      "id": "token-emitted:--gds-focus-ring-color#2366",
       "kind": "token-emitted",
       "name": "--gds-focus-ring-color",
       "source": {
@@ -22621,7 +22486,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-heading-max-size#2382",
+      "id": "token-emitted:--gds-heading-max-size#2367",
       "kind": "token-emitted",
       "name": "--gds-heading-max-size",
       "source": {
@@ -22630,7 +22495,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-heading-max-size#2383",
+      "id": "token-emitted:--gds-heading-max-size#2368",
       "kind": "token-emitted",
       "name": "--gds-heading-max-size",
       "source": {
@@ -22639,7 +22504,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-canvas#2384",
+      "id": "token-emitted:--gds-vibe-canvas#2369",
       "kind": "token-emitted",
       "name": "--gds-vibe-canvas",
       "source": {
@@ -22648,7 +22513,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2385",
+      "id": "token-emitted:--gds-bg-canvas#2370",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -22657,7 +22522,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2386",
+      "id": "token-emitted:--gds-bg-page#2371",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22666,7 +22531,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-page#2387",
+      "id": "token-emitted:--gds-neutral-page#2372",
       "kind": "token-emitted",
       "name": "--gds-neutral-page",
       "source": {
@@ -22675,7 +22540,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-ink#2388",
+      "id": "token-emitted:--gds-neutral-ink#2373",
       "kind": "token-emitted",
       "name": "--gds-neutral-ink",
       "source": {
@@ -22684,7 +22549,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-page#2389",
+      "id": "token-emitted:--gds-neutral-page#2374",
       "kind": "token-emitted",
       "name": "--gds-neutral-page",
       "source": {
@@ -22693,7 +22558,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-panel#2390",
+      "id": "token-emitted:--gds-neutral-panel#2375",
       "kind": "token-emitted",
       "name": "--gds-neutral-panel",
       "source": {
@@ -22702,7 +22567,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-panel#2391",
+      "id": "token-emitted:--gds-neutral-panel#2376",
       "kind": "token-emitted",
       "name": "--gds-neutral-panel",
       "source": {
@@ -22711,7 +22576,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-panel#2392",
+      "id": "token-emitted:--gds-neutral-panel#2377",
       "kind": "token-emitted",
       "name": "--gds-neutral-panel",
       "source": {
@@ -22720,7 +22585,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-panel-paint#2393",
+      "id": "token-emitted:--gds-panel-paint#2378",
       "kind": "token-emitted",
       "name": "--gds-panel-paint",
       "source": {
@@ -22729,7 +22594,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-page#2394",
+      "id": "token-emitted:--gds-neutral-page#2379",
       "kind": "token-emitted",
       "name": "--gds-neutral-page",
       "source": {
@@ -22738,7 +22603,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-panel#2395",
+      "id": "token-emitted:--gds-neutral-panel#2380",
       "kind": "token-emitted",
       "name": "--gds-neutral-panel",
       "source": {
@@ -22747,7 +22612,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-panel-paint#2396",
+      "id": "token-emitted:--gds-panel-paint#2381",
       "kind": "token-emitted",
       "name": "--gds-panel-paint",
       "source": {
@@ -22756,7 +22621,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-white#2397",
+      "id": "token-emitted:--gds-neutral-white#2382",
       "kind": "token-emitted",
       "name": "--gds-neutral-white",
       "source": {
@@ -22765,7 +22630,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-control#2398",
+      "id": "token-emitted:--gds-neutral-control#2383",
       "kind": "token-emitted",
       "name": "--gds-neutral-control",
       "source": {
@@ -22774,7 +22639,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-control-hover#2399",
+      "id": "token-emitted:--gds-neutral-control-hover#2384",
       "kind": "token-emitted",
       "name": "--gds-neutral-control-hover",
       "source": {
@@ -22783,7 +22648,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-ink#2400",
+      "id": "token-emitted:--gds-neutral-ink#2385",
       "kind": "token-emitted",
       "name": "--gds-neutral-ink",
       "source": {
@@ -22792,7 +22657,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-muted#2401",
+      "id": "token-emitted:--gds-neutral-muted#2386",
       "kind": "token-emitted",
       "name": "--gds-neutral-muted",
       "source": {
@@ -22801,7 +22666,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-placeholder#2402",
+      "id": "token-emitted:--gds-neutral-placeholder#2387",
       "kind": "token-emitted",
       "name": "--gds-neutral-placeholder",
       "source": {
@@ -22810,7 +22675,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-border#2403",
+      "id": "token-emitted:--gds-neutral-border#2388",
       "kind": "token-emitted",
       "name": "--gds-neutral-border",
       "source": {
@@ -22819,7 +22684,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-divider#2404",
+      "id": "token-emitted:--gds-neutral-divider#2389",
       "kind": "token-emitted",
       "name": "--gds-neutral-divider",
       "source": {
@@ -22828,7 +22693,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-soft#2405",
+      "id": "token-emitted:--gds-neutral-soft#2390",
       "kind": "token-emitted",
       "name": "--gds-neutral-soft",
       "source": {
@@ -22837,7 +22702,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-soft-hover#2406",
+      "id": "token-emitted:--gds-neutral-soft-hover#2391",
       "kind": "token-emitted",
       "name": "--gds-neutral-soft-hover",
       "source": {
@@ -22846,7 +22711,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-disabled#2407",
+      "id": "token-emitted:--gds-neutral-disabled#2392",
       "kind": "token-emitted",
       "name": "--gds-neutral-disabled",
       "source": {
@@ -22855,7 +22720,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-disabled-text#2408",
+      "id": "token-emitted:--gds-neutral-disabled-text#2393",
       "kind": "token-emitted",
       "name": "--gds-neutral-disabled-text",
       "source": {
@@ -22864,7 +22729,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-neutral-disabled-border#2409",
+      "id": "token-emitted:--gds-neutral-disabled-border#2394",
       "kind": "token-emitted",
       "name": "--gds-neutral-disabled-border",
       "source": {
@@ -22873,7 +22738,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-vibe-primary#2410",
+      "id": "token-emitted:--gds-vibe-primary#2395",
       "kind": "token-emitted",
       "name": "--gds-vibe-primary",
       "source": {
@@ -22882,7 +22747,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2411",
+      "id": "token-emitted:--gds-bg-canvas#2396",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -22891,7 +22756,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2412",
+      "id": "token-emitted:--gds-bg-page#2397",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -22900,7 +22765,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2413",
+      "id": "token-emitted:--gds-bg-surface#2398",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -22909,7 +22774,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2414",
+      "id": "token-emitted:--gds-bg-card#2399",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -22918,7 +22783,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-inverse#2415",
+      "id": "token-emitted:--gds-bg-inverse#2400",
       "kind": "token-emitted",
       "name": "--gds-bg-inverse",
       "source": {
@@ -22927,7 +22792,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2416",
+      "id": "token-emitted:--gds-border-card#2401",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -22936,7 +22801,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2417",
+      "id": "token-emitted:--gds-text-body#2402",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -22945,7 +22810,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2418",
+      "id": "token-emitted:--gds-text-primary#2403",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -22954,7 +22819,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2419",
+      "id": "token-emitted:--gds-text-meta#2404",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -22963,7 +22828,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary#2420",
+      "id": "token-emitted:--gds-text-secondary#2405",
       "kind": "token-emitted",
       "name": "--gds-text-secondary",
       "source": {
@@ -22972,7 +22837,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2421",
+      "id": "token-emitted:--gds-text-on-inverse#2406",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -22981,7 +22846,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2422",
+      "id": "token-emitted:--gds-brand-primary-pressed#2407",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -22990,7 +22855,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed-dark#2423",
+      "id": "token-emitted:--gds-brand-primary-pressed-dark#2408",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed-dark",
       "source": {
@@ -22999,7 +22864,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2424",
+      "id": "token-emitted:--gds-text-on-inverse#2409",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -23008,7 +22873,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse-dark#2425",
+      "id": "token-emitted:--gds-text-on-inverse-dark#2410",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse-dark",
       "source": {
@@ -23017,7 +22882,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-support#2426",
+      "id": "token-emitted:--gds-text-on-support#2411",
       "kind": "token-emitted",
       "name": "--gds-text-on-support",
       "source": {
@@ -23026,7 +22891,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-support-dark#2427",
+      "id": "token-emitted:--gds-text-on-support-dark#2412",
       "kind": "token-emitted",
       "name": "--gds-text-on-support-dark",
       "source": {
@@ -23035,7 +22900,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2428",
+      "id": "token-emitted:--gds-brand-accent-action#2413",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -23044,7 +22909,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action-dark#2429",
+      "id": "token-emitted:--gds-brand-accent-action-dark#2414",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action-dark",
       "source": {
@@ -23053,7 +22918,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint#2430",
+      "id": "token-emitted:--gds-brand-accent-tint#2415",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint",
       "source": {
@@ -23062,7 +22927,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint-dark#2431",
+      "id": "token-emitted:--gds-brand-accent-tint-dark#2416",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint-dark",
       "source": {
@@ -23071,7 +22936,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-info-tag#2432",
+      "id": "token-emitted:--gds-bg-info-tag#2417",
       "kind": "token-emitted",
       "name": "--gds-bg-info-tag",
       "source": {
@@ -23080,7 +22945,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-info-tag-dark#2433",
+      "id": "token-emitted:--gds-bg-info-tag-dark#2418",
       "kind": "token-emitted",
       "name": "--gds-bg-info-tag-dark",
       "source": {
@@ -23089,7 +22954,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2434",
+      "id": "token-emitted:--gds-bg-surface#2419",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -23098,7 +22963,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2435",
+      "id": "token-emitted:--gds-bg-surface-dark#2420",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -23107,7 +22972,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2436",
+      "id": "token-emitted:--gds-text-primary#2421",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -23116,7 +22981,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary-dark#2437",
+      "id": "token-emitted:--gds-text-primary-dark#2422",
       "kind": "token-emitted",
       "name": "--gds-text-primary-dark",
       "source": {
@@ -23125,7 +22990,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary#2438",
+      "id": "token-emitted:--gds-text-secondary#2423",
       "kind": "token-emitted",
       "name": "--gds-text-secondary",
       "source": {
@@ -23134,7 +22999,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary-dark#2439",
+      "id": "token-emitted:--gds-text-secondary-dark#2424",
       "kind": "token-emitted",
       "name": "--gds-text-secondary-dark",
       "source": {
@@ -23143,7 +23008,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primaryPressed#2440",
+      "id": "token-emitted:--gds-brand-primaryPressed#2425",
       "kind": "token-emitted",
       "name": "--gds-brand-primaryPressed",
       "source": {
@@ -23152,7 +23017,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-control-disabledBg#2441",
+      "id": "token-emitted:--gds-control-disabledBg#2426",
       "kind": "token-emitted",
       "name": "--gds-control-disabledBg",
       "source": {
@@ -23161,7 +23026,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primaryPressed#2442",
+      "id": "token-emitted:--gds-brand-primaryPressed#2427",
       "kind": "token-emitted",
       "name": "--gds-brand-primaryPressed",
       "source": {
@@ -23170,7 +23035,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primaryPressed-dark#2443",
+      "id": "token-emitted:--gds-brand-primaryPressed-dark#2428",
       "kind": "token-emitted",
       "name": "--gds-brand-primaryPressed-dark",
       "source": {
@@ -23179,7 +23044,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-onInverse#2444",
+      "id": "token-emitted:--gds-text-onInverse#2429",
       "kind": "token-emitted",
       "name": "--gds-text-onInverse",
       "source": {
@@ -23188,7 +23053,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-onInverse-dark#2445",
+      "id": "token-emitted:--gds-text-onInverse-dark#2430",
       "kind": "token-emitted",
       "name": "--gds-text-onInverse-dark",
       "source": {
@@ -23197,7 +23062,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-success#2446",
+      "id": "token-emitted:--gds-state-success#2431",
       "kind": "token-emitted",
       "name": "--gds-state-success",
       "source": {
@@ -23206,7 +23071,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-success-dark#2447",
+      "id": "token-emitted:--gds-state-success-dark#2432",
       "kind": "token-emitted",
       "name": "--gds-state-success-dark",
       "source": {
@@ -23215,7 +23080,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2448",
+      "id": "token-emitted:--gds-brand-accent-action#2433",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -23224,7 +23089,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2449",
+      "id": "token-emitted:--gds-brand-primary#2434",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -23233,7 +23098,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-dark#2450",
+      "id": "token-emitted:--gds-brand-primary-dark#2435",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-dark",
       "source": {
@@ -23242,7 +23107,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-sidebar#2451",
+      "id": "token-emitted:--gds-bg-sidebar#2436",
       "kind": "token-emitted",
       "name": "--gds-bg-sidebar",
       "source": {
@@ -23251,7 +23116,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-raised#2452",
+      "id": "token-emitted:--gds-bg-raised#2437",
       "kind": "token-emitted",
       "name": "--gds-bg-raised",
       "source": {
@@ -23260,7 +23125,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-subtle#2453",
+      "id": "token-emitted:--gds-border-subtle#2438",
       "kind": "token-emitted",
       "name": "--gds-border-subtle",
       "source": {
@@ -23269,7 +23134,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-strong#2454",
+      "id": "token-emitted:--gds-border-strong#2439",
       "kind": "token-emitted",
       "name": "--gds-border-strong",
       "source": {
@@ -23278,7 +23143,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-active-bg#2455",
+      "id": "token-emitted:--gds-nav-active-bg#2440",
       "kind": "token-emitted",
       "name": "--gds-nav-active-bg",
       "source": {
@@ -23287,7 +23152,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-active-fg#2456",
+      "id": "token-emitted:--gds-nav-active-fg#2441",
       "kind": "token-emitted",
       "name": "--gds-nav-active-fg",
       "source": {
@@ -23296,7 +23161,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-active-indicator#2457",
+      "id": "token-emitted:--gds-nav-active-indicator#2442",
       "kind": "token-emitted",
       "name": "--gds-nav-active-indicator",
       "source": {
@@ -23305,7 +23170,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-hover-bg#2458",
+      "id": "token-emitted:--gds-nav-hover-bg#2443",
       "kind": "token-emitted",
       "name": "--gds-nav-hover-bg",
       "source": {
@@ -23314,7 +23179,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-message-self-bg#2459",
+      "id": "token-emitted:--gds-message-self-bg#2444",
       "kind": "token-emitted",
       "name": "--gds-message-self-bg",
       "source": {
@@ -23323,7 +23188,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-message-other-bg#2460",
+      "id": "token-emitted:--gds-message-other-bg#2445",
       "kind": "token-emitted",
       "name": "--gds-message-other-bg",
       "source": {
@@ -23332,7 +23197,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2461",
+      "id": "token-emitted:--gds-bg-page#2446",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -23341,7 +23206,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2462",
+      "id": "token-emitted:--gds-bg-card#2447",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -23350,7 +23215,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2463",
+      "id": "token-emitted:--gds-border-card#2448",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -23359,7 +23224,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2464",
+      "id": "token-emitted:--gds-text-body#2449",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -23368,7 +23233,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2465",
+      "id": "token-emitted:--gds-brand-accent#2450",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -23377,7 +23242,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2466",
+      "id": "token-emitted:--gds-brand-accent-action#2451",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -23386,7 +23251,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action-dark#2467",
+      "id": "token-emitted:--gds-brand-accent-action-dark#2452",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action-dark",
       "source": {
@@ -23395,7 +23260,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2468",
+      "id": "token-emitted:--gds-brand-accent-action#2453",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -23404,7 +23269,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action-dark#2469",
+      "id": "token-emitted:--gds-brand-accent-action-dark#2454",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action-dark",
       "source": {
@@ -23413,7 +23278,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2470",
+      "id": "token-emitted:--gds-brand-primary#2455",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -23422,7 +23287,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-info#2471",
+      "id": "token-emitted:--gds-state-info#2456",
       "kind": "token-emitted",
       "name": "--gds-state-info",
       "source": {
@@ -23431,7 +23296,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2472",
+      "id": "token-emitted:--gds-bg-card#2457",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -23440,7 +23305,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2473",
+      "id": "token-emitted:--gds-bg-card-dark#2458",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -23449,7 +23314,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2474",
+      "id": "token-emitted:--gds-text-meta#2459",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -23458,7 +23323,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2475",
+      "id": "token-emitted:--gds-text-body#2460",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -23467,7 +23332,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2476",
+      "id": "token-emitted:--gds-text-body#2461",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -23476,7 +23341,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body-dark#2477",
+      "id": "token-emitted:--gds-text-body-dark#2462",
       "kind": "token-emitted",
       "name": "--gds-text-body-dark",
       "source": {
@@ -23485,7 +23350,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2478",
+      "id": "token-emitted:--gds-brand-primary#2463",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -23494,7 +23359,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-dark#2479",
+      "id": "token-emitted:--gds-brand-primary-dark#2464",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-dark",
       "source": {
@@ -23503,7 +23368,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2480",
+      "id": "token-emitted:--gds-brand-primary-pressed#2465",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -23512,7 +23377,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed-dark#2481",
+      "id": "token-emitted:--gds-brand-primary-pressed-dark#2466",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed-dark",
       "source": {
@@ -23521,7 +23386,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2482",
+      "id": "token-emitted:--gds-brand-accent#2467",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -23530,7 +23395,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-dark#2483",
+      "id": "token-emitted:--gds-brand-accent-dark#2468",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-dark",
       "source": {
@@ -23539,7 +23404,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2484",
+      "id": "token-emitted:--gds-brand-accent-action#2469",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -23548,7 +23413,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action-dark#2485",
+      "id": "token-emitted:--gds-brand-accent-action-dark#2470",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action-dark",
       "source": {
@@ -23557,7 +23422,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-accent#2486",
+      "id": "token-emitted:--gds-accent#2471",
       "kind": "token-emitted",
       "name": "--gds-accent",
       "source": {
@@ -23566,7 +23431,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-accent-dark#2487",
+      "id": "token-emitted:--gds-accent-dark#2472",
       "kind": "token-emitted",
       "name": "--gds-accent-dark",
       "source": {
@@ -23575,7 +23440,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-support#2488",
+      "id": "token-emitted:--gds-support#2473",
       "kind": "token-emitted",
       "name": "--gds-support",
       "source": {
@@ -23584,7 +23449,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-support-dark#2489",
+      "id": "token-emitted:--gds-support-dark#2474",
       "kind": "token-emitted",
       "name": "--gds-support-dark",
       "source": {
@@ -23593,7 +23458,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-support#2490",
+      "id": "token-emitted:--gds-text-on-support#2475",
       "kind": "token-emitted",
       "name": "--gds-text-on-support",
       "source": {
@@ -23602,7 +23467,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-support-dark#2491",
+      "id": "token-emitted:--gds-text-on-support-dark#2476",
       "kind": "token-emitted",
       "name": "--gds-text-on-support-dark",
       "source": {
@@ -23611,7 +23476,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas#2492",
+      "id": "token-emitted:--gds-bg-canvas#2477",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas",
       "source": {
@@ -23620,7 +23485,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-canvas-dark#2493",
+      "id": "token-emitted:--gds-bg-canvas-dark#2478",
       "kind": "token-emitted",
       "name": "--gds-bg-canvas-dark",
       "source": {
@@ -23629,7 +23494,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2494",
+      "id": "token-emitted:--gds-bg-card#2479",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -23638,7 +23503,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2495",
+      "id": "token-emitted:--gds-bg-card-dark#2480",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -23647,7 +23512,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2496",
+      "id": "token-emitted:--gds-bg-page#2481",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -23656,7 +23521,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page-dark#2497",
+      "id": "token-emitted:--gds-bg-page-dark#2482",
       "kind": "token-emitted",
       "name": "--gds-bg-page-dark",
       "source": {
@@ -23665,7 +23530,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface#2498",
+      "id": "token-emitted:--gds-bg-surface#2483",
       "kind": "token-emitted",
       "name": "--gds-bg-surface",
       "source": {
@@ -23674,7 +23539,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-surface-dark#2499",
+      "id": "token-emitted:--gds-bg-surface-dark#2484",
       "kind": "token-emitted",
       "name": "--gds-bg-surface-dark",
       "source": {
@@ -23683,7 +23548,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-inverse#2500",
+      "id": "token-emitted:--gds-bg-inverse#2485",
       "kind": "token-emitted",
       "name": "--gds-bg-inverse",
       "source": {
@@ -23692,7 +23557,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-inverse-dark#2501",
+      "id": "token-emitted:--gds-bg-inverse-dark#2486",
       "kind": "token-emitted",
       "name": "--gds-bg-inverse-dark",
       "source": {
@@ -23701,7 +23566,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card#2502",
+      "id": "token-emitted:--gds-border-card#2487",
       "kind": "token-emitted",
       "name": "--gds-border-card",
       "source": {
@@ -23710,7 +23575,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-border-card-dark#2503",
+      "id": "token-emitted:--gds-border-card-dark#2488",
       "kind": "token-emitted",
       "name": "--gds-border-card-dark",
       "source": {
@@ -23719,7 +23584,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body#2504",
+      "id": "token-emitted:--gds-text-body#2489",
       "kind": "token-emitted",
       "name": "--gds-text-body",
       "source": {
@@ -23728,7 +23593,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-body-dark#2505",
+      "id": "token-emitted:--gds-text-body-dark#2490",
       "kind": "token-emitted",
       "name": "--gds-text-body-dark",
       "source": {
@@ -23737,7 +23602,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2506",
+      "id": "token-emitted:--gds-text-meta#2491",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -23746,7 +23611,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta-dark#2507",
+      "id": "token-emitted:--gds-text-meta-dark#2492",
       "kind": "token-emitted",
       "name": "--gds-text-meta-dark",
       "source": {
@@ -23755,7 +23620,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary#2508",
+      "id": "token-emitted:--gds-text-primary#2493",
       "kind": "token-emitted",
       "name": "--gds-text-primary",
       "source": {
@@ -23764,7 +23629,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-primary-dark#2509",
+      "id": "token-emitted:--gds-text-primary-dark#2494",
       "kind": "token-emitted",
       "name": "--gds-text-primary-dark",
       "source": {
@@ -23773,7 +23638,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary#2510",
+      "id": "token-emitted:--gds-text-secondary#2495",
       "kind": "token-emitted",
       "name": "--gds-text-secondary",
       "source": {
@@ -23782,7 +23647,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-secondary-dark#2511",
+      "id": "token-emitted:--gds-text-secondary-dark#2496",
       "kind": "token-emitted",
       "name": "--gds-text-secondary-dark",
       "source": {
@@ -23791,7 +23656,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse#2512",
+      "id": "token-emitted:--gds-text-on-inverse#2497",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse",
       "source": {
@@ -23800,7 +23665,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-on-inverse-dark#2513",
+      "id": "token-emitted:--gds-text-on-inverse-dark#2498",
       "kind": "token-emitted",
       "name": "--gds-text-on-inverse-dark",
       "source": {
@@ -23809,7 +23674,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-inactiveOnInverse#2514",
+      "id": "token-emitted:--gds-nav-inactiveOnInverse#2499",
       "kind": "token-emitted",
       "name": "--gds-nav-inactiveOnInverse",
       "source": {
@@ -23818,7 +23683,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-nav-inactiveOnInverse-dark#2515",
+      "id": "token-emitted:--gds-nav-inactiveOnInverse-dark#2500",
       "kind": "token-emitted",
       "name": "--gds-nav-inactiveOnInverse-dark",
       "source": {
@@ -23827,7 +23692,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-price#2516",
+      "id": "token-emitted:--gds-price#2501",
       "kind": "token-emitted",
       "name": "--gds-price",
       "source": {
@@ -23836,7 +23701,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-price-dark#2517",
+      "id": "token-emitted:--gds-price-dark#2502",
       "kind": "token-emitted",
       "name": "--gds-price-dark",
       "source": {
@@ -23845,7 +23710,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-star#2518",
+      "id": "token-emitted:--gds-star#2503",
       "kind": "token-emitted",
       "name": "--gds-star",
       "source": {
@@ -23854,7 +23719,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-star-dark#2519",
+      "id": "token-emitted:--gds-star-dark#2504",
       "kind": "token-emitted",
       "name": "--gds-star-dark",
       "source": {
@@ -23863,7 +23728,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-success#2520",
+      "id": "token-emitted:--gds-state-success#2505",
       "kind": "token-emitted",
       "name": "--gds-state-success",
       "source": {
@@ -23872,7 +23737,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-success-dark#2521",
+      "id": "token-emitted:--gds-state-success-dark#2506",
       "kind": "token-emitted",
       "name": "--gds-state-success-dark",
       "source": {
@@ -23881,7 +23746,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-warning#2522",
+      "id": "token-emitted:--gds-state-warning#2507",
       "kind": "token-emitted",
       "name": "--gds-state-warning",
       "source": {
@@ -23890,7 +23755,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-warning-dark#2523",
+      "id": "token-emitted:--gds-state-warning-dark#2508",
       "kind": "token-emitted",
       "name": "--gds-state-warning-dark",
       "source": {
@@ -23899,7 +23764,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-danger#2524",
+      "id": "token-emitted:--gds-state-danger#2509",
       "kind": "token-emitted",
       "name": "--gds-state-danger",
       "source": {
@@ -23908,7 +23773,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-danger-dark#2525",
+      "id": "token-emitted:--gds-state-danger-dark#2510",
       "kind": "token-emitted",
       "name": "--gds-state-danger-dark",
       "source": {
@@ -23917,7 +23782,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-info#2526",
+      "id": "token-emitted:--gds-state-info#2511",
       "kind": "token-emitted",
       "name": "--gds-state-info",
       "source": {
@@ -23926,7 +23791,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-info-dark#2527",
+      "id": "token-emitted:--gds-state-info-dark#2512",
       "kind": "token-emitted",
       "name": "--gds-state-info-dark",
       "source": {
@@ -23935,7 +23800,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-attention#2528",
+      "id": "token-emitted:--gds-badge-attention#2513",
       "kind": "token-emitted",
       "name": "--gds-badge-attention",
       "source": {
@@ -23944,7 +23809,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-attention-dark#2529",
+      "id": "token-emitted:--gds-badge-attention-dark#2514",
       "kind": "token-emitted",
       "name": "--gds-badge-attention-dark",
       "source": {
@@ -23953,7 +23818,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-validation#2530",
+      "id": "token-emitted:--gds-badge-validation#2515",
       "kind": "token-emitted",
       "name": "--gds-badge-validation",
       "source": {
@@ -23962,7 +23827,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-validation-dark#2531",
+      "id": "token-emitted:--gds-badge-validation-dark#2516",
       "kind": "token-emitted",
       "name": "--gds-badge-validation-dark",
       "source": {
@@ -23971,7 +23836,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-info#2532",
+      "id": "token-emitted:--gds-badge-info#2517",
       "kind": "token-emitted",
       "name": "--gds-badge-info",
       "source": {
@@ -23980,7 +23845,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-info-dark#2533",
+      "id": "token-emitted:--gds-badge-info-dark#2518",
       "kind": "token-emitted",
       "name": "--gds-badge-info-dark",
       "source": {
@@ -23989,7 +23854,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-urgencyBg#2534",
+      "id": "token-emitted:--gds-badge-urgencyBg#2519",
       "kind": "token-emitted",
       "name": "--gds-badge-urgencyBg",
       "source": {
@@ -23998,7 +23863,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-urgencyBg-dark#2535",
+      "id": "token-emitted:--gds-badge-urgencyBg-dark#2520",
       "kind": "token-emitted",
       "name": "--gds-badge-urgencyBg-dark",
       "source": {
@@ -24007,7 +23872,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-info-tag#2536",
+      "id": "token-emitted:--gds-bg-info-tag#2521",
       "kind": "token-emitted",
       "name": "--gds-bg-info-tag",
       "source": {
@@ -24016,7 +23881,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-info-tag-dark#2537",
+      "id": "token-emitted:--gds-bg-info-tag-dark#2522",
       "kind": "token-emitted",
       "name": "--gds-bg-info-tag-dark",
       "source": {
@@ -24025,7 +23890,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint#2538",
+      "id": "token-emitted:--gds-brand-accent-tint#2523",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint",
       "source": {
@@ -24034,7 +23899,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint-dark#2539",
+      "id": "token-emitted:--gds-brand-accent-tint-dark#2524",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint-dark",
       "source": {
@@ -24043,7 +23908,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring#2540",
+      "id": "token-emitted:--gds-focus-ring#2525",
       "kind": "token-emitted",
       "name": "--gds-focus-ring",
       "source": {
@@ -24052,7 +23917,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-focus-ring-dark#2541",
+      "id": "token-emitted:--gds-focus-ring-dark#2526",
       "kind": "token-emitted",
       "name": "--gds-focus-ring-dark",
       "source": {
@@ -24061,7 +23926,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-control-disabledBg#2542",
+      "id": "token-emitted:--gds-control-disabledBg#2527",
       "kind": "token-emitted",
       "name": "--gds-control-disabledBg",
       "source": {
@@ -24070,7 +23935,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-control-disabledBg-dark#2543",
+      "id": "token-emitted:--gds-control-disabledBg-dark#2528",
       "kind": "token-emitted",
       "name": "--gds-control-disabledBg-dark",
       "source": {
@@ -24079,7 +23944,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-control-disabledText#2544",
+      "id": "token-emitted:--gds-control-disabledText#2529",
       "kind": "token-emitted",
       "name": "--gds-control-disabledText",
       "source": {
@@ -24088,7 +23953,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-control-disabledText-dark#2545",
+      "id": "token-emitted:--gds-control-disabledText-dark#2530",
       "kind": "token-emitted",
       "name": "--gds-control-disabledText-dark",
       "source": {
@@ -24097,7 +23962,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page#2546",
+      "id": "token-emitted:--gds-bg-page#2531",
       "kind": "token-emitted",
       "name": "--gds-bg-page",
       "source": {
@@ -24106,7 +23971,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card#2547",
+      "id": "token-emitted:--gds-bg-card#2532",
       "kind": "token-emitted",
       "name": "--gds-bg-card",
       "source": {
@@ -24115,7 +23980,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-page-dark#2548",
+      "id": "token-emitted:--gds-bg-page-dark#2533",
       "kind": "token-emitted",
       "name": "--gds-bg-page-dark",
       "source": {
@@ -24124,7 +23989,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-card-dark#2549",
+      "id": "token-emitted:--gds-bg-card-dark#2534",
       "kind": "token-emitted",
       "name": "--gds-bg-card-dark",
       "source": {
@@ -24133,7 +23998,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2550",
+      "id": "token-emitted:--gds-brand-primary#2535",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -24142,7 +24007,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2551",
+      "id": "token-emitted:--gds-brand-accent#2536",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -24151,7 +24016,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2552",
+      "id": "token-emitted:--gds-brand-accent-action#2537",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -24160,7 +24025,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-bg-info-tag#2553",
+      "id": "token-emitted:--gds-bg-info-tag#2538",
       "kind": "token-emitted",
       "name": "--gds-bg-info-tag",
       "source": {
@@ -24169,7 +24034,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint#2554",
+      "id": "token-emitted:--gds-brand-accent-tint#2539",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint",
       "source": {
@@ -24178,7 +24043,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-validation#2555",
+      "id": "token-emitted:--gds-badge-validation#2540",
       "kind": "token-emitted",
       "name": "--gds-badge-validation",
       "source": {
@@ -24187,7 +24052,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2556",
+      "id": "token-emitted:--gds-brand-primary#2541",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -24196,7 +24061,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-text-meta#2557",
+      "id": "token-emitted:--gds-text-meta#2542",
       "kind": "token-emitted",
       "name": "--gds-text-meta",
       "source": {
@@ -24205,7 +24070,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary#2558",
+      "id": "token-emitted:--gds-brand-primary#2543",
       "kind": "token-emitted",
       "name": "--gds-brand-primary",
       "source": {
@@ -24214,7 +24079,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-primary-pressed#2559",
+      "id": "token-emitted:--gds-brand-primary-pressed#2544",
       "kind": "token-emitted",
       "name": "--gds-brand-primary-pressed",
       "source": {
@@ -24223,7 +24088,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent#2560",
+      "id": "token-emitted:--gds-brand-accent#2545",
       "kind": "token-emitted",
       "name": "--gds-brand-accent",
       "source": {
@@ -24232,7 +24097,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-accent#2561",
+      "id": "token-emitted:--gds-accent#2546",
       "kind": "token-emitted",
       "name": "--gds-accent",
       "source": {
@@ -24241,7 +24106,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-price#2562",
+      "id": "token-emitted:--gds-price#2547",
       "kind": "token-emitted",
       "name": "--gds-price",
       "source": {
@@ -24250,7 +24115,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-star#2563",
+      "id": "token-emitted:--gds-star#2548",
       "kind": "token-emitted",
       "name": "--gds-star",
       "source": {
@@ -24259,7 +24124,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-attention#2564",
+      "id": "token-emitted:--gds-badge-attention#2549",
       "kind": "token-emitted",
       "name": "--gds-badge-attention",
       "source": {
@@ -24268,7 +24133,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-action#2565",
+      "id": "token-emitted:--gds-brand-accent-action#2550",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-action",
       "source": {
@@ -24277,7 +24142,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-action-fill-fg#2566",
+      "id": "token-emitted:--gds-action-fill-fg#2551",
       "kind": "token-emitted",
       "name": "--gds-action-fill-fg",
       "source": {
@@ -24286,7 +24151,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-danger#2567",
+      "id": "token-emitted:--gds-state-danger#2552",
       "kind": "token-emitted",
       "name": "--gds-state-danger",
       "source": {
@@ -24295,7 +24160,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-urgencyBg#2568",
+      "id": "token-emitted:--gds-badge-urgencyBg#2553",
       "kind": "token-emitted",
       "name": "--gds-badge-urgencyBg",
       "source": {
@@ -24304,7 +24169,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-brand-accent-tint#2569",
+      "id": "token-emitted:--gds-brand-accent-tint#2554",
       "kind": "token-emitted",
       "name": "--gds-brand-accent-tint",
       "source": {
@@ -24313,7 +24178,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-info#2570",
+      "id": "token-emitted:--gds-state-info#2555",
       "kind": "token-emitted",
       "name": "--gds-state-info",
       "source": {
@@ -24322,7 +24187,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-success#2571",
+      "id": "token-emitted:--gds-state-success#2556",
       "kind": "token-emitted",
       "name": "--gds-state-success",
       "source": {
@@ -24331,7 +24196,7 @@
       }
     },
     {
-      "id": "token-emitted:--gds-badge-validation#2572",
+      "id": "token-emitted:--gds-badge-validation#2557",
       "kind": "token-emitted",
       "name": "--gds-badge-validation",
       "source": {
@@ -24340,12 +24205,147 @@
       }
     },
     {
-      "id": "token-emitted:--gds-state-warning#2573",
+      "id": "token-emitted:--gds-state-warning#2558",
       "kind": "token-emitted",
       "name": "--gds-state-warning",
       "source": {
         "file": "packages/gds-theme/src/semantic-token-source.ts",
         "line": 875
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-primary#2559",
+      "kind": "token-emitted",
+      "name": "--gds-brand-primary",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 888
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-primary-fg#2560",
+      "kind": "token-emitted",
+      "name": "--gds-brand-primary-fg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 889
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-accent#2561",
+      "kind": "token-emitted",
+      "name": "--gds-brand-accent",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 890
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-accent-fg#2562",
+      "kind": "token-emitted",
+      "name": "--gds-brand-accent-fg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 891
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-accent-action#2563",
+      "kind": "token-emitted",
+      "name": "--gds-brand-accent-action",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 892
+      }
+    },
+    {
+      "id": "token-emitted:--gds-brand-accent-action-fg#2564",
+      "kind": "token-emitted",
+      "name": "--gds-brand-accent-action-fg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 893
+      }
+    },
+    {
+      "id": "token-emitted:--gds-vibe-primary#2565",
+      "kind": "token-emitted",
+      "name": "--gds-vibe-primary",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 894
+      }
+    },
+    {
+      "id": "token-emitted:--gds-vibe-accent#2566",
+      "kind": "token-emitted",
+      "name": "--gds-vibe-accent",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 895
+      }
+    },
+    {
+      "id": "token-emitted:--gds-vibe-link#2567",
+      "kind": "token-emitted",
+      "name": "--gds-vibe-link",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 896
+      }
+    },
+    {
+      "id": "token-emitted:--gds-action-fill-fg#2568",
+      "kind": "token-emitted",
+      "name": "--gds-action-fill-fg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 897
+      }
+    },
+    {
+      "id": "token-emitted:--gds-action-outline#2569",
+      "kind": "token-emitted",
+      "name": "--gds-action-outline",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 898
+      }
+    },
+    {
+      "id": "token-emitted:--gds-primary-action-bg#2570",
+      "kind": "token-emitted",
+      "name": "--gds-primary-action-bg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 900
+      }
+    },
+    {
+      "id": "token-emitted:--gds-primary-action-fg#2571",
+      "kind": "token-emitted",
+      "name": "--gds-primary-action-fg",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 901
+      }
+    },
+    {
+      "id": "token-emitted:--gds-primary-action-hover#2572",
+      "kind": "token-emitted",
+      "name": "--gds-primary-action-hover",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 902
+      }
+    },
+    {
+      "id": "token-emitted:--gds-primary-action-border-color#2573",
+      "kind": "token-emitted",
+      "name": "--gds-primary-action-border-color",
+      "source": {
+        "file": "packages/gds-theme/src/semantic-token-source.ts",
+        "line": 903
       }
     },
     {
@@ -63004,7 +63004,7 @@
       "name": "GdsBrandScopeProps.color",
       "source": {
         "file": "packages/gds-theme/src/BrandScope.client.tsx",
-        "line": 12
+        "line": 13
       },
       "type": "string"
     },
@@ -63014,7 +63014,7 @@
       "name": "GdsBrandScopeProps.theme",
       "source": {
         "file": "packages/gds-theme/src/BrandScope.client.tsx",
-        "line": 12
+        "line": 13
       },
       "type": "GdsThemeColorSource"
     },
@@ -63024,7 +63024,7 @@
       "name": "GdsBrandScopeProps.className",
       "source": {
         "file": "packages/gds-theme/src/BrandScope.client.tsx",
-        "line": 12
+        "line": 13
       },
       "type": "string"
     },
@@ -63034,7 +63034,7 @@
       "name": "GdsBrandScopeProps.children",
       "source": {
         "file": "packages/gds-theme/src/BrandScope.client.tsx",
-        "line": 12
+        "line": 13
       },
       "type": "ReactNode"
     },

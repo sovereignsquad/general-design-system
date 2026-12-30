@@ -881,3 +881,32 @@ export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark
     ...emitSurfaceHierarchyCssVariables(vars, { light: light.surface, dark: dark.surface }),
   };
 }
+
+/** The variables a `GdsBrandScope` sets, from the value of each part of its colour. */
+export function emitBrandScopeCssVariables({ fill, onFill, text }: Record<'fill' | 'onFill' | 'text', string>): Record<string, string> {
+  return {
+    '--gds-brand-primary': fill,
+    '--gds-brand-primary-fg': onFill,
+    '--gds-brand-accent': fill,
+    '--gds-brand-accent-fg': onFill,
+    '--gds-brand-accent-action': text,
+    '--gds-brand-accent-action-fg': 'var(--gds-bg-page)',
+    '--gds-vibe-primary': fill,
+    '--gds-vibe-accent': fill,
+    '--gds-vibe-link': text,
+    '--gds-action-fill-fg': onFill,
+    '--gds-action-outline': text,
+    // These resolve on the document root, so they would keep the theme's own colour.
+    '--gds-primary-action-bg': 'initial',
+    '--gds-primary-action-fg': 'initial',
+    '--gds-primary-action-hover': 'initial',
+    '--gds-primary-action-border-color': 'initial',
+    '--mantine-primary-color-filled': fill,
+    '--mantine-primary-color-filled-hover': fill,
+    '--mantine-primary-color-contrast': onFill,
+    '--mantine-primary-color-light': `color-mix(in srgb, ${fill} 12%, transparent)`,
+    '--mantine-primary-color-light-hover': `color-mix(in srgb, ${fill} 18%, transparent)`,
+    '--mantine-primary-color-light-color': text,
+    '--mantine-color-anchor': text,
+  };
+}
