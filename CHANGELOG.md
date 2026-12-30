@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.18.0 - 2026-12-30 — Step content and long questionnaires
 
 ### Step content and long questionnaires in the wizard (#1314)
 

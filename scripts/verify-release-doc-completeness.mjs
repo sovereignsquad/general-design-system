@@ -59,6 +59,8 @@ const RELEASE_DOC_SURFACE = [
   { marker: 'hideLabel', since: '7.16.0', surface: 'DataTable column name for screen readers only' },
   // 7.17.0 — enlarged headers and the camera side
   { marker: 'safeAreaSides', since: '7.17.0', surface: 'side inset only beside the camera' },
+  // 7.18.0 — step content and long questionnaires
+  { marker: 'stepNavigation', since: '7.18.0', surface: 'wizard without the row of step buttons' },
 ];
 
 const contentsByFile = Object.fromEntries(
