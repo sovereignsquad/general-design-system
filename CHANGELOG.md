@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### An anchored page stays in place (#1320)
+
+- `DiscoveryShell contentLayout="anchored"` returns to the top whenever the browser leaves the page scrolled, also when an installed iPhone app comes back from the background. Before, it did so only right after the keyboard closed, and a page left scrolled showed an empty band above the bottom bar.
+- Visually hidden text and other absolutely placed content stays inside the scrolling parts of an anchored shell and of `GdsAnchoredLayout`. Before, it made the page scroll on tablets and desktops.
+- The scrolling strips around the navigation links are no tab stops of their own. In Safari a tap on a link gave them the focus, and a clipped focus ring showed as two lines at the ends of the bottom bar.
+
 ### Inter loads in webpack builds (#1319)
 
 - `styles.css` imports the Inter font from a file of its own, `fonts.css`, before the Mantine styles. A Next.js production build of a Pages Router app with webpack left the font `@import` behind the Mantine rules, where a browser ignores it, so text fell back to a device font.

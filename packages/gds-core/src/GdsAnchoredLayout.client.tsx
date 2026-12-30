@@ -57,7 +57,7 @@ export function GdsAnchoredLayout({ children, bottom, followLatest = false, foll
         data-gds-anchored-scroll=""
         data-gds-message-viewport={followLatest ? '' : undefined}
         data-gds-pull-ignore={followLatest ? '' : undefined}
-        style={{ flex: '1 1 0%', minHeight: 0, overflowY: 'auto', overflowAnchor: followLatest ? 'none' : undefined, overscrollBehavior: 'contain' }}
+        style={{ position: 'relative', flex: '1 1 0%', minHeight: 0, overflowY: 'auto', overflowAnchor: followLatest ? 'none' : undefined, overscrollBehavior: 'contain' }}
       >
         {followLatest ? <div ref={contentRef}>{children}</div> : children}
       </Box>

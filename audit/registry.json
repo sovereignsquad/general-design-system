@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "305feee7a0e966b813b39af426e48745a80f47a9",
+  "commit": "4ca6248e8d516b7c860875b267c73cc4c2cd0cad",
   "counts": {
     "token-published": 580,
     "token-declared": 540,
@@ -15003,7 +15003,7 @@
       "name": "--gds-visible-viewport-top",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 164
+        "line": 192
       }
     },
     {
@@ -15012,7 +15012,7 @@
       "name": "--gds-visible-viewport-height",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 165
+        "line": 193
       }
     },
     {
@@ -15021,7 +15021,7 @@
       "name": "--gds-visible-viewport-top",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 168
+        "line": 196
       }
     },
     {
@@ -15030,7 +15030,7 @@
       "name": "--gds-visible-viewport-height",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 169
+        "line": 197
       }
     },
     {
@@ -15039,7 +15039,7 @@
       "name": "--gds-visible-viewport-top",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 242
+        "line": 270
       }
     },
     {
@@ -15048,7 +15048,7 @@
       "name": "--gds-visible-viewport-height",
       "source": {
         "file": "packages/gds-core/src/useGdsKeyboard.client.ts",
-        "line": 242
+        "line": 270
       }
     },
     {
