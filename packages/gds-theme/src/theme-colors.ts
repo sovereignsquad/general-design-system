@@ -17,6 +17,10 @@ export interface GdsThemeSchemeColors {
   surface: string;
   /** Brand colour: the fill of a preset's primary button, or a brand theme's `--gds-brand-primary`. */
   brand: string;
+  /** Second brand colour (`--gds-brand-accent`). */
+  accent: string;
+  /** The dark band of the theme (`--gds-bg-inverse`), dark in both schemes. */
+  inverse: string;
 }
 
 /** Resolved colours of a theme, per colour scheme. */
@@ -42,7 +46,7 @@ function resolveScheme(theme: GdsThemeColorSource, scheme: 'light' | 'dark'): Gd
   };
   const page = read('--gds-bg-page');
   const over = (colour: RgbColor) => hex(colour.a === 1 ? colour : blend(colour, page));
-  return { page: hex(page), surface: over(read('--gds-bg-card')), brand: over(read('--gds-vibe-primary', '--gds-brand-primary')) };
+  return { page: hex(page), surface: over(read('--gds-bg-card')), accent: over(read('--gds-brand-accent', '--gds-brand-primary')), brand: over(read('--gds-vibe-primary', '--gds-brand-primary')), inverse: over(read('--gds-bg-inverse', '--gds-bg-page')) };
 }
 
 /**

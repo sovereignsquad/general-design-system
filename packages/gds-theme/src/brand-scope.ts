@@ -14,6 +14,10 @@ export interface GdsBrandScopeSchemeColors {
   onFill: string;
   /** The colour as text or a thin line: at least 4.5:1 on the page and a card. */
   text: string;
+  /** The colour as a control on the theme's dark inverse band: at least 3:1 on it. */
+  inverseFill: string;
+  /** Text and icons on `inverseFill`, at 4.5:1. */
+  onInverseFill: string;
   /** Whether `fill` differs from the given colour. */
   adjusted: boolean;
 }
@@ -32,14 +36,17 @@ export function getGdsBrandScopeColors(color: string, theme: GdsThemeColorSource
   if (!parseCssColor(color)) return null;
   const surfaces = getGdsThemeColors(theme);
   const fit = (scheme: 'light' | 'dark'): GdsBrandScopeSchemeColors => {
-    const { page, surface } = surfaces[scheme];
+    const { page, surface, inverse } = surfaces[scheme];
     const dark = scheme === 'dark';
     const given = toRgbString(resolveOpaque(color, page)!);
     const fill = separated(given, [page, surface, TRACK[scheme]], dark, 3);
+    const inverseFill = separated(fill, [inverse], true, 3);
     return {
       fill,
       onFill: readableForeground(fill, 4.5, page),
       text: separated(fill, [page, surface], dark, 4.5),
+      inverseFill,
+      onInverseFill: readableForeground(inverseFill, 4.5, inverse),
       adjusted: fill !== given,
     };
   };

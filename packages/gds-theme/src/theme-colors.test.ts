@@ -29,8 +29,8 @@ describe('getGdsThemeColors', () => {
   it('lays a translucent surface over the page', () => {
     const cssVariables = { '--gds-bg-page': '#fafafa', '--gds-bg-page-dark': '#101010', '--gds-bg-card': 'rgba(255, 255, 255, 0.5)', '--gds-bg-card-dark': 'rgba(255, 255, 255, 0.1)', '--gds-brand-primary': '#123' };
     const colors = getGdsThemeColors({ cssVariables });
-    expect(colors.light).toEqual({ page: '#fafafa', surface: '#fdfdfd', brand: '#112233' });
-    expect(colors.dark).toEqual({ page: '#101010', surface: '#282828', brand: '#112233' });
+    expect(colors.light).toMatchObject({ page: '#fafafa', surface: '#fdfdfd', brand: '#112233' });
+    expect(colors.dark).toMatchObject({ page: '#101010', surface: '#282828', brand: '#112233' });
   });
 
   it('names a variable that is not a literal colour', () => {

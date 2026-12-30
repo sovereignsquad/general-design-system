@@ -23,6 +23,11 @@ Defined once in `:root` (light / dark via CSS `light-dark()`), matching the cont
 | `--gds-text-on-inverse` | `#f8fafc` | `#f8fafc` | Text on an inverse surface |
 | `--gds-text-link` | `#1d4ed8` | `#93c5fd` | `GdsProse` links outside presets; a preset paints anchors with `--gds-vibe-link`, scored at 4.5:1 on page and card |
 | `--gds-text-danger` | Mantine `red.9` | Mantine `red.2` | Error text, 4.5:1 on every surface role in every preset; declared in `styles.css` |
+| `--gds-bg-brand` | theme | theme | Used for an area in the brand colour, at least 3:1 off the page and the card |
+| `--gds-text-on-brand` | theme | theme | Used for text on `--gds-bg-brand`, 4.5:1 |
+| `--gds-inverse-action` / `--gds-inverse-action-fg` | theme | theme | Used for a brand-coloured control on `--gds-bg-inverse`, at least 3:1 off it, and its label, 4.5:1 |
+
+The brand fill roles are derived per theme and scheme by `emitBrandFillCssVariables`: from a preset's action colour, or from the primary role of a brand theme. The colour is moved only as far as the contrast needs. `brand-fill-roles.test.ts` measures every preset in light and dark.
 
 No provider or shell paints these page roles onto the page: neither `GdsProvider` nor any shell reads `--gds-bg-canvas` or `--gds-bg-page` for the page background. Outside presets the page canvas is `--mantine-color-body`, painted by the `GdsProvider` wrapper and shared with `Paper`, `Card` and modal surfaces; presets paint `body` from `--gds-vibe-canvas`. Components and contrast checks read these roles as the page colour. Consumer rules for the page background are in [`SAFE_STYLING.md`, Global CSS in a GDS app](SAFE_STYLING.md#global-css-in-a-gds-app).
 

@@ -12,7 +12,7 @@ export { gdsTheme, gdsDarkPublicTheme, gdsFlatSurfaceTheme, gdsEditorialPublicTh
 export { getGdsThemePresets, resolveGdsThemePreset, partnerDiscoveryThemePreset, harborThemePreset, ochreThemePreset, classUsaThemePreset, goldAthleteThemePreset } from './theme-presets';
 export { GDS_THEME_PRESET_ALIASES, normalizeGdsThemePresetId, type GdsDeprecatedThemePresetId } from './presets/aliases';
 export { GDS_GEOMETRY_ARCHETYPES, GDS_GEOMETRY_ARCHETYPE_IDS, gdsArchetypeAxes, mergeGdsThemeAxes, type GdsGeometryArchetype, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
-export type { GdsCurrentThemePresetId, GdsThemePreset, GdsThemePresetId } from './theme-presets';
+export type { GdsCurrentThemePresetId, GdsThemePreset, GdsThemePresetId, GdsThemePresetOptions } from './theme-presets';
 export { padelAfricaThemePreset, PADEL_AFRICA_ROLES, PADEL_AFRICA_RAMPS, PADEL_AFRICA_CORE_PALETTE, PADEL_AFRICA_ACCESSIBLE_CTA, PADEL_AFRICA_BASE_INDEX, buildPadelAfricaRamp } from './padel-africa';
 export type { PadelAfricaRamp } from './padel-africa';
 export { yourFieldThemePreset, YOUR_FIELD_ROLES, YOUR_FIELD_RAMPS, YOUR_FIELD_CORE_PALETTE, YOUR_FIELD_RAMP_ANCHOR_INDEX, YOUR_FIELD_NAVY, YOUR_FIELD_NAVY_DEEP, YOUR_FIELD_PEACH, YOUR_FIELD_PEACH_DEEP, YOUR_FIELD_SAGE, YOUR_FIELD_SAGE_TEXT, YOUR_FIELD_CREAM, YOUR_FIELD_CHARCOAL, YOUR_FIELD_SCOUT, YOUR_FIELD_SCOUT_2, YOUR_FIELD_STAR } from './your-field';
@@ -35,8 +35,8 @@ export { resolveGdsMotionTokens, resolveGdsReactionTokens, GDS_DEFAULT_REACTION_
 export type { GdsMotionAxis, GdsReactionAxis, GdsReactionIntensity, GdsFocusRingSpec } from './axes';
 export { resolveGdsSurfaceTokens, GDS_DEFAULT_SURFACE_AXIS, GDS_STROKE_STYLES, GDS_ACCENT_STRIPES, GDS_CARD_HEADER_TREATMENTS, GDS_DISCLOSURE_FRAMES, GDS_PRIMARY_ACTION_STYLES } from './axes';
 export type { GdsSurfaceAxis, GdsStrokeStyle, GdsAccentStripe, GdsCardHeaderTreatment, GdsDisclosureFrame, GdsPrimaryActionStyle } from './axes';
-export { gdsElevation, resolveGdsTypographyTokens, resolveGdsElevationTokens, GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_DEFAULT_TEXT_TREATMENTS, GDS_TEXT_ROLES, GDS_DEFAULT_HEADING_SCALE, GDS_HEADING_LEVELS, GDS_CONTAINER_SIZES, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, GDS_ELEVATION_STEPS, GDS_ELEVATION_ROLES } from './axes';
-export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightName, GdsFontLaneRole, GdsElevationStep, GdsElevationValue, GdsElevationRole, GdsFontStyle, GdsTextRole, GdsTextTreatment, GdsTextTransform, GdsHeadingLevel, GdsHeadingSpec, GdsContainerSize } from './axes';
+export { gdsElevation, resolveGdsTypographyTokens, resolveGdsElevationTokens, GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_DEFAULT_ELEVATION_AXIS, GDS_DEFAULT_TEXT_TREATMENTS, GDS_TEXT_ROLES, GDS_DEFAULT_HEADING_SCALE, GDS_DEFAULT_POSTER_TITLE, GDS_HEADING_LEVELS, GDS_CONTAINER_SIZES, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, GDS_ELEVATION_STEPS, GDS_ELEVATION_ROLES } from './axes';
+export type { GdsTypographyAxis, GdsElevationAxis, GdsTextSizeStep, GdsWeightName, GdsFontLaneRole, GdsElevationStep, GdsElevationValue, GdsElevationRole, GdsFontStyle, GdsTextRole, GdsTextTreatment, GdsTextTransform, GdsHeadingLevel, GdsHeadingSpec, GdsPosterTitleSpec, GdsContainerSize } from './axes';
 export { resolveGdsLengthPx, formatGdsLengthPx, type GdsLengthPxOptions } from './length';
 export { gdsSpace, resolveGdsDensityTokens, resolveGdsShellHeightTokens, GDS_SHELL_HEIGHTS, validateGdsDensityAxis, GDS_DEFAULT_DENSITY_AXIS, GDS_BRAND_LANE_DENSITY_AXIS, GDS_SPACE_STEPS, GDS_SPACE_ROLES, GDS_SPACE_TIERS, GDS_SPACE_ROLE_KEYS, GDS_DEFAULT_SPACE_ROLES, gdsSpaceRoleKey, GDS_CONTROL_SIZES, GDS_MIN_TARGET_PX, GDS_CONTROL_HEIGHT_EXCEPTIONS } from './axes';
 export type { GdsThemeAxes, GdsShapeAxis, GdsRadiusStep, GdsRadiusRole, GdsResolvedShapeTokens, GdsShapeProfile } from './axes';
@@ -58,6 +58,7 @@ export { VibeThemePicker } from './VibeThemePicker.client';
 export type { VibeThemePickerProps } from './VibeThemePicker.client';
 export { GdsVibeThemeScope } from './VibeThemeScope';
 export { GdsBrandScope } from './BrandScope.client';
+export { useGdsThemeColors } from './theme-colors.client';
 export type { GdsBrandScopeProps } from './BrandScope.client';
 export { getGdsBrandScopeColors } from './brand-scope';
 export type { GdsBrandScopeSchemeColors } from './brand-scope';

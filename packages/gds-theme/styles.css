@@ -27,6 +27,14 @@
   transform: translateX(0) !important;
 }
 
+/* A shell inside a preview starts without the offsets of the page's own shell. */
+:where([data-gds-shell-scope]) {
+  --app-shell-navbar-offset: 0px;
+  --app-shell-aside-offset: 0px;
+  --app-shell-header-offset: 0px;
+  --app-shell-footer-offset: 0px;
+}
+
 /*
  * GDS-owned opaque overlay-surface guarantee (issue #342).
  *
@@ -403,6 +411,10 @@ html[data-mantine-color-scheme='dark'] {
   --gds-heading-h6-line-height: 1.5;
   --gds-heading-h6-weight: 700;
   --gds-heading-max-size: max(calc(40px * var(--mantine-scale)), 10vw);
+  --gds-poster-title-size: calc(6.5rem * var(--mantine-scale));
+  --gds-poster-title-line-height: 0.92;
+  --gds-poster-title-tracking: -0.045em;
+  --gds-poster-title-weight: 800;
   --gds-type-heading-transform: none;
   --gds-type-heading-tracking: normal;
   --gds-type-heading-weight: initial;
@@ -731,6 +743,10 @@ html[data-mantine-color-scheme='dark'] {
   --gds-brand-accent-fg: #000000;
   --gds-brand-accent-action: light-dark(rgb(5, 123, 143), rgb(68, 200, 223));
   --gds-brand-accent-action-fg: light-dark(#ffffff, #000000);
+  --gds-bg-brand: light-dark(#7c3aed, rgb(149, 96, 241));
+  --gds-text-on-brand: light-dark(#ffffff, #000000);
+  --gds-inverse-action: light-dark(#7c3aed, rgb(149, 96, 241));
+  --gds-inverse-action-fg: light-dark(#ffffff, #000000);
   --gds-state-success: light-dark(rgb(54, 118, 116), rgb(132, 191, 157));
   --gds-state-warning: light-dark(rgb(166, 77, 66), #e0a23c);
   --gds-state-danger: light-dark(#b3261e, #f2786f);
@@ -3604,6 +3620,695 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
 
   [data-gds-task-row-actions] {
     flex: 1;
+  }
+}
+
+/* Poster hero and facts band. Both lay themselves out by their own width. `--gds-band-*` is the
+   ground, its text and the button on it; `inverse` and `brand` swap the ground and the media side. */
+:is([data-gds-poster], [data-gds-facts])[data-gds-fixed-tone] {
+  --gds-band-bg: var(--gds-bg-inverse);
+  --gds-band-fg: var(--gds-text-on-inverse);
+  --gds-band-muted: color-mix(in srgb, var(--gds-text-on-inverse) 82%, var(--gds-bg-inverse));
+  --gds-band-line: color-mix(in srgb, var(--gds-text-on-inverse) 24%, var(--gds-bg-inverse));
+  --gds-band-action: var(--gds-inverse-action);
+  --gds-band-action-fg: var(--gds-inverse-action-fg);
+  --gds-band-gutter: calc(var(--gds-space-page-gutter) + max(0px, (100cqi - var(--gds-band-content-width, var(--gds-layout-container-width-lg))) / 2));
+  container: gds-band / inline-size;
+  width: 100%;
+  background: var(--gds-band-bg);
+  color: var(--gds-band-fg);
+}
+
+:is([data-gds-poster='brand'], [data-gds-facts='brand'])[data-gds-fixed-tone] {
+  --gds-band-bg: var(--gds-bg-brand);
+  --gds-band-fg: var(--gds-text-on-brand);
+  --gds-band-muted: var(--gds-text-on-brand);
+  --gds-band-line: var(--gds-text-on-brand);
+  --gds-band-action: var(--gds-text-on-brand);
+  --gds-band-action-fg: var(--gds-bg-brand);
+}
+
+/* The focus ring stands on the band, so it takes the band's text colour. */
+:is([data-gds-poster], [data-gds-facts])[data-gds-fixed-tone] :is(:focus, :focus-visible) {
+  outline-color: var(--gds-band-fg) !important;
+}
+
+[data-gds-poster-body] {
+  display: grid;
+}
+
+[data-gds-poster-text] {
+  container: gds-poster-text / inline-size;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding-block: var(--gds-space-section-gap-xloose);
+  padding-inline: var(--gds-band-gutter);
+}
+
+[data-gds-poster-copy] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-stack-gap-loose);
+  min-width: 0;
+}
+
+[data-gds-poster][data-compact] [data-gds-poster-text] {
+  padding-block: var(--gds-space-section-gap);
+}
+
+[data-gds-poster][data-align='center'] [data-gds-poster-copy] {
+  align-items: center;
+  text-align: center;
+}
+
+[data-gds-poster-eyebrow] {
+  margin: 0;
+  font-size: var(--gds-font-size-sm);
+  font-weight: var(--gds-type-overline-weight);
+  letter-spacing: var(--gds-type-overline-tracking);
+  text-transform: var(--gds-type-overline-transform);
+}
+
+/* The headline is as large as the theme's poster size, the column and the screen height allow, and
+   always small enough for its longest word (`--gds-poster-word`, in letters) to fit on a line. */
+html [data-gds-poster] [data-gds-poster-title].mantine-Title-root {
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  text-shadow: none;
+  font-size: min(
+    var(--gds-poster-title-size),
+    calc(100cqi / (var(--gds-poster-word) * 0.6)),
+    max(var(--gds-heading-h1-size), min(19cqi, 15svh))
+  );
+  font-weight: var(--gds-poster-title-weight);
+  letter-spacing: var(--gds-poster-title-tracking);
+  line-height: var(--gds-poster-title-line-height);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Joined and full-width letters keep their own spacing, and tall scripts and accents their height. */
+html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), :lang(he), :lang(ja), :lang(ko), :lang(zh)) {
+  letter-spacing: normal;
+  line-height: max(1.15, var(--gds-poster-title-line-height));
+}
+
+[data-gds-poster-description] {
+  max-width: 34rem;
+  color: var(--gds-band-muted);
+  font-size: var(--gds-font-size-lg);
+  line-height: var(--gds-line-height-lg);
+}
+
+/* Links the app writes into the band take the band's text colour. */
+:is([data-gds-poster], [data-gds-facts]) :is([data-gds-poster-description], dd) a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+[data-gds-poster-actions],
+[data-gds-poster-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gds-space-inline-gap-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-gds-poster][data-align='center'] :is([data-gds-poster-actions], [data-gds-poster-meta]) {
+  justify-content: center;
+}
+
+[data-gds-poster-meta] {
+  column-gap: var(--gds-space-inline-gap-loose);
+  color: var(--gds-band-muted);
+  font-size: var(--gds-font-size-sm);
+}
+
+[data-gds-poster-meta] > li,
+[data-gds-facts] dt {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-inline-gap-xtight);
+}
+
+[data-gds-poster-action] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(var(--gds-control-height-lg), var(--gds-control-height-md));
+  max-width: 100%;
+  padding: var(--gds-space-pill-padding-xloose) var(--gds-space-panel-padding-loose);
+  border: max(2px, var(--gds-stroke-width-control)) solid var(--gds-band-fg);
+  border-radius: var(--gds-radius-button);
+  background: transparent;
+  color: var(--gds-band-fg);
+  font: inherit;
+  font-weight: var(--gds-type-button-weight);
+  letter-spacing: var(--gds-type-button-tracking);
+  text-transform: var(--gds-type-button-transform);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[data-gds-poster-action='primary'] {
+  border-color: var(--gds-band-action);
+  background: var(--gds-band-action);
+  color: var(--gds-band-action-fg);
+}
+
+[data-gds-poster-action='subtle'] {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+[data-gds-poster-action]:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  [data-gds-poster-action]:not(:disabled, [aria-disabled='true']):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* The media side: the other colour of the pair, darker up to a diagonal edge. */
+[data-gds-poster-side] {
+  position: relative;
+  isolation: isolate;
+  container: gds-poster-side / inline-size;
+  display: grid;
+  min-width: 0;
+  min-height: 19rem;
+  overflow: hidden;
+  background: var(--gds-bg-brand);
+}
+
+[data-gds-poster-side]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--gds-bg-brand) 80%, var(--gds-bg-inverse));
+  clip-path: polygon(0 0, 77% 0, 65% 100%, 0 100%);
+}
+
+[data-gds-poster='brand'] [data-gds-poster-side] {
+  background: color-mix(in srgb, var(--gds-bg-inverse) 82%, var(--gds-bg-brand));
+}
+
+[data-gds-poster='brand'] [data-gds-poster-side]::before {
+  background: var(--gds-bg-inverse);
+}
+
+:is([data-gds-poster][data-side='left'], [dir='rtl'] [data-gds-poster]:not([data-side='left'])) [data-gds-poster-side]::before {
+  clip-path: polygon(23% 0, 100% 0, 100% 100%, 35% 100%);
+}
+
+[dir='rtl'] [data-gds-poster][data-side='left'] [data-gds-poster-side]::before {
+  clip-path: polygon(0 0, 77% 0, 65% 100%, 0 100%);
+}
+
+[data-gds-poster-media] {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: var(--gds-space-panel-padding-xloose);
+}
+
+[data-gds-poster-media] > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Room for the badge: it may touch the top of a picture and never its middle. */
+[data-gds-poster-side]:has(> [data-gds-poster-badge]) > [data-gds-poster-media='natural'] {
+  padding-block-start: calc(clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl)) + clamp(5.5rem, 18cqi, 8rem) * 0.8);
+}
+
+[data-gds-poster-media='fill'] {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  clip-path: polygon(0 0, 88% 0, 76% 100%, 0 100%);
+}
+
+:is([data-gds-poster][data-side='left'], [dir='rtl'] [data-gds-poster]:not([data-side='left'])) [data-gds-poster-media='fill'] {
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 24% 100%);
+}
+
+[dir='rtl'] [data-gds-poster][data-side='left'] [data-gds-poster-media='fill'] {
+  clip-path: polygon(0 0, 88% 0, 76% 100%, 0 100%);
+}
+
+:is([data-gds-poster-media='fill'], [data-gds-hero-media-fill]) > :not([aria-hidden]),
+:is([data-gds-poster-media='fill'], [data-gds-hero-media-fill]) > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-gds-poster-badge] {
+  position: absolute;
+  inset-block-start: clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl));
+  inset-inline-end: clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(5.5rem, 18cqi, 8rem);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: var(--gds-space-xs);
+  border: max(2px, var(--gds-stroke-width-control)) solid var(--gds-brand-accent-fg);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-brand-accent);
+  color: var(--gds-brand-accent-fg);
+  font-size: var(--gds-font-size-sm);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(8deg);
+}
+
+[data-gds-poster][data-side='left'] [data-gds-poster-badge] {
+  inset-inline: clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl)) auto;
+  transform: rotate(-8deg);
+}
+
+[data-gds-poster-badge-value] {
+  font-size: var(--gds-font-size-2xl);
+  font-weight: 800;
+}
+
+[data-gds-facts] > dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  margin: 0;
+  padding-inline: calc(var(--gds-band-gutter) - var(--gds-space-panel-padding-tight));
+}
+
+[data-gds-facts] > dl > div {
+  min-width: 0;
+  padding: var(--gds-space-panel-padding) var(--gds-space-panel-padding-tight);
+  overflow-wrap: break-word;
+}
+
+[data-gds-facts] dt {
+  font-size: var(--gds-font-size-sm);
+  font-weight: var(--gds-type-label-weight);
+  letter-spacing: var(--gds-type-label-tracking);
+  text-transform: var(--gds-type-label-transform);
+}
+
+[data-gds-facts] dd {
+  margin: var(--gds-space-text-gap-tight) 0 0;
+  color: var(--gds-band-muted);
+  font-size: var(--gds-font-size-sm);
+}
+
+@container gds-band (min-width: 44em) {
+  [data-gds-poster]:not([data-side='none']) > [data-gds-poster-body] {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    min-height: min(42rem, 76svh);
+  }
+  [data-gds-poster][data-side='left'] > [data-gds-poster-body] {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
+  }
+  [data-gds-poster][data-compact] > [data-gds-poster-body] {
+    min-height: min(26rem, 60svh);
+  }
+  [data-gds-poster]:not([data-side='none']) [data-gds-poster-text] {
+    padding-inline-end: var(--gds-space-section-gap-xloose);
+  }
+  [data-gds-poster][data-side='left'] [data-gds-poster-text] {
+    order: 1;
+    padding-inline: var(--gds-space-section-gap-xloose) var(--gds-band-gutter);
+  }
+  [data-gds-poster-media='natural'] {
+    padding-block-end: var(--gds-space-section-gap-2xloose);
+  }
+
+  [data-gds-facts] > dl {
+    grid-template-columns: repeat(var(--gds-facts-columns, 4), minmax(0, 1fr));
+  }
+  [data-gds-facts][data-columns='2'] { --gds-facts-columns: 2; }
+  [data-gds-facts][data-columns='3'] { --gds-facts-columns: 3; }
+  [data-gds-facts] > dl > div {
+    border-inline-start: var(--gds-stroke-width-divider) solid var(--gds-band-line);
+  }
+  [data-gds-facts]:not([data-columns='2'], [data-columns='3']) > dl > div:nth-child(4n + 1),
+  [data-gds-facts][data-columns='3'] > dl > div:nth-child(3n + 1),
+  [data-gds-facts][data-columns='2'] > dl > div:nth-child(2n + 1) {
+    border-inline-start-color: transparent;
+  }
+}
+
+/* On a phone held sideways the packs stand in the middle, so they show without scrolling. */
+@media (max-height: 30em) {
+  [data-gds-poster-media='natural'] {
+    align-items: center;
+    padding-block: var(--gds-space-panel-padding);
+  }
+}
+
+/* A band below a hero is told apart from it by a line. */
+[data-gds-poster] + [data-gds-facts] {
+  border-block-start: var(--gds-stroke-width-divider) solid var(--gds-band-line);
+}
+
+/* Drawn product packs. A pack scales with its own width: label sizes are shares of it. */
+[data-gds-product-art] {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 100%;
+}
+
+[data-gds-product-art='framed'] {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--gds-brand-accent) 14%, var(--gds-bg-page));
+}
+
+[data-gds-product-art='group'] {
+  gap: clamp(var(--gds-space-xs), 5cqi, var(--gds-space-xl));
+}
+
+[data-gds-product-pack] {
+  --gds-pack-fill: var(--gds-bg-brand);
+  --gds-pack-ink: var(--gds-text-on-brand);
+  --gds-pack-line: var(--gds-bg-inverse);
+  --gds-pack-lid: var(--gds-bg-inverse);
+  container-type: inline-size;
+  position: relative;
+  flex: 0 1 13rem;
+  min-width: 0;
+  aspect-ratio: var(--gds-pack-ratio);
+  color: var(--gds-pack-ink);
+  filter: drop-shadow(0.35rem 0.6rem 0.6rem color-mix(in srgb, var(--gds-bg-inverse) 38%, transparent));
+}
+
+[data-gds-product-art='framed'] > [data-gds-product-pack] {
+  flex: 0 1 34%;
+  min-width: min(7.5rem, 60%);
+  transform: rotate(-2deg);
+}
+
+[data-gds-product-pack][data-tone='inverse'] {
+  --gds-pack-fill: var(--gds-bg-inverse);
+  --gds-pack-ink: var(--gds-text-on-inverse);
+  --gds-pack-line: color-mix(in srgb, var(--gds-text-on-inverse) 34%, var(--gds-bg-inverse));
+  --gds-pack-lid: color-mix(in srgb, var(--gds-text-on-inverse) 22%, var(--gds-bg-inverse));
+}
+
+[data-gds-product-pack][data-tone='accent'] {
+  --gds-pack-fill: var(--gds-brand-accent);
+  --gds-pack-ink: var(--gds-brand-accent-fg);
+}
+
+/* On the dark media side the outline and the lid are lighter than the ground. */
+[data-gds-poster='brand'] [data-gds-product-pack] {
+  --gds-pack-line: color-mix(in srgb, var(--gds-text-on-inverse) 34%, var(--gds-bg-inverse));
+  --gds-pack-lid: color-mix(in srgb, var(--gds-text-on-inverse) 22%, var(--gds-bg-inverse));
+}
+
+[data-gds-product-pack][data-tone='surface'] {
+  --gds-pack-fill: light-dark(var(--gds-bg-page), var(--gds-text-on-inverse));
+  --gds-pack-ink: light-dark(var(--gds-text-primary), var(--gds-bg-inverse));
+}
+
+[data-gds-product-art='group'] > :nth-child(odd) { transform: rotate(-3deg); }
+[data-gds-product-art='group'] > :nth-child(even) { transform: rotate(2deg) translateY(4%); }
+
+[data-gds-product-pack] > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--gds-pack-fill);
+  stroke: var(--gds-pack-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+[data-gds-product-pack] [data-part='shade'] { fill: color-mix(in srgb, var(--gds-pack-fill) 72%, var(--gds-bg-inverse)); }
+[data-gds-product-pack] [data-part='light'] { fill: color-mix(in srgb, var(--gds-pack-fill) 78%, var(--gds-text-on-inverse)); }
+[data-gds-product-pack] [data-part='lid'] { fill: var(--gds-pack-lid); }
+[data-gds-product-pack='jar'] [data-part='light'],
+[data-gds-product-pack='tin'] [data-part='shade'] { stroke: none; }
+[data-gds-product-pack] [data-part='rim'] {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gds-text-on-inverse) 45%, var(--gds-pack-lid));
+}
+
+[data-gds-product-label] {
+  position: absolute;
+  inset: 18% 8% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqi;
+  overflow: hidden;
+  font-size: 7cqi;
+  line-height: 1.15;
+  text-align: center;
+}
+
+[data-gds-product-pack='box'] > [data-gds-product-label] { inset: 18% 18% 5% 6%; }
+[data-gds-product-pack='tin'] > [data-gds-product-label] { inset: 32% 11% 12% 8%; gap: 2cqi; }
+
+[data-gds-product-name] {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  padding-block-end: 0.14em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: min(17cqi, calc(130cqi / var(--gds-poster-word)));
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+[data-gds-product-pack='jar'] [data-gds-product-name] {
+  font-size: min(14.5cqi, calc(112cqi / var(--gds-poster-word)));
+}
+
+[data-gds-product-pack='tin'] [data-gds-product-name] {
+  -webkit-line-clamp: 2;
+  font-size: min(14cqi, calc(125cqi / var(--gds-poster-word)));
+}
+
+[data-gds-product-line] {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-gds-product-line]:first-child {
+  letter-spacing: var(--gds-type-overline-tracking);
+  text-transform: var(--gds-type-overline-transform);
+}
+
+/* Picture tiles. The whole tile is the label of its native radio or checkbox. */
+[data-gds-picture-choice] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--gds-control-height-md);
+  overflow: hidden;
+  border: max(1px, var(--gds-stroke-width-control)) solid var(--gds-border-strong);
+  border-radius: var(--gds-radius-card);
+  background: var(--gds-bg-card);
+  cursor: pointer;
+}
+
+[data-gds-picture-choice] > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+[data-gds-picture-choice]:has(> input:focus-visible) {
+  outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color);
+  outline-offset: var(--gds-focus-ring-offset);
+}
+
+[data-gds-picture-choice][data-invalid] {
+  border-color: var(--gds-text-danger);
+}
+
+[data-gds-picture-choice]:has(> input:checked) {
+  border-color: var(--gds-bg-brand);
+  box-shadow: inset 0 0 0 2px var(--gds-bg-brand);
+}
+
+[data-gds-picture-choice]:has(> input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-gds-picture-choice-media] {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: var(--gds-space-2xs);
+  overflow: hidden;
+  border-radius: max(0px, calc(var(--gds-radius-card) - var(--gds-space-2xs)));
+}
+
+[data-gds-picture-choice-media] > :is(img, picture, video),
+[data-gds-picture-choice-media] > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A drawn pack takes the whole square. */
+[data-gds-picture-choice-media] > [data-gds-product-art] {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+[data-gds-picture-choice-media] [data-gds-product-pack] {
+  flex-basis: 54%;
+}
+
+[data-gds-picture-choices='contain'] [data-gds-picture-choice-media] :is(img, video) {
+  object-fit: contain;
+}
+
+[data-gds-picture-choice-check] {
+  position: absolute;
+  inset-block-start: var(--gds-space-xs);
+  inset-inline-end: var(--gds-space-xs);
+  display: none;
+  place-items: center;
+  width: var(--gds-icon-size-2xl);
+  height: var(--gds-icon-size-2xl);
+  border: 2px solid var(--gds-text-on-brand);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-bg-brand);
+  color: var(--gds-text-on-brand);
+}
+
+[data-gds-picture-choice] > input:checked ~ [data-gds-picture-choice-check] {
+  display: grid;
+}
+
+[data-gds-picture-choice-text] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-text-gap-xtight);
+  padding: var(--gds-space-2xs) var(--gds-space-xs) var(--gds-space-xs);
+  overflow-wrap: break-word;
+}
+
+/* The device's colour picker as a swatch in the field. */
+[data-gds-color-picker] {
+  width: 100%;
+  height: 100%;
+  min-height: var(--gds-control-height-md);
+  padding: var(--gds-space-xs);
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+[data-gds-color-picker]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+[data-gds-color-picker]::-webkit-color-swatch,
+[data-gds-color-picker]::-moz-color-swatch {
+  border: 1px solid var(--gds-border-strong);
+  border-radius: var(--gds-radius-sm);
+}
+
+/* No colour chosen: a struck-through swatch. */
+[data-gds-color-picker][data-empty]::-webkit-color-swatch {
+  background: linear-gradient(135deg, transparent 47%, var(--gds-text-danger) 47% 53%, transparent 53%) !important;
+}
+[data-gds-color-picker][data-empty]::-moz-color-swatch {
+  background: linear-gradient(135deg, transparent 47%, var(--gds-text-danger) 47% 53%, transparent 53%) !important;
+}
+
+/* Consent banner. The text scrolls when it is long; the buttons are always in view and equally wide. */
+[data-gds-consent] {
+  container: gds-consent / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--gds-stroke-width-divider) solid var(--gds-border-strong);
+  border-radius: var(--gds-radius-card);
+  background: var(--gds-bg-raised, var(--gds-bg-card));
+  color: var(--gds-text-primary);
+}
+
+[data-gds-consent='bottom'] {
+  --gds-consent-bar: 0px;
+  position: sticky;
+  bottom: calc(var(--gds-consent-bar) + max(var(--gds-space-xs), var(--gds-safe-area-inset-bottom)));
+  z-index: var(--mantine-z-index-app, 100);
+  box-shadow: var(--mantine-shadow-lg);
+}
+
+html:has([data-gds-bottom-bar]) [data-gds-consent='bottom'] {
+  --gds-consent-bar: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
+}
+@media (max-width: 47.99em) {
+  html:has([data-gds-tab-bar]:not([data-gds-viewport-frame] *)) [data-gds-consent='bottom'] {
+    --gds-consent-bar: calc(var(--gds-layout-bottom-bar-height, 64px) * var(--gds-text-scale, 1));
+  }
+}
+
+[data-gds-consent-text] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-text-gap);
+  max-height: 32svh;
+  overflow-y: auto;
+  padding: var(--gds-space-panel-padding) var(--gds-space-panel-padding) 0;
+}
+
+[data-gds-consent-text] summary {
+  min-height: var(--gds-control-height-md);
+  align-content: center;
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+[data-gds-consent-actions] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--gds-space-inline-gap-tight);
+  padding: var(--gds-space-panel-padding-tight) var(--gds-space-panel-padding) var(--gds-space-panel-padding);
+}
+
+@container gds-consent (min-width: 44em) {
+  [data-gds-consent-actions] {
+    width: 24rem;
+    margin-inline-start: auto;
   }
 }
 

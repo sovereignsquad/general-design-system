@@ -764,6 +764,10 @@ const ROLE_PAIRS: GdsBrandVariablePair[] = [
   textPair('text.secondary on bg.surface', SECONDARY_TEXT, SURFACE),
   { pair: 'button label on brand.primary', foreground: ['--gds-action-fill-fg'], background: [ROLE_FILL, '--gds-vibe-primary'], min: 4.5, text: false },
   { pair: 'brand.accent on bg.page', foreground: ['--gds-brand-accent'], background: PAGE, min: 3, text: false },
+  textPair('text.onInverse on bg.inverse', ['--gds-text-on-inverse'], ['--gds-bg-inverse']),
+  textPair('text.onBrand on bg.brand', ['--gds-text-on-brand'], ['--gds-bg-brand']),
+  textPair('inverse.actionLabel on inverse.action', ['--gds-inverse-action-fg'], ['--gds-inverse-action']),
+  { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
 ];
 
 const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
@@ -772,6 +776,9 @@ const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
   textPair('text.onInverse on bg.inverse', ['--gds-text-on-inverse'], ['--gds-bg-inverse']),
   textPair('text.secondary on bg.page', SECONDARY_TEXT, PAGE),
   textPair('text.onSupport on support', ['--gds-text-on-support'], ['--gds-support']),
+  textPair('text.onBrand on bg.brand', ['--gds-text-on-brand'], ['--gds-bg-brand']),
+  textPair('inverse.actionLabel on inverse.action', ['--gds-inverse-action-fg'], ['--gds-inverse-action']),
+  { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
 ];
 
 /**

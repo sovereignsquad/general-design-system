@@ -1,4 +1,5 @@
 import type { MantineThemeOverride } from '@mantine/core';
+import type { GdsLayoutStructure } from './axes';
 import { resolveGdsFontLane } from './font-lanes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
@@ -38,12 +39,14 @@ function declarations(variables: Record<string, string>): string {
  * `useGdsThemePresetState` is not needed and must not also be mounted: it writes the stored
  * selection over these values.
  *
+ * `structure` replaces parts of the preset's page structure, as in `resolveGdsThemePreset`.
+ *
  * `colorScheme` is the scheme the server renders. Both schemes' variables are in `css`, so a
  * client that changes `data-mantine-color-scheme` gets the other scheme's values.
  */
 export function getGdsThemePresetDocument(
   presetId: GdsThemePresetId,
-  options: { colorScheme?: 'light' | 'dark' } = {},
+  options: { colorScheme?: 'light' | 'dark'; structure?: Partial<GdsLayoutStructure> } = {},
 ): GdsThemePresetDocument {
   const preset = normalizeGdsThemePresetId(presetId);
   const colorScheme = options.colorScheme ?? 'light';
@@ -69,7 +72,7 @@ export function getGdsThemePresetDocument(
       return url ? [url] : [];
     });
 
-  const base = resolveGdsThemePreset(preset);
+  const base = resolveGdsThemePreset(preset, { structure: options.structure });
   const theme: MantineThemeOverride = { ...base, other: { ...base.other, gdsPresetId: preset } };
 
   return { preset, theme, htmlAttributes, css, fontStylesheetUrls: [...new Set(fontStylesheetUrls)] };

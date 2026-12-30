@@ -251,7 +251,7 @@ export function emitCssVariables(tokens: Record<BrandSemanticRole, SemanticPair>
   // Badge tone pairs are derived from the state colours above, so they cannot disagree
   // with them and no lane can forget to emit them.
   // Consumer brand colours are kept as given; the grey rule applies to GDS presets only.
-  Object.assign(vars, emitBadgeToneCssVariables(vars), emitChartCssVariables(vars), emitSurfaceHierarchyCssVariables(vars));
+  Object.assign(vars, emitBadgeToneCssVariables(vars), emitChartCssVariables(vars), emitSurfaceHierarchyCssVariables(vars), emitBrandFillCssVariables(vars));
   return vars;
 }
 
@@ -373,6 +373,32 @@ export function emitSurfaceHierarchyCssVariables(base: Record<string, string>, s
   return vars;
 }
 
+/**
+ * Brand fill roles, per scheme (`-dark` suffix for dark):
+ * - `--gds-bg-brand` / `--gds-text-on-brand`: a brand-coloured area and the text on it at 4.5:1. The
+ *   fill stands 3:1 off the page and the card.
+ * - `--gds-inverse-action` / `--gds-inverse-action-fg`: a brand-coloured control on the dark
+ *   `--gds-bg-inverse`, lightened until it stands 3:1 off it, and its label at 4.5:1.
+ *
+ * `fill` is the lane's action colour; without it the brand primary role is used.
+ */
+export function emitBrandFillCssVariables(base: Record<string, string>, fill?: { light: string; dark: string }): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const [suffix, dark] of [['', false], ['-dark', true]] as const) {
+    const role = (name: string, fallback: string) => base[`${name}${suffix}`] ?? base[name] ?? fallback;
+    const page = role('--gds-bg-page', dark ? '#000000' : '#ffffff');
+    const card = opaqueOver(role('--gds-bg-card', page), page);
+    const inverse = role('--gds-bg-inverse', '#000000');
+    let brand = opaqueOver(fill ? (dark ? fill.dark : fill.light) : role('--gds-brand-primary', card), page);
+    for (const surface of [page, card, page]) brand = ensureContrast(brand, surface, 3, dark, surface);
+    const action = ensureContrast(brand, inverse, 3, true, inverse);
+    vars[`--gds-bg-brand${suffix}`] = brand;
+    vars[`--gds-text-on-brand${suffix}`] = readableForeground(brand, 4.5, page);
+    vars[`--gds-inverse-action${suffix}`] = action;
+    vars[`--gds-inverse-action-fg${suffix}`] = readableForeground(action, 4.5, inverse);
+  }
+  return vars;
+}
 
 /** Every axis the Harbor preset declares; the preset and its emitted variable set read this one value. */
 export const GDS_HARBOR_AXES: GdsThemeAxes = { shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS, ...HARBOR_IDENTITY };
@@ -395,6 +421,9 @@ export const GDS_OCHRE_AXES: GdsThemeAxes = {
   surface: { controlStrokeWidth: '2px' },
 };
 
+/** The named lanes paint their buttons with the accent action colour, so it is their brand fill. */
+const accentActionFill = (vars: Record<string, string>) => ({ light: vars['--gds-brand-accent-action'], dark: vars['--gds-brand-accent-action-dark'] });
+
 /** Complete `--gds-*` variable set for the Harbor lane. */
 export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps, axes: GdsThemeAxes = GDS_HARBOR_AXES): Record<string, string> {
   // Axis tokens are part of a lane's complete variable set. Emitting them only on the
@@ -407,7 +436,7 @@ export function emitClassUsaCssVariables(ramps: ClassUsaColorRamps, axes: GdsThe
   // and cannot fall out of step with an override again.
   // A brand primary or state info equal to the body text colour takes the readable grey (#970).
   const greyed = applyGdsGreyWhenText(vars);
-  return { ...greyed, ...emitChartCssVariables(greyed), ...emitSurfaceHierarchyCssVariables(greyed, GDS_CLASS_USA_SHELL) };
+  return { ...greyed, ...emitChartCssVariables(greyed), ...emitSurfaceHierarchyCssVariables(greyed, GDS_CLASS_USA_SHELL), ...emitBrandFillCssVariables(greyed, accentActionFill(greyed)) };
 }
 
 /** Complete `--gds-*` variable set for the Ochre lane. */
@@ -420,7 +449,7 @@ export function emitGoldAthleteCssVariables(ramps: GoldAthleteColorRamps, axes: 
   // and cannot fall out of step with an override again.
   // A brand primary or state info equal to the body text colour takes the readable grey (#970).
   const greyed = applyGdsGreyWhenText(vars);
-  return { ...greyed, ...emitChartCssVariables(greyed), ...emitSurfaceHierarchyCssVariables(greyed, GDS_GOLD_ATHLETE_SHELL) };
+  return { ...greyed, ...emitChartCssVariables(greyed), ...emitSurfaceHierarchyCssVariables(greyed, GDS_GOLD_ATHLETE_SHELL), ...emitBrandFillCssVariables(greyed, accentActionFill(greyed)) };
 }
 
 
@@ -605,7 +634,7 @@ export function deriveVibeSemanticCssVariables(vibe: GdsVibeTheme): Record<strin
   };
   // Badge tone pairs are derived from the state colours above, so they cannot disagree
   // with them and no lane can forget to emit them.
-  Object.assign(derived, emitBadgeToneCssVariables(derived), emitChartCssVariables(derived), emitSurfaceHierarchyCssVariables(derived, { light: vibe.shellLight, dark: vibe.shellDark }));
+  Object.assign(derived, emitBadgeToneCssVariables(derived), emitChartCssVariables(derived), emitSurfaceHierarchyCssVariables(derived, { light: vibe.shellLight, dark: vibe.shellDark }), emitBrandFillCssVariables(derived, { light: vibe.primary, dark: vibe.primary }));
   return resolveGdsStateRoles(derived, vibe.states, (vibe as { id?: string }).id ?? vibe.label);
 }
 
@@ -879,11 +908,12 @@ export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark
     ...emitBadgeToneCssVariables(vars),
     ...emitChartCssVariables(vars),
     ...emitSurfaceHierarchyCssVariables(vars, { light: light.surface, dark: dark.surface }),
+    ...emitBrandFillCssVariables(vars),
   };
 }
 
 /** The variables a `GdsBrandScope` sets, from the value of each part of its colour. */
-export function emitBrandScopeCssVariables({ fill, onFill, text }: Record<'fill' | 'onFill' | 'text', string>): Record<string, string> {
+export function emitBrandScopeCssVariables({ fill, onFill, text, inverseFill, onInverseFill }: Record<'fill' | 'onFill' | 'text' | 'inverseFill' | 'onInverseFill', string>): Record<string, string> {
   return {
     '--gds-brand-primary': fill,
     '--gds-brand-primary-fg': onFill,
@@ -891,6 +921,10 @@ export function emitBrandScopeCssVariables({ fill, onFill, text }: Record<'fill'
     '--gds-brand-accent-fg': onFill,
     '--gds-brand-accent-action': text,
     '--gds-brand-accent-action-fg': 'var(--gds-bg-page)',
+    '--gds-bg-brand': fill,
+    '--gds-text-on-brand': onFill,
+    '--gds-inverse-action': inverseFill,
+    '--gds-inverse-action-fg': onInverseFill,
     '--gds-vibe-primary': fill,
     '--gds-vibe-accent': fill,
     '--gds-vibe-link': text,

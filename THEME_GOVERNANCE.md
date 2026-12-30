@@ -1091,6 +1091,23 @@ value outside React. Each field is a closed set, and an unknown value throws.
 | `contentWidth` | `auto`, `full`, `narrow` (720px), `standard` (960px), `wide` (1320px) | `DocsShell`'s content column, through the Mantine container sizes `sm`, `md` and `xl`; `PublicShell` and `ArticleShell` through `--gds-layout-content-width`. `auto` keeps each shell's own width: full in `DocsShell`, `lg` in `PublicShell` and `ArticleShell` |
 | `gridColumns` | `12` (an integer from 1 to 24) | `GdsColumnGrid` without a `columns` prop, through `--gds-layout-grid-columns` |
 
+#### Change the place of the navigation in a preset
+
+Pass `structure` where the app resolves its preset. It replaces only the fields it names; colours,
+shapes, type and the other structure fields stay the preset's.
+
+```tsx
+const theme = resolveGdsThemePreset('high-contrast', { structure: { navigation: 'sidebar' } });
+<GdsProvider theme={theme}>…</GdsProvider>
+```
+
+A server-rendered app passes it to `getGdsThemePresetDocument('high-contrast', { structure: { navigation: 'sidebar' } })`,
+and a preview to `GdsVibeThemeScope structure`. A brand theme declares it as
+`createBrandTheme({ …, axes: { layout: { structure: { navigation: 'sidebar' } } } })`. For one shell only,
+use its `navigation` prop. The option travels as `theme.other.gdsLayoutStructure`; do not write that
+field by hand. It belongs to the theme object, so it stays when the reader picks another preset in a
+theme picker.
+
 `auto` means each shell's own default. A shell prop (`navigation`, `sidebarStyle`, `headerStyle`,
 `phoneNavigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width every
 placement except a bottom bar opens the navigation from the header toggle. `SidebarNav` reads
@@ -1103,6 +1120,15 @@ Lengths that go with the structure: `header-height-tall` (72px), `rail-width` (7
 `lede-max-width` (640px, the lede under a page title in `GdsPageTemplates` and the gds-admin
 `WorkspaceHeader`) and `form-max-width` (540px, the `AuthShell` form column). `header-height-tall`
 and `rail-width` keep the 44px target floor.
+
+### Poster headline (#1325)
+
+`GdsTypographyAxis.posterTitle` sets the headline of `EditorialHero layout="poster"`: `size` (the largest
+size, rem or px), `lineHeight` (0.8 to 2), `tracking` and `weight`, merged over
+`GDS_DEFAULT_POSTER_TITLE` and emitted as `--gds-poster-title-*`. Arabic, Hebrew, Chinese, Japanese and
+Korean headlines use normal tracking and a line height of at least 1.15. The brand
+colour of the band and its text are the roles `--gds-bg-brand` and `--gds-text-on-brand`; see
+[`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md).
 
 ### Geometry archetypes (#1074)
 

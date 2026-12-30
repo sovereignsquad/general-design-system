@@ -252,3 +252,31 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-disclosure-joined-edge-width` | Used for top border of an `Accordion` item that follows another |
 | `--gds-disclosure-gap` | Used for space between separated `Accordion` items |
 | `--gds-disclosure-radius` | Used for corner radius of separated `Accordion` items |
+| `--gds-poster-title-size` | Used for the largest size of a poster headline |
+| `--gds-poster-title-line-height` | Used for the line height of a poster headline |
+| `--gds-poster-title-tracking` | Used for the letter spacing of a poster headline |
+| `--gds-poster-title-weight` | Used for the font weight of a poster headline |
+
+## Variables a component sets on itself
+
+A selector in `styles.css` sets these on the element that uses them. Set the role or axis token behind them
+in the theme, not these variables: a value on `:root` has no effect where the component declares its own.
+
+| Variable | Purpose |
+|---|---|
+| `--gds-poster-word` | Used for the number of letters in the longest word, which limits the size of a poster headline and of a product name |
+| `--gds-band-bg` | Used for the fill of a poster or facts band: `--gds-bg-inverse` or `--gds-bg-brand` by `tone` |
+| `--gds-band-fg` | Used for the text of that band |
+| `--gds-band-muted` | Used for the secondary text of that band |
+| `--gds-band-line` | Used for the rules between facts |
+| `--gds-band-action` | Used for the fill of the first action on that band |
+| `--gds-band-action-fg` | Used for the label of that action |
+| `--gds-band-gutter` | Used for the side padding that lines band text up with the page content |
+| `--gds-band-content-width` | Used for the content width a band lines up with; `PublicShell` sets it for its `hero` |
+| `--gds-facts-columns` | Used for the column count of a wide facts band |
+| `--gds-pack-fill` | Used for the body of a drawn pack, by the `tone` of `GdsProductArt` |
+| `--gds-pack-ink` | Used for the text on the label of a pack |
+| `--gds-pack-line` | Used for the outline of a pack |
+| `--gds-pack-lid` | Used for the lid of a pack |
+| `--gds-pack-ratio` | Used for the width to height ratio of a pack shape |
+| `--gds-consent-bar` | Used for the room `GdsConsentBanner` leaves for a bottom bar |
