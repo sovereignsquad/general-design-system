@@ -31,7 +31,7 @@ All notable policy changes to the General Design System are recorded here.
 - **Listing price.** A long price in `ListingCard` keeps its line and the action moves below it.
 - **Button labels.** A label that does not fit its button runs to more lines. It was cut off. In a table it stays on one line.
 - **In-page links.** `PublicShell` sets the scroll padding of the page, so the target of a link stops below its header.
-- **Dark brands.** For a `createBrandTheme` brand that is dark in both schemes, the picture placeholder is a dark tone and inputs and default buttons are dark in the light scheme. The placeholder was near-white, and the text in an input was not visible. New neutral token `--gds-neutral-field`.
+- **Dark brands.** For a `createBrandTheme` brand that is dark in both schemes, the picture placeholder is a dark tone and inputs and default buttons are dark in the light scheme. The placeholder was near-white, and the text in an input was not visible. New neutral token `--gds-neutral-field`: use it when a theme needs an input background of its own.
 - **Readable text.** Secondary text on a tinted `AccentPanel` takes a shade of the panel's text colour, and the close button of a notification takes the theme's secondary text colour. Both are at least 4.5:1.
 - **Icon buttons.** Under a preset a filled icon button has the fill and label of a filled button, and a red one those of a destructive button. Without a preset a pale fill gets a dark icon. The lowest was 1.05:1.
 - **Red themes.** `variant="filled"` on a button is no longer painted as destructive when the theme's primary is red, as in `ruby`.

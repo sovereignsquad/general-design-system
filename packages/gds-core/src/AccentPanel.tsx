@@ -97,7 +97,7 @@ export function AccentPanel({
   const secondary = variant === 'subtle' ? `color-mix(in srgb, ${styles.color} 94%, ${styles.backgroundColor})` : undefined;
 
   return (
-    <Paper withBorder p="card-padding-loose" data-gds-surface-tint="" data-gds-panel-secondary={secondary ? '' : undefined} style={{ ...styles, '--gds-surface-tint': styles.backgroundColor, '--gds-panel-secondary': secondary } as CSSProperties}>
+    <Paper withBorder p="card-padding-loose" data-gds-surface-tint="" data-gds-panel-secondary={secondary ? '' : undefined} style={{ ...styles, '--gds-surface-tint': styles.backgroundColor, ...(secondary ? { '--gds-text-secondary': secondary, '--gds-text-meta': secondary, '--gds-vibe-muted': secondary } : {}) } as CSSProperties}>
       <Stack gap="stack-gap-tight">
         {(title || badge) ? (
           <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">

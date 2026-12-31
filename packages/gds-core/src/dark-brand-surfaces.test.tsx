@@ -43,10 +43,10 @@ describe('secondary text and icon labels', () => {
     const { container, rerender } = render(<MantineProvider><AccentPanel><Text c="dimmed">Note</Text></AccentPanel></MantineProvider>);
     const panel = () => container.querySelector<HTMLElement>('[data-gds-surface-tint]')!;
     expect(panel().hasAttribute('data-gds-panel-secondary')).toBe(true);
-    expect(panel().getAttribute('style')).toContain('--gds-panel-secondary');
+    expect(panel().getAttribute('style')).toContain('--gds-vibe-muted');
     rerender(<MantineProvider><AccentPanel variant="soft-outline">Note</AccentPanel></MantineProvider>);
     expect(panel().hasAttribute('data-gds-panel-secondary')).toBe(false);
-    expect(styles).toMatch(/\[data-gds-panel-secondary\] \{[^}]*--gds-vibe-muted: var\(--gds-panel-secondary\)/);
+    expect(styles).toMatch(/\[data-gds-panel-secondary\] \{[^}]*--mantine-color-dimmed: var\(--gds-text-secondary\)/);
   });
 
   const icon = (primaryColor: string, color?: string) => {

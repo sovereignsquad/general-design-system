@@ -3389,11 +3389,8 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 }
 
 /* Secondary text on a tinted AccentPanel takes a shade of the panel's own text colour. */
-html [data-gds-panel-secondary] {
-  --mantine-color-dimmed: var(--gds-panel-secondary);
-  --gds-text-secondary: var(--gds-panel-secondary);
-  --gds-text-meta: var(--gds-panel-secondary);
-  --gds-vibe-muted: var(--gds-panel-secondary);
+[data-gds-panel-secondary] {
+  --mantine-color-dimmed: var(--gds-text-secondary);
 }
 
 /* A long word in a checkbox, radio or switch label breaks instead of widening the control. */

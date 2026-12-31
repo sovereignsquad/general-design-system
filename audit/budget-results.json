@@ -32,13 +32,13 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 404,
+      "measured": 402,
       "value": 402,
       "direction": "max",
       "unit": "count",
       "finding": "F11",
       "advisory": false,
-      "status": "EXCEEDED"
+      "status": "OK"
     },
     {
       "key": "unreachableTokens",
