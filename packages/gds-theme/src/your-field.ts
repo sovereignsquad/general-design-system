@@ -39,6 +39,7 @@
  * shade is ever used as running text colour; both stay scoped to outlines, strokes, and bold
  * short-form UI labels, matching the handoff's own documented limitation.
  */
+import { createGdsFontStack } from './font-lanes';
 import type { MantineThemeOverride } from '@mantine/core';
 
 /** Ink, primary button fill, default map-pin stroke. Fig-verified anchor. */
@@ -177,9 +178,9 @@ export const yourFieldThemePreset: MantineThemeOverride = {
   // Both schemes sit at the fig-verified anchor index. Mantine's dark default (8) would paint a
   // darkened navy the brand never specified.
   primaryShade: { light: YOUR_FIELD_RAMP_ANCHOR_INDEX.navy, dark: YOUR_FIELD_RAMP_ANCHOR_INDEX.navy },
-  fontFamily: `"Plus Jakarta Sans", system-ui, sans-serif`,
+  fontFamily: createGdsFontStack('Plus Jakarta Sans'),
   headings: {
-    fontFamily: `"DM Serif Display", Georgia, serif`,
+    fontFamily: createGdsFontStack('DM Serif Display', 'serif'),
     fontWeight: '400',
   },
   other: {

@@ -4,6 +4,7 @@ import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@ma
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme, gdsTheme } from './theme';
 import { withReadableFilledHover } from './filled-hover';
+import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
 import { blend, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
 import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
@@ -99,11 +100,15 @@ export interface BrandColorRamps {
   slate: string;
 }
 
-/** Display and body font families for a brand theme. */
+/**
+ * Display and body font families for a brand theme: a Google font by name. The family leads the
+ * stack and the GDS fallback follows. `createGdsFontStack` says how to add the files of a font GDS
+ * does not bundle.
+ */
 export interface BrandFonts {
-  /** Display font applied to headings (e.g. 'Bogart'). */
+  /** Display font applied to headings (e.g. 'Playfair Display'). */
   display: string;
-  /** Body font applied to body copy (e.g. 'Garet'). */
+  /** Body font applied to body copy (e.g. 'Lora'). */
   body: string;
 }
 
@@ -263,13 +268,13 @@ const HEX_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const REQUIRED_RAMPS: (keyof BrandColorRamps)[] = ['navy', 'terracotta', 'sage', 'cream', 'slate'];
 
 const classUsaDefaultFonts: BrandFonts = {
-  display: '"Playfair Display",Georgia,serif',
-  body: 'Inter,system-ui,ui-sans-serif',
+  display: 'Playfair Display',
+  body: 'Inter',
 };
 
 const goldAthleteDefaultFonts: BrandFonts = {
-  display: '"Bogart","Archivo","Anton"',
-  body: '"Garet","Inter",ui-sans-serif',
+  display: 'Archivo',
+  body: 'Inter',
 };
 
 function assertColorRamp(name: string, ramp: readonly string[] | undefined): GdsTokenValidationFinding[] {
@@ -727,7 +732,8 @@ function readCssVariableOptions(variables: Record<string, string> | undefined): 
 }
 
 /** The result fields carrying `extra`, both in `cssVariables` and on the theme. */
-function withCssVariables(mantineTheme: MantineTheme, cssVariables: Record<string, string>, extra: Record<string, string>) {
+function withCssVariables(mantineTheme: MantineTheme, derived: Record<string, string>, extra: Record<string, string>) {
+  const cssVariables = { ...derived, ...getThemeFontCssVariables(mantineTheme) };
   if (Object.keys(extra).length === 0) return { mantineTheme, cssVariables };
   const other = mantineTheme.other as { gdsCssVariables?: Record<string, string> };
   return {
@@ -892,8 +898,8 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
   };
 
   const brandOverrides: MantineThemeOverride = {
-    ...(opts.fonts?.body ? { fontFamily: `${opts.fonts.body}, system-ui, sans-serif` } : {}),
-    ...(opts.fonts?.display ? { headings: { fontFamily: `${opts.fonts.display}, system-ui, sans-serif` } } : {}),
+    ...(opts.fonts?.body ? { fontFamily: createGdsFontStack(opts.fonts.body) } : {}),
+    ...(opts.fonts?.display ? { headings: { fontFamily: createGdsFontStack(opts.fonts.display) } } : {}),
     primaryColor: 'brand',
     primaryShade: shade as MantineTheme['primaryShade'],
     colors,
@@ -967,9 +973,9 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
   const axes = resolveBrandAxes(GDS_HARBOR_AXES, options);
   const cssVariables = emitClassUsaCssVariables(ramps, axes);
   const brandOverrides: MantineThemeOverride = {
-    fontFamily: `${fonts.body}, system-ui, sans-serif`,
+    fontFamily: createGdsFontStack(fonts.body),
     headings: {
-      fontFamily: `${fonts.display}, Georgia, serif`,
+      fontFamily: createGdsFontStack(fonts.display, 'serif'),
     },
     // `primaryColor` stays navy for chrome (nav, headings, inverse surfaces);
     // `Button.defaultProps.color` below points at the action ramp instead, so CTAs read
@@ -1121,9 +1127,9 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
   const axes = resolveBrandAxes(GDS_OCHRE_AXES, options);
   const cssVariables = emitGoldAthleteCssVariables(ramps, axes);
   const brandOverrides: MantineThemeOverride = {
-    fontFamily: `${fonts.body}, system-ui, sans-serif`,
+    fontFamily: createGdsFontStack(fonts.body),
     headings: {
-      fontFamily: `${fonts.display}, Georgia, serif`,
+      fontFamily: createGdsFontStack(fonts.display),
     },
     primaryColor: 'goldAthleteCharcoal',
     colors: {

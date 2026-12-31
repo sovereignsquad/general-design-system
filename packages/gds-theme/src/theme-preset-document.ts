@@ -1,6 +1,5 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import type { GdsLayoutStructure } from './axes';
-import { resolveGdsFontLane } from './font-lanes';
 import { normalizeGdsThemePresetId } from './presets/aliases';
 import { resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
 import { getGdsThemeFontLanes, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
@@ -18,7 +17,11 @@ export interface GdsThemePresetDocument {
    * `htmlAttributes`. Render it in a `<style>` element in `<head>`.
    */
   css: string;
-  /** One font stylesheet per lane the preset uses, the static lane included: a build can drop the `@import` in `styles.css`. */
+  /**
+   * Always empty: `styles.css` serves the fonts of every preset from the app.
+   *
+   * @deprecated Drop the `<link>` per entry. Deprecated in 7.19.0. Removed in 9.0.0.
+   */
   fontStylesheetUrls: string[];
 }
 
@@ -33,9 +36,8 @@ function declarations(variables: Record<string, string>): string {
  * Resolves a theme preset for a product that uses it as its fixed theme, rendered on the server.
  *
  * Every value is computed without a DOM, so a Server Component, a `_document` or any HTML template
- * can render the result: the attributes on `<html>`, `css` in a `<style>` element, a
- * `<link rel="stylesheet">` per font URL, and `theme` on `GdsProvider`. The first paint then
- * carries the preset's roles, axis tokens and preset rules with no client effect.
+ * can render the result: the attributes on `<html>`, `css` in a `<style>` element, and `theme` on
+ * `GdsProvider`. `styles.css` serves the preset's fonts. The first paint then carries the preset's roles, axis tokens and preset rules with no client effect.
  * `useGdsThemePresetState` is not needed and must not also be mounted: it writes the stored
  * selection over these values.
  *
@@ -66,14 +68,8 @@ export function getGdsThemePresetDocument(
     `${scope}[data-mantine-color-scheme='dark'] {\n${declarations(getGdsVibeThemeCssVariables(preset, 'dark'))}\n}`,
   ].join('\n');
 
-  const fontStylesheetUrls = [...new Set([lanes.display, lanes.body, lanes.mono])]
-    .flatMap((id) => {
-      const url = resolveGdsFontLane(id).cssImportUrl;
-      return url ? [url] : [];
-    });
-
   const base = resolveGdsThemePreset(preset, { structure: options.structure });
   const theme: MantineThemeOverride = { ...base, other: { ...base.other, gdsPresetId: preset } };
 
-  return { preset, theme, htmlAttributes, css, fontStylesheetUrls: [...new Set(fontStylesheetUrls)] };
+  return { preset, theme, htmlAttributes, css, fontStylesheetUrls: [] };
 }

@@ -196,7 +196,7 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
     <g transform="translate(${cursorX} ${badgeY - leadPillHeight / 2})">
       <rect width="${leadPillWidth}" height="${leadPillHeight}" rx="${leadPillHeight / 2}" fill="${pillBg}" />
       <g transform="translate(${leadPillHeight * 0.28} ${leadPillHeight / 2 - leadIconSize / 2})">${iconSvg(lead.icon, inverse, leadIconSize)}</g>
-      <text x="${leadIconSize + leadPillHeight * 0.4}" y="${leadPillHeight / 2}" fill="${inverse}" font-family="system-ui, sans-serif" font-size="${leadFontSize}" font-weight="600" dominant-baseline="central">${escapeXmlText(lead.label)}</text>
+      <text x="${leadIconSize + leadPillHeight * 0.4}" y="${leadPillHeight / 2}" fill="${inverse}" font-family="Inter, system-ui, sans-serif" font-size="${leadFontSize}" font-weight="600" dominant-baseline="central">${escapeXmlText(lead.label)}</text>
     </g>`;
   cursorX += leadPillWidth + 8;
 

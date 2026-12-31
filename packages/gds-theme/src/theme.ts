@@ -3,6 +3,7 @@ import {
   type MantineTheme, type MantineThemeOverride, type VariantColorsResolver,
 } from '@mantine/core';
 import { withReadableFilledHover } from './filled-hover';
+import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
 import { contrastRatio, ensureContrast, parseCssColor } from './color-math';
@@ -97,8 +98,8 @@ type SizeProps = { size?: unknown };
 const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   primaryColor: 'violet',
   // The active theme's font lanes, through the typography axis (#1073).
-  fontFamily: 'var(--gds-font-family-body, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
-  fontFamilyMonospace: 'var(--gds-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)',
+  fontFamily: 'var(--gds-font-family-body, Inter, system-ui, sans-serif)',
+  fontFamilyMonospace: 'var(--gds-font-family-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)',
   fontSmoothing: true,
   defaultRadius: 'md',
   /**
@@ -150,7 +151,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   black: '#111827',
   white: '#ffffff',
   headings: {
-    fontFamily: 'var(--gds-font-family-display, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif)',
+    fontFamily: 'var(--gds-font-family-display, Inter, system-ui, sans-serif)',
     fontWeight: 'var(--gds-type-heading-weight, 700)',
     // A theme's heading treatment weight replaces the per-level weights; `initial` keeps them.
     // Size, line height and weight come from the typography axis's heading scale; enlarged text
@@ -513,7 +514,7 @@ export const gdsFlatSurfaceTheme = extendGdsTheme({
 /** Editorial lane: `gdsTheme` with a serif heading family and flat surfaces. Heading sizes come from the editorial preset's typography axis. */
 export const gdsEditorialPublicTheme = extendGdsTheme({
   headings: {
-    fontFamily: '"Instrument Serif", Georgia, "Times New Roman", serif',
+    fontFamily: createGdsFontStack('Instrument Serif', 'serif'),
   },
   shadows: {
     xs: 'none',
@@ -596,10 +597,24 @@ function composeGdsTheme(overrides: MantineThemeOverride = {}) {
   return mergeMantineTheme(baseTheme, overrides);
 }
 
+/** Font families given by name lead a stack that ends in the GDS fallback. */
+function withGdsFontFallback(overrides: MantineThemeOverride): MantineThemeOverride {
+  const { fontFamily, fontFamilyMonospace, headings } = overrides;
+  const headingKind = headings?.fontFamily && /(?<!sans-)\bserif\b/.test(headings.fontFamily) ? 'serif' : 'sans';
+  return {
+    ...overrides,
+    ...(fontFamily ? { fontFamily: createGdsFontStack(fontFamily, /(?<!sans-)\bserif\b/.test(fontFamily) ? 'serif' : 'sans') } : {}),
+    ...(fontFamilyMonospace ? { fontFamilyMonospace: createGdsFontStack(fontFamilyMonospace, 'mono') } : {}),
+    ...(headings?.fontFamily ? { headings: { ...headings, fontFamily: createGdsFontStack(headings.fontFamily, headingKind) } } : {}),
+  };
+}
+
 /**
  * Composes a public brand theme by layering the flat-surface and/or editorial lanes and the given
  * overrides over the base GDS theme. The result descends from `gdsTheme` and can be passed to
- * `GdsProvider` `theme`. Without `canvas` it sets no `--gds-*` role values; it checks no other contrast. Use
+ * `GdsProvider` `theme`. Without `canvas` it sets no `--gds-*` role values; it checks no other contrast.
+ * A `fontFamily` in `overrides` is a Google font by name (`'Lora'`): it leads the stack and the GDS
+ * fallback follows (`createGdsFontStack`, which also says how to add the files). Use
  * `createBrandTheme` for a brand role map (THEME_GOVERNANCE.md, "Choosing a brand factory").
  */
 export function createPublicBrandTheme({
@@ -618,16 +633,21 @@ export function createPublicBrandTheme({
     layeredOverrides.push(gdsEditorialPublicTheme);
   }
 
-  layeredOverrides.push(overrides);
+  const brandOverrides = withGdsFontFallback(overrides);
+  layeredOverrides.push(brandOverrides);
 
   const mergedOverrides = layeredOverrides.reduce<MantineThemeOverride>(
     (theme, layer) => mergeGdsThemeOverrides(theme, layer),
     {},
   );
 
-  if (canvas !== undefined) {
+  const variables = {
+    ...getThemeFontCssVariables(brandOverrides),
+    ...(canvas === undefined ? {} : deriveCanvasCssVariables(canvas)),
+  };
+  if (Object.keys(variables).length > 0) {
     const other = (mergedOverrides.other ?? {}) as { gdsCssVariables?: Record<string, string> };
-    mergedOverrides.other = { ...other, gdsCssVariables: { ...other.gdsCssVariables, ...deriveCanvasCssVariables(canvas) } };
+    mergedOverrides.other = { ...other, gdsCssVariables: { ...other.gdsCssVariables, ...variables } };
   }
 
   return composeGdsTheme(mergedOverrides);

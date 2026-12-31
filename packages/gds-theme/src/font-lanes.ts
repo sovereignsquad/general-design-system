@@ -28,8 +28,11 @@ export type GdsFontLaneId =
 
 /** Where a lane's fonts come from: a native system stack or a Google-Fonts-compatible web font. */
 export type GdsFontLaneSource = 'system' | 'google-fonts-compatible';
-/** How a lane's fonts are loaded: from the system stack, or via a non-blocking stylesheet link. */
-export type GdsFontLaneLoadStrategy = 'system-stack' | 'non-blocking-stylesheet';
+/**
+ * How a lane's fonts are loaded. Every built-in lane is `'self-hosted'`: `styles.css` declares its
+ * families and the app serves the files. `'non-blocking-stylesheet'` is no longer used.
+ */
+export type GdsFontLaneLoadStrategy = 'system-stack' | 'self-hosted' | 'non-blocking-stylesheet';
 
 /** A resolved font lane: paired body/heading/mono stacks plus loading and coverage metadata. */
 export interface GdsFontLane {
@@ -52,7 +55,12 @@ export interface GdsFontLane {
   fontDisplay: 'swap';
   /** Loading strategy derived from `source`. */
   loadStrategy: GdsFontLaneLoadStrategy;
-  /** Stylesheet URL that loads the web font, when one is required. */
+  /**
+   * Google Fonts stylesheet of the lane. No GDS code loads it, and a page needs no link to it.
+   *
+   * @deprecated `styles.css` serves the lane's fonts from the app. Remove the link; loading this
+   * URL sends the visitor's address to Google. Deprecated in 7.19.0. Removed in 9.0.0.
+   */
   cssImportUrl?: string;
 }
 
@@ -73,7 +81,7 @@ const SCRIPT_FONTS: Record<GdsLocaleScript, string> = {
   hebrew: 'Noto Sans Hebrew',
   arabic: 'Noto Sans Arabic',
   // Han is drawn differently in Japanese and Simplified Chinese, so one family cannot serve
-  // both. Listing JP before SC matches the catalog order and keeps each locale's own face.
+  // both. `--gds-font-family-cjk` puts the family of the page language first.
   han: 'Noto Sans SC',
   kana: 'Noto Sans JP',
   hangul: 'Noto Sans KR',
@@ -88,13 +96,91 @@ const universalFamilies = [...new Set(getGdsLocaleScripts().map((script) => {
   return family;
 }))];
 
+/** The families of `fonts/zh.css`, `fonts/ja.css` and `fonts/ko.css`, by locale. */
+const CJK_FAMILIES = { zh: SCRIPT_FONTS.han, ja: SCRIPT_FONTS.kana, ko: SCRIPT_FONTS.hangul };
+const cjkFamilies: string[] = Object.values(CJK_FAMILIES);
+const quoted = (families: readonly string[]) => families.map((family) => `"${family}"`).join(', ');
+
+/** The npm font packages name a variable family `<family> Variable`, so both names are listed. */
+const withPackageName = (family: string) => [family, `${family} Variable`];
+
+const noto = quoted(universalFamilies.filter((family) => !cjkFamilies.includes(family)));
+const cjk = quoted(cjkFamilies.flatMap(withPackageName));
 /** Appended to every lane so no supported language can fall through to tofu. */
-const universalScriptFallback = universalFamilies.map((family) => `"${family}"`).join(', ');
+const universalScriptFallback = `${noto}, ${cjk}`;
 
 const systemSans = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-const sansFallback = `Inter, ${universalScriptFallback}, ${systemSans}`;
-const serifFallback = `Georgia, "Times New Roman", ${universalScriptFallback}, serif`;
-const monoFallback = `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, ${universalScriptFallback}`;
+// `<family> Fallback` is a device font sized like the family (fonts.css), shown while it loads.
+const sansFallback = `Inter, "Inter Fallback", ${universalScriptFallback}, ${systemSans}`;
+const serifFallback = `"Source Serif 4", "Source Serif 4 Fallback", ${universalScriptFallback}, Georgia, "Times New Roman", serif`;
+// `monospace` precedes the Noto families: code keeps its columns until the font has loaded.
+const monoFallback = `"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, ${universalScriptFallback}`;
+
+/** What follows a leading family, by the kind of face. */
+export type GdsFontStackKind = 'sans' | 'serif' | 'mono';
+const FALLBACKS: Record<GdsFontStackKind, string> = { sans: sansFallback, serif: serifFallback, mono: monoFallback };
+
+/**
+ * A stack for CSS: the Chinese, Japanese and Korean families come from `--gds-font-family-cjk`.
+ * `styles.css` puts the family of the page language first there, because the three languages draw
+ * the same characters differently.
+ */
+export function toGdsCssFontStack(stack: string): string {
+  return stack.includes('--gds-font-family-cjk') ? stack : stack.replace(cjk, `var(--gds-font-family-cjk, ${cjk})`);
+}
+
+/** The value of `--gds-font-family-cjk` with the family of `locale` first. */
+export function getGdsCjkFontFamilies(locale: keyof typeof CJK_FAMILIES): string {
+  const first = CJK_FAMILIES[locale];
+  return quoted([first, ...cjkFamilies.filter((family) => family !== first)].flatMap(withPackageName));
+}
+
+const GENERIC_FAMILY = /^(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[a-z-]+|math|emoji|fangsong|-apple-system)$/i;
+const CSS_WIDE_KEYWORD = /^(?:inherit|initial|unset|revert|revert-layer)$/i;
+
+/** The families of a `font-family` value; a comma inside quotes or parentheses does not separate. */
+function splitFontStack(stack: string): string[] {
+  return (stack.match(/(?:"[^"]*"|'[^']*'|\((?:[^()]|\([^()]*\))*\)|[^,"'()])+/g) ?? []).map((part) => part.trim()).filter(Boolean);
+}
+
+/** A plain family name with the other names its files can have: the npm package's, or the sized stand-in. */
+function nameFamily(entry: string): string {
+  if (/[(]/.test(entry) || GENERIC_FAMILY.test(entry)) return entry;
+  const family = entry.replace(/^(["'])(.*)\1$/, '$2');
+  const name = /^[A-Za-z][\w-]*$/.test(family) ? family : `"${family}"`;
+  if (family === 'JetBrains Mono' || / (?:Variable|Fallback)$/.test(family)) return name;
+  return `${name}, "${family} ${sizedFamilies.has(family) ? 'Fallback' : 'Variable'}"`;
+}
+
+/**
+ * The font stack for a family by name: the family leads, then the GDS fallback, which covers every
+ * supported language. Any Google font works. A family GDS does not bundle needs its files in the
+ * app: install `@fontsource-variable/<family>` (or `@fontsource/<family>`) and import it once, or
+ * use `next/font`, which also serves the files from the app.
+ *
+ * `font` is one family (`'Lora'`), a list, or `var(--font-brand)`. A generic keyword after the first
+ * family is dropped, since the fallback ends in one. A stack that already holds the GDS fallback, a
+ * `--gds-font-family-*` variable and a CSS-wide keyword come back unchanged.
+ */
+export function createGdsFontStack(font: string, kind: GdsFontStackKind = 'sans'): string {
+  const value = font.trim();
+  if (value === '') throw new Error('createGdsFontStack: the font family is empty.');
+  if (/^var\(\s*--gds-font-family-/.test(value) || value.includes(noto) || CSS_WIDE_KEYWORD.test(value)) return toGdsCssFontStack(value);
+  const [first, ...rest] = splitFontStack(value);
+  const lead = nameFamily(first);
+  const others = rest.filter((entry) => !GENERIC_FAMILY.test(entry));
+  if (others.length === 0 && FALLBACKS[kind].startsWith(`${lead}, `)) return toGdsCssFontStack(FALLBACKS[kind]);
+  return toGdsCssFontStack([lead, ...others, FALLBACKS[kind]].join(', '));
+}
+
+/** The families a theme sets itself, as the `--gds-font-family-*` variables that text outside Mantine reads. */
+export function getThemeFontCssVariables(theme: Pick<MantineThemeOverride, 'fontFamily' | 'fontFamilyMonospace' | 'headings'>): Record<string, string> {
+  return Object.fromEntries([
+    ['--gds-font-family-body', theme.fontFamily],
+    ['--gds-font-family-display', theme.headings?.fontFamily],
+    ['--gds-font-family-mono', theme.fontFamilyMonospace],
+  ].filter((entry): entry is [string, string] => Boolean(entry[1]) && !/^var\(\s*--gds-font-family-/.test(entry[1]!)));
+}
 
 // Every lane covers every locale, so both sets resolve to the full catalog. Kept as named
 // bindings so the lane table reads by intent; derived rather than written so they cannot
@@ -102,7 +188,7 @@ const monoFallback = `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, mon
 const broadLatinLocales = getGdsLocaleIds();
 const broadUiLocales = getGdsLocaleIds();
 
-/** The Noto families every lane depends on, requested alongside the lane's own face. */
+/** The Noto families of the deprecated `cssImportUrl`. */
 const universalFamilyParams = universalFamilies
   .map((family) => `family=${family.replace(/ /g, '+')}:wght@400;500;600;700`)
   .join('&');
@@ -115,40 +201,42 @@ function lane(input: Omit<GdsFontLane, 'fontDisplay' | 'loadStrategy' | 'mono'> 
   return {
     mono: monoFallback,
     fontDisplay: 'swap',
-    loadStrategy: input.source === 'system' ? 'system-stack' : 'non-blocking-stylesheet',
+    loadStrategy: input.source === 'system' ? 'system-stack' : 'self-hosted',
     ...input,
   };
 }
 
+const notoStack = `${universalScriptFallback.replace('"Noto Sans",', '"Noto Sans", "Noto Sans Fallback",')}, ${systemSans}`;
+
 const lanes: readonly GdsFontLane[] = [
-  lane({ id: 'inter', label: 'Inter', body: `Inter, ${sansFallback}`, heading: `Inter, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Inter') }),
-  lane({ id: 'manrope', label: 'Manrope', body: `Manrope, ${sansFallback}`, heading: `Manrope, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Manrope') }),
-  lane({ id: 'space-grotesk', label: 'Space Grotesk', body: `"Space Grotesk", ${sansFallback}`, heading: `"Space Grotesk", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Space+Grotesk') }),
-  lane({ id: 'plus-jakarta', label: 'Plus Jakarta Sans', body: `"Plus Jakarta Sans", ${sansFallback}`, heading: `"Plus Jakarta Sans", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Plus+Jakarta+Sans') }),
-  lane({ id: 'nunito', label: 'Nunito', body: `Nunito, ${sansFallback}`, heading: `Nunito, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Nunito') }),
-  lane({ id: 'work-sans', label: 'Work Sans', body: `"Work Sans", ${sansFallback}`, heading: `"Work Sans", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Work+Sans') }),
-  lane({ id: 'barlow', label: 'Barlow', body: `Barlow, ${sansFallback}`, heading: `Barlow, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Barlow') }),
-  lane({ id: 'dm-sans', label: 'DM Sans', body: `"DM Sans", ${sansFallback}`, heading: `"DM Sans", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('DM+Sans') }),
-  lane({ id: 'partner-discovery', label: 'Partner Discovery', body: `Inter, ${sansFallback}`, heading: `Jost, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap' }),
-  lane({ id: 'instrument-serif', label: 'Instrument Serif', body: sansFallback, heading: `"Instrument Serif", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Instrument+Serif') }),
-  lane({ id: 'source-serif', label: 'Source Serif', body: `"Source Serif 4", ${serifFallback}`, heading: `"Source Serif 4", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Source+Serif+4') }),
+  lane({ id: 'inter', label: 'Inter', body: sansFallback, heading: sansFallback, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Inter') }),
+  lane({ id: 'manrope', label: 'Manrope', body: `Manrope, "Manrope Fallback", ${sansFallback}`, heading: `Manrope, "Manrope Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Manrope') }),
+  lane({ id: 'space-grotesk', label: 'Space Grotesk', body: `"Space Grotesk", "Space Grotesk Fallback", ${sansFallback}`, heading: `"Space Grotesk", "Space Grotesk Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Space+Grotesk') }),
+  lane({ id: 'plus-jakarta', label: 'Plus Jakarta Sans', body: `"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", ${sansFallback}`, heading: `"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Plus+Jakarta+Sans') }),
+  lane({ id: 'nunito', label: 'Nunito', body: `Nunito, "Nunito Fallback", ${sansFallback}`, heading: `Nunito, "Nunito Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Nunito') }),
+  lane({ id: 'work-sans', label: 'Work Sans', body: `"Work Sans", "Work Sans Fallback", ${sansFallback}`, heading: `"Work Sans", "Work Sans Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Work+Sans') }),
+  lane({ id: 'barlow', label: 'Barlow', body: `Barlow, "Barlow Fallback", ${sansFallback}`, heading: `Barlow, "Barlow Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Barlow') }),
+  lane({ id: 'dm-sans', label: 'DM Sans', body: `"DM Sans", "DM Sans Fallback", ${sansFallback}`, heading: `"DM Sans", "DM Sans Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('DM+Sans') }),
+  lane({ id: 'partner-discovery', label: 'Partner Discovery', body: sansFallback, heading: `Jost, "Jost Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap' }),
+  lane({ id: 'instrument-serif', label: 'Instrument Serif', body: sansFallback, heading: `"Instrument Serif", "Instrument Serif Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Instrument+Serif') }),
+  lane({ id: 'source-serif', label: 'Source Serif', body: serifFallback, heading: serifFallback, fallbackStack: serifFallback, localeCoverage: broadUiLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Source+Serif+4') }),
   // Harbor v2 re-base: display Playfair Display, body Inter.
-  lane({ id: 'playfair-display', label: 'Playfair Display', body: sansFallback, heading: `"Playfair Display", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Playfair+Display') }),
+  lane({ id: 'playfair-display', label: 'Playfair Display', body: sansFallback, heading: `"Playfair Display", "Playfair Display Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Playfair+Display') }),
   // Linen v3 display face. DM Serif Display ships only a regular weight (roman + italic) —
   // no bold/medium/semibold axis — so it cannot use googleFontUrl()'s wght@400;500;600;700;800
   // request (an unsupported axis silently degrades to regular in every weight). The literal URL
   // below requests the family's actual ital axis instead, still appending universalFamilyParams
   // so every supported locale's fallback face loads alongside it.
-  lane({ id: 'dm-serif-display', label: 'DM Serif Display', body: sansFallback, heading: `"DM Serif Display", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&${universalFamilyParams}&display=swap` }),
-  lane({ id: 'archivo', label: 'Archivo', body: `Archivo, ${sansFallback}`, heading: `Archivo, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Archivo') }),
-  lane({ id: 'jetbrains-mono', label: 'JetBrains Mono', body: `"JetBrains Mono", ${monoFallback}`, heading: `"JetBrains Mono", ${monoFallback}`, mono: `"JetBrains Mono", ${monoFallback}`, fallbackStack: monoFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('JetBrains+Mono') }),
-  lane({ id: 'cinzel', label: 'Cinzel', body: sansFallback, heading: `Cinzel, ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Cinzel') }),
+  lane({ id: 'dm-serif-display', label: 'DM Serif Display', body: sansFallback, heading: `"DM Serif Display", "DM Serif Display Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&${universalFamilyParams}&display=swap` }),
+  lane({ id: 'archivo', label: 'Archivo', body: `Archivo, "Archivo Fallback", ${sansFallback}`, heading: `Archivo, "Archivo Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Archivo') }),
+  lane({ id: 'jetbrains-mono', label: 'JetBrains Mono', body: monoFallback, heading: monoFallback, mono: monoFallback, fallbackStack: monoFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('JetBrains+Mono') }),
+  lane({ id: 'cinzel', label: 'Cinzel', body: sansFallback, heading: `Cinzel, "Cinzel Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Cinzel') }),
   // Oswald stops at weight 700.
-  lane({ id: 'oswald', label: 'Oswald', body: sansFallback, heading: `Oswald, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&${universalFamilyParams}&display=swap` }),
-  lane({ id: 'syne', label: 'Syne', body: sansFallback, heading: `Syne, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Syne') }),
-  lane({ id: 'jost', label: 'Jost', body: sansFallback, heading: `Jost, ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Jost') }),
+  lane({ id: 'oswald', label: 'Oswald', body: sansFallback, heading: `Oswald, "Oswald Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&${universalFamilyParams}&display=swap` }),
+  lane({ id: 'syne', label: 'Syne', body: sansFallback, heading: `Syne, "Syne Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Syne') }),
+  lane({ id: 'jost', label: 'Jost', body: sansFallback, heading: `Jost, "Jost Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Jost') }),
   // Patrick Hand ships one weight, 400.
-  lane({ id: 'patrick-hand', label: 'Patrick Hand', body: `"Patrick Hand", ${sansFallback}`, heading: `"Patrick Hand", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Patrick+Hand&${universalFamilyParams}&display=swap` }),
+  lane({ id: 'patrick-hand', label: 'Patrick Hand', body: `"Patrick Hand", "Patrick Hand Fallback", ${sansFallback}`, heading: `"Patrick Hand", "Patrick Hand Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Patrick+Hand&${universalFamilyParams}&display=swap` }),
   // A lane that leads with the universal families themselves, for products whose primary
   // audience reads a non-Latin script and want that face to set the tone rather than sit in
   // the fallback position. Every other lane also covers these languages; this one puts them
@@ -156,14 +244,18 @@ const lanes: readonly GdsFontLane[] = [
   lane({
     id: 'noto-sans-universal',
     label: 'Noto Sans Universal',
-    body: `${universalScriptFallback}, ${systemSans}`,
-    heading: `${universalScriptFallback}, ${systemSans}`,
+    body: notoStack,
+    heading: notoStack,
     fallbackStack: systemSans,
     localeCoverage: getGdsLocaleIds(),
     source: 'google-fonts-compatible',
     cssImportUrl: `https://fonts.googleapis.com/css2?${universalFamilyParams}&display=swap`,
   }),
 ] as const;
+
+/** The bundled families that have a sized stand-in in `fonts.css`. */
+const sizedFamilies = new Set([...lanes.flatMap(({ body, heading }) => [body, heading])]
+  .flatMap((stack) => [...stack.matchAll(/"([^"]+) Fallback"/g)].map((match) => match[1])));
 
 /** Returns a copy of all built-in font lanes. */
 export function getGdsFontLanes() {
@@ -175,7 +267,7 @@ export function isGdsFontLaneId(id: unknown): id is GdsFontLaneId {
   return typeof id === 'string' && lanes.some((lane) => lane.id === id);
 }
 
-/** The one lane whose font `styles.css` also loads, through an `@import`; every other lane needs its own stylesheet link. */
+/** The default lane: a product that sets no font uses it. `styles.css` serves the fonts of every lane. */
 export const GDS_STATIC_FONT_LANE: GdsFontLaneId = 'inter';
 
 /** Resolves a lane by id, falling back to the first lane (`inter`) for unknown/nullish ids. */
@@ -183,7 +275,12 @@ export function resolveGdsFontLane(id: GdsFontLaneId | string | null | undefined
   return lanes.find((lane) => lane.id === id) ?? lanes[0];
 }
 
-/** Returns the de-duplicated set of web-font stylesheet URLs across all lanes. */
+/**
+ * The Google Fonts stylesheet URLs of all lanes.
+ *
+ * @deprecated See `GdsFontLane.cssImportUrl`: `styles.css` serves these fonts from the app.
+ * Deprecated in 7.19.0. Removed in 9.0.0.
+ */
 export function getGdsFontLaneStylesheetUrls() {
   return [...new Set(lanes.flatMap((lane) => lane.cssImportUrl ? [lane.cssImportUrl] : []))];
 }
@@ -192,10 +289,10 @@ export function getGdsFontLaneStylesheetUrls() {
 export function applyGdsFontLane(theme: MantineThemeOverride, laneId: GdsFontLaneId | string | null | undefined): MantineThemeOverride {
   const lane = resolveGdsFontLane(laneId);
   return mergeGdsThemeOverrides(theme, {
-    fontFamily: lane.body,
-    fontFamilyMonospace: lane.mono,
+    fontFamily: toGdsCssFontStack(lane.body),
+    fontFamilyMonospace: toGdsCssFontStack(lane.mono),
     headings: {
-      fontFamily: lane.heading,
+      fontFamily: toGdsCssFontStack(lane.heading),
     },
     other: {
       ...theme.other,

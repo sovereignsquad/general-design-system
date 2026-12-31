@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { GDS_MIN_TARGET_PX, resolveGdsAxisTokens } from './axes';
 import { createBrandTheme, deriveBrandSemanticTokens } from './brand-tokens';
 import { createPublicBrandTheme, gdsDarkPublicTheme, gdsTheme } from './theme';
+import { createGdsFontStack } from './font-lanes';
 import { contrastRatio } from './color-math';
 import { GDS_GREY_WHEN_TEXT_ROLES } from './semantic-token-source';
 import { getGdsDefaultLaneCssVariables, getGdsVibeThemeCssVariables } from './vibe-themes';
@@ -39,7 +40,7 @@ const axisDefaultsDark = resolveGdsAxisTokens(undefined, 'theme', 'dark');
 
 const brandOptions = {
   brandColors: { navy: '#0b223e', terracotta: '#ca8570', sage: '#90a287', cream: '#faf7f1', slate: '#434c59' },
-  fonts: { display: 'Bogart', body: 'Garet' },
+  fonts: { display: 'Fraunces', body: 'Lora' },
 };
 
 describe('default axis tokens in styles.css (#765)', () => {
@@ -146,7 +147,8 @@ describe('lanes without the preset runtime (#765)', () => {
   it('generic createBrandTheme carries every axis key and leaves its semantic roles as they were', () => {
     const { cssVariables } = createBrandTheme(brandOptions);
     for (const [name, value] of Object.entries(axisDefaults)) {
-      expect(cssVariables[name], name).toBe(value);
+      const brandFont = { '--gds-font-family-body': 'Lora', '--gds-font-family-display': 'Fraunces' }[name];
+      expect(cssVariables[name], name).toBe(brandFont ? createGdsFontStack(brandFont) : value);
     }
     const semanticKeys = Object.keys(cssVariables).filter((name) => !(name in axisDefaults));
     expect(semanticKeys.length).toBeGreaterThanOrEqual(Object.keys(deriveBrandSemanticTokens(brandOptions.brandColors)).length);

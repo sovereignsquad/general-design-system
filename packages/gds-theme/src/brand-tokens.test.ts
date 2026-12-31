@@ -18,7 +18,7 @@ const classScoutColors: BrandColorRamps = {
   slate: '#434c59',
 };
 
-const fonts: BrandFonts = { display: 'Bogart', body: 'Garet' };
+const fonts: BrandFonts = { display: 'Fraunces', body: 'Lora' };
 
 describe('createBrandTheme', () => {
   it('returns a mantine theme, css variables, and a validated token graph', () => {
@@ -119,8 +119,8 @@ describe('createBrandTheme', () => {
 
   it('applies the display font to headings and the body font to body', () => {
     const { mantineTheme } = createBrandTheme({ brandColors: classScoutColors, fonts });
-    expect(mantineTheme.headings.fontFamily).toContain('Bogart');
-    expect(mantineTheme.fontFamily).toContain('Garet');
+    expect(mantineTheme.headings.fontFamily).toContain('Fraunces');
+    expect(mantineTheme.fontFamily).toContain('Lora');
   });
 
   it('is deterministic for identical input', () => {
@@ -138,7 +138,7 @@ describe('createBrandTheme', () => {
 
   it('throws GdsBrandThemeError on a missing font slot', () => {
     expect(() =>
-      createBrandTheme({ brandColors: classScoutColors, fonts: { display: 'Bogart', body: '' } }),
+      createBrandTheme({ brandColors: classScoutColors, fonts: { display: 'Fraunces', body: '' } }),
     ).toThrow(GdsBrandThemeError);
   });
 
@@ -238,7 +238,7 @@ describe('brandContrastRatio', () => {
 });
 
 describe('createBrandTheme geometry (#1076)', () => {
-  const brandFonts = { display: 'Bogart', body: 'Inter' };
+  const brandFonts = { display: 'Fraunces', body: 'Inter' };
 
   it('emits an archetype with deviations as the brand axis tokens and carries its structure', () => {
     const { cssVariables, mantineTheme } = createBrandTheme({

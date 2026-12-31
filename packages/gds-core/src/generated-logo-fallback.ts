@@ -34,7 +34,8 @@ export interface GdsLogoFallbackSvgOptions {
 }
 
 const DEFAULT_SIZE = 48;
-const FONT_FAMILY = 'Arial, Helvetica, sans-serif';
+// An SVG shown as an image cannot load the page's fonts: Inter shows only where the device has it.
+const FONT_FAMILY = 'Inter, Arial, Helvetica, sans-serif';
 
 function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
