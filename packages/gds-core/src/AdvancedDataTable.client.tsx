@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Checkbox, Group, ScrollArea, SegmentedControl, Stack, Table, Text } from '@mantine/core';
 import { StateBlock } from './StateBlock';
+import { tableCellContent, tableCellText } from './table-cell';
 
 /** Row spacing density for the advanced data table. */
 export type AdvancedTableDensity = 'compact' | 'comfortable';
@@ -18,7 +19,7 @@ export interface AdvancedTableColumn<T extends Record<string, unknown>> {
   /** Enables the sortable header button for this column. */
   sortable?: boolean;
   width?: number | string;
-  /** Custom cell renderer; defaults to the stringified row value. */
+  /** Custom cell renderer; defaults to the row value: a React element as it is, anything else as text. */
   render?: (row: T) => ReactNode;
   /** Extracts the value used for sorting; defaults to the stringified row value. */
   sortAccessor?: (row: T) => string | number;
@@ -97,8 +98,8 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
       return rows;
     }
     const next = [...rows].sort((left, right) => {
-      const leftValue = column.sortAccessor ? column.sortAccessor(left) : String(left[column.key] ?? '');
-      const rightValue = column.sortAccessor ? column.sortAccessor(right) : String(right[column.key] ?? '');
+      const leftValue = column.sortAccessor ? column.sortAccessor(left) : tableCellText(left[column.key]);
+      const rightValue = column.sortAccessor ? column.sortAccessor(right) : tableCellText(right[column.key]);
       const result = compareValues(leftValue, rightValue);
       return sortDirection === 'asc' ? result : -result;
     });
@@ -223,7 +224,7 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
                   </Table.Td>
                   {columns.map((column) => (
                     <Table.Td key={column.key}>
-                      {column.render ? column.render(row) : String(row[column.key] ?? '')}
+                      {column.render ? column.render(row) : tableCellContent(row[column.key])}
                     </Table.Td>
                   ))}
                 </Table.Tr>
@@ -242,8 +243,8 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
                 key={`card-${id}`}
                 variant="info"
                 compact
-                title={String(row[columns[0]?.key] ?? id)}
-                description={columns.slice(1, 3).map((column) => `${column.label}: ${String(row[column.key] ?? '')}`).join(' | ')}
+                title={tableCellText(row[columns[0]?.key]) || id}
+                description={columns.slice(1, 3).map((column) => `${column.label}: ${tableCellText(row[column.key])}`).join(' | ')}
               />
             );
           })}
