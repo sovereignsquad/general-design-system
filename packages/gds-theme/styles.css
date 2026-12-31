@@ -642,13 +642,13 @@ html[data-mantine-color-scheme='dark'] {
 }
 
 /* Input fill from the `--gds-neutral-field` theme token; preset rules take precedence. */
-[data-mantine-color-scheme] .mantine-Input-wrapper[data-variant='default'] {
+[data-mantine-color-scheme] .mantine-Input-input[data-variant='default'] {
   --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-white), var(--mantine-color-dark-6)));
 }
-[data-mantine-color-scheme] .mantine-Input-wrapper[data-variant='filled'] {
+[data-mantine-color-scheme] .mantine-Input-input[data-variant='filled'] {
   --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5)));
 }
-.mantine-Notification-closeButton:hover {
+.gds-notification-close:hover {
   background-color: color-mix(in srgb, var(--gds-text-secondary) 12%, transparent);
 }
 
@@ -3391,7 +3391,7 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 
 /* Below the `sm` breakpoint an AdminDataTable shows cards, which have a frame of their own. */
 @media (max-width: 47.99em) {
-  html:root:root [data-gds-admin-table-cards].mantine-Paper-root {
+  html:root:root [data-gds-admin-table-cards].gds-paper {
     border: 0;
     background: none !important;
     box-shadow: none !important;

@@ -19,6 +19,7 @@ The published stylesheet then keys on the GDS class.
 | `.gds-card` | `Card` root | `theme.components.Card.classNames.root` |
 | `.gds-alert` | `Alert` root | `theme.components.Alert.classNames.root` |
 | `.gds-code` | `Code` root | `theme.components.Code.classNames.root` |
+| `.gds-notification-close` | `Notification` close button | `theme.components.Notification.classNames.closeButton` |
 | `[data-gds-overlay-surface]` | overlay/dropdown surface | overlay rule (#342) |
 | `[data-gds-button-wrap]` | `Button` root | set by the consumer, or by `wrap` on `SemanticButton`; the label wraps in a table too, and the button is at least the medium control step (#864) |
 | `[data-gds-fixed-tone]` | any element a preset rule repaints | set by the consumer; every preset-gated rule excludes it via `:where(:not(…))` (#724) |

@@ -22,7 +22,8 @@
       "files": [
         "packages/gds-core/src/EditorialCard.tsx",
         "packages/gds-theme/src/presets/vibrant.ts",
-        "packages/gds-theme/src/theme.ts"
+        "packages/gds-theme/src/theme.ts",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -120,7 +121,8 @@
       "why": "GDS does not change gdsTheme.colors.dark.5 from Mantine's default",
       "files": [
         "packages/gds-core/src/PartnerDiscovery.tsx",
-        "packages/gds-theme/src/presets/vibrant.ts"
+        "packages/gds-theme/src/presets/vibrant.ts",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -249,7 +251,8 @@
         "packages/gds-core/src/MeaningBadge.tsx",
         "packages/gds-core/src/MediaWithFallback.tsx",
         "packages/gds-core/src/ProviderCTA.tsx",
-        "packages/gds-core/src/chart-primitives.tsx"
+        "packages/gds-core/src/chart-primitives.tsx",
+        "packages/gds-theme/styles.css"
       ]
     },
     {
@@ -661,6 +664,7 @@
         "packages/gds-core/src/PublicShell.tsx",
         "packages/gds-core/src/SemanticButton.tsx",
         "packages/gds-core/src/chart-primitives.tsx",
+        "packages/gds-theme/src/filled-hover.ts",
         "packages/gds-theme/src/presets/vibrant.ts",
         "packages/gds-theme/src/theme.ts",
         "packages/gds-theme/styles.css"
@@ -803,6 +807,7 @@
         "packages/gds-core/src/icons.ts",
         "packages/gds-core/src/pictograms.tsx",
         "packages/gds-theme/src/axes.ts",
+        "packages/gds-theme/src/theme.ts",
         "packages/gds-theme/styles.css"
       ]
     },
@@ -922,8 +927,7 @@
       "reason": "GDS publishes stacking tiers by name (`gdsZIndexToken`) that resolve to Mantine's own z-index scale, deliberately, so there is one stacking authority rather than two. A GDS scale would have to be kept numerically consistent with Mantine's portals, and any drift renders a GDS overlay behind a Mantine modal. Documented at packages/gds-theme/src/z-index.ts.",
       "reviewBy": "2027-08-01",
       "files": [
-        "packages/gds-theme/src/z-index.ts",
-        "packages/gds-theme/styles.css"
+        "packages/gds-theme/src/z-index.ts"
       ]
     },
     {

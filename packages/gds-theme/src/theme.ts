@@ -239,6 +239,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     },
     // The close control is a tap target: the md control height (44px).
     Notification: {
+      classNames: { closeButton: 'gds-notification-close' },
       styles: {
         root: { backgroundColor: 'var(--gds-bg-surface)' },
         title: { color: 'var(--gds-text-body)' },
