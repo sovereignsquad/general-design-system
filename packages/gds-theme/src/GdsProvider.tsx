@@ -11,7 +11,7 @@ import { useGdsCameraSideInset, type GdsSafeAreaSides } from './safe-area-sides.
 import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
-import { GdsI18nContext } from './i18n';
+import { GdsI18nContext, useGdsProviderMessages } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
 import { resolvePrimaryHoverVariables } from './filled-hover';
 import { GDS_NEUTRAL_TOKENS, resolveGdsNeutralVariables } from './neutral-tokens';
@@ -36,9 +36,13 @@ export interface GdsProviderProps {
    * the app runs, and only by a provider with `applyDocumentColorScheme`. Defaults to `both`.
    */
   safeAreaSides?: GdsSafeAreaSides;
-  /** Active locale id; drives translations and text direction. Defaults to `'en'`. */
+  /**
+   * Active locale id; drives translations and text direction. Defaults to `'en'`. Component texts
+   * follow it once the locale's `@sovereignsquad/gds-core/locales/lazy/<locale>` entry is imported
+   * in the module that renders the provider, or `messages` holds them.
+   */
   locale?: string;
-  /** Translation dictionary keyed by message id. */
+  /** Translation dictionary keyed by message id. Wins over the imported locale entry, key by key. */
   messages?: Record<string, string>;
   /**
    * Mantine theme for the subtree. Defaults to `gdsTheme`.
@@ -284,7 +288,7 @@ export function GdsProvider({
   accessibilityMode,
   safeAreaSides = 'both',
   locale = 'en',
-  messages = {},
+  messages,
   theme = gdsTheme,
   defaultColorScheme = 'light',
   forceColorScheme,
@@ -329,6 +333,7 @@ export function GdsProvider({
     onAfterThemeApply?.(themeIdentity);
   }, [themeIdentity, mode, onBeforeThemeApply, onAfterThemeApply]);
   useGdsCameraSideInset(safeAreaSides === 'camera' && applyDocumentColorScheme);
+  const providerMessages = useGdsProviderMessages(locale, messages);
   const isRtl = isGdsRtlLocale(locale);
   const dir = isRtl ? 'rtl' : 'ltr';
   const appliesLanguage = applyDocumentLanguage ?? applyDocumentColorScheme;
@@ -390,7 +395,7 @@ export function GdsProvider({
 
   return (
     <DirectionProvider initialDirection={dir}>
-      <GdsI18nContext.Provider value={{ locale, messages }}>
+      <GdsI18nContext.Provider value={{ locale, messages: providerMessages }}>
         <GdsAccessibilityModeProvider settings={accessibilityMode} applyDocument={applyDocumentColorScheme}>
         {/*
           The remount does not wrap the whole provider subtree — keying everything under

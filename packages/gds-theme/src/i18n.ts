@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import { gdsDevWarnOnce } from './dev-warnings';
 
 /** Value carried by `GdsI18nContext`: the active locale and its message dictionary. */
@@ -47,4 +47,31 @@ export function useGdsTranslation() {
     t: (id: string, defaultMessage: string) => messages[id] || defaultMessage,
     locale,
   };
+}
+
+// Filled by gds-core's `locales/lazy/*` entries. gds-core depends on this package, so the two meet
+// on the global symbol rather than through an import.
+const LOCALE_REGISTRY = Symbol.for('@sovereignsquad/gds-core/locale-registry');
+
+function registeredMessages(locale: string): Record<string, string> | undefined {
+  const registry = (globalThis as { [LOCALE_REGISTRY]?: Map<string, Record<string, string>> })[LOCALE_REGISTRY];
+  return registry?.get(locale) ?? registry?.get(locale.split('-')[0]);
+}
+
+/**
+ * The dictionary a provider hands down: the messages registered for `locale` by a
+ * `gds-core/locales/lazy/*` import, under the app's own `messages`. English needs neither, because
+ * every component carries its English text.
+ */
+export function useGdsProviderMessages(locale: string, messages?: Record<string, string>): Record<string, string> {
+  const isEnglish = locale.split('-')[0] === 'en';
+  const registered = isEnglish ? undefined : registeredMessages(locale);
+  if (!isEnglish && !registered && !messages) {
+    gdsDevWarnOnce(
+      `i18n:no-messages:${locale}`,
+      `<GdsProvider locale="${locale}"> has no messages for '${locale}', so component texts stay in English. Import `
+        + `'@sovereignsquad/gds-core/locales/lazy/${locale.split('-')[0]}' in the module that renders the provider, or pass \`messages\`.`,
+    );
+  }
+  return useMemo(() => ({ ...registered, ...messages }), [registered, messages]);
 }

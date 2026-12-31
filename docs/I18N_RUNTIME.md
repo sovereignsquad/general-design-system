@@ -112,6 +112,22 @@ import '@sovereignsquad/gds-core/locales/lazy/fr';
 const messages = getGdsMessagesLazy('de');
 ```
 
+`GdsProvider` reads the same registry, so an imported locale needs no `messages`:
+
+```tsx
+'use client';
+
+import { GdsProvider } from '@sovereignsquad/gds/client';
+import '@sovereignsquad/gds-core/locales/lazy/de';
+
+<GdsProvider locale="de">{children}</GdsProvider>;
+```
+
+Import the entry in the client module that renders the provider: a registration made only in a Server
+Component does not reach the browser. A regional id such as `de-AT` uses the `de` entry. An app's own
+`messages` win key by key. A `locale` with neither an imported entry nor `messages` leaves component
+texts in English and says so once in the development console.
+
 `getGdsMessagesLazy` is synchronous with the same fallback-to-English behavior as
 `getGdsMessages` — no async, no Suspense boundary, drop-in anywhere `getGdsMessages` is called.
 The difference is *what* triggers the fallback: importing a locale's subpath is what makes it
