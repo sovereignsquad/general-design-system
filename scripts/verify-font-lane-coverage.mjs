@@ -1,79 +1,72 @@
-// Policy: every font lane must render every language GDS supports.
+// Policy: every font lane renders every language GDS supports, in fonts the app serves.
 //
-// Locales come from `gdsLocaleMetadata` and coverage from the built lane table — both derived,
-// not hand-written lists.
+// Locales, scripts and lanes come from the built package. Fails when:
+// - a lane leaves out a supported language, or its stacks name no font of a script;
+// - the leading family of a stack has no `@font-face` in fonts.css, or a face lacks
+//   `font-display: swap` or a file in the package;
+// - the font of a script has no face for a sample of that script's characters;
+// - a stylesheet of a package asks another host for anything.
 //
-// This verifies structure only: that every script has a declared family, every lane's stack
-// names that family, declared coverage is the whole catalog, and fonts load from the approved
-// host with `swap`. It does not verify the named font file actually contains the script's
-// glyphs — that would require reading each family's `unicode-range` from the font service.
+// `scripts/verify-self-hosted-fonts-runtime.mjs` checks in a browser that the files hold the glyphs.
 
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+
+import { LANGUAGE_FONTS, SCRIPT_SAMPLES, coversText, readFontFaces } from './lib/font-families.mjs';
 
 const root = process.cwd();
-
-const distPath = resolve(root, 'packages/gds-theme/dist/index.js');
-const { getGdsFontLanes, getGdsLocaleIds, getGdsLocaleScripts } = await import(distPath);
+const themeDir = resolve(root, 'packages/gds-theme');
+const { getGdsFontLanes, getGdsLocaleIds, getGdsLocaleScripts } = await import(join(themeDir, 'dist/index.js'));
 
 const failures = [];
-
 const localeIds = getGdsLocaleIds();
 const scripts = getGdsLocaleScripts();
 const lanes = getGdsFontLanes();
+if (localeIds.length === 0) failures.push('The locale catalog is empty.');
+if (scripts.length === 0) failures.push('The script catalog is empty.');
+if (lanes.length === 0) failures.push('The font lane table is empty.');
 
-// Refuse to pass vacuously — an empty catalog or lane table would clear every assertion below.
-if (localeIds.length === 0) failures.push('Locale catalog is empty — refusing to pass vacuously.');
-if (scripts.length === 0) failures.push('Script catalog is empty — refusing to pass vacuously.');
-if (lanes.length === 0) failures.push('Font lane table is empty — refusing to pass vacuously.');
+const themeRequire = createRequire(join(themeDir, 'package.json'));
+const fontsCss = readFileSync(join(themeDir, 'fonts.css'), 'utf8');
+const faces = readFontFaces(fontsCss);
+const familyOf = (face) => face['font-family'].replace(/["']/g, '');
 
-// The catalog is the source both for what must be covered and for what the lanes claim.
-const source = readFileSync(resolve(root, 'packages/gds-theme/src/font-lanes.ts'), 'utf8');
-const declaredScripts = new Set(
-  [...source.matchAll(/^\s{2}(\w+):\s*'([^']+)',?\s*$/gm)]
-    .filter(([, key]) => scripts.includes(key))
-    .map(([, key]) => key),
-);
+for (const face of faces.filter((entry) => entry.src.includes('url('))) {
+  const file = /url\("\.\/(fonts\/files\/[^"]+)"\)/.exec(face.src)?.[1];
+  if (!file || !existsSync(join(themeDir, file))) failures.push(`${familyOf(face)}: the package has no file for ${face.src}. Run npm run build --workspace=@sovereignsquad/gds-theme.`);
+  if (face['font-display'] !== 'swap') failures.push(`${familyOf(face)}: a face has no font-display: swap.`);
+}
+
+const languageFaces = LANGUAGE_FONTS.flatMap(({ language, family, package: name }) => {
+  const sheet = readFileSync(join(themeDir, `fonts/${language}.css`), 'utf8').trim();
+  if (sheet !== `@import '${name}/wght.css';`) failures.push(`fonts/${language}.css is not the import of ${name}.`);
+  return readFontFaces(readFileSync(themeRequire.resolve(`${name}/wght.css`), 'utf8')).map((face) => ({ ...face, 'font-family': family }));
+});
+const facesByFamily = Map.groupBy([...faces, ...languageFaces], familyOf);
+
+const familiesOf = (stack) => stack.split(',').map((entry) => entry.trim().replace(/["']/g, ''));
 
 for (const script of scripts) {
-  if (!declaredScripts.has(script)) {
-    failures.push(`No font family is declared for script "${script}" in SCRIPT_FONTS — a lane cannot cover it.`);
+  if (!SCRIPT_SAMPLES[script]) failures.push(`scripts/lib/font-families.mjs has no sample for the script "${script}".`);
+}
+for (const lane of lanes) {
+  const missing = localeIds.filter((locale) => !lane.localeCoverage.includes(locale));
+  if (missing.length > 0) failures.push(`Font lane "${lane.id}" does not cover ${missing.join(', ')}.`);
+  for (const [name, stack] of [['body', lane.body], ['heading', lane.heading], ['mono', lane.mono]]) {
+    const families = familiesOf(stack);
+    if (!facesByFamily.has(families[0])) failures.push(`Font lane "${lane.id}": fonts.css does not declare "${families[0]}", which leads the ${name} stack.`);
+    for (const script of scripts) {
+      const covered = families.some((family) => coversText(facesByFamily.get(family) ?? [], SCRIPT_SAMPLES[script] ?? ''));
+      if (!covered) failures.push(`Font lane "${lane.id}": no font of the ${name} stack covers ${script}.`);
+    }
   }
 }
 
-for (const lane of lanes) {
-  const missing = localeIds.filter((locale) => !lane.localeCoverage.includes(locale));
-  if (missing.length > 0) {
-    failures.push(
-      `Font lane "${lane.id}" does not cover ${missing.join(', ')}. `
-      + 'Every lane must render every supported language — a partial lane pushes font choice onto consumers.',
-    );
-  }
-
-  // Declared coverage is only a claim; the stack has to actually name a face per script.
-  for (const script of scripts) {
-    const family = /^\s{2}(\w+): '([^']+)'/gm;
-    let match;
-    let expected = null;
-    while ((match = family.exec(source)) !== null) {
-      if (match[1] === script) { expected = match[2]; break; }
-    }
-    if (expected && !lane.body.includes(expected)) {
-      failures.push(`Font lane "${lane.id}" claims to cover ${script} but its body stack never names "${expected}".`);
-    }
-  }
-
-  if (lane.source === 'google-fonts-compatible') {
-    if (!lane.cssImportUrl) {
-      failures.push(`Font lane "${lane.id}" is web-font backed but loads no stylesheet.`);
-      continue;
-    }
-    if (!lane.cssImportUrl.startsWith('https://fonts.googleapis.com/')) {
-      failures.push(`Font lane "${lane.id}" loads fonts from an unapproved host: ${lane.cssImportUrl}`);
-    }
-    if (!lane.cssImportUrl.includes('display=swap')) {
-      failures.push(`Font lane "${lane.id}" does not request font-display: swap.`);
-    }
+for (const [dir, names] of [['gds-theme', ['fonts.css', 'styles.css', 'dates.css', 'fonts/zh.css', 'fonts/ja.css', 'fonts/ko.css']], ['gds', ['styles.css', 'dates.css', 'fonts/zh.css', 'fonts/ja.css', 'fonts/ko.css']]]) {
+  for (const name of names) {
+    const css = readFileSync(resolve(root, 'packages', dir, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/(?:url\(|@import)\s*["']?(?:https?:)?\/\//.test(css)) failures.push(`packages/${dir}/${name} loads a file from another host.`);
   }
 }
 
@@ -82,8 +75,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-
-console.log(
-  `Font lane coverage verification passed (${lanes.length} lanes, each covering all `
-  + `${localeIds.length} locales across ${scripts.length} scripts).`,
-);
+console.log(`Font lane coverage verification passed (${lanes.length} lanes cover ${localeIds.length} locales in ${scripts.length} scripts; ${faces.length} faces in fonts.css, all served from the package).`);

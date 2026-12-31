@@ -1,10 +1,21 @@
 /*
- * fonts.css loads the static font lane. The other lanes load through a `<link>` from
- * `useGdsThemePresetState` or `getGdsThemePresetDocument`.
+ * fonts.css declares the Google fonts of every lane. The files are served with the app, and a
+ * browser downloads only those the page uses.
  */
 @import './fonts.css';
 @import '@mantine/core/styles.css';
 @import '@mantine/notifications/styles.css';
+
+/*
+ * Japanese, Chinese and Korean draw the same characters differently, so the font of the page
+ * language comes first. Without a rule the order is Chinese, Japanese, Korean.
+ */
+:root:lang(ja) {
+  --gds-font-family-cjk: "Noto Sans JP", "Noto Sans JP Variable", "Noto Sans SC", "Noto Sans SC Variable", "Noto Sans KR", "Noto Sans KR Variable";
+}
+:root:lang(ko) {
+  --gds-font-family-cjk: "Noto Sans KR", "Noto Sans KR Variable", "Noto Sans SC", "Noto Sans SC Variable", "Noto Sans JP", "Noto Sans JP Variable";
+}
 
 /*
  * A build that lowers `light-dark()` (Lightning CSS, Vite's default) picks the side where a literal
@@ -389,9 +400,9 @@ html[data-mantine-color-scheme='dark'] {
   --gds-font-lane-display: inter;
   --gds-font-lane-body: inter;
   --gds-font-lane-mono: inter;
-  --gds-font-family-body: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --gds-font-family-display: Inter, Inter, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --gds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR";
+  --gds-font-family-body: Inter, "Inter Fallback", "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", var(--gds-font-family-cjk, "Noto Sans SC", "Noto Sans SC Variable", "Noto Sans JP", "Noto Sans JP Variable", "Noto Sans KR", "Noto Sans KR Variable"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gds-font-family-display: Inter, "Inter Fallback", "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", var(--gds-font-family-cjk, "Noto Sans SC", "Noto Sans SC Variable", "Noto Sans JP", "Noto Sans JP Variable", "Noto Sans KR", "Noto Sans KR Variable"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gds-font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", var(--gds-font-family-cjk, "Noto Sans SC", "Noto Sans SC Variable", "Noto Sans JP", "Noto Sans JP Variable", "Noto Sans KR", "Noto Sans KR Variable");
   --gds-heading-h1-size: calc(2.5rem * var(--mantine-scale));
   --gds-heading-h1-line-height: 1.3;
   --gds-heading-h1-weight: 800;

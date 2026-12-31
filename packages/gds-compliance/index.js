@@ -5,6 +5,7 @@ import { hasBrowserDialog } from './browser-dialogs.js';
 import { hasRawColor } from './color-literals.js';
 import { compareWithBaseline, readCssBaseline, writeCssBaseline } from './css-baseline.js';
 import { findRawCssValues } from './css-values.js';
+import { findFontsInMarkup, findFontsInScript } from './fonts.js';
 import { parseSource, readCode } from './source-tokens.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
@@ -938,6 +939,8 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
   return findings;
 }
 
+/** Stylesheets and pages, which only the font rules read by default. */
+const FONT_MARKUP_FILE = /\.(?:css|scss|less|html?)$/i;
 const isStylesheet = (path) => extname(path).toLowerCase() === '.css';
 
 /** `compliance.rawCssValues` when the rule is switched on, or null. */
@@ -1273,6 +1276,32 @@ function scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }) {
   return findings;
 }
 
+const FONT_FINDINGS = {
+  'other-font': {
+    rule: 'font.not-google',
+    message: (name) => `"${name}" leads a font stack and is not a Google font. Lead with a Google font and keep "${name}" as fallback only, or read var(--gds-font-family-body), -display or -mono. An error from 8.0.0.`,
+  },
+  'google-request': {
+    rule: 'font.google-request',
+    message: (name) => `"${name}" loads fonts from Google's servers. styles.css serves every GDS lane; for another Google font install its @fontsource package or use next/font. An error from 8.0.0.`,
+  },
+};
+
+/** Fonts that are no Google font, or come from Google's servers instead of the app. */
+function scanFonts({ manifestRoot, sourceFiles, markupFiles }) {
+  const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
+  const scan = (path, find) => find(readFileSync(path, 'utf8')).map(({ kind, name, line, column }) => ({
+    rule: FONT_FINDINGS[kind].rule,
+    severity: 'warn',
+    file: `${normalizePath(path).replace(`${normalizedRoot}/`, '')}:${line}:${column}`,
+    message: FONT_FINDINGS[kind].message(name),
+  }));
+  return [
+    ...sourceFiles.flatMap((path) => scan(path, findFontsInScript)),
+    ...markupFiles.flatMap((path) => scan(path, findFontsInMarkup)),
+  ];
+}
+
 function findThemeOwnershipFiles({ manifestRoot, sourceFiles, themeOwnershipPaths = [] }) {
   if (!themeOwnershipPaths.length) {
     return [];
@@ -1447,6 +1476,11 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
   findings.push(...scanThemeGovernance({ manifestRoot, manifest, sourceFiles }));
   findings.push(...scanIdentityProviderBranding({ manifest, manifestRoot, sourceFiles }));
   findings.push(...scanDesignRuleUsage({ manifestRoot, manifest, sourceFiles }));
+  findings.push(...scanFonts({
+    manifestRoot,
+    sourceFiles,
+    markupFiles: repositoryFiles.filter((path) => FONT_MARKUP_FILE.test(path)).map((path) => join(manifestRoot, path)),
+  }));
 
   if (protectedSurfacePaths.length) {
     const normalizedProtectedSurfacePaths = protectedSurfacePaths.map((value) => normalizePath(resolve(manifestRoot, manifestPathForm(value))));

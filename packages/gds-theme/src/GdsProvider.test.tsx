@@ -427,19 +427,13 @@ describe('GdsProvider', () => {
     expect(document.documentElement.style.getPropertyValue('--gds-vibe-accent')).toBe(coralDark['--gds-vibe-accent']);
     expect(window.localStorage.getItem('gds-test-theme-runtime')).toContain('coral');
 
-    // A non-default font lane loads via a non-blocking <link>, not a blocking @import.
-    const fontLink = document.getElementById('gds-font-lane-stylesheet');
-    expect(fontLink).toBeInstanceOf(HTMLLinkElement);
-    expect(fontLink).toHaveAttribute('rel', 'stylesheet');
-    expect(fontLink).toHaveAttribute('href', resolveGdsFontLane('space-grotesk').cssImportUrl);
-    expect(fontLink).toHaveAttribute('data-gds-font-lane', 'space-grotesk');
+    // `styles.css` declares the fonts of every lane, so the switch adds no stylesheet link.
+    expect(document.documentElement.style.getPropertyValue('--gds-font-family-body')).toMatch(/^"Space Grotesk", /);
+    expect(document.querySelector('link[rel="stylesheet"]')).toBeNull();
 
     await user.click(screen.getByRole('button', { name: 'Reset runtime' }));
 
     expect(screen.getByTestId('runtime-key')).toHaveTextContent('default-light-blue-true-false-inter');
-    // 'inter' is already loaded statically by the package stylesheet, so resetting to it
-    // removes the dynamic link rather than adding a redundant second one.
-    expect(document.getElementById('gds-font-lane-stylesheet')).toBeNull();
   });
 });
 

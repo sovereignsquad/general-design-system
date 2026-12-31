@@ -5,7 +5,7 @@
 // default, a validator and an entry in `resolveAxisTokens`.
 
 import type { GdsThemePresetId } from './theme-presets';
-import { getGdsFontLanes, resolveGdsFontLane } from './font-lanes';
+import { getGdsFontLanes, resolveGdsFontLane, toGdsCssFontStack } from './font-lanes';
 import { resolveGdsAccentTokens, type GdsAccentAxis } from './accent-axis';
 import { resolveGdsLengthPx } from './length';
 
@@ -1386,9 +1386,9 @@ export function resolveGdsTypographyTokens(
   tokens['--gds-tracking-code'] = String(merged.codeTracking).trim();
   for (const name of GDS_WEIGHT_NAMES) tokens[`--gds-weight-${name}`] = String(merged.weights[name]);
   for (const role of ['display', 'body', 'mono'] as GdsFontLaneRole[]) tokens[`--gds-font-lane-${role}`] = merged.lanes[role];
-  tokens['--gds-font-family-body'] = resolveGdsFontLane(merged.lanes.body).body;
-  tokens['--gds-font-family-display'] = resolveGdsFontLane(merged.lanes.display).heading;
-  tokens['--gds-font-family-mono'] = resolveGdsFontLane(merged.lanes.mono).mono;
+  tokens['--gds-font-family-body'] = toGdsCssFontStack(resolveGdsFontLane(merged.lanes.body).body);
+  tokens['--gds-font-family-display'] = toGdsCssFontStack(resolveGdsFontLane(merged.lanes.display).heading);
+  tokens['--gds-font-family-mono'] = toGdsCssFontStack(resolveGdsFontLane(merged.lanes.mono).mono);
   let largestHeadingPx = 0;
   const unresolvedHeadings: string[] = [];
   for (const level of GDS_HEADING_LEVELS) {

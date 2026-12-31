@@ -62,14 +62,11 @@ describe('GdsThemeCardWall', () => {
     expect(onChange.mock.calls.length).toBe(calls);
   });
 
-  it('loads the stylesheet of every lane its cards use, once', () => {
-    for (const link of document.head.querySelectorAll('link[id^="gds-theme-card-wall-font-"]')) link.remove();
+  it('adds no font stylesheet: styles.css declares every lane', () => {
     renderWithGds(<GdsThemeCardWall label="Themes" value="default" onChange={() => {}} presets={['wireframe', 'monochrome']} />);
-    renderWithGds(<GdsThemeCardWall label="Themes" value="default" onChange={() => {}} presets={['wireframe']} />);
-    const links = [...document.head.querySelectorAll('link[id^="gds-theme-card-wall-font-"]')] as HTMLLinkElement[];
-    expect(links.map((link) => link.id).sort()).toEqual(['gds-theme-card-wall-font-archivo', 'gds-theme-card-wall-font-patrick-hand']);
-    expect(links.find((link) => link.id.endsWith('patrick-hand'))?.href).toBe(resolveGdsFontLane('patrick-hand').cssImportUrl);
+    expect(document.head.querySelector('link[rel="stylesheet"]')).toBeNull();
   });
+
   it('shows the first cards and the selected one until every theme is requested', () => {
     const presets = ['meadow', 'ruby', 'mint', 'gilded', 'linen'] as const;
     const { container } = renderWithGds(

@@ -253,6 +253,18 @@ export const siteFacts = {
       "removedIn": "9.0.0"
     },
     {
+      "name": "GdsFontLane.cssImportUrl",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.18.1",
+      "removedIn": "9.0.0"
+    },
+    {
+      "name": "getGdsFontLaneStylesheetUrls",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.18.1",
+      "removedIn": "9.0.0"
+    },
+    {
       "name": "GDS_THEME_PRESET_ALIASES",
       "package": "@sovereignsquad/gds-theme",
       "deprecatedIn": "6.10.0",
@@ -263,6 +275,12 @@ export const siteFacts = {
       "package": "@sovereignsquad/gds-theme",
       "deprecatedIn": "6.10.0",
       "removedIn": "8.0.0"
+    },
+    {
+      "name": "GdsThemePresetDocument.fontStylesheetUrls",
+      "package": "@sovereignsquad/gds-theme",
+      "deprecatedIn": "7.18.1",
+      "removedIn": "9.0.0"
     },
     {
       "name": "classUsaThemePreset",

@@ -176,6 +176,16 @@ If a deprecation is introduced too early:
   - the `athlete-gold-reference` owned-contrast role.
 - `riskLevel`: medium, because of the CSS selectors.
 
+### Google stylesheet URLs of the font lanes (unreleased, #1331)
+
+- `contract`: `GdsFontLane.cssImportUrl`, `getGdsFontLaneStylesheetUrls()`, `fontStylesheetUrls` of `getGdsThemePresetDocument`
+- `replacement`: none needed. `styles.css` serves the fonts of every lane from the app
+- `deprecatedIn`: 7.18.1
+- `removalTarget`: 9.0.0
+- `detectionRule`: `font.google-request` in `gds-compliance`, `gds/google-fonts` in the ESLint config
+- `migrationGuide`: delete each `<link rel="stylesheet">` built from them and any `preconnect` to `fonts.googleapis.com` or `fonts.gstatic.com`. `cssImportUrl` still holds the Google URL and `fontStylesheetUrls` is empty, so existing code keeps working. For Chinese, Japanese or Korean import `fonts/zh.css`, `fonts/ja.css` or `fonts/ko.css`
+- `riskLevel`: low
+
 ## Passthrough additions
 
 ### `Fieldset` joins the sanctioned Mantine passthroughs (unreleased, #1202)

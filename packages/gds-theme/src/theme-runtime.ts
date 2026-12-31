@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useGdsThemeScope } from './theme-scope.client';
 import { useSafeMantineTheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
-import { GDS_STATIC_FONT_LANE, isGdsFontLaneId, resolveGdsFontLane, type GdsFontLaneId } from './font-lanes';
+import { isGdsFontLaneId, resolveGdsFontLane, toGdsCssFontStack, type GdsFontLaneId } from './font-lanes';
 import { getGdsThemePresets, resolveGdsThemePreset, type GdsThemePresetId } from './theme-presets';
 import { getGdsThemeFontLanes, getGdsThemeLayoutStructure, getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsLayoutStructure } from './axes';
@@ -167,34 +167,6 @@ function resolveDocumentScheme(selection: GdsThemePresetSelection) {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-const FONT_LANE_LINK_ID = 'gds-font-lane-stylesheet';
-
-/**
- * Ensures one non-blocking `<link rel="stylesheet">` per font lane in use, matching each lane's
- * declared `loadStrategy: 'non-blocking-stylesheet'` (see font-lanes.ts): links are added for
- * lanes that need one and removed for lanes no longer in use. The `'inter'` lane is loaded
- * statically by the package stylesheet, and lanes with no `cssImportUrl` need no link.
- * The first lane keeps the id `gds-font-lane-stylesheet`; others get `-2`, `-3`.
- */
-function applyFontLaneStylesheets(fontLaneIds: readonly string[]) {
-  const wanted = [...new Set(fontLaneIds)]
-    .filter((id) => id !== GDS_STATIC_FONT_LANE)
-    .map((id) => resolveGdsFontLane(id))
-    .filter((lane) => Boolean(lane.cssImportUrl));
-  const existing = [...document.querySelectorAll<HTMLLinkElement>(`link[id^="${FONT_LANE_LINK_ID}"]`)];
-  const current = existing.map((link) => link.getAttribute('data-gds-font-lane'));
-  if (current.length === wanted.length && wanted.every((lane, i) => current[i] === lane.id)) return;
-  existing.forEach((link) => link.remove());
-  wanted.forEach((lane, i) => {
-    const link = document.createElement('link');
-    link.id = i === 0 ? FONT_LANE_LINK_ID : `${FONT_LANE_LINK_ID}-${i + 1}`;
-    link.rel = 'stylesheet';
-    link.href = lane.cssImportUrl as string;
-    link.setAttribute('data-gds-font-lane', lane.id);
-    document.head.appendChild(link);
-  });
-}
-
 /** Vibe variables a preset may omit; cleared on apply when the new preset does not emit them. */
 const OPTIONAL_VIBE_VARIABLES = ['--gds-vibe-card'];
 
@@ -212,8 +184,8 @@ function applyDocumentRuntime(selection: GdsThemePresetSelection) {
   const vibeVariables = getGdsVibeThemeCssVariables(selection.preset, documentScheme, { styleProfile: selection.styleProfile });
   if (selection.fontLaneSource === 'user') {
     const lane = resolveGdsFontLane(selection.fontLane);
-    vibeVariables['--gds-font-family-body'] = lane.body;
-    vibeVariables['--gds-font-family-display'] = lane.heading;
+    vibeVariables['--gds-font-family-body'] = toGdsCssFontStack(lane.body);
+    vibeVariables['--gds-font-family-display'] = toGdsCssFontStack(lane.heading);
     vibeVariables['--gds-font-lane-body'] = lane.id;
     vibeVariables['--gds-font-lane-display'] = lane.id;
   }
@@ -224,10 +196,6 @@ function applyDocumentRuntime(selection: GdsThemePresetSelection) {
   document.documentElement.setAttribute('data-gds-font-lane', selection.fontLane);
   document.documentElement.setAttribute('data-gds-style-profile', selection.styleProfile ?? 'default');
   document.documentElement.toggleAttribute('data-gds-sketch', isGdsThemeSketch(selection.preset));
-  const themeLanes = getGdsThemeFontLanes(selection.preset);
-  applyFontLaneStylesheets(selection.fontLaneSource === 'user'
-    ? [selection.fontLane, themeLanes.mono]
-    : [themeLanes.display, themeLanes.body, themeLanes.mono]);
 
   Object.entries(vibeVariables).forEach(([property, value]) => {
     document.documentElement.style.setProperty(property, value);

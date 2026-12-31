@@ -1080,7 +1080,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "Сгенерированные изображения",
   "Generated Imagery": "Сгенерированные изображения",
   "Generated schema submit failed.": "Не удалось отправить сгенерированную схему.",
-  "Georgia, serif": "Грузия, с засечками",
   "Get started": "Начать",
   "Get the weekly list.": "Получите еженедельный список.",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary",

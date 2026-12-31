@@ -742,7 +742,7 @@
       "variable": "--mantine-font-family",
       "classification": "governed",
       "declaredIn": "gdsTheme.fontFamily",
-      "value": "var(--gds-font-family-body, Inter, system-ui, Avenir, Helvet",
+      "value": "var(--gds-font-family-body, Inter, system-ui, sans-serif)",
       "files": [
         "packages/gds-core/src/GdsGeneratedAvatar.tsx",
         "packages/gds-core/src/GdsLogoFallback.tsx"
@@ -752,7 +752,7 @@
       "variable": "--mantine-font-family-monospace",
       "classification": "governed",
       "declaredIn": "gdsTheme.fontFamilyMonospace",
-      "value": "var(--gds-font-family-mono, ui-monospace, SFMono-Regular, Me",
+      "value": "var(--gds-font-family-mono, \"JetBrains Mono\", ui-monospace, ",
       "files": [
         "packages/gds-core/src/StyleUtilities.tsx"
       ]
@@ -922,8 +922,7 @@
       "reason": "GDS publishes stacking tiers by name (`gdsZIndexToken`) that resolve to Mantine's own z-index scale, deliberately, so there is one stacking authority rather than two. A GDS scale would have to be kept numerically consistent with Mantine's portals, and any drift renders a GDS overlay behind a Mantine modal. Documented at packages/gds-theme/src/z-index.ts.",
       "reviewBy": "2027-08-01",
       "files": [
-        "packages/gds-theme/src/z-index.ts",
-        "packages/gds-theme/styles.css"
+        "packages/gds-theme/src/z-index.ts"
       ]
     },
     {

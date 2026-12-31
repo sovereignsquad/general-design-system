@@ -75,7 +75,7 @@ that should grow with the text reads a scaled name:
 
 | Token | Purpose |
 |---|---|
-| `--gds-control-height-md-scaled` | Offered for tap sizes: `--gds-control-height-md` times `--gds-text-scale`, at least 44px |
+| `--gds-control-height-md-scaled` | Used for tap sizes: `--gds-control-height-md` times `--gds-text-scale`, at least 44px |
 | `--gds-control-height-lg-scaled` | The same for `--gds-control-height-lg` |
 
 ```tsx
@@ -159,6 +159,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-font-family-body` | Used for body text face of every component |
 | `--gds-font-family-display` | Used for heading face read by `Title` |
 | `--gds-font-family-mono` | Used for code and numeric face read by `Code` |
+| `--gds-font-family-cjk` | Used for the order of the Chinese, Japanese and Korean fonts in every stack; `styles.css` sets it by page language |
 | `--gds-heading-h1-size` | Used for the font size that `Title order={1}` and `h1` render; the theme's heading scale sets it |
 | `--gds-heading-h1-line-height` | Used for the line height that `Title order={1}` and `h1` render; the theme's heading scale sets it |
 | `--gds-heading-h1-weight` | Used for the font weight that `Title order={1}` and `h1` render when the theme declares no heading weight; the theme's heading scale sets it |

@@ -1080,7 +1080,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "الصور المولدة",
   "Generated Imagery": "الصور المولدة",
   "Generated schema submit failed.": "فشل إرسال المخطط الذي تم إنشاؤه.",
-  "Georgia, serif": "جورجيا، شريف",
   "Get started": "ابدأ",
   "Get the weekly list.": "احصل على القائمة الأسبوعية.",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommatedMaturityCapabilities / getGdsMaturitySummary",

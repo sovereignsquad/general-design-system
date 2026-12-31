@@ -41,7 +41,6 @@ export interface GdsThemeCardWallProps {
   collapsedCount?: number;
 }
 
-const LINK_ID_PREFIX = 'gds-theme-card-wall-font-';
 
 interface GdsThemeCardProps {
   id: GdsThemePresetId;
@@ -131,8 +130,8 @@ const GdsThemeCard = memo(function GdsThemeCard({ id, name, description, selecte
  * keys, Home and End move to and select another card. The selected card says "Selected" in text,
  * not only in colour.
  *
- * Every card loads the stylesheets of its own font lanes, so a card shows its real faces even
- * when the page runs a different preset.
+ * A card shows its own faces also when the page runs another preset: `styles.css` declares the
+ * fonts of every lane.
  */
 export function GdsThemeCardWall({ value, onChange, presets, copy, scheme = 'light', label, collapsedCount }: GdsThemeCardWallProps) {
   const { t } = useGdsTranslation();
@@ -142,31 +141,6 @@ export function GdsThemeCardWall({ value, onChange, presets, copy, scheme = 'lig
     () => (presets ? [...presets] : catalog.map((vibe) => vibe.id as GdsThemePresetId)),
     [presets, catalog],
   );
-
-  const laneIds = useMemo(() => {
-    const set = new Set<string>();
-    for (const id of ids) {
-      const lanes = getGdsThemeFontLanes(id);
-      set.add(lanes.display);
-      set.add(lanes.body);
-    }
-    return [...set];
-  }, [ids]);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    for (const laneId of laneIds) {
-      const lane = resolveGdsFontLane(laneId);
-      if (!lane.cssImportUrl || lane.id === 'inter') continue;
-      const linkId = `${LINK_ID_PREFIX}${lane.id}`;
-      if (document.getElementById(linkId)) continue;
-      const link = document.createElement('link');
-      link.id = linkId;
-      link.rel = 'stylesheet';
-      link.href = lane.cssImportUrl;
-      document.head.appendChild(link);
-    }
-  }, [laneIds]);
 
   const onChangeRef = useRef(onChange);
   useEffect(() => {

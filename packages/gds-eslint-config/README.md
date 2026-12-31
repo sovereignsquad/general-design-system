@@ -46,6 +46,12 @@ export default [...createGdsConfig({ numericDesignValues: true, themePaths: ['sr
 What is read and allowed, and how to adopt with existing findings:
 https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md#hand-written-values
 
+### `google-fonts` (opt-in via `googleFonts: true`)
+
+Requires a Google font at the front of every font stack, and forbids requests to Google's font
+servers: the app serves the files. On by default from 8.0.0. What is read:
+https://github.com/sovereignsquad/general-design-system/blob/main/COMPLIANCE_TOOLKIT.md#fonts
+
 ### `require-exported-jsdoc` (opt-in via `enforceExportedJsdoc: true`)
 
 Requires a leading JSDoc comment on top-level exported functions, consts, classes, and
