@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { useGdsShellLandmark } from './GdsShellLandmark.client';
+import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
 import { BOTTOM_TAB_HEIGHT, GDS_BOTTOM_TAB_BAR_SIZE } from './BottomTabBar.shared';
@@ -96,6 +96,11 @@ export interface PublicShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
   /**
    * `all` also keeps the header, content, footer and phone navigation clear of the left and right
    * safe-area insets. Defaults to `vertical`: top and bottom only.
@@ -193,9 +198,10 @@ export function PublicShell({
   bottomTab,
   classNames,
   skipLink,
+  skipLinks,
   safeArea = 'vertical',
 }: PublicShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink, safeArea });
+  const landmark = useGdsShellLandmark({ skipLink, skipLinks, safeArea });
   const sideGutters = safeArea === 'all' ? gdsContainerSidePadding() : undefined;
   const structure = useGdsLayoutStructure();
   const headerVariant = headerVariantProp ?? (structure.headerStyle === 'compact' ? 'compact' : 'default');

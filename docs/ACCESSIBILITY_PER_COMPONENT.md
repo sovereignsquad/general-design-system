@@ -108,6 +108,7 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Optional pointer/keyboard drag (`enableDrag`) | Adds a separate, labeled, keyboard-focusable drag handle built on `@dnd-kit` keyboard/pointer sensors (no native HTML5 drag). Space or Enter picks up and drops, each arrow press moves one place or one column, Escape cancels. It never replaces the move menu. Verified by `verify:kanban-drag-accessibility-runtime`. | GDS |
 | Collapse / expand a column (`collapsible`) | The disclosure toggle is a `button` with `aria-expanded` + `aria-controls`; `Enter`/`Space` folds the column to its title + count. A collapsed column is a drop target only with `dropOnCollapsed`; focus then moves to its toggle. | GDS |
 | Reorder (`reorderable`) | The card menu gains Move up, Move down, Move to top and Move to bottom. Focus stays with the card and the new position is announced. | GDS |
+| Open a card (`onOpenItem`) | The title is a `button` named by the title; `Enter`/`Space` opens. A link in the title is a separate tab stop. `openItemId` sets `aria-expanded`. | GDS |
 | Target size | Drag, menu and fold buttons are 44px on touch screens. | GDS |
 | Card accent | The stripe, `--gds-stroke-width-accent` wide, is used for marking a card's category and is always paired with the visible `accentLabel`, so colour is not the only signal. | GDS + consumer (label text) |
 | Sticky headers (`stickyColumnHeaders`) | A focused card is scrolled clear of the header. | GDS |

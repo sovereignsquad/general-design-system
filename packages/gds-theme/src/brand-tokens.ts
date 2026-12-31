@@ -4,7 +4,7 @@ import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@ma
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme, gdsTheme } from './theme';
 import { withReadableFilledHover } from './filled-hover';
-import { blend, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
+import { blend, ensureContrast, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
 import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
 import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
@@ -849,14 +849,27 @@ function singlePrimaryShade(shade: number, perScheme: boolean): { light: number;
   return { light: shade, dark: perScheme ? (shade <= 7 ? shade + 2 : shade - 2) : shade };
 }
 
+/** Mantine's input fill in the dark scheme (`dark.6`), and the ratio its placeholder has to hold on it. */
+const DARK_FIELD = '#2e2e2e';
+const PLACEHOLDER_RATIO = 4.5;
+
+/** The placeholder of a dark page in the dark scheme, whose Mantine default is unreadable on an input. */
+function darkSchemePlaceholder(variables: Record<string, string>): Record<string, string> {
+  const page = parseCssColor(variables['--gds-bg-page-dark']);
+  const muted = variables['--gds-text-secondary-dark'];
+  if (!page || !muted || wcagLuminance(page) > 0.18) return {};
+  return { '--gds-neutral-placeholder-dark': ensureContrast(muted, DARK_FIELD, PLACEHOLDER_RATIO, true, DARK_FIELD) };
+}
+
 /** Control neutrals for a brand whose light scheme is dark, where Mantine's are white. */
 function darkPageControls(variables: Record<string, string>): Record<string, string> {
+  const placeholder = darkSchemePlaceholder(variables);
   const page = variables['--gds-bg-page'];
   const text = variables['--gds-text-body'];
   const panel = variables['--gds-bg-card'];
   const luminance = (value: string) => { const color = parseCssColor(value); return color ? wcagLuminance(color) : null; };
   const [pageLight, textLight] = [luminance(page), luminance(text)];
-  if (pageLight === null || textLight === null || pageLight >= textLight) return {};
+  if (pageLight === null || textLight === null || pageLight >= textLight) return placeholder;
   const step = (weight: number) => mixCssColors(text, panel, weight, panel);
   return {
     '--gds-neutral-field': step(0.06),
@@ -865,6 +878,9 @@ function darkPageControls(variables: Record<string, string>): Record<string, str
     '--gds-neutral-ink': text,
     '--gds-neutral-placeholder': variables['--gds-text-secondary'],
     '--gds-neutral-border': step(0.4),
+    // `AccentPanel` text on the page takes the light end of its tone, as in the dark scheme.
+    '--gds-accent-ink-share': '0%',
+    ...placeholder,
   };
 }
 

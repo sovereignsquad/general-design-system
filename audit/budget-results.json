@@ -32,7 +32,7 @@
     },
     {
       "key": "tokensWithGaps",
-      "measured": 402,
+      "measured": 401,
       "value": 402,
       "direction": "max",
       "unit": "count",
@@ -62,7 +62,7 @@
     },
     {
       "key": "undeclaredMantineDependencies",
-      "measured": 69,
+      "measured": 70,
       "value": 70,
       "direction": "max",
       "unit": "count",
@@ -142,8 +142,8 @@
     },
     {
       "key": "obligationGaps",
-      "measured": 331,
-      "value": 331,
+      "measured": 330,
+      "value": 330,
       "direction": "max",
       "unit": "count",
       "finding": "F18 / issue 656",

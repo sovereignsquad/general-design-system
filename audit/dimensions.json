@@ -106,67 +106,67 @@
     "siteParity": [
       {
         "locale": "ar",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "de",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "es",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "fr",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "he",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "hu",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "it",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ja",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ko",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "ru",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       },
       {
         "locale": "zh",
-        "keys": 2860,
+        "keys": 2866,
         "missing": 0,
         "extra": 0
       }
@@ -175,77 +175,77 @@
       {
         "corpus": "site",
         "locale": "ar",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "de",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "es",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "fr",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "he",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "hu",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "it",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ja",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ko",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "ru",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
       {
         "corpus": "site",
         "locale": "zh",
-        "total": 2860,
+        "total": 2866,
         "untranslated": 0,
         "rate": 0
       },
@@ -334,9 +334,9 @@
   },
   "themeControl": {
     "mantineVarsGdsDeclares": 15,
-    "mantineVarsGdsConsumes": 89,
-    "mantineVarsGdsConsumesButNeverDeclares": 80,
-    "mantineComponentsWithGdsDefaults": 40,
+    "mantineVarsGdsConsumes": 90,
+    "mantineVarsGdsConsumesButNeverDeclares": 81,
+    "mantineComponentsWithGdsDefaults": 41,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -356,6 +356,7 @@
       "Paper",
       "Fieldset",
       "Alert",
+      "Accordion",
       "Code",
       "Input",
       "TextInput",
@@ -386,15 +387,15 @@
     "uncoveredKinds": [
       {
         "kind": "export",
-        "atoms": 1861
+        "atoms": 1864
       },
       {
         "kind": "prop",
-        "atoms": 1587
+        "atoms": 1607
       },
       {
         "kind": "variant",
-        "atoms": 176
+        "atoms": 180
       },
       {
         "kind": "accent",

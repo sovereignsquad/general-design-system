@@ -69,8 +69,9 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
   /**
    * Lets a long label run to more lines in a table too, where it otherwise stays on one line, and
    * keeps the button at the medium control step or taller, so an `xs` or `sm` button gets taller.
+   * `start` also aligns the lines to the start of the label, for example beside an icon at the end.
    */
-  wrap?: boolean;
+  wrap?: boolean | 'start';
   /** Triggers a transient success/error feedback treatment (icon, color, label) for ~2s. */
   feedbackState?: 'success' | 'error' | null;
   /**
@@ -374,7 +375,7 @@ export function SemanticButton({
   // wins the cascade regardless of feedback, exactly as before this change (issue 700).
   const isStylesheetPaintedBrand = brandVariant === 'outline-accent' || brandVariant === 'gradient';
   const brandButtonAttr = isStylesheetPaintedBrand && showingFeedback ? undefined : brandVariant;
-  const wrapAttr = wrap ? '' : undefined;
+  const wrapAttr = wrap === 'start' ? 'start' : wrap ? '' : undefined;
   const toned = props.color || brandVariant || showingFeedback ? undefined : gdsToneProps('button', tone, props.variant);
 
   if (!mounted) {

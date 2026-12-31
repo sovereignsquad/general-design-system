@@ -96,7 +96,7 @@ Use these tokens for a warm or tinted light theme that keeps the Mantine colour 
 | `--gds-neutral-control-hover` | Used for the hover of default buttons |
 | `--gds-neutral-ink` | Used for body, bright and default-control text |
 | `--gds-neutral-muted` | Used for dimmed text and grey icon buttons |
-| `--gds-neutral-placeholder` | Used for input placeholders |
+| `--gds-neutral-placeholder` | Used for input placeholders. `createBrandTheme` sets it for a page that is dark, in the light and in the dark scheme |
 | `--gds-neutral-border` | Used for input and default-button borders |
 | `--gds-neutral-divider` | Used for grey dividers (`gray-3`) |
 | `--gds-neutral-soft` | Used for grey light-variant fills |

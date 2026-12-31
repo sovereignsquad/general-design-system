@@ -19,9 +19,12 @@ The published stylesheet then keys on the GDS class.
 | `.gds-card` | `Card` root | `theme.components.Card.classNames.root` |
 | `.gds-alert` | `Alert` root | `theme.components.Alert.classNames.root` |
 | `.gds-code` | `Code` root | `theme.components.Code.classNames.root` |
+| `.gds-accordion-control`, `.gds-accordion-content` | `Accordion` control and panel content | `theme.components.Accordion.classNames` |
 | `.gds-notification-close` | `Notification` close button | `theme.components.Notification.classNames.closeButton` |
 | `[data-gds-overlay-surface]` | overlay/dropdown surface | overlay rule (#342) |
 | `[data-gds-button-wrap]` | `Button` root | set by the consumer, or by `wrap` on `SemanticButton`; the label wraps in a table too, and the button is at least the medium control step (#864) |
+| `[data-gds-button-wrap='start']` | `Button` root | as above, or `wrap="start"` on `SemanticButton`; the lines of the label start at the same edge |
+| `[data-gds-accordion-flush]` | `Accordion` root | set by the consumer; the controls and panels have no side padding, so they line up with the content around the accordion |
 | `[data-gds-fixed-tone]` | any element a preset rule repaints | set by the consumer; every preset-gated rule excludes it via `:where(:not(…))` (#724) |
 
 ## Wrapping a button label
@@ -33,6 +36,12 @@ A label that does not fit its button runs to more lines and the button grows. In
 ```tsx
 <Button data-gds-button-wrap fullWidth>{label}</Button>
 <SemanticButton action="save" wrap />
+```
+
+`data-gds-button-wrap="start"` (`wrap="start"`) aligns the lines to the start, for a button that holds a sentence:
+
+```tsx
+<Button data-gds-button-wrap="start" justify="flex-start">{suggestion}</Button>
 ```
 
 The button is never shorter than its own size or the medium (44px) control step. It is for one label, not for stacked icon and text.
@@ -211,6 +220,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-header-height-tall` | Used for the header height of a `tall` header style in `DiscoveryShell` and the default header height of `PublicShell` |
 | `--gds-layout-rail-width` | Used for width of an icon-only `rail` sidebar in `DiscoveryShell` |
 | `--gds-layout-lede-max-width` | Used for maximum width of the lede under a page title in `GdsPageTemplates` and the gds-admin `WorkspaceHeader` |
+| `--gds-accent-ink-share` | Used for the text of `AccentPanel variant="soft-outline"` in the light scheme: the share of the dark end of the tone, `100%` by default. `createBrandTheme` sets `0%` for a page that is dark there |
 | `--gds-layout-form-max-width` | Used for width of the `AuthShell` form column |
 | `--gds-layout-sheet-height` | Offered for the `size` of a bottom sheet: 80% of the visible viewport, at most 37.5rem |
 | `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
@@ -225,7 +235,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-logo-width` | Offered for the `w` of a wide logo in a header or footer: 10rem, at most the container. A theme sets it for its own logo with the layout axis's `logoWidth`, for example `logoWidth: '8rem'` |
 | `--gds-layout-side-rail-width-compact` | Offered for a side rail between the phone and desktop layouts: 12.5rem, at most 30% of the viewport width |
 | `--gds-opacity-inactive` | Used for the opacity of a dragged `KanbanBoard` card and a `GdsSortableList` move button at the end of the list (0.4) |
-| `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used by `GdsSwipeActions` |
+| `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used for `basis="wrap"` of the layout parts and by `GdsSwipeActions` |
 | `--gds-layout-field-min-width` | Offered for the `miw` of a field in a row of fields: 9rem, at most the container |
 | `--gds-layout-board-column-width-compact` | Column width of `KanbanBoard` with `columnWidth="compact"` (14rem) |
 | `--gds-heading-max-size` | Size an enlarged heading stops growing at: 10% of the viewport width, at least the largest heading at 100% text |

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Divider, Group, Stack, Text, Title, VisuallyHidden } from '@mantine/core';
-import { DiscoveryShell, ThemeToggle, useGdsNavPresentation } from '@sovereignsquad/gds-core';
+import { DiscoveryShell, ThemeToggle, useGdsNavPresentation, type GdsSkipLink } from '@sovereignsquad/gds-core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** Props for {@link AppShell}. */
@@ -53,6 +53,11 @@ export interface AppShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
   /** Main content area. */
   children: ReactNode;
 }
@@ -84,6 +89,7 @@ export function AppShell({
   secondaryHeading,
   accountHeading,
   skipLink,
+  skipLinks,
   children,
 }: AppShellProps) {
   const { t } = useGdsTranslation();
@@ -92,6 +98,7 @@ export function AppShell({
   return (
     <DiscoveryShell
       skipLink={skipLink}
+      skipLinks={skipLinks}
       headerStyle={headerContext ? 'tall' : undefined}
       header={(
         <Group h="100%" justify="space-between" align="center" wrap="nowrap">

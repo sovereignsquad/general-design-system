@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Box, Button, Group, Menu, Stack } from '@mantine/core';
 import { IconChevronDown, IconLanguage } from '@tabler/icons-react';
-import { AccentPanel, ThemeToggle } from '@sovereignsquad/gds-core';
+import { AccentPanel, ThemeToggle, type GdsSkipLink } from '@sovereignsquad/gds-core';
 import { AppShell } from './AppShell';
 
 /** A selectable locale in the {@link ReferenceSiteShell} language menu. */
@@ -34,6 +34,11 @@ export interface ReferenceSiteShellProps {
   localizationNotice?: ReactNode;
   /** Renders the "Skip to main content" link; defaults to `true`. */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
   /** Main content area. */
   children: ReactNode;
 }
@@ -53,6 +58,7 @@ export function ReferenceSiteShell({
   onLocaleChange,
   localizationNotice,
   skipLink,
+  skipLinks,
   children,
 }: ReferenceSiteShellProps) {
   const activeLocale = localeOptions.find((option) => option.id === locale) ?? localeOptions[0];
@@ -60,6 +66,7 @@ export function ReferenceSiteShell({
   return (
     <AppShell
       skipLink={skipLink}
+      skipLinks={skipLinks}
       logoText={logoText}
       primaryNavigation={primaryNavigation}
       secondaryNavigation={secondaryNavigation}

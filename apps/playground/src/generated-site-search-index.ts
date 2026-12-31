@@ -3354,6 +3354,22 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "component:GdsList",
+    "title": "GdsList",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsListItem",
+    "title": "GdsListItem",
+    "href": "/foundations#entry-typography",
+    "group": "Components",
+    "description": "Typography Tokens · Typography",
+    "keywords": []
+  },
+  {
     "id": "component:GdsLocaleText",
     "title": "GdsLocaleText",
     "href": "/components#component-GdsLocaleText",
@@ -3543,6 +3559,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/public#entry-docs-page-shell",
     "group": "Components",
     "description": "Docs Page Shell · Public Shells & Docs",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPageFrame",
+    "title": "GdsPageFrame",
+    "href": "/components#component-GdsPageFrame",
+    "group": "Components",
+    "description": "Its row on the Components page.",
     "keywords": []
   },
   {
@@ -4186,6 +4210,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "id": "component:KanbanColumn",
     "title": "KanbanColumn",
     "href": "/components#component-KanbanColumn",
+    "group": "Components",
+    "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:KanbanItemTitle",
+    "title": "KanbanItemTitle",
+    "href": "/components#component-KanbanItemTitle",
     "group": "Components",
     "description": "Its row on the Components page.",
     "keywords": []

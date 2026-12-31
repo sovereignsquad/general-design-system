@@ -72,6 +72,8 @@ import {
   GdsWizardStepper,
   GdsDateInput,
   GdsDivider,
+  GdsList,
+  GdsListItem,
   PasswordInput,
   GdsOneTimeCodeInput,
   GdsDateTimeInput,
@@ -191,6 +193,7 @@ import {
   GdsSportBadge,
   GdsRatingDisplay,
   GdsGeneratedAvatar,
+  GdsPageFrame,
   GdsGeneratedMark,
   GdsLogoFallback,
   GdsLogoLockup,
@@ -1793,7 +1796,13 @@ function GeneratedIdentityDemo() {
         <GdsGeneratedAvatar name="Alan Turing" size="xl" fill="gradient" />
         <GdsGeneratedAvatar name="Alan Turing" size="xl" frame={<MediaWithFallback src={GDS_AVATAR_FRAME_ART} alt="" ratio={1} showShimmer={false} />} />
       </GdsInline>
+      <GdsInline gap="md" align="center">
+        <GdsGeneratedAvatar name="Grace Hopper" src={GDS_AVATAR_SAMPLE_PHOTO} size="xl" shape="avatar" />
+        <GdsGeneratedAvatar name="Grace Hopper" src={GDS_AVATAR_SAMPLE_PHOTO} size="xl" shape="none" />
+        <GdsGeneratedAvatar name="Grace Hopper" src={GDS_AVATAR_SAMPLE_PHOTO} size="xl" imageZoom={1.4} />
+      </GdsInline>
       <BodyText>The third row shows two ring colours, the same avatar in one flat colour and as a gradient, and artwork around an avatar.</BodyText>
+      <BodyText>The fourth row shows one drawing in the avatar shape, alone without that shape, and enlarged.</BodyText>
       <BodyText>
         In the second row, the first avatar has a drawing in place of a photo. The second has
         a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are
@@ -4154,19 +4163,21 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'auth-shells':
       return (
         <BoundedPreviewSurface minHeight="28rem">
-          <AuthShell
-            title="Sign in to GDS"
-            titleOrder={3}
-            description="Canonical auth placement with provider errors, guest entry, and support fallback."
-            intent="sign-in"
-            error="The last provider attempt timed out. Choose a provider, retry, or continue as guest if your product allows it."
-            socialAuth={<SocialAuthButtons layout="grid" providers={[{ id: 'google', policyNote: 'Approved by identity policy.' }, { id: 'github', tenantDisabledReason: 'Disabled by tenant policy.' }]} />}
-            guestAction={<Button variant="default" size="compact-sm" type="button">Continue as guest</Button>}
-            supportAction={<Button variant="default" size="compact-sm" type="button">Contact support</Button>}
-            helper="Keep provider logic in the app; keep layout in GDS."
-          >
-            <BodyText>Social auth remains part of the shared auth shell contract.</BodyText>
-          </AuthShell>
+          <GdsPageFrame component="div">
+            <AuthShell
+              title="Sign in to GDS"
+              titleOrder={3}
+              description="Canonical auth placement with provider errors, guest entry, and support fallback."
+              intent="sign-in"
+              error="The last provider attempt timed out. Choose a provider, retry, or continue as guest if your product allows it."
+              socialAuth={<SocialAuthButtons layout="grid" providers={[{ id: 'google', policyNote: 'Approved by identity policy.' }, { id: 'github', tenantDisabledReason: 'Disabled by tenant policy.' }]} />}
+              guestAction={<Button variant="default" size="compact-sm" type="button">Continue as guest</Button>}
+              supportAction={<Button variant="default" size="compact-sm" type="button">Contact support</Button>}
+              helper="Keep provider logic in the app; keep layout in GDS."
+            >
+              <BodyText>Social auth remains part of the shared auth shell contract.</BodyText>
+            </AuthShell>
+          </GdsPageFrame>
         </BoundedPreviewSurface>
       );
     case 'social-auth-buttons':
@@ -4954,7 +4965,25 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
     case 'activity-pictograms':
       return <GdsPictogramSystemReference family={gdsNeutralPictograms} />;
     case 'typography':
-      return <GdsTypographySystemReference />;
+      return (
+        <GdsStack gap="lg">
+          <GdsTypographySystemReference />
+          <SectionPanel>
+            <BodyText><InlineEmphasis>Lists</InlineEmphasis></BodyText>
+            <BodyText>Bulleted points and numbered steps. A list inside an item is nested.</BodyText>
+            <GdsList ordered>
+              <GdsListItem>Choose a theme.</GdsListItem>
+              <GdsListItem>
+                Add the stylesheets:
+                <GdsList>
+                  <GdsListItem>one for the components</GdsListItem>
+                  <GdsListItem>one for the date fields</GdsListItem>
+                </GdsList>
+              </GdsListItem>
+            </GdsList>
+          </SectionPanel>
+        </GdsStack>
+      );
     case 'color-theming':
       return <GdsColorSystemReference neutralSample={NEUTRAL_PAINT_SAMPLE} />;
     case 'accessibility-floor':

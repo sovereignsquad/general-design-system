@@ -26,55 +26,57 @@ export interface AccentPanelProps {
   children: ReactNode;
 }
 
-const toneStyles: Record<AccentTone, { bg: string; border: string; color: string }> = {
+const toneStyles: Record<AccentTone, { bg: string; border: string; ink: { light: string; dark: string } }> = {
   gray: {
     bg: 'light-dark(var(--mantine-color-gray-0), color-mix(in srgb, var(--mantine-color-gray-7) 88%, black))',
     border: 'light-dark(var(--mantine-color-gray-2), color-mix(in srgb, var(--mantine-color-gray-4) 70%, transparent))',
-    color: 'light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0))',
+    ink: { light: 'var(--mantine-color-gray-9)', dark: 'var(--mantine-color-gray-0)' },
   },
   violet: {
     bg: 'light-dark(var(--mantine-color-violet-0), color-mix(in srgb, var(--mantine-color-violet-9) 70%, black))',
     border: 'light-dark(var(--mantine-color-violet-2), color-mix(in srgb, var(--mantine-color-violet-4) 75%, transparent))',
-    color: 'light-dark(var(--mantine-color-violet-9), var(--mantine-color-violet-0))',
+    ink: { light: 'var(--mantine-color-violet-9)', dark: 'var(--mantine-color-violet-0)' },
   },
   green: {
     bg: 'light-dark(var(--mantine-color-green-0), color-mix(in srgb, var(--mantine-color-green-9) 72%, black))',
     border: 'light-dark(var(--mantine-color-green-2), color-mix(in srgb, var(--mantine-color-green-4) 78%, transparent))',
-    color: 'light-dark(color-mix(in srgb, var(--mantine-color-green-9) 75%, black), var(--mantine-color-green-0))',
+    ink: { light: 'color-mix(in srgb, var(--mantine-color-green-9) 75%, black)', dark: 'var(--mantine-color-green-0)' },
   },
   red: {
     bg: 'light-dark(var(--mantine-color-red-0), color-mix(in srgb, var(--mantine-color-red-9) 72%, black))',
     border: 'light-dark(var(--mantine-color-red-2), color-mix(in srgb, var(--mantine-color-red-4) 78%, transparent))',
-    color: 'light-dark(var(--mantine-color-red-9), var(--mantine-color-red-0))',
+    ink: { light: 'var(--mantine-color-red-9)', dark: 'var(--mantine-color-red-0)' },
   },
   amber: {
     bg: 'light-dark(var(--mantine-color-yellow-0), color-mix(in srgb, var(--mantine-color-yellow-9) 55%, black))',
     border: 'light-dark(var(--mantine-color-yellow-3), color-mix(in srgb, var(--mantine-color-yellow-5) 70%, transparent))',
-    color: 'light-dark(color-mix(in srgb, var(--mantine-color-yellow-9) 65%, black), var(--mantine-color-yellow-0))',
+    ink: { light: 'color-mix(in srgb, var(--mantine-color-yellow-9) 65%, black)', dark: 'var(--mantine-color-yellow-0)' },
   },
   blue: {
     bg: 'light-dark(var(--mantine-color-blue-0), color-mix(in srgb, var(--mantine-color-blue-9) 74%, black))',
     border: 'light-dark(var(--mantine-color-blue-2), color-mix(in srgb, var(--mantine-color-blue-4) 75%, transparent))',
-    color: 'light-dark(var(--mantine-color-blue-9), var(--mantine-color-blue-0))',
+    ink: { light: 'var(--mantine-color-blue-9)', dark: 'var(--mantine-color-blue-0)' },
   },
 };
 
 /** Resolves the background, border, and text CSS for the given tone and variant. */
 export function resolveAccentPanelStyles(tone: AccentTone = 'violet', variant: AccentPanelVariant = 'subtle') {
   const token = toneStyles[tone];
+  const { light, dark } = token.ink;
 
   if (variant === 'soft-outline') {
     return {
       backgroundColor: 'light-dark(var(--mantine-color-body), color-mix(in srgb, var(--mantine-color-dark-7) 92%, black))',
       border: `1px solid ${token.border}`,
-      color: token.color,
+      // On a page that is dark in the light scheme the theme sets the share to 0%.
+      color: `light-dark(color-mix(in srgb, ${light} var(--gds-accent-ink-share, 100%), ${dark}), ${dark})`,
     };
   }
 
   return {
     backgroundColor: token.bg,
     border: `1px solid ${token.border}`,
-    color: token.color,
+    color: `light-dark(${light}, ${dark})`,
   };
 }
 

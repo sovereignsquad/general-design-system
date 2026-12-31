@@ -7,12 +7,17 @@ import type { GdsSpaceRoleKey } from '@sovereignsquad/gds-theme';
 export type GdsLayoutBreakpoint = 'base' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /**
  * Spacing token for gap/padding/margin: a space role such as `stack-gap` or `card-padding-loose`,
- * which the theme resolves, or a step. `0`/`none` is zero; `xs`–`xl` map to Mantine spacing vars;
- * `2xl` is 1.5× `xl`.
+ * which the theme resolves, or a step. `0`/`none` is zero; `3xs` and `2xs` are the density axis's
+ * small steps; `xs`–`xl` map to Mantine spacing vars; `2xl` is 1.5× `xl`.
  */
-export type GdsLayoutToken = 0 | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | GdsSpaceRoleKey;
+export type GdsLayoutToken = 0 | 'none' | '3xs' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | GdsSpaceRoleKey;
 /** Width/size token: the spacing tokens plus named content widths (`tile`, `aside`, `content`, `narrow`, `page`, `wide`) and `full` (100%). */
 export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'tile' | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
+/**
+ * Width from which an item of a wrapping row grows: `wrap` is the theme's `--gds-layout-wrap-basis`,
+ * the width below which text beside other content takes its own row; or a size token.
+ */
+export type GdsLayoutBasis = 'wrap' | GdsLayoutSize;
 /** Either a single value applied at all breakpoints, or a partial per-breakpoint map. */
 export type GdsResponsiveValue<T> = T | Partial<Record<GdsLayoutBreakpoint, T>>;
 /** Cross-axis (`align-items`) alignment keyword. */
@@ -55,6 +60,10 @@ export interface GdsLayoutPrimitiveBaseProps extends Omit<BoxProps, 'align' | 'c
   minWidth?: 'auto' | 'zero' | 'content';
   /** Maximum width, as a size token; may vary per breakpoint. */
   maxWidth?: GdsResponsiveValue<GdsLayoutSize>;
+  /** As an item of a flex row, takes the free space of its line. Set `basis` to say when it moves to its own line. */
+  grow?: boolean;
+  /** As an item of a wrapping flex row, the width that must be free for it to stay beside the others. */
+  basis?: GdsLayoutBasis;
 }
 
 /** General-purpose layout box with a configurable `display` mode. */
@@ -147,6 +156,8 @@ const GdsMantineBox = Box as unknown as ElementType;
 
 const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey>, string> = {
   none: '0',
+  '3xs': 'var(--gds-space-3xs)',
+  '2xs': 'var(--gds-space-2xs)',
   xs: 'var(--mantine-spacing-xs)',
   sm: 'var(--mantine-spacing-sm)',
   md: 'var(--mantine-spacing-md)',
@@ -157,6 +168,8 @@ const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey>, stri
 
 const sizeTokenMap: Record<GdsLayoutSize, string> = {
   none: '0',
+  '3xs': 'var(--gds-space-3xs)',
+  '2xs': 'var(--gds-space-2xs)',
   xs: 'var(--mantine-spacing-xs)',
   sm: 'var(--mantine-spacing-sm)',
   md: 'var(--mantine-spacing-md)',
@@ -220,6 +233,12 @@ function resolveSpacing(value: GdsLayoutToken | undefined) {
 function resolveSize(value: GdsLayoutSize | undefined) {
   if (value === undefined) return undefined;
   return sizeTokenMap[value];
+}
+
+/** `flex` of a row item. */
+function resolveFlexItem(grow: boolean | undefined, basis: GdsLayoutBasis | undefined) {
+  const width = basis === undefined ? '0%' : basis === 'wrap' ? 'var(--gds-layout-wrap-basis)' : `min(${resolveSize(basis)}, 100%)`;
+  return `${grow ? 1 : 0} 1 ${width}`;
 }
 
 function hashLayoutSignature(input: string) {
@@ -287,8 +306,10 @@ export function resolveGdsLayoutStyle({
   overflow,
   minWidth,
   maxWidth,
+  grow,
+  basis,
   style,
-}: Pick<GdsBoxProps, 'display' | 'gap' | 'padding' | 'margin' | 'align' | 'justify' | 'overflow' | 'minWidth' | 'maxWidth' | 'style'>): CSSProperties {
+}: Pick<GdsBoxProps, 'display' | 'gap' | 'padding' | 'margin' | 'align' | 'justify' | 'overflow' | 'minWidth' | 'maxWidth' | 'grow' | 'basis' | 'style'>): CSSProperties {
   return {
     boxSizing: 'border-box',
     display: baseValue(display, 'block'),
@@ -300,6 +321,7 @@ export function resolveGdsLayoutStyle({
     overflow,
     minWidth: minWidth === 'zero' ? 0 : minWidth === 'content' ? 'max-content' : undefined,
     maxWidth: resolveSize(baseValue(maxWidth, 'full')),
+    ...(grow || basis !== undefined ? { flex: resolveFlexItem(grow, basis) } : undefined),
     ...style,
   };
 }
@@ -347,6 +369,8 @@ export const GdsBox = forwardRef<HTMLElement, GdsBoxProps>(function GdsBox({
   overflow,
   minWidth = 'zero',
   maxWidth,
+  grow,
+  basis,
   style,
   ...props
 }, ref) {
@@ -360,7 +384,7 @@ export const GdsBox = forwardRef<HTMLElement, GdsBoxProps>(function GdsBox({
         component={component}
         className={joinClassNames(generatedClassName, className)}
         style={withoutResponsiveInline(
-          resolveGdsLayoutStyle({ display, gap, padding, margin, align, justify, overflow, minWidth, maxWidth, style }),
+          resolveGdsLayoutStyle({ display, gap, padding, margin, align, justify, overflow, minWidth, maxWidth, grow, basis, style }),
           style as CSSProperties | undefined,
           [[display, 'display'], [gap, 'gap'], [padding, 'padding'], [margin, 'margin'], [align, 'alignItems'], [justify, 'justifyContent'], [maxWidth, 'maxWidth']],
         )}

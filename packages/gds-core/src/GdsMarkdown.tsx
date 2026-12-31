@@ -35,6 +35,11 @@ export interface GdsMarkdownProps extends Pick<GdsProseProps, 'lang' | 'dir' | '
   value: string;
   /** Show single newlines as line breaks, as in a chat message. */
   lineBreaks?: boolean;
+  /**
+   * Extra domain endings that become links without `https://`, such as `['studio', 'co.nz']`. The common ones
+   * always do, and an address that starts with `https://` or `www.` is a link with any ending.
+   */
+  linkDomainEndings?: readonly string[];
   /** Tokens to render, tried in order. */
   tokens?: GdsMarkdownToken[];
 }
@@ -127,6 +132,6 @@ function renderBlocks(blocks: GdsMarkdownBlock[], tokens: GdsMarkdownToken[]): R
  * `http`, `https`, `mailto`, `tel` and relative addresses become links, and images are links.
  * Server-safe.
  */
-export function GdsMarkdown({ value, lineBreaks, tokens = [], ...rest }: GdsMarkdownProps) {
-  return <GdsProse {...rest}>{renderBlocks(parseGdsMarkdown(value, { lineBreaks }), tokens)}</GdsProse>;
+export function GdsMarkdown({ value, lineBreaks, linkDomainEndings, tokens = [], ...rest }: GdsMarkdownProps) {
+  return <GdsProse {...rest}>{renderBlocks(parseGdsMarkdown(value, { lineBreaks, linkDomainEndings }), tokens)}</GdsProse>;
 }

@@ -10,7 +10,7 @@ import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
-import { useGdsShellLandmark } from './GdsShellLandmark.client';
+import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
@@ -145,6 +145,11 @@ export interface DiscoveryShellProps {
    */
   skipLink?: boolean;
   /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
+  /**
    * `all` also keeps the header, navigation, content and footer clear of the left and right
    * safe-area insets. Defaults to `vertical`: top and bottom only.
    */
@@ -214,13 +219,14 @@ export function DiscoveryShell({
   headerStyle: headerStyleProp,
   phoneNavigation: phoneNavigationProp,
   skipLink,
+  skipLinks,
   safeArea = 'vertical',
   keyboardBehavior: keyboardBehaviorProp,
   contentLayout = 'page',
 }: DiscoveryShellProps) {
   const anchored = contentLayout === 'anchored';
   const keyboardBehavior = keyboardBehaviorProp ?? (anchored ? 'fit' : 'none');
-  const landmark = useGdsShellLandmark({ skipLink, safeArea });
+  const landmark = useGdsShellLandmark({ skipLink, skipLinks, safeArea });
   const { dir } = useDirection();
   const allSides = safeArea === 'all';
   const structure = useGdsLayoutStructure();

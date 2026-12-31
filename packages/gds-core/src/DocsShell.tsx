@@ -10,6 +10,7 @@ import { DiscoveryShell } from './DiscoveryShell';
 import type { GdsKeyboardOpenBehavior } from './DiscoveryShell';
 import { useGdsNavPresentation } from './NavPresentation.client';
 import { resolveGdsContentContainerSize } from './content-width';
+import type { GdsSkipLink } from './GdsShellLandmark.client';
 
 /** Props for {@link DocsShell}. */
 export interface DocsShellProps {
@@ -49,6 +50,11 @@ export interface DocsShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
   /** Passed to `DiscoveryShell`: what happens while an on-screen keyboard is open. */
   keyboardBehavior?: GdsKeyboardOpenBehavior;
 }
@@ -161,6 +167,7 @@ export function DocsShell({
   contentWidth: contentWidthProp,
   headerAlign: headerAlignProp,
   skipLink,
+  skipLinks,
   keyboardBehavior,
 }: DocsShellProps) {
   const structure = useGdsLayoutStructure();
@@ -188,6 +195,7 @@ export function DocsShell({
   return (
     <DiscoveryShell
       skipLink={skipLink}
+      skipLinks={skipLinks}
       keyboardBehavior={keyboardBehavior}
       header={(
         <Box

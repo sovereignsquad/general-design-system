@@ -28,6 +28,8 @@ export type GdsMarkdownBlock =
 export interface GdsMarkdownParseOptions {
   /** Keep single newlines inside a paragraph as line breaks. */
   lineBreaks?: boolean;
+  /** Extra domain endings that become links without `https://` or `www.`. */
+  linkDomainEndings?: readonly string[];
 }
 
 /** Deepest nesting of quotes, lists and emphasis; deeper source is kept as text. */
@@ -48,10 +50,22 @@ export function safeGdsMarkdownHref(raw: string): string | null {
 }
 
 const TLDS = 'com|org|net|io|dev|app|ai|co|eu|info|biz|edu|gov|me|tv|xyz|tech|at|ch|cn|de|es|fr|hu|il|it|jp|kr|nl|pl|ru|uk|us';
-const AUTOLINK = new RegExp(
-  `(?:https?:\\/\\/|www\\.)[^\\s<>"]+|(?:[a-z0-9](?:[a-z0-9-]{0,62})\\.){1,8}(?:${TLDS})(?![a-z0-9-])(?:[/?#][^\\s<>"]*)?`,
+const autolinkFor = (endings: string) => new RegExp(
+  `(?:https?:\\/\\/|www\\.)[^\\s<>"]+|(?:[a-z0-9](?:[a-z0-9-]{0,62})\\.){1,8}(?:${endings})(?![a-z0-9-])(?:[/?#][^\\s<>"]*)?`,
   'iy',
 );
+const AUTOLINK = autolinkFor(TLDS);
+const ENDING = /^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/i;
+/** The last extra endings and their expression: one document asks for the same list many times. */
+let extended: { key: string; pattern: RegExp } | undefined;
+
+function autolink(endings: readonly string[] | undefined): RegExp {
+  const extra = (endings ?? []).map((ending) => ending.replace(/^\./, '')).filter((ending) => ENDING.test(ending));
+  if (!extra.length) return AUTOLINK;
+  const key = extra.join('|');
+  if (extended?.key !== key) extended = { key, pattern: autolinkFor(`${key.replace(/\./g, '\\.')}|${TLDS}`) };
+  return extended.pattern;
+}
 
 function trimAddress(address: string): string {
   let end = address.length;
@@ -193,8 +207,9 @@ export function parseGdsMarkdownInline(source: string, options: GdsMarkdownParse
       }
     }
     if (!inLink && /[a-z0-9]/i.test(char) && !/[\p{L}\p{N}@._\-/:]/u.test(source[i - 1] ?? '')) {
-      AUTOLINK.lastIndex = i;
-      const match = AUTOLINK.exec(source);
+      const pattern = autolink(options.linkDomainEndings);
+      pattern.lastIndex = i;
+      const match = pattern.exec(source);
       // `name@host.com` is an email address, not a link to the host.
       if (match && source[i + match[0].length] !== '@') {
         const address = trimAddress(match[0]);

@@ -1464,6 +1464,26 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Chart wrapper (GdsChart) — variant of the registered reporting chart family."
   },
   {
+    "name": "GdsList",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsListItem",
+    "status": "registered",
+    "home": {
+      "id": "typography",
+      "family": "foundations",
+      "section": "Typography"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsLocaleText",
     "status": "exempt",
     "reason": "i18n runtime surface (GdsI18nRuntime) — message resolver, not a catalog pattern."
@@ -1669,6 +1689,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "section": "Public Shells & Docs"
     },
     "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsPageFrame",
+    "status": "exempt",
+    "reason": "Whole-viewport frame of a screen without a header or navigation; shown around the AuthShell example (Auth Shells entry) and as the loading screen of the full-screen chat."
   },
   {
     "name": "GdsPageTemplateCatalog",
@@ -2328,6 +2353,11 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "KanbanColumn",
     "status": "exempt",
     "reason": "Kanban sub-part (KanbanBoard.client) — column composed inside the registered KanbanBoard pattern."
+  },
+  {
+    "name": "KanbanItemTitle",
+    "status": "exempt",
+    "reason": "Sub-part of KanbanBoard (Kanban Board entry), for the title of a custom card."
   },
   {
     "name": "LabelTag",
