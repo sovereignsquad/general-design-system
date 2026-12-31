@@ -13,7 +13,7 @@ This document defines the canonical governance enforcement toolkit for GDS consu
 
 ### Lint scope
 
-`createGdsConfig()` in `packages/gds-eslint-config/index.js` enables `gds/no-raw-design-values` and `gds/no-forbidden-ui-imports` at `error`. `gds/require-exported-jsdoc`, `gds/no-accent-as-background` and `gds/no-raw-numeric-design-values` are opt-in. `shouldIgnoreFile` skips files under `dist/`, `coverage/` and `node_modules/`, and `gds/no-raw-design-values` also skips files under a `theme/` or `tokens/` directory.
+`createGdsConfig()` in `packages/gds-eslint-config/index.js` enables `gds/no-raw-design-values` and `gds/no-forbidden-ui-imports` at `error`. `gds/require-exported-jsdoc`, `gds/no-accent-as-background`, `gds/no-raw-numeric-design-values` and [`gds/google-fonts`](#fonts) are opt-in. `shouldIgnoreFile` skips files under `dist/`, `coverage/` and `node_modules/`, and `gds/no-raw-design-values` also skips files under a `theme/` or `tokens/` directory.
 
 `gds/no-raw-design-values` inspects string literals and template-literal text only:
 
@@ -96,6 +96,7 @@ Manifest rules live in `packages/gds-compliance/manifest-validation.js`, reposit
 | Theme ownership | `theme.noncanonical-extend-helper`, `theme.parallel-branding-layer` | `scanThemeGovernance` | Only when `compliance.themeOwnershipPaths` is declared |
 | Identity-provider branding | `identity.provider.*` | `scanIdentityProviderBranding` | Only when `compliance.identityProviderBranding.approvedProviders` is non-empty |
 | Design rules | `design-rule.accent-as-background`, `design-rule.missing-profile` | `scanDesignRuleUsage` | Always. Both report `warn`; `compliance.designRuleProfile.enforced: true` raises accent-as-background to `error` |
+| [Fonts](#fonts) | `font.not-google`, `font.google-request` (`warn`) | `scanFonts` | Always. Errors from 8.0.0 |
 | Utility classes on protected surfaces | `protected-surface-utility-drift` (`warn`) | `runComplianceCheck` | Only when `compliance.protectedSurfacePaths` is declared |
 | Strict surface adapters and wrappers | `strict.<surface>.local-adapter`, `strict.shell.mantine-app-shell`, `strict.action.legacy-wrapper`, `strict.listing.local-card-wrapper`, `strict.media.local-upload-wrapper`, `strict.reporting.local-chart-wrapper`, `strict.access.local-auth-wrapper`, `strict.admin.local-wrapper` | `runStrictCompliance` | Only when `compliance.strictMode` is `true` |
 | Strict consumer drift | listed below | `scanStrictConsumerViolations` | Only when `compliance.strictMode` is `true` |
@@ -137,8 +138,8 @@ A custom-property definition key (`'--gds-brand-accent': x`) is a definition, no
 
 The source rules scan only the directory that contains the manifest.
 
-- **File types.** The source rules read only files with an extension in the exported `scannedExtensions`: `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs` and `.cjs`, compared case-insensitively. No source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
-- **Stylesheets.** `.css` files are read only by [`strict.raw-css-value`](#stylesheet-rule), when it is enabled.
+- **File types.** The source rules read only files with an extension in the exported `scannedExtensions`: `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs` and `.cjs`, compared case-insensitively. Apart from the font rules, no source rule reads stylesheets, HTML or other templates, JSON, Markdown, or non-JavaScript code. The only other files read are those listed in `compliance.documentationPaths`, and only for stale-reference strings.
+- **Stylesheets and pages.** `.css`, `.scss`, `.less`, `.html` and `.htm` files are read by the [font rules](#fonts). [`strict.raw-css-value`](#stylesheet-rule), when enabled, reads `.css` files too.
 - **Skipped paths.** `walkRepository` (`packages/gds-compliance/scan-scope.js`) does not follow symbolic links to directories, and skips:
   - directories named `node_modules`, `.git`, `.next`, `dist` or `coverage`, at any depth
   - directories named `site-packages` or `__pycache__`
@@ -164,18 +165,33 @@ The source rules scan only the directory that contains the manifest.
 Each item differs from the rule's stated purpose and affects what a finding means.
 
 - `design-rule.accent-as-background` reads values written in the source. It does not follow indirection (`'--card-bg': 'var(--gds-brand-accent)'` used as `background: var(--card-bg)`, or a variable passed as `bg={fill}`).
-- A template in `protectedSurfacePaths` or an exception scope is accepted, but no rule reads it. A stylesheet is read only when `compliance.rawCssValues` is enabled.
+- A template in `protectedSurfacePaths` or an exception scope is accepted, but only the font rules read a template, and only an `.html` one. For other rules a stylesheet is read only when `compliance.rawCssValues` is enabled.
 
 ### What a zero-finding run proves
 
 A run with no findings shows that, within the scope above, none of the rule families that ran matched. It does not show:
 
-- anything about markup, templates or non-JavaScript code, or about stylesheets unless `compliance.rawCssValues` is enabled
+- anything but [fonts](#fonts) about markup or stylesheets, unless `compliance.rawCssValues` is enabled for the latter, or anything about other templates and non-JavaScript code
 - that `requiredContracts`, `supportedEntryPoints`, review dates or `gdsVersion` match reality (see [Canonical command contract](#canonical-command-contract))
 - anything only the strict rules check, when `compliance.strictMode` is not `true`: direct `@mantine/core` and `@tabler/icons-react` imports, raw controls, browser dialogs, raw tables, inline styles and colours, numeric radius, and local GDS adapters and wrappers
 - that `@sovereignsquad/gds-theme/styles.css` is loaded: no rule checks for it. No default rule flags a direct `import '@mantine/core/styles.css'`; listing `@mantine/core/styles.css` and `@mantine/notifications/styles.css` in `compliance.bannedImports` reports such imports as `forbidden-import` in JavaScript and TypeScript files, but an `@import` in a stylesheet is never read
 - that spacing, size and type values come from tokens in script files: no compliance rule checks them there. `strict.raw-css-value` covers stylesheets and `gds/no-raw-numeric-design-values` covers style props and style objects, both only when [turned on](#hand-written-values)
 - runtime accessibility (contrast, focus, accessible names, keyboard operation); [A11Y_CI_PACKAGE.md](A11Y_CI_PACKAGE.md) covers assembled routes
+
+## Fonts
+
+Every GDS app uses a Google font set in its GDS theme and serves the files itself ([INSTALLATION_GUIDE.md, "Fonts"](INSTALLATION_GUIDE.md#fonts)). `gds-compliance check` reports both halves as warnings in 7.x, which fail no run, and as errors from 8.0.0:
+
+- `font.not-google`: a font stack led by another font, such as `system-ui`, `Arial` or a bought brand font. It reads `fontFamily`, `fontFamilyMonospace` and `font-family` values, the `ff` prop, the `display` and `body` families of a `fonts` object, the argument of `createGdsFontStack`, and `font-family`, `font` and `--gds-font-family-*` declarations in strings, stylesheets and HTML. A stack that starts with a variable, an interpolation or `inherit` passes, and so do Mantine's own `ff` values.
+- `font.google-request`: `fonts.googleapis.com` or `fonts.gstatic.com` in a script, stylesheet or HTML file, a content security policy included, and a read of the deprecated `cssImportUrl` or `getGdsFontLaneStylesheetUrls`.
+
+The list of Google fonts is `generated-google-fonts.js` in both packages, from the table `next/font` ships (`npm run generate:google-fonts`). A variable set elsewhere (`--font-brand: Arial`) is not followed.
+
+The lint rule `gds/google-fonts` reports the same in script files. It is opt-in in 7.x, because an app that allows no lint warning would fail:
+
+```js
+export default [...createGdsConfig({ googleFonts: true })];
+```
 
 ## Hand-written values
 

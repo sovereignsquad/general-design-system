@@ -27,6 +27,8 @@
     "css-values.js",
     "generated-design-values.js",
     "declarations.js",
+    "fonts.js",
+    "generated-google-fonts.js",
     "import-parser.js",
     "scan-scope.js",
     "manifest-validation.js",
