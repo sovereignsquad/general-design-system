@@ -16,7 +16,13 @@ export type GdsToneVariant = 'filled' | 'light' | 'outline' | 'subtle';
 /** Tones that replace the theme's own paint; `primary` is the theme's own. */
 export type GdsPaintedTone = Exclude<GdsTone, 'primary'>;
 
-const toneText = (tone: string) => `color-mix(in srgb, var(--gds-state-${tone}-text) ${GDS_TONE_TEXT_MIX}%, var(--gds-text-primary))`;
+const STATE_TEXT = {
+  success: 'var(--gds-state-success-text)',
+  warning: 'var(--gds-state-warning-text)',
+  danger: 'var(--gds-state-danger-text)',
+};
+
+const toneText = (tone: keyof typeof STATE_TEXT) => `color-mix(in srgb, ${STATE_TEXT[tone]} ${GDS_TONE_TEXT_MIX}%, var(--gds-text-primary))`;
 
 interface TonePaint {
   solid: { bg: string; fg: string };

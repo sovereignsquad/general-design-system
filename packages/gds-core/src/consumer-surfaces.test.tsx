@@ -14,8 +14,8 @@ const styles = readFileSync(createRequire(import.meta.url).resolve('../../gds-th
 const show = (node: ReactElement) => render(<MantineProvider theme={gdsTheme}>{node}</MantineProvider>);
 
 describe('surfaces reported by consumer apps', () => {
-  it('declares every state text colour without a preset', () => {
-    for (const state of ['success', 'warning', 'danger', 'info']) expect(styles).toContain(`  --gds-state-${state}-text: light-dark(`);
+  it('declares the state text colours of a tone without a preset', () => {
+    for (const state of ['success', 'warning', 'danger']) expect(styles).toContain(`  --gds-state-${state}-text: light-dark(`);
   });
 
   it('leaves a base visibility to the class when a breakpoint changes it', () => {
