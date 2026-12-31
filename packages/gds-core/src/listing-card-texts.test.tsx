@@ -20,6 +20,7 @@ describe('ListingCard texts and price (#1326)', () => {
 
   it('gives the price the width of its text before the actions share the row', () => {
     const { container } = renderWithGds(<ListingCard title="Atlas" price="1 290 000 Ft" primaryAction={<button type="button">Go</button>} />);
-    expect(container.querySelector<HTMLElement>('[data-gds-listing-price]')!.style.flex).toBe('1 1 auto');
+    const { flexGrow, flexBasis } = container.querySelector<HTMLElement>('[data-gds-listing-price]')!.style;
+    expect([flexGrow, flexBasis]).toEqual(['1', '']);
   });
 });

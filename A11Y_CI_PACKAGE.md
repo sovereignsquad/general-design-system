@@ -14,7 +14,7 @@ npm install -D @sovereignsquad/gds-a11y @playwright/test axe-core
 - `runGdsAxeScan(page, config)` maps axe violations into GDS findings with severity, route, selector, status, help URL, and suggested GDS replacement.
 - `expectGdsTabOrder(page, selectors, config)` verifies that expected keyboard stops are focusable in order.
 - `expectGdsFocusTrap(page, containerSelector, config)` verifies that modal, drawer, command, or overlay focus remains inside the governed container.
-- `runGdsContrastGate(page, config)` checks visible governed controls and contrast-owned surfaces for transparent or missing foreground/background pairs.
+- `runGdsContrastGate(page, config)` measures the contrast of visible governed controls against what is painted behind them (4.5:1, large text 3:1). Elements over a gradient or an image are counted as `unmeasured`.
 - `createGdsA11yReport(config)` creates a deterministic JSON report with pass, warning, failure, suppressed, and incomplete states.
 - `formatGdsA11yReport(report)` emits a readable CI summary.
 - `applyGdsA11ySuppressions(findings, suppressions)` applies suppression metadata and refuses to hide expired suppressions.

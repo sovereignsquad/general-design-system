@@ -529,7 +529,7 @@ export function ListingCard({
       ) : null}
 
       <Group justify="space-between" align="center" gap="inline-gap-tight" wrap="wrap">
-        <Stack gap="text-gap-xtight" data-gds-listing-price="" style={{ minWidth: 0, flex: '1 1 auto' }}>
+        <Stack gap="text-gap-xtight" data-gds-listing-price="" style={{ minWidth: 0, flexGrow: 1 }}>
           {price ? (
             <Text
               fw={700}

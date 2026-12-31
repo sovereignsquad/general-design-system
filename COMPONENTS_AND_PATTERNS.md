@@ -147,7 +147,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 
 | Component | Policy / Behavior | Preferred Size |
 |---|---|---|
-| **Buttons** | `primary` (main action), `secondary` (lower-emphasis), `subtle` (utility), `danger` (destructive). Do not place multiple primaries side by side. `SemanticButton`'s `brandVariant` additionally supports `outline-accent` (transparent fill, accent stroke and label; issue 700) and `gradient` (the reserved Scout AI gradient fill over a solid primary fallback, issue 697/700, exclusively for AI-identity CTAs such as "Ask Scout AI") — both carry a full hover/pressed/disabled state axis and never combine with a destructive action. For an async action pass `onAction={() => save()}`: the button shows the action's pending motion and label while the promise runs, then its success or error feedback, ignores clicks meanwhile and keeps its width; `delete` asks for a second click first (see docs/MOTION_SYSTEM.md). Hover lifts and press sinks every button by the reaction tokens, and every action plays its own click motion (`motion.press` in the vocabulary). A long or translated label takes `wrap` (`SemanticButton`) or `data-gds-button-wrap` (`Button`): it runs to more lines and the button grows, never below the medium control step. Not for stacked content. | `md` |
+| **Buttons** | `primary` (main action), `secondary` (lower-emphasis), `subtle` (utility), `danger` (destructive). Do not place multiple primaries side by side. `SemanticButton`'s `brandVariant` additionally supports `outline-accent` (transparent fill, accent stroke and label; issue 700) and `gradient` (the reserved Scout AI gradient fill over a solid primary fallback, issue 697/700, exclusively for AI-identity CTAs such as "Ask Scout AI") — both carry a full hover/pressed/disabled state axis and never combine with a destructive action. For an async action pass `onAction={() => save()}`: the button shows the action's pending motion and label while the promise runs, then its success or error feedback, ignores clicks meanwhile and keeps its width; `delete` asks for a second click first (see docs/MOTION_SYSTEM.md). Hover lifts and press sinks every button by the reaction tokens, and every action plays its own click motion (`motion.press` in the vocabulary). A long or translated label runs to more lines and the button grows; in a table row it stays on one line. `wrap` (`SemanticButton`) or `data-gds-button-wrap` (`Button`) also wraps there, and keeps the button at the medium control step or taller. Not for stacked content. | `md` |
 | **Choice Chips** | Neutral chips for lightweight filter, scope, taxonomy, and mode selection. Use active state and shared tokens rather than ad hoc badge colors or CSS pills. | `sm` |
 | **Icon Buttons** | Must have accessible labels. Keep sizes stable in clusters. | `md` |
 | **Inputs (Text/Search/Password)** | Visible labels required. Field-level errors must appear nearby. Show/hide required for passwords. Debounce remote search. | `md` |
@@ -592,7 +592,7 @@ Auth and protected-content surfaces must use `AuthShell`, `ProviderIdentityButto
 
 Auth shell states and lanes:
 
-- `sign-in`, `sign-up`, `account-linking`, and `guest-entry` intent must be visible through the shell contract; choose `intent` by flow from [AuthShell intent by flow](#authshell-intent-by-flow)
+- `sign-in`, `sign-up`, `account-linking`, and `guest-entry` intent must be visible through the badge or the `title`; choose `intent` by flow from [AuthShell intent by flow](#authshell-intent-by-flow)
 - provider errors must be inline and announced through accessible alert semantics
 - guest and support fallback actions must be explicit slots, not hidden links in product copy
 - GDS owns provider button presentation, label rhythm, disabled/loading/error/tenant-policy states, touch target, and focus visibility
@@ -621,7 +621,9 @@ Access and recovery states:
 
 #### AuthShell intent by flow
 
-`intent` defaults to `'sign-in'` and selects the badge above the title. The badge always renders and no prop hides it. Its color follows `intent`, and its text is the `intent` value with the first hyphen replaced by a space; the text is not translated. The `title` must name the flow, so the badge is never the only cue for which flow is shown.
+`intent` defaults to `'sign-in'` and selects the badge above the title. `intentBadge={false}` hides it. Its color follows `intent`, and its text is a package message (`gds.authShell.intent.*`) in every GDS locale. The `title` must name the flow, so the badge is never the only cue for which flow is shown.
+
+`contentVerticalAlign="center"` centres the card in the height of the page, and `maxContentWidth` sets its width: a layout size (`xs` to `lg`) or a number of pixels.
 
 | Flow | `intent` |
 |---|---|
@@ -629,9 +631,9 @@ Access and recovery states:
 | Create an account | `sign-up` |
 | Link another identity provider to an existing account | `account-linking` |
 | Continue without an account | `guest-entry` |
-| Password recovery or reset | None. GDS has no intent for this flow and no way to hide the badge, so every `AuthShell` rendering of it shows another flow's badge. |
-| Sign-out in progress | None. GDS has no intent for this flow and no way to hide the badge, so every `AuthShell` rendering of it shows another flow's badge. |
-| Email or identity verification | None. GDS has no intent for this flow and no way to hide the badge, so every `AuthShell` rendering of it shows another flow's badge. |
+| Password recovery or reset | No intent names this flow: set `intentBadge={false}` and name the flow in `title`. |
+| Sign-out in progress | No intent names this flow: set `intentBadge={false}` and name the flow in `title`. |
+| Email or identity verification | No intent names this flow: set `intentBadge={false}` and name the flow in `title`. |
 | Access denied | Not an `AuthShell` flow: use `AccessRecoveryPanel` with `state="forbidden"`. |
 | Expired session | Not an `AuthShell` flow: use `AccessRecoveryPanel` with `state="expired-session"`. |
 

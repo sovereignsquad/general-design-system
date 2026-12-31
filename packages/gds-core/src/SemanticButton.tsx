@@ -67,8 +67,8 @@ export interface SemanticButtonProps extends Omit<ButtonProps, 'children'>, Omit
   tone?: GdsTone;
   loading?: boolean;
   /**
-   * Lets a long or translated label run to more lines. The button grows with it and is never
-   * shorter than the medium control step, so an `xs` or `sm` button gets taller.
+   * Lets a long label run to more lines in a table too, where it otherwise stays on one line, and
+   * keeps the button at the medium control step or taller, so an `xs` or `sm` button gets taller.
    */
   wrap?: boolean;
   /** Triggers a transient success/error feedback treatment (icon, color, label) for ~2s. */

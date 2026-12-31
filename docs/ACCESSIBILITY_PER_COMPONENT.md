@@ -194,7 +194,7 @@ Browse canvas (`GdsBrowseCanvas`):
 - `createGdsA11yTest(page, config)` — one route → axe scan + optional keyboard-order assertions + contrast gate → one deterministic report.
 - `expectGdsTabOrder(page, selectors, config)` — assert expected keyboard stops are focusable in order.
 - `expectGdsFocusTrap(page, containerSelector, config)` — assert overlay/modal focus stays bounded.
-- `runGdsContrastGate(page, config)` — check visible governed controls for transparent/missing foreground-background pairs.
+- `runGdsContrastGate(page, config)` — measure the contrast of visible governed controls against what is painted behind them (4.5:1, large text 3:1). Elements over a gradient or an image are counted as `unmeasured`.
 
 Suppressions require explicit metadata (`reason`, `owner`, `expiresAt`, `replacementPath`); expired suppressions return as active findings, and a suppression may never hide a missing GDS primitive, an unlabeled control, a broken keyboard path, an invisible focus trap, or an avoidable contrast failure.
 

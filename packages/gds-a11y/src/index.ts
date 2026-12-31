@@ -406,7 +406,7 @@ export async function runGdsContrastGate(
 ): Promise<GdsContrastGate> {
   const route = routeOf(page, config.route);
   const minimumRatio = config.contrastMinimumRatio ?? 4.5;
-  const { measured = 0, unmeasured = 0, findings = [] } = await page.evaluate((minimum) => {
+  const { measured = 0, unmeasured = 0, findings = [] } = await page.evaluate((minimum: number) => {
     type Rgba = [number, number, number, number];
     const failures: GdsA11yFinding[] = [];
     const count = { measured: 0, unmeasured: 0 };

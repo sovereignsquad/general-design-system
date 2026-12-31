@@ -196,7 +196,7 @@ Read `--mantine-*` variables; never assign them in consumer CSS. Mantine declare
 | --- | --- | --- |
 | `primary` | `--gds-brand-primary`, the Mantine `brand` ramp, the filled button | required |
 | `page` | `--gds-bg-page`, `--gds-bg-canvas` | required |
-| `text` | `--gds-text-body`, `--gds-text-primary`, `--gds-bg-inverse` | required |
+| `text` | `--gds-text-body`, `--gds-text-primary`, `--gds-bg-inverse` (a step up from `surface` when the page is dark in both schemes) | required |
 | `surface` | `--gds-bg-card`, `--gds-bg-surface` | `page` toward white, or toward `text` on a dark page |
 | `textSecondary` | `--gds-text-secondary`, `--gds-text-meta` | `text` toward `page`, at 4.5:1 on the surface |
 | `accent` | `--gds-brand-accent`, `--gds-accent`; at 4.5:1 as `--gds-brand-accent-action` and `--gds-price` | `primary` |

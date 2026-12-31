@@ -312,6 +312,7 @@ const NEUTRAL_PAINT_SAMPLE = {
   '--gds-neutral-white': warm(4),
   '--gds-neutral-control': warm(4),
   '--gds-neutral-control-hover': warm(14),
+  '--gds-neutral-field': warm(4),
   '--gds-neutral-ink': 'var(--gds-accent-bronze-deepest)',
   '--gds-neutral-muted': 'var(--gds-accent-bronze-deeper)',
   '--gds-neutral-placeholder': 'var(--gds-accent-bronze-deep)',
