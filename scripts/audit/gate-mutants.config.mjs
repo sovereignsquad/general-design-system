@@ -1678,8 +1678,8 @@ export const RUNTIME_GATE_MUTANTS = [
       id: 'site-navigation-detects-target-under-the-sticky-header',
       claim: 'Detects a #fragment jump that leaves its target under the fixed header (#1044)',
       file: 'packages/gds-core/src/DiscoveryShell.tsx',
-      find: "rootStyle.setProperty('scroll-padding-top', `calc(${scrollOffset} + var(--gds-space-xs, 0.5rem))`);",
-      replace: "rootStyle.setProperty('scroll-padding-top', '0px');",
+      find: "useGdsScrollPadding('top', scrollOffset);",
+      replace: "useGdsScrollPadding('top', '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }, {

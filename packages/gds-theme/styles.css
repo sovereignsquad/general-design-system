@@ -597,6 +597,32 @@ html[data-mantine-color-scheme='dark'] {
   letter-spacing: var(--gds-type-button-tracking, normal);
   font-style: var(--gds-type-button-style, normal);
 }
+/* A label longer than its button runs to more lines, and the button grows from its size. A table
+   cell sizes its column from the label, so a button in one keeps a single line. */
+.mantine-Button-root {
+  height: auto;
+  min-height: var(--button-height);
+  max-width: 100%;
+  align-content: center;
+}
+.mantine-Button-root:not([data-size^='compact-']) {
+  padding-block: var(--gds-space-2xs);
+}
+.mantine-Button-label {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: var(--gds-line-height-xs, 1.4);
+}
+/* In a flex box text is never narrower than its longest word; in a block that word breaks. */
+.mantine-Button-label:not(:has(> *)) {
+  display: block;
+  min-width: 0;
+  text-box-trim: none;
+}
+.mantine-Table-table .mantine-Button-label {
+  white-space: nowrap;
+}
 .mantine-InputWrapper-label, .mantine-Accordion-label, [data-gds-text-role='label'] {
   text-transform: var(--gds-type-label-transform, none);
   letter-spacing: var(--gds-type-label-tracking, normal);
@@ -3472,13 +3498,13 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 }
 
 /* Text follows the button's `justify`; React writes the variable with or without a space. */
-[data-gds-button-wrap][style*='--button-justify:flex-start'] .mantine-Button-label,
-[data-gds-button-wrap][style*='--button-justify: flex-start'] .mantine-Button-label {
+.mantine-Button-root[style*='--button-justify:flex-start'] .mantine-Button-label,
+.mantine-Button-root[style*='--button-justify: flex-start'] .mantine-Button-label {
   text-align: start;
 }
 
-[data-gds-button-wrap][style*='--button-justify:flex-end'] .mantine-Button-label,
-[data-gds-button-wrap][style*='--button-justify: flex-end'] .mantine-Button-label {
+.mantine-Button-root[style*='--button-justify:flex-end'] .mantine-Button-label,
+.mantine-Button-root[style*='--button-justify: flex-end'] .mantine-Button-label {
   text-align: end;
 }
 

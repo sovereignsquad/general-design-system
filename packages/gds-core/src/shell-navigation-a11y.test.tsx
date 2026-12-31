@@ -134,3 +134,32 @@ describe('DocsShell inline-collapse navigation', () => {
     expect(document.activeElement).toBe(toggle);
   });
 });
+
+describe('PublicShell scroll padding (#1326)', () => {
+  const topPadding = () => document.documentElement.style.getPropertyValue('scroll-padding-top');
+  const publicShell = (props: Partial<React.ComponentProps<typeof PublicShell>> = {}) => <PublicShell brand="Brand" {...props}>Body</PublicShell>;
+
+  it('stops in-page jumps below the header and restores the page value', () => {
+    document.documentElement.style.setProperty('scroll-padding-top', '10px');
+    const { unmount } = renderWithGds(publicShell());
+    expect(topPadding()).toContain('--gds-layout-header-height-tall');
+    expect(topPadding()).toContain('--gds-safe-area-inset-top');
+    expect(bottomPadding()).toBe('');
+    unmount();
+    expect(topPadding()).toBe('10px');
+  });
+
+  it('clears the phone bar and the navigation footer', () => {
+    emulatePhone();
+    const navItems = [{ id: 'a', label: 'A', href: '/a' }];
+    const { rerender } = renderWithGds(publicShell({ navItems, mobileNavigationMode: 'bottom-tab' }));
+    expect(bottomPadding()).toContain('--gds-layout-bottom-bar-height');
+    rerender(publicShell({ mobileNavigation: <a href="/a">A</a>, mobileNavigationMode: 'sheet' }));
+    expect(bottomPadding()).toContain('--gds-layout-footer-height');
+  });
+
+  it('leaves the document alone in a bounded shell', () => {
+    renderWithGds(publicShell({ contentVerticalAlign: 'center', contentFill: 'container' }));
+    expect(topPadding()).toBe('');
+  });
+});

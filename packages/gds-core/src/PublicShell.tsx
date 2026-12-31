@@ -3,14 +3,17 @@
 import { useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { AppShell, Box, Burger, Container, Group, Stack, Text } from '@mantine/core';
-import { useGdsAccessibilityMode, useGdsLayoutStructure } from '@sovereignsquad/gds-theme';
+import { useMediaQuery } from '@mantine/hooks';
+import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { PublicNav, type PublicNavItem } from './PublicNav';
 import { BottomTabBar } from './BottomTabBar';
-import { BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
+import { BOTTOM_TAB_HEIGHT, GDS_BOTTOM_TAB_BAR_SIZE } from './BottomTabBar.shared';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
+import { useGdsScrollPadding } from './useGdsScrollPadding.client';
 import { gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
+import { gdsBreakpointByAlias } from './breakpoints';
 
 /** Header presentation variant for {@link PublicShell}. */
 export type PublicShellHeaderVariant = 'default' | 'branded-quiet' | 'compact';
@@ -120,12 +123,13 @@ function InlineMobileNavigation({
   mode: Extract<PublicShellMobileNavigationMode, 'inline-collapse' | 'drawer'>;
 }) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
+  const { t } = useGdsTranslation();
 
   return (
     <Box component="details" hiddenFrom="sm" className={className} ref={detailsRef}>
       <Box
         component="summary"
-        aria-label={mode === 'drawer' ? 'Open site navigation drawer' : 'Open site navigation'}
+        aria-label={mode === 'drawer' ? t('gds.publicShell.openNavigationDrawer', "Open site navigation drawer") : t('gds.publicShell.openNavigation', "Open site navigation")}
         style={{
           listStyle: 'none',
           cursor: 'pointer',
@@ -136,7 +140,7 @@ function InlineMobileNavigation({
       >
         <Burger opened={false} aria-hidden />
         <Text size="sm" fw={600} visibleFrom="sm">
-          Menu
+          {t('gds.publicShell.menu', "Menu")}
         </Text>
       </Box>
       <Box
@@ -166,7 +170,8 @@ function InlineMobileNavigation({
  * The governed page frame for public-facing surfaces: a Mantine `AppShell` with a
  * branded header, desktop navigation, an actions slot, main content, an optional
  * footer, and one of several mobile-navigation modes (sheet, inline-collapse,
- * drawer, or bottom-tab). Compose page content as its children.
+ * drawer, or bottom-tab). Compose page content as its children. In-page jumps stop below the
+ * header and above a phone bar.
  */
 export function PublicShell({
   brand,
@@ -227,6 +232,11 @@ export function PublicShell({
   const fillsContainer = centered && contentFill === 'container';
   const headerSize = `calc(${headerHeight} + var(--gds-safe-area-inset-top, 0px))`;
   const footerSize = usesSheetMobileNavigation ? gdsShellFooterHeight(scaled('var(--gds-layout-footer-height, 68px)')) : undefined;
+  const belowSm = useMediaQuery(`(max-width: ${gdsBreakpointByAlias.sm})`) === true;
+  // A bounded shell scrolls in its container, and a tall header scrolls away with the page.
+  useGdsScrollPadding('top', fillsContainer || headerRow.tall ? undefined : headerSize);
+  useGdsScrollPadding('bottom', fillsContainer ? undefined
+    : footerSize ?? (usesBottomTabNavigation && belowSm ? GDS_BOTTOM_TAB_BAR_SIZE : undefined));
   // `AppShell` writes its offsets to the document root, where an enclosing shell's values win. A
   // bounded shell therefore declares its own on its root element.
   const containerStyle = fillsContainer

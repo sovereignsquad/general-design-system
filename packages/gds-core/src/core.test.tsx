@@ -3271,7 +3271,7 @@ describe('@sovereignsquad/gds-core', () => {
 
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Continue with Google' })).toBeInTheDocument();
-    expect(screen.getByText('account linking')).toBeInTheDocument();
+    expect(screen.getByText('Account linking')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('GitHub could not finish account linking.');
     expect(screen.getByText('Disabled by tenant policy.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue as guest' })).toBeInTheDocument();
