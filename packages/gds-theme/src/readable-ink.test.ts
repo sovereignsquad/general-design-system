@@ -1,4 +1,5 @@
 import { defaultCssVariablesResolver, mergeMantineTheme, type MantineTheme } from '@mantine/core';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createBrandTheme } from './brand-tokens';
 import { contrastRatio, luminance, mixCssColors, parseCssColor, resolveOpaque, toRgbString } from './color-math';
@@ -6,6 +7,8 @@ import { GDS_REFERENCE_SURFACES } from './readable-ink';
 import { resolveGdsThemePreset } from './theme-presets';
 import { createPublicBrandTheme, gdsTheme } from './theme';
 import { getGdsVibeThemeCssVariables, getGdsVibeThemes } from './vibe-themes';
+
+const MANTINE_MAJOR = JSON.parse(readFileSync('node_modules/@mantine/core/package.json', 'utf8')).version.split('.')[0];
 
 type Scheme = 'light' | 'dark';
 type Vars = Record<string, string>;
@@ -60,7 +63,7 @@ describe('outline and subtle controls on every preset (#1326)', () => {
   it.each([
     ['ActionIcon', undefined, 3],
     ['Button', 'red', 4.5],
-  ] as const)('%s color=%s holds %d:1, and a readable one keeps its colour', (component, color, minimum) => {
+  ] as const)('%s color=%s holds %d:1, and a readable one keeps its colour', async (component, color, minimum) => {
     const changed: string[] = [];
     for (const { id, scheme, theme, surfaces } of cases) {
       for (const variant of ['outline', 'subtle'] as const) {
@@ -73,7 +76,8 @@ describe('outline and subtle controls on every preset (#1326)', () => {
         changed.push(`${id} ${scheme} ${variant} ${was.toFixed(2)} ${is.toFixed(2)}`);
       }
     }
-    expect(changed).toMatchSnapshot();
+    // Mantine 9 paints darker labels on subtle controls, so fewer of them change there.
+    await expect(`${changed.join('\n')}\n`).toMatchFileSnapshot(`./__snapshots__/readable-ink.${component}.mantine-${MANTINE_MAJOR}.txt`);
   });
 
   it('draws the border of an outline control in its label colour', () => {

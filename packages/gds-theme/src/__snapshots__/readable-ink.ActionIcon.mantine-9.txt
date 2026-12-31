@@ -1,0 +1,15 @@
+high-contrast dark outline 2.09 10.59
+harbor dark outline 2.77 4.55
+ochre dark outline 2.64 4.43
+sunset light outline 2.42 4.05
+oceanic light outline 2.68 4.18
+forest light outline 2.26 4.17
+ruby light outline 2.99 3.50
+amber light outline 1.80 3.52
+amber light subtle 2.89 4.25
+neon-night light outline 1.97 3.56
+aurora light outline 2.45 3.78
+mint light outline 1.93 3.50
+warm light outline 2.49 4.16
+gilded light outline 1.76 3.44
+gilded light subtle 2.83 4.16
