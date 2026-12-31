@@ -37,6 +37,13 @@ All notable policy changes to the General Design System are recorded here.
 - **Red themes.** `variant="filled"` on a button is no longer painted as destructive when the theme's primary is red, as in `ruby`.
 - **Contrast gate.** `runGdsContrastGate` measures the text on what is painted behind it, names the element and the ratio, and counts what it cannot measure. It failed every button without a fill and measured none.
 - **Compliance scanner.** A markup string in a test file, such as an `alert()` payload, is no longer reported as a browser dialog. A real call in a test file still is.
+- **Toned buttons.** `GdsButton tone="danger"` with `outline` or `subtle` has its colour and border without a theme preset. Both were missing.
+- **Visibility per breakpoint.** `GdsResponsiveVisibility` follows its breakpoints also when `base` is set.
+- **Message thread.** Avatar initials without a colour take the text colour; they were about 3:1. This holds for every `Avatar`.
+- **Product card.** A long status wraps in a narrow card, and a metadata value may be a block, such as a badge, without a hydration error.
+- **Listing card overlay.** The pick badge has a dark pill in the dark scheme too, and a string as `mediaOverlay` stands on the same pill.
+- **Admin table on a phone.** `AdminDataTable` with `renderMobileCard` shows the cards without a frame around them.
+- **Server-rendered presets.** The CSS of `getGdsThemePresetDocument` no longer keeps a light card colour in the dark scheme, which made the cards of `wireframe` white.
 - `AuthShell` takes `intentBadge={false}`, `contentVerticalAlign="center"` and `maxContentWidth`.
 
 ### Faults found in consumer apps (#1324)

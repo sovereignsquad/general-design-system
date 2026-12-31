@@ -22,7 +22,7 @@ describe('getGdsThemePresetDocument (#1093)', () => {
     const document = getGdsThemePresetDocument(id);
     const scope = `:root[data-gds-theme-preset='${id}']`;
     expect(block(document.css, scope)).toEqual(getGdsVibeThemeCssVariables(id, 'light'));
-    expect(block(document.css, `${scope}[data-mantine-color-scheme='dark']`)).toEqual(getGdsVibeThemeCssVariables(id, 'dark'));
+    expect(block(document.css, `${scope}[data-mantine-color-scheme='dark']`)).toMatchObject(getGdsVibeThemeCssVariables(id, 'dark'));
   });
 
   it.each(getGdsThemePresets().map(({ id }) => id))('sets the %s attributes the preset rules key on', (id) => {
@@ -67,5 +67,12 @@ describe('getGdsThemePresetDocument (#1093)', () => {
     const styles = read('styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(styles.match(/@import[^;]*;/g)).toEqual(["@import './fonts.css';", "@import '@mantine/core/styles.css';", "@import '@mantine/notifications/styles.css';"]);
     expect(styles.trimStart().startsWith("@import './fonts.css';")).toBe(true);
+  });
+
+  it('clears a light card surface that the dark scheme does not set', () => {
+    const { css } = getGdsThemePresetDocument('wireframe');
+    const dark = css.slice(css.indexOf("[data-mantine-color-scheme='dark']"));
+    expect(css).toContain('--gds-vibe-card: #ffffff');
+    expect(dark).toContain('--gds-vibe-card: initial');
   });
 });

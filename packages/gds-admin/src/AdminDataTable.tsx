@@ -109,17 +109,21 @@ export function AdminDataTable<T extends Record<string, unknown>>({
   const shouldRenderRows = rows.length > 0 && state !== 'error' && state !== 'permission-limited';
   const stateProps = stateBlockFor(state, error, empty);
 
+  // On a phone the row cards stand on the page, without the frame of the table.
+  const showsCards = shouldRenderRows && Boolean(renderMobileCard);
+  const inset = showsCards ? { base: 0, sm: 'panel-padding' } : 'panel-padding';
+
   return (
-    <Paper withBorder p={0} data-gds-admin-table-state={state}>
+    <Paper withBorder p={0} data-gds-admin-table-state={state} data-gds-admin-table-cards={showsCards ? '' : undefined}>
       {(toolbar || actions) ? (
-        <Group justify="space-between" align="center" gap="inline-gap" p="panel-padding" wrap="wrap">
+        <Group justify="space-between" align="center" gap="inline-gap" py="panel-padding" px={inset} wrap="wrap">
           {toolbar}
           {actions}
         </Group>
       ) : null}
 
       {caption ? (
-        <Text size="sm" c="dimmed" px="panel-padding" pb="panel-padding-xtight">
+        <Text size="sm" c="dimmed" px={inset} pb="panel-padding-xtight">
           {caption}
         </Text>
       ) : null}
@@ -131,7 +135,7 @@ export function AdminDataTable<T extends Record<string, unknown>>({
       ) : (
         <>
           {renderMobileCard ? (
-            <Box hiddenFrom="sm" p="panel-padding">
+            <Box hiddenFrom="sm">
               <Group gap="inline-gap" align="stretch">
                 {rows.map((row, index) => (
                   <Box key={getRowKey(row, index)} w="100%">

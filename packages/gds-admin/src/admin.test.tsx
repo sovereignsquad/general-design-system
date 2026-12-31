@@ -384,4 +384,12 @@ describe('@sovereignsquad/gds-admin', () => {
     expect(screen.getByText('Acme Corp')).toBeInTheDocument();
     expect(screen.queryByText('No media')).not.toBeInTheDocument();
   });
+
+  it('marks the table that shows cards on a phone, so the outer frame goes there', () => {
+    const table = { rows: [{ id: '1', name: 'Ada' }], columns: [{ key: 'name', header: 'Name' }], getRowKey: (row: { id: string }) => row.id };
+    const { container } = renderWithGds(
+      <><AdminDataTable {...table} /><AdminDataTable {...table} renderMobileCard={(row) => <p>{row.name}</p>} /><AdminDataTable {...table} rows={[]} renderMobileCard={() => null} /></>,
+    );
+    expect([...container.querySelectorAll('[data-gds-admin-table-state]')].map((node) => node.hasAttribute('data-gds-admin-table-cards'))).toEqual([false, true, false]);
+  });
 });

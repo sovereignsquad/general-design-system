@@ -91,7 +91,7 @@ export function ProductCard({
 
           <Group gap="inline-gap-xtight" align="center" wrap="nowrap" flex="none" maw="100%" ms="auto">
             {typeof status === 'string' ? (
-              <Badge variant="light" miw={0}>{status}</Badge>
+              <Badge variant="light" miw={0} h="auto" mih="var(--badge-height)" styles={{ label: { whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' } }}>{status}</Badge>
             ) : (
               status
             )}
@@ -127,7 +127,7 @@ export function ProductCard({
                 <Text size="sm" c="dimmed">
                   {item.label}
                 </Text>
-                <Text size="sm" fw={500} ta="right">
+                <Text component="div" size="sm" fw={500} ta="right">
                   {item.value}
                 </Text>
               </Group>

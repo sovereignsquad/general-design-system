@@ -205,16 +205,29 @@ function visibilityStyle(value: GdsVisibilityValue | undefined): CSSProperties {
   return {};
 }
 
+const pixelProperties = new Set(['height', 'margin', 'width']);
+
+function declarationsOf(style: CSSProperties) {
+  return Object.entries(style)
+    .map(([key, value]) => `${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}:${value}${value !== 0 && typeof value === 'number' && pixelProperties.has(key) ? 'px' : ''};`)
+    .join('');
+}
+
 function visibilityCss(className: string, visibility: GdsResponsiveValue<GdsVisibilityValue> | undefined) {
   const normalized = normalizeResponsiveValue(visibility);
-  return Object.entries(normalized.breakpoints)
-    .filter((entry): entry is [Exclude<GdsLayoutBreakpoint, 'base'>, GdsVisibilityValue] => entry[1] !== undefined)
-    .map(([breakpoint, value]) => {
-      const style = visibilityStyle(value);
-      const declarations = Object.entries(style).map(([key, nextValue]) => `${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}:${nextValue};`).join('');
-      return declarations ? `@media (min-width: ${breakpointPixels[breakpoint]}px){.${className}{${declarations}}}` : '';
-    })
+  const entries = Object.entries(normalized.breakpoints)
+    .filter((entry): entry is [Exclude<GdsLayoutBreakpoint, 'base'>, GdsVisibilityValue] => entry[1] !== undefined);
+  // An inline base value would outrank the media queries, so with breakpoints it is a rule too.
+  const base = entries.length && normalized.base ? `.${className}{${declarationsOf(visibilityStyle(normalized.base))}}` : '';
+  return base + entries
+    .map(([breakpoint, value]) => `@media (min-width: ${breakpointPixels[breakpoint]}px){.${className}{${declarationsOf(visibilityStyle(value))}}}`)
     .join('');
+}
+
+/** `props` without a `visibility` that changes per breakpoint, which the class rules carry. */
+function inlineProps(props: GdsSafeStyleProps): GdsSafeStyleProps {
+  const responsive = Object.values(normalizeResponsiveValue(props.visibility).breakpoints).some((value) => value !== undefined);
+  return responsive ? { ...props, visibility: undefined } : props;
 }
 
 /**
@@ -287,7 +300,7 @@ export function gdsStyle(props: GdsSafeStyleProps = {}): Omit<GdsStyleContract, 
 /** Resolves safe-style props into a full {@link GdsStyleContract} — a deterministic hashed class name, inline style, breakpoint CSS, and data attributes tagged with `id`. */
 export function createGdsStyleContract(id: string, props: GdsSafeStyleProps = {}): GdsStyleContract {
   const className = hashSafeStyle(`${id}:${JSON.stringify(props)}`);
-  const resolved = gdsStyle(props);
+  const resolved = gdsStyle(inlineProps(props));
   return {
     className,
     css: visibilityCss(className, props.visibility),

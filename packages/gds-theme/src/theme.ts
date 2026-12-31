@@ -281,6 +281,10 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-avatar)',
       },
+      // Mantine's grey initials are about 3:1 on their own tint.
+      vars: (_theme: unknown, props: { color?: unknown; variant?: unknown }) => ({
+        root: props.color || (props.variant && props.variant !== 'light') ? {} : { '--avatar-color': 'var(--gds-text-primary)' },
+      }),
     },
     Pill: {
       vars: (_theme: unknown, props: SizeProps) => ({
