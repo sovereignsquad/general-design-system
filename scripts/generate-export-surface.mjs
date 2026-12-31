@@ -24,7 +24,7 @@ const otherSubpaths = (name) => {
   const manifest = JSON.parse(readFileSync(resolve(root, 'packages', dir, 'package.json'), 'utf8'));
   return Object.keys(manifest.exports ?? {})
     .filter((key) => !['.', './client', './server', './package.json'].includes(key))
-    .filter((key) => !key.endsWith('.css') && !/^\.\/locales\/lazy\/./.test(key))
+    .filter((key) => !key.endsWith('.css') && !key.endsWith('/*') && !/^\.\/locales\/lazy\/./.test(key))
     .map((key) => key.slice(2));
 };
 

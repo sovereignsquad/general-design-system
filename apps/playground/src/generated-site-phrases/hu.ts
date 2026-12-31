@@ -1081,7 +1081,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "Létrehozott képek",
   "Generated Imagery": "Generált képek",
   "Generated schema submit failed.": "A generált séma elküldése sikertelen.",
-  "Georgia, serif": "Georgia, serif",
   "Get started": "Kezdje el",
   "Get the weekly list.": "Szerezd meg a heti listát.",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary",

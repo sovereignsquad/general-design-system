@@ -243,7 +243,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Theme Runtime State** | Runtime preset switching must use `useGdsThemePresetState` for validation, persistence, root runtime attributes, and full-shell application instead of route-local theme state. | `md` |
 | **Long-form Content** | `GdsProse` renders `children` or a `trustedHtml` string with headings, paragraphs, lists (nested and checkbox items), tables, code, quotes, links, rules and media styled from tokens. It never sanitises: `trustedHtml` is inserted as given and event-handler attributes run, so the product sanitises first. Set `lang`/`dir` when the content language differs from the page, `size="sm"` for a compact step or `size="lg"` for a larger one, `inheritColor` on a tinted background, and `component="article"` with an `aria-label` for a named region. It sets no line length and does not renumber headings; `ArticleShell` owns the page column, the typography roles single text runs. Rules live in `@sovereignsquad/gds-theme/styles.css`; there is no framework-free stylesheet yet. | `lg` |
 | **Read-only Markdown** | `GdsMarkdown` renders a Markdown `value` (chat messages, task descriptions, notes, release notes) inside `GdsProse`: paragraphs, headings, nested and task lists, emphasis, quotes, code, rules and links. Tables and reference-style links are shown as text. Raw HTML stays text; only `http`, `https`, `mailto`, `tel` and relative addresses become links, with `rel="noopener noreferrer nofollow ugc"`; images become links, so reading loads nothing remote. Bare URLs and common-suffix domains are linked, and an address over 48 characters is cut on screen while its link name keeps all of it. `tokens` renders mentions and similar as React nodes; `lineBreaks` keeps single newlines. Use `GdsProse` for HTML the product has already sanitised. | `lg` |
-| **Font Lane Registry** | Typography switching should use approved font lanes (`getGdsFontLanes`, `resolveGdsFontLane`, `isGdsFontLaneId`, `getGdsFontLaneStylesheetUrls`, and `applyGdsFontLane`) with governed source metadata, `font-display: swap`, locale coverage, and fallback stacks. | `md` |
+| **Font Lane Registry** | Typography switching should use approved font lanes (`getGdsFontLanes`, `resolveGdsFontLane`, `isGdsFontLaneId`, `applyGdsFontLane` and `createGdsFontStack`), all Google fonts served from the app, with governed source metadata, `font-display: swap`, locale coverage, and fallback stacks. | `md` |
 | **Interactive Card Modes** | Card interactivity should use shared `interactiveMode` semantics (`surface-link`, `surface-button`, `flip`) with keyboard-safe behavior, nested-action isolation, and `aria-expanded` for reveal surfaces. | `md` |
 | **GDS Chart Contract** | Chart-heavy surfaces should use `GdsChart` typed lanes (`line`, `area`, `bar`, `stacked-bar`, `pie`, `donut`, `radar`, `scatter`, `bubble`, `heatmap`, `funnel`, `treemap`, `candlestick`, `sankey`) with package-owned Set A / Set B / Set C registries, validation, rendering-budget guardrails, adapter hook, fallback tables, and state wrappers. | `lg` |
 | **Block Layout Schema** | Page assembly should use `renderGdsLayout`, `validateGdsLayout`, `renderGdsLayoutWithDiagnostics`, `getGdsLayoutTemplates`, `getGdsLayoutTemplate`, `GdsLayoutTemplatePreview`, and schema-driven blocks for repeatable developer composition. Default governed blocks are `hero`, `stats`, `cards-grid`, `table`, `chart`, `filter`, `cta`, and `footer`; product-authored blocks must enter through `registerGdsBlock`. | `lg` |
@@ -364,10 +364,11 @@ GDS typography is governed by the font lane registry. Use it when products need 
 
 - use `getGdsFontLanes()` to present approved lanes only
 - use `resolveGdsFontLane(id)` and `isGdsFontLaneId(id)` for stored or user-provided values
-- use `getGdsFontLaneStylesheetUrls()` when an app wants to preload or attach approved stylesheet URLs
+- import `fonts/zh.css`, `fonts/ja.css` or `fonts/ko.css` for Chinese, Japanese or Korean; `styles.css` serves every other font
+- use `createGdsFontStack(name)` for a Google font that is no lane
 - use `applyGdsFontLane(theme, laneId)` to bind typography into the provider theme
 - keep `font-display: swap`, fallback stacks, and locale coverage from the registry intact
-- do not add route-local `@font-face`, raw Google Fonts URLs, or product-owned font catalogs
+- do not add route-local `@font-face`, Google Fonts URLs, or product-owned font catalogs
 
 ### Interactive Card Rules
 

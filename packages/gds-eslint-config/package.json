@@ -17,6 +17,8 @@
   "files": [
     "index.js",
     "numeric-values.js",
+    "google-fonts.js",
+    "generated-google-fonts.js",
     "generated-design-values.js",
     "generated-accent-background-vars.js"
   ],

@@ -1081,7 +1081,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "생성된 이미지",
   "Generated Imagery": "생성된 이미지",
   "Generated schema submit failed.": "생성된 스키마 제출에 실패했습니다.",
-  "Georgia, serif": "조지아, 세리프",
   "Get started": "시작하기",
   "Get the weekly list.": "주간 목록을 받아보세요.",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapability / getGdsMaturitySummary",

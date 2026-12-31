@@ -37,8 +37,8 @@ for (const packageDir of packages) {
       typeof exportConfig === 'string' ? [exportConfig] : Object.values(exportConfig);
 
     for (const exportTarget of exportTargets) {
-      const resolvedTarget = resolve(packageRoot, exportTarget);
-      if (!existsSync(resolvedTarget)) {
+      const resolvedTarget = resolve(packageRoot, exportTarget.replace(/\*$/, ''));
+      if (!existsSync(resolvedTarget) || (exportTarget.endsWith('*') && walk(resolvedTarget).length === 0)) {
         mismatches.push(`${pkg.name} is missing published export target ${exportTarget}`);
       }
     }

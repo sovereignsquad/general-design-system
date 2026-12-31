@@ -339,6 +339,21 @@ content above it scrolls. No measured heights, no fixed positioning of its own, 
 listeners, no control laid over message text. The phone keyboard is the one measured case, and the
 shell handles it. `verify:anchored-layout-runtime` checks this.
 
+## 21. Fonts are Google fonts, served from the app
+
+Every app built on GDS uses a Google font set in its GDS theme. Inter is the default.
+
+- **A Google font leads every stack.** System fonts are fallback only.
+- **The app serves the files.** No request to `fonts.googleapis.com` or `fonts.gstatic.com`, from a
+  package, the reference site, an example or a consumer app.
+- **Every language renders in its font**, the Noto families for the scripts the brand font lacks.
+- **Known limit:** many mail clients ignore web fonts, so an email shows its fallback there. A PDF
+  embeds the font.
+
+`verify:font-lane-coverage` and `verify:self-hosted-fonts-runtime` check this repository;
+`gds-compliance` reports it in consumer apps. How to add a font:
+[INSTALLATION_GUIDE.md, "Fonts"](INSTALLATION_GUIDE.md#fonts).
+
 ## Portable lesson: a framework silently picking one of two ambiguous configs is a real failure mode
 
 A production outage in a sibling project (the `management` engine repo, built on Next.js, 2026-08-20)

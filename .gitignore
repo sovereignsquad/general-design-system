@@ -20,3 +20,7 @@ audit/theme-coverage-matrix.findings.json
 
 # Packed copy of the root llms.txt, written by the gds prepack script.
 packages/gds/llms.txt
+
+# Font files and licences, copied from the @fontsource packages by the gds-theme build.
+packages/gds-theme/fonts/files/
+packages/gds-theme/fonts/licenses/

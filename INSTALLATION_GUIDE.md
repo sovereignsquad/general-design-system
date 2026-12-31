@@ -258,7 +258,7 @@ Peers: with peer auto-install on, these commands need no peer list. With it off,
 
 Every React root needs two separate steps. `GdsProvider` does not perform the first one.
 
-1. **The stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the bundled Inter font, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
+1. **The stylesheet.** Import `@sovereignsquad/gds/styles.css` exactly once, in the app entry, before your own app styles. It supplies the Mantine core and notifications stylesheets, the Google fonts of every font lane, the default `--gds-*` role, overlay, motion and axis tokens (spacing, radius, elevation, control height, layout, type scale and focus ring), the theme-preset rules, and the global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 2. **The provider.** Mount one `GdsProvider` at the root. It supplies the Mantine theme and its `--mantine-*` variables, color-scheme handling, direction, locale, modals and notifications, and any `--gds-*` variables the theme itself carries (`theme.other.gdsCssVariables`).
 
 > **Mandatory:** import `@sovereignsquad/gds/styles.css` exactly once, before your own app styles. Without it, GDS surfaces — including dropdown/menu/overlay backgrounds — render unstyled (transparent dropdowns). Releases up to `7.4.1` do not export it: use `@sovereignsquad/gds-theme/styles.css` there.
@@ -429,12 +429,12 @@ Never copy `styles.css` into the app, whole or in part, to get past a bundler er
 
 | Mistake | What goes wrong | Fix |
 |---|---|---|
-| The GDS stylesheet is never imported | `GdsProvider` renders, but every `--gds-*` default, the overlay surfaces, the Inter font, the preset rules and the accessibility rules listed in step 1 above are missing. At this version nothing reports it at runtime, and `gds-compliance check` has no rule for it. | Import `@sovereignsquad/gds/styles.css` once in the entry file, then run the [load check](#stylesheet-troubleshooting). |
+| The GDS stylesheet is never imported | `GdsProvider` renders, but every `--gds-*` default, the overlay surfaces, the fonts, the preset rules and the accessibility rules listed in step 1 above are missing. At this version nothing reports it at runtime, and `gds-compliance check` has no rule for it. | Import `@sovereignsquad/gds/styles.css` once in the entry file, then run the [load check](#stylesheet-troubleshooting). |
 | Mantine stylesheets imported directly | Imported instead of `styles.css`: the GDS layer is missing. Imported next to it: the Mantine sheets load twice. | Remove `@mantine/core/styles.css` and `@mantine/notifications/styles.css` imports; keep only `styles.css` (plus `dates.css` when date components render). |
 | A second provider | `GdsProvider` already renders Mantine's `MantineProvider`, `ModalsProvider` and `Notifications` (`packages/gds-theme/src/GdsProvider.tsx`). Another `MantineProvider` gives its subtree a different theme and can write its own `--mantine-*` variables to `:root`; another `Notifications` adds a second notification region. | Mount exactly one `GdsProvider` per React root and none of those three components yourself. |
 | The deprecated theme factory | `extendGdsTheme(...)` is `@deprecated` and kept for internal composition only. In a file listed in `compliance.themeOwnershipPaths`, `gds-compliance` reports it as `theme.noncanonical-extend-helper`, and a call to Mantine's `createTheme`, `mergeMantineTheme` or `mergeThemeOverrides` as `theme.parallel-branding-layer`. Outside those files nothing reports either. | Use a canonical theme lane: `gdsTheme`, `gdsDarkPublicTheme`, `gdsFlatSurfaceTheme`, `gdsEditorialPublicTheme` or `createPublicBrandTheme(...)`. |
 | A hand-copied fork of `styles.css` | The app gets none of the stylesheet's later fixes or tokens. Rules and tokens the fork lacks behave as if the stylesheet were missing. | Delete the fork and import the package stylesheet. |
-| Inter loaded again | `styles.css` already loads Inter (see [Font lanes](#font-lanes)). A second load through `next/font` or an `@import` requests the same family twice. | Remove the second load. Keep the links from `fontStylesheetUrls`. |
+| Inter loaded again | `styles.css` already serves Inter and the font of every other lane (see [Fonts](#fonts)). A second load through `next/font`, an `@import` or a `<link>` downloads the same family twice. | Remove the second load. |
 
 ## 4. How to use the packages correctly
 
@@ -463,7 +463,7 @@ Use the theme lanes intentionally:
 
 Do not treat `extendGdsTheme(...)` as a consumer branding-layer API. It remains temporarily exported for bounded internal/runtime composition only and should be considered non-canonical for adopters.
 
-Fonts follow [Font lanes](#font-lanes) below.
+Fonts follow [Fonts](#fonts) below.
 
 Mantine components: the names GDS re-exports from `@mantine/core`, and the replacements for names it does not, are in [DEPENDENCY_GOVERNANCE.md, "Mantine boundary"](DEPENDENCY_GOVERNANCE.md#mantine-boundary).
 
@@ -490,63 +490,116 @@ Before introducing a new local surface contract, verify the live catalog first:
 - `.../patterns/access` for auth, upload, recovery, sharing, and staged public flows
 - `.../patterns/feedback` for state messaging, alerts, badges, modals, drawers, and responsive ergonomics
 
-### Font lanes
+### Fonts
 
-`styles.css` loads one font: Inter, the static lane. It first imports `packages/gds-theme/fonts.css`, which holds only the `fonts.googleapis.com` `@import` and sets the requested weights. That import requests Inter only. The default `inter` lane's stack (`resolveGdsFontLane('inter').body`) names Noto families after Inter for scripts Inter does not cover, and those render only where the device already has them. Do not load Inter again through `next/font` or an `@import` of your own; GDS has no option to drop its own Inter import at this version.
+Every GDS app uses a Google font set in its GDS theme, and serves the files itself. System fonts are fallback only. A visitor's browser never contacts Google.
 
-| App | What loads the fonts |
+`styles.css` needs nothing extra. It declares the fonts of every built-in lane, split by script, and the bundler copies the files into the app's build with the rest. A browser downloads a file only when the page shows a character of its range in its family: a plain English page on the default lane downloads one file, Inter Latin (48 KB).
+
+| App | What it does |
 |---|---|
-| Uses the default lane, built with Vite or Next.js (Turbopack or webpack, App Router or Pages Router) | `styles.css` loads Inter. Nothing to add. |
-| Renders one preset with `getGdsThemePresetDocument` | A `<link rel="stylesheet">` for each entry of `fontStylesheetUrls`. The list has every lane the preset uses, Inter included. |
-| Switches presets or lanes with `useGdsThemePresetState` | `styles.css` loads Inter, and the hook adds a `<link>` for every other lane in use. |
-| Uses another bundler, or binds a lane with `applyGdsFontLane` | A `<link rel="stylesheet">` to `resolveGdsFontLane(id).cssImportUrl`, for Inter with the id `GDS_STATIC_FONT_LANE`. |
+| Uses the default lane | Nothing. Inter is the default. |
+| Uses another lane, one preset or runtime switching (`applyGdsFontLane`, `getGdsThemePresetDocument`, `useGdsThemePresetState`) | Nothing. Delete the `<link>` to `cssImportUrl` or `fontStylesheetUrls` if the app has one. |
+| Shows Chinese, Japanese or Korean | Imports the [stylesheet of that language](#chinese-japanese-and-korean). |
+| Has a brand font that is no lane | [Any other Google font](#any-other-google-font). |
+| Serves a page that no bundler builds | [Plain HTML](#plain-html). |
 
-A browser ignores an `@import` that follows a rule, so a bundler that leaves the font `@import` in the middle of its output loads no Inter. `npm run verify:umbrella-stylesheets` checks the Vite and Next.js builds named above. In any other build, look for a request to `fonts.gstatic.com` in the network panel; how the text looks proves nothing on a device that has Inter installed. When `styles.css` and a `<link>` both load Inter, the browser downloads the font file once.
-
-- `getGdsFontLanes()` returns the registered lanes, each with its fallback stack, locale coverage, `source`, `loadStrategy` and, for web fonts, `cssImportUrl`. It is the list; this guide does not copy it.
+- `getGdsFontLanes()` returns the lanes, each with its stacks, locale coverage, `source` and `loadStrategy`. It is the list; this guide does not copy it.
 - `resolveGdsFontLane(id)` falls back to `inter` for an unknown or empty id, and `isGdsFontLaneId(id)` tests one. A stored preference (cookie, database row) holds a lane id, never a family name.
-- `applyGdsFontLane(theme, laneId)` writes the lane's body, heading and mono stacks into a theme override. It loads nothing. `useGdsThemePresetState` adds the lane's stylesheet link when the lane is switched at runtime; an app that binds a non-default lane without it links the lane's `cssImportUrl` itself. `getGdsFontLaneStylesheetUrls()` lists every lane URL for preloading.
+- `applyGdsFontLane(theme, laneId)` writes the lane's body, heading and mono stacks into a theme override.
 - `resolveGdsTypographyTokens(axis, themeId, knownLaneIds)` throws `GdsAxisError` for a lane id outside `knownLaneIds`.
-- Do not add local font catalogs, route-local `@font-face`, or Google Fonts links outside the registry, except under the exception below.
+- `cssImportUrl`, `getGdsFontLaneStylesheetUrls()` and the now empty `fontStylesheetUrls` are deprecated.
+- A content security policy needs `font-src 'self' data:` (Vite inlines files under 4 KB; without `data:` a few rare characters use a device font). `fonts.googleapis.com` and `fonts.gstatic.com` can leave the policy.
+- The licence of each font is in `node_modules/@sovereignsquad/gds-theme/fonts/licenses/`, and in the `@fontsource-variable/noto-sans-*` packages. All are under the SIL Open Font License, which allows serving them with an app.
 
-#### Unregistered brand font
+#### Chinese, Japanese and Korean
 
-The lane registry is closed to consumers at this version. No exported function registers a lane, and `GdsFontLaneSource` in `packages/gds-theme/src/font-lanes.ts` has only the `'system'` and `'google-fonts-compatible'` sources, so self-hosted files, `next/font` output and licensed faces cannot become lanes. `createBrandTheme`'s `fonts` and `createPublicBrandTheme`'s `overrides` accept any family string; GDS neither checks it against the registry nor loads it.
-
-A product whose brand face is not a lane uses it only under an approved exception:
-
-1. Add an `approvedExceptions` entry to `gds-adoption.json` with `category: "package-coverage-gap"` and a `scope` that lists only the files that load or apply the font. It needs the fields the schema requires (`schemas/gds-adoption.schema.json`) and those `gds-compliance` requires (`EXCEPTION_REQUIRED_FIELDS` in `packages/gds-compliance/index.js`); `gds-compliance validate-manifest` names any that are missing. Name the locales the face covers in `reason`, and set `exitCondition` to the face becoming a registered lane.
-2. Load the face with `font-display: swap` (`display: 'swap'` in `next/font`), so text is never invisible while it loads.
-3. Hand the family to the theme through a CSS custom property defined on `<html>`. Mantine declares `--mantine-font-family` on `:root` (`GdsProvider`'s `cssVariablesSelector` defaults to `:root`), so a variable defined on a lower element does not reach it.
-4. Keep a lane stack after the brand family and give the `var()` a fallback. Non-Latin text then still renders, and an undefined variable resolves to the lane stack. Without the fallback, an undefined variable invalidates the whole declaration and the text inherits the browser's default font.
+These fonts hold thousands of characters: their stylesheets alone are 26 to 45 KB compressed, so `styles.css` leaves them out. An app that shows one of the languages imports its stylesheet. The files are in regular dependencies of `gds-theme` (15 MB on disk together), cut into about 120 parts each, and a page downloads only the parts it needs.
 
 ```ts
-// theme.ts
-import { createPublicBrandTheme, resolveGdsFontLane } from '@sovereignsquad/gds-theme/client';
+import '@sovereignsquad/gds/fonts/ja.css'; // also zh.css and ko.css; split install: @sovereignsquad/gds-theme/fonts/ja.css
+```
 
-const lane = resolveGdsFontLane('inter');
+An app with a language switch loads each with its language. This works in Vite, and in a client component of the Next.js App Router with Turbopack and webpack:
+
+```ts
+const languageFonts: Record<string, (() => Promise<unknown>) | undefined> = {
+  zh: () => import('@sovereignsquad/gds/fonts/zh.css'),
+  ja: () => import('@sovereignsquad/gds/fonts/ja.css'),
+  ko: () => import('@sovereignsquad/gds/fonts/ko.css'),
+};
+
+useEffect(() => void languageFonts[locale]?.(), [locale]);
+```
+
+Without the import the text still shows, in the device's own font. In development `GdsProvider` warns when the page is in one of the languages and no stylesheet declares its font. The three languages draw the same characters differently, so the font follows `<html lang>`, which `GdsProvider` sets.
+
+#### Any other Google font
+
+`createBrandTheme` (`fonts`) and `createPublicBrandTheme` (`overrides`) take any Google font by its family name. The family leads the stack, and the GDS fallback for every language follows. `createGdsFontStack(name, 'sans' | 'serif' | 'mono')` returns the same stack for a hand-written theme. GDS declares the files of the lanes only, so add the files of the font in one of two ways:
+
+1. **Any bundler.** `npm install @fontsource-variable/lora`, or `@fontsource/<name>` for a font without a variable version, and import it once next to `styles.css`:
+
+```ts
+// main.tsx or app/layout.tsx
+import '@sovereignsquad/gds/styles.css';
+import '@fontsource-variable/lora';
+
+// theme.ts
+import { createPublicBrandTheme } from '@sovereignsquad/gds-theme/client';
 
 export const appTheme = createPublicBrandTheme({
-  overrides: {
-    headings: { fontFamily: `var(--font-brand-display, ${lane.heading}), ${lane.heading}` },
-  },
+  overrides: { headings: { fontFamily: 'Lora' } },
 });
 ```
 
-Per-tenant or per-page faces (a partner face on one report) have no lane mechanism; scope the exception to that surface.
-
-#### `next/font`
-
-`next/font` output is not a lane. Use it only for an unregistered brand face under the exception above: set `display: 'swap'` and a `variable`, put the font's `variable` class on `<html>` in the root layout, and read the variable in the theme as shown above. Do not use it for Inter, which `styles.css` already loads, or for a face that is already a lane.
+2. **Next.js.** `next/font/google` downloads the files at build time and serves them from the app. Set a `variable`, put its class on `<html>`, and name the variable in the theme. Mantine declares `--mantine-font-family` on `:root`, so a class on a lower element does not reach it.
 
 ```tsx
 // app/layout.tsx (excerpt)
-import { Anton } from 'next/font/google';
+import { Lora } from 'next/font/google';
 
-const brandDisplay = Anton({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-brand-display' });
+const brand = Lora({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-brand' });
 
-// <html lang="en" className={brandDisplay.variable}>
+// <html lang="en" className={brand.variable}>
+// theme.ts: headings: { fontFamily: 'var(--font-brand, Lora)' }
 ```
+
+Give a `var()` its own fallback: an undefined variable without one invalidates the declaration, and the text takes the browser's default font. Do not load Inter or another lane's font a second time.
+
+A font that is no Google font does not lead a stack. `gds-compliance` reports it as a warning (`font.not-google`), and as an error from 8.0.0.
+
+#### Plain HTML
+
+```bash
+npx --package=@sovereignsquad/gds-theme gds-theme-fonts ./public --languages ja
+```
+
+copies `fonts.css`, `fonts/files/`, `fonts/licenses/` and, for each language named, `fonts/<language>.css` into the folder. The page links the stylesheets and names the font:
+
+```html
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/fonts/ja.css">
+<style>body { font-family: Inter, "Inter Fallback", "Noto Sans JP Variable", sans-serif; }</style>
+```
+
+#### Faster first paint
+
+- Every face has `font-display: swap`: text shows at once in a device font sized to the metrics of the Google font (`Inter Fallback`, sized from Arial), so little moves when the file arrives. The stand-in needs Arial or Times New Roman on the device; where they are missing, the next font shows until the file arrives.
+- Preload the one file the first screen needs, and no more. `Inter` Latin covers English and most Western European text; add `inter-latin-ext-wght-normal.woff2` for Hungarian. The path needs `@sovereignsquad/gds-theme` in the app's own dependencies.
+
+```tsx
+// Next.js, app/layout.tsx
+const inter = new URL('@sovereignsquad/gds-theme/fonts/files/inter-latin-wght-normal.woff2', import.meta.url).href;
+// in <head>: <link rel="preload" href={inter} as="font" type="font/woff2" crossOrigin="" />
+
+// Vite
+import inter from '@sovereignsquad/gds-theme/fonts/files/inter-latin-wght-normal.woff2?url';
+```
+
+#### Email and PDF
+
+Many mail clients ignore web fonts, Gmail and Outlook among them. An email leads with the Google font and shows in the fallback there, so choose a fallback that looks right: `Inter, Arial, sans-serif`. A PDF embeds the font: give the generator the font file or let a browser print the page, and check the font list of the result.
 
 ## 5. Required governance setup
 

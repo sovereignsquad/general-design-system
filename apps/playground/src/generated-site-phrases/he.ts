@@ -1081,7 +1081,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "דימויים שנוצרו",
   "Generated Imagery": "דימויים שנוצרו",
   "Generated schema submit failed.": "שליחת הסכימה שנוצרה נכשלה.",
-  "Georgia, serif": "ג'ורג'יה, סריף",
   "Get started": "התחל",
   "Get the weekly list.": "קבלו את הרשימה השבועית.",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary",

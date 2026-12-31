@@ -23,6 +23,8 @@ import '@sovereignsquad/gds/styles.css';
 
 `dates.css` (`@sovereignsquad/gds/dates.css`) is the second sheet, needed only when a GDS date component renders.
 
+The stylesheet serves its Google fonts from your app; no request goes to Google. For Chinese, Japanese or Korean text also import `@sovereignsquad/gds/fonts/zh.css`, `@sovereignsquad/gds/fonts/ja.css` or `@sovereignsquad/gds/fonts/ko.css`. Other Google fonts: https://github.com/sovereignsquad/general-design-system/blob/main/INSTALLATION_GUIDE.md#fonts
+
 2. Wrap the app once in `GdsProvider`, then compose components:
 
 ```tsx

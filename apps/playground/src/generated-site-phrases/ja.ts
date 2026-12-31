@@ -1081,7 +1081,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "生成された画像",
   "Generated Imagery": "生成された画像",
   "Generated schema submit failed.": "生成されたスキーマの送信に失敗しました。",
-  "Georgia, serif": "ジョージア、セリフ体",
   "Get started": "始めましょう",
   "Get the weekly list.": "週間リストを取得します。",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapabilities / getGdsMaturitysummary",

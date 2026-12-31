@@ -746,7 +746,7 @@
       "variable": "--mantine-font-family",
       "classification": "governed",
       "declaredIn": "gdsTheme.fontFamily",
-      "value": "var(--gds-font-family-body, Inter, system-ui, Avenir, Helvet",
+      "value": "var(--gds-font-family-body, Inter, system-ui, sans-serif)",
       "files": [
         "packages/gds-core/src/GdsGeneratedAvatar.tsx",
         "packages/gds-core/src/GdsLogoFallback.tsx"
@@ -756,7 +756,7 @@
       "variable": "--mantine-font-family-monospace",
       "classification": "governed",
       "declaredIn": "gdsTheme.fontFamilyMonospace",
-      "value": "var(--gds-font-family-mono, ui-monospace, SFMono-Regular, Me",
+      "value": "var(--gds-font-family-mono, \"JetBrains Mono\", ui-monospace, ",
       "files": [
         "packages/gds-core/src/StyleUtilities.tsx"
       ]

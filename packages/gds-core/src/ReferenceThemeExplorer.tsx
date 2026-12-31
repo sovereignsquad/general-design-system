@@ -267,7 +267,7 @@ function AthleteGoldReferenceSurface({ copy }: { copy: ExplorerCopy }) {
                 ? `linear-gradient(90deg, ${athleteGold.accent} 0%, ${athleteGold.accent} 50%, ${athleteGold.primary} 50%, ${athleteGold.primary} 100%)`
                 : `linear-gradient(135deg, ${athleteGold.accent}, ${athleteGold.primary})`,
               boxShadow: athleteGold.flatSurfaces ? undefined : `0 18px 38px ${athleteGold.glow}`,
-              fontFamily: 'Georgia, serif',
+              fontFamily: 'var(--gds-font-family-display)',
               fontSize: 28,
               fontWeight: 800,
             }}

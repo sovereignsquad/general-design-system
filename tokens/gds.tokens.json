@@ -4002,45 +4002,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "default semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "default semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "default semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -11656,45 +11656,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "high-contrast semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "high-contrast semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "high-contrast semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -19325,45 +19325,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "colorblind-safe semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "colorblind-safe semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "colorblind-safe semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -26994,45 +26994,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "dark-public semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "dark-public semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "dark-public semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -34678,45 +34678,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "flat-surface semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "flat-surface semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "flat-surface semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -42347,45 +42347,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "editorial semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+          "$value": "\"Instrument Serif\", \"Instrument Serif Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
           "$description": "editorial semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
-                "dark": "\"Instrument Serif\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
+                "light": "\"Instrument Serif\", \"Instrument Serif Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
+                "dark": "\"Instrument Serif\", \"Instrument Serif Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "editorial semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -50001,45 +50001,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "brand semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "brand semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "brand semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -57655,45 +57655,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "partner-discovery semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Jost, \"Jost Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "partner-discovery semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Jost, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Jost, \"Jost Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Jost, \"Jost Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "partner-discovery semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -65309,45 +65309,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "harbor semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+          "$value": "\"Playfair Display\", \"Playfair Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
           "$description": "harbor semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
-                "dark": "\"Playfair Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
+                "light": "\"Playfair Display\", \"Playfair Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
+                "dark": "\"Playfair Display\", \"Playfair Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "harbor semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -72963,45 +72963,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "ochre semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "ochre semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "ochre semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -80617,45 +80617,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "meadow semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "meadow semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Nunito, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Nunito, \"Nunito Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "meadow semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -88316,45 +88316,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "linen semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"DM Serif Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+          "$value": "\"DM Serif Display\", \"DM Serif Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
           "$description": "linen semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"DM Serif Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
-                "dark": "\"DM Serif Display\", Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
+                "light": "\"DM Serif Display\", \"DM Serif Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
+                "dark": "\"DM Serif Display\", \"DM Serif Display Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "linen semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -95970,45 +95970,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"Work Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Work Sans\", \"Work Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "sunset semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Work Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Work Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Work Sans\", \"Work Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Work Sans\", \"Work Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Oswald, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Oswald, \"Oswald Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "sunset semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Oswald, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Oswald, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Oswald, \"Oswald Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Oswald, \"Oswald Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "sunset semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -103624,45 +103624,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "oceanic semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "oceanic semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "oceanic semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -111278,45 +111278,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "forest semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "forest semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "forest semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -118932,45 +118932,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "ruby semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"Space Grotesk\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Space Grotesk\", \"Space Grotesk Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "ruby semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Space Grotesk\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Space Grotesk\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Space Grotesk\", \"Space Grotesk Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Space Grotesk\", \"Space Grotesk Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "ruby semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -126586,45 +126586,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "amber semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "amber semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "amber semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -134270,45 +134270,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "neon-night semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "neon-night semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "neon-night semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -141969,45 +141969,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "skyline semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "skyline semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "skyline semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -149668,45 +149668,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "aurora semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "aurora semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "aurora semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -157352,45 +157352,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "coral semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "coral semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "coral semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -165036,45 +165036,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "mint semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"DM Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"DM Sans\", \"DM Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           "$description": "mint semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                "dark": "\"JetBrains Mono\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "mint semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -172690,45 +172690,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "orchid semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "orchid semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "orchid semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -180374,45 +180374,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "royal semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "royal semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "royal semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -188058,45 +188058,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "warm semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "warm semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "warm semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -195712,45 +195712,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Manrope, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Manrope, \"Manrope Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "gilded semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Manrope, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Manrope, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Manrope, \"Manrope Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Manrope, \"Manrope Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Cinzel, Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
+          "$value": "Cinzel, \"Cinzel Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
           "$description": "gilded semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Cinzel, Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif",
-                "dark": "Cinzel, Georgia, \"Times New Roman\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", serif"
+                "light": "Cinzel, \"Cinzel Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif",
+                "dark": "Cinzel, \"Cinzel Fallback\", \"Source Serif 4\", \"Source Serif 4 Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), Georgia, \"Times New Roman\", serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "gilded semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -203366,45 +203366,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "cosmic semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Plus Jakarta Sans\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Syne, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Syne, \"Syne Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "cosmic semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Syne, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Syne, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Syne, \"Syne Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Syne, \"Syne Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "cosmic semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -211020,45 +211020,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "monochrome semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "monochrome semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Archivo, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Archivo, \"Archivo Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "monochrome semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -218674,45 +218674,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "wireframe semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "wireframe semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "\"Patrick Hand\", Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "\"Patrick Hand\", \"Patrick Hand Fallback\", Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "wireframe semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }
@@ -226328,45 +226328,45 @@
         },
         "font-family-body": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "cobalt semantic role \"font-family-body\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-body",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-display": {
           "$type": "fontFamily",
-          "$value": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "$value": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
           "$description": "cobalt semantic role \"font-family-display\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-display",
               "lane": "semantic",
               "scheme": {
-                "light": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-                "dark": "Inter, Inter, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+                "light": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+                "dark": "Inter, \"Inter Fallback\", \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\"), system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
               }
             }
           }
         },
         "font-family-mono": {
           "$type": "fontFamily",
-          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
+          "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
           "$description": "cobalt semantic role \"font-family-mono\" — the value GDS components render for this role.",
           "$extensions": {
             "com.sovereignsquad.gds": {
               "role": "font-family-mono",
               "lane": "semantic",
               "scheme": {
-                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\"",
-                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", \"Noto Sans SC\", \"Noto Sans JP\", \"Noto Sans KR\""
+                "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")",
+                "dark": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, \"Noto Sans\", \"Noto Sans Hebrew\", \"Noto Sans Arabic\", var(--gds-font-family-cjk, \"Noto Sans SC\", \"Noto Sans SC Variable\", \"Noto Sans JP\", \"Noto Sans JP Variable\", \"Noto Sans KR\", \"Noto Sans KR Variable\")"
               }
             }
           }

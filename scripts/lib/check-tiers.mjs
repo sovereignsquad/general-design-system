@@ -23,6 +23,7 @@ const SECONDS = {
   'npm run verify:enlarged-text-runtime': 75,
   'npm run verify:invalid-field-border-runtime': 40,
   'npm run verify:consumer-theme-runtime': 70,
+  'npm run verify:self-hosted-fonts-runtime': 95,
 };
 const DEFAULT_SECONDS = 20;
 

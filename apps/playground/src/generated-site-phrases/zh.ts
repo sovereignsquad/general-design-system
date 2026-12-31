@@ -1081,7 +1081,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "Generated imagery": "生成的图像",
   "Generated Imagery": "生成的图像",
   "Generated schema submit failed.": "生成的架构提交失败。",
-  "Georgia, serif": "乔治亚州，衬线体",
   "Get started": "开始使用",
   "Get the weekly list.": "获取每周列表。",
   "getGdsRecommendedMaturityCapabilities / getGdsMaturitySummary": "getGdsRecommendedMaturityCapability / getGdsMaturitySummary",

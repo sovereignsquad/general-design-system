@@ -372,46 +372,42 @@ and pushes every consuming app to rediscover and solve that locally.
 - The script list is **derived** from `gdsLocaleMetadata` via `getGdsLocaleScripts()`, never
   written out. Adding a locale in a new script makes the font map incomplete and **fails the
   build** rather than shipping a lane that cannot draw it.
-- Fonts load from `fonts.googleapis.com` only, always with `display=swap`.
-- Naming a family in a stack does not load it. Each lane's `cssImportUrl` requests the Noto
-  families together with the lane's own face, except on the default `inter` lane: its font comes
-  from the static import in `packages/gds-theme/styles.css`, which requests Inter only, and
-  `useGdsThemePresetState` adds no lane stylesheet for it. On the default lane, glyphs Inter
-  lacks render from a locally installed Noto family when one exists, otherwise from the system
-  fallback at the end of the stack.
+- Every stack leads with a Google font, and the app serves the files. `packages/gds-theme/fonts.css`,
+  which `styles.css` imports, declares the lanes' families and Noto Sans, Hebrew and Arabic with
+  `font-display: swap`. Nothing in GDS asks a Google server for a font.
+- The Chinese, Japanese and Korean families have a stylesheet each, `fonts/zh.css`, `fonts/ja.css`
+  and `fonts/ko.css`, which an app imports for the languages it shows. Their order in a stack is
+  `--gds-font-family-cjk`, which `styles.css` sets by `:root:lang()`: the three languages draw the
+  same characters differently.
+- System fonts follow the Google fonts in every stack. The one exception is code: the default
+  `mono` stack names `monospace` before the Noto families, so columns hold in every language.
 
-### The registry is closed to consumers
+### Fonts outside the registry
 
 The lanes are the module-private array in `packages/gds-theme/src/font-lanes.ts`; read them with
-`getGdsFontLanes()`. There is no registration API. `GdsFontLaneSource` has two members,
-`'system'` and `'google-fonts-compatible'`: no self-hosted, `next/font` or CSS-variable source
-exists, and per-tenant fonts have no lane mechanism. A brand font that is not a lane follows the
-exception path in [`INSTALLATION_GUIDE.md`, Unregistered brand font](INSTALLATION_GUIDE.md#unregistered-brand-font).
+`getGdsFontLanes()`. There is no registration API, and none is needed for a brand font: any Google
+font works by family name in `createBrandTheme` (`fonts`), `createPublicBrandTheme` (`overrides`)
+and `createGdsFontStack`. The app adds its files
+([INSTALLATION_GUIDE.md, "Any other Google font"](INSTALLATION_GUIDE.md#any-other-google-font)).
 
-- `createBrandTheme`'s `fonts` input is not a lane: its families are written into the theme's
-  font stacks without a lane check, and nothing loads them.
 - A stored lane id must be a lane id, not a family name: `resolveGdsFontLane` falls back to
   `inter` for an unknown id, and `resolveGdsTypographyTokens` throws `GdsAxisError` when a
   typography axis names an unregistered lane.
-- `packages/gds-theme/styles.css` loads Inter on every page that imports it, so a second Inter
-  load of the app's own (`next/font` or `@import`) requests the same family twice. No variant of
-  the stylesheet omits that import. The `@import` of the font stays alone in
-  `packages/gds-theme/fonts.css`, as its first statement: webpack lifts a file that starts with
-  such an `@import` to the top of the bundle, with everything else in that file.
-  `verify:umbrella-stylesheets` checks it in production builds.
+- `fonts.css` is generated: `scripts/lib/font-families.mjs` lists the families and the pinned
+  `@fontsource` packages their files are copied from, and `npm run artifacts:refresh` writes the
+  stylesheet. A family is added there and in the lane table together.
+- `gds-compliance` reports a stack led by another font (`font.not-google`) and a request to a
+  Google font server (`font.google-request`) as warnings, and as errors from 8.0.0.
 
 ### Enforcement
 
-`npm run verify:font-lane-coverage`, in the release chain. It derives both sides from the same
-catalog, so it cannot be satisfied by writing a list.
-
-**What it does not prove, stated plainly:** it verifies structure — that each script has a
-declared family, that each lane's stack names it, that coverage is the whole catalog, and that
-loading is from the approved host with `swap`. It does not read the font binaries, so it cannot
-detect a family mapped to a script whose glyphs it does not contain. That mapping is small,
-lives in one place, and every entry is commented; proving real glyph coverage would require
-reading each family's `unicode-range` from the font service live, which is the kind of
-network-dependent assertion already exempted elsewhere in the chain.
+- `verify:font-lane-coverage` compares the locale catalog, the lane stacks and the `@font-face`
+  rules: every lane covers every script, every leading family is declared, every file exists, and
+  no package stylesheet loads from another host.
+- `verify:self-hosted-fonts-runtime` renders every lane in every script, and the reference site in
+  every language, in a browser that reaches only the local server. It fails on text in a device
+  font and on a font request to another host.
+- `verify:umbrella-stylesheets` checks that Vite and Next.js production builds carry the files.
 
 ## Dark-mode rule
 
@@ -1258,7 +1254,7 @@ const { selection, setPreset, setScheme, setFontLane, reset } = useGdsThemePrese
 Runtime rule:
 
 - `useGdsThemePresetState(...)` must set `data-gds-theme-preset`, `data-gds-theme-runtime`, `data-gds-font-lane`, `data-mantine-color-scheme`, and the `--gds-vibe-*` CSS variables on the document root.
-- `useGdsThemePresetState(...)` also loads the active font lane's web font: the default `'inter'` lane's font is loaded statically by `packages/gds-theme/styles.css` (through `fonts.css`), which requests Inter only and none of the Noto families the lane's `cssImportUrl` names; every other lane is loaded on demand via a single non-blocking `<link id="gds-font-lane-stylesheet">`, added/swapped/removed as the lane changes. The package stylesheet must never statically `@import` more than the default lane's font — that duplicates each lane's own governed `cssImportUrl` (font-lanes.ts) by hand and defeats every lane's declared `loadStrategy: 'non-blocking-stylesheet'`.
+- `useGdsThemePresetState(...)` switches fonts by setting `--gds-font-family-body`, `--gds-font-family-display` and `--gds-font-family-mono`. It adds no stylesheet: `styles.css` declares the fonts of every lane.
 - The official site must use the selected VibeTheme across the whole shell, not only inside the Theme Lab card.
 - VibeTheme visuals must be CSS-only: gradients, color-mix, surface variables, and component tokens are allowed; pixel/image backgrounds are not the default theme mechanism.
 - `cosmic` is the sanctioned high-saturation reference lane. If teams need a dramatic multicolour app vibe, start from `cosmic` instead of building route-local image or gradient systems.
@@ -1273,7 +1269,7 @@ needs no DOM, so the server renders all of it on the first paint:
 |---|---|
 | `htmlAttributes` | on `<html>`: `data-gds-theme-preset`, `data-mantine-color-scheme`, `data-gds-font-lane`, `data-gds-style-profile`, and `data-gds-sketch` for a sketch preset. The preset rules in `styles.css` are keyed on `html[data-gds-theme-preset]`, so they must be on `<html>` itself. |
 | `css` | in a `<style>` element in `<head>`: the `getGdsVibeThemeCssVariables` values for both schemes, under `:root[data-gds-theme-preset='<id>']` and its `[data-mantine-color-scheme='dark']` variant. |
-| `fontStylesheetUrls` | one `<link rel="stylesheet">` each: every font lane the preset uses, Inter included. |
+| `fontStylesheetUrls` | nowhere: deprecated and always empty. `styles.css` serves the fonts. |
 | `theme` | `GdsProvider`'s `theme`: `resolveGdsThemePreset(id)` with `other.gdsPresetId` set. |
 
 ```tsx
@@ -1289,7 +1285,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" {...preset.htmlAttributes}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: preset.css }} />
-        {preset.fontStylesheetUrls.map((href) => <link key={href} rel="stylesheet" href={href} />)}
       </head>
       <body>
         <GdsProvider theme={preset.theme} defaultColorScheme="light">{children}</GdsProvider>

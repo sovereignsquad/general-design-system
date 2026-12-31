@@ -46,6 +46,11 @@ CLI entrypoint:
 - `gds-theme-tokens compatibility`
 - `gds-theme-tokens diff --compare ./previous-graph.json`
 
+Fonts:
+
+- `createGdsFontStack(font, kind?)`: the stack for a Google font by name, with the GDS fallback of every language; `kind` is `sans` (default), `serif` or `mono`
+- `gds-theme-fonts <directory> [--languages zh,ja,ko]`: copies the font files, stylesheets and licences next to a page that no bundler builds
+
 High-contrast and forced-colors release gates:
 
 - `createGdsThemeAccessibilityReport()` includes the forced-color role registry and required runtime checks

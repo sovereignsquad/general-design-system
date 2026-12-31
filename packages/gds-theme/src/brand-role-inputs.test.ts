@@ -3,6 +3,7 @@ import { resolveGdsAccentDarkVariables } from './accent-axis';
 import { resolveGdsAxisTokens } from './axes';
 import { createBrandTheme, GdsBrandThemeError } from './brand-tokens';
 import { getGdsContrastRatio } from './contrast';
+import { createGdsFontStack } from './font-lanes';
 
 const minimal = { primary: '#0f766e', page: '#f7f5ef', text: '#171717' };
 const full = {
@@ -107,7 +108,7 @@ describe('five-colour adapter (#756)', () => {
     expect(cssVariables['--gds-brand-primary-dark']).toBe('#f7f5ef');
     const painted = JSON.stringify([cssVariables, mantineTheme.colors.brand]);
     for (const literal of ['#eee7dd', '#07182c', '#0b1a30', '#13243d', '#b9770f', '#b56e57', '#06182f']) expect(painted).not.toContain(literal);
-    expect(mantineTheme.headings.fontFamily).toBe('Anton, system-ui, sans-serif');
+    expect(mantineTheme.headings.fontFamily).toBe(createGdsFontStack('Anton'));
   });
 });
 

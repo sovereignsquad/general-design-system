@@ -53,9 +53,9 @@ export { getGdsContrastRatio, getGdsExactContrastRatio, getGdsRelativeLuminance,
 export type { GdsContrastLevel, GdsContrastResult, GdsContrastTextSize, GdsAutoForegroundOptions } from './contrast';
 export { createGdsTokenDiff, createGdsTokenGraph, createGdsThemeCompatibilityReport, validateGdsTokenGraph } from './token-operations';
 export type { GdsThemeCompatibilityReport, GdsThemeCompatibilityResult, GdsThemeCompatibilitySurface, GdsTokenDiffChangeType, GdsTokenDiffEntry, GdsTokenDiffReport, GdsTokenGraph, GdsTokenNode, GdsTokenSeverity, GdsTokenValidationFinding, GdsTokenValidationReport } from './token-operations';
-export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId, GDS_STATIC_FONT_LANE } from './font-lanes';
+export { getGdsFontLanes, resolveGdsFontLane, applyGdsFontLane, getGdsFontLaneStylesheetUrls, isGdsFontLaneId, createGdsFontStack, GDS_STATIC_FONT_LANE } from './font-lanes';
 export { getGdsThemePresetDocument, type GdsThemePresetDocument } from './theme-preset-document';
-export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource } from './font-lanes';
+export type { GdsFontLane, GdsFontLaneId, GdsFontLaneLoadStrategy, GdsFontLaneSource, GdsFontStackKind } from './font-lanes';
 export { createGdsThemePresetSelection, useGdsThemePresetState, useGdsAmbientTheme, useGdsLayoutStructure } from './theme-runtime';
 export { useGdsLocalePreference } from './locale-preference';
 export { useGdsAccessibilityMode, GDS_ACCESSIBILITY_TEXT_SIZES } from './accessibility-mode.client';

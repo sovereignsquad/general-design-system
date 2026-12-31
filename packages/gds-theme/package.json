@@ -15,7 +15,8 @@
     "*.css"
   ],
   "bin": {
-    "gds-theme-tokens": "bin/gds-theme-tokens.mjs"
+    "gds-theme-tokens": "bin/gds-theme-tokens.mjs",
+    "gds-theme-fonts": "bin/gds-theme-fonts.mjs"
   },
   "publishConfig": {
     "access": "public",
@@ -48,18 +49,29 @@
       "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.mjs",
       "require": "./dist/tokens.js"
-    }
+    },
+    "./fonts.css": "./fonts.css",
+    "./fonts/ja.css": "./fonts/ja.css",
+    "./fonts/ko.css": "./fonts/ko.css",
+    "./fonts/zh.css": "./fonts/zh.css",
+    "./fonts/files/*": "./fonts/files/*"
   },
   "files": [
     "dist",
     "bin",
     "styles.css",
     "fonts.css",
+    "fonts",
     "dates.css"
   ],
   "scripts": {
-    "build": "tsup && node ../../scripts/fix-esm-specifiers.mjs dist",
+    "build": "tsup && node ../../scripts/fix-esm-specifiers.mjs dist && node ../../scripts/generate-fonts.mjs --files",
     "dev": "tsup --watch"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "^5.3.2",
+    "@fontsource-variable/noto-sans-kr": "^5.3.2",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2"
   },
   "peerDependencies": {
     "@mantine/core": "^7.9.0 || ^8.3.0 || ^9.0.0",
@@ -71,6 +83,28 @@
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/cinzel": "5.3.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/jost": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/noto-sans": "5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "5.3.1",
+    "@fontsource-variable/noto-sans-hebrew": "5.3.1",
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource-variable/oswald": "5.3.1",
+    "@fontsource-variable/playfair-display": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource-variable/syne": "5.3.1",
+    "@fontsource-variable/work-sans": "5.3.1",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/dm-serif-display": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@fontsource/patrick-hand": "5.3.1",
     "@mantine/core": "^7.9.0",
     "@mantine/hooks": "^7.9.0",
     "@mantine/modals": "^7.9.0",

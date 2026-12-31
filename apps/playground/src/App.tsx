@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { loadSitePhraseIndex } from './site-phrase-translation';
 import { isMachineTranslatedLocale } from './locale-review';
 import { MachineTranslationNotice } from './machine-translation-notice';
@@ -32,6 +32,7 @@ import {
   getSecondaryRoutes,
   isRouteActive,
 } from './site-routes';
+import { loadLanguageFont } from './language-fonts';
 import { getFullCopyLocalesForRoute, hasFullRouteLocalization } from './locale-coverage';
 import { SiteFooter } from './site-footer';
 import {
@@ -214,6 +215,7 @@ function PlaygroundContent() {
   const effectiveLocale = hasFullRouteLocalization(location.pathname, locale) ? locale : 'en';
   const effectiveSiteLocale = getSiteLocale(effectiveLocale);
   const appShell = getAppShellCopy(effectiveLocale);
+  useEffect(() => void loadLanguageFont(effectiveLocale), [effectiveLocale]);
   const handleSiteThemeSelectionChange = useCallback((selection: ThemeExplorerSelection) => {
     setSiteThemeSelection(selection);
   }, [setSiteThemeSelection]);

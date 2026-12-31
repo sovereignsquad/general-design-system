@@ -4,6 +4,25 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Google fonts, served from the app (#1331)
+
+- `styles.css` serves the Google fonts of every font lane from the app's own build, split by script. Nothing in GDS contacts `fonts.googleapis.com` or `fonts.gstatic.com`: not the default Inter, not a change of theme or font lane at run time, not `GdsThemeCardWall`. The licences ship in `fonts/licenses`.
+- Chinese, Japanese and Korean fonts are too large for every page and have a stylesheet each: `@sovereignsquad/gds/fonts/zh.css`, `ja.css` and `ko.css`. In development `GdsProvider` warns when one is missing. Japanese and Korean text now uses its own font; it took the Chinese shapes before.
+- Text shows at once in a device font sized like the Google font, so the page moves less when the file arrives. Code leads with JetBrains Mono.
+- `createBrandTheme` and `createPublicBrandTheme` take any Google font by family name, and the GDS fallback for every language follows. The new `createGdsFontStack` returns the same stack. Text outside Mantine components, such as `.gds-prose`, takes the brand font too.
+- The `ochre` brand lane of `createBrandTheme` defaults to Archivo and Inter, the fonts of the `ochre` preset, and the Linen theme export names its fallback fonts.
+- New command `gds-theme-fonts` copies the fonts next to a page that no bundler builds.
+- `gds-compliance check` warns about a font stack led by a font that is no Google font (`font.not-google`) and about a Google font server in a script, stylesheet or HTML file (`font.google-request`). Both are errors from 8.0.0. The ESLint rule `gds/google-fonts` reports the same with `createGdsConfig({ googleFonts: true })`.
+- Deprecated: `cssImportUrl`, `getGdsFontLaneStylesheetUrls()` and `fontStylesheetUrls`, which is now always empty.
+- New rule 21 in `AGENTS.md`: fonts are Google fonts, served from the app. New gate `verify:self-hosted-fonts-runtime` renders every lane, script and site language in a browser that reaches only the local server.
+
+**Upgrade.** An app on the default font needs no change. Otherwise:
+
+- Delete `<link>` and `preconnect` tags for Google Fonts, and a second load of a lane's font.
+- Shows Chinese, Japanese or Korean: import the stylesheet of the language. A lane other than the default loaded these fonts from Google before.
+- Has a content security policy: allow `font-src 'self' data:`; the two Google hosts can go.
+- Has a system font or another font in the theme: name a Google font (`fontFamily: 'Inter'`, or drop the setting), and import its files if it is no lane. See INSTALLATION_GUIDE.md, "Fonts".
+
 ### Poster hero, product art, new fields and a consent banner (#1325)
 
 - `EditorialHero layout="poster"` is a full-width band: a very large headline on the theme's dark band or, with `tone="brand"`, its brand colour, and a media side with a diagonal split and a round `badge`. The sides stack in a narrow space. The default stays the card.
@@ -49,7 +68,7 @@ All notable policy changes to the General Design System are recorded here.
 ### Faults found in consumer apps (#1324)
 
 - **Skip link.** It stays out of sight until it takes the focus. With reduced motion under a theme preset it covered the header, and on a phone with a tall top inset its lower edge showed below the top of the screen.
-- **Code font.** `--gds-font-family-mono` names `monospace` before the Noto families, so code keeps its columns on devices without the listed fonts, such as Linux and Android. The monospaced font lane does the same.
+- **Code font.** `--gds-font-family-mono` names `monospace` before the Noto families, so code keeps its columns on devices without the listed fonts, such as Linux and Android.
 - **Brand colour.** The filled `EditorialHero` action is a GDS button with the theme's fill, label and hover, and the `FeatureBand` icon and step carry a tint of the theme's primary. Both were violet in every theme. The other hero actions are GDS buttons too, `loading` shows the button spinner, and a disabled or loading link has no target.
 - **Selected filter chip.** `FilterChipGroup` writes the selected label in the ink paired with its tint, and keeps the accent on the border. The accent on its own tint was 3.6:1 to 4.5:1 in the light scheme of most themes.
 - **Button label under the pointer.** A filled button whose label colour is measured, by `createBrandTheme` or by Mantine's `autoContrast`, keeps 4.5:1 on hover. Where the next shade is too close to the label, the hover moves away from it.

@@ -14,6 +14,7 @@ import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicat
 import { GdsI18nContext, useGdsProviderMessages } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
 import { resolvePrimaryHoverVariables } from './filled-hover';
+import { warnMissingLanguageFont } from './language-font-warning';
 import { GDS_NEUTRAL_TOKENS, resolveGdsNeutralVariables } from './neutral-tokens';
 import { GdsIconStyleContext, type GdsBadgeIconStyle } from './icon-style';
 import { OverlayAdapterProvider, mantineOverlayAdapter, type OverlayAdapter } from './overlay-adapter';
@@ -275,8 +276,8 @@ function StoredColorSchemeRestore({ scheme, hydrated }: { scheme: () => GdsManti
  * the modals and notifications mounts. It writes `--gds-*` variables only from
  * `theme.other.gdsCssVariables`, and it loads no fonts.
  *
- * The stylesheet supplies the rest: the Mantine core and notifications sheets, the bundled Inter
- * font, the default `--gds-*` role, overlay and motion tokens, the theme-preset rules, and the
+ * The stylesheet supplies the rest: the Mantine core and notifications sheets, the bundled Google
+ * fonts (Chinese, Japanese and Korean: `fonts/zh.css`, `fonts/ja.css`, `fonts/ko.css`), the default `--gds-*` role, overlay and motion tokens, the theme-preset rules, and the
  * global `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules. Without it, every
  * `var(--gds-…)` that relies on the default layer is undefined, overlay surfaces lose their opaque
  * background, and the GDS focus-visible, forced-colors and reduced-motion rules do not apply. The
@@ -337,6 +338,8 @@ export function GdsProvider({
   const isRtl = isGdsRtlLocale(locale);
   const dir = isRtl ? 'rtl' : 'ltr';
   const appliesLanguage = applyDocumentLanguage ?? applyDocumentColorScheme;
+
+  useEffect(() => (appliesLanguage ? warnMissingLanguageFont(locale) : undefined), [appliesLanguage, locale]);
 
   useEffect(() => {
     if (!appliesLanguage) return undefined;

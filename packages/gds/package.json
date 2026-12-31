@@ -50,13 +50,17 @@
       "types": "./dist/server.d.ts",
       "import": "./dist/server.mjs",
       "require": "./dist/server.js"
-    }
+    },
+    "./fonts/ja.css": "./fonts/ja.css",
+    "./fonts/ko.css": "./fonts/ko.css",
+    "./fonts/zh.css": "./fonts/zh.css"
   },
   "files": [
     "dist",
     "llms.txt",
     "styles.css",
-    "dates.css"
+    "dates.css",
+    "fonts"
   ],
   "scripts": {
     "build": "tsup",

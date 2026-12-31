@@ -1,3 +1,4 @@
+import { googleFontsRule } from './google-fonts.js';
 import { noRawNumericDesignValuesRule } from './numeric-values.js';
 
 const RAW_COLOR_PATTERN = /#(?:[0-9a-fA-F]{3,8})\b|rgb[a]?\s*\(/;
@@ -292,6 +293,7 @@ function createRules(options = {}) {
   },
   'no-accent-as-background': createNoAccentAsBackgroundRule(options),
   'no-raw-numeric-design-values': noRawNumericDesignValuesRule,
+  'google-fonts': googleFontsRule,
   };
 }
 
@@ -356,6 +358,15 @@ export function createGdsConfig(options = {}) {
     config.push({
       rules: {
         'gds/no-raw-numeric-design-values': 'error',
+      },
+    });
+  }
+
+  // Opt-in until 8.0.0, for the same reason.
+  if (options.googleFonts) {
+    config.push({
+      rules: {
+        'gds/google-fonts': 'error',
       },
     });
   }
