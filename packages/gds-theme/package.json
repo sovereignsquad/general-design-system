@@ -33,6 +33,7 @@
       "require": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
+    "./styles-no-fonts.css": "./dist/styles-no-fonts.css",
     "./dates.css": "./dates.css",
     "./client": {
       "types": "./dist/client.d.ts",
@@ -58,7 +59,7 @@
     "dates.css"
   ],
   "scripts": {
-    "build": "tsup && node ../../scripts/fix-esm-specifiers.mjs dist",
+    "build": "tsup && node ../../scripts/fix-esm-specifiers.mjs dist && node scripts/build-no-fonts-stylesheet.mjs",
     "dev": "tsup --watch"
   },
   "peerDependencies": {

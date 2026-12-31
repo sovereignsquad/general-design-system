@@ -40,6 +40,7 @@
       "require": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
+    "./styles-no-fonts.css": "./styles-no-fonts.css",
     "./dates.css": "./dates.css",
     "./client": {
       "types": "./dist/client.d.ts",
@@ -56,6 +57,7 @@
     "dist",
     "llms.txt",
     "styles.css",
+    "styles-no-fonts.css",
     "dates.css"
   ],
   "scripts": {

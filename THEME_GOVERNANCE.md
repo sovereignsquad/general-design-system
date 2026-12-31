@@ -393,8 +393,9 @@ exception path in [`INSTALLATION_GUIDE.md`, Unregistered brand font](INSTALLATIO
   `inter` for an unknown id, and `resolveGdsTypographyTokens` throws `GdsAxisError` when a
   typography axis names an unregistered lane.
 - `packages/gds-theme/styles.css` loads Inter on every page that imports it, so a second Inter
-  load of the app's own (`next/font` or `@import`) requests the same family twice. No variant of
-  the stylesheet omits that import. The `@import` of the font stays alone in
+  load of the app's own (`next/font` or `@import`) requests the same family twice. An app on system
+  fonts, or with its own font files, imports `styles-no-fonts.css` instead: the same rules, written
+  at build from `styles.css`, without the font import. The `@import` of the font stays alone in
   `packages/gds-theme/fonts.css`, as its first statement: webpack lifts a file that starts with
   such an `@import` to the top of the bundle, with everything else in that file.
   `verify:umbrella-stylesheets` checks it in production builds.
