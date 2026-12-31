@@ -641,6 +641,17 @@ html[data-mantine-color-scheme='dark'] {
   background-color: var(--gds-panel-paint, var(--mantine-color-body));
 }
 
+/* Input fill from the `--gds-neutral-field` theme token; preset rules take precedence. */
+[data-mantine-color-scheme] .mantine-Input-wrapper[data-variant='default'] {
+  --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-white), var(--mantine-color-dark-6)));
+}
+[data-mantine-color-scheme] .mantine-Input-wrapper[data-variant='filled'] {
+  --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5)));
+}
+.mantine-Notification-closeButton:hover {
+  background-color: color-mix(in srgb, var(--gds-text-secondary) 12%, transparent);
+}
+
 /* Surface treatment (#1079): stroke, card accents and disclosure framing from --gds-stroke-*, --gds-surface-* and --gds-disclosure-*. */
 .gds-card[data-with-border], .gds-paper[data-with-border] {
   border-width: var(--gds-stroke-width, 1px);
@@ -1089,6 +1100,17 @@ html[data-gds-theme-preset] .mantine-Button-root:is(:not([data-variant]), [data-
   border-color: var(--gds-badge-solid-danger, var(--mantine-color-red-filled));
   color: var(--gds-badge-solid-danger-fg, var(--mantine-color-white));
   box-shadow: none;
+}
+
+/* Filled icon buttons take the fill and label of a filled button. One with a `color` of its own
+   keeps it, except red, which is destructive on both. */
+html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled']):not([style*='--ai-bg: var(--mantine-color-'], [data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
+  background: var(--gds-vibe-primary);
+  color: var(--gds-action-fill-fg, var(--mantine-color-white));
+}
+html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled'])[style*='--ai-bg: var(--mantine-color-red']:not([data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
+  background: var(--gds-badge-solid-danger, var(--mantine-color-red-filled));
+  color: var(--gds-badge-solid-danger-fg, var(--mantine-color-white));
 }
 
 /*
@@ -3364,6 +3386,14 @@ mark[data-gds-mention='self'] {
    .gds-paper/.gds-card rule, including the !important ones, so the tint is never dropped. */
 html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card)[data-gds-surface-tint]:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-surface-tint) !important;
+}
+
+/* Secondary text on a tinted AccentPanel takes a shade of the panel's own text colour. */
+html [data-gds-panel-secondary] {
+  --mantine-color-dimmed: var(--gds-panel-secondary);
+  --gds-text-secondary: var(--gds-panel-secondary);
+  --gds-text-meta: var(--gds-panel-secondary);
+  --gds-vibe-muted: var(--gds-panel-secondary);
 }
 
 /* A long word in a checkbox, radio or switch label breaks instead of widening the control. */

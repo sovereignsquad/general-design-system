@@ -93,9 +93,11 @@ export function AccentPanel({
   children,
 }: AccentPanelProps) {
   const styles = resolveAccentPanelStyles(tone, variant);
+  // The theme's secondary text is made for its own surfaces, not for a tint.
+  const secondary = variant === 'subtle' ? `color-mix(in srgb, ${styles.color} 94%, ${styles.backgroundColor})` : undefined;
 
   return (
-    <Paper withBorder p="card-padding-loose" data-gds-surface-tint="" style={{ ...styles, '--gds-surface-tint': styles.backgroundColor } as CSSProperties}>
+    <Paper withBorder p="card-padding-loose" data-gds-surface-tint="" data-gds-panel-secondary={secondary ? '' : undefined} style={{ ...styles, '--gds-surface-tint': styles.backgroundColor, '--gds-panel-secondary': secondary } as CSSProperties}>
       <Stack gap="stack-gap-tight">
         {(title || badge) ? (
           <Group justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="wrap">

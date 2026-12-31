@@ -11,6 +11,7 @@ export const GDS_NEUTRAL_TOKENS = {
   '--gds-neutral-white': ['--mantine-color-white'],
   '--gds-neutral-control': ['--mantine-color-default'],
   '--gds-neutral-control-hover': ['--mantine-color-default-hover'],
+  '--gds-neutral-field': ['--gds-field-paint'],
   '--gds-neutral-ink': ['--mantine-color-text', '--mantine-color-bright', '--mantine-color-default-color'],
   '--gds-neutral-muted': ['--mantine-color-dimmed', '--mantine-color-gray-light-color'],
   '--gds-neutral-placeholder': ['--mantine-color-placeholder'],
