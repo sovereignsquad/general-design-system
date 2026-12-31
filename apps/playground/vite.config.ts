@@ -56,8 +56,9 @@ export default defineConfig({
             },
             {
               // Workspace packages resolve to packages/ via symlink, not node_modules/.
+              // The language font stylesheets stay out: each loads with its language.
               name: 'vendor-gds',
-              test: /[\\/]packages[\\/]gds-(core|admin|theme)[\\/]/,
+              test: /[\\/]packages[\\/]gds-(core|admin|theme)[\\/](?!fonts[\\/])/,
               priority: 1,
             },
             {

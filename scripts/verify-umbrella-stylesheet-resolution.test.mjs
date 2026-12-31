@@ -3,11 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   checkBuiltCss,
   checkCommandOutput,
-  checkStaticFontLane,
+  checkFontFiles,
   checkStylesheetOrder,
   checkUmbrellaStylesheet,
   consumerManifest,
-  leadingImports,
   pnpmWorkspaceYaml,
 } from './lib/umbrella-consumer.mjs';
 
@@ -27,15 +26,13 @@ describe('umbrella stylesheet checks', () => {
     expect(checkBuiltCss(css, 'build', [[/\.m_abc\b/, 'the dates selector']])).toEqual(['build: the built CSS lacks the dates selector.']);
   });
 
-  it('accepts the font import only where a browser follows it', () => {
-    const url = 'https://fonts.example/css2?family=Inter:wght@400;500&display=swap';
-    for (const statement of [`@import "${url}";`, `@import url('${url}');`, `@import url(${url});`]) {
-      expect(leadingImports(`/* a{} */@charset "utf-8";@layer a, b;${statement}a{}`)).toEqual([statement]);
-      expect(checkStaticFontLane(['a{}', `${statement}a{}`], url, 'build')).toEqual([]);
-      expect(checkStaticFontLane([`a{}${statement}`], url, 'build')).toHaveLength(1);
-      expect(checkStaticFontLane([`@layer a{b{}}${statement}`], url, 'build')).toHaveLength(1);
-    }
-    expect(checkStaticFontLane([], url, 'build')).toHaveLength(1);
+  it('requires a built file for every font a page declares', () => {
+    const face = (family, url) => `@font-face{font-family:${family};src:url(${url}) format("woff2")}`;
+    const built = (url) => url === '/assets/inter-1a.woff2';
+    expect(checkFontFiles([face('Inter', '/assets/inter-1a.woff2')], built, 'build', ['Inter'])).toEqual([]);
+    expect(checkFontFiles([face('"Inter"', 'data:font/woff2;base64,AA')], built, 'build', ['Inter'])).toEqual([]);
+    expect(checkFontFiles([face('Inter', './fonts/files/inter.woff2')], built, 'build', ['Inter'])[0]).toContain('no file for 1 font');
+    expect(checkFontFiles(['a{}'], built, 'build', ['Inter'])).toEqual(['build: no linked stylesheet declares a file of Inter.']);
   });
 
   it('requires the GDS rules after the Mantine rules', () => {

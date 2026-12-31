@@ -3,7 +3,9 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const STYLESHEETS = ['styles.css', 'dates.css'];
+export const STYLESHEETS = ['styles.css', 'dates.css', 'fonts/zh.css', 'fonts/ja.css', 'fonts/ko.css'];
+/** A family each stylesheet of the consumer declares, as the package names it. */
+export const FONT_FAMILIES = ['Inter', 'Noto Sans SC Variable', 'Noto Sans JP Variable', 'Noto Sans KR Variable'];
 
 /** The whole content an umbrella stylesheet may have: one import of the gds-theme sheet. */
 export function checkUmbrellaStylesheet(name, contents) {
@@ -26,25 +28,21 @@ export function checkBuiltCss(css, label, extra = []) {
     .map(([, description]) => `${label}: the built CSS lacks ${description}.`);
 }
 
-// A URL can hold semicolons (`wght@400;500`), quoted or not.
-const LEADING_STATEMENT = /^\s*(?:@charset\s+"[^"]*"\s*;|@layer\s[^{;]*;|@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')[^;{}]*;)/;
-
-/** The `@import`s a browser follows: those with no rule before them. */
-export function leadingImports(css) {
-  let rest = css.replace(/^\uFEFF/, '').replace(/\/\*[\s\S]*?\*\//g, '');
-  const imports = [];
-  for (let match = LEADING_STATEMENT.exec(rest); match; match = LEADING_STATEMENT.exec(rest)) {
-    if (match[0].trimStart().startsWith('@import')) imports.push(match[0].trim());
-    rest = rest.slice(match[0].length);
-  }
-  return imports;
-}
-
-/** `sheets` are the stylesheets one page links; one of them has to load the static font lane. */
-export function checkStaticFontLane(sheets, fontUrl, label) {
-  return sheets.some((css) => leadingImports(css).some((statement) => statement.includes(fontUrl)))
-    ? []
-    : [`${label}: no linked stylesheet starts with the @import of ${fontUrl}, so a browser never loads the font.`];
+/**
+ * Every font file the page's stylesheets name is one the build wrote (or an inlined one), and each
+ * expected family has a file. `fileExists` takes the URL as written.
+ */
+export function checkFontFiles(sheets, fileExists, label, families = FONT_FAMILIES) {
+  const css = sheets.join('\n');
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, body]) => ({
+    family: /font-family:\s*["']?([^;"']+)/.exec(body)?.[1].trim(),
+    url: /url\(\s*["']?([^"')]+)/.exec(body)?.[1],
+  }));
+  const failures = families.filter((family) => !faces.some((face) => face.family === family && face.url))
+    .map((family) => `${label}: no linked stylesheet declares a file of ${family}.`);
+  const missing = faces.filter(({ url }) => url && !url.startsWith('data:') && !fileExists(url)).map(({ url }) => url);
+  if (missing.length > 0) failures.push(`${label}: the build has no file for ${missing.length} font URLs, such as ${missing[0]}.`);
+  return failures;
 }
 
 /** GDS rules override Mantine's by order, so they have to come later in what a page links. */
@@ -94,7 +92,7 @@ export function pnpmWorkspaceYaml(tarballs = {}) {
   ].join('\n');
 }
 
-/** Writes the check that both stylesheets resolve from the consumer's own root. */
+/** Writes the check that every stylesheet resolves from the consumer's own root. */
 export function writeResolveProbe(dir) {
   writeFileSync(
     join(dir, 'resolve.mjs'),
@@ -110,15 +108,17 @@ export function writeViteApp(dir) {
 /** The prerendered page of each Next.js router, by path in `.next/server`. */
 export const NEXT_PAGES = { 'App Router': 'app/index.html', 'Pages Router': 'pages/pages-router.html' };
 
+const FONT_IMPORTS = STYLESHEETS.filter((name) => name !== 'dates.css').map((name) => `import '@sovereignsquad/gds/${name}';`).join('\n');
+
 export function writeNextApp(dir) {
   mkdirSync(join(dir, 'app'), { recursive: true });
   mkdirSync(join(dir, 'pages'), { recursive: true });
-  // The app's own rules come first, so the font @import is not at the top by position alone.
+  // The app's own rules come first, as they often do.
   writeFileSync(join(dir, 'own.css'), '.consumer { display: block; }\n');
   writeFileSync(
     join(dir, 'pages/_app.js'),
     `import '../own.css';
-import '@sovereignsquad/gds/styles.css';
+${FONT_IMPORTS}
 
 export default function App({ Component, pageProps }) {
   return <Component {...pageProps} />;
@@ -129,7 +129,7 @@ export default function App({ Component, pageProps }) {
   writeFileSync(
     join(dir, 'app/layout.js'),
     `import '../own.css';
-import '@sovereignsquad/gds/styles.css';
+${FONT_IMPORTS}
 
 export default function RootLayout({ children }) {
   return <html lang="en"><body>{children}</body></html>;

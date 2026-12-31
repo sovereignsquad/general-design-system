@@ -4,7 +4,8 @@ import { createPublicBrandTheme } from "@sovereignsquad/gds-theme/client";
 const appThemeOverrides: MantineThemeOverride = {
   primaryColor: "brand",
   defaultRadius: "md",
-  fontFamily: "var(--font-app), sans-serif",
+  // Any Google font by name. Inter needs no files of its own; for another font see TEMPLATES/README.md, "Fonts".
+  fontFamily: "Inter",
   colors: {
     brand: ["#eef8f7", "#d7f0ed", "#b0e2dd", "#86d2cc", "#58c2bb", "#2baea6", "#1f8b85", "#166a66", "#0d4a47", "#062a29"]
   }

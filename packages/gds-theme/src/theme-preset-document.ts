@@ -20,7 +20,7 @@ export interface GdsThemePresetDocument {
   /**
    * Always empty: `styles.css` serves the fonts of every preset from the app.
    *
-   * @deprecated Drop the `<link>` per entry. Deprecated in 7.19.0. Removed in 9.0.0.
+   * @deprecated Drop the `<link>` per entry. Deprecated in 7.18.1. Removed in 9.0.0.
    */
   fontStylesheetUrls: string[];
 }

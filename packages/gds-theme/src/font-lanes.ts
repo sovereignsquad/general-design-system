@@ -59,7 +59,7 @@ export interface GdsFontLane {
    * Google Fonts stylesheet of the lane. No GDS code loads it, and a page needs no link to it.
    *
    * @deprecated `styles.css` serves the lane's fonts from the app. Remove the link; loading this
-   * URL sends the visitor's address to Google. Deprecated in 7.19.0. Removed in 9.0.0.
+   * URL sends the visitor's address to Google. Deprecated in 7.18.1. Removed in 9.0.0.
    */
   cssImportUrl?: string;
 }
@@ -114,7 +114,10 @@ const systemSans = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 const sansFallback = `Inter, "Inter Fallback", ${universalScriptFallback}, ${systemSans}`;
 const serifFallback = `"Source Serif 4", "Source Serif 4 Fallback", ${universalScriptFallback}, Georgia, "Times New Roman", serif`;
 // `monospace` precedes the Noto families: code keeps its columns until the font has loaded.
-const monoFallback = `"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, ${universalScriptFallback}`;
+const systemMono = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+const monoFallback = `"JetBrains Mono", ${systemMono}, ${universalScriptFallback}`;
+// Running text in the code font: every language in its Google font.
+const monoText = `"JetBrains Mono", ${universalScriptFallback}, ${systemMono}`;
 
 /** What follows a leading family, by the kind of face. */
 export type GdsFontStackKind = 'sans' | 'serif' | 'mono';
@@ -229,7 +232,7 @@ const lanes: readonly GdsFontLane[] = [
   // so every supported locale's fallback face loads alongside it.
   lane({ id: 'dm-serif-display', label: 'DM Serif Display', body: sansFallback, heading: `"DM Serif Display", "DM Serif Display Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&${universalFamilyParams}&display=swap` }),
   lane({ id: 'archivo', label: 'Archivo', body: `Archivo, "Archivo Fallback", ${sansFallback}`, heading: `Archivo, "Archivo Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Archivo') }),
-  lane({ id: 'jetbrains-mono', label: 'JetBrains Mono', body: monoFallback, heading: monoFallback, mono: monoFallback, fallbackStack: monoFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('JetBrains+Mono') }),
+  lane({ id: 'jetbrains-mono', label: 'JetBrains Mono', body: monoText, heading: monoText, mono: monoFallback, fallbackStack: monoFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('JetBrains+Mono') }),
   lane({ id: 'cinzel', label: 'Cinzel', body: sansFallback, heading: `Cinzel, "Cinzel Fallback", ${serifFallback}`, fallbackStack: serifFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: googleFontUrl('Cinzel') }),
   // Oswald stops at weight 700.
   lane({ id: 'oswald', label: 'Oswald', body: sansFallback, heading: `Oswald, "Oswald Fallback", ${sansFallback}`, fallbackStack: sansFallback, localeCoverage: broadLatinLocales, source: 'google-fonts-compatible', cssImportUrl: `https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&${universalFamilyParams}&display=swap` }),
@@ -279,7 +282,7 @@ export function resolveGdsFontLane(id: GdsFontLaneId | string | null | undefined
  * The Google Fonts stylesheet URLs of all lanes.
  *
  * @deprecated See `GdsFontLane.cssImportUrl`: `styles.css` serves these fonts from the app.
- * Deprecated in 7.19.0. Removed in 9.0.0.
+ * Deprecated in 7.18.1. Removed in 9.0.0.
  */
 export function getGdsFontLaneStylesheetUrls() {
   return [...new Set(lanes.flatMap((lane) => lane.cssImportUrl ? [lane.cssImportUrl] : []))];

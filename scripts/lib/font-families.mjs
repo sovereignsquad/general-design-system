@@ -56,3 +56,20 @@ export function parseUnicodeRange(range) {
     return [parseInt(from.replace(/\?/g, '0'), 16), parseInt(to.replace(/\?/g, 'F'), 16)];
   });
 }
+
+/** Text of each script GDS supports, for the coverage checks. */
+export const SCRIPT_SAMPLES = {
+  latin: 'Hamburg őűáéíóöüçñß',
+  cyrillic: 'Привет Ёжик',
+  hebrew: 'שלום עולם',
+  arabic: 'مرحبا بالعالم',
+  han: '你好世界设计系统',
+  kana: 'こんにちはカタカナ直',
+  hangul: '안녕하세요',
+};
+
+/** Whether `faces` declare every character of `text`. */
+export function coversText(faces, text) {
+  const ranges = faces.filter((face) => face.src.includes('url(')).flatMap((face) => parseUnicodeRange(face['unicode-range'] ?? 'U+0-10FFFF'));
+  return [...text].every((character) => character === ' ' || ranges.some(([from, to]) => character.codePointAt(0) >= from && character.codePointAt(0) <= to));
+}

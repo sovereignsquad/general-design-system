@@ -7,13 +7,13 @@ How GDS is put together: the packages, their entry points, and the theme preset 
 <!-- gds:generated:packages -->
 | Package | Purpose | Entry points | Depends on |
 | --- | --- | --- | --- |
-| `@sovereignsquad/gds` (`packages/gds`) | General Design System (GDS): governed React design system on Mantine. Umbrella package re-exporting gds-core, gds-theme and gds-admin. | `.`, `./styles.css`, `./dates.css`, `./client`, `./server` | `@sovereignsquad/gds-admin`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
+| `@sovereignsquad/gds` (`packages/gds`) | General Design System (GDS): governed React design system on Mantine. Umbrella package re-exporting gds-core, gds-theme and gds-admin. | `.`, `./styles.css`, `./dates.css`, `./client`, `./server`, `./fonts/ja.css`, `./fonts/ko.css`, `./fonts/zh.css` | `@sovereignsquad/gds-admin`, `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
 | `@sovereignsquad/gds-a11y` (`packages/gds-a11y`) | Playwright and axe accessibility test helpers for apps built on GDS. | `.` | none |
 | `@sovereignsquad/gds-admin` (`packages/gds-admin`) | GDS operator scaffolds: AppShell, PageHeader, ContentOpsEditor, ResponsiveDataView. | `.`, `./client`, `./server` | `@sovereignsquad/gds-core`, `@sovereignsquad/gds-theme` |
 | `@sovereignsquad/gds-compliance` (`packages/gds-compliance`) | Adoption enforcement for apps built on GDS: manifest-driven compliance checks and reports. | `.`, `./gds-adoption.schema.json` | none |
 | `@sovereignsquad/gds-core` (`packages/gds-core`) | GDS layouts, cards, shells, forms, tables, overlays, charts, page templates, access gates and i18n. | `.`, `./client`, `./server`, `./rich-text-editor`, `./reference-theme-explorer`, `./map`, `./locales/lazy`, `./locales/lazy/all`, `./locales/lazy/es`, `./locales/lazy/hu`, `./locales/lazy/de`, `./locales/lazy/fr`, `./locales/lazy/it`, `./locales/lazy/ru`, `./locales/lazy/he`, `./locales/lazy/ar`, `./locales/lazy/zh`, `./locales/lazy/ja`, `./locales/lazy/ko`, `./map.css` | `@sovereignsquad/gds-theme` |
 | `@sovereignsquad/gds-eslint-config` (`packages/gds-eslint-config`) | ESLint flat-config rules for apps built on GDS. | `.`, `./generated-accent-background-vars.js` | none |
-| `@sovereignsquad/gds-theme` (`packages/gds-theme`) | GDS design tokens, theme presets, font lanes, motion system and stylesheet. | `.`, `./styles.css`, `./dates.css`, `./client`, `./server`, `./tokens` | none |
+| `@sovereignsquad/gds-theme` (`packages/gds-theme`) | GDS design tokens, theme presets, font lanes, motion system and stylesheet. | `.`, `./styles.css`, `./dates.css`, `./client`, `./server`, `./tokens`, `./fonts.css`, `./fonts/ja.css`, `./fonts/ko.css`, `./fonts/zh.css`, `./fonts/files/*` | none |
 <!-- /gds:generated -->
 
 Layering: `gds-theme` depends on no other GDS package. `gds-core` builds on `gds-theme`, `gds-admin` on both, and `@sovereignsquad/gds` re-exports the three. `gds-a11y`, `gds-compliance` and `gds-eslint-config` are tooling with no GDS runtime dependency.

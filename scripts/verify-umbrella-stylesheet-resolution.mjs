@@ -4,20 +4,20 @@
 // umbrella with React into a temporary consumer, and fails when:
 //
 // - an umbrella stylesheet is anything but one import of its gds-theme counterpart;
-// - with pnpm (isolated linker, hoist=false) or npm, @sovereignsquad/gds/styles.css or
-//   /dates.css does not resolve from the consumer;
+// - with pnpm (isolated linker, hoist=false) or npm, @sovereignsquad/gds/styles.css, /dates.css or
+//   /fonts/<language>.css does not resolve from the consumer;
 // - a Vite production build (pnpm and npm) or a Next.js production build (pnpm; Turbopack and
 //   webpack) drops the stylesheet rules;
-// - a page of one of those builds (App Router and Pages Router) links no stylesheet that starts
-//   with the @import of the static font lane, or has the GDS rules before the Mantine rules;
+// - a page of one of those builds (App Router and Pages Router) lacks a font of the stylesheets it
+//   imports or a file they name, or has the GDS rules before the Mantine rules;
 // - an install or build prints a warning.
 //
 // Needs the packages built first (npm run build) and network access to the npm registry.
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 import { UMBRELLA_CONSUMER } from './lib/tested-versions.mjs';
 import {
@@ -25,11 +25,10 @@ import {
   STYLESHEETS,
   checkBuiltCss,
   checkCommandOutput,
-  checkStaticFontLane,
+  checkFontFiles,
   checkStylesheetOrder,
   checkUmbrellaStylesheet,
   consumerManifest,
-  leadingImports,
   pnpmWorkspaceYaml,
   readCss,
   readCssFiles,
@@ -44,10 +43,10 @@ const PACKAGES = ['gds-theme', 'gds-core', 'gds-admin', 'gds'];
 const { pnpm, vite, next, react } = UMBRELLA_CONSUMER;
 
 const failures = STYLESHEETS.flatMap((name) => checkUmbrellaStylesheet(name, readFileSync(join(root, 'packages/gds', name), 'utf8')));
-const fontUrl = leadingImports(readFileSync(join(root, 'packages/gds-theme/fonts.css'), 'utf8'))
-  .map((statement) => /https:\/\/[^'")]+/.exec(statement)?.[0]).find(Boolean);
-if (!fontUrl) failures.push('packages/gds-theme/fonts.css has no font @import.');
 const work = mkdtempSync(join(tmpdir(), 'gds-umbrella-css-'));
+
+/** Next.js writes `/_next/static/media/x.woff2`, or a path relative to the stylesheet. */
+const nextFontExists = (dir, url) => existsSync(join(dir, 'media', basename(url)));
 
 /** Returns stdout and stderr together: npm, Vite and Next write warnings to either. */
 function run(command, args, cwd, label) {
@@ -105,7 +104,7 @@ try {
     failures.push(...checkCommandOutput(exec(['vite', 'build'], `${manager}: vite build`), `${manager}: vite build`));
     failures.push(...checkBuiltCss(readCss(join(app, 'dist')), `${manager} + Vite`, [dates]));
     const sheets = readCssFiles(join(app, 'dist'));
-    failures.push(...checkStaticFontLane(sheets, fontUrl, `${manager} + Vite`), ...checkStylesheetOrder(sheets, `${manager} + Vite`));
+    failures.push(...checkFontFiles(sheets, (url) => existsSync(join(app, 'dist', url)), `${manager} + Vite`), ...checkStylesheetOrder(sheets, `${manager} + Vite`));
 
     if (manager === 'pnpm') {
       writeNextApp(app);
@@ -119,7 +118,7 @@ try {
         failures.push(...checkBuiltCss(readCss(join(app, '.next/static')), label));
         for (const [router, page] of Object.entries(NEXT_PAGES)) {
           const linked = readLinkedCss(readFileSync(join(app, '.next/server', page), 'utf8'), join(app, '.next'));
-          failures.push(...checkStaticFontLane(linked, fontUrl, `${label}, ${router}`), ...checkStylesheetOrder(linked, `${label}, ${router}`));
+          failures.push(...checkFontFiles(linked, (url) => nextFontExists(join(app, '.next/static'), url), `${label}, ${router}`), ...checkStylesheetOrder(linked, `${label}, ${router}`));
         }
       }
     }
@@ -135,4 +134,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`Umbrella stylesheet verification passed: styles.css and dates.css resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds (Turbopack and webpack, App Router and Pages Router) with the static font import first and the GDS rules after Mantine's.`);
+console.log(`Umbrella stylesheet verification passed: styles.css, dates.css and the language fonts resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds (Turbopack and webpack, App Router and Pages Router) with every font file served by the build and the GDS rules after Mantine's.`);
