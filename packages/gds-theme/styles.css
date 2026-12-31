@@ -606,7 +606,8 @@ html[data-mantine-color-scheme='dark'] {
   align-content: center;
 }
 .mantine-Button-root:not([data-size^='compact-']) {
-  padding-block: var(--gds-space-2xs);
+  /* Never so much that one line is taller than the size. */
+  padding-block: clamp(0px, (var(--button-height) - 1em * var(--gds-line-height-xs, 1.4)) / 2 - var(--gds-stroke-width-control, 1px), var(--gds-space-2xs));
 }
 .mantine-Button-label {
   height: auto;
