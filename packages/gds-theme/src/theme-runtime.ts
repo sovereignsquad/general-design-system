@@ -302,7 +302,7 @@ export function useGdsLayoutStructure(): GdsLayoutStructure {
   const { preset } = useGdsAmbientTheme();
   const scope = useGdsThemeScope();
   const brandStructure = useSafeMantineTheme().other?.gdsLayoutStructure as GdsLayoutStructure | undefined;
-  if (scope) return getGdsThemeLayoutStructure(scope.preset);
+  if (scope) return { ...getGdsThemeLayoutStructure(scope.preset), ...scope.structure };
   return brandStructure ?? getGdsThemeLayoutStructure(preset);
 }
 

@@ -4,6 +4,23 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Poster hero, product art, new fields and a consent banner (#1325)
+
+- `EditorialHero layout="poster"` is a full-width band: a very large headline on the theme's dark band or, with `tone="brand"`, its brand colour, and a media side with a diagonal split and a round `badge`. The sides stack in a narrow space. The default stays the card.
+- `EditorialHero mediaFit="fill"` stretches a picture or video over the whole media column, in both layouts.
+- `FeatureBand variant="facts"` shows short terms and values on one dark or brand-coloured band.
+- `PublicShell hero` takes content that spans the whole width under the header.
+- New `GdsProductArt` and `GdsProductArtGroup` draw a box, jar, tin or pouch in the theme's colours, with the product's name on the label, for products without a photo.
+- New `GdsColorField`: a typed hex code with validation, the device's colour picker and suggested theme colours. `clearable` allows no colour.
+- New `GdsPictureChoiceGroup`: tiles with a picture, for one choice or, with `multiple`, several. The layout size `tile` (9rem) is its narrow column, also for `GdsGrid minColumnWidth`.
+- New `GdsConsentBanner`: accept and reject look the same, details fold away, and the app keeps the answer.
+- New icons `Branch` and `Database`.
+- `resolveGdsThemePreset(id, { structure: { navigation: 'sidebar' } })` changes the place of the navigation, or another part of the page structure, and keeps the rest of the preset. `getGdsThemePresetDocument` and `GdsVibeThemeScope` take the same `structure`.
+- New role tokens `--gds-bg-brand`, `--gds-text-on-brand`, `--gds-inverse-action` and `--gds-inverse-action-fg`, at 4.5:1 for text and 3:1 for fills in every preset, in light and dark. `createBrandTheme` measures them, also when a theme replaces one.
+- A theme sets the poster headline with `axes.type.posterTitle` (size, line height, tracking, weight).
+- A page shell inside `BoundedPreviewSurface` no longer changes the header and navigation offsets of the shell around it, or takes them over.
+- `getGdsThemeColors` also returns `accent` and `inverse`, and `useGdsThemeColors()` returns the colours of the active theme.
+
 ### Faults found in consumer apps (#1324)
 
 - **Skip link.** It stays out of sight until it takes the focus. With reduced motion under a theme preset it covered the header, and on a phone with a tall top inset its lower edge showed below the top of the screen.
@@ -11,7 +28,7 @@ All notable policy changes to the General Design System are recorded here.
 - **Brand colour.** The filled `EditorialHero` action is a GDS button with the theme's fill, label and hover, and the `FeatureBand` icon and step carry a tint of the theme's primary. Both were violet in every theme. The other hero actions are GDS buttons too, `loading` shows the button spinner, and a disabled or loading link has no target.
 - **Selected filter chip.** `FilterChipGroup` writes the selected label in the ink paired with its tint, and keeps the accent on the border. The accent on its own tint was 3.6:1 to 4.5:1 in the light scheme of most themes.
 - **Button label under the pointer.** A filled button whose label colour is measured, by `createBrandTheme` or by Mantine's `autoContrast`, keeps 4.5:1 on hover. Where the next shade is too close to the label, the hover moves away from it.
-- **Page colour of a brand.** `createBrandTheme` with `roles` or `brandColors` paints `page` on the page and `surface` on `Paper` and `Card`, in both schemes. The page stayed white, or Mantine's dark grey. An app that painted the page itself can drop that rule; `--gds-neutral-page` in `cssVariables` sets another colour.
+- **Page colour of a brand.** `createBrandTheme` with `roles` or `brandColors` paints `page` on the page and `surface` on `Paper` and `Card`, in both schemes. The page stayed white, or Mantine's dark grey. An app that painted the page itself can drop that rule; `--gds-neutral-page` in `cssVariables` sets another colour for the page.
 - **Primary per scheme.** With one number as `primaryShade`, the dark primary was lost and a dark label sat on the light primary. This was so for every five-colour brand. The dark primary now takes a shade of its own.
 - **Product card status.** `ProductCard` shows a short status in full. When status and menu leave the title less than about half the row, they take a row of their own.
 - **Footer.** `PublicSiteFooter` accepts block content in `children` and `meta` without a hydration error.

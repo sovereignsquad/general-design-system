@@ -283,6 +283,20 @@ export interface GdsTypographyAxis {
    * most that size and headings at 100% are unchanged. `100vw` lifts the limit.
    */
   headingMaxSize?: string;
+  /** The headline of a poster hero. Merged over {@link GDS_DEFAULT_POSTER_TITLE}. */
+  posterTitle?: Partial<GdsPosterTitleSpec>;
+}
+
+/** How the headline of a poster hero is set. Emitted as `--gds-poster-title-*`. */
+export interface GdsPosterTitleSpec {
+  /** Largest size, as a rem or px length. The headline shrinks below it with the width of the hero. */
+  size: string;
+  /** Unitless line height, 0.8 to 2. Scripts with tall or joined letters take their own. */
+  lineHeight: number;
+  /** Letter spacing: `normal` or a signed px/rem/em length. Scripts with joined letters always take `normal`. */
+  tracking: string;
+  /** Font weight, 100 to 900. */
+  weight: number;
 }
 
 /** A heading level, `h1` to `h6`. */
@@ -769,6 +783,13 @@ const GDS_CONTENT_WIDTH_VALUES: Record<GdsContentWidthMode, string> = {
   wide: 'var(--container-size-xl)',
   full: '100%',
 };
+/** The custom properties a replaced page structure needs: the ones of the fields in `replaced` that CSS reads. */
+export function gdsStructureVariables(replaced: Partial<GdsLayoutStructure>): Record<string, string> {
+  return {
+    ...(replaced.gridColumns === undefined ? {} : { '--gds-layout-grid-columns': String(replaced.gridColumns) }),
+    ...(replaced.contentWidth === undefined ? {} : { '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[replaced.contentWidth] }),
+  };
+}
 /** Every content width mode. */
 export const GDS_CONTENT_WIDTH_MODES: readonly GdsContentWidthMode[] = ['auto', 'narrow', 'standard', 'wide', 'full'];
 
@@ -803,6 +824,9 @@ export const GDS_WEIGHT_NAMES: GdsWeightName[] = ['regular', 'medium', 'semibold
 export const GDS_ELEVATION_STEPS: GdsElevationStep[] = [0, 1, 2, 3, 4];
 /** Every elevation role. `sidebar`/`pin` are appended after `tooltip` so existing enumeration order is preserved. */
 export const GDS_ELEVATION_ROLES: GdsElevationRole[] = ['card', 'panel', 'modal', 'drawer', 'sheet', 'menu', 'tooltip', 'sidebar', 'pin'];
+
+/** The headline of a poster hero in a theme that declares none. */
+export const GDS_DEFAULT_POSTER_TITLE: GdsPosterTitleSpec = { size: '6.5rem', lineHeight: 0.92, tracking: '-0.045em', weight: 800 };
 
 /**
  * The default typography axis.
@@ -1394,6 +1418,23 @@ export function resolveGdsTypographyTokens(
   }
   // The floor is in px, so it does not grow with the root font size: at 100% text no heading is limited.
   tokens['--gds-heading-max-size'] = `max(${[`calc(${largestHeadingPx}px * var(--mantine-scale))`, ...unresolvedHeadings, headingMaxSize].join(', ')})`;
+  const poster = { ...GDS_DEFAULT_POSTER_TITLE, ...(axis.posterTitle ?? {}) };
+  if (!HEADING_LENGTH.test(poster.size.trim())) {
+    throw new GdsAxisError(`${themeId}: poster title size is "${poster.size}"; use a rem or px length.`);
+  }
+  if (!Number.isFinite(poster.lineHeight) || poster.lineHeight < 0.8 || poster.lineHeight > 2) {
+    throw new GdsAxisError(`${themeId}: poster title line height is ${poster.lineHeight}; it must be between 0.8 and 2.`);
+  }
+  if (!TRACKING.test(poster.tracking.trim())) {
+    throw new GdsAxisError(`${themeId}: poster title tracking is "${poster.tracking}", which is not "normal", a signed px/rem/em/ch length, or a var() reference.`);
+  }
+  if (!Number.isFinite(poster.weight) || poster.weight < 100 || poster.weight > 900) {
+    throw new GdsAxisError(`${themeId}: poster title weight is ${poster.weight}; it must be 100 to 900.`);
+  }
+  tokens['--gds-poster-title-size'] = `calc(${poster.size.trim()} * var(--mantine-scale))`;
+  tokens['--gds-poster-title-line-height'] = String(poster.lineHeight);
+  tokens['--gds-poster-title-tracking'] = poster.tracking.trim();
+  tokens['--gds-poster-title-weight'] = String(poster.weight);
   for (const role of GDS_TEXT_ROLES) {
     const treatment = { ...GDS_DEFAULT_TEXT_TREATMENTS[role], ...(axis.treatments?.[role] ?? {}) };
     if (!TEXT_TRANSFORMS.includes(treatment.transform)) {

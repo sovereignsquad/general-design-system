@@ -59,6 +59,8 @@ const fixtures: Record<string, ReactElement> = {
   DocsPageShell: <core.DocsPageShell title="Title">{body}</core.DocsPageShell>,
   EditorialCard: <core.EditorialCard {...card} />,
   EditorialHero: <core.EditorialHero title="Title" />,
+  'EditorialHero layout="poster"': <core.EditorialHero layout="poster" title="Title" />,
+  GdsConsentBanner: <core.GdsConsentBanner description="Text" onAccept={noop} onReject={noop} />,
   EmptyState: <core.EmptyState title="Title" description="Text" />,
   EvidencePanel: <core.EvidencePanel title="Title" />,
   FeatureBand: <core.FeatureBand items={[{ id: 'a', title: 'Item' }]} />,

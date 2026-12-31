@@ -1,14 +1,14 @@
 {
-  "evaluated": 1624,
+  "evaluated": 1664,
   "gapCount": 331,
-  "excludedCount": 100,
+  "excludedCount": 103,
   "byKind": {
     "prop": {
-      "evaluated": 1457,
+      "evaluated": 1486,
       "gaps": 297
     },
     "variant": {
-      "evaluated": 157,
+      "evaluated": 168,
       "gaps": 34
     },
     "accent": {
@@ -1088,7 +1088,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1102,7 +1102,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1116,7 +1116,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1130,7 +1130,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1144,7 +1144,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1158,7 +1158,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1172,7 +1172,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1186,7 +1186,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/EditorialHero.tsx",
-        "line": 26
+        "line": 29
       },
       "unmet": [
         {
@@ -1256,7 +1256,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 25
+        "line": 26
       },
       "unmet": [
         {
@@ -1270,7 +1270,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/FeatureBand.tsx",
-        "line": 25
+        "line": 26
       },
       "unmet": [
         {

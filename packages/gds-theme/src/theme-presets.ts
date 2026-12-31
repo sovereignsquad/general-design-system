@@ -5,6 +5,8 @@ import { createBrandTheme } from './brand-tokens';
 import { gdsThemePresetRegistry } from './presets';
 import type { GdsThemePresetCatalogEntry, GdsThemePresetMantineFactories } from './presets/define';
 import { normalizeGdsThemePresetId, type GdsDeprecatedThemePresetId } from './presets/aliases';
+import { gdsStructureVariables, resolveGdsLayoutStructure, type GdsLayoutStructure } from './axes';
+import { getGdsThemeLayoutStructure } from './vibe-themes';
 
 /** Identifier of a registered GDS theme preset, derived from `gdsThemePresetRegistry`. */
 export type GdsCurrentThemePresetId = (typeof gdsThemePresetRegistry)[number]['id'];
@@ -48,21 +50,52 @@ export function getGdsThemePresets() {
   return themePresetCatalog;
 }
 
+/** Options of {@link resolveGdsThemePreset}. */
+export interface GdsThemePresetOptions {
+  /** Mantine primary colour name; the `'brand'` lane only. */
+  brandPrimary?: string;
+  /** Flat surfaces, on by default; the `'brand'` lane only. */
+  brandFlatSurfaces?: boolean;
+  /** Serif headings; the `'brand'` lane only. */
+  brandEditorialSerif?: boolean;
+  /**
+   * Page structure this app wants instead of the preset's own, such as `{ navigation: 'sidebar' }`
+   * for more destinations than a top bar holds. Fields left out stay the preset's. Colours, shapes
+   * and type do not change.
+   */
+  structure?: Partial<GdsLayoutStructure>;
+}
+
 /**
  * Resolves a preset id to its Mantine theme override. The `'brand'` lane is
  * composed on demand from the optional brand options; all other ids map to the
  * registered preset's lane, falling back to the default theme for unknown ids.
+ *
+ * @example
+ * <GdsProvider theme={resolveGdsThemePreset('high-contrast', { structure: { navigation: 'sidebar' } })} />
+ *
+ * @throws if `structure` holds an unknown value.
  */
-export function resolveGdsThemePreset(presetId: GdsThemePresetId, options?: { brandPrimary?: string; brandFlatSurfaces?: boolean; brandEditorialSerif?: boolean }): MantineThemeOverride {
+export function resolveGdsThemePreset(presetId: GdsThemePresetId, options?: GdsThemePresetOptions): MantineThemeOverride {
   const id = normalizeGdsThemePresetId(presetId);
-  if (id === 'brand') {
-    return createPublicBrandTheme({
-      editorialSerif: options?.brandEditorialSerif ?? false,
-      flatSurfaces: options?.brandFlatSurfaces ?? true,
-      overrides: { primaryColor: options?.brandPrimary ?? 'blue' },
-    });
-  }
-  return resolveRegisteredMantineTheme(id);
+  const theme = id === 'brand'
+    ? createPublicBrandTheme({
+        editorialSerif: options?.brandEditorialSerif ?? false,
+        flatSurfaces: options?.brandFlatSurfaces ?? true,
+        overrides: { primaryColor: options?.brandPrimary ?? 'blue' },
+      })
+    : resolveRegisteredMantineTheme(id);
+  if (!options?.structure) return theme;
+  const gdsLayoutStructure = resolveGdsLayoutStructure({ structure: { ...getGdsThemeLayoutStructure(id), ...options.structure } }, id);
+  const variables = gdsStructureVariables(options.structure);
+  return {
+    ...theme,
+    other: {
+      ...theme.other,
+      gdsLayoutStructure,
+      ...(Object.keys(variables).length ? { gdsCssVariables: { ...theme.other?.gdsCssVariables, ...variables } } : {}),
+    },
+  };
 }
 
 /** Compact, family-friendly teal/lime map-and-list discovery theme with explicit dark-mode tokens. */

@@ -1,3 +1,4 @@
+import { gdsStructureVariables, type GdsLayoutStructure } from './axes';
 import type { CSSProperties, ReactNode } from 'react';
 import { getGdsVibeThemeCssVariables, isGdsThemeSketch } from './vibe-themes';
 import type { GdsThemePresetId } from './theme-presets';
@@ -13,6 +14,8 @@ export interface GdsVibeThemeScopeProps {
   scheme?: 'light' | 'dark';
   /** Style profile applied to the preset's shape, density and elevation axes. Defaults to `default`. */
   styleProfile?: GdsStyleProfile;
+  /** Replaces parts of the preset's page structure for the shells inside, as in `resolveGdsThemePreset`. */
+  structure?: Partial<GdsLayoutStructure>;
   children: ReactNode;
   className?: string;
 }
@@ -37,10 +40,11 @@ export interface GdsVibeThemeScopeProps {
  * </GdsVibeThemeScope>
  * ```
  */
-export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = 'default', children, className }: GdsVibeThemeScopeProps) {
+export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = 'default', structure, children, className }: GdsVibeThemeScopeProps) {
   const id = normalizeGdsThemePresetId(presetId);
   const variables = {
     ...getGdsVibeThemeCssVariables(id, scheme, { styleProfile }),
+    ...gdsStructureVariables(structure ?? {}),
     // Mantine emits its font families once, at the root; point them at this scope's lanes.
     '--mantine-font-family': 'var(--gds-font-family-body)',
     '--mantine-font-family-headings': 'var(--gds-font-family-display)',
@@ -54,7 +58,7 @@ export function GdsVibeThemeScope({ presetId, scheme = 'light', styleProfile = '
       className={className}
       style={variables as CSSProperties}
     >
-      <GdsThemeScopeProvider preset={id} colorScheme={scheme}>{children}</GdsThemeScopeProvider>
+      <GdsThemeScopeProvider preset={id} colorScheme={scheme} structure={structure}>{children}</GdsThemeScopeProvider>
     </span>
   );
 }

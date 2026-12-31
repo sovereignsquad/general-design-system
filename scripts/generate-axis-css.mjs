@@ -29,6 +29,7 @@ const BRAND_ROLES = [
   '--gds-brand-primary', '--gds-brand-primary-fg',
   '--gds-brand-accent', '--gds-brand-accent-fg',
   '--gds-brand-accent-action', '--gds-brand-accent-action-fg',
+  '--gds-bg-brand', '--gds-text-on-brand', '--gds-inverse-action', '--gds-inverse-action-fg',
   '--gds-state-success', '--gds-state-warning', '--gds-state-danger', '--gds-state-info',
   '--gds-state-success-text', '--gds-state-warning-text',
   '--gds-bg-sidebar', '--gds-nav-active-bg', '--gds-nav-active-fg', '--gds-nav-active-indicator', '--gds-nav-hover-bg',

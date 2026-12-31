@@ -922,7 +922,8 @@
       "reason": "GDS publishes stacking tiers by name (`gdsZIndexToken`) that resolve to Mantine's own z-index scale, deliberately, so there is one stacking authority rather than two. A GDS scale would have to be kept numerically consistent with Mantine's portals, and any drift renders a GDS overlay behind a Mantine modal. Documented at packages/gds-theme/src/z-index.ts.",
       "reviewBy": "2027-08-01",
       "files": [
-        "packages/gds-theme/src/z-index.ts"
+        "packages/gds-theme/src/z-index.ts",
+        "packages/gds-theme/styles.css"
       ]
     },
     {

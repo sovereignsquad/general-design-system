@@ -53,7 +53,7 @@ The deprecated five-colour form, `createBrandTheme({ brandColors, fonts })`, map
 
 A `primary` per scheme needs a shade per scheme, since one ramp step cannot hold two colours. When `primaryShade` is one number, the light primary sits on it and the dark one two steps away: `6` gives `{ light: 6, dark: 8 }`.
 
-**Page and panels.** `GdsProvider` paints the `page` colour on the page and the `surface` colour on `Paper` and `Card`: the role and five-colour forms set `--gds-neutral-page` and `--gds-neutral-panel` from `--gds-bg-page` and `--gds-bg-card`, in both schemes. Set a neutral token in `cssVariables` to paint something else. A dark `page` stays dark in the light scheme, where Mantine's input backgrounds are white; run such a brand with `forceColorScheme="dark"`. The named forms take no page colour and keep the Mantine page.
+**Page and panels.** `GdsProvider` paints the `page` colour on the page and the `surface` colour on `Paper` and `Card`: the role and five-colour forms set `--gds-neutral-page` and `--gds-neutral-panel` from `--gds-bg-page` and `--gds-bg-card`, in both schemes. Set a neutral token in `cssVariables` to paint something else for the page or its panels. A dark `page` stays dark in the light scheme, where Mantine's input backgrounds are white; run such a brand with `forceColorScheme="dark"`. The named forms take no page colour and keep the Mantine page.
 
 **Label of a filled button.** `--gds-action-fill-fg` is measured against the primary. When Mantine's next shade does not carry that label at 4.5:1, the hover fill moves away from the label instead: lighter under a dark label, darker under a light one. The same holds for a filled control with Mantine's `autoContrast`, in every theme built on `gdsTheme`. A label set by hand, and the white label Mantine uses without `autoContrast`, are not measured.
 
@@ -1096,6 +1096,23 @@ value outside React. Each field is a closed set, and an unknown value throws.
 | `contentWidth` | `auto`, `full`, `narrow` (720px), `standard` (960px), `wide` (1320px) | `DocsShell`'s content column, through the Mantine container sizes `sm`, `md` and `xl`; `PublicShell` and `ArticleShell` through `--gds-layout-content-width`. `auto` keeps each shell's own width: full in `DocsShell`, `lg` in `PublicShell` and `ArticleShell` |
 | `gridColumns` | `12` (an integer from 1 to 24) | `GdsColumnGrid` without a `columns` prop, through `--gds-layout-grid-columns` |
 
+#### Change the place of the navigation in a preset
+
+Pass `structure` where the app resolves its preset. It replaces only the fields it names; colours,
+shapes, type and the other structure fields stay the preset's.
+
+```tsx
+const theme = resolveGdsThemePreset('high-contrast', { structure: { navigation: 'sidebar' } });
+<GdsProvider theme={theme}>…</GdsProvider>
+```
+
+A server-rendered app passes it to `getGdsThemePresetDocument('high-contrast', { structure: { navigation: 'sidebar' } })`,
+and a preview to `GdsVibeThemeScope structure`. A brand theme declares it as
+`createBrandTheme({ …, axes: { layout: { structure: { navigation: 'sidebar' } } } })`. For one shell only,
+use its `navigation` prop. The option travels as `theme.other.gdsLayoutStructure`, with `contentWidth` and `gridColumns` also as custom properties; do not write that
+field by hand. It belongs to the theme object, so it stays when the reader picks another preset in a
+theme picker.
+
 `auto` means each shell's own default. A shell prop (`navigation`, `sidebarStyle`, `headerStyle`,
 `phoneNavigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width every
 placement except a bottom bar opens the navigation from the header toggle. `SidebarNav` reads
@@ -1108,6 +1125,15 @@ Lengths that go with the structure: `header-height-tall` (72px), `rail-width` (7
 `lede-max-width` (640px, the lede under a page title in `GdsPageTemplates` and the gds-admin
 `WorkspaceHeader`) and `form-max-width` (540px, the `AuthShell` form column). `header-height-tall`
 and `rail-width` keep the 44px target floor.
+
+### Poster headline (#1325)
+
+`GdsTypographyAxis.posterTitle` sets the headline of `EditorialHero layout="poster"`: `size` (the largest
+size, rem or px), `lineHeight` (0.8 to 2), `tracking` and `weight`, merged over
+`GDS_DEFAULT_POSTER_TITLE` and emitted as `--gds-poster-title-*`. Arabic, Hebrew, Chinese, Japanese and
+Korean headlines use normal tracking and a line height of at least 1.15. The brand
+colour of the band and its text are the roles `--gds-bg-brand` and `--gds-text-on-brand`; see
+[`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md).
 
 ### Geometry archetypes (#1074)
 

@@ -208,6 +208,11 @@ import {
   GdsPullToRefresh,
   GdsChipMultiSelect,
   GdsColorSwatchGroup,
+  GdsColorField,
+  GdsPictureChoiceGroup,
+  GdsConsentBanner,
+  GdsProductArt,
+  GdsProductArtGroup,
   GdsUnsavedChangesDialog,
   useGdsUnsavedChangesGuard,
   createGdsLinkNavigationAdapter,
@@ -1262,9 +1267,22 @@ function MeterColourDemo() {
   );
 }
 
+type NavigationPlace = 'theme' | 'sidebar' | 'sidebar-end' | 'top' | 'drawer';
+
 function DiscoveryShellDemo() {
   const [context, setContext] = useState('design');
+  const ambient = useGdsAmbientTheme();
+  const { preset } = createGdsThemePresetSelection({ preset: ambient.preset as GdsThemePresetId });
+  const [place, setPlace] = useState<NavigationPlace>('theme');
   return (
+    <GdsStack gap="md">
+    <PillBar<NavigationPlace>
+      ariaLabel="Place of the navigation"
+      value={place}
+      onChange={setPlace}
+      options={[{ value: 'theme', label: 'As the theme sets it' }, { value: 'sidebar', label: 'Sidebar' }, { value: 'sidebar-end', label: 'Sidebar on the far side' }, { value: 'top', label: 'Top bar' }, { value: 'drawer', label: 'Drawer' }]}
+    />
+    <GdsVibeThemeScope presetId={preset} scheme={ambient.colorScheme} structure={place === 'theme' ? undefined : { navigation: place }}>
     <BoundedPreviewSurface minHeight="32rem">
       <DiscoveryShell
         header={(
@@ -1289,6 +1307,8 @@ function DiscoveryShellDemo() {
         <ActionBar primary={{ action: 'save', size: 'sm' }} secondary={[{ action: 'cancel', size: 'sm' }]} />
       </DiscoveryShell>
     </BoundedPreviewSurface>
+    </GdsVibeThemeScope>
+    </GdsStack>
   );
 }
 
@@ -3148,6 +3168,129 @@ function MultiChoiceControlsDemo() {
   );
 }
 
+const SHOP_FACTS = [
+  { id: 'range', title: 'Range', description: '12 products' },
+  { id: 'delivery', title: 'Delivery', description: 'Every Tuesday and Friday' },
+  { id: 'pickup', title: 'Pick-up', description: 'Harbour Market, stall 4' },
+  { id: 'contact', title: 'Contact', description: 'hello@example.com' },
+];
+
+const SHOP_PACKS = [
+  { name: 'Rooibos tea', shape: 'box' as const, tone: 'inverse' as const, eyebrow: 'Tea', detail: '80 g' },
+  { name: 'Fig jam', shape: 'jar' as const, tone: 'brand' as const, eyebrow: 'Pantry', detail: '220 g' },
+  { name: 'Wild spice', shape: 'pouch' as const, tone: 'surface' as const, eyebrow: 'Spice', detail: '50 g' },
+];
+
+function PosterHeroDemo() {
+  const [tone, setTone] = useState<'inverse' | 'brand'>('inverse');
+  return (
+    <GdsStack gap="md">
+      <PillBar<'inverse' | 'brand'> ariaLabel="Poster ground" value={tone} onChange={setTone} options={[{ value: 'inverse', label: 'Dark ground' }, { value: 'brand', label: 'Brand ground' }]} />
+      <GdsBox>
+        <EditorialHero
+          layout="poster"
+          tone={tone}
+          eyebrow="Harbour Pantry"
+          title="Pantry goods worth waiting for"
+          description="Small batches from makers we know by name, packed on the day they leave."
+          actions={[{ label: 'Shop now', href: '/general-design-system/patterns' }, { label: 'Our makers', href: '/general-design-system/patterns/public' }]}
+          media={<GdsProductArtGroup products={SHOP_PACKS} />}
+          badge={{ value: 12, label: 'Products' }}
+        />
+        <FeatureBand variant="facts" tone={tone} items={SHOP_FACTS} />
+      </GdsBox>
+    </GdsStack>
+  );
+}
+
+function HeroMediaFitDemo() {
+  const [fit, setFit] = useState<'natural' | 'fill'>('fill');
+  return (
+    <GdsStack gap="md">
+      <PillBar<'natural' | 'fill'> ariaLabel="Picture size" value={fit} onChange={setFit} options={[{ value: 'fill', label: 'Fills its column' }, { value: 'natural', label: 'Own size' }]} />
+      <EditorialHero
+        title="Meet the maker"
+        description="Every jar is filled by hand in a small kitchen by the harbour. The picture beside this text fills its column, however long the text is."
+        actions={[{ label: 'Our makers', href: '/general-design-system/patterns/public' }]}
+        mediaFit={fit}
+        media={<MediaWithFallback src={GDS_AVATAR_SAMPLE_PHOTO} alt="Portrait of the maker" ratio={1} />}
+      />
+    </GdsStack>
+  );
+}
+
+function ProductArtDemo() {
+  return (
+    <SectionPanel title="Product Art" description="A drawn pack stands in for a product that has no photo yet. The colours come from the theme and the name is printed on the label.">
+      <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
+        <GdsProductArt framed name="Oak smoked salt" shape="box" tone="brand" eyebrow="Spice" detail="150 g" />
+        <GdsProductArt framed name="Orange marmalade" shape="jar" tone="accent" eyebrow="Pantry" detail="220 g" />
+        <GdsProductArt framed name="Butter biscuits" shape="tin" tone="inverse" eyebrow="Gift" detail="300 g" />
+        <GdsProductArt framed name="Roasted almonds" shape="pouch" tone="surface" eyebrow="Snack" detail="90 g" />
+      </GdsGrid>
+    </SectionPanel>
+  );
+}
+
+const PACK_OPTIONS = SHOP_PACKS.map((pack) => ({ value: pack.shape as string, label: pack.name, description: pack.detail, media: <GdsProductArt framed decorative {...pack} /> }));
+
+function PictureChoiceDemo() {
+  const [pack, setPack] = useState<string | null>('jar');
+  const [extras, setExtras] = useState<string[]>(['box']);
+  return (
+    <SectionPanel title="Picture Choice" description="Choose one picture, or as many as you like.">
+      <GdsStack gap="lg">
+        <GdsPictureChoiceGroup label="Cover picture" description="It is shown first in the shop." options={PACK_OPTIONS} value={pack} onChange={setPack} />
+        <GdsPictureChoiceGroup
+          multiple
+          label="Add to the gift box"
+          options={PACK_OPTIONS}
+          value={extras}
+          onChange={setExtras}
+          error={extras.length === 0 ? 'Choose at least one product.' : undefined}
+        />
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
+function ColorFieldDemo() {
+  const { brand } = getGdsThemeColors('cobalt').light;
+  const [color, setColor] = useState<string | null>(brand);
+  const [ribbon, setRibbon] = useState<string | null>(null);
+  return (
+    <SectionPanel title="Colour Field" description="Type a colour code, open the colour picker of the device, or press a suggested colour.">
+      <GdsStack gap="lg">
+        <GdsColorField label="Label colour" description="Printed on every pack." value={color} onChange={setColor} required />
+        <GdsColorField label="Ribbon colour" description="Leave it empty for no ribbon." value={ribbon} onChange={setRibbon} clearable swatches={[]} />
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
+function ConsentBannerDemo() {
+  const [answer, setAnswer] = useState<string | null>(null);
+  return (
+    <SectionPanel title="Consent Banner" description="Two equal buttons. The app keeps the answer.">
+      <GdsStack gap="md">
+        {answer === null ? (
+          <GdsConsentBanner
+            description="We would like to count visits, to see which pages help. Nothing is counted until you accept."
+            details="We store the page address and the time, without your name or address."
+            onAccept={() => setAnswer('Accepted')}
+            onReject={() => setAnswer('Rejected')}
+          />
+        ) : (
+          <GdsInline gap="sm">
+            <BodyText>{answer}</BodyText>
+            <Button variant="default" onClick={() => setAnswer(null)}>Ask again</Button>
+          </GdsInline>
+        )}
+      </GdsStack>
+    </SectionPanel>
+  );
+}
+
 function UnsavedChangesDemo() {
   const [saved, setSaved] = useState('Open day');
   const [name, setName] = useState('Open day');
@@ -4167,6 +4310,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'editorial-hero':
       return (
+        <GdsStack gap="lg">
         <EditorialHero
           eyebrow="Editorial"
           title="Shipped editorial hero"
@@ -4175,9 +4319,14 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           media={<GdsBox />}
           mediaPosition="left"
         />
+        <HeroMediaFitDemo />
+        </GdsStack>
       );
+    case 'poster-hero':
+      return <PosterHeroDemo />;
     case 'feature-band':
       return (
+        <GdsStack gap="lg">
         <FeatureBand
           columns={3}
           items={[
@@ -4186,6 +4335,9 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
             { id: 'three', title: 'Predictable rhythm', description: 'Keep spacing and typography in one place.' },
           ]}
         />
+        <FeatureBand variant="facts" items={SHOP_FACTS} />
+        <FeatureBand variant="facts" tone="brand" columns={3} items={SHOP_FACTS.slice(0, 3)} />
+        </GdsStack>
       );
     case 'browse-surface':
       return (
@@ -4822,6 +4974,14 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SortableListDemo />;
     case 'multi-choice-controls':
       return <MultiChoiceControlsDemo />;
+    case 'product-art':
+      return <ProductArtDemo />;
+    case 'picture-choice':
+      return <PictureChoiceDemo />;
+    case 'color-field':
+      return <ColorFieldDemo />;
+    case 'consent-banner':
+      return <ConsentBannerDemo />;
     case 'unsaved-changes':
       return <UnsavedChangesDemo />;
     case 'task-row':

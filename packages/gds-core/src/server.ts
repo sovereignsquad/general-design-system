@@ -82,6 +82,7 @@ export * from './GdsBreadcrumbs';
 export * from './GdsTabNav';
 export * from './EditorialHero';
 export * from './FeatureBand';
+export * from './GdsProductArt';
 export * from './MapPanel';
 export * from './PublicFlowShell';
 export * from './PlaybackSurface';

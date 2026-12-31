@@ -571,7 +571,9 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
       "family": "public",
       "section": "Editorial & Brand Storytelling"
     },
-    "alsoAppearsIn": []
+    "alsoAppearsIn": [
+      "poster-hero"
+    ]
   },
   {
     "name": "EditorScaffold",
@@ -607,11 +609,13 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "FeatureBand",
     "status": "registered",
     "home": {
-      "id": "feature-band",
+      "id": "poster-hero",
       "family": "public",
       "section": "Editorial & Brand Storytelling"
     },
-    "alsoAppearsIn": []
+    "alsoAppearsIn": [
+      "feature-band"
+    ]
   },
   {
     "name": "FileUploadField",
@@ -1070,6 +1074,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "Layout primitive (wrapping cluster) — composed into registered patterns."
   },
   {
+    "name": "GdsColorField",
+    "status": "registered",
+    "home": {
+      "id": "color-field",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsColorSwatchGroup",
     "status": "exempt",
     "reason": "Colour half of the multi-choice controls entry, registered under GdsChipMultiSelect and shown in its demo."
@@ -1108,6 +1122,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsConfirmProvider",
     "status": "exempt",
     "reason": "Provider/context (overlay confirm) — non-visual; the confirm pattern is registered via ConfirmDialog."
+  },
+  {
+    "name": "GdsConsentBanner",
+    "status": "registered",
+    "home": {
+      "id": "consent-banner",
+      "family": "feedback",
+      "section": "Overlays & Feedback"
+    },
+    "alsoAppearsIn": []
   },
   {
     "name": "GdsContainer",
@@ -1672,6 +1696,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsPictureChoiceGroup",
+    "status": "registered",
+    "home": {
+      "id": "picture-choice",
+      "family": "components",
+      "section": "Controls & Inputs"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsPinSystemReference",
     "status": "registered",
     "home": {
@@ -1685,6 +1719,28 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "name": "GdsPlural",
     "status": "exempt",
     "reason": "i18n runtime surface (GdsI18nRuntime) — pluralization helper."
+  },
+  {
+    "name": "GdsProductArt",
+    "status": "registered",
+    "home": {
+      "id": "product-art",
+      "family": "public",
+      "section": "Editorial & Brand Storytelling"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsProductArtGroup",
+    "status": "registered",
+    "home": {
+      "id": "poster-hero",
+      "family": "public",
+      "section": "Editorial & Brand Storytelling"
+    },
+    "alsoAppearsIn": [
+      "product-art"
+    ]
   },
   {
     "name": "GdsProse",

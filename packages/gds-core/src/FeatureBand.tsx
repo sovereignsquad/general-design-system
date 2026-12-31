@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Box, Group, Paper, SimpleGrid, Skeleton, Stack, Text, ThemeIcon } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { EmptyState } from './EmptyState';
+import { FeatureBandFacts } from './FeatureBandFacts';
 import { GdsIcons } from './icons';
 import { GdsTitle } from './GdsExampleScope.client';
 
@@ -24,7 +25,7 @@ export interface FeatureBandItem {
 /** Props for `FeatureBand`. */
 export interface FeatureBandProps {
   items: FeatureBandItem[];
-  /** Number of columns at the largest breakpoint; defaults to 3. */
+  /** Number of columns at the largest breakpoint; defaults to 3, or to the number of items (2 to 4) for `facts`. */
   columns?: 2 | 3 | 4;
   /** Draws a border around each card; defaults to true. */
   bordered?: boolean;
@@ -32,8 +33,13 @@ export interface FeatureBandProps {
   loading?: boolean;
   /** Custom node shown when there are no items; falls back to a default empty state. */
   emptyState?: ReactNode;
-  /** Card layout style; defaults to `default`. */
-  variant?: 'default' | 'process' | 'compact';
+  /**
+   * Card layout style; defaults to `default`. `facts` is one full-width band without cards, where
+   * each item is a term (`title`) and its value (`description`): opening hours, delivery, contact.
+   */
+  variant?: 'default' | 'process' | 'compact' | 'facts';
+  /** Ground of the `facts` band: the theme's dark band (default) or its brand colour. */
+  tone?: 'inverse' | 'brand';
 }
 
 function FeatureBandSkeleton({
@@ -62,12 +68,14 @@ function FeatureBandSkeleton({
 /** Responsive grid of supporting feature cards with loading skeletons and an empty state; supports default, process (numbered steps), and compact variants. */
 export function FeatureBand({
   items,
-  columns = 3,
+  columns: requestedColumns,
   bordered = true,
   loading = false,
   emptyState,
   variant = 'default',
+  tone = 'inverse',
 }: FeatureBandProps) {
+  const columns = requestedColumns ?? 3;
   const { t } = useGdsTranslation();
 
   if (loading) {
@@ -83,6 +91,10 @@ export function FeatureBand({
         description={t('gds.featureBand.emptyDescription', 'Add shared feature-band items when this public surface needs trust, service, or location context.')}
       />
     );
+  }
+
+  if (variant === 'facts') {
+    return <FeatureBandFacts items={items} columns={requestedColumns} tone={tone} label={t('gds.featureBand.sectionLabel', 'Supporting features')} />;
   }
 
   return (
