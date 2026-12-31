@@ -71,7 +71,7 @@ function readableLabel(theme: MantineTheme, color: string, variant: InkVariant, 
   return light === dark && light === `var(${name})` ? null : `light-dark(${light}, ${dark})`;
 }
 
-type InkProps = { variant?: unknown; color?: unknown };
+type InkProps = { variant?: unknown; color?: unknown; autoContrast?: boolean };
 
 const inkVariables = (prefix: 'button' | 'ai', variant: InkVariant, label: string | null): Record<string, string> => (label
   ? { [`--${prefix}-color`]: label, ...(variant === 'outline' ? { [`--${prefix}-bd`]: `calc(0.0625rem * var(--mantine-scale)) solid ${label}` } : {}) }
@@ -90,11 +90,11 @@ export function readableIconVars(theme: MantineTheme, { variant, color = theme.p
  * one whose label is white. The fill keeps the `--mantine-color-red` prefix that marks a
  * destructive button for the preset rules.
  */
-export function readableRedButtonVars(theme: MantineTheme, { variant, color }: InkProps): Record<string, string> {
+export function readableRedButtonVars(theme: MantineTheme, { variant, color, autoContrast }: InkProps): Record<string, string> {
   if (color !== 'red') return {};
   if (isInkVariant(variant)) return inkVariables('button', variant, readableLabel(theme, color, variant, TEXT_RATIO));
   if (variant !== undefined && variant !== 'filled') return {};
-  if (theme.variantColorResolver({ color, theme, variant: 'filled' }).color !== 'var(--mantine-color-white)') return {};
+  if (theme.variantColorResolver({ color, theme, variant: 'filled', autoContrast }).color !== 'var(--mantine-color-white)') return {};
 
   const ramp = theme.colors.red;
   const readable = (scheme: Scheme, name: string) => {

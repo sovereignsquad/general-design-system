@@ -112,6 +112,15 @@ describe('red buttons without a preset (#1326)', () => {
     expect(vars('Button', theme, { color: 'red' })['--button-bg']).toBeUndefined();
   });
 
+  it('keeps the fill of a button whose `autoContrast` picks a black label', () => {
+    const theme = createPublicBrandTheme({ overrides: { primaryShade: 5 } });
+    expect(theme.variantColorResolver({ color: 'red', theme, variant: 'filled', autoContrast: true }).color).toBe('var(--mantine-color-black)');
+    const root = vars('Button', theme, { color: 'red', autoContrast: true });
+    expect(root['--button-bg']).toBeUndefined();
+    expect(root['--button-hover']).toBeUndefined();
+    expect(vars('Button', theme, { color: 'red' })['--button-bg']).toBeDefined();
+  });
+
   it('measures on the pages of a brand', () => {
     const { mantineTheme } = createBrandTheme({ roles: { primary: '#7c9cff', accent: '#ffb454', page: '#0b0f1a', text: '#f2f5ff' } });
     const theme = mergeMantineTheme(gdsTheme, mantineTheme) as MantineTheme;
