@@ -84,13 +84,14 @@ The channel that puts brand `--gds-*` role values on the page.
 
 `theme.other.gdsCssVariables` entries named `--gds-neutral-*` replace Mantine's neutral variables, which the role tokens do not reach. A base name applies to the light scheme and its `-dark` twin to the dark scheme; an unset scheme keeps the Mantine default. The values are not contrast-checked: the consumer measures them.
 
-Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps. `createBrandTheme` with `roles` or `brandColors` sets the page and panel tokens itself.
+Use these tokens for a warm or tinted light theme that keeps the Mantine colour ramps. `createBrandTheme` with `roles` or `brandColors` sets the page and panel tokens itself. For a brand whose `page` is dark in the light scheme too, it also sets the field, control, ink, placeholder and border tokens, so inputs and default buttons are dark in both schemes.
 
 | Token | Use |
 | --- | --- |
 | `--gds-neutral-page` | Used for the page, header and bars (`--mantine-color-body`) |
 | `--gds-neutral-panel` | Used for `Paper` and `Card` (a preset's surface takes precedence) |
-| `--gds-neutral-white` | Used for input backgrounds and labels on filled controls (`--mantine-color-white`) |
+| `--gds-neutral-field` | Used for input backgrounds (a preset's own takes precedence) |
+| `--gds-neutral-white` | Used for input backgrounds without `--gds-neutral-field`, and labels on filled controls (`--mantine-color-white`) |
 | `--gds-neutral-control` | Used for default buttons |
 | `--gds-neutral-control-hover` | Used for the hover of default buttons |
 | `--gds-neutral-ink` | Used for body, bright and default-control text |
@@ -639,7 +640,7 @@ Contract:
   apply to every element regardless of the attribute.
 - Contrast on an opted-out element is the consumer's responsibility, as for any consumer styling.
 
-A long button label is handled by a second element-level hook, `data-gds-button-wrap` (or `wrap` on
+A long button label wraps by itself. In a table, or for a taller button, there is a second element-level hook, `data-gds-button-wrap` (or `wrap` on
 `SemanticButton`); see ["Wrapping a button label"](docs/THEME_STYLING_HOOKS.md#wrapping-a-button-label).
 
 `data-gds-badge-fixed-tone` (`GdsBadge`, `StatusBadge`, `GdsCountBadge`, `GdsRemovableTag`) is

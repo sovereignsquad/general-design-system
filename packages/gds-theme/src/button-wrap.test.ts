@@ -19,6 +19,20 @@ describe('[data-gds-button-wrap]', () => {
   });
 });
 
+describe('a label longer than its button (#1326)', () => {
+  const rule = (selector: string) => [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((match) => match[1].replace(/\/\*[\s\S]*?\*\//g, '').trim() === selector).map((match) => match[2]).join('');
+
+  it('runs to more lines and grows the button from its size', () => {
+    expect(rule('.mantine-Button-label')).toContain('white-space: normal');
+    expect(rule('.mantine-Button-root')).toContain('height: auto');
+    expect(rule('.mantine-Button-root')).toContain('min-height: var(--button-height)');
+  });
+
+  it('stays on one line in a table cell', () => {
+    expect(rule('.mantine-Table-table .mantine-Button-label')).toContain('white-space: nowrap');
+  });
+});
+
 describe('button labels in accessibility mode', () => {
   it('lays the label out as a block, so a long word can break', () => {
     expect(css).toMatch(/html\[data-gds-accessibility-mode='on'\] \.mantine-Button-label \{\s*display: block;\s*height: auto;\s*min-width: 0;/);

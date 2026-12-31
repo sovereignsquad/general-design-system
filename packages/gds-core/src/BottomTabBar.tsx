@@ -6,7 +6,7 @@ import { gdsZIndexToken , useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { formatGdsCount } from './GdsCountAnchor';
 import { GdsCountBadge } from './GdsCountBadge';
 import type { PublicNavItem } from './PublicNav';
-import { BOTTOM_TAB_HEIGHT, BOTTOM_TAB_MAX_ITEMS } from './BottomTabBar.shared';
+import { GDS_BOTTOM_TAB_BAR_SIZE, BOTTOM_TAB_MAX_ITEMS } from './BottomTabBar.shared';
 import { gdsSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Props for {@link BottomTabBar}. */
@@ -95,7 +95,7 @@ export function BottomTabBar({
         // gate; an inline value here would always win over that media query.
         justifyContent: 'space-around',
         alignItems: 'stretch',
-        height: `calc(var(--gds-layout-bottom-bar-height, ${BOTTOM_TAB_HEIGHT}px) * var(--gds-text-scale, 1) + env(safe-area-inset-bottom, 0px))`,
+        height: GDS_BOTTOM_TAB_BAR_SIZE,
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
         background: 'var(--gds-bg-surface, var(--mantine-color-white))',
         borderTop: '1px solid var(--gds-border-card, var(--mantine-color-gray-3))',

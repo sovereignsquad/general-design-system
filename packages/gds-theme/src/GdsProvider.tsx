@@ -1,16 +1,17 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { CSSVariablesResolver, MantineThemeOverride } from '@mantine/core';
-import { MantineProvider, DirectionProvider, Box, useComputedColorScheme } from '@mantine/core';
+import { MantineProvider, DirectionProvider, Box, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { GdsAccessibilityModeProvider, type GdsAccessibilityModeSettings } from './accessibility-mode.client';
+import { useBrowserLayoutEffect, useGdsHydrating } from './hydration.client';
 import { useGdsCameraSideInset, type GdsSafeAreaSides } from './safe-area-sides.client';
 import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
 import { computeGdsThemeIdentity, gdsThemeIdentityChanged, type GdsThemeApplicationMode, type GdsThemeIdentity } from './theme-identity';
-import { GdsI18nContext } from './i18n';
+import { GdsI18nContext, useGdsProviderMessages } from './i18n';
 import { isGdsRtlLocale } from './locale-metadata';
 import { resolvePrimaryHoverVariables } from './filled-hover';
 import { warnMissingLanguageFont } from './language-font-warning';
@@ -36,9 +37,13 @@ export interface GdsProviderProps {
    * the app runs, and only by a provider with `applyDocumentColorScheme`. Defaults to `both`.
    */
   safeAreaSides?: GdsSafeAreaSides;
-  /** Active locale id; drives translations and text direction. Defaults to `'en'`. */
+  /**
+   * Active locale id; drives translations and text direction. Defaults to `'en'`. Component texts
+   * follow it once the locale's `@sovereignsquad/gds-core/locales/lazy/<locale>` entry is imported
+   * in the module that renders the provider, or `messages` holds them.
+   */
   locale?: string;
-  /** Translation dictionary keyed by message id. */
+  /** Translation dictionary keyed by message id. Wins over the imported locale entry, key by key. */
   messages?: Record<string, string>;
   /**
    * Mantine theme for the subtree. Defaults to `gdsTheme`.
@@ -248,6 +253,21 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
 }
 
 /**
+ * Hands the remembered scheme to Mantine after hydration, which had to render the server's one.
+ * In a layout effect, so the page is not painted in between.
+ */
+function StoredColorSchemeRestore({ scheme, hydrated }: { scheme: () => GdsMantineColorScheme; hydrated: React.RefObject<boolean> }) {
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
+  useBrowserLayoutEffect(() => {
+    if (hydrated.current) return;
+    hydrated.current = true;
+    const stored = scheme();
+    if (stored !== colorScheme) setColorScheme(stored);
+  }, [scheme, hydrated, colorScheme, setColorScheme]);
+  return null;
+}
+
+/**
  * Root provider for a GDS application, mounted once per React root alongside a one-time
  * `import '@sovereignsquad/gds/styles.css'` (split install: `gds-theme/styles.css`) in the app entry, before app styles.
  *
@@ -269,7 +289,7 @@ export function GdsProvider({
   accessibilityMode,
   safeAreaSides = 'both',
   locale = 'en',
-  messages = {},
+  messages,
   theme = gdsTheme,
   defaultColorScheme = 'light',
   forceColorScheme,
@@ -314,6 +334,7 @@ export function GdsProvider({
     onAfterThemeApply?.(themeIdentity);
   }, [themeIdentity, mode, onBeforeThemeApply, onAfterThemeApply]);
   useGdsCameraSideInset(safeAreaSides === 'camera' && applyDocumentColorScheme);
+  const providerMessages = useGdsProviderMessages(locale, messages);
   const isRtl = isGdsRtlLocale(locale);
   const dir = isRtl ? 'rtl' : 'ltr';
   const appliesLanguage = applyDocumentLanguage ?? applyDocumentColorScheme;
@@ -342,12 +363,18 @@ export function GdsProvider({
       return { variables: {}, light: { ...hover.light, ...paint?.light }, dark: { ...hover.dark, ...paint?.dark } };
     };
   }, [themeCssVariables]);
+  const hydrating = useGdsHydrating();
+  const hydrated = useRef(!hydrating);
+  const readColorScheme = useCallback(
+    () => forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme,
+    [forceColorScheme, colorSchemeStorageKey, defaultColorScheme],
+  );
   const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => {
     const apply = (value: GdsMantineColorScheme) => {
       (colorSchemeRootElement?.() ?? document.documentElement).setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(value));
     };
     return {
-      get: (fallback) => forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme ?? fallback,
+      get: () => (hydrated.current ? readColorScheme() : forceColorScheme ?? defaultColorScheme),
       set: (value) => {
         storeColorScheme(colorSchemeStorageKey, value);
         apply(value);
@@ -359,20 +386,19 @@ export function GdsProvider({
         apply(defaultColorScheme);
       },
     };
-  }, [colorSchemeRootElement, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
+  }, [colorSchemeRootElement, colorSchemeStorageKey, defaultColorScheme, readColorScheme, forceColorScheme]);
 
   useEffect(() => {
     if (!applyDocumentColorScheme) {
       return;
     }
 
-    const requestedScheme = forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme;
-    document.documentElement.setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(requestedScheme));
-  }, [applyDocumentColorScheme, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
+    document.documentElement.setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(readColorScheme()));
+  }, [applyDocumentColorScheme, readColorScheme]);
 
   return (
     <DirectionProvider initialDirection={dir}>
-      <GdsI18nContext.Provider value={{ locale, messages }}>
+      <GdsI18nContext.Provider value={{ locale, messages: providerMessages }}>
         <GdsAccessibilityModeProvider settings={accessibilityMode} applyDocument={applyDocumentColorScheme}>
         {/*
           The remount does not wrap the whole provider subtree — keying everything under
@@ -394,6 +420,7 @@ export function GdsProvider({
             getRootElement={colorSchemeRootElement}
             cssVariablesSelector={cssVariablesSelector}
           >
+            <StoredColorSchemeRestore scheme={readColorScheme} hydrated={hydrated} />
             <ModalsProvider>
               <OverlayAdapterProvider adapter={overlayAdapter}>
                 <Notifications />

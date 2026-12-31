@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Button, Checkbox, Group, Pagination, ScrollArea, Stack, Table, Text, TextInput, VisuallyHidden } from '@mantine/core';
 import { StateBlock } from './StateBlock';
+import { tableCellContent, tableCellText } from './table-cell';
 
 /** Sort direction for a data-table column. */
 export type GdsTableSortDirection = 'asc' | 'desc';
@@ -25,7 +26,7 @@ export interface GdsTableColumn<T extends Record<string, unknown>> {
   width?: number | string;
   /** Marks cells as containing focusable controls, enabling Enter/F2/Escape cell interaction. */
   interactive?: boolean;
-  /** Custom cell renderer; falls back to the stringified cell value. */
+  /** Custom cell renderer; falls back to the cell value: a React element as it is, anything else as text. */
   render?: (row: T) => ReactNode;
   /** Derives the sort/search value for a row, overriding the raw `key` value. */
   accessor?: (row: T) => string | number | boolean | null | undefined;
@@ -148,14 +149,14 @@ function getCellValue<T extends Record<string, unknown>>(row: T, column: GdsTabl
 
 function compareTableValues(left: unknown, right: unknown) {
   if (typeof left === 'number' && typeof right === 'number') return left - right;
-  return String(left ?? '').localeCompare(String(right ?? ''), undefined, { numeric: true, sensitivity: 'base' });
+  return tableCellText(left).localeCompare(tableCellText(right), undefined, { numeric: true, sensitivity: 'base' });
 }
 
 function applyLocalQuery<T extends Record<string, unknown>>(rows: T[], columns: GdsTableColumn<T>[], query: GdsTableQuery) {
   const searchableColumns = columns.filter((column) => !column.hidden && column.filterable !== false);
   const filtered = rows.filter((row) => {
-    const matchesSearch = !query.search || searchableColumns.some((column) => String(getCellValue(row, column) ?? '').toLowerCase().includes(query.search.toLowerCase()));
-    const matchesFilters = Object.entries(query.filters).every(([key, value]) => !value || String(row[key] ?? '').toLowerCase().includes(value.toLowerCase()));
+    const matchesSearch = !query.search || searchableColumns.some((column) => tableCellText(getCellValue(row, column)).toLowerCase().includes(query.search.toLowerCase()));
+    const matchesFilters = Object.entries(query.filters).every(([key, value]) => !value || tableCellText(row[key]).toLowerCase().includes(value.toLowerCase()));
     return matchesSearch && matchesFilters;
   });
   const sorted = query.sortBy
@@ -518,7 +519,7 @@ export function GdsDataTable<T extends Record<string, unknown>>({
                         onFocus={() => setFocusedCell({ rowIndex, columnIndex: gridColumnIndex })}
                         style={isCellFocused ? { outline: 'var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color)', outlineOffset: 'calc(-1 * var(--gds-focus-ring-width))' } : undefined}
                       >
-                        {column.render ? column.render(row) : String(getCellValue(row, column) ?? '')}
+                        {column.render ? column.render(row) : tableCellContent(getCellValue(row, column))}
                       </Table.Td>
                     );
                   })}
@@ -545,8 +546,8 @@ export function GdsDataTable<T extends Record<string, unknown>>({
               <StateBlock
                 key={`mobile-${id}`}
                 variant="info"
-                title={String(getCellValue(row, ordered[0] ?? visibleColumns[0]!) ?? id)}
-                description={ordered.slice(1, 4).map((column) => `${column.label}: ${String(getCellValue(row, column) ?? '')}`).join(' | ')}
+                title={tableCellText(getCellValue(row, ordered[0] ?? visibleColumns[0]!)) || id}
+                description={ordered.slice(1, 4).map((column) => `${column.label}: ${tableCellText(getCellValue(row, column))}`).join(' | ')}
                 compact
               />
             );

@@ -54,6 +54,15 @@ const VIOLATIONS = [
 ];
 
 describe('schema validation', () => {
+  it('accepts every code entry point the packages export', () => {
+    const supportedEntryPoints = ['gds', 'gds-theme', 'gds-core', 'gds-admin'].flatMap((name) => {
+      const { exports } = JSON.parse(readFileSync(join(root, 'packages', name, 'package.json'), 'utf8'));
+      return Object.keys(exports).filter((key) => !key.endsWith('.css') && !key.includes('*')).map((key) => `@sovereignsquad/${name}${key.slice(1)}`);
+    });
+    expect(supportedEntryPoints).toContain('@sovereignsquad/gds-core/locales/lazy');
+    expect(schemaFindings(validateManifest({ ...valid(), supportedEntryPoints }))).toEqual([]);
+  });
+
   it.each(VIOLATIONS)('reports %s in the export, the command and check', (_label, patch, keyword, path) => {
     const manifest = JSON.parse(JSON.stringify({ ...valid(), ...patch }));
     const expected = expect.objectContaining({ rule: `manifest.schema.${keyword}`, severity: 'error', path });

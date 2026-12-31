@@ -27,13 +27,23 @@ export interface AuthShellProps {
    * - linking an identity provider to an existing account: `'account-linking'`
    * - continuing without an account: `'guest-entry'`
    *
-   * No intent exists for password recovery, sign-out, verification or access denied, and the badge
-   * always renders: it cannot be hidden, and an omitted `intent` shows the sign-in badge. For
-   * access denied and an expired session, render `AccessRecoveryPanel` (`forbidden`,
-   * `expired-session`) instead. The badge label is the intent id with its first hyphen replaced by
-   * a space, and is not translated.
+   * No intent exists for password recovery, sign-out or verification: set `intentBadge={false}`
+   * there, because an omitted `intent` shows the sign-in badge. For access denied and an expired
+   * session, render `AccessRecoveryPanel` (`forbidden`, `expired-session`) instead.
    */
   intent?: 'sign-in' | 'sign-up' | 'account-linking' | 'guest-entry';
+  /** Whether the badge naming the `intent` shows above the title. Defaults to `true`. */
+  intentBadge?: boolean;
+  /**
+   * `center` places the brand, card and footer in the vertical middle of the viewport; content
+   * taller than it scrolls normally. Defaults to `start`.
+   */
+  contentVerticalAlign?: 'start' | 'center';
+  /**
+   * Max width of the card column: a container size or a pixel width. Defaults to the theme's form
+   * width (`--gds-layout-form-max-width`).
+   */
+  maxContentWidth?: number | 'xs' | 'sm' | 'md' | 'lg';
   /** Brand mark shown in the header. */
   brand?: ReactNode;
   /** Header-level actions (e.g. a locale switcher). */
@@ -138,6 +148,9 @@ export function AuthShell({
   titleOrder = 1,
   description,
   intent = 'sign-in',
+  intentBadge = true,
+  contentVerticalAlign = 'start',
+  maxContentWidth,
   brand,
   headerActions,
   footer,
@@ -155,6 +168,14 @@ export function AuthShell({
   const { t } = useGdsTranslation();
   const dividerLabel = dividerLabelProp ?? t('gds.authShell.dividerLabel', "Or continue with your account");
 
+  const intentLabel = {
+    'sign-in': t('gds.authShell.intent.signIn', "Sign in"),
+    'sign-up': t('gds.authShell.intent.signUp', "Sign up"),
+    'account-linking': t('gds.authShell.intent.accountLinking', "Account linking"),
+    'guest-entry': t('gds.authShell.intent.guestEntry', "Guest entry"),
+  }[intent];
+  const centered = contentVerticalAlign === 'center';
+
   const blockPadding = { base: 'section-gap-xloose', md: 'section-gap-2xloose' };
   const clearBlock = (side: 'top' | 'bottom') => ({
     base: gdsClearInset(`var(--gds-space-${blockPadding.base})`, side),
@@ -162,9 +183,18 @@ export function AuthShell({
   });
 
   return landmark.scope(
-    <Box {...(safeArea ? { pt: clearBlock('top'), pb: clearBlock('bottom') } : { py: blockPadding })}>
+    <Box {...(safeArea ? { pt: clearBlock('top'), pb: clearBlock('bottom') } : { py: blockPadding })}
+      {...(centered ? {
+        'data-gds-content-align': 'center',
+        style: { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: 'var(--gds-viewport-height, 100dvh)' },
+      } : undefined)}
+    >
       {landmark.skipLink}
-      <Container {...landmark.mainProps} size="var(--gds-layout-form-max-width, 540px)" style={safeArea === 'all' ? gdsContainerSidePadding() : undefined}>
+      <Container
+        {...landmark.mainProps}
+        size={maxContentWidth ?? 'var(--gds-layout-form-max-width, 540px)'}
+        style={{ ...(safeArea === 'all' ? gdsContainerSidePadding() : undefined), ...(centered ? { width: '100%' } : undefined) }}
+      >
         <Stack gap="stack-gap-xloose">
           {brand || headerActions ? (
             <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">
@@ -175,11 +205,13 @@ export function AuthShell({
           <Card withBorder padding="card-padding-xloose">
             <Stack gap="stack-gap-loose">
               <Stack gap="stack-gap-xtight" ta="center">
-                <Group justify="center">
-                  <Badge variant="light" color={intent === 'account-linking' ? 'blue' : intent === 'guest-entry' ? 'gray' : 'teal'}>
-                    {intent.replace('-', ' ')}
-                  </Badge>
-                </Group>
+                {intentBadge ? (
+                  <Group justify="center">
+                    <Badge variant="light" color={intent === 'account-linking' ? 'blue' : intent === 'guest-entry' ? 'gray' : 'teal'}>
+                      {intentLabel}
+                    </Badge>
+                  </Group>
+                ) : null}
                 <GdsTitle order={titleOrder} size="h2">{title}</GdsTitle>
                 {description ? (
                   <Text component="div" c="dimmed" size="sm">

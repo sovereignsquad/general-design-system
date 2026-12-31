@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 582,
+  "tokenUniverse": 584,
   "darkSiblingsExcluded": 39,
-  "cellsEvaluated": 2910,
+  "cellsEvaluated": 2920,
   "obligationsSatisfied": {
-    "listed": 579,
-    "demoed": 450,
-    "explained": 305,
-    "variationsShown": 556,
-    "useCase": 202
+    "listed": 581,
+    "demoed": 452,
+    "explained": 307,
+    "variationsShown": 558,
+    "useCase": 204
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,7 +17,7 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 180,
+  "tokensSatisfyingAll": 182,
   "tokensWithGaps": 402,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
@@ -8646,6 +8646,19 @@
       "gaps": []
     },
     {
+      "token": "--gds-state-danger-text",
+      "role": "state-danger-text",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
       "token": "--gds-chart-axis-text",
       "role": "chart-axis-text",
       "declaredIn": [
@@ -8767,6 +8780,19 @@
     {
       "token": "--gds-neutral-control-hover",
       "role": "neutral-control-hover",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-neutral-field",
+      "role": "neutral-field",
       "declaredIn": [
         "ts-emitter"
       ],

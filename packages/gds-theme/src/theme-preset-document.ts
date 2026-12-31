@@ -63,9 +63,14 @@ export function getGdsThemePresetDocument(
   if (isGdsThemeSketch(preset)) htmlAttributes['data-gds-sketch'] = '';
 
   const scope = `:root[data-gds-theme-preset='${preset}']`;
+  // The dark block follows the light one, so it clears a light variable that dark does not set.
+  const dark = Object.fromEntries([
+    ...Object.keys(getGdsVibeThemeCssVariables(preset, 'light')).map((name) => [name, 'initial']),
+    ...Object.entries(getGdsVibeThemeCssVariables(preset, 'dark')),
+  ]) as Record<string, string>;
   const css = [
     `${scope} {\n${declarations(getGdsVibeThemeCssVariables(preset, 'light'))}\n}`,
-    `${scope}[data-mantine-color-scheme='dark'] {\n${declarations(getGdsVibeThemeCssVariables(preset, 'dark'))}\n}`,
+    `${scope}[data-mantine-color-scheme='dark'] {\n${declarations(dark)}\n}`,
   ].join('\n');
 
   const base = resolveGdsThemePreset(preset, { structure: options.structure });

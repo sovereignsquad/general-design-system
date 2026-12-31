@@ -4,11 +4,13 @@ import type { ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ScrollArea, Table } from '@mantine/core';
 import { StateBlock } from './StateBlock';
+import { tableCellContent } from './table-cell';
 
 /** A column definition for {@link SimpleDataTable}: the row key, a header, and an optional custom cell renderer. */
 export interface SimpleTableColumn<T extends Record<string, unknown>> {
   key: keyof T | string;
   header: string;
+  /** Custom cell renderer. Without it a React element shows as it is and any other value as text. */
   render?: (row: T) => ReactNode;
 }
 
@@ -76,7 +78,7 @@ export function SimpleDataTable<T extends Record<string, unknown>>({
             <Table.Tr key={getRowKey ? getRowKey(row, index) : index} id={getRowId?.(row, index)}>
               {columns.map((column) => (
                 <Table.Td key={String(column.key)}>
-                  {column.render ? column.render(row) : String(row[column.key as keyof T] ?? '')}
+                  {column.render ? column.render(row) : tableCellContent(row[column.key as keyof T])}
                 </Table.Td>
               ))}
             </Table.Tr>

@@ -63,11 +63,11 @@ describe('gdsTheme control sizing vars (#1070)', () => {
   });
 
   it('gives ActionIcon input-* sizes the field height', () => {
-    expect(vars('ActionIcon', 'input-md').root).toEqual({ '--ai-size': 'var(--gds-control-height-md)' });
+    expect(vars('ActionIcon', 'input-md').root).toMatchObject({ '--ai-size': 'var(--gds-control-height-md)' });
   });
 
   it('scales controls without a shared height from Mantine\'s own per-size values', () => {
-    expect(vars('ActionIcon').root).toEqual({ '--ai-size': 'calc(var(--ai-size-md) * var(--gds-control-scale-md))' });
+    expect(vars('ActionIcon').root).toMatchObject({ '--ai-size': 'calc(var(--ai-size-md) * var(--gds-control-scale-md))' });
     expect(vars('Checkbox', 'lg').root).toEqual({ '--checkbox-size': 'calc(var(--checkbox-size-lg) * var(--gds-control-scale-lg))' });
     expect(Object.keys(vars('Switch').root)).toEqual(['--switch-height', '--switch-width', '--switch-thumb-size', '--switch-track-label-padding', '--switch-label-font-size']);
     expect(vars('Badge').root['--badge-height']).toBe('calc(var(--badge-height-md) * var(--gds-control-scale-md))');

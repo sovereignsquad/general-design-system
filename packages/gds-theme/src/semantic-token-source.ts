@@ -883,6 +883,11 @@ export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark
     shellDark: dark.surface,
   } as GdsVibeTheme);
 
+  // The inverse surface is dark in both schemes. The text colour of a dark brand is not, so its
+  // inverse surface is a step up from its panels.
+  if (luminanceOf(light.page) < luminanceOf(light.text)) {
+    vars['--gds-bg-inverse'] = vars['--gds-bg-inverse-dark'] = mixCssColors(light.text, light.surface, 0.12, light.surface);
+  }
   for (const [suffix, s, isDark] of [['', light, false], ['-dark', dark, true]] as const) {
     const set = (name: string, value: string) => { vars[`${name}${suffix}`] = value; };
     const accentText = ensureContrast(ensureContrast(s.accent, s.page, 4.5, isDark, s.page), s.surface, 4.5, isDark, s.surface);

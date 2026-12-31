@@ -2,7 +2,7 @@ import {
   DEFAULT_THEME, createTheme, defaultVariantColorsResolver, mergeMantineTheme,
   type MantineTheme, type MantineThemeOverride, type VariantColorsResolver,
 } from '@mantine/core';
-import { withReadableFilledHover } from './filled-hover';
+import { readableFilledLabel, withReadableFilledHover } from './filled-hover';
 import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
@@ -94,6 +94,21 @@ function scaledControlVars(prefix: string, keys: string[], step: GdsControlStep 
 }
 
 type SizeProps = { size?: unknown };
+type FilledProps = { variant?: unknown; color?: unknown; autoContrast?: boolean };
+
+/**
+ * Fill and label of a filled icon button. The primary goes by its own variable name, which tells
+ * it from a `color` set on the control. White gives way to black where it cannot be read.
+ */
+function filledIconVars(theme: MantineTheme, props: FilledProps): Record<string, string> {
+  if (props.variant !== undefined && props.variant !== 'filled') return {};
+  const color = typeof props.color === 'string' ? props.color : theme.primaryColor;
+  const fill: Record<string, string> = props.color ? {} : { '--ai-bg': 'var(--mantine-primary-color-filled)' };
+  if (props.autoContrast !== undefined || theme.autoContrast) return fill;
+  if (theme.variantColorResolver({ color, theme, variant: 'filled' }).color !== 'var(--mantine-color-white)') return fill;
+  const label = readableFilledLabel(theme, color);
+  return label ? { ...fill, '--ai-color': label } : fill;
+}
 
 const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
   primaryColor: 'violet',
@@ -192,12 +207,14 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         // The theme's button text treatment sets the weight.
         fw: 'var(--gds-type-button-weight, 600)',
       },
-      vars: (_theme: unknown, props: SizeProps) => {
+      vars: (theme: MantineTheme, props: SizeProps & FilledProps) => {
         const step = controlStep(props.size, 'sm');
         // `compact-<step>` keeps Mantine's compact height and padding; its icons and gap follow <step>.
         const sectionStep = step ?? controlStep(typeof props.size === 'string' ? props.size.replace(/^compact-/, '') : props.size, 'sm');
         return {
           root: {
+            // A red fill is the mark of a destructive button, so a red primary goes by its own name.
+            ...(props.variant === 'filled' && !props.color && theme.primaryColor === 'red' ? { '--button-bg': 'var(--mantine-primary-color-filled)' } : {}),
             ...(step ? {
               '--button-height': GDS_CONTROL_TOKENS[step].height,
               '--button-padding-x': GDS_CONTROL_TOKENS[step].paddingX,
@@ -215,19 +232,21 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-button)',
       },
-      vars: (_theme: unknown, props: SizeProps) => {
+      vars: (theme: MantineTheme, props: SizeProps & FilledProps) => {
         const inputStep = typeof props.size === 'string' && props.size.startsWith('input-') ? controlStep(props.size.slice(6), 'md') : null;
-        if (inputStep) return { root: { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } };
-        return { root: scaledControlVars('ai', ['size'], controlStep(props.size, 'md')) ?? {} };
+        const size = inputStep ? { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } : scaledControlVars('ai', ['size'], controlStep(props.size, 'md'));
+        return { root: { ...size, ...filledIconVars(theme, props) } };
       },
     },
     // The close control is a tap target: the md control height (44px).
     Notification: {
+      classNames: { closeButton: 'gds-notification-close' },
       styles: {
         root: { backgroundColor: 'var(--gds-bg-surface)' },
         title: { color: 'var(--gds-text-body)' },
         description: { color: 'var(--gds-text-secondary)' },
         closeButton: {
+          color: 'var(--gds-text-secondary)',
           width: 'var(--gds-control-height-md)',
           height: 'var(--gds-control-height-md)',
           flexShrink: 0,
@@ -264,6 +283,10 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-avatar)',
       },
+      // Mantine's grey initials are about 3:1 on their own tint.
+      vars: (_theme: unknown, props: { color?: unknown; variant?: unknown }) => ({
+        root: props.color || (props.variant && props.variant !== 'light') ? {} : { '--avatar-color': 'var(--gds-text-primary)' },
+      }),
     },
     Pill: {
       vars: (_theme: unknown, props: SizeProps) => ({

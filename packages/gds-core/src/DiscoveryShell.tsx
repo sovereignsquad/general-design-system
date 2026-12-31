@@ -14,6 +14,7 @@ import { useGdsShellLandmark } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
+import { useGdsScrollPadding } from './useGdsScrollPadding.client';
 import { keepGdsPageAtTop, useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
 
 /** Sidebar open/close state plus imperative controls returned by `useDiscoveryShellState`. */
@@ -299,31 +300,10 @@ export function DiscoveryShell({
   // Above the keyboard there is no home indicator to clear.
   const footerHeight = fit ? footerBarHeight : gdsShellFooterHeight(footerBarHeight);
 
-  // Fragment jumps and scrollIntoView stop below the fixed header instead of under it.
-  useEffect(() => {
-    const rootStyle = document.documentElement.style;
-    const previous = rootStyle.getPropertyValue('scroll-padding-top');
-    rootStyle.setProperty('scroll-padding-top', `calc(${scrollOffset} + var(--gds-space-xs, 0.5rem))`);
-    return () => {
-      if (previous) rootStyle.setProperty('scroll-padding-top', previous);
-      else rootStyle.removeProperty('scroll-padding-top');
-    };
-  }, [scrollOffset]);
-
-  // Focused controls and fragment targets stop above the fixed bottom bar or footer (WCAG 2.4.11)
-  // and above the keyboard.
+  useGdsScrollPadding('top', scrollOffset);
+  // The bottom bar or footer, and the keyboard.
   const footerShown = footerAtThisWidth && !footerHidden;
-  useEffect(() => {
-    if (!footerShown && !keyboardInset) return undefined;
-    const rootStyle = document.documentElement.style;
-    const previous = rootStyle.getPropertyValue('scroll-padding-bottom');
-    const covered = [footerShown ? footerHeight : '', keyboardInset ? `${keyboardInset}px` : ''].filter(Boolean).join(' + ');
-    rootStyle.setProperty('scroll-padding-bottom', `calc(${covered} + var(--gds-space-xs, 0.5rem))`);
-    return () => {
-      if (previous) rootStyle.setProperty('scroll-padding-bottom', previous);
-      else rootStyle.removeProperty('scroll-padding-bottom');
-    };
-  }, [footerShown, footerHeight, keyboardInset]);
+  useGdsScrollPadding('bottom', [footerShown ? footerHeight : '', keyboardInset ? `${keyboardInset}px` : ''].filter(Boolean).join(' + ') || undefined);
 
   // Declared after the scroll paddings, which it relies on. The visible top is left out: scrolling
   // moves it, and must not be pulled back to the field.

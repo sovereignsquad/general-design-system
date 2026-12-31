@@ -26,6 +26,7 @@ const NEUTRAL_PAINT: Record<GdsNeutralToken, string> = {
   '--gds-neutral-white': 'var(--gds-neutral-white)',
   '--gds-neutral-control': 'var(--gds-neutral-control)',
   '--gds-neutral-control-hover': 'var(--gds-neutral-control-hover)',
+  '--gds-neutral-field': 'var(--gds-neutral-field)',
   '--gds-neutral-ink': 'var(--gds-neutral-ink)',
   '--gds-neutral-muted': 'var(--gds-neutral-muted)',
   '--gds-neutral-placeholder': 'var(--gds-neutral-placeholder)',
@@ -41,7 +42,7 @@ const NEUTRAL_PAINT: Record<GdsNeutralToken, string> = {
 /** Props for `GdsColorSystemReference`. */
 export interface GdsColorSystemReferenceProps {
   /** Sample theme values shown beside the current neutral paint. */
-  neutralSample?: Record<GdsNeutralToken, string>;
+  neutralSample?: Partial<Record<GdsNeutralToken, string>>;
 }
 
 function Swatch({ value, label, behind, showValue = true }: { value: string | undefined; label: string; behind?: string; showValue?: boolean }) {
@@ -189,7 +190,7 @@ export function GdsColorSystemReference({ neutralSample }: GdsColorSystemReferen
                   label="Current"
                   showValue={false}
                 />
-                {neutralSample ? <Swatch value={neutralSample[token]} label="Sample" showValue={false} /> : null}
+                {neutralSample?.[token] ? <Swatch value={neutralSample[token]} label="Sample" showValue={false} /> : null}
               </Group>
             </Stack>
           ))}

@@ -40,6 +40,31 @@ All notable policy changes to the General Design System are recorded here.
 - A page shell inside `BoundedPreviewSurface` no longer changes the header and navigation offsets of the shell around it, or takes them over.
 - `getGdsThemeColors` also returns `accent` and `inverse`, and `useGdsThemeColors()` returns the colours of the active theme.
 
+### More faults found in consumer apps (#1326)
+
+- **Client entries in a Server Component.** A webpack build of a Next.js app can import `@sovereignsquad/gds-core/client` and `/server` from a Server Component. `GDS_DEFAULT_DESIGN_RULE_PROFILE`, `GdsGeneratedAvatar` and `GdsGeneratedMark` are in the client entry, and the profile is in the server entry too.
+- **Table cells.** `SimpleDataTable` shows an element in a column without a renderer. It showed `[object Object]`.
+- **Hydration.** A remembered dark scheme, preset or locale, and the right-hand rail, hydrate without a mismatch.
+- **Locale.** With `locale` on `GdsProvider` and that locale's entry imported, component texts are in that language without `messages`. One development warning names the import when it is missing. The adoption manifest accepts every published entry point.
+- **Translations.** The `AuthShell` badge, the details button, the reveal hint and the untitled name of `ListingCard`, and the `PublicShell` menu texts are translated in all twelve languages. The badge reads "Account linking" and "Guest entry" in English.
+- **Listing price.** A long price in `ListingCard` keeps its line and the action moves below it.
+- **Button labels.** A label that does not fit its button runs to more lines. It was cut off. In a table it stays on one line.
+- **In-page links.** `PublicShell` sets the scroll padding of the page, so the target of a link stops below its header.
+- **Dark brands.** For a `createBrandTheme` brand that is dark in both schemes, the picture placeholder is a dark tone and inputs and default buttons are dark in the light scheme. The placeholder was near-white, and the text in an input was not visible. New neutral token `--gds-neutral-field`: use it when a theme needs an input background of its own.
+- **Readable text.** Secondary text on a tinted `AccentPanel` takes a shade of the panel's text colour, and the close button of a notification takes the theme's secondary text colour. Both are at least 4.5:1.
+- **Icon buttons.** Under a preset a filled icon button has the fill and label of a filled button, and a red one those of a destructive button. Without a preset a pale fill gets a dark icon. The lowest was 1.05:1.
+- **Red themes.** `variant="filled"` on a button is no longer painted as destructive when the theme's primary is red, as in `ruby`.
+- **Contrast gate.** `runGdsContrastGate` measures the text on what is painted behind it, names the element and the ratio, and counts what it cannot measure. It failed every button without a fill and measured none.
+- **Compliance scanner.** A markup string in a test file, such as an `alert()` payload, is no longer reported as a browser dialog. A real call in a test file still is.
+- **Toned buttons.** `GdsButton tone="danger"` with `outline` or `subtle` has its colour and border without a theme preset. Both were missing.
+- **Visibility per breakpoint.** `GdsResponsiveVisibility` follows its breakpoints also when `base` is set.
+- **Message thread.** Avatar initials without a colour take the text colour; they were about 3:1. This holds for every `Avatar`.
+- **Product card.** A long status wraps in a narrow card, and a metadata value may be a block, such as a badge, without a hydration error.
+- **Listing card overlay.** The pick badge has a dark pill in the dark scheme too, and a string as `mediaOverlay` stands on the same pill.
+- **Admin table on a phone.** `AdminDataTable` with `renderMobileCard` shows the cards without a frame around them.
+- **Server-rendered presets.** The CSS of `getGdsThemePresetDocument` no longer keeps a light card colour in the dark scheme, which made the cards of `wireframe` white.
+- `AuthShell` takes `intentBadge={false}`, `contentVerticalAlign="center"` and `maxContentWidth`.
+
 ### Faults found in consumer apps (#1324)
 
 - **Skip link.** It stays out of sight until it takes the focus. With reduced motion under a theme preset it covered the header, and on a phone with a tall top inset its lower edge showed below the top of the screen.

@@ -4,8 +4,8 @@ import { PeriodSelector, PublicNav, SemanticButton } from '@sovereignsquad/gds-c
 import { SimpleDataTable } from '@sovereignsquad/gds-core/server';
 import { GdsVibeThemeScope } from '@sovereignsquad/gds-theme/client';
 import { getGdsThemePresets } from '@sovereignsquad/gds-theme/server';
-import { AdminPageHeader } from '@sovereignsquad/gds/client';
-import { PageHeader } from '@sovereignsquad/gds/server';
+import { AdminPageHeader, GdsGeneratedAvatar, GdsGeneratedMark } from '@sovereignsquad/gds/client';
+import { GDS_DEFAULT_DESIGN_RULE_PROFILE, PageHeader } from '@sovereignsquad/gds/server';
 
 export default function ClientEntriesPage() {
   const preset = getGdsThemePresets().find((entry) => entry.id === 'harbor');
@@ -13,6 +13,9 @@ export default function ClientEntriesPage() {
     <main>
       <PageHeader title="Server entries" />
       <AdminPageHeader title="Umbrella client entry" />
+      <GdsGeneratedAvatar name="Ada Lovelace" size="lg" />
+      <GdsGeneratedMark seed="mark" icon="Search" label="Generated mark" />
+      <p data-probe="contrast-target">{GDS_DEFAULT_DESIGN_RULE_PROFILE.contrastTarget}</p>
       <GdsVibeThemeScope presetId="gilded">
         <SemanticButton action="save" data-probe="core-client" />
       </GdsVibeThemeScope>

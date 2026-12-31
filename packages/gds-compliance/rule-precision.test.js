@@ -1,18 +1,18 @@
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { runComplianceCheck } from './index.js';
 
 const fixtures = [];
 afterAll(() => fixtures.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
-function rules(source, productArchetype = 'public') {
+function rules(source, productArchetype = 'public', file = 'src/A.tsx') {
   const dir = mkdtempSync(join(tmpdir(), 'gds-precision-'));
   fixtures.push(dir);
   writeFileSync(join(dir, 'gds-adoption.json'), JSON.stringify({ productArchetype, compliance: { strictMode: true } }));
-  mkdirSync(join(dir, 'src'));
-  writeFileSync(join(dir, 'src/A.tsx'), source);
+  mkdirSync(dirname(join(dir, file)), { recursive: true });
+  writeFileSync(join(dir, file), source);
   return runComplianceCheck({ manifestPath: join(dir, 'gds-adoption.json') }).findings
     .map((finding) => finding.rule)
     .filter((rule) => !rule.startsWith('manifest.'));
@@ -76,6 +76,23 @@ describe('strict.raw-control and strict.raw-table (#779)', () => {
 
   it('reports table elements', () => {
     expect(rules('export const A = () => <table><th /><td /></table>;')).toEqual(['strict.raw-table']);
+  });
+});
+
+describe('strict.browser-dialog in test files (#1326)', () => {
+  const payload = "it('escapes', () => { expect(html).not.toContain('<script>alert(1)</script>'); });";
+
+  it.each(['src/A.test.tsx', 'src/a.spec.ts', 'src/__tests__/a.ts'])('ignores a markup string in %s', (file) => {
+    expect(rules(payload, 'public', file)).not.toContain('strict.browser-dialog');
+  });
+
+  it('still reports the same string in shipped code', () => {
+    expect(rules(payload)).toContain('strict.browser-dialog');
+    expect(rules(payload, 'public', 'src/latest.ts')).toContain('strict.browser-dialog');
+  });
+
+  it('still reports a call in a test file', () => {
+    expect(rules("it('asks', () => { window.confirm('x'); });", 'public', 'src/A.test.tsx')).toContain('strict.browser-dialog');
   });
 });
 

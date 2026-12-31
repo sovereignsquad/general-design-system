@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ActionIcon, Badge, Box, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
@@ -89,7 +89,8 @@ export interface ListingCardProps {
   /**
    * Content overlaid on the media's top-left corner — typically a category pill. A theme cannot
    * express this (it is composition, not a default), and absolute positioning it consumer-side
-   * would be a page-local reimplementation, so the card owns it.
+   * would be a page-local reimplementation, so the card owns it. A string stands on a dark pill
+   * like the pick badge's; an element keeps its own paint, so plain text goes in as a string.
    */
   mediaOverlay?: ReactNode;
   /**
@@ -229,6 +230,18 @@ function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }
  * the media tile's top-left corner. The scrim guarantees legibility over arbitrary media —
  * consumer-supplied photo or the generated fallback alike.
  */
+const mediaPillStyle: CSSProperties = {
+  width: 'fit-content',
+  borderRadius: 'var(--gds-radius-pill)',
+  backgroundColor: 'var(--gds-badge-pick-bg, color-mix(in srgb, var(--gds-bg-inverse) 80%, transparent))',
+  color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
+  fontSize: `${GDS_LISTING_PICK_BADGE_FONT_SIZE_PX}px`,
+  lineHeight: `${GDS_LISTING_PICK_BADGE_LINE_HEIGHT_PX}px`,
+  fontWeight: 700,
+  paddingBlock: `${GDS_LISTING_PICK_BADGE_PADDING_BLOCK_PX}px`,
+  paddingInline: `${GDS_LISTING_PICK_BADGE_PADDING_INLINE_PX}px`,
+};
+
 function ListingPickBadge({
   config,
   defaultLabel,
@@ -248,17 +261,7 @@ function ListingPickBadge({
       role="group"
       aria-label={ariaLabel}
       data-gds-listing-pick-badge
-      style={{
-        width: 'fit-content',
-        borderRadius: 'var(--gds-radius-pill)',
-        backgroundColor: 'var(--gds-badge-pick-bg, color-mix(in srgb, var(--gds-text-primary) 60%, transparent))',
-        color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
-        fontSize: `${GDS_LISTING_PICK_BADGE_FONT_SIZE_PX}px`,
-        lineHeight: `${GDS_LISTING_PICK_BADGE_LINE_HEIGHT_PX}px`,
-        fontWeight: 700,
-        paddingBlock: `${GDS_LISTING_PICK_BADGE_PADDING_BLOCK_PX}px`,
-        paddingInline: `${GDS_LISTING_PICK_BADGE_PADDING_INLINE_PX}px`,
-      }}
+      style={mediaPillStyle}
     >
       <GdsIcons.Star size={GDS_LISTING_PICK_BADGE_ICON_PX} stroke={1.75} fill="currentColor" aria-hidden="true" />
       <span>{label}</span>
@@ -298,7 +301,7 @@ export function ListingCard({
   reasonLabel: reasonLabelProp,
   score,
   actions,
-  mediaOverlay,
+  mediaOverlay: mediaOverlayProp,
   mediaAffordance,
   pickBadge,
   saveAction,
@@ -372,7 +375,7 @@ export function ListingCard({
     }
   };
 
-  const surfaceLabel = typeof title === 'string' ? title : 'listing';
+  const surfaceLabel = typeof title === 'string' ? title : t('gds.listingCard.untitled', "Listing");
   const interactiveProps = isInteractive
     ? {
         role: interactiveMode === 'surface-link' ? 'link' : 'button',
@@ -381,13 +384,13 @@ export function ListingCard({
         onKeyDown: handleKeyDown,
         'aria-expanded': isFlipMode ? flipped : undefined,
         'aria-current': selected && interactiveMode === 'surface-link' ? ('true' as const) : undefined,
-        'aria-label': isFlipMode ? `Toggle details for ${surfaceLabel}` : surfaceLabel,
+        'aria-label': isFlipMode ? t('gds.listingCard.toggleDetails', "Toggle details for {title}").replace('{title}', () => surfaceLabel) : surfaceLabel,
       }
     : {};
 
   // Same seed/title resolution the fallback thumbnail has always used (regression-pinned).
   const mediaSeedValue = mediaSeed ?? href ?? imageAlt ?? (typeof title === 'string' ? title : 'gds-listing');
-  const fallbackTitle = typeof title === 'string' ? title : (imageAlt ?? 'Listing');
+  const fallbackTitle = typeof title === 'string' ? title : (imageAlt ?? t('gds.listingCard.untitled', "Listing"));
   const mediaContent =
     image ?? (
       <ListingImageFallback
@@ -399,6 +402,7 @@ export function ListingCard({
       />
     );
 
+  const mediaOverlay = typeof mediaOverlayProp === 'string' && mediaOverlayProp ? <Box style={mediaPillStyle}>{mediaOverlayProp}</Box> : mediaOverlayProp;
   const pickBadgeElement = pickBadge ? <ListingPickBadge config={pickBadge} defaultLabel={pickLabel} /> : null;
 
   // Pick badge and mediaOverlay share one top-left stack (badge first) when both are present;
@@ -529,7 +533,7 @@ export function ListingCard({
       ) : null}
 
       <Group justify="space-between" align="center" gap="inline-gap-tight" wrap="wrap">
-        <Stack gap="text-gap-xtight" style={{ minWidth: 0, flex: 1 }}>
+        <Stack gap="text-gap-xtight" data-gds-listing-price="" style={{ minWidth: 0, flexGrow: 1 }}>
           {price ? (
             <Text
               fw={700}
@@ -560,12 +564,12 @@ export function ListingCard({
           {resolvedSaveAction ? <ListingAffordance affordance={resolvedSaveAction} /> : null}
           {shareAction ? <ListingAffordance affordance={shareAction} /> : null}
           {resolvedActions || !primaryAction ? null : <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box>}
-          {isFlipMode ? <Text size="xs" c="dimmed">Press Enter or Space to reveal details.</Text> : null}
+          {isFlipMode ? <Text size="xs" c="dimmed">{t('gds.listingCard.revealHint', "Press Enter or Space to reveal details.")}</Text> : null}
         </Group>
       </Group>
 
       {resolvedActions ? (
-        <Group gap="inline-gap-tight" wrap="wrap" role="group" aria-label="Listing actions">
+        <Group gap="inline-gap-tight" wrap="wrap" role="group" aria-label={t('gds.listingCard.actions', "Listing actions")}>
           {resolvedActions.map((action, index) => (
             // eslint-disable-next-line react/no-array-index-key
             <span key={index}>{action}</span>

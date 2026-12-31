@@ -18,6 +18,9 @@
 // 4. It reads no property from an import of `@mantine/*`, including `<Table.Tr>`: those modules
 //    are client modules too.
 //
+// And one for the 'use client' modules: none has `export *`. Next.js rejects it when it builds a
+// Server Component with webpack.
+//
 // Usage: node scripts/verify-server-entry-boundaries.mjs
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -138,7 +141,14 @@ while (queue.length) {
   if (visited.has(file)) continue;
   visited.add(file);
   const info = load(file);
-  if (info.isClient) continue;
+  if (info.isClient) {
+    for (const node of info.ast.program.body) {
+      if (node.type === 'ExportAllDeclaration' && node.exportKind !== 'type') {
+        problems.push(`${relative(root, file)}:${node.loc.start.line} is 'use client' and has export * from '${node.source.value}'. Next.js rejects that with webpack; export the names, or export the other module from the entry.`);
+      }
+    }
+    continue;
+  }
   serverModules += 1;
   for (const { file: target } of info.imports.values()) queue.push(target);
   for (const { file: target } of info.reexports.values()) queue.push(target);
@@ -231,4 +241,4 @@ if (problems.length > 0) {
   for (const p of [...new Set(problems)]) console.error(`- ${p}`);
   process.exit(1);
 }
-console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server and /client entries; none calls a hook or createContext, calls into or reads from a client module, or passes a function to a client component.`);
+console.log(`Server entry boundary check passed: ${serverModules} modules load on the server from ${ENTRIES.length} /server and /client entries; none calls a hook or createContext, calls into or reads from a client module, or passes a function to a client component, and no client module they load has export *.`);

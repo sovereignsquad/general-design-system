@@ -83,6 +83,14 @@ export const GATE_MUTANTS = [
     standalone: true,
     mutants: [
       {
+        id: 'server-entry-detects-star-export-in-a-client-module',
+        claim: 'Detects a use client module with export *, which Next.js rejects with webpack',
+        file: 'packages/gds-core/src/GdsAccessGate.tsx',
+        find: "import { GdsTitle } from './GdsExampleScope.client';\n",
+        replace: "import { GdsTitle } from './GdsExampleScope.client';\nexport * from './GdsAccessGateRuntime';\n",
+        once: true,
+      },
+      {
         id: 'server-entry-detects-hook-in-a-module-without-use-client',
         claim: 'Detects a module loaded by a /server entry that calls a React hook without being marked use client',
         file: 'packages/gds-core/src/SimpleDataTable.tsx',
@@ -1719,8 +1727,8 @@ export const RUNTIME_GATE_MUTANTS = [
       id: 'site-navigation-detects-target-under-the-sticky-header',
       claim: 'Detects a #fragment jump that leaves its target under the fixed header (#1044)',
       file: 'packages/gds-core/src/DiscoveryShell.tsx',
-      find: "rootStyle.setProperty('scroll-padding-top', `calc(${scrollOffset} + var(--gds-space-xs, 0.5rem))`);",
-      replace: "rootStyle.setProperty('scroll-padding-top', '0px');",
+      find: "useGdsScrollPadding('top', scrollOffset);",
+      replace: "useGdsScrollPadding('top', '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }, {

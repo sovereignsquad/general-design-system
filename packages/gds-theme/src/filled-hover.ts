@@ -2,6 +2,7 @@ import type { MantineTheme } from '@mantine/core';
 import { contrastRatio, ensureContrast, luminance, mixCssColors, parseCssColor } from './color-math';
 
 const MIN_LABEL_RATIO = 4.5;
+const MIN_ICON_RATIO = 3;
 /** Weight of the resting fill when the hover moves away from the label. */
 const REST_WEIGHT = 0.88;
 
@@ -45,6 +46,32 @@ function measuredLabel(theme: MantineTheme, label: string, autoContrast: boolean
   if (!(autoContrast ?? theme.autoContrast)) return null;
   const ink = label === 'var(--mantine-color-black)' ? theme.black : theme.white;
   return { light: ink, dark: ink };
+}
+
+/** The painted step of `color` per scheme, or the colour itself when it names no ramp. */
+function restingFill(theme: MantineTheme, color: string): SchemePair {
+  const [name, step] = color.split('.');
+  const ramp = theme.colors[name];
+  if (!ramp) return { light: color, dark: color };
+  const shade = (scheme: 'light' | 'dark') => (step !== undefined ? Number(step) : typeof theme.primaryShade === 'object' ? theme.primaryShade[scheme] : theme.primaryShade);
+  return { light: String(ramp[shade('light')]), dark: String(ramp[shade('dark')]) };
+}
+
+/**
+ * The label of a filled icon button per scheme: white where it holds 3:1 on the fill, else black
+ * or white, whichever reads better. `null` when white works everywhere or the fill is not a literal.
+ */
+export function readableFilledLabel(theme: MantineTheme, color: string): string | null {
+  const fill = restingFill(theme, color);
+  const label = (background: string) => {
+    const onWhite = contrastRatio('#ffffff', background, '#ffffff');
+    const onBlack = contrastRatio('#000000', background, '#ffffff');
+    return onWhite === null || onBlack === null || onWhite >= MIN_ICON_RATIO || onWhite >= onBlack ? 'var(--mantine-color-white)' : 'var(--mantine-color-black)';
+  };
+  const light = label(fill.light);
+  const dark = label(fill.dark);
+  if (light === dark) return light === 'var(--mantine-color-white)' ? null : light;
+  return `light-dark(${light}, ${dark})`;
 }
 
 /** `colors` with a hover fill that keeps a measured label at 4.5:1. */

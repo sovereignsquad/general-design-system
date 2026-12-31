@@ -4,8 +4,8 @@ import type { MantineColorsTuple, MantineTheme, MantineThemeOverride } from '@ma
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { createPublicBrandTheme, gdsTheme } from './theme';
 import { withReadableFilledHover } from './filled-hover';
+import { blend, mixCssColors, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
-import { blend, parseCssColor, readableForeground, toRgbString } from './color-math';
 import { resolveGdsAxisTokens, resolveGdsLayoutStructure, validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE, type GdsDesignRuleProfile, type GdsThemeAxes } from './axes';
 import { GDS_GEOMETRY_ARCHETYPES, mergeGdsThemeAxes, type GdsGeometryArchetypeId, type GdsGeometryDeviations } from './presets/archetypes';
 import { ACCENT_ROLES, resolveGdsColorProportionProfile } from './color-proportion-classification';
@@ -849,6 +849,25 @@ function singlePrimaryShade(shade: number, perScheme: boolean): { light: number;
   return { light: shade, dark: perScheme ? (shade <= 7 ? shade + 2 : shade - 2) : shade };
 }
 
+/** Control neutrals for a brand whose light scheme is dark, where Mantine's are white. */
+function darkPageControls(variables: Record<string, string>): Record<string, string> {
+  const page = variables['--gds-bg-page'];
+  const text = variables['--gds-text-body'];
+  const panel = variables['--gds-bg-card'];
+  const luminance = (value: string) => { const color = parseCssColor(value); return color ? wcagLuminance(color) : null; };
+  const [pageLight, textLight] = [luminance(page), luminance(text)];
+  if (pageLight === null || textLight === null || pageLight >= textLight) return {};
+  const step = (weight: number) => mixCssColors(text, panel, weight, panel);
+  return {
+    '--gds-neutral-field': step(0.06),
+    '--gds-neutral-control': step(0.06),
+    '--gds-neutral-control-hover': step(0.12),
+    '--gds-neutral-ink': text,
+    '--gds-neutral-placeholder': variables['--gds-text-secondary'],
+    '--gds-neutral-border': step(0.4),
+  };
+}
+
 function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'brand'): RoleBrandThemeResult {
   const inputFindings = validateRoles(opts.roles);
   if (inputFindings.length > 0) {
@@ -876,6 +895,7 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
     '--gds-neutral-page-dark': variables['--gds-bg-page-dark'],
     '--gds-neutral-panel': variables['--gds-bg-card'],
     '--gds-neutral-panel-dark': variables['--gds-bg-card-dark'],
+    ...darkPageControls(variables),
   };
   const measured = measureRoleContrast(schemes, cssVariables);
   const fills = { [ROLE_FILL]: schemes.light.primary, [`${ROLE_FILL}-dark`]: schemes.dark.primary };

@@ -608,6 +608,33 @@ html[data-mantine-color-scheme='dark'] {
   letter-spacing: var(--gds-type-button-tracking, normal);
   font-style: var(--gds-type-button-style, normal);
 }
+/* A label longer than its button runs to more lines, and the button grows from its size. A table
+   cell sizes its column from the label, so a button in one keeps a single line. */
+.mantine-Button-root {
+  height: auto;
+  min-height: var(--button-height);
+  max-width: 100%;
+  align-content: center;
+}
+.mantine-Button-root:not([data-size^='compact-']) {
+  /* Never so much that one line is taller than the size. */
+  padding-block: clamp(0px, (var(--button-height) - 1em * var(--gds-line-height-xs, 1.4)) / 2 - var(--gds-stroke-width-control, 1px), var(--gds-space-2xs));
+}
+.mantine-Button-label {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: var(--gds-line-height-xs, 1.4);
+}
+/* In a flex box text is never narrower than its longest word; in a block that word breaks. */
+.mantine-Button-label:not(:has(> *)) {
+  display: block;
+  min-width: 0;
+  text-box-trim: none;
+}
+.mantine-Table-table .mantine-Button-label {
+  white-space: nowrap;
+}
 .mantine-InputWrapper-label, .mantine-Accordion-label, [data-gds-text-role='label'] {
   text-transform: var(--gds-type-label-transform, none);
   letter-spacing: var(--gds-type-label-tracking, normal);
@@ -624,6 +651,17 @@ html[data-mantine-color-scheme='dark'] {
 /* Panel paint from the `--gds-neutral-panel` theme token; preset rules take precedence. */
 [data-gds-panel-paint] .gds-paper {
   background-color: var(--gds-panel-paint, var(--mantine-color-body));
+}
+
+/* Input fill from the `--gds-neutral-field` theme token; preset rules take precedence. */
+[data-mantine-color-scheme] .mantine-Input-input[data-variant='default'] {
+  --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-white), var(--mantine-color-dark-6)));
+}
+[data-mantine-color-scheme] .mantine-Input-input[data-variant='filled'] {
+  --input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5)));
+}
+.gds-notification-close:hover {
+  background-color: color-mix(in srgb, var(--gds-text-secondary) 12%, transparent);
 }
 
 /* Surface treatment (#1079): stroke, card accents and disclosure framing from --gds-stroke-*, --gds-surface-* and --gds-disclosure-*. */
@@ -764,6 +802,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-state-info: light-dark(#64748b, rgb(154, 164, 179));
   --gds-state-success-text: light-dark(rgb(54, 118, 116), rgb(132, 191, 157));
   --gds-state-warning-text: light-dark(rgb(166, 77, 66), #e0a23c);
+  --gds-state-danger-text: light-dark(#b3261e, #f2786f);
   --gds-bg-sidebar: light-dark(rgb(254, 254, 254), rgb(15, 23, 42));
   --gds-nav-active-bg: light-dark(rgb(219, 239, 243), rgb(22, 48, 67));
   --gds-nav-active-fg: light-dark(#111827, #f8fafc);
@@ -1074,6 +1113,17 @@ html[data-gds-theme-preset] .mantine-Button-root:is(:not([data-variant]), [data-
   border-color: var(--gds-badge-solid-danger, var(--mantine-color-red-filled));
   color: var(--gds-badge-solid-danger-fg, var(--mantine-color-white));
   box-shadow: none;
+}
+
+/* Filled icon buttons take the fill and label of a filled button. One with a `color` of its own
+   keeps it, except red, which is destructive on both. */
+html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled'])[style*='--ai-bg: var(--mantine-primary-color-filled)']:not([data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
+  background: var(--gds-vibe-primary);
+  color: var(--gds-action-fill-fg, var(--mantine-color-white));
+}
+html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled'])[style*='--ai-bg: var(--mantine-color-red']:not([data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
+  background: var(--gds-badge-solid-danger, var(--mantine-color-red-filled));
+  color: var(--gds-badge-solid-danger-fg, var(--mantine-color-white));
 }
 
 /*
@@ -3351,6 +3401,21 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
   background: var(--gds-surface-tint) !important;
 }
 
+/* Below the `sm` breakpoint an AdminDataTable shows cards, which have a frame of their own. */
+@media (max-width: 47.99em) {
+  html:root:root [data-gds-admin-table-cards].gds-paper {
+    border: 0;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+  }
+}
+
+/* Secondary text on a tinted AccentPanel takes a shade of the panel's own text colour. */
+[data-gds-panel-secondary] {
+  --mantine-color-dimmed: var(--gds-text-secondary);
+}
+
 /* A long word in a checkbox, radio or switch label breaks instead of widening the control. */
 .gds-choice-label {
   min-width: 0;
@@ -3483,13 +3548,13 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 }
 
 /* Text follows the button's `justify`; React writes the variable with or without a space. */
-[data-gds-button-wrap][style*='--button-justify:flex-start'] .mantine-Button-label,
-[data-gds-button-wrap][style*='--button-justify: flex-start'] .mantine-Button-label {
+.mantine-Button-root[style*='--button-justify:flex-start'] .mantine-Button-label,
+.mantine-Button-root[style*='--button-justify: flex-start'] .mantine-Button-label {
   text-align: start;
 }
 
-[data-gds-button-wrap][style*='--button-justify:flex-end'] .mantine-Button-label,
-[data-gds-button-wrap][style*='--button-justify: flex-end'] .mantine-Button-label {
+.mantine-Button-root[style*='--button-justify:flex-end'] .mantine-Button-label,
+.mantine-Button-root[style*='--button-justify: flex-end'] .mantine-Button-label {
   text-align: end;
 }
 

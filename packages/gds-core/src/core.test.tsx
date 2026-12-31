@@ -8,7 +8,8 @@ import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { AccessSummary } from './AccessSummary';
 import { AccessRecoveryPanel } from './AccessRecoveryPanel';
-import { GdsAccessGate, createGdsAccessAdapter, createGdsAccessGateEvent, getGdsAccessGateActionPriority, getGdsAccessGateReasons, getGdsAccessGateStates, redactGdsAccessGateMetadata, resolveGdsAccessAdapterState, resolveGdsAccessState, sortGdsAccessGateActions, validateGdsAccessGateContract } from './GdsAccessGate';
+import { GdsAccessGate } from './GdsAccessGate';
+import { createGdsAccessAdapter, createGdsAccessGateEvent, getGdsAccessGateActionPriority, getGdsAccessGateReasons, getGdsAccessGateStates, redactGdsAccessGateMetadata, resolveGdsAccessAdapterState, resolveGdsAccessState, sortGdsAccessGateActions, validateGdsAccessGateContract } from './GdsAccessGateRuntime';
 import { createGdsAccessibilityEvidenceIndex, getGdsAccessibilityEvidence, getGdsAccessibilityEvidenceSummary, validateGdsAccessibilityEvidence } from './AccessibilityEvidence';
 import { AccentPanel, resolveAccentPanelStyles } from './AccentPanel';
 import { FormField } from './FormField';
@@ -3270,7 +3271,7 @@ describe('@sovereignsquad/gds-core', () => {
 
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Continue with Google' })).toBeInTheDocument();
-    expect(screen.getByText('account linking')).toBeInTheDocument();
+    expect(screen.getByText('Account linking')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('GitHub could not finish account linking.');
     expect(screen.getByText('Disabled by tenant policy.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue as guest' })).toBeInTheDocument();

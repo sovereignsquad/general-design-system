@@ -4,7 +4,7 @@
 // the tarballs into the fixture app in scripts/fixtures/next-rsc-consumer (a Next 16 App Router
 // app set up as INSTALLATION_GUIDE.md describes, with optimizePackageImports on), and fails when:
 //
-// - `next build` fails or prints a warning, which is what happens when a /server entry evaluates client-only code
+// - `next build`, with webpack or with Turbopack, fails or prints a warning, which is what happens when a /server entry evaluates client-only code
 //   in a Server Component, or passes a function across the client boundary;
 // - a server-rendered page lacks the GDS output it renders: the icon and shell on `/` and the
 //   table rows on `/table`, from @sovereignsquad/gds-core/server in Server Components;
@@ -75,6 +75,10 @@ try {
   failures.push(...checkCommandOutput(installed, 'npm install'));
   // Under CI, Next warns when this directory is missing; the fixture is always a cold build.
   mkdirSync(join(app, '.next', 'cache'), { recursive: true });
+  const webpack = run('npx', ['next', 'build', '--webpack'], app, 'next build --webpack');
+  failures.push(...checkCommandOutput(webpack, 'next build --webpack'));
+  rmSync(join(app, '.next'), { recursive: true, force: true });
+  mkdirSync(join(app, '.next', 'cache'), { recursive: true });
   const build = run('npx', ['next', 'build'], app, 'next build');
   failures.push(...checkCommandOutput(build, 'next build'));
   const routes = build.split('\n').filter((line) => /^[├└┌]/.test(line.trim())).map((l) => l.trim());
@@ -92,6 +96,9 @@ try {
   for (const [marker, origin] of [
     ['Server entries', 'PageHeader from @sovereignsquad/gds/server'],
     ['Umbrella client entry', 'AdminPageHeader from @sovereignsquad/gds/client'],
+    ['Ada Lovelace', 'GdsGeneratedAvatar from @sovereignsquad/gds/client'],
+    ['Generated mark', 'GdsGeneratedMark from @sovereignsquad/gds/client'],
+    ['data-probe="contrast-target">AA<', 'GDS_DEFAULT_DESIGN_RULE_PROFILE from @sovereignsquad/gds/server'],
     ['data-probe="core-client"', 'SemanticButton from @sovereignsquad/gds-core/client'],
     ['>harbor<', 'getGdsThemePresets from @sovereignsquad/gds-theme/server'],
     ['admin-client-row', 'DataTable from @sovereignsquad/gds-admin/client'],
@@ -111,7 +118,7 @@ try {
     if (!entries.includes(marker)) failures.push(`/client-entries lacks the output of ${origin}.`);
   }
   if (!/<button[^>]*data-probe="core-client"/.test(entries)) failures.push('/client-entries does not render SemanticButton as a button.');
-  if (failures.length === 0) console.log(`Next.js server components verification passed: ${routes.length} routes built with Next ${THIRD_PARTY.next} from the packed packages; /, /table and /client-entries render GDS output from the /server and /client entries in Server Components.`);
+  if (failures.length === 0) console.log(`Next.js server components verification passed: ${routes.length} routes built with Next ${THIRD_PARTY.next}, webpack and Turbopack, from the packed packages; /, /table and /client-entries render GDS output from the /server and /client entries in Server Components.`);
 } catch (error) {
   failures.push(error.message);
 } finally {
