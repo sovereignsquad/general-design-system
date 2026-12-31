@@ -1117,7 +1117,7 @@ html[data-gds-theme-preset] .mantine-Button-root:is(:not([data-variant]), [data-
 
 /* Filled icon buttons take the fill and label of a filled button. One with a `color` of its own
    keeps it, except red, which is destructive on both. */
-html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled']):not([style*='--ai-bg: var(--mantine-color-'], [data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
+html[data-gds-theme-preset] .mantine-ActionIcon-root:is(:not([data-variant]), [data-variant='filled'])[style*='--ai-bg: var(--mantine-primary-color-filled)']:not([data-gds-tone], [data-disabled], :disabled):where(:not([data-gds-fixed-tone])) {
   background: var(--gds-vibe-primary);
   color: var(--gds-action-fill-fg, var(--mantine-color-white));
 }

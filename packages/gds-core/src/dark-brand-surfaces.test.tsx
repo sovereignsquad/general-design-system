@@ -70,6 +70,19 @@ describe('secondary text and icon labels', () => {
     expect(icon('violet', 'red').bg).toContain('--mantine-color-red');
   });
 
+  it('paints only a filled icon button without a colour of its own in the preset primary', () => {
+    const rule = /^(html\[data-gds-theme-preset\] \.mantine-ActionIcon-root[^\n]*) \{\n  background: var\(--gds-vibe-primary\);/m.exec(styles)![1];
+    document.documentElement.setAttribute('data-gds-theme-preset', 'ruby');
+    const { container } = render(
+      <MantineProvider theme={mergeGdsThemeOverrides(gdsTheme, { primaryColor: 'red' })}>
+        {[undefined, 'teal', 'red', '#0b7285', 'var(--gds-state-danger)'].map((color) => <ActionIcon key={color ?? 'none'} variant="filled" color={color} aria-label={color ?? 'none'}>+</ActionIcon>)}
+      </MantineProvider>,
+    );
+    const painted = [...container.querySelectorAll('.mantine-ActionIcon-root')].filter((node) => node.matches(rule)).map((node) => node.getAttribute('aria-label'));
+    document.documentElement.removeAttribute('data-gds-theme-preset');
+    expect(painted).toEqual(['none']);
+  });
+
   it('does not mark a filled button destructive because the primary is red', () => {
     const { container } = render(
       <MantineProvider theme={mergeGdsThemeOverrides(gdsTheme, { primaryColor: 'red' })}><Button variant="filled">Go</Button><Button variant="filled" color="red">Delete</Button></MantineProvider>,
