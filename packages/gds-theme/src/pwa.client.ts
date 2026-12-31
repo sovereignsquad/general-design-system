@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useGdsHydrating } from './hydration.client';
 import type { GdsWebAppManifestDisplay } from './pwa';
 
 /**
@@ -25,9 +26,11 @@ export interface GdsStandaloneDisplayModeState {
 
 const DETECTABLE_MODES: GdsWebAppManifestDisplay[] = ['fullscreen', 'standalone', 'minimal-ui'];
 
+const BROWSER_TAB: GdsStandaloneDisplayModeState = { isStandalone: false, displayMode: 'browser' };
+
 function resolveState(): GdsStandaloneDisplayModeState {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return { isStandalone: false, displayMode: 'browser' };
+    return BROWSER_TAB;
   }
 
   // iOS Safari predates the display-mode media feature; it exposes standalone
@@ -42,7 +45,7 @@ function resolveState(): GdsStandaloneDisplayModeState {
 
   return iosStandalone
     ? { isStandalone: true, displayMode: 'standalone' }
-    : { isStandalone: false, displayMode: 'browser' };
+    : BROWSER_TAB;
 }
 
 /**
@@ -58,7 +61,8 @@ function resolveState(): GdsStandaloneDisplayModeState {
  * ```
  */
 export function useGdsStandaloneDisplayMode(): GdsStandaloneDisplayModeState {
-  const [state, setState] = useState<GdsStandaloneDisplayModeState>(() => resolveState());
+  const hydrating = useGdsHydrating();
+  const [state, setState] = useState<GdsStandaloneDisplayModeState>(() => (hydrating ? BROWSER_TAB : resolveState()));
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {

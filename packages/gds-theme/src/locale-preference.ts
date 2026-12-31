@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useBrowserLayoutEffect, useGdsHydrating } from './hydration.client';
 
 /** Options for {@link useGdsLocalePreference}. */
 export interface UseGdsLocalePreferenceOptions {
@@ -29,11 +30,17 @@ function readStored(storageKey: string): string | null {
   }
 }
 
+/** The supported locale the URL names, else the stored one. */
+function readChoice(supported: readonly string[], storageKey: string, queryParam: string): string | undefined {
+  const named = [new URLSearchParams(window.location.search).get(queryParam), readStored(storageKey)];
+  return named.find((locale): locale is string => Boolean(locale) && supported.includes(locale as string));
+}
+
 /**
  * The reader's locale choice, kept across reloads and navigation: `?locale=` wins (a shared link
  * opens in its language), then the stored choice, then `fallback`. Choosing a locale stores it
- * and writes it to the URL without adding a history entry. SSR-safe: on the server it returns
- * `fallback`.
+ * and writes it to the URL without adding a history entry. SSR-safe: it returns `fallback` on
+ * the server and while hydrating, and the reader's choice right after.
  */
 export function useGdsLocalePreference({
   supported,
@@ -41,13 +48,15 @@ export function useGdsLocalePreference({
   storageKey = 'gds-locale',
   queryParam = 'locale',
 }: UseGdsLocalePreferenceOptions): UseGdsLocalePreferenceResult {
-  const [locale, setLocaleState] = useState<string>(() => {
-    if (typeof window === 'undefined') return fallback;
-    const requested = new URLSearchParams(window.location.search).get(queryParam);
-    if (requested && supported.includes(requested)) return requested;
-    const stored = readStored(storageKey);
-    return stored && supported.includes(stored) ? stored : fallback;
-  });
+  const hydrating = useGdsHydrating();
+  const [locale, setLocaleState] = useState<string>(() => (
+    (hydrating ? undefined : readChoice(supported, storageKey, queryParam)) ?? fallback
+  ));
+
+  // The server rendered `fallback`; the reader's choice follows before the first paint.
+  useBrowserLayoutEffect(() => {
+    if (hydrating) setLocaleState((current) => readChoice(supported, storageKey, queryParam) ?? current);
+  }, [hydrating, supported, storageKey, queryParam]);
 
   const setLocale = useCallback((next: string) => {
     if (!supported.includes(next)) return;

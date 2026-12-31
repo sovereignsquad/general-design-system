@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { CSSVariablesResolver, MantineThemeOverride } from '@mantine/core';
-import { MantineProvider, DirectionProvider, Box, useComputedColorScheme } from '@mantine/core';
+import { MantineProvider, DirectionProvider, Box, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { GdsAccessibilityModeProvider, type GdsAccessibilityModeSettings } from './accessibility-mode.client';
+import { useBrowserLayoutEffect, useGdsHydrating } from './hydration.client';
 import { useGdsCameraSideInset, type GdsSafeAreaSides } from './safe-area-sides.client';
 import { gdsTheme, withGdsGovernedVariants } from './theme';
 import { GDS_COLOR_SCHEMES, GDS_COLOR_SCHEME_ATTRIBUTE } from './appearance';
@@ -247,6 +248,21 @@ function GdsThemeVariablesScope({ variables, rootElement, dir, children }: { var
 }
 
 /**
+ * Hands the remembered scheme to Mantine after hydration, which had to render the server's one.
+ * In a layout effect, so the page is not painted in between.
+ */
+function StoredColorSchemeRestore({ scheme, hydrated }: { scheme: () => GdsMantineColorScheme; hydrated: React.RefObject<boolean> }) {
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
+  useBrowserLayoutEffect(() => {
+    if (hydrated.current) return;
+    hydrated.current = true;
+    const stored = scheme();
+    if (stored !== colorScheme) setColorScheme(stored);
+  }, [scheme, hydrated, colorScheme, setColorScheme]);
+  return null;
+}
+
+/**
  * Root provider for a GDS application, mounted once per React root alongside a one-time
  * `import '@sovereignsquad/gds/styles.css'` (split install: `gds-theme/styles.css`) in the app entry, before app styles.
  *
@@ -339,12 +355,18 @@ export function GdsProvider({
       return { variables: {}, light: { ...hover.light, ...paint?.light }, dark: { ...hover.dark, ...paint?.dark } };
     };
   }, [themeCssVariables]);
+  const hydrating = useGdsHydrating();
+  const hydrated = useRef(!hydrating);
+  const readColorScheme = useCallback(
+    () => forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme,
+    [forceColorScheme, colorSchemeStorageKey, defaultColorScheme],
+  );
   const colorSchemeManager = useMemo<GdsMantineColorSchemeManager>(() => {
     const apply = (value: GdsMantineColorScheme) => {
       (colorSchemeRootElement?.() ?? document.documentElement).setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(value));
     };
     return {
-      get: (fallback) => forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme ?? fallback,
+      get: () => (hydrated.current ? readColorScheme() : forceColorScheme ?? defaultColorScheme),
       set: (value) => {
         storeColorScheme(colorSchemeStorageKey, value);
         apply(value);
@@ -356,16 +378,15 @@ export function GdsProvider({
         apply(defaultColorScheme);
       },
     };
-  }, [colorSchemeRootElement, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
+  }, [colorSchemeRootElement, colorSchemeStorageKey, defaultColorScheme, readColorScheme, forceColorScheme]);
 
   useEffect(() => {
     if (!applyDocumentColorScheme) {
       return;
     }
 
-    const requestedScheme = forceColorScheme ?? readStoredColorScheme(colorSchemeStorageKey) ?? defaultColorScheme;
-    document.documentElement.setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(requestedScheme));
-  }, [applyDocumentColorScheme, colorSchemeStorageKey, defaultColorScheme, forceColorScheme]);
+    document.documentElement.setAttribute(GDS_COLOR_SCHEME_ATTRIBUTE, resolveDocumentColorScheme(readColorScheme()));
+  }, [applyDocumentColorScheme, readColorScheme]);
 
   return (
     <DirectionProvider initialDirection={dir}>
@@ -391,6 +412,7 @@ export function GdsProvider({
             getRootElement={colorSchemeRootElement}
             cssVariablesSelector={cssVariablesSelector}
           >
+            <StoredColorSchemeRestore scheme={readColorScheme} hydrated={hydrated} />
             <ModalsProvider>
               <OverlayAdapterProvider adapter={overlayAdapter}>
                 <Notifications />

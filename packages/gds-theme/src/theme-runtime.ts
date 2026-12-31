@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useBrowserLayoutEffect, useGdsHydrating } from './hydration.client';
 import { useGdsThemeScope } from './theme-scope.client';
 import { useSafeMantineTheme } from '@mantine/core';
 import type { MantineThemeOverride } from '@mantine/core';
@@ -247,6 +248,16 @@ export interface GdsAmbientTheme {
   colorScheme: 'light' | 'dark';
 }
 
+const AMBIENT_ATTRIBUTES = ['data-gds-theme-preset', 'data-mantine-color-scheme'];
+
+function subscribeToAmbientTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: AMBIENT_ATTRIBUTES });
+  return () => observer.disconnect();
+}
+
+const readAmbientAttributes = () => AMBIENT_ATTRIBUTES.map((name) => document.documentElement.getAttribute(name) ?? '').join('|');
+
 /**
  * The ambient theme, for components that must bake resolved values.
  *
@@ -258,36 +269,17 @@ export interface GdsAmbientTheme {
  * Source of truth is the pair of attributes the runtime writes to `<html>`
  * (`data-gds-theme-preset`, `data-mantine-color-scheme`), readable under any provider that
  * owns theming. A MutationObserver keeps the value live, so a baked-value component keyed on
- * it re-renders on a theme switch. Before hydration this returns default/light, matching the
- * pre-hydration paint.
+ * it re-renders on a theme switch. On the server and while hydrating it returns the preset of the
+ * provider's theme (`getGdsThemePresetDocument` records it), else `default`, in light; the
+ * attributes follow right after hydration.
  */
-function readAmbientTheme(): GdsAmbientTheme {
-  if (typeof document === 'undefined') return { preset: 'default', colorScheme: 'light' };
-  const html = document.documentElement;
-  return {
-    preset: html.getAttribute('data-gds-theme-preset') ?? 'default',
-    colorScheme: html.getAttribute('data-mantine-color-scheme') === 'dark' ? 'dark' : 'light',
-  };
-}
-
 export function useGdsAmbientTheme(): GdsAmbientTheme {
-  const [ambient, setAmbient] = useState<GdsAmbientTheme>(readAmbientTheme);
-
-  useEffect(() => {
-    const update = () => {
-      const next = readAmbientTheme();
-      setAmbient((current) => (current.preset === next.preset && current.colorScheme === next.colorScheme ? current : next));
-    };
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-gds-theme-preset', 'data-mantine-color-scheme'],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  return ambient;
+  const themePreset = useSafeMantineTheme().other?.gdsPresetId as string | undefined;
+  const attributes = useSyncExternalStore(subscribeToAmbientTheme, readAmbientAttributes, () => '|');
+  return useMemo(() => {
+    const [preset, colorScheme] = attributes.split('|');
+    return { preset: preset || themePreset || 'default', colorScheme: colorScheme === 'dark' ? 'dark' : 'light' };
+  }, [attributes, themePreset]);
 }
 
 /**
@@ -318,9 +310,19 @@ export function useGdsThemePresetState({
   initialSelection,
   applyToDocument = true,
 }: UseGdsThemePresetStateOptions = {}): UseGdsThemePresetStateResult {
-  const [selection, setSelection] = useState<GdsThemePresetSelection>(() => readStoredSelection(storageKey, initialSelection));
+  const hydrating = useGdsHydrating();
+  const [selection, setSelection] = useState<GdsThemePresetSelection>(() => (
+    hydrating ? createGdsThemePresetSelection(initialSelection) : readStoredSelection(storageKey, initialSelection)
+  ));
+
+  // The server cannot read storage, so it rendered `initialSelection`. The stored selection follows
+  // before the first paint, and only then is anything written to the document or to storage.
+  useBrowserLayoutEffect(() => {
+    if (hydrating) setSelection(readStoredSelection(storageKey, initialSelection));
+  }, [hydrating, storageKey, initialSelection]);
 
   useEffect(() => {
+    if (hydrating) return undefined;
     let expectedDocumentScheme: 'light' | 'dark' | undefined;
     let schemeObserver: MutationObserver | undefined;
 
@@ -359,7 +361,7 @@ export function useGdsThemePresetState({
       schemeObserver?.disconnect();
       mediaQuery.removeEventListener('change', handleChange);
     };
-  }, [applyToDocument, selection, storageKey]);
+  }, [applyToDocument, hydrating, selection, storageKey]);
 
   const setRuntimeSelection = useCallback((nextSelection: Partial<GdsStoredThemePresetState>) => {
     setSelection(createGdsThemePresetSelection(nextSelection));
