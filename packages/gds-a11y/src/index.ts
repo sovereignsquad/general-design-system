@@ -67,6 +67,10 @@ export interface GdsContrastGate {
   minimumRatio: number;
   status: GdsA11yStatus;
   findings: GdsA11yFinding[];
+  /** Elements whose contrast was measured. */
+  measured?: number;
+  /** Elements over an image, a gradient or a translucent container, which have no single background to measure. */
+  unmeasured?: number;
 }
 
 /**
@@ -387,9 +391,14 @@ export async function expectGdsFocusTrap(
 }
 
 /**
- * Measures text contrast across the route against `config.contrastMinimumRatio`
- * (default 4.5, WCAG AA for normal text) and returns a {@link GdsContrastGate}
- * recording the bar enforced alongside the failures found.
+ * Measures the text contrast of the visible GDS controls and contrast-owned surfaces against
+ * `config.contrastMinimumRatio` (default 4.5, WCAG AA for normal text) and returns a
+ * {@link GdsContrastGate} with the bar enforced and the failures found.
+ *
+ * A see-through background is measured on what is painted behind it. Large text (24px, or bold
+ * 18.66px) needs at most 3:1, and disabled controls are exempt, both as in WCAG 1.4.3. An element
+ * over an image or a gradient, or in a translucent container, has no single background colour: it
+ * is counted in `unmeasured` and does not fail the gate.
  */
 export async function runGdsContrastGate(
   page: GdsPlaywrightLikePage,
@@ -397,30 +406,93 @@ export async function runGdsContrastGate(
 ): Promise<GdsContrastGate> {
   const route = routeOf(page, config.route);
   const minimumRatio = config.contrastMinimumRatio ?? 4.5;
-  const findings = await page.evaluate((minimum) => {
+  const { measured = 0, unmeasured = 0, findings = [] } = await page.evaluate((minimum) => {
+    type Rgba = [number, number, number, number];
     const failures: GdsA11yFinding[] = [];
+    const count = { measured: 0, unmeasured: 0 };
     const visible = (element: Element) => {
       const style = getComputedStyle(element);
       const rect = element.getBoundingClientRect();
       return style.visibility !== 'hidden' && style.display !== 'none' && rect.width > 0 && rect.height > 0;
     };
-    const isTransparent = (value: string) => !value || value === 'transparent' || value === 'rgba(0, 0, 0, 0)';
+    const parse = (value: string): Rgba | null => {
+      if (value === 'transparent') return [0, 0, 0, 0];
+      const rgb = value.match(/^rgba?\(([^)]+)\)$/);
+      if (rgb) {
+        const [r, g, b, alpha = 1] = rgb[1].split(/[\s,/]+/).map(Number);
+        return [r, g, b, alpha];
+      }
+      // Any other notation (color(), oklch()) is read back from a painted pixel.
+      const context = document.createElement('canvas').getContext('2d');
+      if (!context || !value) return null;
+      context.fillStyle = value;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, alpha] = context.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, alpha / 255];
+    };
+    const over = (top: Rgba, under: Rgba): Rgba => {
+      const mix = (index: 0 | 1 | 2) => top[index] * top[3] + under[index] * (1 - top[3]);
+      return [mix(0), mix(1), mix(2), 1];
+    };
+    const luminance = (color: Rgba) => {
+      const [r, g, b] = color.slice(0, 3).map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    /** The opaque colour behind the element's text, or `null` when it is not one colour. */
+    const backgroundOf = (element: Element): Rgba | null => {
+      const layers: Rgba[] = [];
+      let opaque = false;
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (Number(style.opacity || 1) < 1) return null;
+        if (opaque) continue;
+        if (style.backgroundImage && style.backgroundImage !== 'none') return null;
+        const layer = parse(style.backgroundColor || 'transparent');
+        if (!layer) return null;
+        layers.push(layer);
+        opaque = layer[3] === 1;
+      }
+      const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+      const canvas: Rgba = dark ? [18, 18, 18, 1] : [255, 255, 255, 1];
+      return layers.reduceRight((under, layer) => over(layer, under), canvas);
+    };
+    const describe = (element: Element) => {
+      const name = element.getAttribute('aria-label') || element.textContent?.trim().slice(0, 40);
+      const mark = element.id ? `#${element.id}` : [...element.classList].filter((value) => value.startsWith('mantine-')).map((value) => `.${value}`).join('');
+      return `${element.tagName.toLowerCase()}${mark}${name ? ` ("${name}")` : ''}`;
+    };
 
     for (const element of [...document.querySelectorAll('.mantine-Button-root,.mantine-Input-input,.mantine-Card-root,[data-gds-owned-contrast]')].filter(visible)) {
+      if (element.matches(':disabled,[data-disabled],[aria-disabled="true"]')) continue;
       const style = getComputedStyle(element);
-      if (isTransparent(style.color) || isTransparent(style.backgroundColor)) {
+      const background = backgroundOf(element);
+      const color = parse(style.color);
+      if (!background || !color) {
+        count.unmeasured += 1;
+        continue;
+      }
+      count.measured += 1;
+      const [text, surface] = [luminance(over(color, background)), luminance(background)];
+      const ratio = (Math.max(text, surface) + 0.05) / (Math.min(text, surface) + 0.05);
+      const size = parseFloat(style.fontSize);
+      const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+      const required = large ? Math.min(minimum, 3) : minimum;
+      if (ratio < required) {
         failures.push({
           id: 'gds-contrast-gate',
           route: location.pathname,
-          selector: element.tagName.toLowerCase(),
+          selector: describe(element),
           severity: 'serious',
           status: 'failure',
-          message: `Element has transparent foreground/background below the ${minimum}:1 contrast gate.`,
+          message: `Text contrast is ${Math.floor(ratio * 100) / 100}:1, below the ${required}:1 contrast gate.`,
           suggestedGdsReplacement: 'Use GDS owned contrast surfaces, theme tokens, and published controls.',
         });
       }
     }
-    return failures;
+    return { ...count, findings: failures };
   }, minimumRatio);
 
   return {
@@ -428,6 +500,8 @@ export async function runGdsContrastGate(
     minimumRatio,
     status: findings.length ? 'failure' : 'pass',
     findings,
+    measured,
+    unmeasured,
   };
 }
 
