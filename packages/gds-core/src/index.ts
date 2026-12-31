@@ -217,6 +217,7 @@ export * from './ReportingSection';
 export * from './AccessSummary';
 export * from './AccessRecoveryPanel';
 export * from './GdsAccessGate';
+export * from './GdsAccessGateRuntime';
 export * from './AccessibilityEvidence';
 
 // ── Overlays, command palette & runtime providers ──

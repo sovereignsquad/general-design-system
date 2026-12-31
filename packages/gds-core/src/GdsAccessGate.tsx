@@ -19,8 +19,6 @@ import {
 } from './GdsAccessGateRuntime';
 import { GdsTitle } from './GdsExampleScope.client';
 
-export * from './GdsAccessGateRuntime';
-
 /** Props for `GdsAccessGate`, extending the access-gate contract with the rendered content and handlers. */
 export interface GdsAccessGateProps extends GdsAccessGateContract {
   /** Public teaser/preview shown regardless of access state. */

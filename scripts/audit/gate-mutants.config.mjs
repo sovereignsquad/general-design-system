@@ -84,6 +84,14 @@ export const GATE_MUTANTS = [
     standalone: true,
     mutants: [
       {
+        id: 'server-entry-detects-star-export-in-a-client-module',
+        claim: 'Detects a use client module with export *, which Next.js rejects with webpack',
+        file: 'packages/gds-core/src/GdsAccessGate.tsx',
+        find: "import { GdsTitle } from './GdsExampleScope.client';\n",
+        replace: "import { GdsTitle } from './GdsExampleScope.client';\nexport * from './GdsAccessGateRuntime';\n",
+        once: true,
+      },
+      {
         id: 'server-entry-detects-hook-in-a-module-without-use-client',
         claim: 'Detects a module loaded by a /server entry that calls a React hook without being marked use client',
         file: 'packages/gds-core/src/SimpleDataTable.tsx',

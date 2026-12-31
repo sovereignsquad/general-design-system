@@ -36,6 +36,8 @@ export type { GdsDensityAxis, GdsSpaceStep, GdsSpaceRole, GdsSpaceTier, GdsSpace
 export { resolveGdsAxisTokens, resolveGdsLayoutTokens, resolveGdsLayoutStructure, validateGdsLayoutAxis, GDS_DEFAULT_LAYOUT_AXIS, GDS_LAYOUT_DIMENSION_EXCEPTIONS, GDS_NAVIGATION_PLACEMENTS, GDS_SIDEBAR_STYLES, GDS_HEADER_ALIGNS, GDS_HEADER_STYLES, GDS_PHONE_NAVIGATIONS, GDS_CONTENT_WIDTH_MODES } from './axes';
 export type { GdsNavigationPlacement, GdsSidebarStyle, GdsHeaderAlign, GdsHeaderStyle, GdsPhoneNavigation, GdsContentWidthMode, GdsLayoutStructure } from './axes';
 export type { GdsLayoutAxis } from './axes';
+export { validateGdsDesignRuleProfile, GDS_DEFAULT_DESIGN_RULE_PROFILE } from './axes';
+export type { GdsDesignRuleProfile, GdsColorProportionRule, GdsColorProportionClassification, GdsColorHarmony, GdsTypeScaleRatio, GdsContrastTarget } from './axes';
 export { getGdsVibeThemes, resolveGdsVibeTheme, getGdsThemeLayoutStructure, getGdsThemeFontLanes, isGdsThemeSketch, getGdsVibeThemeCssVariables, getGdsDefaultLaneCssVariables, getGdsVibeCardSurface, GdsCardSurfaceError, deriveVibeSemanticCssVariables, getGdsAiAccentLane } from './vibe-themes';
 export { applyGdsStyleProfile, getGdsStyleProfileCssVariables, normalizeGdsStyleProfile, GDS_STYLE_PROFILES, GDS_STYLE_PROFILE_IDS, GDS_UTILITY_RADIUS_CAP, GDS_UTILITY_RADIUS_ROLES, type GdsStyleProfile, type GdsStyleProfileDefinition } from './style-profiles';
 export type { GdsVibeTheme, GdsAiAccentLane } from './vibe-themes';
