@@ -207,12 +207,13 @@ function isDefinition(parsed, i) {
 /**
  * True when comment-free source calls a browser dialog: a `window`, `globalThis` or `self`
  * member, or a bare `alert`, `confirm` or `prompt` with no local binding in scope. Strings
- * count only when they are markup with script or event handlers.
+ * count only when they are markup with script or event handlers, and not at all with
+ * `ignoreStrings`, for a test file whose markup strings are fixtures.
  */
-export function hasBrowserDialog(content) {
+export function hasBrowserDialog(content, { ignoreStrings = false } = {}) {
   const parsed = parseSource(content);
   const { tokens } = parsed;
-  for (const { text } of literals(parsed)) {
+  for (const { text } of ignoreStrings ? [] : literals(parsed)) {
     if (HANDLER_MARKUP.test(text) && DIALOG_IN_MARKUP.test(text)) return true;
   }
 

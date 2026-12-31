@@ -293,6 +293,11 @@ function matchesScope(relativePath, scopes) {
   return scopes.some((scope) => globToRegExp(scope).test(normalizedRelativePath));
 }
 
+/** `x.test.ts`, `x.spec.tsx`, or any file in a `__tests__` directory. */
+function isTestFile(filePath) {
+  return /\.(?:test|spec)\.[cm]?[jt]sx?$|[\\/]__tests__[\\/]/.test(filePath);
+}
+
 function isForbiddenImport(source, allowedImports, forbiddenImports) {
   if (allowedImports.has(source)) {
     return false;
@@ -853,7 +858,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (hasBrowserDialog(content)) {
+    if (hasBrowserDialog(content, { ignoreStrings: isTestFile(filePath) })) {
       pushStrictFinding({
         findings,
         manifest,
