@@ -739,6 +739,14 @@ html[data-mantine-color-scheme='dark'] {
   border-color: var(--item-border-color);
   border-radius: var(--gds-disclosure-radius, var(--gds-radius-none));
 }
+/* `data-gds-accordion-flush`: the text lines up with the container, which has its own padding. */
+[data-gds-accordion-flush].mantine-Accordion-root .mantine-Accordion-item {
+  border-inline-width: 0;
+  border-radius: var(--gds-radius-none);
+}
+[data-gds-accordion-flush] :is(.gds-accordion-control, .gds-accordion-content) {
+  padding-inline: 0;
+}
 .mantine-Accordion-root[data-variant='default'] .mantine-Accordion-item + .mantine-Accordion-item {
   margin-block-start: var(--gds-disclosure-gap, 0px);
   border-block-start-width: var(--gds-disclosure-joined-edge-width, 0px);
@@ -2698,7 +2706,11 @@ html[data-gds-accessibility-mode='on'] :is(a, h1, h2, h3, h4, h5, h6) {
   max-width: 100% !important;
   min-width: 0;
 }
-html[data-gds-accessibility-mode='on'] main p {
+/* Text shown as typed keeps its lines. */
+[data-gds-preserve-lines] {
+  white-space: pre-wrap;
+}
+html[data-gds-accessibility-mode='on'] main p:not([data-gds-preserve-lines]) {
   white-space: normal !important;
 }
 html[data-gds-accessibility-mode='on'] .mantine-Button-root {
@@ -2816,6 +2828,43 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
 }
 [dir='rtl'] .gds-skip-link[data-gds-safe-area='all'] {
   inset-inline-start: max(var(--gds-space-xs, 0.5rem), var(--gds-safe-area-inset-right, 0px));
+}
+/* `GdsMediaFrame aspectRatio="natural"`: the media at its own size, never wider than the frame. */
+[data-gds-media-natural] :is(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* `KanbanItemTitle`: the button covers the title, and links of the title lie above it. */
+[data-gds-kanban-item-title] {
+  position: relative;
+  isolation: isolate;
+}
+[data-gds-kanban-open] {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--gds-radius-sm);
+}
+[data-gds-kanban-item-title] a {
+  position: relative;
+  z-index: 1;
+}
+/* `GdsList`: markers outside the text, so that long items line up. */
+[data-gds-list] {
+  margin: 0;
+  padding-inline-start: max(var(--gds-space-lg), 1.25em);
+}
+[data-gds-list='bulleted'] {
+  list-style: disc;
+}
+[data-gds-list='numbered'] {
+  /* Room for two digits at any text size. */
+  padding-inline-start: max(var(--gds-space-lg), 3.25ch);
+  list-style: decimal;
+}
+[data-gds-list] > li + li,
+[data-gds-list] [data-gds-list] {
+  margin-block-start: var(--gds-space-2xs);
 }
 /* A mark tinted with the primary the theme paints on filled buttons. */
 [data-gds-primary-tint] {
@@ -3545,6 +3594,10 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
   line-height: var(--gds-line-height-md, var(--mantine-line-height-md));
   text-box-trim: none;
   text-align: center;
+}
+
+[data-gds-button-wrap='start'] .mantine-Button-label {
+  text-align: start;
 }
 
 /* Text follows the button's `justify`; React writes the variable with or without a space. */

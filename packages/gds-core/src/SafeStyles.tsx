@@ -13,7 +13,7 @@ export type GdsSemanticBackground = 'canvas' | 'surface' | 'subtle' | 'accent' |
 /** Semantic border role mapped to theme-aware border tokens. */
 export type GdsBorderRole = 'none' | 'default' | 'subtle' | 'accent' | 'danger' | 'success' | 'focus';
 /** Corner-radius token, from `none` to fully `round`. */
-export type GdsRadiusToken = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'round' | 'surface' | 'image';
+export type GdsRadiusToken = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'round' | 'surface' | 'image' | 'card';
 /** Visibility state: shown, `display:none`, or visually hidden but screen-reader accessible. */
 export type GdsVisibilityValue = 'visible' | 'hidden' | 'screen-reader-only';
 
@@ -64,8 +64,11 @@ export interface GdsMediaFrameProps extends Omit<GdsSafeBoxProps, 'safeStyle'> {
   children: ReactNode;
   /** `object-fit` for the media; defaults to `'cover'`. */
   fit?: GdsMediaFit;
-  /** Frame aspect ratio; defaults to `'photo'`. */
-  aspectRatio?: NonNullable<GdsSafeStyleProps['aspectRatio']>;
+  /**
+   * Frame aspect ratio; defaults to `'photo'`. `'natural'` keeps the media's own proportions: it is
+   * shown at its size, never wider than its container, with the card radius and no background.
+   */
+  aspectRatio?: NonNullable<GdsSafeStyleProps['aspectRatio']> | 'natural';
 }
 
 /** Props for {@link GdsOverflowFrame}: a {@link GdsSafeBox} preset that applies a scroll/overflow policy. */
@@ -123,6 +126,7 @@ const radiusMap: Record<GdsRadiusToken, CSSProperties['borderRadius']> = {
   round: 'var(--gds-radius-pill)',
   surface: 'var(--gds-radius-surface)',
   image: 'var(--gds-radius-image)',
+  card: 'var(--gds-radius-card)',
 };
 
 const shadowMap: Record<NonNullable<GdsSafeStyleProps['shadow']>, CSSProperties['boxShadow']> = {
@@ -141,6 +145,8 @@ const aspectRatioMap: Record<NonNullable<GdsSafeStyleProps['aspectRatio']>, CSSP
 
 const spacingTokenMap: Record<Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey>, string> = {
   none: '0',
+  '3xs': 'var(--gds-space-3xs)',
+  '2xs': 'var(--gds-space-2xs)',
   xs: 'var(--mantine-spacing-xs)',
   sm: 'var(--mantine-spacing-sm)',
   md: 'var(--mantine-spacing-md)',
@@ -344,7 +350,7 @@ export function GdsSafeBox({
   );
 }
 
-/** Safe surface for media that clips its content to a fixed aspect ratio, applies the given `object-fit`, and centers the child. */
+/** Safe surface for media that clips its content to a fixed aspect ratio, applies the given `object-fit`, and centers the child. `aspectRatio="natural"` keeps the media's own proportions. */
 export function GdsMediaFrame({
   children,
   fit = 'cover',
@@ -352,6 +358,18 @@ export function GdsMediaFrame({
   style,
   ...props
 }: GdsMediaFrameProps) {
+  if (aspectRatio === 'natural') {
+    return (
+      <GdsSafeBox
+        data-gds-media-natural=""
+        safeStyle={{ overflow: 'clip', radius: 'card' }}
+        style={{ width: 'fit-content', maxWidth: '100%', ...style }}
+        {...props}
+      >
+        {children}
+      </GdsSafeBox>
+    );
+  }
   return (
     <GdsSafeBox
       safeStyle={{ mediaFit: fit, aspectRatio, overflow: 'clip', radius: 'image', background: 'subtle' }}

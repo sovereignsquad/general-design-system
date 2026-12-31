@@ -36,6 +36,7 @@
     "gds-adoption.schema.json",
     "source-tokens.js",
     "standalone-html.js",
+    "theme-sources.js",
     "generated-accent-background-vars.js"
   ],
   "publishConfig": {

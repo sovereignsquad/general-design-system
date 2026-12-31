@@ -53,7 +53,8 @@ Every primitive also takes `id` and `role` (for example `role="log"` on a `GdsSt
 The accepted values are the types in `packages/gds-core/src/LayoutPrimitives.tsx`; TypeScript rejects anything else:
 
 - breakpoints (`GdsLayoutBreakpoint`): `base`, `xs`, `sm`, `md`, `lg`, `xl`
-- spacing for `gap`, `padding`, `margin` and `bleed` (`GdsLayoutToken`): `0`, `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`. `2xl` is `xl × 1.5`, declared by the layout primitives separately from the density-axis `2xl`. `3xl` is not accepted.
+- spacing for `gap`, `padding`, `margin` and `bleed` (`GdsLayoutToken`): `0`, `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`. `2xl` is `xl × 1.5`, declared by the layout primitives separately from the density-axis `2xl`. `3xl` is not accepted.
+- `grow` and `basis`, used for an item of a wrapping row: `grow` takes the space left over; `basis` (`GdsLayoutBasis`) is the width it starts from and wraps below, `wrap` (`--gds-layout-wrap-basis`) or a width of the next list
 - widths for `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth` and `GdsGrid` `minColumnWidth` (`GdsLayoutSize`): the spacing names except `0`, plus `tile` (a narrow column for picture tiles), `aside`, `content`, `narrow`, `page`, `wide`, `full`. The named widths are fixed `rem` values, not axis tokens.
 
 How these steps compare with Mantine props, `safeStyle` and the axis variables, and which values have no step, is in [`SAFE_STYLING.md`](SAFE_STYLING.md#spacing-size-and-type-steps-by-prop).

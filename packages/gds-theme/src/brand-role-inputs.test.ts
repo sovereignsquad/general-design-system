@@ -21,7 +21,7 @@ describe('role-keyed createBrandTheme (#756)', () => {
     expect(named.filter((key) => !keys.includes(key))).toEqual([]);
     expect(keys.filter((key) => !named.includes(key)).sort()).toEqual([
       '--gds-action-fill-fg', '--gds-action-fill-fg-dark',
-      '--gds-neutral-page', '--gds-neutral-page-dark', '--gds-neutral-panel', '--gds-neutral-panel-dark',
+      '--gds-neutral-page', '--gds-neutral-page-dark', '--gds-neutral-panel', '--gds-neutral-panel-dark', '--gds-neutral-placeholder-dark',
     ]);
   });
 

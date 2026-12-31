@@ -13,6 +13,8 @@ import type { GdsSearchItem } from '@sovereignsquad/gds-core';
 import { useGdsDomPhraseTranslation,
   DocsHeaderActionSelect,
   DocsShell,
+  GdsContainer,
+  GdsPageFrame,
   GdsRouteScroll,
   GdsSearchButton,
   GdsSiteSearch,
@@ -310,7 +312,7 @@ function PlaygroundContent() {
       />
       <Routes>
       {/* Its own full screen, outside the documentation shell. */}
-      <Route path="/live-proofs/full-screen-chat" element={<Suspense fallback={<RouteFallback />}><FullScreenChatPage /></Suspense>} />
+      <Route path="/live-proofs/full-screen-chat" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenChatPage /></Suspense>} />
       <Route path="*" element={(
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}

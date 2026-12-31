@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useGdsShellLandmark } from './GdsShellLandmark.client';
+import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Alert, Badge, Box, Card, Container, Group, Stack, Text } from '@mantine/core';
 import { GdsDivider } from './GdsDivider';
@@ -73,6 +73,11 @@ export interface AuthShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
   /**
    * Keeps the shell clear of safe-area insets: `vertical` for top and bottom, `all` for every
    * side. Unset, no inset is applied.
@@ -162,9 +167,10 @@ export function AuthShell({
   dividerLabel: dividerLabelProp,
   children,
   skipLink,
+  skipLinks,
   safeArea,
 }: AuthShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink, safeArea });
+  const landmark = useGdsShellLandmark({ skipLink, skipLinks, safeArea });
   const { t } = useGdsTranslation();
   const dividerLabel = dividerLabelProp ?? t('gds.authShell.dividerLabel', "Or continue with your account");
 

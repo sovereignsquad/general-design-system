@@ -1,7 +1,7 @@
 'use client';
 
-import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { ActionIcon, Badge, Box, Group, Paper, Portal, ScrollArea, Stack, Text, VisuallyHidden } from '@mantine/core';
+import { type CSSProperties, type ReactNode, createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+import { ActionIcon, Badge, Box, Group, Paper, Portal, ScrollArea, Stack, Text, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
 import type { MantineBreakpoint } from '@mantine/core';
@@ -158,6 +158,51 @@ function columnTitleText(column: KanbanColumnData | undefined): string {
 
 const TOUCH_TARGET = 'var(--gds-control-height-md)';
 
+/** Opens a card's details. */
+type OnOpenItem = (itemId: string, columnId: string) => void;
+
+interface KanbanOpenAction {
+  ariaLabel?: string;
+  /** Whether the details are open, or `undefined` when the board does not know. */
+  expanded?: boolean;
+  open: () => void;
+}
+
+const KanbanOpenContext = createContext<KanbanOpenAction | null>(null);
+
+/** Props for {@link KanbanItemTitle}. */
+export interface KanbanItemTitleProps {
+  /** The title. Links in it stay links. */
+  children: ReactNode;
+  /** `id` of the button, for a panel that returns the focus to it. */
+  id?: string;
+}
+
+/**
+ * The title of a card that a `renderItem` draws itself. With the board's `onOpenItem` the title is a real
+ * button; without it, only its content is rendered. Use it inside `renderItem`.
+ */
+export function KanbanItemTitle({ children, id }: KanbanItemTitleProps) {
+  const action = useContext(KanbanOpenContext);
+  const coarse = useCoarsePointer();
+  const textId = useId();
+  if (!action) return <>{children}</>;
+  // The button lies over the title, not around it: a link inside a button is invalid and not reachable.
+  return (
+    <Box data-gds-kanban-item-title="" mih={coarse ? TOUCH_TARGET : undefined}>
+      <UnstyledButton
+        id={id}
+        data-gds-kanban-open=""
+        aria-label={action.ariaLabel}
+        aria-labelledby={action.ariaLabel ? undefined : textId}
+        aria-expanded={action.expanded}
+        onClick={action.open}
+      />
+      <div id={textId}>{children}</div>
+    </Box>
+  );
+}
+
 /** Props for {@link KanbanCard}. */
 export interface KanbanCardProps<
   TItem extends KanbanItem = KanbanItem,
@@ -186,6 +231,10 @@ export interface KanbanCardProps<
   canMoveItem?: CanMoveItem<TItem, TColumn>;
   /** Adds Move up, Move down, Move to top and Move to bottom to the move menu. */
   reorderable?: boolean;
+  /** Makes the title a button that opens the card. See `KanbanBoardProps.onOpenItem`. */
+  onOpenItem?: OnOpenItem;
+  /** The card whose details are open. */
+  openItemId?: string | null;
 }
 
 /**
@@ -196,7 +245,7 @@ export interface KanbanCardProps<
 export function KanbanCard<
   TItem extends KanbanItem = KanbanItem,
   TColumn extends KanbanColumnData<TItem> = KanbanColumnData<TItem>,
->({ item, column, columns, onMoveItem, renderItem, enableDrag, moveMenuIcon, moveMenuLabel, canMoveItem, reorderable }: KanbanCardProps<TItem, TColumn>) {
+>({ item, column, columns, onMoveItem, renderItem, enableDrag, moveMenuIcon, moveMenuLabel, canMoveItem, reorderable, onOpenItem, openItemId }: KanbanCardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const coarse = useCoarsePointer();
   const moveTargets = columns.filter(
@@ -234,6 +283,13 @@ export function KanbanCard<
   }
 
   const accent = item.accent && item.accentLabel ? item.accent : undefined;
+  const openAction: KanbanOpenAction | null = onOpenItem
+    ? {
+        ariaLabel: item.ariaLabel,
+        expanded: openItemId === undefined ? undefined : openItemId === item.id,
+        open: () => onOpenItem(item.id, column.id),
+      }
+    : null;
 
   const sortable = useSortable({ id: item.id, disabled: !enableDrag });
   const dragStyle = enableDrag
@@ -276,24 +332,28 @@ export function KanbanCard<
             </ActionIcon>
           ) : null}
           <Box style={{ minWidth: 0, flex: 1 }}>
-            {renderItem ? (
-              renderItem(item, column)
-            ) : (
-              <Stack gap="text-gap-xtight">
-                {typeof item.title === 'string' ? (
-                  <Text fw={600} size="sm">
-                    {item.title}
-                  </Text>
-                ) : (
-                  item.title
-                )}
-                {item.description ? (
-                  <Text size="xs" c="dimmed">
-                    {item.description}
-                  </Text>
-                ) : null}
-              </Stack>
-            )}
+            <KanbanOpenContext.Provider value={openAction}>
+              {renderItem ? (
+                renderItem(item, column)
+              ) : (
+                <Stack gap="text-gap-xtight">
+                  <KanbanItemTitle>
+                    {typeof item.title === 'string' ? (
+                      <Text fw={600} size="sm">
+                        {item.title}
+                      </Text>
+                    ) : (
+                      item.title
+                    )}
+                  </KanbanItemTitle>
+                  {item.description ? (
+                    <Text size="xs" c="dimmed">
+                      {item.description}
+                    </Text>
+                  ) : null}
+                </Stack>
+              )}
+            </KanbanOpenContext.Provider>
           </Box>
           {actions.length > 0 ? (
             <GdsActionMenu
@@ -380,6 +440,10 @@ export interface KanbanColumnProps<
   dropOnCollapsed?: boolean;
   /** Keeps the header in view while the surrounding board scrolls its cards. */
   stickyHeader?: boolean;
+  /** Makes each card's title a button that opens the card. See `KanbanBoardProps.onOpenItem`. */
+  onOpenItem?: OnOpenItem;
+  /** The card whose details are open. */
+  openItemId?: string | null;
 }
 
 /**
@@ -411,6 +475,8 @@ export function KanbanColumn<
   reorderable,
   dropOnCollapsed = false,
   stickyHeader = false,
+  onOpenItem,
+  openItemId,
 }: KanbanColumnProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const coarse = useCoarsePointer();
@@ -457,6 +523,8 @@ export function KanbanColumn<
           moveMenuLabel={moveMenuLabel}
           canMoveItem={canMoveItem}
           reorderable={reorderable}
+          onOpenItem={onOpenItem}
+          openItemId={openItemId}
         />
       ))}
     </Stack>
@@ -672,6 +740,13 @@ export interface KanbanBoardProps<
    * without `fillHeight` or in `'stacked'` orientation. Off by default.
    */
   stickyColumnHeaders?: boolean;
+  /**
+   * Opens a card's details. Each card title becomes a button, and links in the title still work. A
+   * `renderItem` puts its title in `KanbanItemTitle`, which is that button.
+   */
+  onOpenItem?: OnOpenItem;
+  /** The card whose details are open, or `null`: tells assistive technology whether each card is open. */
+  openItemId?: string | null;
   /** Called when a drag begins, for example to pause data refreshing. */
   onDragStart?: (itemId: string, fromColumnId: string) => void;
   /**
@@ -729,6 +804,8 @@ export function KanbanBoard<
   reorderable = false,
   dropOnCollapsed = false,
   stickyColumnHeaders = false,
+  onOpenItem,
+  openItemId,
   onDragStart,
   onDragEnd,
 }: KanbanBoardProps<TItem, TColumn>) {
@@ -1099,6 +1176,8 @@ export function KanbanBoard<
         columnSizing={equalColumns ? 'equal' : 'content'}
         dropBlocked={isDropBlocked(column)}
         stickyHeader={sticky}
+        onOpenItem={onOpenItem}
+        openItemId={openItemId}
       />
     ));
 

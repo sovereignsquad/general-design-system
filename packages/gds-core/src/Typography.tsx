@@ -45,6 +45,12 @@ export interface GdsTextBlockProps {
   ta?: GdsTextAlign;
 }
 
+/** Whitespace of a role that shows text as somebody typed it. */
+export interface GdsPreservedTextProps {
+  /** Keep typed line breaks and repeated spaces, for notes and messages. Long lines still wrap. */
+  preserveLineBreaks?: boolean;
+}
+
 /** Props for the heading roles, adding `order` to set the semantic heading level while keeping the role's visual size. */
 export interface GdsTitleRoleProps extends GdsTypographyProps, GdsTextBlockProps {
   order?: TitleProps['order'];
@@ -107,9 +113,9 @@ function textBlockProps({ lineClamp, ta }: GdsTextBlockProps, component: Element
 }
 
 /** Default body copy: small size with comfortable line height, rendered as a `<p>` by default. */
-export function BodyText({ children, id, className, role, component = 'p', lineClamp, ta }: GdsTextRoleProps) {
+export function BodyText({ children, id, className, role, component = 'p', lineClamp, ta, preserveLineBreaks }: GdsTextRoleProps & GdsPreservedTextProps) {
   return (
-    <TextRole id={id} className={className} role={role} component={component} size="sm" lh={1.55} {...textBlockProps({ lineClamp, ta }, component)}>
+    <TextRole id={id} className={className} role={role} component={component} size="sm" lh={1.55} data-gds-preserve-lines={preserveLineBreaks || undefined} {...textBlockProps({ lineClamp, ta }, component)}>
       {children}
     </TextRole>
   );
@@ -134,9 +140,9 @@ export function LabelText({ children, id, className, role, component = 'span', l
 }
 
 /** Inline span that inherits the surrounding type styles, for wrapping a run of text without changing its appearance. */
-export function InlineText({ children, id, className, role, component = 'span' }: GdsInlineTextRoleProps) {
+export function InlineText({ children, id, className, role, component = 'span', preserveLineBreaks }: GdsInlineTextRoleProps & GdsPreservedTextProps) {
   return (
-    <TextRole id={id} className={className} role={role} component={component} span inherit>
+    <TextRole id={id} className={className} role={role} component={component} span inherit data-gds-preserve-lines={preserveLineBreaks || undefined}>
       {children}
     </TextRole>
   );

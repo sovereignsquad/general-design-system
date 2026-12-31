@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 584,
-  "darkSiblingsExcluded": 39,
-  "cellsEvaluated": 2920,
+  "tokenUniverse": 585,
+  "darkSiblingsExcluded": 40,
+  "cellsEvaluated": 2925,
   "obligationsSatisfied": {
-    "listed": 581,
-    "demoed": 452,
-    "explained": 307,
+    "listed": 582,
+    "demoed": 453,
+    "explained": 308,
     "variationsShown": 558,
-    "useCase": 204
+    "useCase": 207
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 182,
-  "tokensWithGaps": 402,
+  "tokensSatisfyingAll": 184,
+  "tokensWithGaps": 401,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -4964,38 +4964,8 @@
       ]
     },
     {
-      "token": "--gds-safe-area-inset-right",
-      "role": "safe-area-inset-right",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-safe-area-inset-bottom",
       "role": "safe-area-inset-bottom",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-safe-area-inset-left",
-      "role": "safe-area-inset-left",
       "declaredIn": [
         "styles.css"
       ],
@@ -6432,6 +6402,21 @@
       ]
     },
     {
+      "token": "--gds-accent-ink-share",
+      "role": "accent-ink-share",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
+      ]
+    },
+    {
       "token": "--gds-support",
       "role": "support",
       "declaredIn": [
@@ -6552,6 +6537,32 @@
     {
       "token": "--gds-viewport-height",
       "role": "viewport-height",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-safe-area-inset-right",
+      "role": "safe-area-inset-right",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-safe-area-inset-left",
+      "role": "safe-area-inset-left",
       "declaredIn": [
         "styles.css"
       ],

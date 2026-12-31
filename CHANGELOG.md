@@ -40,6 +40,24 @@ All notable policy changes to the General Design System are recorded here.
 - A page shell inside `BoundedPreviewSurface` no longer changes the header and navigation offsets of the shell around it, or takes them over.
 - `getGdsThemeColors` also returns `accent` and `inverse`, and `useGdsThemeColors()` returns the colours of the active theme.
 
+### Options that consumer apps still styled themselves (#1332)
+
+Every default stays as it was.
+
+- `BodyText` and `InlineText`: `preserveLineBreaks` keeps typed line breaks.
+- New `GdsPageFrame`: a screen without a header or navigation, with the page background, the height of the viewport and the safe area on four sides.
+- `GdsMediaFrame aspectRatio="natural"` keeps the picture's own shape, with the card radius and no background.
+- `GdsDivider orientation="vertical"` separates the items of a row.
+- Layout parts take `grow` and `basis`, for a block that grows in a wrapping row, and the spacing steps `2xs` and `3xs`.
+- `KanbanBoard onOpenItem` makes the card title a button; links in it still work. `openItemId` marks the open card, and `KanbanItemTitle` is the title in a card of `renderItem`.
+- `GdsGeneratedAvatar`: `imageZoom`, `imagePosition` and `shape="none"`.
+- `data-gds-accordion-flush` on an `Accordion` removes its side padding.
+- `wrap="start"` on `SemanticButton`, or `data-gds-button-wrap="start"` on `Button`, aligns the lines of a long label to the start.
+- New `GdsList` and `GdsListItem`: bulleted and numbered lists.
+- `GdsMarkdown linkDomainEndings` links bare domains with more endings.
+- Page shells take `skipLinks`: more skip links after the one to the main content.
+- `gds-compliance check` no longer reports the colours of a palette module that only a theme module uses, nor a local component that only draws the content of a `KanbanBoard` card.
+
 ### More faults found in consumer apps (#1326)
 
 - **Client entries in a Server Component.** A webpack build of a Next.js app can import `@sovereignsquad/gds-core/client` and `/server` from a Server Component. `GDS_DEFAULT_DESIGN_RULE_PROFILE`, `GdsGeneratedAvatar` and `GdsGeneratedMark` are in the client entry, and the profile is in the server entry too.
@@ -53,6 +71,10 @@ All notable policy changes to the General Design System are recorded here.
 - **Dark brands.** For a `createBrandTheme` brand that is dark in both schemes, the picture placeholder is a dark tone and inputs and default buttons are dark in the light scheme. The placeholder was near-white, and the text in an input was not visible. New neutral token `--gds-neutral-field`: use it when a theme needs an input background of its own.
 - **Readable text.** Secondary text on a tinted `AccentPanel` takes a shade of the panel's text colour, and the close button of a notification takes the theme's secondary text colour. Both are at least 4.5:1.
 - **Icon buttons.** Under a preset a filled icon button has the fill and label of a filled button, and a red one those of a destructive button. Without a preset a pale fill gets a dark icon. The lowest was 1.05:1.
+- **Outline and subtle icon buttons.** In the primary colour they hold 3:1 against the page and cards of every preset. The icon and border were as faint as 1.76:1 in the light scheme of `amber`, `aurora`, `forest`, `gilded`, `mint`, `neon-night`, `oceanic`, `ruby`, `sunset` and `warm`, and the dark scheme of `harbor`, `high-contrast` and `ochre`. A colour set on the button stays.
+- **Red buttons.** The label of `Button color="red"` holds 4.5:1: a darker red fill without a preset (it was 3.28:1), and a darker red label for `outline` and `subtle` in the light scheme. The border of `outline` follows, also under a preset, where the label is the body text colour.
+- **Outlined panels.** `AccentPanel variant="soft-outline"` has readable text in the light scheme of a brand that is always dark. It was 1.24 to 3.5:1.
+- **Placeholders.** The input placeholder of a brand holds 4.5:1 in the dark scheme when its page is dark there.
 - **Red themes.** `variant="filled"` on a button is no longer painted as destructive when the theme's primary is red, as in `ruby`.
 - **Contrast gate.** `runGdsContrastGate` measures the text on what is painted behind it, names the element and the ratio, and counts what it cannot measure. It failed every button without a fill and measured none.
 - **Compliance scanner.** A markup string in a test file, such as an `alert()` payload, is no longer reported as a browser dialog. A real call in a test file still is.

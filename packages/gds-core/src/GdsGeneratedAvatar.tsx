@@ -79,6 +79,19 @@ export interface GdsGeneratedAvatarProps {
    */
   src?: string;
   /**
+   * Enlarges the photo around `imagePosition`, for a picture with room around the face. `1` (the
+   * default) fills the avatar.
+   */
+  imageZoom?: number;
+  /** The point of the photo that stays in place, as a CSS `object-position`. Defaults to the centre. */
+  imagePosition?: string;
+  /**
+   * `none` shows the picture alone, without the avatar's rounded shape and without the initials
+   * behind it, for a drawn portrait with a transparent background. Initials keep the avatar shape.
+   * Defaults to `avatar`.
+   */
+  shape?: 'avatar' | 'none';
+  /**
    * Rendered size (width = height): a set size (`'2xs'`-`'2xl'`), a number in pixels, or a CSS
    * length. Defaults to `'2.5em'`. A clickable avatar smaller than 44px needs a 44px target
    * around it.
@@ -125,12 +138,13 @@ export interface GdsGeneratedAvatarProps {
  * ```
  */
 export function GdsGeneratedAvatar({
-  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, fill = 'gradient', ringTone, frame, className, style,
+  name, seed, src, size = '2.5em', paletteSource, category, shade, colors, fill = 'gradient', ringTone, frame, imageZoom = 1, imagePosition = 'center', shape = 'avatar', className, style,
 }: GdsGeneratedAvatarProps) {
   const gradientId = useId();
   // Keyed by URL, so a new `src` is tried again.
   const [failedSrc, setFailedSrc] = useState<string>();
   const photo = src && src !== failedSrc ? src : undefined;
+  const bare = shape === 'none' && photo !== undefined;
   const dimension = typeof size === 'string' && Object.hasOwn(SET_SIZES, size) ? SET_SIZES[size as GdsAvatarSize] : size;
   const palette = useMemo(
     () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors }),
@@ -148,7 +162,7 @@ export function GdsGeneratedAvatar({
   const flat = fill === 'flat' ? flatPaint(palette, { paletteSource, category, shade, colors }, underText) : undefined;
   const content = (
     <>
-      <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
+      {bare ? null : <svg viewBox="0 0 48 48" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
         {flat ? null : (
           <defs>
             <linearGradient id={gradientId} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
@@ -172,7 +186,7 @@ export function GdsGeneratedAvatar({
             {initials}
           </text>
         ) : null}
-      </svg>
+      </svg>}
       {photo ? (
         <img
           key={photo}
@@ -184,7 +198,7 @@ export function GdsGeneratedAvatar({
           src={photo}
           alt=""
           onError={() => setFailedSrc(photo)}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: imagePosition, ...(imageZoom === 1 ? undefined : { transform: `scale(${imageZoom})`, transformOrigin: imagePosition }) }}
         />
       ) : null}
     </>
@@ -195,7 +209,7 @@ export function GdsGeneratedAvatar({
     'aria-label': name,
     className,
   };
-  const box: CSSProperties = { display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: 'var(--gds-radius-avatar)' };
+  const box: CSSProperties = { display: 'inline-block', position: 'relative', flexShrink: 0, width: dimension, height: dimension, borderRadius: bare ? 'var(--gds-radius-none)' : 'var(--gds-radius-avatar)' };
   const ring = ringTone ? ringStyle(ringTone) : undefined;
 
   if (!frame) {

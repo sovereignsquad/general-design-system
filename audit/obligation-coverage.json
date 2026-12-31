@@ -1,15 +1,15 @@
 {
-  "evaluated": 1670,
-  "gapCount": 331,
-  "excludedCount": 103,
+  "evaluated": 1686,
+  "gapCount": 330,
+  "excludedCount": 111,
   "byKind": {
     "prop": {
-      "evaluated": 1488,
+      "evaluated": 1500,
       "gaps": 297
     },
     "variant": {
-      "evaluated": 172,
-      "gaps": 34
+      "evaluated": 176,
+      "gaps": 33
     },
     "accent": {
       "evaluated": 10,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 331,
+  "budget": 330,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -1004,7 +1004,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 15
+        "line": 16
       },
       "unmet": [
         {
@@ -1018,7 +1018,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/DocsShell.tsx",
-        "line": 15
+        "line": 16
       },
       "unmet": [
         {
@@ -1878,20 +1878,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'above' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "GdsPageTemplateBaseProps.landmark=main",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/GdsPageTemplates.tsx",
-        "line": 41
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'main' is rendered by no playground demo"
         }
       ]
     },
@@ -3006,7 +2992,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 652
+        "line": 658
       },
       "unmet": [
         {
@@ -3020,7 +3006,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 652
+        "line": 658
       },
       "unmet": [
         {
@@ -3034,7 +3020,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/PartnerDiscovery.tsx",
-        "line": 652
+        "line": 658
       },
       "unmet": [
         {

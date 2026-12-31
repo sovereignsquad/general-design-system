@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { render } from '@testing-library/react';
-import { ActionIcon, Button, MantineProvider, Text } from '@mantine/core';
+import { ActionIcon, Button, DEFAULT_THEME, MantineProvider, Text } from '@mantine/core';
 import { createBrandTheme, gdsTheme } from '@sovereignsquad/gds-theme';
 import { contrastRatio } from '../../gds-theme/src/color-math';
 import { mergeGdsThemeOverrides } from '../../gds-theme/src/merge-theme-overrides';
 import { describe, expect, it } from 'vitest';
-import { AccentPanel } from './AccentPanel';
+import { AccentPanel, resolveAccentPanelStyles } from './AccentPanel';
 
 const require = createRequire(import.meta.url);
 const styles = readFileSync(require.resolve('../../gds-theme/styles.css'), 'utf8');
@@ -29,6 +29,22 @@ describe('a brand whose page is dark in both schemes', () => {
     expect(ratio(variables['--gds-neutral-field'], variables['--gds-text-body'])).toBeGreaterThan(4.5);
     expect(ratio(variables['--gds-neutral-field'], variables['--gds-neutral-placeholder'])).toBeGreaterThan(4.5);
     expect(styles).toContain('--input-bg: var(--gds-field-paint, light-dark(var(--mantine-color-white), var(--mantine-color-dark-6)));');
+  });
+
+  it('gives the dark scheme a readable placeholder too', () => {
+    const own = (light.mantineTheme.other as { gdsCssVariables: Record<string, string> }).gdsCssVariables;
+    for (const map of [variables, own]) expect(ratio(map['--gds-neutral-placeholder-dark'], DEFAULT_THEME.colors.dark[6])).toBeGreaterThanOrEqual(4.5);
+    expect(own['--gds-neutral-placeholder']).toBeUndefined();
+  });
+
+  it.each(['gray', 'violet', 'green', 'red', 'amber', 'blue'] as const)('labels an outlined %s panel in the light end of its tone', (tone) => {
+    const step = (index: 0 | 9) => DEFAULT_THEME.colors[tone === 'amber' ? 'yellow' : tone][index];
+    expect(variables['--gds-accent-ink-share']).toBe('0%');
+    expect(ratio(step(0), variables['--gds-bg-page'])).toBeGreaterThanOrEqual(4.5);
+    expect((light.mantineTheme.other as { gdsCssVariables: Record<string, string> }).gdsCssVariables['--gds-accent-ink-share']).toBeUndefined();
+    const { color, backgroundColor } = resolveAccentPanelStyles(tone, 'soft-outline');
+    expect(backgroundColor).toContain('light-dark(var(--mantine-color-body),');
+    expect(color).toMatch(/^light-dark\(color-mix\(in srgb, .+ var\(--gds-accent-ink-share, 100%\), var\(--mantine-color-\w+-0\)\), var\(--mantine-color-\w+-0\)\)$/);
   });
 
   it('leaves a light brand on the default fields', () => {

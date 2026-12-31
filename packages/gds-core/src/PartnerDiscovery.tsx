@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useGdsShellLandmark } from './GdsShellLandmark.client';
+import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import {
   Anchor, Badge, Box, Button, Card, Divider, Group, Modal, Paper, SimpleGrid, Stack, Text, TextInput, ThemeIcon, VisuallyHidden } from '@mantine/core';
@@ -80,6 +80,11 @@ export interface PartnerDiscoveryShellProps {
    * `true`. Set `false` only when the application renders its own skip link.
    */
   skipLink?: boolean;
+  /**
+   * Further skip links after "Skip to main content", in this order, for a part that is far down the
+   * tab order, such as the message box of a chat. Only the outermost shell renders them.
+   */
+  skipLinks?: GdsSkipLink[];
 }
 
 /** Page-level layout for partner discovery: header, main content, and optional footer on a themed surface. */
@@ -89,8 +94,9 @@ export function PartnerDiscoveryShell({
   footer,
   children,
   skipLink,
+  skipLinks,
 }: PartnerDiscoveryShellProps) {
-  const landmark = useGdsShellLandmark({ skipLink });
+  const landmark = useGdsShellLandmark({ skipLink, skipLinks });
 
   return landmark.scope(
     <Box

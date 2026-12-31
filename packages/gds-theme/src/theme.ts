@@ -3,6 +3,7 @@ import {
   type MantineTheme, type MantineThemeOverride, type VariantColorsResolver,
 } from '@mantine/core';
 import { readableFilledLabel, withReadableFilledHover } from './filled-hover';
+import { readableIconVars, readableRedButtonVars } from './readable-ink';
 import { createGdsFontStack, getThemeFontCssVariables } from './font-lanes';
 import { mergeGdsThemeOverrides } from './merge-theme-overrides';
 import { getGdsMotionPreset } from './motion';
@@ -215,6 +216,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
           root: {
             // A red fill is the mark of a destructive button, so a red primary goes by its own name.
             ...(props.variant === 'filled' && !props.color && theme.primaryColor === 'red' ? { '--button-bg': 'var(--mantine-primary-color-filled)' } : {}),
+            ...readableRedButtonVars(theme, props),
             ...(step ? {
               '--button-height': GDS_CONTROL_TOKENS[step].height,
               '--button-padding-x': GDS_CONTROL_TOKENS[step].paddingX,
@@ -235,7 +237,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       vars: (theme: MantineTheme, props: SizeProps & FilledProps) => {
         const inputStep = typeof props.size === 'string' && props.size.startsWith('input-') ? controlStep(props.size.slice(6), 'md') : null;
         const size = inputStep ? { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } : scaledControlVars('ai', ['size'], controlStep(props.size, 'md'));
-        return { root: { ...size, ...filledIconVars(theme, props) } };
+        return { root: { ...size, ...filledIconVars(theme, props), ...readableIconVars(theme, props) } };
       },
     },
     // The close control is a tap target: the md control height (44px).
@@ -339,6 +341,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     },
     Alert: {
       classNames: { root: 'gds-alert' },
+    },
+    Accordion: {
+      classNames: { control: 'gds-accordion-control', content: 'gds-accordion-content' },
     },
     Code: {
       classNames: { root: 'gds-code' },

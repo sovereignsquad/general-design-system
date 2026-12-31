@@ -53,6 +53,7 @@ Three least sizes and a side rail width have a token. Use it when a row or pane 
 | Need | Use |
 |---|---|
 | Text beside buttons that takes its own row when it gets narrow | `<Text flex={1} miw="var(--gds-layout-wrap-basis)">` in a `Group` that wraps |
+| A block that grows from a minimum width in a wrapping row, for the text of a note beside its buttons | `<GdsStack grow basis="wrap">` in a `GdsInline` or `GdsCluster` |
 | A side rail on an upright tablet that leaves room for the content | `w="var(--gds-layout-side-rail-width-compact)"`; from `lg` up use `--gds-layout-side-rail-width` |
 | Fields in a row that wrap before they are too narrow to read | `flex={1} miw="var(--gds-layout-field-min-width)"` on each field, in a `Group` that wraps |
 | A scrolling pane that fills the screen and stays usable on a short one | `useGdsViewportFill({ minHeight: 'var(--gds-layout-pane-min-height)' })`, with the returned `style` on the pane |

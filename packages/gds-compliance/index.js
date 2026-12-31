@@ -9,6 +9,7 @@ import { findFontsInMarkup, findFontsInScript } from './fonts.js';
 import { parseSource, readCode } from './source-tokens.js';
 import { GDS_ENTRY_SPECIFIER, importsAny, localNames, parseImports } from './import-parser.js';
 import { findUnresolvedHtmlVars } from './standalone-html.js';
+import { findPaletteModules } from './theme-sources.js';
 import {
   hasRequiredExceptionFields, listSkippedAdapters, readManifest, toScannableManifest, validateManifest, validateManifestFile,
 } from './manifest-validation.js';
@@ -368,13 +369,13 @@ function stripComments(source, { blankStrings = false } = {}) {
   return out;
 }
 
-function scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot) {
+function scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot, paletteModules) {
   const findings = [];
   const content = stripComments(readFileSync(filePath, 'utf8'));
   const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
   const relativePath = normalizePath(filePath).replace(`${normalizedRoot}/`, '');
 
-  if (!isThemeOwnedPath(relativePath, manifest) && hasRawColor(stripVarFallbacksForColorScan(content))) {
+  if (!isThemeOwnedPath(relativePath, manifest) && !paletteModules.has(relativePath) && hasRawColor(stripVarFallbacksForColorScan(content))) {
     findings.push({
       rule: 'forbidden-color',
       severity: 'error',
@@ -474,10 +475,36 @@ function isAdminStrictSource({ manifest, filePath }) {
     || /(?:^|\/)admin\//.test(normalizedPath);
 }
 
+/**
+ * True when a local component only draws the inside of a `KanbanBoard` card: it takes no `children`, is
+ * not exported, and is rendered nowhere but in a `renderItem`. The board draws the card around it.
+ */
+function isKanbanCardContent({ code, content, definition }) {
+  const name = definition[1];
+  if (localNames(parseImports(content), GDS_ENTRY_SPECIFIER, 'KanbanBoard').length === 0) return false;
+  if (/\bexport\s+(?:default\s+)?$/.test(code.slice(0, definition.index))) return false;
+  if (new RegExp(`\\bexport\\s*(?:default\\s+${name}\\b|\\{[^}]*\\b${name}\\b)`).test(code)) return false;
+  const parameters = /^[^(]*\(([^)]*)\)/.exec(code.slice(definition.index + definition[0].length))?.[1];
+  if (parameters === undefined || !/^\s*\{/.test(parameters) || /\bchildren\b|\.\.\./.test(parameters)) return false;
+
+  const rendered = [...code.matchAll(new RegExp(`<${name}(?![\\w$])`, 'g'))].map((match) => match.index);
+  const slots = [...code.matchAll(/\brenderItem\s*=\s*\{/g)].map((match) => {
+    const start = match.index + match[0].length;
+    let depth = 1;
+    let end = start;
+    for (; end < code.length && depth > 0; end += 1) depth += { '{': 1, '}': -1 }[code[end]] ?? 0;
+    return [start, end];
+  });
+  return rendered.length > 0 && rendered.every((at) => slots.some(([start, end]) => at > start && at < end));
+}
+
 function hasLocalAdminWrapperSignature(content, code) {
   const wrapperAlternation = ADMIN_LOCAL_WRAPPER_NAMES.join('|');
-  const localDefinitionPattern = new RegExp(`(?:function|const|let|var)\\s+(?:${wrapperAlternation})\\b|(?:${wrapperAlternation})\\.Group\\s*=|Grid\\.Col\\s*=`);
-  if (localDefinitionPattern.test(code)) {
+  if (new RegExp(`(?:${wrapperAlternation})\\.Group\\s*=|Grid\\.Col\\s*=`).test(code)) {
+    return true;
+  }
+  const definitions = [...code.matchAll(new RegExp(`(?:function|const|let|var)\\s+(${wrapperAlternation})\\b`, 'g'))];
+  if (definitions.some((definition) => !isKanbanCardContent({ code, content, definition }))) {
     return true;
   }
 
@@ -811,7 +838,7 @@ function isThemeOwnedPath(relativePath, manifest) {
     || matchesScope(relativePath, manifest.compliance?.themeOwnershipPaths ?? []);
 }
 
-function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
+function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot, paletteModules }) {
   const findings = [];
   const normalizedRoot = normalizePath(manifestRoot).replace(/\/$/, '');
 
@@ -881,7 +908,7 @@ function scanStrictConsumerViolations({ manifest, sourceFiles, manifestRoot }) {
       });
     }
 
-    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && hasRawColor(stripVarFallbacksForColorScan(content))) {
+    if (!inGdsPackage && !inDocumentation && !themeOwnedPath && !paletteModules.has(relativePath) && hasRawColor(stripVarFallbacksForColorScan(content))) {
       pushStrictFinding({
         findings,
         manifest,
@@ -1467,8 +1494,11 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
     .filter(isScanned)
     .map((path) => join(manifestRoot, path));
   findings.push(...validateIgnorePaths({ ignorePaths, manifest, repositoryFiles: walked.files }));
+  const paletteModules = findPaletteModules(repositoryFiles
+    .filter((path) => isScanned(path) && !isTestFile(path))
+    .map((path) => ({ path: normalizePath(path), absolutePath: join(manifestRoot, path) })));
   for (const filePath of sourceFiles) {
-    findings.push(...scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot));
+    findings.push(...scanSourceFile(filePath, allowedImports, forbiddenImports, manifest, manifestRoot, paletteModules));
   }
 
   findings.push(...validateRemovalDates(manifest, resolvedCurrentDate));
@@ -1513,7 +1543,7 @@ export function runComplianceCheck({ manifestPath, currentDate }) {
 
   if (strictMode) {
     findings.push(...runStrictCompliance({ manifest, manifestRoot, sourceFiles }));
-    findings.push(...scanStrictConsumerViolations({ manifest, manifestRoot, sourceFiles }));
+    findings.push(...scanStrictConsumerViolations({ manifest, manifestRoot, sourceFiles, paletteModules }));
   }
 
   const rawCss = rawCssConfig(manifest);

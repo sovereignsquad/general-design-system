@@ -209,6 +209,7 @@ the inset only on the side of the camera:
 <GdsProvider safeAreaSides="camera">
 ```
 
+- The four `--gds-safe-area-inset-*` variables are used for the padding of the page shells and of `GdsPageFrame`.
 - It sets `--gds-safe-area-inset-left` or `--gds-safe-area-inset-right` to 0, so everything that reads
   the tokens follows. A shell with `safeArea="all"` then has its own padding on that side.
 - It acts only while both insets are equal and above zero. A browser that reports a camera on one
