@@ -4,14 +4,12 @@
 // umbrella with React into a temporary consumer, and fails when:
 //
 // - an umbrella stylesheet is anything but one import of its gds-theme counterpart;
-// - with pnpm (isolated linker, hoist=false) or npm, @sovereignsquad/gds/styles.css,
-//   /dates.css or /styles-no-fonts.css does not resolve from the consumer;
+// - with pnpm (isolated linker, hoist=false) or npm, @sovereignsquad/gds/styles.css or
+//   /dates.css does not resolve from the consumer;
 // - a Vite production build (pnpm and npm) or a Next.js production build (pnpm; Turbopack and
 //   webpack) drops the stylesheet rules;
 // - a page of one of those builds (App Router and Pages Router) links no stylesheet that starts
 //   with the @import of the static font lane, or has the GDS rules before the Mantine rules;
-// - a Vite build with /styles-no-fonts.css instead of /styles.css drops the rules or their order,
-//   or still loads a web font;
 // - an install or build prints a warning.
 //
 // Needs the packages built first (npm run build) and network access to the npm registry.
@@ -27,7 +25,6 @@ import {
   STYLESHEETS,
   checkBuiltCss,
   checkCommandOutput,
-  checkNoWebFont,
   checkStaticFontLane,
   checkStylesheetOrder,
   checkUmbrellaStylesheet,
@@ -110,12 +107,6 @@ try {
     const sheets = readCssFiles(join(app, 'dist'));
     failures.push(...checkStaticFontLane(sheets, fontUrl, `${manager} + Vite`), ...checkStylesheetOrder(sheets, `${manager} + Vite`));
 
-
-    const withoutFonts = `${manager} + Vite, styles-no-fonts.css`;
-    failures.push(...checkCommandOutput(exec(['vite', 'build', '--config', 'vite.no-fonts.config.mjs'], withoutFonts), withoutFonts));
-    const plain = readCss(join(app, 'dist-no-fonts'));
-    failures.push(...checkBuiltCss(plain, withoutFonts), ...checkStylesheetOrder([plain], withoutFonts), ...checkNoWebFont(plain, withoutFonts));
-
     if (manager === 'pnpm') {
       writeNextApp(app);
       for (const bundler of ['turbopack', 'webpack']) {
@@ -144,4 +135,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`Umbrella stylesheet verification passed: styles.css, dates.css and styles-no-fonts.css resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds (Turbopack and webpack, App Router and Pages Router) with the static font import first and the GDS rules after Mantine's; styles-no-fonts.css loads no web font.`);
+console.log(`Umbrella stylesheet verification passed: styles.css and dates.css resolve from an umbrella-only consumer with pnpm ${pnpm} (isolated, hoist=false) and npm, and survive Vite ${vite} and Next.js ${next} production builds (Turbopack and webpack, App Router and Pages Router) with the static font import first and the GDS rules after Mantine's.`);

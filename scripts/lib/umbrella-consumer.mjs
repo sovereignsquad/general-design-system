@@ -3,9 +3,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const STYLESHEETS = ['styles.css', 'dates.css', 'styles-no-fonts.css'];
-/** The entry of the second Vite build, which loads the GDS rules without a web font. */
-export const NO_FONTS_ENTRY = 'no-fonts.html';
+export const STYLESHEETS = ['styles.css', 'dates.css'];
 
 /** The whole content an umbrella stylesheet may have: one import of the gds-theme sheet. */
 export function checkUmbrellaStylesheet(name, contents) {
@@ -47,12 +45,6 @@ export function checkStaticFontLane(sheets, fontUrl, label) {
   return sheets.some((css) => leadingImports(css).some((statement) => statement.includes(fontUrl)))
     ? []
     : [`${label}: no linked stylesheet starts with the @import of ${fontUrl}, so a browser never loads the font.`];
-}
-
-/** An app on system fonts asks no other host for a font. */
-export function checkNoWebFont(css, label) {
-  const url = /https?:\/\/fonts\.[^'")\s]+|@font-face/.exec(css)?.[0];
-  return url ? [`${label}: the built CSS still loads a web font (${url}).`] : [];
 }
 
 /** GDS rules override Mantine's by order, so they have to come later in what a page links. */
@@ -112,10 +104,7 @@ export function writeResolveProbe(dir) {
 
 export function writeViteApp(dir) {
   writeFileSync(join(dir, 'index.html'), '<!doctype html><html lang="en"><body><script type="module" src="/main.js"></script></body></html>\n');
-  writeFileSync(join(dir, 'main.js'), ['styles.css', 'dates.css'].map((name) => `import '@sovereignsquad/gds/${name}';`).join('\n'));
-  writeFileSync(join(dir, NO_FONTS_ENTRY), '<!doctype html><html lang="en"><body><script type="module" src="/no-fonts.js"></script></body></html>\n');
-  writeFileSync(join(dir, 'no-fonts.js'), "import '@sovereignsquad/gds/styles-no-fonts.css';\n");
-  writeFileSync(join(dir, 'vite.no-fonts.config.mjs'), `export default { build: { outDir: 'dist-no-fonts', rollupOptions: { input: '${NO_FONTS_ENTRY}' } } };\n`);
+  writeFileSync(join(dir, 'main.js'), STYLESHEETS.map((name) => `import '@sovereignsquad/gds/${name}';`).join('\n'));
 }
 
 /** The prerendered page of each Next.js router, by path in `.next/server`. */

@@ -68,15 +68,4 @@ describe('getGdsThemePresetDocument (#1093)', () => {
     expect(styles.match(/@import[^;]*;/g)).toEqual(["@import './fonts.css';", "@import '@mantine/core/styles.css';", "@import '@mantine/notifications/styles.css';"]);
     expect(styles.trimStart().startsWith("@import './fonts.css';")).toBe(true);
   });
-
-  it('offers the same rules without a web font as styles-no-fonts.css', async () => {
-    const { withoutFontImport } = await import('../scripts/build-no-fonts-stylesheet.mjs');
-    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../styles.css'), 'utf8');
-    const css: string = withoutFontImport(source);
-    const rules = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').trim();
-    expect(rules(css)).not.toMatch(/fonts\.css|https?:/);
-    expect(`@import './fonts.css';\n${rules(css)}`).toBe(rules(source));
-    expect(() => withoutFontImport(css)).toThrow();
-    expect(() => withoutFontImport(`${source}@import url('https://fonts.example/x');`)).toThrow();
-  });
 });

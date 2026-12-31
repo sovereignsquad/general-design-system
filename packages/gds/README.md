@@ -23,8 +23,6 @@ import '@sovereignsquad/gds/styles.css';
 
 `dates.css` (`@sovereignsquad/gds/dates.css`) is the second sheet, needed only when a GDS date component renders.
 
-`styles.css` requests the Inter font from Google Fonts. An app on system fonts imports `@sovereignsquad/gds/styles-no-fonts.css` instead of it: the same rules, no font request.
-
 2. Wrap the app once in `GdsProvider`, then compose components:
 
 ```tsx

@@ -265,8 +265,6 @@ Every React root needs two separate steps. `GdsProvider` does not perform the fi
 
 > **Which path:** `@sovereignsquad/gds/styles.css` for an umbrella install, `@sovereignsquad/gds-theme/styles.css` for a [split-package install](#2-canonical-install-commands) (the same holds for `dates.css`). The umbrella sheets only `@import` the `gds-theme` ones, so the rules are identical: import exactly one of the two.
 
-> **Without Google Fonts:** `styles.css` requests Inter from `fonts.googleapis.com`. An app on system fonts imports `styles-no-fonts.css` from the same package instead. See [Font lanes](#font-lanes).
-
 A product with its own colours builds the theme once and passes it to the provider:
 
 ```ts
@@ -494,16 +492,13 @@ Before introducing a new local surface contract, verify the live catalog first:
 
 ### Font lanes
 
-`styles.css` loads one font: Inter, the static lane. It first imports `packages/gds-theme/fonts.css`, which holds only the `fonts.googleapis.com` `@import` and sets the requested weights. That import requests Inter only. The default `inter` lane's stack (`resolveGdsFontLane('inter').body`) names Noto families after Inter for scripts Inter does not cover, and those render only where the device already has them. Do not load Inter again through `next/font` or an `@import` of your own.
-
-An app whose theme uses system fonts, or that hosts its own font files, imports `@sovereignsquad/gds/styles-no-fonts.css` (split install: `@sovereignsquad/gds-theme/styles-no-fonts.css`) instead of `styles.css`. It has the same rules without the font import, so the page makes no request to Google Fonts. Import one of the two, never both. It leaves the font family alone: set it in the theme, for example `createBrandTheme({ fonts: { body: 'system-ui, sans-serif' }, ... })`. `useGdsThemePresetState` still adds a `<link>` for a preset whose lane is a web font other than Inter.
+`styles.css` loads one font: Inter, the static lane. It first imports `packages/gds-theme/fonts.css`, which holds only the `fonts.googleapis.com` `@import` and sets the requested weights. That import requests Inter only. The default `inter` lane's stack (`resolveGdsFontLane('inter').body`) names Noto families after Inter for scripts Inter does not cover, and those render only where the device already has them. Do not load Inter again through `next/font` or an `@import` of your own; GDS has no option to drop its own Inter import at this version.
 
 | App | What loads the fonts |
 |---|---|
 | Uses the default lane, built with Vite or Next.js (Turbopack or webpack, App Router or Pages Router) | `styles.css` loads Inter. Nothing to add. |
 | Renders one preset with `getGdsThemePresetDocument` | A `<link rel="stylesheet">` for each entry of `fontStylesheetUrls`. The list has every lane the preset uses, Inter included. |
 | Switches presets or lanes with `useGdsThemePresetState` | `styles.css` loads Inter, and the hook adds a `<link>` for every other lane in use. |
-| Uses system fonts, or hosts its own files | Nothing. Import `styles-no-fonts.css` instead of `styles.css`. |
 | Uses another bundler, or binds a lane with `applyGdsFontLane` | A `<link rel="stylesheet">` to `resolveGdsFontLane(id).cssImportUrl`, for Inter with the id `GDS_STATIC_FONT_LANE`. |
 
 A browser ignores an `@import` that follows a rule, so a bundler that leaves the font `@import` in the middle of its output loads no Inter. `npm run verify:umbrella-stylesheets` checks the Vite and Next.js builds named above. In any other build, look for a request to `fonts.gstatic.com` in the network panel; how the text looks proves nothing on a device that has Inter installed. When `styles.css` and a `<link>` both load Inter, the browser downloads the font file once.

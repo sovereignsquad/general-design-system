@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   checkBuiltCss,
   checkCommandOutput,
-  checkNoWebFont,
   checkStaticFontLane,
   checkStylesheetOrder,
   checkUmbrellaStylesheet,
@@ -37,12 +36,6 @@ describe('umbrella stylesheet checks', () => {
       expect(checkStaticFontLane([`@layer a{b{}}${statement}`], url, 'build')).toHaveLength(1);
     }
     expect(checkStaticFontLane([], url, 'build')).toHaveLength(1);
-  });
-
-  it('reports a web font in the stylesheet for system fonts', () => {
-    expect(checkNoWebFont('body{font-family:system-ui}', 'build')).toEqual([]);
-    expect(checkNoWebFont("@import url('https://fonts.googleapis.com/css2?family=Inter');", 'build')).toHaveLength(1);
-    expect(checkNoWebFont('@font-face{font-family:x}', 'build')).toHaveLength(1);
   });
 
   it('requires the GDS rules after the Mantine rules', () => {
