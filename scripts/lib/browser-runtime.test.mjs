@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
-import { disposeBrowser, pickDevToolsPort, stopWithProcess, waitForCondition } from './browser-runtime.mjs';
+import { disposeBrowser, pickDevToolsPort, stopWithProcess, waitForCondition, waitForSettledLayout } from './browser-runtime.mjs';
 
 describe('pickDevToolsPort (#967)', () => {
   it('never returns a port Node fetch() refuses', () => {
@@ -34,6 +34,24 @@ describe('waitForCondition (#1140)', () => {
 
   it('resolves false when the deadline passes', async () => {
     await expect(waitForCondition(clientReturning([]), 'ready', { timeout: 5, interval: 1 })).resolves.toBe(false);
+  });
+});
+
+describe('waitForSettledLayout', () => {
+  const clientReturning = (values) => {
+    const samples = [...values];
+    return { samples, send: async () => ({ result: { value: samples.length > 1 ? samples.shift() : samples[0] } }) };
+  };
+  const loaded = (size) => ({ fonts: 'loaded', size });
+
+  it('waits for the fonts and for two equal sizes', async () => {
+    const client = clientReturning([{ fonts: 'loading', size: 1 }, loaded(1), loaded(2), loaded(2), loaded(3)]);
+    await expect(waitForSettledLayout(client, { interval: 1 })).resolves.toBe(true);
+    expect(client.samples).toEqual([loaded(3)]);
+  });
+
+  it('resolves false when a font never loads', async () => {
+    await expect(waitForSettledLayout(clientReturning([{ fonts: 'loading', size: 1 }]), { timeout: 5, interval: 1 })).resolves.toBe(false);
   });
 });
 

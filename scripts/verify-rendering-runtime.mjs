@@ -13,8 +13,8 @@ import {
   createCdpClient,
   launchBrowser as launchChromeBrowser,
   startPreviewServer,
-  wait,
   waitForReady,
+  waitForSettledLayout,
   evaluate,
 } from './lib/browser-runtime.mjs';
 import { patternRoutes } from './lib/pattern-routes.mjs';
@@ -119,7 +119,10 @@ try {
           problems.push(`${route} ${scheme} ${width}px: page did not render readable content.`);
           continue;
         }
-        await wait(250);
+        if (!(await waitForSettledLayout(client))) {
+          problems.push(`${route} ${scheme} ${width}px: the layout did not settle.`);
+          continue;
+        }
         const found = await evaluate(client, AUDIT_EXPRESSION);
         sweeps += 1;
         for (const [rule, label] of Object.entries(RULE_LABELS)) {
