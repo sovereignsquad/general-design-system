@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 /** Server markup whose image is in `state` before React attaches to it. */
-async function hydrate(state: { complete: boolean; naturalWidth: number }) {
+async function hydrate(state: { complete: boolean; naturalWidth: number; decode?: () => Promise<void> }) {
   const onError = vi.fn();
   const onRecoverableError = vi.fn();
   const app = <GdsProvider><MediaWithFallback src="/a.png" alt="Fig jam" fallbackLabel="Fig Jam" onError={onError} /></GdsProvider>;
@@ -35,8 +35,15 @@ describe('MediaWithFallback before hydration (#1342)', () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
+  it('uncovers a loaded SVG that has no size of its own', async () => {
+    const { image, shimmer, onError } = await hydrate({ complete: true, naturalWidth: 0, decode: () => Promise.resolve() });
+    expect(shimmer()).toBeNull();
+    expect(image.isConnected).toBe(true);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it('shows the fallback of an image that has failed, and reports it once', async () => {
-    const { host, shimmer, onError } = await hydrate({ complete: true, naturalWidth: 0 });
+    const { host, shimmer, onError } = await hydrate({ complete: true, naturalWidth: 0, decode: () => Promise.reject(new Error('broken')) });
     expect(shimmer()).toBeNull();
     expect(host.querySelector('img')).toBeNull();
     expect(host).toHaveTextContent('FJ');

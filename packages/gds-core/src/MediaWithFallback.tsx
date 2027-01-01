@@ -66,10 +66,19 @@ export function MediaWithFallback({
     if (!image?.complete) return;
     if (image.naturalWidth > 0) {
       setState('loaded');
-    } else {
-      setState('error');
-      onErrorRef.current?.();
+      return;
     }
+    // Firefox reports width 0 for a loaded SVG without a size of its own; decoding tells it from a broken image.
+    const source = image.src;
+    const current = () => imageRef.current === image && image.src === source;
+    image.decode().then(
+      () => { if (current()) setState('loaded'); },
+      () => {
+        if (!current()) return;
+        setState('error');
+        onErrorRef.current?.();
+      },
+    );
   }, []);
 
   const showFallback = state === 'error';
