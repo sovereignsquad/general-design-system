@@ -14,7 +14,7 @@ const STRIP = 'calc(2 * var(--gds-space-card-padding) + var(--gds-control-height
 interface Length {
   board: number;
   strip: number;
-  gap: number;
+  gaps: number;
 }
 
 interface Place {
@@ -31,16 +31,16 @@ export interface KanbanGrouping {
   views: { open: number; folded: number }[];
 }
 
-const ZERO: Length = { board: 0, strip: 0, gap: 0 };
-const FOLDED: Length = { board: 0, strip: 1, gap: 0 };
-const GAP: Length = { board: 0, strip: 0, gap: 1 };
+const ZERO: Length = { board: 0, strip: 0, gaps: 0 };
+const FOLDED: Length = { board: 0, strip: 1, gaps: 0 };
+const GAP: Length = { board: 0, strip: 0, gaps: 1 };
 const add = (a: Length, b: Length, by = 1): Length => ({
   board: a.board + by * b.board,
   strip: a.strip + by * b.strip,
-  gap: a.gap + by * b.gap,
+  gaps: a.gaps + by * b.gaps,
 });
 const same = (a: Length, b: Length) =>
-  Math.abs(a.board - b.board) + Math.abs(a.strip - b.strip) + Math.abs(a.gap - b.gap) < 1e-9;
+  Math.abs(a.board - b.board) + Math.abs(a.strip - b.strip) + Math.abs(a.gaps - b.gaps) < 1e-9;
 
 /** Groups the columns with at most `most` open ones in a view. Folded columns past `free` count as open. */
 function group(folded: readonly boolean[], most: number, free: number): KanbanGrouping {
@@ -62,8 +62,8 @@ function group(folded: readonly boolean[], most: number, free: number): KanbanGr
   for (const page of pages) {
     const open = shared && page === last ? most : page.open;
     const width: Length = open
-      ? { board: 1 / open, strip: -page.folded / open, gap: -(open + page.folded - 1) / open }
-      : pages.length === 1 ? FOLDED : { board: 1 / page.folded, strip: 0, gap: -(page.folded - 1) / page.folded };
+      ? { board: 1 / open, strip: -page.folded / open, gaps: -(open + page.folded - 1) / open }
+      : pages.length === 1 ? FOLDED : { board: 1 / page.folded, strip: 0, gaps: -(page.folded - 1) / page.folded };
     for (let index = page.from; index < page.to; index += 1) {
       widths.push(folded[index] && page.open ? FOLDED : width);
       starts.push(shared && page === last ? folded.length - most : page.from);
@@ -71,7 +71,7 @@ function group(folded: readonly boolean[], most: number, free: number): KanbanGr
   }
   // Scrolling also stops inside a group where the view from there is made of whole columns.
   const whole = (from: number) => {
-    let room: Length = { board: 1, strip: 0, gap: 1 };
+    let room: Length = { board: 1, strip: 0, gaps: 1 };
     for (let index = from; index < widths.length; index += 1) {
       room = add(add(room, widths[index], -1), GAP, -1);
       if (same(room, ZERO)) return true;
@@ -110,8 +110,8 @@ export function kanbanGroupings(folded: readonly boolean[]): KanbanGrouping[] {
 const pickFrom = (name: 'min' | 'max', values: string[]) => (values.length > 1 ? `${name}(${values.join(', ')})` : `(${values[0]})`);
 
 const number = (value: number) => String(Number(value.toFixed(9)));
-function css({ board, strip, gap }: Length): string {
-  const terms = [[board, '100cqi'], [strip, 'var(--kanban-strip)'], [gap, 'var(--kanban-gap)']] as const;
+function css({ board, strip, gaps }: Length): string {
+  const terms = [[board, '100cqi'], [strip, 'var(--kanban-strip)'], [gaps, 'var(--kanban-gap)']] as const;
   return terms.filter(([by]) => Math.abs(by) > 1e-9).map(([by, unit]) => `${number(by)} * ${unit}`).join(' + ') || '0px';
 }
 
