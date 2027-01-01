@@ -15,7 +15,7 @@ afterEach(() => {
 
 const valid = () => ({
   schemaVersion: 1,
-  gdsVersion: '7.19.0',
+  gdsVersion: '7.20.0',
   productArchetype: 'public',
   requiredContracts: ['PageHeader'],
   localAdapters: [],
