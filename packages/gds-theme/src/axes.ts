@@ -193,6 +193,8 @@ export interface GdsLayoutAxis {
   fieldMinWidth?: string;
   /** Column width of a `KanbanBoard` with `columnWidth="compact"`. */
   boardColumnWidthCompact?: string;
+  /** Least readable column width of a `KanbanBoard` with `columnSizing="fit"`. */
+  boardColumnWidthMin?: string;
   /** Where navigation sits, how the header aligns and how wide content runs. See {@link GdsLayoutStructure}. */
   structure?: Partial<GdsLayoutStructure>;
 }
@@ -757,6 +759,7 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   wrapBasis: 'min(12rem, 100%)',
   fieldMinWidth: 'min(9rem, 100%)',
   boardColumnWidthCompact: '14rem',
+  boardColumnWidthMin: '10rem',
   structure: {
     navigation: 'sidebar',
     sidebarStyle: 'full',
@@ -1298,6 +1301,7 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-wrap-basis': merged.wrapBasis,
     '--gds-layout-field-min-width': merged.fieldMinWidth,
     '--gds-layout-board-column-width-compact': merged.boardColumnWidthCompact,
+    '--gds-layout-board-column-width-min': merged.boardColumnWidthMin,
     '--gds-layout-grid-columns': String(structure.gridColumns),
     // `initial` leaves the property guaranteed-invalid, so each shell's own fallback width applies.
     '--gds-layout-content-width': GDS_CONTENT_WIDTH_VALUES[structure.contentWidth],

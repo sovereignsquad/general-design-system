@@ -47,14 +47,39 @@ function Chat() {
     })));
 }
 
+const COLUMNS = ['Planned', 'In progress', 'Waiting for reply', 'Ready to release', 'Done'];
+const TITLES = ['Show settings cards in columns', 'Keep the scroll position of each pane', 'Move the navigation to the side'];
+
 function Board() {
+  const [columns, setColumns] = useState(COLUMNS.slice(0, Number(query.get('columns') ?? 3)).map((title) => ({
+    id: title,
+    title,
+    items: many(6).map((index) => ({ id: `${title}-${index}`, title: TITLES[index % 3], description: 'Also when the device rotates' })),
+  })));
+  const move = (itemId, from, to, toIndex) => setColumns((current) => {
+    const item = current.find((column) => column.id === from).items.find((entry) => entry.id === itemId);
+    return current.map((column) => {
+      const items = column.items.filter((entry) => entry.id !== itemId);
+      if (column.id === to) items.splice(toIndex ?? items.length, 0, item);
+      return { ...column, items };
+    });
+  });
   return h(GdsPaneLayout, {
     label: 'Board',
-    info: { label: 'Opened task', content: many(40).map((index) => h(Text, { key: index }, `Line ${index} of the opened task.`)) },
+    info: query.has('alone') ? undefined : { label: 'Opened task', content: many(40).map((index) => h(Text, { key: index }, `Line ${index} of the opened task.`)) },
   }, h(KanbanBoard, {
-    columnSizing: 'equal',
-    columnWidth: 'compact',
-    columns: ['Planned', 'Active', 'Done'].map((title) => ({ id: title, title, items: many(6).map((index) => ({ id: `${title}-${index}`, title: `${title} task ${index}` })) })),
+    columns,
+    columnSizing: query.get('sizing') ?? 'fit',
+    columnWidth: query.get('column-width') ?? undefined,
+    collapsible: query.has('fold'),
+    dropOnCollapsed: query.has('fold'),
+    fillHeight: query.has('fill'),
+    stickyColumnHeaders: query.has('fill'),
+    enableDrag: query.has('drag'),
+    reorderable: query.has('drag'),
+    columnPanZone: query.has('pan') ? 'header' : 'none',
+    onMoveItem: query.has('drag') || query.has('move') ? move : undefined,
+    onOpenItem: () => undefined,
   }));
 }
 

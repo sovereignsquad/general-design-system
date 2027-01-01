@@ -113,7 +113,8 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 | Card accent | The stripe, `--gds-stroke-width-accent` wide, is used for marking a card's category and is always paired with the visible `accentLabel`, so colour is not the only signal. | GDS + consumer (label text) |
 | Sticky headers (`stickyColumnHeaders`) | A focused card is scrolled clear of the header. | GDS |
 | Column footer (`renderColumnFooter`) | Renders below the card list, outside the drag context, and stays keyboard-reachable (e.g. a "Load more" button). | GDS |
-| Equal columns (`columnSizing="equal"`) | A collapsed column keeps its toggle, count and heading; the heading is set vertically. | GDS |
+| Equal columns (`columnSizing="equal"` and `"fit"`) | A collapsed column keeps its toggle, count and heading; the heading is set vertically. | GDS |
+| Whole columns (`columnSizing="fit"`) | Text enlarged to 200% gets fewer, wider columns, and each fits the screen. In a narrow column the drag handle comes before the title in the focus order and sits under it. Verified by `verify:adaptive-layout-runtime`. | GDS |
 | Drop rules (`canMoveItem`) | Disallowed columns are absent from the move menu. A drag over one is announced as not allowed and the card returns on release. | GDS |
 | Column count / title | `totalCount` badge and a `ReactNode` `title` (set `ariaLabel` when the title is not plain text so move-menu targets keep a meaningful accessible name). | GDS + consumer (`ariaLabel` value) |
 

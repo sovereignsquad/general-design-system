@@ -84,6 +84,7 @@ export const DESIGN_VALUE_TOKENS = {
     [1140, '--gds-layout-container-width-lg'],
     [1320, '--gds-layout-container-width-xl'],
     [224, '--gds-layout-board-column-width-compact'],
+    [160, '--gds-layout-board-column-width-min'],
     [1, '--gds-stroke-width'],
     [2, '--gds-focus-ring-width'],
   ],
