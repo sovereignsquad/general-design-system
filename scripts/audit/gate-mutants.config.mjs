@@ -1381,6 +1381,40 @@ export const RUNTIME_GATE_MUTANTS = [
     }],
   },
   {
+    npmScript: 'verify:adaptive-layout-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'adaptive-layout-detects-empty-third-column',
+      claim: 'Detects a wide screen that leaves out the third pane',
+      file: 'packages/gds-theme/styles.css',
+      find: '@container gds-panes (min-width: 44rem)',
+      replace: '@container gds-panes (min-width: 120rem)',
+      once: true,
+    }, {
+      id: 'adaptive-layout-detects-count-over-icon',
+      claim: 'Detects a count pill that covers the icon in the rail',
+      file: 'packages/gds-theme/styles.css',
+      find: '        grid-row: 2;\n        max-width: 100%;\n',
+      replace: '        grid-row: 1;\n        max-width: 100%;\n',
+      once: true,
+    }, {
+      id: 'adaptive-layout-detects-shared-scrolling',
+      claim: 'Detects panes that do not scroll on their own',
+      file: 'packages/gds-theme/styles.css',
+      find: '  padding: var(--gds-space-panel-padding);\n  overflow-y: auto;\n',
+      replace: '  padding: var(--gds-space-panel-padding);\n',
+      once: true,
+    }, {
+      id: 'adaptive-layout-detects-lost-focus',
+      claim: 'Detects focus left behind in a pane that is no longer on screen',
+      file: 'packages/gds-core/src/GdsPaneLayout.client.tsx',
+      find: '    pane(view)?.focus({ preventScroll: true });\n',
+      replace: '',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }],
+  },
+  {
     npmScript: 'verify:enlarged-text-runtime',
     timeoutMs: 900000,
     mutants: [{
