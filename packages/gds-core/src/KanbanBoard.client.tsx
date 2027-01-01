@@ -21,7 +21,7 @@ import {
   type KeyboardCoordinateGetter,
 } from '@dnd-kit/core';
 import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
-import { KANBAN_FIT_GAP, KANBAN_STRIP_WIDTH, kanbanFitWidth } from './kanbanTracks';
+import { KANBAN_FIT_GAP, kanbanFitLayout } from './kanbanTracks';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { useCoarsePointer } from './useCoarsePointer.client';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -411,6 +411,9 @@ function stickyHeaderStyle(blocked: boolean): CSSProperties {
   };
 }
 
+// How far before a column the scrolling of a `columnSizing="fit"` board stops for it.
+const KanbanStopContext = createContext<string | undefined>(undefined);
+
 /** Props for {@link KanbanColumn}. */
 export interface KanbanColumnProps<
   TItem extends KanbanItem = KanbanItem,
@@ -494,6 +497,7 @@ export function KanbanColumn<
 }: KanbanColumnProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
   const coarse = useCoarsePointer();
+  const stop = useContext(KanbanStopContext);
   const isControlledCollapse = collapsed !== undefined;
   const [internalCollapsed, setInternalCollapsed] = useState(false);
   const foldable = column.collapsible ?? collapsible;
@@ -599,10 +603,11 @@ export function KanbanColumn<
       data-gds-kanban-drop-zone={collapsedTarget ? column.id : undefined}
       bg={dropBlocked ? 'var(--mantine-color-default-hover)' : undefined}
       style={{
-        ...(equal ? { minWidth: narrow && columnSizing === 'fit' ? KANBAN_STRIP_WIDTH : 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
+        ...(equal ? { minWidth: 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
         // The header is a direct child, so it sticks over the column's height and inherits its paint.
         ...(sticky ? { display: 'flex', flexDirection: 'column', gap: 'var(--gds-space-stack-gap-tight)' } : undefined),
         ...(dropBlocked ? { borderStyle: 'dashed' } : undefined),
+        scrollMarginInlineStart: stop,
         ...(receiving ? { borderColor: 'var(--mantine-primary-color-filled)' } : undefined),
       }}
       data-gds-kanban-column={column.id}
@@ -734,7 +739,7 @@ export interface KanbanBoardProps<
    * `'equal'` gives every expanded column the same share of the board width, never narrower
    * than `columnWidth` (the board scrolls sideways below that), and narrows collapsed columns.
    * `'fit'` shares the width the same way and never cuts a column off: where not all of them fit at
-   * `columnWidth`, as many whole columns as do fill the board, and scrolling stops at a column. In a
+   * `columnWidth`, as many whole columns as do fill the board, and scrolling stops where whole columns fill it. In a
    * narrow column the buttons of a card sit under its text. Add `fillHeight`, so the scrollbar that
    * leads to the other columns is always on screen.
    * Defaults to `'content'`. No effect in `'stacked'` orientation.
@@ -1189,42 +1194,42 @@ export function KanbanBoard<
   }, [fits, dragging]);
   const equalColumns = columnSizing !== 'content' && resolvedOrientation !== 'stacked';
   const minimumTrack = typeof columnWidth === 'number' ? `${columnWidth}px` : columnWidth;
-  const folded = columns.map((column) => (column.collapsible ?? collapsible) && collapsedIds.includes(column.id));
-  const foldedCount = folded.filter(Boolean).length;
-  const track = fits ? 'var(--kanban-column-width)' : minimumTrack;
-  const equalTracks = folded.map((isFolded) => (isFolded ? 'min-content' : `minmax(${track}, 1fr)`)).join(' ');
+  const folded = columns.map((column) => Boolean(column.collapsible ?? collapsible) && collapsedIds.includes(column.id));
+  const fit = fits ? kanbanFitLayout(folded, minimumTrack) : undefined;
+  const equalTracks = folded.map((isFolded) => (isFolded ? 'min-content' : `minmax(${minimumTrack}, 1fr)`)).join(' ');
   const trackStyle = {
     display: 'grid',
-    gridTemplateColumns: equalTracks,
-    ...(fits ? { '--kanban-column-width': kanbanFitWidth(columns.length - foldedCount, foldedCount, minimumTrack) } : undefined),
+    gridTemplateColumns: fit?.tracks ?? equalTracks,
+    ...fit?.properties,
   } as CSSProperties;
 
   const columnList = (width: number | string | undefined) =>
-    columns.map((column) => (
-      <KanbanColumn<TItem, TColumn>
-        key={column.id}
-        column={column}
-        columns={columns}
-        onMoveItem={moveFromMenu}
-        reorderable={reorderable}
-        dropOnCollapsed={dropOnCollapsed}
-        renderItem={renderItem}
-        emptyLabel={emptyColumnLabel}
-        enableDrag={dragActive}
-        width={width}
-        moveMenuIcon={moveMenuIcon}
-        moveMenuLabel={moveMenuLabel}
-        renderFooter={renderColumnFooter}
-        collapsible={collapsible}
-        collapsed={(column.collapsible ?? collapsible) ? collapsedIds.includes(column.id) : undefined}
-        onCollapsedChange={(next) => handleColumnCollapsedChange(column.id, next)}
-        canMoveItem={canMoveItem}
-        columnSizing={equalColumns ? columnSizing : 'content'}
-        dropBlocked={isDropBlocked(column)}
-        stickyHeader={sticky}
-        onOpenItem={onOpenItem}
-        openItemId={openItemId}
-      />
+    columns.map((column, index) => (
+      <KanbanStopContext.Provider key={column.id} value={fit?.offsets[index]}>
+        <KanbanColumn<TItem, TColumn>
+          column={column}
+          columns={columns}
+          onMoveItem={moveFromMenu}
+          reorderable={reorderable}
+          dropOnCollapsed={dropOnCollapsed}
+          renderItem={renderItem}
+          emptyLabel={emptyColumnLabel}
+          enableDrag={dragActive}
+          width={width}
+          moveMenuIcon={moveMenuIcon}
+          moveMenuLabel={moveMenuLabel}
+          renderFooter={renderColumnFooter}
+          collapsible={collapsible}
+          collapsed={(column.collapsible ?? collapsible) ? collapsedIds.includes(column.id) : undefined}
+          onCollapsedChange={(next) => handleColumnCollapsedChange(column.id, next)}
+          canMoveItem={canMoveItem}
+          columnSizing={equalColumns ? columnSizing : 'content'}
+          dropBlocked={isDropBlocked(column)}
+          stickyHeader={sticky}
+          onOpenItem={onOpenItem}
+          openItemId={openItemId}
+        />
+      </KanbanStopContext.Provider>
     ));
 
   const board = (

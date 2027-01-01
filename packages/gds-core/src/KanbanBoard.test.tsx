@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { KanbanBoard, KanbanColumn, type KanbanColumnData, type KanbanItem } from './KanbanBoard.client';
 import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
-import { KANBAN_STRIP_WIDTH, kanbanFitWidth } from './kanbanTracks';
+import { kanbanFitLayout } from './kanbanTracks';
 
 // jsdom does not implement real layout (getBoundingClientRect returns 0-rects), so a
 // genuine pointer/keyboard dnd-kit drag gesture cannot be reliably simulated here —
@@ -705,50 +705,72 @@ describe('KanbanBoard sticky column headers', () => {
 describe('KanbanBoard columnSizing="fit" (#1275)', () => {
   const column = (container: HTMLElement, id: string) => container.querySelector<HTMLElement>(`[data-gds-kanban-column="${id}"]`)!;
   const track = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-gds-kanban-column-sizing]');
-  // The width in pixels of a board `board` px wide with a 16px gap, as the browser resolves it.
-  const width = (board: number, expanded: number, folded = 0, minimum = 160) => {
-    const expression = kanbanFitWidth(expanded, folded, `${minimum}px`)
-      .replaceAll(KANBAN_STRIP_WIDTH, '78px')
-      .replace(/max\(var\(--gds-space-inline-gap\), [\d.]+rem\)/g, '16px')
-      .replaceAll('100cqi', `${board}px`)
-      .replace(/(\d)px/g, '$1')
-      .replace(/\b(min|max)\(/g, 'Math.$1(');
-    return new Function(`return ${expression}`)() as number;
+  const GAP = 16;
+  const STRIP = 78;
+  // The layout in pixels of a board `board` px wide, worked out from the CSS as the browser does.
+  const layout = (board: number, folded: boolean[], minimum = 160) => {
+    const { properties, tracks, offsets } = kanbanFitLayout(folded, `${minimum}px`);
+    const values: Record<string, string> = { ...properties, '--kanban-strip': `${STRIP}px`, '--kanban-gap': `${GAP}px` };
+    const pixels = (css: string): number => {
+      let expression = css;
+      while (expression.includes('var(')) expression = expression.replace(/var\((--[\w-]+)\)/g, (_, name: string) => `(${values[name]})`);
+      expression = expression.replaceAll('100cqi', `${board}`).replaceAll('calc(', '(').replace(/([\d.])px/g, '$1').replace(/\b(min|max|clamp)\(/g, 'm.$1(');
+      const m = { min: Math.min, max: Math.max, clamp: (low: number, value: number, high: number) => Math.max(low, Math.min(value, high)) };
+      return new Function('m', `return ${expression}`)(m) as number;
+    };
+    const widths = tracks.split(' ').map(pixels);
+    const starts = widths.map((_, index) => widths.slice(0, index).reduce((sum, width) => sum + width + GAP, 0));
+    const end = Math.max(0, starts.at(-1)! + widths.at(-1)! - board);
+    const stops = [...new Set(starts.map((start, index) => Math.round(Math.min(end, Math.max(0, start - pixels(offsets[index]))) * 100) / 100))];
+    const views = stops.map((stop) => starts.map((start, index) => Math.max(0, Math.min(start + widths[index], stop + board) - Math.max(start, stop)) / widths[index]));
+    return { widths, end, stops, views };
   };
+  const open = (count: number) => Array.from({ length: count }, () => false);
+  const shape = (text: string) => [...text].map((letter) => letter === 'F');
+  const shown = (view: number[]) => view.flatMap((part, index) => (part > 0.01 ? [index] : []));
 
-  it('keeps the minimum while every column fits, and otherwise fills the board with whole columns', () => {
-    expect(width(555, 3)).toBe(160);
-    expect(width(464, 3)).toBe(224);
-    expect(width(464, 5)).toBe(224);
-    expect(width(700, 5)).toBe(163);
-    for (let board = 120; board <= 2000; board += 7) {
-      for (const expanded of [1, 2, 3, 4, 5, 9]) {
-        const result = width(board, expanded);
-        const shown = (board + 16) / (result + 16);
-        const all = expanded * (result + 16) - 16 <= board + 0.01;
-        expect(all || Math.abs(shown - Math.round(shown)) < 0.001, `${expanded} columns on ${board}px: ${result}px`).toBe(true);
-        expect(result).toBeGreaterThanOrEqual(Math.min(160, board));
+  it('shares the board while every column fits, and otherwise fills it with whole columns', () => {
+    const rounded = (board: number, count: number) => layout(board, open(count)).widths.map((width) => Math.round(width * 100) / 100);
+    expect(rounded(560, 3)).toEqual([176, 176, 176]);
+    expect(rounded(464, 3)).toEqual([224, 224, 224]);
+    expect(layout(464, open(5)).stops).toEqual([0, 240, 480, 720]);
+    expect(rounded(512, 3)).toEqual([160, 160, 160]);
+    expect(layout(300, open(3), 320).widths).toEqual([300, 300, 300]);
+  });
+
+  it('shows whole columns only wherever scrolling stops, and reaches every column', () => {
+    const shapes = ['FAAAA', 'AAFAA', 'AAAAF', 'AFAFA', 'FFAAA', 'AAFFA', 'AAAFF', 'FAF', 'AF', 'FAAAAAAAF', 'AFFFFA', 'FFFFF', 'A', 'AAAAA', 'AAAAAAA'];
+    for (const text of shapes) {
+      for (let board = 260; board <= 1700; board += 7) {
+        const label = `${text} on ${board}px`;
+        const { widths, views, end } = layout(board, shape(text));
+        for (const view of views) expect(view.every((part) => part < 0.001 || part > 0.999), `${label}: ${view}`).toBe(true);
+        expect(new Set(views.flatMap(shown)).size, label).toBe(text.length);
+        widths.forEach((width, index) => expect(width, label).toBeGreaterThan((text[index] === 'F' ? STRIP : 160) - 0.01));
+        const least = shape(text).reduce((sum, folded) => sum + (folded ? STRIP : 160) + GAP, -GAP);
+        expect(end < 0.01, label).toBe(least <= board);
       }
     }
   });
 
-  it('shows one column at the full width where the minimum is wider than the board', () => {
-    expect(width(300, 3, 0, 320)).toBe(300);
-    expect(width(300, 1, 0, 320)).toBe(300);
-    expect(width(200, 2, 2)).toBe(160);
+  it('puts a folded column in the view of its neighbours', () => {
+    const views = (text: string) => layout(464, shape(text)).views.map(shown);
+    expect(views('FAAAA')).toEqual([[0, 1, 2], [3, 4]]);
+    expect(views('AAFAA')).toEqual([[0, 1, 2], [3, 4]]);
+    expect(views('AAAAF')).toEqual([[0, 1], [2, 3, 4]]);
+    expect(layout(464, shape('AAAAF')).widths).toEqual([224, 224, 177, 177, STRIP]);
   });
 
-  it('leaves room for the folded columns', () => {
-    expect(width(464, 2, 1)).toBe(160);
-    expect(width(464, 3, 1)).toBe((464 - 94 - 16) / 2);
+  it('leaves the rest of a board of folded columns free', () => {
+    expect(layout(464, shape('FFF'))).toMatchObject({ widths: [STRIP, STRIP, STRIP], end: 0 });
   });
 
   it('takes the least readable width from the theme, or columnWidth', () => {
     const view = (columnWidth?: number | string) => <KanbanBoard columns={makeColumns()} orientation="columns" columnSizing="fit" columnWidth={columnWidth} />;
     const { container, rerender } = renderWithGds(view());
-    const sized = () => track(container)!.style.getPropertyValue('--kanban-column-width');
+    const sized = () => track(container)!.style.getPropertyValue('--kanban-min');
     expect(track(container)).toHaveAttribute('data-gds-kanban-column-sizing', 'fit');
-    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(var(--kanban-column-width), 1fr) minmax(var(--kanban-column-width), 1fr)');
+    expect(track(container)!.style.gridTemplateColumns).toBe('var(--kanban-width-1) var(--kanban-width-1)');
     expect(sized()).toContain('var(--gds-layout-board-column-width-min, 10rem)');
     rerender(view('compact'));
     expect(sized()).toContain('var(--gds-layout-board-column-width-compact, 14rem)');
@@ -761,9 +783,9 @@ describe('KanbanBoard columnSizing="fit" (#1275)', () => {
       <KanbanBoard columns={makeColumns()} orientation={orientation} columnSizing="fit" collapsible collapsedColumnIds={['done']} />
     );
     const { container, rerender } = renderWithGds(view('columns'));
-    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(var(--kanban-column-width), 1fr) min-content');
+    expect(track(container)!.style.gridTemplateColumns).toBe('var(--kanban-width-1) var(--kanban-width-2)');
     expect(column(container, 'todo').style.minWidth).toBe('0');
-    expect(column(container, 'done').style.minWidth).toContain('var(--gds-control-height-md)');
+    expect(track(container)!.style.getPropertyValue('--kanban-width-2')).toBe('calc(1 * var(--kanban-strip))');
     expect(container.querySelector('[data-gds-kanban-fit]')).toBeInTheDocument();
     rerender(view('stacked'));
     expect(track(container)).toBeNull();

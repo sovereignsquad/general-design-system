@@ -6,7 +6,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Whole columns on a board (#1275)
 
-- New `KanbanBoard columnSizing="fit"`: a board shows whole columns only, as many as are readable. Columns shrink to the new `--gds-layout-board-column-width-min` (10rem, layout axis `boardColumnWidthMin`), so three fit on a phone held sideways and beside a details pane on a tablet. Where not all fit, scrolling stops at a column. In a narrow column the buttons of a card sit under its text. `"content"` and `"equal"` are unchanged.
+- New `KanbanBoard columnSizing="fit"`: a board shows whole columns only, as many as are readable. Columns shrink to the new `--gds-layout-board-column-width-min` (10rem, layout axis `boardColumnWidthMin`), so three fit on a phone held sideways and beside a details pane on a tablet. Where not all fit, scrolling stops where whole columns fill the board, wherever its folded columns are. In a narrow column the buttons of a card sit under its text. `"content"` and `"equal"` are unchanged.
 
 ## 7.21.0 - 2027-01-01 — Layouts that use the whole screen, and content that stays in place on an iPhone
 

@@ -327,12 +327,10 @@ try {
       folded: visible.filter((column) => column.folded).length,
     };
   })()`;
-  // At the end of the scroll the last column reaches over the room kept for the vertical scrollbar.
-  const whole = (label, state, count, atEnd = false) => {
-    const shift = atEnd ? 8 : 0;
+  const whole = (label, state, count) => {
     check(label, state.count === count, `shows ${state.count} columns, not ${count}`);
     check(label, state.cut === 0, `${state.cut} columns are cut off`);
-    check(label, near(state.before, shift) && near(state.after, -shift), `${state.before}px are unused before the columns and ${state.after}px after them`);
+    check(label, near(state.before, 0) && near(state.after, 0), `${state.before}px are unused before the columns and ${state.after}px after them`);
     check(label, state.text >= 6, `a card title is ${state.text}rem wide`);
   };
   const boardSizes = [
@@ -368,7 +366,7 @@ try {
       await run(`${viewport}.scrollBy({ left: ${sign * by}, behavior: 'instant' })`);
       await wait(400);
       const state = await run(BOARD);
-      whole(`scrolled by ${by}px, ${locale}`, state, 2, by > 1000);
+      whole(`scrolled by ${by}px, ${locale}`, state, 2);
       check(`scrolled by ${by}px, ${locale}`, state.first === first, `the first column on screen is ${state.first + 1}, not ${first + 1}`);
     }
   }
@@ -392,6 +390,27 @@ try {
   const folded = await run(BOARD);
   whole('a folded column', folded, 3);
   check('a folded column', folded.folded === 1, `${folded.folded} columns are folded`);
+
+  // Wherever a folded column sits on a board that overflows, every place scrolling stops at shows whole columns.
+  for (const [size, options] of [[small, ''], [small, '&locale=he'], [small, '&enlarged'], [boardSizes[2], ''], [boardSizes[5], '']]) {
+    for (const fold of [[0], [2], [4], [0, 1], [1, 3]]) {
+      const label = `${size.name}${options}, column ${fold.map((index) => index + 1).join(' and ')} of 5 folded`;
+      await open(`screen=board&columns=5&fill&fold${options}`, size);
+      for (const index of fold) await run(`document.querySelectorAll('[data-gds-kanban-column-toggle]')[${index}].click()`);
+      await wait(300);
+      const end = await run(`${viewport}.scrollWidth - ${viewport}.clientWidth`);
+      const seen = new Set();
+      for (let to = 0; to < end + 90; to += 90) {
+        await run(`${viewport}.scrollTo({ left: ${options.includes('he') ? -to : to}, behavior: 'instant' })`);
+        await wait(120);
+        const state = await run(BOARD);
+        check(`${label}, scrolled to ${to}px`, state.cut === 0, `${state.cut} columns are cut off`);
+        check(`${label}, scrolled to ${to}px`, near(state.before, 0) && near(state.after, 0), `${state.before}px are unused before the columns and ${state.after}px after them`);
+        for (let index = state.first; index < state.first + state.count; index += 1) seen.add(index);
+      }
+      check(label, end > 0 && seen.size === 5, `scrolling by up to ${end}px shows ${seen.size} of 5 columns`);
+    }
+  }
 
   // A keyboard drag goes on to a column that was off screen, and the board rests at a column after it.
   await open('screen=board&columns=5&fill&drag', small);
@@ -428,6 +447,27 @@ try {
   const counts = await Promise.all([0, 1, 2, 3, 4].map(cards));
   check('pointer drag', counts[0] === 5 && counts.slice(2).includes(7), `the columns hold ${counts} cards, so none reached a column that was off screen`);
   whole('pointer drag', await run(BOARD), 2);
+
+  // A touch drag does the same: to the next column, and held at the edge to one that was off screen.
+  const touch = (type, point) => client.send('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] });
+  for (const far of [false, true]) {
+    await open('screen=board&columns=5&fill&drag', small);
+    const from = await run("(() => { const box = document.querySelector('[data-gds-kanban-drag-handle]').getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()");
+    await touch('touchStart', from);
+    for (let x = from.x; x < small.width - (far ? 30 : 150); x += 40) {
+      await touch('touchMove', { x, y: from.y });
+      await wait(30);
+    }
+    if (far) await waitForCondition(client, `${viewport}.scrollLeft > 300`, { timeout: 5000 });
+    await touch('touchMove', { x: small.width - 150, y: from.y });
+    await wait(300);
+    await touch('touchEnd');
+    await wait(500);
+    const held = await Promise.all([0, 1, 2, 3, 4].map(cards));
+    const label = far ? 'touch drag to a column off screen' : 'touch drag';
+    check(label, held[0] === 5 && held.slice(far ? 2 : 1, far ? 5 : 2).includes(7), `the columns hold ${held} cards`);
+    whole(label, await run(BOARD), 2);
+  }
 
   // Upright, a phone stacks the columns.
   await open('screen=board&columns=5', SIZES[0]);

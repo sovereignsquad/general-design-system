@@ -1422,10 +1422,18 @@ export const RUNTIME_GATE_MUTANTS = [
       requiresBuild: ['@sovereignsquad/gds-core'],
     }, {
       id: 'adaptive-layout-detects-cut-off-board-column',
-      claim: 'Detects board columns that keep the least width, so the last one on screen is cut off',
+      claim: 'Detects board columns that leave no room for a folded one, so a column is cut off',
       file: 'packages/gds-core/src/kanbanTracks.ts',
-      find: '  return `min(${options.join(\', \')})`;\n',
-      replace: '  return least;\n',
+      find: 'strip: -page.folded / open,',
+      replace: 'strip: 0,',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'adaptive-layout-detects-stop-inside-a-view',
+      claim: 'Detects scrolling that stops at a folded column, where the view from there cuts a column off',
+      file: 'packages/gds-core/src/KanbanBoard.client.tsx',
+      find: '        scrollMarginInlineStart: stop,\n',
+      replace: '',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core'],
     }, {
