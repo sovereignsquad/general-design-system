@@ -178,6 +178,10 @@ const ReleaseNotesPage = lazy(async () => {
   const module = await import('./release-notes-page');
   return { default: module.ReleaseNotesPage };
 });
+const FullScreenWorkspacePage = lazy(async () => {
+  const module = await import('./full-screen-workspace-page');
+  return { default: module.FullScreenWorkspacePage };
+});
 const FullScreenChatPage = lazy(async () => {
   const module = await import('./full-screen-chat-page');
   return { default: module.FullScreenChatPage };
@@ -313,6 +317,7 @@ function PlaygroundContent() {
       <Routes>
       {/* Its own full screen, outside the documentation shell. */}
       <Route path="/live-proofs/full-screen-chat" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenChatPage /></Suspense>} />
+      <Route path="/live-proofs/full-screen-workspace" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenWorkspacePage /></Suspense>} />
       <Route path="*" element={(
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}

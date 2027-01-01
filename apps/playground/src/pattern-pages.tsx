@@ -208,6 +208,9 @@ import {
   GdsDecisionCard,
   GdsAccessibilityModeSwitch,
   GdsContextSwitcher,
+  GdsPaneButton,
+  GdsPaneLayout,
+  type GdsPaneName,
   GdsPullToRefresh,
   GdsChipMultiSelect,
   GdsColorSwatchGroup,
@@ -843,6 +846,67 @@ function WorkspaceInboxTemplateDemo() {
         />
       )}
     />
+  );
+}
+
+const PANE_LAYOUT_TOPICS = [
+  { id: 'shape', title: 'Shape', text: 'Corners, borders and shadows come from one shape profile of the theme.', about: 'Change the theme to see the corners change.' },
+  { id: 'spacing', title: 'Spacing', text: 'The space between elements comes in named steps, so every screen looks even.', about: 'The density setting changes all steps together.' },
+  { id: 'colour', title: 'Colour', text: 'Colours are named by what they mean, such as a border or an error.', about: 'Each pair of text and background is checked for contrast.' },
+];
+
+function PaneLayoutDemo() {
+  const [view, setView] = useState<GdsPaneName>('list');
+  const [selected, setSelected] = useState('shape');
+  const topic = PANE_LAYOUT_TOPICS.find((item) => item.id === selected)!;
+  return (
+    <GdsStack gap="sm">
+      <GdsViewportFrame width="expanded" height="24rem" label="Frame as wide as this page column">
+        <GdsPaneLayout
+          view={view}
+          onViewChange={setView}
+          label="Topic"
+          list={{
+            label: 'Topics',
+            content: (
+              <SidebarNav ariaLabel="Topics">
+                {PANE_LAYOUT_TOPICS.map((item) => (
+                  <SidebarNavItem
+                    key={item.id}
+                    component="button"
+                    label={item.title}
+                    active={item.id === selected}
+                    onClick={() => {
+                      setSelected(item.id);
+                      setView('content');
+                    }}
+                  />
+                ))}
+              </SidebarNav>
+            ),
+          }}
+          info={{
+            label: 'About this topic',
+            content: (
+              <GdsStack gap="sm">
+                <GdsPaneButton to="content">Topic</GdsPaneButton>
+                <BodyText>{topic.about}</BodyText>
+              </GdsStack>
+            ),
+          }}
+        >
+          <GdsStack gap="sm">
+            <GdsInline>
+              <GdsPaneButton to="list">Topics</GdsPaneButton>
+              <GdsPaneButton to="info">About this topic</GdsPaneButton>
+            </GdsInline>
+            <CardTitle order={3}>{topic.title}</CardTitle>
+            <BodyText>{topic.text}</BodyText>
+          </GdsStack>
+        </GdsPaneLayout>
+      </GdsViewportFrame>
+      <GdsInlineLink href="/general-design-system/live-proofs/full-screen-workspace">Open the full-screen workspace</GdsInlineLink>
+    </GdsStack>
   );
 }
 
@@ -4718,6 +4782,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'bulk-action-bar':
       return <BulkActionBarDemo />;
+    case 'pane-layout':
+      return <PaneLayoutDemo />;
     case 'thread-list':
       return <ThreadListDemo />;
     case 'analytics-template':

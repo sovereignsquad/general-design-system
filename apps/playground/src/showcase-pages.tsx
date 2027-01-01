@@ -211,6 +211,12 @@ export function LiveProofsPage() {
               description: 'A chat that fills the screen: header, messages, message box and bottom bar. Open it on a phone to try it with the keyboard.',
               href: '/general-design-system/live-proofs/full-screen-chat',
             },
+            {
+              id: 'full-screen-workspace',
+              title: 'Full-Screen Workspace',
+              description: 'Navigation and columns that use the whole screen. Rotate a phone or a tablet to see the list, the content and the details rearrange.',
+              href: '/general-design-system/live-proofs/full-screen-workspace',
+            },
           ]}
         />
       </ReferenceSection>

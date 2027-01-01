@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 587,
+  "tokenUniverse": 589,
   "darkSiblingsExcluded": 40,
-  "cellsEvaluated": 2935,
+  "cellsEvaluated": 2945,
   "obligationsSatisfied": {
-    "listed": 584,
-    "demoed": 455,
-    "explained": 310,
-    "variationsShown": 559,
-    "useCase": 210
+    "listed": 585,
+    "demoed": 458,
+    "explained": 311,
+    "variationsShown": 560,
+    "useCase": 211
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,8 +17,8 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 186,
-  "tokensWithGaps": 401,
+  "tokensSatisfyingAll": 187,
+  "tokensWithGaps": 402,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -48,6 +48,24 @@
         "reason": "A diagnostic channel, not a design surface: theme-identity.ts emits it ONLY when a preset fails to resolve, carrying the unresolved name for inspection. Demoing it means demonstrating a failure state; whether the reference site should show failure-state tokens is the open question this classification records. Tracked by issue 965.",
         "reviewBy": "2027-02-01"
       }
+    },
+    {
+      "token": "--gds-adaptive-sidebar-width",
+      "role": "adaptive-sidebar-width",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
     },
     {
       "token": "--gds-badge-stack-size",
@@ -4083,23 +4101,6 @@
       ]
     },
     {
-      "token": "--gds-layout-nav-item-height",
-      "role": "layout-nav-item-height",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-layout-content-max-width",
       "role": "layout-content-max-width",
       "declaredIn": [
@@ -5472,6 +5473,22 @@
     {
       "token": "--gds-layout-footer-height",
       "role": "layout-footer-height",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-layout-nav-item-height",
+      "role": "layout-nav-item-height",
       "declaredIn": [
         "styles.css",
         "ts-emitter"
@@ -7412,6 +7429,20 @@
     {
       "token": "--gds-layout-side-rail-width-compact",
       "role": "layout-side-rail-width-compact",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-layout-pane-width",
+      "role": "layout-pane-width",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

@@ -258,6 +258,15 @@ export const publicSiteRoutes: PublicSiteRoute[] = [
     navGroup: 'secondary',
     activePrefixes: ['/live-proofs/full-screen-chat'],
   },
+  {
+    id: 'demo-full-screen-workspace',
+    path: '/live-proofs/full-screen-workspace',
+    label: 'Full-Screen Workspace',
+    action: 'dashboard',
+    audienceIntent: 'live-proofs',
+    navGroup: 'secondary',
+    activePrefixes: ['/live-proofs/full-screen-workspace'],
+  },
 ];
 
 export function isRouteActive(pathname: string, route: PublicSiteRoute) {

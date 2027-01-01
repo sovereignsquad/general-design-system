@@ -92,6 +92,7 @@ export const provenPatternIds: readonly string[] = [
   "number-stepper",
   "page-headers",
   "page-templates",
+  "pane-layout",
   "partner-discovery-system",
   "pattern-service-reuse",
   "picture-choice",

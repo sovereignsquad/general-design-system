@@ -16,6 +16,17 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Place the switch where it can be found without zooming.'],
     donts: ['Do not size text in pixels, because it does not follow the mode.'],
   },
+  'pane-layout': {
+    whenToUse: 'A list with its content, such as messages, tasks or projects, in an app that fills the screen.',
+    whenNotToUse: 'For a page that people read from top to bottom, use a page frame. For one panel beside a page, use GdsSidePanelLayout.',
+    states: [
+      { name: 'One pane', description: 'An upright phone shows the list, the content or the details, one at a time.' },
+      { name: 'Two panes', description: 'A phone held sideways or an upright tablet shows the list beside the content.' },
+      { name: 'Three panes', description: 'A tablet held sideways or a desktop computer shows all three.' },
+    ],
+    dos: ['Use GdsPaneButton for the way back to the list. It disappears while the list is visible.'],
+    donts: ['Do not show a back button beside a visible list.'],
+  },
   'tab-nav': {
     whenToUse: 'Sections that are each their own page with their own address, so a reader can open, share or bookmark one.',
     whenNotToUse: 'When the sections are panels of one page, use SegmentedPanel. For the primary destinations of the app, use the shell navigation.',

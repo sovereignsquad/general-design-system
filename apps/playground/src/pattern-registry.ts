@@ -127,6 +127,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'DiscoveryShell / AppShell / GdsContextSwitcher',
   },
   {
+    id: 'pane-layout',
+    title: 'Pane Layout',
+    docSection: 'Core Component Contracts',
+    family: 'components',
+    section: 'Shell & Navigation',
+    summary: 'A list, its content and details side by side as far as the screen allows: one, two or three panes that fill it, scroll on their own and keep their scroll position when the device rotates.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'GdsPaneLayout / GdsPaneButton',
+  },
+  {
     id: 'sidebar-navigation',
     title: 'Sidebar Navigation',
     docSection: 'Application Shell & Navigation',
