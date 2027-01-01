@@ -31,6 +31,7 @@ describe('measureGdsScreenFit', () => {
     }
   });
   afterEach(() => {
+    Reflect.deleteProperty(Range.prototype, 'getBoundingClientRect');
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     document.body.innerHTML = '';
@@ -52,6 +53,18 @@ describe('measureGdsScreenFit', () => {
 
   it('reports a narrow block under a heading that uses the width', () => {
     expect(faults(el('main', '0,0,1440,900', text('16,0,1424,60') + el('div', '16,80,700,800', text('16,80,700,800'))))).toEqual(['narrow']);
+  });
+
+  it('looks into the blocks beside text that stands directly in the area', () => {
+    const at = (left: number, top: number, right: number, bottom: number) => {
+      Range.prototype.getBoundingClientRect = () => ({ left, top, right, bottom, width: right - left, height: bottom - top }) as DOMRect;
+    };
+    const page = (inner: string) => el('main', '0,0,1440,900', `Welcome${inner}`);
+    at(16, 0, 90, 20);
+    expect(faults(page(el('div', '420,20,1020,800', text('420,20,1020,800'))))).toEqual(['narrow']);
+    expect(faults(page(el('div', '16,20,1424,800', text('16,20,1424,800'))))).toEqual([]);
+    at(16, 0, 400, 800);
+    expect(faults(page(el('div', '416,0,1424,800', text('416,0,1424,800'))))).toEqual([]);
   });
 
   it('reports a strip beside the navigation, and one at the end', () => {

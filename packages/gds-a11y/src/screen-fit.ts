@@ -136,6 +136,12 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
     };
   };
   const ownText = (element: Element) => [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim());
+  /** The boxes of the text that stands directly in an element. */
+  const texts = (element: Element): Box[] => [...element.childNodes].filter((node) => node.nodeType === 3 && node.textContent?.trim()).map((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  });
   const shows = (element: Element) => element.matches(CONTENT) || ownText(element);
   const contents = (element: Element) => [element, ...element.querySelectorAll('*')].filter((node) => shows(node) && box(node));
   const scrolls = (element: Element) => element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY) && !element.matches('textarea');
@@ -201,20 +207,23 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
   const children = (element: Element): Element[] => [...element.children].flatMap((child) => (getComputedStyle(child).display === 'contents' ? children(child) : box(child) ? [child] : []));
   /** Follows the block that takes most of the height, as far as it is a wrapper. */
   const judge = (part: Element, element: Element, room: Box) => {
-    if (shows(element) || element.matches(REPEATED) || element.matches('[data-gds-state-block]')) return;
-    const blocks = children(element).filter((child) => !/^inline/.test(getComputedStyle(child).display)).map((child) => ({ child, at: box(child)! }));
-    if (!blocks.length) return;
+    if (element.matches(CONTENT) || element.matches(REPEATED) || element.matches('[data-gds-state-block]')) return;
+    const nested = children(element).filter((child) => !/^inline/.test(getComputedStyle(child).display)).map((child) => ({ child, at: box(child)! }));
+    if (!nested.length) return;
+    // Text beside the blocks takes room too, but has nothing to look into.
+    const blocks: Array<{ child: Element | null; at: Box }> = [...nested, ...texts(element).map((at) => ({ child: null, at }))];
     const top = Math.min(...blocks.map(({ at }) => at.top));
     const bottom = Math.max(...blocks.map(({ at }) => at.bottom));
     if (bottom - top < leastHeight - 1) return;
     const tall = blocks.filter(({ at }) => at.bottom - at.top > (bottom - top) / 2);
     const row = tall.length ? tall : blocks;
     const taken = { left: Math.min(...row.map(({ at }) => at.left)), right: Math.max(...row.map(({ at }) => at.right)), top, bottom };
-    if (!fills(part, row.length === 1 ? row[0].child : element, taken, room) || !tall.length) return;
+    if (!fills(part, (row.length === 1 && row[0].child) || element, taken, room) || !tall.length) return;
     for (const [start, end] of gaps(taken.left, taken.right, row.map(({ at }) => [at.left, at.right]))) {
       if (exceeds(end - start)) report('strip', element, `${px(end - start)} are unused between two columns of ${describe(part)}.`);
     }
     for (const { child, at } of tall) {
+      if (!child) continue;
       if (tall.length > 1) {
         if (!contents(child).length) {
           if (exceeds(at.right - at.left)) report('empty-column', child, `A column of ${px(at.right - at.left)} in ${describe(part)} shows nothing; ${px(taken.right - taken.left - (at.right - at.left))} are left for the rest.`);
