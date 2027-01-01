@@ -2,7 +2,7 @@
 import { gdsScaleWithText, useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsHeaderStyle, GdsNavigationPlacement, GdsPhoneNavigation, GdsSidebarStyle } from '@sovereignsquad/gds-theme';
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { GdsNavPresentation } from './NavPresentation.client';
 import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea, rem, useDirection } from '@mantine/core';
@@ -306,7 +306,11 @@ export function DiscoveryShell({
   const fit = keyboardBehavior === 'fit' && keyboard.open;
   const headerRef = useRef<HTMLElement>(null);
   // The part at the bottom edge: the footer, or an adaptive navigation.
-  const footerRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement | null>(null);
+  // The navbar's element type differs between Mantine majors; a callback fits both.
+  const navigationBarRef = useCallback((node: HTMLElement | null) => {
+    footerRef.current = node;
+  }, []);
   const topNavigationRef = useRef<HTMLDivElement>(null);
   const holdsField = (part: HTMLElement | null) => Boolean(keyboard.field && part?.contains(keyboard.field));
   const shortFit = fit && keyboard.shortLandscape;
@@ -488,7 +492,7 @@ export function DiscoveryShell({
       {adaptive ? (
         <MantineAppShell.Navbar
           id={navbarId}
-          ref={footer ? undefined : footerRef}
+          ref={footer ? undefined : navigationBarRef}
           data-gds-adaptive-nav=""
           style={navigationReleased && layoutClass !== 'stack' ? { position: 'absolute', height: '100dvh' } : undefined}
         >
