@@ -5,7 +5,7 @@
   "obligationsSatisfied": {
     "listed": 588,
     "demoed": 460,
-    "explained": 314,
+    "explained": 316,
     "variationsShown": 563,
     "useCase": 221
   },
@@ -2579,22 +2579,6 @@
       ]
     },
     {
-      "token": "--gds-space-panel-padding",
-      "role": "space-panel-padding",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-space-panel-padding-loose",
       "role": "space-panel-padding-loose",
       "declaredIn": [
@@ -3461,22 +3445,6 @@
     {
       "token": "--gds-space-page-gutter-tight",
       "role": "space-page-gutter-tight",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-space-page-gutter",
-      "role": "space-page-gutter",
       "declaredIn": [
         "styles.css"
       ],
@@ -5409,6 +5377,36 @@
     {
       "token": "--gds-space-3xl",
       "role": "space-3xl",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-space-panel-padding",
+      "role": "space-panel-padding",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-space-page-gutter",
+      "role": "space-page-gutter",
       "declaredIn": [
         "styles.css"
       ],

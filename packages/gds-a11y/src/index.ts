@@ -1,3 +1,9 @@
+import { GDS_SCREEN_FIT_SIZES, measureGdsScreenFit, toGdsScreenFitFindings } from './screen-fit';
+import type { GdsScreenFitConfig, GdsScreenFitGate, GdsScreenFitMeasurement, GdsScreenFitResult } from './screen-fit';
+
+export { GDS_SCREEN_FIT_SIZES, measureGdsScreenFit };
+export type { GdsScreenFitConfig, GdsScreenFitFault, GdsScreenFitGate, GdsScreenFitIssue, GdsScreenFitMeasurement, GdsScreenFitOptions, GdsScreenFitResult, GdsScreenFitSize } from './screen-fit';
+
 /**
  * axe-core severity band for a finding, ordered `minor < moderate < serious < critical`.
  * {@link GdsA11yTestConfig.severityThreshold} filters on this ordering, so a threshold
@@ -115,6 +121,7 @@ export interface GdsA11yTestConfig {
  */
 export interface GdsPlaywrightLikePage {
   url?: () => string;
+  setViewportSize?: (size: { width: number; height: number }) => Promise<unknown>;
   goto?: (url: string, options?: Record<string, unknown>) => Promise<unknown>;
   waitForLoadState?: (state?: string, options?: Record<string, unknown>) => Promise<unknown>;
   keyboard?: {
@@ -503,6 +510,33 @@ export async function runGdsContrastGate(
     findings,
     measured,
     unmeasured,
+  };
+}
+
+/**
+ * Opens each route on each screen size and reports what it leaves unused: empty strips, content
+ * narrower than its room, empty columns, and empty height while something scrolls. The page needs
+ * `goto` and `setViewportSize`, which a Playwright page has. A page with nothing to measure fails.
+ */
+export async function runGdsScreenFitGate(page: GdsPlaywrightLikePage, config: GdsScreenFitConfig): Promise<GdsScreenFitGate> {
+  if (!page.goto || !page.setViewportSize) throw new Error('runGdsScreenFitGate needs a page with goto and setViewportSize.');
+  const { routes, sizes = GDS_SCREEN_FIT_SIZES, area, reading, timeoutMs = 15000 } = config;
+  const ready = config.ready ?? ((current) => current.waitForLoadState?.('networkidle', { timeout: timeoutMs }).catch(() => undefined) ?? Promise.resolve());
+  const results: GdsScreenFitResult[] = [];
+  for (const route of routes) {
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto(route, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
+      await ready(page);
+      const measured = await page.evaluate(measureGdsScreenFit as (...args: unknown[]) => GdsScreenFitMeasurement, { area, reading });
+      results.push({ route, size, ...measured });
+    }
+  }
+  const findings = applyGdsA11ySuppressions(toGdsScreenFitFindings(results), config.suppressions);
+  return {
+    status: findings.some(({ status }) => status === 'failure') || !results.length ? 'failure' : findings.length ? 'suppressed' : 'pass',
+    results,
+    findings,
   };
 }
 

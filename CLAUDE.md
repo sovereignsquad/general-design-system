@@ -369,8 +369,9 @@ empty margin, and portrait and landscape are two designs.
 - **Text keeps a readable line** by sharing the width with another column.
 - **Corners** of controls and panes take the small radii of the theme, no pill shapes.
 
-`verify:adaptive-layout-runtime` checks the navigation, the panes and the entry layout themselves. No gate checks that a
-page uses them, that a page leaves no width unused, or the corners. Layouts for each kind of page:
+`verify:adaptive-layout-runtime` checks the navigation, the panes and the entry layout themselves, and
+`verify:screen-fit-runtime` that they leave no part of the screen unused. A consumer runs the same measurement on its own
+pages with `runGdsScreenFitGate` from `@sovereignsquad/gds-a11y`. No gate checks the corners. Layouts for each kind of page:
 [docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display).
 
 ## Portable lesson: a framework silently picking one of two ambiguous configs is a real failure mode
