@@ -435,6 +435,7 @@ The `npm run` list is generated from [`scripts/script-descriptions.mjs`](scripts
 - `npm run verify:keyboard-runtime` — checks that `keyboardBehavior` keeps the header and the focused field visible while a simulated or resizing phone keyboard is open
 - `npm run verify:anchored-layout-runtime` — checks that an anchored layout keeps the message box at the bottom, with and without a simulated keyboard, and that the way back to the latest message covers no text, on a phone upright and sideways, a tablet and a desktop
 - `npm run verify:adaptive-layout-runtime` — checks that an adaptive shell and its panes fill a phone, a tablet and a desktop in both orientations, and that each pane scrolls on its own and keeps its place when the device turns
+- `npm run verify:screen-fit-runtime` — checks that the whole-screen layouts leave no part of a phone, a tablet or a desktop unused, and that pages which do are reported
 - `npm run verify:enlarged-text-runtime` — checks with text at 100 to 200% that every shell header action stays on screen, a filled side panel layout keeps its height and the context switcher its one line, and that `safeAreaSides="camera"` keeps the inset of one side
 - `npm run verify:first-paint-safe-area-runtime` — checks that the saved appearance is painted before the app runs and that `safeArea="all"` keeps shells out of the side insets
 - `npm run verify:default-lane-axis-runtime` — checks computed styles for axis tokens without the preset runtime

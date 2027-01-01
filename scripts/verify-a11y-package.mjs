@@ -20,6 +20,7 @@ const requiredExports = [
   'expectGdsTabOrder',
   'expectGdsFocusTrap',
   'runGdsContrastGate',
+  'runGdsScreenFitGate',
   'createGdsA11yReport',
   'formatGdsA11yReport',
   'applyGdsA11ySuppressions',

@@ -76,6 +76,8 @@ These helpers back the official evidence registry rendered on the docs site. The
 - `expectGdsTabOrder(page, selectors, config)`
 - `expectGdsFocusTrap(page, containerSelector, config)`
 - `runGdsContrastGate(page, config)`
+- `runGdsScreenFitGate(page, config)`
+- `measureGdsScreenFit(options)` and `GDS_SCREEN_FIT_SIZES`
 - `createGdsA11yReport(config)`
 - `formatGdsA11yReport(report)`
 - `applyGdsA11ySuppressions(findings, suppressions)`

@@ -15,6 +15,8 @@ npm install -D @sovereignsquad/gds-a11y @playwright/test axe-core
 - `expectGdsTabOrder(page, selectors, config)` verifies that expected keyboard stops are focusable in order.
 - `expectGdsFocusTrap(page, containerSelector, config)` verifies that modal, drawer, command, or overlay focus remains inside the governed container.
 - `runGdsContrastGate(page, config)` measures the contrast of visible governed controls against what is painted behind them (4.5:1, large text 3:1). Elements over a gradient or an image are counted as `unmeasured`.
+- `runGdsScreenFitGate(page, config)` opens each route on a phone, a tablet and a desktop and reports the parts of the screen it leaves unused. See [Screen fit](#screen-fit).
+- `measureGdsScreenFit(options)` is the measurement behind it. It runs in the page and uses nothing outside itself, so another browser driver can send it there as source text.
 - `createGdsA11yReport(config)` creates a deterministic JSON report with pass, warning, failure, suppressed, and incomplete states.
 - `formatGdsA11yReport(report)` emits a readable CI summary.
 - `applyGdsA11ySuppressions(findings, suppressions)` applies suppression metadata and refuses to hide expired suppressions.
@@ -54,6 +56,58 @@ test('GDS route accessibility', async ({ page }) => {
   expect(report.status).not.toBe('failure');
 });
 ```
+
+## Screen fit
+
+A screen uses the whole display. The gate fails when a page leaves a part of it unused.
+
+```ts
+import { test, expect } from '@playwright/test';
+import { runGdsScreenFitGate } from '@sovereignsquad/gds-a11y';
+
+test('pages use the whole screen', async ({ page }) => {
+  const { findings, status } = await runGdsScreenFitGate(page, {
+    routes: ['/inbox', '/board', '/settings', '/sign-in'],
+    ready: (current) => current.evaluate(() => document.fonts.ready.then(() => undefined)),
+  });
+  expect(findings.filter((finding) => finding.status === 'failure')).toEqual([]);
+  expect(status).not.toBe('failure');
+});
+```
+
+- `sizes` are the screens, by default `GDS_SCREEN_FIT_SIZES`: a phone and a tablet upright and sideways, a small phone sideways and a desktop.
+- `area` is a selector of the area to measure, or of each of its columns. By default it is the panes of `GdsPaneLayout` and the parts of `GdsEntryLayout`, or else `main`. An area that is not on screen fails.
+- `reading` is a selector of text held at a readable width. `data-gds-fit="reading"` on the element does the same.
+- `ready` waits until the page shows its content. The page is measured as it is then, without scrolling it. By default the gate waits for `networkidle`, at most `timeoutMs`, and measures anyway.
+- `suppressions` are the dated exceptions of the other helpers. The `id` is `gds-screen-fit-` and the fault.
+
+The page needs `@sovereignsquad/gds-theme/styles.css`: every allowance is a theme token.
+
+### What counts as unused
+
+The screen is the viewport without its scrollbar and its safe areas. One gutter is allowed at each edge: the larger of `--gds-space-page-gutter` and `--gds-space-panel-padding`. Padding beyond one gutter counts as unused, so a `Container` inside a shell that has padding of its own is reported.
+
+| Fault | Reported when |
+| --- | --- |
+| `strip` | A strip wider than a gutter lies between the area and a side of the screen or a neighbour, or between two columns in it. |
+| `narrow` | The content of a part ends more than a gutter before the edge of the part. |
+| `off-centre` | Text or a form at a readable width has more than a gutter more room at one side than at the other. |
+| `lone-column` | A form at a readable width stands alone where another column of `--gds-layout-card-min-width` fits. |
+| `empty-column` | A column, a pane or a bar takes width and shows no text, control or picture. |
+| `height` | Height beyond a gutter is empty above or below the area while a part of it has to scroll. |
+| `not-measured` | The area is not on screen, or the theme tokens are missing. |
+
+### What is allowed
+
+- **Little content.** A page that ends early passes: empty height counts only while something scrolls. Content lower than `--gds-layout-pane-min-height` is not judged on its width, and is listed in `short`. Nor is a `StateBlock`.
+- **Reading text.** It may keep a readable width when the page declares it, the width is a layout width token of the theme, and it is centred in its room. Undeclared, it is `narrow`.
+- **A centred form.** It may keep a width token in a `GdsEntryLayout`, centred in its column, with the explanation beside it. Alone in the middle of a wide screen it is reported, also in an `AuthShell` without an `explanation`.
+
+### What it does not see
+
+- A small block beside the one that takes most of the height, and the rows inside a list or a table.
+- Content that looks sparse but reaches both edges, such as one short line in a wide paragraph.
+- The height of a side column whose content is shorter than the screen.
 
 ## Pages outside GdsProvider
 

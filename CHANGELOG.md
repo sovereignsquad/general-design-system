@@ -4,6 +4,12 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### A check for unused screen space (#1276)
+
+- New `runGdsScreenFitGate` in `@sovereignsquad/gds-a11y` opens your pages on a phone, a tablet and a desktop and reports what they leave unused: empty strips, content narrower than its room, empty columns, and empty height while something scrolls. The allowances are theme tokens. `measureGdsScreenFit` is the measurement alone, for another browser driver. [Screen fit](A11Y_CI_PACKAGE.md#screen-fit) has the rules.
+- Text held at a readable width is allowed when it is declared with `data-gds-fit="reading"` or the `reading` option, has the width of a theme token and is centred.
+- New gate `verify:screen-fit-runtime` runs it on the chat, board, pane, section and entry layouts.
+
 ### Whole columns on a board (#1275)
 
 - New `KanbanBoard columnSizing="fit"`: a board shows whole columns only, as many as are readable. Columns shrink to the new `--gds-layout-board-column-width-min` (10rem, layout axis `boardColumnWidthMin`), so three fit on a phone held sideways and beside a details pane on a tablet. Where not all fit, scrolling stops where whole columns fill the board, wherever its folded columns are. In a narrow column the buttons of a card sit under its text. `"content"` and `"equal"` are unchanged.
