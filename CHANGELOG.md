@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.20.0 - 2027-01-01 — Storefront colours, bottles and bars, and cleaner drawers
 
 ### Storefront faults and a board card that opens a dialog (#1341, #1342)
 
