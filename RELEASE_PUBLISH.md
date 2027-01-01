@@ -82,7 +82,7 @@ The real publish runs in CI, not from a maintainer's machine:
 npm run audit:board:strict
 ```
 
-then trigger `.github/workflows/publish-github-packages.yml` (automatically, via a `gds-v<VERSION>` tag push — see "Fully automatic release cutover" below — or manually via `workflow_dispatch`). That workflow runs `verify:release`, publishes all <!-- gds:count:packages-word -->seven<!-- /gds:count --> packages to GitHub Packages, and polls the registry until the release line is visible (`npm run verify:published`).
+then trigger `.github/workflows/publish-github-packages.yml` (automatically, via a `gds-v<VERSION>` tag push — see "Fully automatic release cutover" below — or manually via `workflow_dispatch`). That workflow runs `verify:release`, publishes all <!-- gds:count:packages-word -->seven<!-- /gds:count --> packages to GitHub Packages, and polls the registry until every package is listed and downloads (`npm run verify:published`).
 
 Do not announce the release or update client install prompts until that workflow's "Verify registry publication" step passes.
 
@@ -217,7 +217,7 @@ After the run, replace the dated registry-state lines here, in [`DEPRECATIONS_AN
 
 ## Recovery guidance
 
-- if `verify:release` fails, do not publish anything
+- if `verify:release` fails, do not publish anything. When the fix changes no package file, merge it and dispatch the publish workflows on `main`: a run on the existing tag uses the old checks
 - if `verify:published` fails because of propagation delay, rerun the availability step with a larger retry window before assuming publication failed
 - if `verify:published:consumer` fails, treat the release as not ready for client communication even if registry availability passed
 - if a partial publish succeeds, do not republish the same version with changed contents

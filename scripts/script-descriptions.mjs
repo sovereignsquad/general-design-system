@@ -36,7 +36,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'publish:dry-run': "validates the authenticated package publish sequence without uploading artifacts",
   'publish:npm': "publishes the {packages-word} public GDS packages from an authenticated npm environment",
   'verify:published': "checks the registry until all {packages-word} packages resolve to the current `VERSION`, then installs and type-checks a clean npm consumer fixture",
-  'verify:published:availability': "checks only npm registry version availability for the current `VERSION`",
+  'verify:published:availability': "checks only that the registry lists the current `VERSION` of every package and serves its file",
   'verify:published:consumer': "installs the current `VERSION` from npm into a temporary consumer and verifies imports/types outside the monorepo",
   'board:sync-release': "closes explicitly delivered release issues from `GDS_RELEASE_DELIVERED_ISSUES` (closing is the \"move to Done\") and strips their `status:` labels",
   'pack:release': "creates public tarballs, checksums, and install instructions for the fallback GitHub release-bundle distribution path",
