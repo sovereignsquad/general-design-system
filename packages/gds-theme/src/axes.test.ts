@@ -555,7 +555,7 @@ describe('layout axis (issue 698)', () => {
     }
   });
 
-  it('emits the named avatar and icon sizes on every lane', () => {
+  it('emits the named avatar, icon and product pack sizes on every lane', () => {
     const tokens = resolveGdsAxisTokens(undefined);
     expect(tokens).toMatchObject({
       '--gds-avatar-size-2xs': '24px',
@@ -569,6 +569,7 @@ describe('layout axis (issue 698)', () => {
       '--gds-icon-size-xl': '1.5rem',
       '--gds-icon-size-2xl': '1.75rem',
       '--gds-icon-size-3xl': '3.5rem',
+      '--gds-product-pack-size': 'calc(13rem * var(--mantine-scale))',
     });
   });
 

@@ -1221,7 +1221,8 @@ export function validateGdsLayoutAxis(axis: GdsLayoutAxis, themeId = 'theme'): v
 }
 
 /**
- * Resolves the named avatar and icon sizes into `--gds-avatar-size-*` and `--gds-icon-size-*`.
+ * Resolves the named avatar and icon sizes into `--gds-avatar-size-*` and `--gds-icon-size-*`, and the
+ * width of a drawn product pack into `--gds-product-pack-size`.
  * `xs` to `xl` avatars reference the control height of the same step, so they follow density.
  * A theme replaces a value through its CSS variables.
  */
@@ -1242,6 +1243,7 @@ export function resolveGdsSizeTokens(): Record<string, string> {
     '--gds-icon-size-xl': '1.5rem',
     '--gds-icon-size-2xl': '1.75rem',
     '--gds-icon-size-3xl': '3.5rem',
+    '--gds-product-pack-size': 'calc(13rem * var(--mantine-scale))',
   };
 }
 

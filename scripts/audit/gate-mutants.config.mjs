@@ -721,6 +721,14 @@ export const GATE_MUTANTS = [
         once: true,
       },
       {
+        id: 'reachability-detects-undefined-token',
+        claim: 'Detects a token that the stylesheet reads without a fallback and nothing sets',
+        file: 'packages/gds-theme/styles.css',
+        find: 'flex: 0 1 var(--gds-product-pack-size);',
+        replace: 'flex: 0 1 var(--gds-audit-mutant-undefined);',
+        once: true,
+      },
+      {
         id: 'reachability-detects-expired-extension-point',
         claim: 'Detects an extension-point allowlist entry whose reviewBy date has passed',
         // Anchored on one whole entry of a token that nothing consumes; a consumed token's entry is never read.
@@ -1480,6 +1488,13 @@ export const RUNTIME_GATE_MUTANTS = [
       file: 'packages/gds-theme/styles.css',
       find: 'html[data-gds-theme-preset] [data-gds-primary-tint]:where(',
       replace: 'html[data-gds-theme-preset] [data-gds-primary-tint-off]:where(',
+      once: true,
+    }, {
+      id: 'consumer-theme-detects-collapsed-product-pack',
+      claim: 'Detects a drawn product pack without a width',
+      file: 'packages/gds-theme/styles.css',
+      find: 'flex: 0 1 var(--gds-product-pack-size);',
+      replace: 'flex: 0 1 0;',
       once: true,
     }, {
       id: 'consumer-theme-detects-two-tone-drawer',

@@ -1,4 +1,5 @@
-// Checks that no `--gds-*` token is declared without a rendering path.
+// Checks that no `--gds-*` token is declared without a rendering path, and that no package reads one
+// without a fallback that nothing sets: such a declaration is invalid and the property has no value.
 // Declared tokens are measured from what the theme actually emits, never listed by hand.
 // Output: audit/token-reachability.json
 
@@ -48,10 +49,19 @@ const walk = (dir, out = []) => {
 };
 
 const referenced = new Map();
+const withoutFallback = new Map();
+// Custom properties a component or provider sets on an element at run time.
+const setInSource = new Set();
 for (const file of [...walk(join(ROOT, 'packages')), ...walk(join(ROOT, 'apps/playground/src'))]) {
   const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const m of text.matchAll(/var\(\s*(--gds-[a-zA-Z0-9-]+)/g)) {
     if (!referenced.has(m[1])) referenced.set(m[1], relative(ROOT, file));
+  }
+  if (file.startsWith(join(ROOT, 'packages'))) {
+    for (const m of text.matchAll(/var\(\s*(--gds-[a-zA-Z0-9-]+)\s*\)/g)) {
+      if (!withoutFallback.has(m[1])) withoutFallback.set(m[1], relative(ROOT, file));
+    }
+    for (const m of text.matchAll(/(--gds-[a-zA-Z0-9-]+)(?:['"`]?\]?\s*:|['"`]\s*(?:as\s+\w+\s*)?\]\s*=|['"`]\s*,)/g)) setInSource.add(m[1]);
   }
   // Reading a custom property via the CSSOM counts as consumption too, not just var().
   for (const m of text.matchAll(/getPropertyValue\(\s*['"`](--gds-[a-zA-Z0-9-]+)/g)) {
@@ -68,6 +78,11 @@ for (const file of [...walk(join(ROOT, 'packages')), ...walk(join(ROOT, 'apps/pl
   }
 }
 if (!referenced.size) fail('No var(--gds-*) references found. Extraction is broken.');
+
+// ── Undefined ───────────────────────────────────────────────────────────────
+const undefinedTokens = [...withoutFallback].filter(([token]) => !declared.has(token) && !setInSource.has(token));
+for (const [token, file] of undefinedTokens) console.error(`FAIL ${token}: ${file} reads it without a fallback, and no theme, stylesheet or component sets it.`);
+if (undefinedTokens.length > 0) process.exit(1);
 
 // ── Unreachable ─────────────────────────────────────────────────────────────
 // A `-dark` sibling collapses onto its base name in dark mode; not counted separately.

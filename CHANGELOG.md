@@ -2,6 +2,13 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## 7.20.1 - 2027-01-01 — Drawn product packs get their width
+
+### Drawn product packs without a width (#1345)
+
+- `--gds-product-pack-size` has its value, `13rem`, in every theme. In 7.20.0 nothing set it, so the packs of a `GdsProductArtGroup`, such as those in a poster hero, had no width, and framed packs were too small.
+- `verify:token-reachability` fails on a token that a package reads without a fallback and nothing sets. `verify:consumer-theme-runtime` measures the width of drawn packs.
+
 ## 7.20.0 - 2027-01-01 — Storefront colours, bottles and bars, and cleaner drawers
 
 ### Storefront faults and a board card that opens a dialog (#1341, #1342)
