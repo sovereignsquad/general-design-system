@@ -269,6 +269,26 @@ export async function waitForCondition(client, expression, { timeout = 5000, int
   }
 }
 
+const LAYOUT_STATE = `(() => {
+  let size = 0;
+  for (const el of document.querySelectorAll('body *')) size += (el.offsetWidth || 0) + (el.offsetHeight || 0);
+  return { fonts: document.fonts.status, size };
+})()`;
+
+// Resolves true once no font is loading and every element keeps its size between two samples, false
+// if the deadline passes first. Late fonts and measured components resize a page after its first paint.
+export async function waitForSettledLayout(client, { timeout = 5000, interval = 150 } = {}) {
+  const deadline = Date.now() + timeout;
+  let previous = null;
+  for (;;) {
+    const { fonts, size } = await evaluate(client, LAYOUT_STATE);
+    if (fonts === 'loaded' && size === previous) return true;
+    if (Date.now() >= deadline) return false;
+    previous = fonts === 'loaded' ? size : null;
+    await wait(interval);
+  }
+}
+
 // Poll until the page has actually rendered a governed surface with readable
 // text, instead of relying on a fixed delay. In a DocsShell, only the route content counts: the
 // page footer renders on every page before a lazily loaded route arrives, and a loading

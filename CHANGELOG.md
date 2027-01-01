@@ -106,6 +106,11 @@ Every default stays as it was.
 
 - `ws` updated to `8.23.4` within jsdom's range (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, dev-only).
 
+### Release gates (#1338)
+
+- `verify:rendering-runtime` measures a page once its fonts are loaded and its layout is settled, and fails a page that does not settle within five seconds.
+- The stylesheet order check of `verify:umbrella-stylesheets` has a mutant that puts a GDS rule before the Mantine rules.
+
 ## 7.18.1 - 2026-12-30 — Anchored pages, the Inter font and error borders
 
 ### An anchored page stays in place (#1320)
