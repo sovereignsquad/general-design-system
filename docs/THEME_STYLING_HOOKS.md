@@ -270,6 +270,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-poster-title-line-height` | Used for the line height of a poster headline |
 | `--gds-poster-title-tracking` | Used for the letter spacing of a poster headline |
 | `--gds-poster-title-weight` | Used for the font weight of a poster headline |
+| `--gds-product-pack-size` | Used for the largest width of a drawn product pack; the widths of a bottle and a bar, and the smallest width of a framed pack, are shares of it |
 | `--gds-poster-badge-bg` | Used for the fill of the round badge on a poster hero. Without this value that badge takes `--gds-brand-accent` |
 | `--gds-poster-badge-fg` | Used for the text and the edge of the poster badge. Unset, it takes `--gds-brand-accent-fg` |
 | `--gds-product-art-bg` | Used for the ground of a framed `GdsProductArt`. Unset, it is a tint of `--gds-brand-accent` |
