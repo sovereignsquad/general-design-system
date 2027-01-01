@@ -1,7 +1,7 @@
 # The GDS Map System
 
 Status: Active SSOT
-Version: 7.20.1
+Version: 7.21.0
 Owner: GDS core
 Last updated: 2026-11-13
 

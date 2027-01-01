@@ -99,6 +99,8 @@ describe('GdsGeneratedAvatar initials contrast, ring and frame (#1201)', () => {
   ] as const)('rings in the %s token', (ringTone, token) => {
     const { container } = renderWithGds(<GdsGeneratedAvatar name="Ada Lovelace" ringTone={ringTone} />);
     expect(avatar(container).style.outline).toContain(`var(${token})`);
+    // The ring is an outline of one width at a distance of one width, so it needs twice that around it.
+    expect(avatar(container).style.margin).toContain('2 * var(--gds-avatar-ring-width');
   });
 
   it('lays artwork over an unclipped avatar, hidden and outside the name', () => {

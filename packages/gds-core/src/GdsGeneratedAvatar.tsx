@@ -48,6 +48,8 @@ function ringStyle(tone: GdsAvatarRingTone): CSSProperties {
   return {
     outline: `var(--gds-avatar-ring-width, 0.125rem) solid ${gdsAccentColor(tone)}`,
     outlineOffset: 'var(--gds-avatar-ring-width, 0.125rem)',
+    // An outline takes no room, and a scrolling part cuts off what lies outside it.
+    margin: 'calc(2 * var(--gds-avatar-ring-width, 0.125rem))',
   };
 }
 
