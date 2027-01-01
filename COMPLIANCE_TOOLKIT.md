@@ -1,7 +1,7 @@
 # Compliance Toolkit
 
 Status: Active SSOT
-Version: 7.20.0
+Version: 7.20.1
 Last updated: 2026-10-01
 
 This document defines the canonical governance enforcement toolkit for GDS consumers.
@@ -374,7 +374,7 @@ A consumer with no React tree (for example a server-rendered Python app) does no
 ```json
 {
   "schemaVersion": 1,
-  "gdsVersion": "7.20.0",
+  "gdsVersion": "7.20.1",
   "productArchetype": "public",
   "requiredContracts": ["control-height-min-target"],
   "localAdapters": [],

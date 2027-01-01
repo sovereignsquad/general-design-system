@@ -236,7 +236,7 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   if (/^focus-ring-(width|offset)$/.test(role)) return 'dimension';
   if (/^(stroke-width|surface-stripe-|surface-header-rule-width$|disclosure-(edge-width|rule-width|joined-edge-width)$)/.test(role)) return 'dimension';
   if (/^stroke-style(-control|-divider)?$/.test(role)) return 'keyword';
-  if (/^(heading-(h[1-6]|max)|poster-title)-size$/.test(role)) return 'dimension';
+  if (/^(heading-(h[1-6]|max)|poster-title|product-pack)-size$/.test(role)) return 'dimension';
   if (/^(heading-h[1-6]|poster-title)-(line-height|weight)$/.test(role)) return 'number';
   if (role === 'poster-title-tracking') return 'keyword';
   // Primary action style: `initial` defers to the button's own variant, so these are not colours.

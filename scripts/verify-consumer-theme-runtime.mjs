@@ -11,6 +11,7 @@
 // - a filled button with a measured label colour is below 4.5:1 under the pointer;
 // - a short `ProductCard` status is cut off, or the card overflows;
 // - a long word runs out of its column in the facts band;
+// - a drawn product pack has no usable width;
 // - the poster badge or the product art ground does not take the colour a theme sets for it, or the
 //   badge text is below 4.5:1 on it;
 // - the title row and the content of a drawer have different colours;
@@ -119,10 +120,15 @@ const MEASURE = (page, own) => `(() => {
   for (const fact of probe('poster').querySelectorAll('[data-gds-facts] :is(dl > div, dt)')) {
     if (fact.scrollWidth > fact.clientWidth) problems.push('fact "' + fact.textContent + '" overflows by ' + (fact.scrollWidth - fact.clientWidth) + 'px');
   }
+  for (const pack of probe('poster').querySelectorAll('[data-gds-product-pack]')) {
+    const { width } = pack.getBoundingClientRect();
+    const least = pack.parentElement.clientWidth / (pack.parentElement.dataset.gdsProductArt === 'framed' ? 4 : 6);
+    if (width < least) problems.push('the drawn ' + pack.dataset.gdsProductPack + ' is ' + Math.round(width) + 'px wide in ' + pack.parentElement.clientWidth + 'px');
+  }
   const own = ${JSON.stringify(own)};
   if (own) {
     const badge = probe('poster').querySelector('[data-gds-poster-badge]');
-    const ground = getComputedStyle(probe('poster').querySelector('[data-gds-product-art]')).backgroundColor;
+    const ground = getComputedStyle(probe('poster').querySelector('[data-gds-product-art="framed"]')).backgroundColor;
     if (!near(flatten(getComputedStyle(badge).backgroundColor), flatten(own.badge))) problems.push('the poster badge is ' + getComputedStyle(badge).backgroundColor + ', the theme sets ' + own.badge);
     if (labelRatio(badge) < 4.5) problems.push('the poster badge has text at ' + labelRatio(badge).toFixed(2) + ':1');
     if (!near(flatten(ground), flatten(own.ground))) problems.push('the product art ground is ' + ground + ', the theme sets ' + own.ground);

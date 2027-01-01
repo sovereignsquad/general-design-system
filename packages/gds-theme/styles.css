@@ -342,6 +342,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-icon-size-xl: 1.5rem;
   --gds-icon-size-2xl: 1.75rem;
   --gds-icon-size-3xl: 3.5rem;
+  --gds-product-pack-size: calc(13rem * var(--mantine-scale));
   --gds-layout-sidebar-width: 280px;
   --gds-layout-header-height: 60px;
   --gds-layout-footer-height: 68px;

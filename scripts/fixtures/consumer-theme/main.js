@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { ActionIcon, Button, Drawer } from '@mantine/core';
 import { GdsProvider, createBrandTheme, createPublicBrandTheme, getGdsThemePresetDocument, getGdsThemePresets } from '@sovereignsquad/gds-theme/client';
-import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsProductArt, ProductCard, PublicSiteFooter } from '@sovereignsquad/gds-core/client';
+import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsProductArt, GdsProductArtGroup, ProductCard, PublicSiteFooter } from '@sovereignsquad/gds-core/client';
 import '@sovereignsquad/gds-theme/styles.css';
 
 const noop = () => {};
@@ -75,7 +75,7 @@ window.gdsShow = (name, scheme) => {
         title: 'Weekly delivery of vegetables', description: 'A box of vegetables from local growers.', icon: '*', status: 'Active', secondaryActions: [{ label: 'Edit' }],
       })),
       h('div', { 'data-probe': 'poster' },
-        h(EditorialHero, { layout: 'poster', title: 'Title', badge: { value: 12, label: 'Products' } }),
+        h(EditorialHero, { layout: 'poster', title: 'Title', badge: { value: 12, label: 'Products' }, media: h(GdsProductArtGroup, { label: 'Products', products: [{ name: 'Olive oil', shape: 'bottle' }, { name: 'Fig jam', shape: 'jar' }, { name: 'Dark chocolate', shape: 'bar' }] }) }),
         h(FeatureBand, { variant: 'facts', ariaLabel: 'Facts', items: ['Donaudampfschifffahrtsgesellschaft', 'Delivery', 'Contact', 'Hours'].map((title) => ({ id: title, title, description: 'Value' })) }),
         h('div', { style: { width: 240 } }, h(GdsProductArt, { framed: true, name: 'Olive oil', shape: 'bottle' }))),
       h(ProbeDrawer),
