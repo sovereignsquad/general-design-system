@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { KanbanBoard, KanbanColumn, type KanbanColumnData, type KanbanItem } from './KanbanBoard.client';
 import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
+import { KANBAN_STRIP_WIDTH, kanbanFitWidth } from './kanbanTracks';
 
 // jsdom does not implement real layout (getBoundingClientRect returns 0-rects), so a
 // genuine pointer/keyboard dnd-kit drag gesture cannot be reliably simulated here —
@@ -698,5 +699,84 @@ describe('KanbanBoard sticky column headers', () => {
     expect(sticky(container)).toBe(0);
     rerender(view({ orientation: 'columns', fillHeight: true }));
     expect(sticky(container)).toBe(2);
+  });
+});
+
+describe('KanbanBoard columnSizing="fit" (#1275)', () => {
+  const column = (container: HTMLElement, id: string) => container.querySelector<HTMLElement>(`[data-gds-kanban-column="${id}"]`)!;
+  const track = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-gds-kanban-column-sizing]');
+  // The width in pixels of a board `board` px wide with a 16px gap, as the browser resolves it.
+  const width = (board: number, expanded: number, folded = 0, minimum = 160) => {
+    const expression = kanbanFitWidth(expanded, folded, `${minimum}px`)
+      .replaceAll(KANBAN_STRIP_WIDTH, '78px')
+      .replace(/max\(var\(--gds-space-inline-gap\), [\d.]+rem\)/g, '16px')
+      .replaceAll('100cqi', `${board}px`)
+      .replace(/(\d)px/g, '$1')
+      .replace(/\b(min|max)\(/g, 'Math.$1(');
+    return new Function(`return ${expression}`)() as number;
+  };
+
+  it('keeps the minimum while every column fits, and otherwise fills the board with whole columns', () => {
+    expect(width(555, 3)).toBe(160);
+    expect(width(464, 3)).toBe(224);
+    expect(width(464, 5)).toBe(224);
+    expect(width(700, 5)).toBe(163);
+    for (let board = 120; board <= 2000; board += 7) {
+      for (const expanded of [1, 2, 3, 4, 5, 9]) {
+        const result = width(board, expanded);
+        const shown = (board + 16) / (result + 16);
+        const all = expanded * (result + 16) - 16 <= board + 0.01;
+        expect(all || Math.abs(shown - Math.round(shown)) < 0.001, `${expanded} columns on ${board}px: ${result}px`).toBe(true);
+        expect(result).toBeGreaterThanOrEqual(Math.min(160, board));
+      }
+    }
+  });
+
+  it('shows one column at the full width where the minimum is wider than the board', () => {
+    expect(width(300, 3, 0, 320)).toBe(300);
+    expect(width(300, 1, 0, 320)).toBe(300);
+    expect(width(200, 2, 2)).toBe(160);
+  });
+
+  it('leaves room for the folded columns', () => {
+    expect(width(464, 2, 1)).toBe(160);
+    expect(width(464, 3, 1)).toBe((464 - 94 - 16) / 2);
+  });
+
+  it('takes the least readable width from the theme, or columnWidth', () => {
+    const view = (columnWidth?: number | string) => <KanbanBoard columns={makeColumns()} orientation="columns" columnSizing="fit" columnWidth={columnWidth} />;
+    const { container, rerender } = renderWithGds(view());
+    const sized = () => track(container)!.style.getPropertyValue('--kanban-column-width');
+    expect(track(container)).toHaveAttribute('data-gds-kanban-column-sizing', 'fit');
+    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(var(--kanban-column-width), 1fr) minmax(var(--kanban-column-width), 1fr)');
+    expect(sized()).toContain('var(--gds-layout-board-column-width-min, 10rem)');
+    rerender(view('compact'));
+    expect(sized()).toContain('var(--gds-layout-board-column-width-compact, 14rem)');
+    rerender(view(240));
+    expect(sized()).toContain('240px');
+  });
+
+  it('narrows a folded column, and stacks as before', () => {
+    const view = (orientation: 'columns' | 'stacked') => (
+      <KanbanBoard columns={makeColumns()} orientation={orientation} columnSizing="fit" collapsible collapsedColumnIds={['done']} />
+    );
+    const { container, rerender } = renderWithGds(view('columns'));
+    expect(track(container)!.style.gridTemplateColumns).toBe('minmax(var(--kanban-column-width), 1fr) min-content');
+    expect(column(container, 'todo').style.minWidth).toBe('0');
+    expect(column(container, 'done').style.minWidth).toContain('var(--gds-control-height-md)');
+    expect(container.querySelector('[data-gds-kanban-fit]')).toBeInTheDocument();
+    rerender(view('stacked'));
+    expect(track(container)).toBeNull();
+    expect(container.querySelector('[data-gds-kanban-fit]')).toBeNull();
+  });
+
+  it('leaves the other sizings as they were', () => {
+    for (const columnSizing of ['content', 'equal'] as const) {
+      const { container, unmount } = renderWithGds(<KanbanBoard columns={makeColumns()} orientation="columns" columnSizing={columnSizing} />);
+      expect(container.querySelector('[data-gds-kanban-fit]')).toBeNull();
+      const sized = columnSizing === 'equal' ? track(container)!.style.gridTemplateColumns : column(container, 'todo').style.minWidth;
+      expect(sized).toContain('17.5rem');
+      unmount();
+    }
   });
 });

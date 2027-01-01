@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, type ReactNode, createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode, createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { ActionIcon, Badge, Box, Group, Paper, Portal, ScrollArea, Stack, Text, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
@@ -21,6 +21,7 @@ import {
   type KeyboardCoordinateGetter,
 } from '@dnd-kit/core';
 import { columnLaneAt, kanbanKeyboardSlot } from './kanbanLanes';
+import { KANBAN_FIT_GAP, KANBAN_STRIP_WIDTH, kanbanFitWidth } from './kanbanTracks';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { useCoarsePointer } from './useCoarsePointer.client';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -94,6 +95,15 @@ export function useGdsKanbanOrientation({
 }
 
 const FOCUS_RESTORE_DELAY = 50;
+const WHEEL_REST = 150;
+
+// Turned on again, snapping returns to the column it last stopped at; scrolling to the place reached
+// makes it stop at the nearest one.
+function resumeSnapping(viewport: HTMLElement) {
+  const reached = viewport.scrollLeft;
+  viewport.style.scrollSnapType = '';
+  viewport.scrollLeft = reached;
+}
 
 type OnMoveItem = (itemId: string, fromColumnId: string, toColumnId: string, toIndex?: number) => void;
 
@@ -112,9 +122,10 @@ export interface KanbanDragEndResult {
 
 /**
  * Column sizing in the multi-column layout. `'content'` sizes each column by its content.
- * `'equal'` shares the available width evenly and narrows collapsed columns.
+ * `'equal'` shares the available width evenly and narrows collapsed columns. `'fit'` does the same and
+ * shows whole columns only: as many as are readable.
  */
-export type KanbanColumnSizing = 'content' | 'equal';
+export type KanbanColumnSizing = 'content' | 'equal' | 'fit';
 
 /** Column-level footer renderer (pagination / "load more" / per-column actions). */
 type RenderColumnFooter<TColumn> = (column: TColumn) => ReactNode;
@@ -317,7 +328,7 @@ export function KanbanCard<
       }}
     >
       <Stack gap="text-gap">
-        <Group justify="space-between" align="flex-start" gap="inline-gap-xtight" wrap="nowrap">
+        <Group justify="space-between" align="flex-start" gap="inline-gap-xtight" wrap="nowrap" data-gds-kanban-card-row="">
           {enableDrag ? (
             <ActionIcon
               variant="subtle"
@@ -334,7 +345,7 @@ export function KanbanCard<
               <DragGripGlyph />
             </ActionIcon>
           ) : null}
-          <Box style={{ minWidth: 0, flex: 1 }}>
+          <Box style={{ minWidth: 0, flex: 1 }} data-gds-kanban-card-body="">
             <KanbanOpenContext.Provider value={openAction}>
               {renderItem ? (
                 renderItem(item, column)
@@ -431,7 +442,7 @@ export interface KanbanColumnProps<
   /** Limits the columns each card's move menu offers. */
   canMoveItem?: CanMoveItem<TItem, TColumn>;
   /**
-   * `'equal'` lets the surrounding track set the width and renders a collapsed column as a
+   * `'equal'` and `'fit'` let the surrounding track set the width and render a collapsed column as a
    * narrow strip with a vertical title. Defaults to `'content'`.
    */
   columnSizing?: KanbanColumnSizing;
@@ -559,7 +570,7 @@ export function KanbanColumn<
     </>
   );
 
-  const equal = columnSizing === 'equal';
+  const equal = columnSizing !== 'content';
   const narrow = equal && resolvedCollapsed;
   const sticky = stickyHeader && !narrow;
 
@@ -588,7 +599,7 @@ export function KanbanColumn<
       data-gds-kanban-drop-zone={collapsedTarget ? column.id : undefined}
       bg={dropBlocked ? 'var(--mantine-color-default-hover)' : undefined}
       style={{
-        ...(equal ? { minWidth: 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
+        ...(equal ? { minWidth: narrow && columnSizing === 'fit' ? KANBAN_STRIP_WIDTH : 0, overflowWrap: 'anywhere' } : width ? { minWidth: width, flex: '0 0 auto' } : undefined),
         // The header is a direct child, so it sticks over the column's height and inherits its paint.
         ...(sticky ? { display: 'flex', flexDirection: 'column', gap: 'var(--gds-space-stack-gap-tight)' } : undefined),
         ...(dropBlocked ? { borderStyle: 'dashed' } : undefined),
@@ -658,7 +669,8 @@ export interface KanbanBoardProps<
    */
   orientation?: 'auto' | KanbanOrientation;
   /**
-   * Minimum column width in multi-column layout. Defaults to `'17.5rem'` (scales with root font size).
+   * Minimum column width in multi-column layout. Defaults to `'17.5rem'` (scales with root font size),
+   * and with `columnSizing="fit"` to `--gds-layout-board-column-width-min`, the least readable width.
    * `'compact'` is the narrower `--gds-layout-board-column-width-compact`, for a board with many columns.
    */
   columnWidth?: number | string;
@@ -721,6 +733,10 @@ export interface KanbanBoardProps<
   /**
    * `'equal'` gives every expanded column the same share of the board width, never narrower
    * than `columnWidth` (the board scrolls sideways below that), and narrows collapsed columns.
+   * `'fit'` shares the width the same way and never cuts a column off: where not all of them fit at
+   * `columnWidth`, as many whole columns as do fill the board, and scrolling stops at a column. In a
+   * narrow column the buttons of a card sit under its text. Add `fillHeight`, so the scrollbar that
+   * leads to the other columns is always on screen.
    * Defaults to `'content'`. No effect in `'stacked'` orientation.
    */
   columnSizing?: KanbanColumnSizing;
@@ -791,7 +807,7 @@ export function KanbanBoard<
   renderItem,
   emptyColumnLabel,
   orientation = 'auto',
-  columnWidth: columnWidthProp = '17.5rem',
+  columnWidth: columnWidthProp,
   columnPanZone = 'none',
   boardLabel,
   enableDrag = false,
@@ -813,7 +829,9 @@ export function KanbanBoard<
   onDragEnd,
 }: KanbanBoardProps<TItem, TColumn>) {
   const { t } = useGdsTranslation();
-  const columnWidth = columnWidthProp === 'compact' ? 'var(--gds-layout-board-column-width-compact, 14rem)' : columnWidthProp;
+  const columnWidth = columnWidthProp === 'compact'
+    ? 'var(--gds-layout-board-column-width-compact, 14rem)'
+    : columnWidthProp ?? (columnSizing === 'fit' ? 'var(--gds-layout-board-column-width-min, 10rem)' : '17.5rem');
   const autoOrientation = useGdsKanbanOrientation();
   const resolvedOrientation = orientation === 'auto' ? autoOrientation : orientation;
   const regionLabel = boardLabel ?? (typeof title === 'string' ? title : t('gds.kanban.boardLabel', 'Kanban board'));
@@ -836,6 +854,7 @@ export function KanbanBoard<
     if (typeof window === 'undefined' || !window.matchMedia?.('(pointer: fine)').matches) {
       return undefined;
     }
+    let settle: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (event: WheelEvent) => {
       const target = event.target as Element | null;
       if (!target?.closest?.('[data-gds-kanban-column-header]')) {
@@ -844,12 +863,24 @@ export function KanbanBoard<
       const delta = event.deltaY !== 0 ? event.deltaY : event.deltaX;
       if (delta === 0) return;
       const rtl = getComputedStyle(viewport).direction === 'rtl';
+      if (columnSizing === 'fit') {
+        // Snapping would undo each step shorter than half a column; it resumes when the wheel rests.
+        viewport.style.scrollSnapType = 'none';
+        clearTimeout(settle);
+        settle = setTimeout(resumeSnapping, WHEEL_REST, viewport);
+      }
       viewport.scrollLeft += rtl ? -delta : delta;
       event.preventDefault();
     };
     viewport.addEventListener('wheel', onWheel, { passive: false });
-    return () => viewport.removeEventListener('wheel', onWheel);
-  }, [columnPanZone, resolvedOrientation]);
+    return () => {
+      if (settle !== undefined) {
+        clearTimeout(settle);
+        resumeSnapping(viewport);
+      }
+      viewport.removeEventListener('wheel', onWheel);
+    };
+  }, [columnPanZone, columnSizing, resolvedOrientation]);
 
   function handleColumnCollapsedChange(columnId: string, next: boolean) {
     if (!isCollapseControlled) {
@@ -1148,13 +1179,25 @@ export function KanbanBoard<
     };
   });
 
-  const equalColumns = columnSizing === 'equal' && resolvedOrientation !== 'stacked';
+  const fits = columnSizing === 'fit' && resolvedOrientation !== 'stacked';
+  const dragging = activeItem !== null;
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!fits || !dragging || !viewport) return undefined;
+    viewport.style.scrollSnapType = 'none';
+    return () => resumeSnapping(viewport);
+  }, [fits, dragging]);
+  const equalColumns = columnSizing !== 'content' && resolvedOrientation !== 'stacked';
   const minimumTrack = typeof columnWidth === 'number' ? `${columnWidth}px` : columnWidth;
-  const equalTracks = columns
-    .map((column) =>
-      (column.collapsible ?? collapsible) && collapsedIds.includes(column.id) ? 'min-content' : `minmax(${minimumTrack}, 1fr)`,
-    )
-    .join(' ');
+  const folded = columns.map((column) => (column.collapsible ?? collapsible) && collapsedIds.includes(column.id));
+  const foldedCount = folded.filter(Boolean).length;
+  const track = fits ? 'var(--kanban-column-width)' : minimumTrack;
+  const equalTracks = folded.map((isFolded) => (isFolded ? 'min-content' : `minmax(${track}, 1fr)`)).join(' ');
+  const trackStyle = {
+    display: 'grid',
+    gridTemplateColumns: equalTracks,
+    ...(fits ? { '--kanban-column-width': kanbanFitWidth(columns.length - foldedCount, foldedCount, minimumTrack) } : undefined),
+  } as CSSProperties;
 
   const columnList = (width: number | string | undefined) =>
     columns.map((column) => (
@@ -1176,7 +1219,7 @@ export function KanbanBoard<
         collapsed={(column.collapsible ?? collapsible) ? collapsedIds.includes(column.id) : undefined}
         onCollapsedChange={(next) => handleColumnCollapsedChange(column.id, next)}
         canMoveItem={canMoveItem}
-        columnSizing={equalColumns ? 'equal' : 'content'}
+        columnSizing={equalColumns ? columnSizing : 'content'}
         dropBlocked={isDropBlocked(column)}
         stickyHeader={sticky}
         onOpenItem={onOpenItem}
@@ -1205,19 +1248,21 @@ export function KanbanBoard<
           type="auto"
           scrollbarSize={8}
           offsetScrollbars
+          scrollbars={fits && !fills ? 'x' : 'xy'}
           viewportRef={viewportRef}
+          viewportProps={fits ? { 'data-gds-kanban-fit': '' } as ComponentPropsWithoutRef<'div'> : undefined}
           flex={fills ? 1 : undefined}
           mih={fills ? 0 : undefined}
           // Mantine wraps the content in an unnamed div; a one-cell grid viewport stretches it.
           styles={fills ? { viewport: { display: 'grid' } } : undefined}
         >
           <Group
-            gap="inline-gap"
+            gap={fits ? KANBAN_FIT_GAP : 'inline-gap'}
             wrap="nowrap"
             align={fills ? 'stretch' : 'flex-start'}
             mih={fills ? '100%' : undefined}
-            data-gds-kanban-column-sizing={equalColumns ? 'equal' : undefined}
-            style={equalColumns ? { display: 'grid', gridTemplateColumns: equalTracks } : undefined}
+            data-gds-kanban-column-sizing={equalColumns ? columnSizing : undefined}
+            style={equalColumns ? trackStyle : undefined}
           >
             {columnList(equalColumns ? undefined : columnWidth)}
           </Group>

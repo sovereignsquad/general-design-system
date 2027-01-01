@@ -401,6 +401,7 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-wrap-basis',
     '--gds-layout-field-min-width',
     '--gds-layout-board-column-width-compact',
+    '--gds-layout-board-column-width-min',
     '--gds-layout-grid-columns',
     '--gds-layout-content-width',
   ] as const;
@@ -490,6 +491,7 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-wrap-basis': GDS_DEFAULT_LAYOUT_AXIS.wrapBasis,
       '--gds-layout-field-min-width': GDS_DEFAULT_LAYOUT_AXIS.fieldMinWidth,
       '--gds-layout-board-column-width-compact': GDS_DEFAULT_LAYOUT_AXIS.boardColumnWidthCompact,
+      '--gds-layout-board-column-width-min': GDS_DEFAULT_LAYOUT_AXIS.boardColumnWidthMin,
       '--gds-layout-grid-columns': '12',
       '--gds-layout-content-width': 'initial',
     });
@@ -503,20 +505,22 @@ describe('layout axis (issue 698)', () => {
     expect(() => resolveGdsLayoutTokens({ containerWidths: { md: ' ' } }, 'x')).toThrow(/container width "md" is empty/);
   });
 
-  it('names the least sizes of panes, rows, fields and compact board columns, and takes a theme value', () => {
+  it('names the least sizes of panes, rows, fields and board columns, and takes a theme value', () => {
     const tokens = resolveGdsLayoutTokens();
     expect(tokens['--gds-layout-pane-min-height']).toBe('min(15rem, var(--gds-viewport-height, 100vh))');
     expect(tokens['--gds-layout-wrap-basis']).toBe('min(12rem, 100%)');
     expect(tokens['--gds-layout-side-rail-width-compact']).toBe('min(12.5rem, 30vw)');
     expect(tokens['--gds-layout-field-min-width']).toBe('min(9rem, 100%)');
     expect(tokens['--gds-layout-board-column-width-compact']).toBe('14rem');
+    expect(tokens['--gds-layout-board-column-width-min']).toBe('10rem');
     expect(tokens['--gds-layout-pane-width']).toBe('clamp(min(16rem, 40%), 26%, 30rem)');
-    const themed = resolveGdsLayoutTokens({ paneWidth: '20rem', paneMinHeight: '18rem', wrapBasis: '10rem', fieldMinWidth: '8rem', boardColumnWidthCompact: '13rem' });
+    const themed = resolveGdsLayoutTokens({ paneWidth: '20rem', paneMinHeight: '18rem', wrapBasis: '10rem', fieldMinWidth: '8rem', boardColumnWidthCompact: '13rem', boardColumnWidthMin: '11rem' });
     expect(themed['--gds-layout-pane-min-height']).toBe('18rem');
     expect(themed['--gds-layout-pane-width']).toBe('20rem');
     expect(themed['--gds-layout-wrap-basis']).toBe('10rem');
     expect(themed['--gds-layout-field-min-width']).toBe('8rem');
     expect(themed['--gds-layout-board-column-width-compact']).toBe('13rem');
+    expect(themed['--gds-layout-board-column-width-min']).toBe('11rem');
   });
 
   it('resolves the layout structure over its defaults and rejects a value outside each closed set (#1072)', () => {

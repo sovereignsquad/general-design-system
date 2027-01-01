@@ -375,6 +375,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-wrap-basis: min(12rem, 100%);
   --gds-layout-field-min-width: min(9rem, 100%);
   --gds-layout-board-column-width-compact: 14rem;
+  --gds-layout-board-column-width-min: 10rem;
   --gds-layout-grid-columns: 12;
   --gds-layout-content-width: initial;
   --gds-font-size-2xs: calc(1rem * 0.7023);
@@ -2844,6 +2845,57 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
   max-width: 100%;
   height: auto;
 }
+/*
+ * KanbanBoard columnSizing="fit": scrolling stops at a column (the board pauses this during a drag). In a narrow column
+ * the buttons of a card take a row under its text, and a header with a fold button puts the title below.
+ */
+[data-gds-kanban-fit] {
+  container-type: inline-size;
+  scroll-snap-type: x mandatory;
+}
+[data-gds-kanban-fit] [data-gds-kanban-column] {
+  scroll-snap-align: start;
+}
+[data-gds-kanban-fit] [data-gds-kanban-column]:not([data-gds-kanban-column-collapsed]) {
+  container: gds-kanban-column / inline-size;
+}
+@container gds-kanban-column (max-width: 11.5rem) {
+  [data-gds-kanban-card-row] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  [data-gds-kanban-card-row] > [data-gds-kanban-card-body] {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  [data-gds-kanban-card-row] > [data-gds-action-menu] {
+    grid-column: 2;
+  }
+}
+@container gds-kanban-column (max-width: 14.5rem) {
+  [data-gds-kanban-card-row]:has(> [data-gds-kanban-drag-handle]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  [data-gds-kanban-card-row]:has(> [data-gds-kanban-drag-handle]) > [data-gds-kanban-card-body] {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+@container gds-kanban-column (max-width: 12.5rem) {
+  [data-gds-kanban-column-header]:has([data-gds-kanban-column-toggle]) {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  [data-gds-kanban-column-header]:has([data-gds-kanban-column-toggle]) > :first-child {
+    display: contents;
+  }
+  [data-gds-kanban-column-toggle] ~ * {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
 /* `KanbanItemTitle`: the button covers the title, and links of the title lie above it. */
 [data-gds-kanban-item-title] {
   position: relative;

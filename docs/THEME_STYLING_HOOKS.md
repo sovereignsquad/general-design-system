@@ -239,6 +239,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-wrap-basis` | Width below which text takes its own row beside other content: 12rem, at most the container. Used for `basis="wrap"` of the layout parts and by `GdsSwipeActions` |
 | `--gds-layout-field-min-width` | Offered for the `miw` of a field in a row of fields: 9rem, at most the container |
 | `--gds-layout-board-column-width-compact` | Column width of `KanbanBoard` with `columnWidth="compact"` (14rem) |
+| `--gds-layout-board-column-width-min` | Used for the least readable column width of a `KanbanBoard` with `columnSizing="fit"` (10rem). A theme sets it with the layout axis's `boardColumnWidthMin` |
 | `--gds-heading-max-size` | Size an enlarged heading stops growing at: 10% of the viewport width, at least the largest heading at 100% text |
 | `--gds-stroke-width-accent` | Used for the `SemanticInset` accent stripe and the `GdsTaskRow` edge (3px) |
 | `--gds-layout-grid-columns` | Used for the column count of `GdsColumnGrid` without a `columns` prop |

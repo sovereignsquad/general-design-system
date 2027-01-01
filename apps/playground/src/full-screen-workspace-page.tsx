@@ -145,8 +145,9 @@ function Tasks() {
     >
       <KanbanBoard
         columns={DEMO_COLUMNS}
-        columnSizing="equal"
-        columnWidth="compact"
+        columnSizing="fit"
+        fillHeight
+        stickyColumnHeaders
         openItemId={opened}
         onOpenItem={(id) => {
           setOpened(id);

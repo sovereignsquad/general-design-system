@@ -111,11 +111,12 @@ A screen of an app fills the width and the height it gets. Spare width gets anot
 - Use `GdsPaneButton` for the way back to the list and the way to the details. It is hidden while the pane it goes to is on screen, so no Back button shows beside the list. To leave out something else beside the list, read `listVisible` from `useGdsPanes()`.
 - Each pane scrolls on its own and stays mounted, so its scroll position, a draft and the focus survive when the device turns.
 - A narrow container or enlarged text shows fewer panes than the class allows: two panes need 28rem, three need 44rem.
+- Give a board `columnSizing="fit"` and `fillHeight`: it shows as many whole columns as are readable in the width its pane leaves, and the scrollbar to the others stays on screen.
 - Keep a readable line by giving the width to another pane. Only pages of reading text, such as an article, hold their text in a `GdsContainer`.
 - Put Settings in a `SidebarNavSection pushToBottom`. It is the last item of the bottom bar, and at the bottom of the rail and the side bar.
 - Give every item of an adaptive navigation an `icon`: the rail shows it alone, and an item without one keeps its label there.
 
-`verify:adaptive-layout-runtime` checks the shell and the panes on phones, a tablet and a desktop: placement, no unused width or height around the panes, scrolling, turning the device, focus, right to left, safe areas and text at 200%. It checks these parts, not your page: no gate reports a page that does not use them, width a page leaves unused inside a pane, or a board, settings or sign-in page that does not follow the table. To see it on your own device, open the [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace).
+`verify:adaptive-layout-runtime` checks the shell and the panes on phones, a tablet and a desktop: placement, no unused width or height around the panes, scrolling, turning the device, focus, right to left, safe areas and text at 200%, and that a `columnSizing="fit"` board shows whole columns only. It checks these parts, not your page: no gate reports a page that does not use them, width a page leaves unused inside a pane, or a board, settings or sign-in page that does not follow the table. To see it on your own device, open the [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace).
 
 ## Anything held at the bottom
 

@@ -1,6 +1,6 @@
 // An adaptive shell and its panes use the whole screen in both orientations: navigation at the bottom
 // edge, in a rail or in a side bar, and one, two or three panes that leave no margin, scroll on their
-// own and keep their place when the device turns.
+// own and keep their place when the device turns. A board in them shows whole columns only.
 //
 // Builds scripts/fixtures/adaptive-layout from the built packages and checks it in Chrome on phones,
 // a tablet and a desktop. Safe areas are set as token values, which is not a phone with a camera.
@@ -114,6 +114,8 @@ const SCROLLS = `Object.fromEntries([...document.querySelectorAll('[data-gds-pan
 }))`;
 // Answers every media query of a script with no, so only the stylesheet can place the parts.
 const FROZEN = `if (location.search.includes('frozen')) window.matchMedia = (media) => ({ matches: false, media, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });`;
+// A headless browser has no mouse, which panning with the wheel asks for.
+const MOUSE = `if (location.search.includes('pan')) { const ask = window.matchMedia.bind(window); window.matchMedia = (media) => ask(media === '(pointer: fine)' ? 'all' : media); }`;
 const near = (a, b) => Math.abs(a - b) <= 1;
 
 try {
@@ -121,7 +123,7 @@ try {
   await client.send('Page.enable');
   await client.send('Runtime.enable');
   await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });
-  await client.send('Page.addScriptToEvaluateOnNewDocument', { source: FROZEN });
+  await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `${FROZEN}\n${MOUSE}` });
 
   const resize = async ({ width, height, touch = true }, pause = 400) => {
     await client.send('Emulation.setTouchEmulationEnabled', { enabled: touch });
@@ -297,6 +299,139 @@ try {
     check(label, state.items.every((item) => !item.covered), 'a count covers an icon or a label');
     controls(label, state, state.panes.map((pane) => pane.name));
   }
+
+  // A board shows as many whole columns as are readable, filled to both edges; the rest is a scroll away.
+  const BOARD = `(() => {
+    const board = document.querySelector('[data-gds-kanban-orientation]');
+    const viewport = board.querySelector('.mantine-ScrollArea-viewport');
+    const style = getComputedStyle(viewport);
+    const area = viewport.getBoundingClientRect();
+    const rtl = style.direction === 'rtl';
+    const start = area.left + parseFloat(style.paddingLeft);
+    const end = area.right - parseFloat(style.paddingRight);
+    const columns = [...board.querySelectorAll('[data-gds-kanban-column]')].map((column) => {
+      const rect = column.getBoundingClientRect();
+      return { left: rect.left - start, right: end - rect.right, shown: (Math.min(rect.right, area.right) - Math.max(rect.left, area.left)) / rect.width, folded: column.hasAttribute('data-gds-kanban-column-collapsed') };
+    });
+    const visible = columns.filter((column) => column.shown > 0.01);
+    const text = board.querySelector('[data-gds-kanban-item-title]').getBoundingClientRect().width / parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const bar = board.querySelector('.mantine-ScrollArea-scrollbar[data-orientation="horizontal"]')?.getBoundingClientRect();
+    return {
+      count: visible.length,
+      first: columns.indexOf(visible[0]),
+      cut: visible.filter((column) => column.shown < 0.995).length,
+      before: Math.min(...visible.map((column) => (rtl ? column.right : column.left))),
+      after: Math.min(...visible.map((column) => (rtl ? column.left : column.right))),
+      text,
+      bar: bar?.height > 0 ? { bottom: bar.bottom, height: bar.height } : null,
+      folded: visible.filter((column) => column.folded).length,
+    };
+  })()`;
+  // At the end of the scroll the last column reaches over the room kept for the vertical scrollbar.
+  const whole = (label, state, count, atEnd = false) => {
+    const shift = atEnd ? 8 : 0;
+    check(label, state.count === count, `shows ${state.count} columns, not ${count}`);
+    check(label, state.cut === 0, `${state.cut} columns are cut off`);
+    check(label, near(state.before, shift) && near(state.after, -shift), `${state.before}px are unused before the columns and ${state.after}px after them`);
+    check(label, state.text >= 6, `a card title is ${state.text}rem wide`);
+  };
+  const boardSizes = [
+    { name: 'smallest phone sideways', width: 568, height: 320, shown: 2, enlarged: 1 },
+    { name: 'short phone sideways', width: 640, height: 360, shown: 3, enlarged: 1 },
+    { ...SIZES[2], shown: 3, enlarged: 1 },
+    { ...SIZES[1], shown: 4, enlarged: 1 },
+    { ...SIZES[3], shown: 4, enlarged: 1 },
+    { ...SIZES[4], shown: 3, enlarged: 1 },
+    { ...SIZES[5], shown: 4, enlarged: 2 },
+  ];
+  for (const size of boardSizes) {
+    for (const columns of [3, 4, 5]) {
+      for (const options of ['', '&drag&fold', '&fill&drag&fold', '&locale=he']) {
+        await open(`screen=board&columns=${columns}${options}`, size);
+        const state = await run(BOARD);
+        const label = `${size.name}, ${columns} columns${options}`;
+        whole(label, state, Math.min(columns, size.shown));
+        check(label, Boolean(state.bar) === (columns > size.shown), 'the horizontal scrollbar shows without need, or is missing');
+        if (options.includes('fill') && state.bar) check(label, state.bar.bottom <= size.height, `the scrollbar ends at ${state.bar.bottom}px, under the screen`);
+      }
+      await open(`screen=board&columns=${columns}&enlarged`, size);
+      whole(`${size.name}, ${columns} columns, enlarged text`, await run(BOARD), Math.min(columns, size.enlarged));
+    }
+  }
+
+  // Scrolling stops at a column, and reaches the last one.
+  const small = boardSizes[0];
+  const viewport = "document.querySelector('[data-gds-kanban-orientation] .mantine-ScrollArea-viewport')";
+  for (const [locale, sign] of [['en', 1], ['he', -1]]) {
+    await open(`screen=board&columns=5&fill&locale=${locale}`, small);
+    for (const [by, first] of [[150, 1], [9999, 3]]) {
+      await run(`${viewport}.scrollBy({ left: ${sign * by}, behavior: 'instant' })`);
+      await wait(400);
+      const state = await run(BOARD);
+      whole(`scrolled by ${by}px, ${locale}`, state, 2, by > 1000);
+      check(`scrolled by ${by}px, ${locale}`, state.first === first, `the first column on screen is ${state.first + 1}, not ${first + 1}`);
+    }
+  }
+
+  // The wheel over a header pans by less than a column at a time, and rests at a column.
+  await open('screen=board&columns=5&fill&pan', { ...small, touch: false });
+  const header = await run("(() => { const box = document.querySelector('[data-gds-kanban-column-header]').getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + 8 }; })()");
+  for (let step = 0; step < 3; step += 1) {
+    await client.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...header, deltaX: 0, deltaY: 60 });
+    await wait(40);
+  }
+  await wait(700);
+  const panned = await run(BOARD);
+  whole('wheel over a header', panned, 2);
+  check('wheel over a header', panned.first === 1, `the first column on screen is ${panned.first + 1}, not 2`);
+
+  // A folded column is a strip, and its room goes to the others.
+  await open('screen=board&columns=3&fold', small);
+  await run("document.querySelector('[data-gds-kanban-column-toggle]').click()");
+  await wait(300);
+  const folded = await run(BOARD);
+  whole('a folded column', folded, 3);
+  check('a folded column', folded.folded === 1, `${folded.folded} columns are folded`);
+
+  // A keyboard drag goes on to a column that was off screen, and the board rests at a column after it.
+  await open('screen=board&columns=5&fill&drag', small);
+  const cards = (column) => run(`document.querySelectorAll('[data-gds-kanban-column]')[${column}].querySelectorAll('[data-gds-kanban-card]').length`);
+  const press = async (name, keyCode) => {
+    for (const type of ['keyDown', 'keyUp']) await client.send('Input.dispatchKeyEvent', { type, key: name === 'Space' ? ' ' : name, code: name, windowsVirtualKeyCode: keyCode, ...(name === 'Space' && type === 'keyDown' ? { text: ' ' } : undefined) });
+    await wait(400);
+  };
+  await run("document.querySelectorAll('[data-gds-kanban-column]')[1].querySelector('[data-gds-kanban-drag-handle]').focus()");
+  await press('Space', 32);
+  await press('ArrowRight', 39);
+  await press('ArrowRight', 39);
+  await press('Space', 32);
+  await wait(300);
+  check('keyboard drag', await cards(1) === 5 && await cards(3) === 7, `the columns hold ${await cards(1)} and ${await cards(3)} cards, not 5 and 7`);
+  const dropped = await run(BOARD);
+  whole('keyboard drag', dropped, 2);
+  check('keyboard drag', dropped.first > 1, `the first column on screen is ${dropped.first + 1}, so the card is off screen`);
+
+  // A pointer drag held at the edge scrolls on and drops in the column it reaches.
+  await open('screen=board&columns=5&fill&drag', { ...small, touch: false });
+  const grip = await run("(() => { const box = document.querySelector('[data-gds-kanban-drag-handle]').getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()");
+  await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...grip, button: 'left', clickCount: 1 });
+  for (let x = grip.x; x < small.width - 30; x += 40) {
+    await client.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: grip.y, button: 'left', buttons: 1 });
+    await wait(30);
+  }
+  await waitForCondition(client, `${viewport}.scrollLeft > 300`, { timeout: 5000 });
+  const held = { x: small.width - 150, y: grip.y };
+  await client.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...held, button: 'left', buttons: 1 });
+  await wait(300);
+  await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...held, button: 'left', clickCount: 1 });
+  await wait(500);
+  const counts = await Promise.all([0, 1, 2, 3, 4].map(cards));
+  check('pointer drag', counts[0] === 5 && counts.slice(2).includes(7), `the columns hold ${counts} cards, so none reached a column that was off screen`);
+  whole('pointer drag', await run(BOARD), 2);
+
+  // Upright, a phone stacks the columns.
+  await open('screen=board&columns=5', SIZES[0]);
+  check('phone upright, board', await run("document.querySelector('[data-gds-kanban-orientation]').dataset.gdsKanbanOrientation === 'stacked' && !document.querySelector('[data-gds-kanban-column-sizing]')"), 'the columns are not stacked');
 
   await client.close();
 } finally {

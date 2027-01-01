@@ -1420,6 +1420,21 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'adaptive-layout-detects-cut-off-board-column',
+      claim: 'Detects board columns that keep the least width, so the last one on screen is cut off',
+      file: 'packages/gds-core/src/kanbanTracks.ts',
+      find: '  return `min(${options.join(\', \')})`;\n',
+      replace: '  return least;\n',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
+      id: 'adaptive-layout-detects-scroll-between-columns',
+      claim: 'Detects a board that stops scrolling between two columns',
+      file: 'packages/gds-theme/styles.css',
+      find: '  scroll-snap-type: x mandatory;\n',
+      replace: '',
+      once: true,
     }],
   },
   {
