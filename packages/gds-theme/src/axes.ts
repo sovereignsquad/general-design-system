@@ -185,6 +185,8 @@ export interface GdsLayoutAxis {
   containerWidths?: Partial<Record<GdsContainerSize, string>>;
   /** Side rail width between the phone and desktop layouts, such as an upright tablet. */
   sideRailWidthCompact?: string;
+  /** Width of the list and information panes of a `GdsPaneLayout`; a percentage is of the layout. */
+  paneWidth?: string;
   /** Width below which text beside other content takes its own row. */
   wrapBasis?: string;
   /** Least width of a field in a row of fields. */
@@ -751,6 +753,7 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   logoWidth: 'min(10rem, 100%)',
   containerWidths: { xs: '540px', sm: '720px', md: '960px', lg: '1140px', xl: '1320px' },
   sideRailWidthCompact: 'min(12.5rem, 30vw)',
+  paneWidth: 'clamp(min(16rem, 40%), 26%, 30rem)',
   wrapBasis: 'min(12rem, 100%)',
   fieldMinWidth: 'min(9rem, 100%)',
   boardColumnWidthCompact: '14rem',
@@ -1291,6 +1294,7 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     '--gds-layout-logo-width': merged.logoWidth,
     ...Object.fromEntries(GDS_CONTAINER_SIZES.map((size) => [`--gds-layout-container-width-${size}`, containerWidths[size]!])),
     '--gds-layout-side-rail-width-compact': merged.sideRailWidthCompact,
+    '--gds-layout-pane-width': merged.paneWidth,
     '--gds-layout-wrap-basis': merged.wrapBasis,
     '--gds-layout-field-min-width': merged.fieldMinWidth,
     '--gds-layout-board-column-width-compact': merged.boardColumnWidthCompact,
