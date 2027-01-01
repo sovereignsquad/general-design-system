@@ -72,7 +72,7 @@ export const ko = {
   'gds.action.back': "뒤로",
   'gds.action.eye': '보다',
   'gds.action.eyeOff': '숨다',
-  'gds.action.help': '돕다',
+  'gds.action.help': '도움말',
   'gds.action.filter': '필터',
   'gds.action.sort': "정렬",
   'gds.action.export': "내보내기",

@@ -22,6 +22,7 @@ const LISTED_FILES = [
   'apps/playground/src/showcase-pages.tsx',
   'apps/playground/src/full-screen-chat-page.tsx',
   'apps/playground/src/full-screen-workspace-page.tsx',
+  'apps/playground/src/full-screen-sign-in-page.tsx',
   'apps/playground/src/pattern-family-meta.ts',
   'apps/playground/src/pattern-pages.tsx',
   'apps/playground/src/pattern-registry.ts',

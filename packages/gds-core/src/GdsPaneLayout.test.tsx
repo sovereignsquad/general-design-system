@@ -117,6 +117,32 @@ describe('GdsPaneLayout', () => {
     expect(screen.getByRole('button', { name: 'Details' }).querySelector('[data-gds-pane-back]')).toBeNull();
   });
 
+  it('opens a page of sections on its content, and keeps the list visible before it is measured', () => {
+    sheet.textContent = '';
+    const { container } = renderWithGds(<Chat variant="sections" />);
+    const row = container.querySelector('[data-gds-panes-row]');
+    expect(row?.getAttribute('data-view')).toBe('content');
+    expect(row?.hasAttribute('data-sections')).toBe(true);
+    expect(renderToString(<GdsProvider><Chat variant="sections" /></GdsProvider>).replaceAll('<!-- -->', '')).toContain('content list:true info:false');
+  });
+
+  it('marks no sections without a list or by default', () => {
+    const { container, rerender } = renderWithGds(<Chat variant="sections" list={undefined} />);
+    expect(container.querySelector('[data-sections]')).toBeNull();
+    rerender(<Chat />);
+    expect(container.querySelector('[data-sections]')).toBeNull();
+  });
+
+  it('scrolls the content back to its top when it shows something else', () => {
+    const { rerender } = renderWithGds(<Chat view="content" contentKey="a" />);
+    const content = screen.getByRole('region', { name: 'Conversation' });
+    content.scrollTop = 120;
+    rerender(<Chat view="content" contentKey="a" />);
+    expect(content.scrollTop).toBe(120);
+    rerender(<Chat view="content" contentKey="b" />);
+    expect(content.scrollTop).toBe(0);
+  });
+
   it('hydrates its server markup without a mismatch', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     sheet.textContent = '';

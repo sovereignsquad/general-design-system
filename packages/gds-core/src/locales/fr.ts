@@ -232,7 +232,7 @@ export const fr = {
   'gds.gdsDataTable.exportLabel': "Exporter",
   'gds.gdsDataTable.retryLabel': "Réessayer",
   'gds.gdsForm.title': "Veuillez examiner les problèmes suivants.",
-  'gds.gdsFormControls.backLabel': "Dos",
+  'gds.gdsFormControls.backLabel': "Retour",
   'gds.gdsFormControls.saveNextLabel': "Enregistrer et suivant",
   'gds.gdsFormControls.finishLabel': "Finition",
   'gds.gdsFormControls.ariaLabel': "Progrès",

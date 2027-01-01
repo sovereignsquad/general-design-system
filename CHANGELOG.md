@@ -8,6 +8,19 @@ All notable policy changes to the General Design System are recorded here.
 
 - New `KanbanBoard columnSizing="fit"`: a board shows whole columns only, as many as are readable. Columns shrink to the new `--gds-layout-board-column-width-min` (10rem, layout axis `boardColumnWidthMin`), so three fit on a phone held sideways and beside a details pane on a tablet. Where not all fit, scrolling stops where whole columns fill the board, wherever its folded columns are. In a narrow column the buttons of a card sit under its text. `"content"` and `"equal"` are unchanged.
 
+### Grouped card pages and entry pages (#1273, #1274)
+
+- New `GdsPaneLayout variant="sections"` for a page of sections of cards, such as settings or help (#1273): a `GdsTabNav` of the sections on top on `stack`, and a narrow column beside the cards otherwise. Every section has the same width, also when only some scroll, and `contentKey` opens each at its top. The column takes `--gds-layout-section-list-width`.
+- `GdsGrid minColumnWidth="card"` is the least card width of the theme (`--gds-layout-card-min-width`, 13.5rem). With `columns="auto-fit"` it gives as many card columns as fit.
+- New `AuthShell explanation` and `GdsEntryLayout` for sign-in pages and multi-step flows (#1274): the explanation beside the form where both fit, above it on an upright phone, in one reading and focus order. Both parts reach the edges of the screen, and the explanation stays in view beside a long form. `AuthShell` without an `explanation` is unchanged.
+- `GdsTabNav` also keeps the current tab in view when its width changes, such as when a device turns.
+- `verify:adaptive-layout-runtime` also checks sections of cards and entry pages in both orientations.
+- The [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace) has a help page with sections of cards, and there is a new [full-screen sign-in](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-sign-in).
+
+### Translation fixes (#1274)
+
+- "Back" is correct in French, Arabic and Hebrew form controls and actions, and "Help" in Korean.
+
 ## 7.21.0 - 2027-01-01 — Layouts that use the whole screen, and content that stays in place on an iPhone
 
 ### Anchored content stays in place after the iPhone keyboard (#1350)

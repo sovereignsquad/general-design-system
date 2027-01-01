@@ -156,6 +156,7 @@ export * from './DocsShell';
 export * from './DocsPageShell';
 export * from './ArticleShell';
 export * from './AuthShell';
+export * from './GdsEntryLayout';
 export * from './GdsDivider';
 export * from './GdsList';
 export * from './GdsPageFrame';

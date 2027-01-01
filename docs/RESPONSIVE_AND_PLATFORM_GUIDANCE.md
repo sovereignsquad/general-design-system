@@ -89,7 +89,7 @@ A screen of an app fills the width and the height it gets. Spare width gets anot
 | Chat | conversation | list, conversation | list, conversation, details |
 | Tasks | list | board of three columns | board, opened task |
 | Projects | list | list, project | list, project, information |
-| Settings, help | sections on top, one column | section list, two columns of cards | section list, three or more columns |
+| Settings, help | sections on top, one column | section list, one or two columns of cards | section list, three or more columns |
 | Sign-in, questionnaire | one column | explanation, form | explanation, form |
 
 ```tsx
@@ -112,11 +112,45 @@ A screen of an app fills the width and the height it gets. Spare width gets anot
 - Each pane scrolls on its own and stays mounted, so its scroll position, a draft and the focus survive when the device turns.
 - A narrow container or enlarged text shows fewer panes than the class allows: two panes need 28rem, three need 44rem.
 - Give a board `columnSizing="fit"` and `fillHeight`: it shows as many whole columns as are readable in the width its pane leaves, and the scrollbar to the others stays on screen.
+- A page of sections of cards, such as settings or help, is a `GdsPaneLayout variant="sections"` with a `GdsTabNav` as its list. See [the example](#sections-of-cards).
+- A sign-in page is an `AuthShell` with an `explanation`. A questionnaire or another multi-step flow is a `GdsEntryLayout`. See [the example](#explanation-and-form).
 - Keep a readable line by giving the width to another pane. Only pages of reading text, such as an article, hold their text in a `GdsContainer`.
 - Put Settings in a `SidebarNavSection pushToBottom`. It is the last item of the bottom bar, and at the bottom of the rail and the side bar.
 - Give every item of an adaptive navigation an `icon`: the rail shows it alone, and an item without one keeps its label there.
 
-`verify:adaptive-layout-runtime` checks the shell and the panes on phones, a tablet and a desktop: placement, no unused width or height around the panes, scrolling, turning the device, focus, right to left, safe areas and text at 200%, and that a `columnSizing="fit"` board shows whole columns only. It checks these parts, not your page: no gate reports a page that does not use them, width a page leaves unused inside a pane, or a board, settings or sign-in page that does not follow the table. To see it on your own device, open the [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace).
+### Sections of cards
+
+```tsx
+<GdsPaneLayout
+  variant="sections"
+  contentKey={section}
+  label="Settings"
+  list={{ label: 'Sections', content: <GdsTabNav ariaLabel="Settings" activeHref={pathname} linkComponent={Link} items={sections} /> }}
+>
+  <GdsGrid columns="auto-fit" minColumnWidth="card">{cards}</GdsGrid>
+</GdsPaneLayout>
+```
+
+- On `stack` the sections are a row of tabs above the cards. Otherwise they are a column beside them. `--gds-layout-section-list-width` is used for the width of that column.
+- `GdsGrid columns="auto-fit" minColumnWidth="card"` shows one more column wherever it fits, and the cards share the rest of the width. The theme token `--gds-layout-card-min-width` is used for the least width of a card. A section with a single card stretches it across the width: join such a section with another.
+- Every section has the same width. Room for the scrollbar is kept, also in a section that does not scroll.
+- Give each section its own address. Pass its id as `contentKey`, so it opens at its top.
+
+### Explanation and form
+
+```tsx
+<AuthShell title="Sign in" explanation={<Benefits />} safeArea="all">{form}</AuthShell>
+
+<GdsEntryLayout component="main" safeArea="all" explanation={<><PageTitle>Your plan</PageTitle><BodyText>Three questions.</BodyText></>}>
+  <GdsWizardStepper steps={steps} activeStep={step} onStepChange={setStep} titleOrder={2} focusTitle>{fields}</GdsWizardStepper>
+</GdsEntryLayout>
+```
+
+- The explanation comes first in reading and focus order in both arrangements. On an upright phone it is above the form, so keep it to a few lines.
+- Two columns need 34rem; enlarged text below that gets one.
+- In an app shell use `height="parent"`, with `contentLayout="anchored"` and `shellPadding={0}` on the `DiscoveryShell`.
+
+`verify:adaptive-layout-runtime` checks the shell and the panes on phones, a tablet and a desktop: placement, no unused width or height around the panes, scrolling, turning the device, focus, right to left, safe areas and text at 200%, and that a `columnSizing="fit"` board shows whole columns only. It also checks the number and width of the card columns, that switching sections keeps the width, and that a sign-in form and a questionnaire of two fields fit a phone held sideways. It checks these parts, not your page: no gate reports a page that does not use them, width a page leaves unused inside a pane, or a board, settings or sign-in page that does not follow the table. To see it on your own device, open the [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace) or the [full-screen sign-in](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-sign-in).
 
 ## Anything held at the bottom
 

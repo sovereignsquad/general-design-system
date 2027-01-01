@@ -217,6 +217,12 @@ export function LiveProofsPage() {
               description: 'Navigation and columns that use the whole screen. Rotate a phone or a tablet to see the list, the content and the details rearrange.',
               href: '/general-design-system/live-proofs/full-screen-workspace',
             },
+            {
+              id: 'full-screen-sign-in',
+              title: 'Full-Screen Sign-In',
+              description: 'A sign-in page and a short questionnaire. The explanation is above the form on an upright phone and beside it on every wider screen.',
+              href: '/general-design-system/live-proofs/full-screen-sign-in',
+            },
           ]}
         />
       </ReferenceSection>

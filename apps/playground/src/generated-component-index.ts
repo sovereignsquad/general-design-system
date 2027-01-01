@@ -1304,6 +1304,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "GdsEntryLayout",
+    "status": "registered",
+    "home": {
+      "id": "auth-shells",
+      "family": "access",
+      "section": "Auth, Share, & Access"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsErrorPageTemplate",
     "status": "registered",
     "home": {

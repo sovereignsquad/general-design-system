@@ -504,7 +504,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Auth, Share, & Access',
     summary: 'Auth entry surfaces must own title, helper/error placement, and canonical social-auth positioning.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'AuthShell',
+    sourceComponent: 'AuthShell / GdsEntryLayout',
   },
   {
     id: 'social-auth-buttons',

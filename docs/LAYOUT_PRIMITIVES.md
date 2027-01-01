@@ -55,7 +55,7 @@ The accepted values are the types in `packages/gds-core/src/LayoutPrimitives.tsx
 - breakpoints (`GdsLayoutBreakpoint`): `base`, `xs`, `sm`, `md`, `lg`, `xl`
 - spacing for `gap`, `padding`, `margin` and `bleed` (`GdsLayoutToken`): `0`, `none`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`. `2xl` is `xl × 1.5`, declared by the layout primitives separately from the density-axis `2xl`. `3xl` is not accepted.
 - `grow` and `basis`, used for an item of a wrapping row: `grow` takes the space left over; `basis` (`GdsLayoutBasis`) is the width it starts from and wraps below, `wrap` (`--gds-layout-wrap-basis`) or a width of the next list
-- widths for `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth` and `GdsGrid` `minColumnWidth` (`GdsLayoutSize`): the spacing names except `0`, plus `tile` (a narrow column for picture tiles), `aside`, `content`, `narrow`, `page`, `wide`, `full`. The named widths are fixed `rem` values, not axis tokens.
+- widths for `maxWidth`, `GdsContainer` `size`, `GdsSidebar` `sidebarWidth` and `GdsGrid` `minColumnWidth` (`GdsLayoutSize`): the spacing names except `0`, plus `tile` (a narrow column for picture tiles), `card` (the least width of a card), `aside`, `content`, `narrow`, `page`, `wide`, `full`. The named widths are fixed `rem` values, not axis tokens, except `card`. Use it for the columns of a card grid: a theme sets it as `--gds-layout-card-min-width`.
 
 How these steps compare with Mantine props, `safeStyle` and the axis variables, and which values have no step, is in [`SAFE_STYLING.md`](SAFE_STYLING.md#spacing-size-and-type-steps-by-prop).
 
@@ -210,6 +210,8 @@ bounds layout rather than illustrating a phone.
 | two-column hero/detail split | `GdsSplit` |
 | sidebar/content frame | `GdsSidebar` |
 | list, content and details that fill the screen and scroll on their own | `GdsPaneLayout` ([layouts](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display)) |
+| settings or help page with a section menu beside its cards | `GdsPaneLayout variant="sections"` with `GdsGrid columns="auto-fit" minColumnWidth="card"` ([layout](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#sections-of-cards)) |
+| explanation beside a form or a questionnaire | `GdsEntryLayout`, or `AuthShell explanation` for sign-in ([layout](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#explanation-and-form)) |
 | negative-margin full-bleed section | `GdsBleed` |
 | page max-width wrapper | `GdsContainer` |
 

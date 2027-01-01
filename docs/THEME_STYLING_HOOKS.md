@@ -219,15 +219,24 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-reading-max-width` | Used for maximum line length of the `ArticleShell` reading column |
 | `--gds-layout-header-height-tall` | Used for the header height of a `tall` header style in `DiscoveryShell` and the default header height of `PublicShell` |
 | `--gds-layout-rail-width` | Used for width of an icon-only `rail` sidebar in `DiscoveryShell` |
-| `--gds-layout-lede-max-width` | Used for maximum width of the lede under a page title in `GdsPageTemplates` and the gds-admin `WorkspaceHeader` |
+| `--gds-layout-sidebar-width` | Used for the width of the `DiscoveryShell` side bar with labels (280px). A theme sets it with the layout axis's `sidebarWidth` |
+| `--gds-layout-footer-height` | Used for the height of a fixed shell footer (68px) in `DiscoveryShell`, `PublicShell` and `DocsShell` |
+| `--gds-layout-bottom-bar-height` | Used for the height of a phone bottom bar (64px) without its safe area, and to lift a toast above that bar |
+| `--gds-layout-content-bottom-padding` | Used for the room that `PublicShell` keeps under its content so that the bottom bar covers nothing: the bar height and one `xl` space |
+| `--gds-layout-nav-item-height` | Used for the least height of an item in an adaptive navigation (44px) |
+| `--gds-layout-list-rail-width` | Used for the width of the `GdsSidePanelLayout` panel and of the list that stands beside the map in a split `BrowseCanvas` (480px) |
+| `--gds-layout-sheet-top-radius` | Used for the upper corners of a bottom `GdsSheet`, which slides from below; follows the `sheet` radius of the theme |
+| `--gds-layout-lede-max-width` | Used for maximum width that keeps lines readable in the lede under a page title in `GdsPageTemplates` and the gds-admin `WorkspaceHeader`, and of the explanation beside a form in `GdsEntryLayout` |
 | `--gds-accent-ink-share` | Used for the text of `AccentPanel variant="soft-outline"` in the light scheme: the share of the dark end of the tone, `100%` by default. `createBrandTheme` sets `0%` for a page that is dark there |
-| `--gds-layout-form-max-width` | Used for width of the `AuthShell` form column |
+| `--gds-layout-form-max-width` | Used for the width that form fields share in the form column of `AuthShell` and `GdsEntryLayout` |
 | `--gds-layout-sheet-height` | Offered for the `size` of a bottom sheet: 80% of the visible viewport, at most 37.5rem |
 | `--gds-layout-notice-max-height` | Offered for the `mah` of a notice that scrolls: 40% of the visible viewport |
-| `--gds-layout-menu-max-height` | Offered for the `mah` of a scrolling list or menu: the smaller of 15rem and 40% of the visible viewport |
+| `--gds-layout-menu-max-height` | Offered as the `mah` of a scrolling list or menu. Use it when the list opens over other content: the smaller of 15rem and 40% of the visible viewport |
 | `--gds-layout-header-min-height` | Lowest the default header of `DiscoveryShell` and `PublicShell` may be (3.25rem) |
 | `--gds-layout-pane-min-height` | Offered as the least height of a scrolling pane: 15rem, at most the visible viewport |
-| `--gds-layout-pane-width` | Used for the list and information panes of `GdsPaneLayout`: 26% of the layout, from 16rem (at most 40%) to 30rem. A theme sets it with the layout axis's `paneWidth` |
+| `--gds-layout-pane-width` | Used for the width of the side panes of `GdsPaneLayout`, its list and its information: 26% of the layout, from 16rem (at most 40%) to 30rem. A theme sets this width with the layout axis's `paneWidth` |
+| `--gds-layout-section-list-width` | Used for the section list of `GdsPaneLayout variant="sections"`: 20% of the layout, from 12rem (at most 40%) to 18rem. A theme sets it with the layout axis's `sectionListWidth` |
+| `--gds-layout-card-min-width` | Used for `GdsGrid minColumnWidth="card"`: the least width of a card, 13.5rem. A theme sets it with the layout axis's `cardMinWidth` |
 | `--gds-layout-container-width-xs` | Used for `Container` `size="xs"` (540px), and for content that must line up with that container |
 | `--gds-layout-container-width-sm` | Used for `Container` `size="sm"` (720px), and for content that must line up with that container |
 | `--gds-layout-container-width-md` | Used for `Container` `size="md"` (960px, the default), and for content that must line up with that container |

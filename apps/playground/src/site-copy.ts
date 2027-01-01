@@ -315,6 +315,20 @@ const siteRouteLabels = {
     ko: '전체 화면 작업 공간',
     ja: '全画面ワークスペース',
   },
+  'demo-full-screen-sign-in': {
+    en: 'Full-Screen Sign-In',
+    de: 'Vollbild-Anmeldung',
+    fr: 'Connexion en plein écran',
+    it: 'Accesso a schermo intero',
+    es: 'Inicio de sesión a pantalla completa',
+    ru: 'Вход на весь экран',
+    he: 'כניסה במסך מלא',
+    ar: 'تسجيل الدخول بملء الشاشة',
+    hu: 'Teljes képernyős bejelentkezés',
+    zh: '全屏登录',
+    ko: '전체 화면 로그인',
+    ja: '全画面サインイン',
+  },
 } as const;
 
 export function getSiteRouteLabel(routeId: string, fallbackLabel: string, locale: string) {

@@ -12,7 +12,7 @@ export type GdsLayoutBreakpoint = 'base' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
  */
 export type GdsLayoutToken = 0 | 'none' | '3xs' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | GdsSpaceRoleKey;
 /** Width/size token: the spacing tokens plus named content widths (`tile`, `aside`, `content`, `narrow`, `page`, `wide`) and `full` (100%). */
-export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'tile' | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
+export type GdsLayoutSize = Exclude<GdsLayoutToken, 0 | GdsSpaceRoleKey> | 'tile' | 'card' | 'aside' | 'content' | 'narrow' | 'page' | 'wide' | 'full';
 /**
  * Width from which an item of a wrapping row grows: `wrap` is the theme's `--gds-layout-wrap-basis`,
  * the width below which text beside other content takes its own row; or a size token.
@@ -177,6 +177,7 @@ const sizeTokenMap: Record<GdsLayoutSize, string> = {
   xl: 'var(--mantine-spacing-xl)',
   '2xl': 'calc(var(--mantine-spacing-xl) * 1.5)',
   tile: '9rem',
+  card: 'var(--gds-layout-card-min-width)',
   aside: '18rem',
   content: '42rem',
   narrow: '56rem',
@@ -469,7 +470,7 @@ function resolveGridColumns(columns: number | 'auto-fit' | 'auto-fill' | undefin
   return 'repeat(1, minmax(0, 1fr))';
 }
 
-/** Equal-width CSS grid (`columns` defaults to 1 at base, 2 from `md`); `auto-fit`/`auto-fill` pack tracks by `minColumnWidth`. */
+/** Equal-width CSS grid (`columns` defaults to 1 at base, 2 from `md`); `auto-fit`/`auto-fill` pack tracks by `minColumnWidth`, and `minColumnWidth="card"` is the least card width of the theme (`--gds-layout-card-min-width`). */
 export const GdsGrid = forwardRef<HTMLElement, GdsGridProps>(function GdsGrid({
   columns = { base: 1, md: 2 },
   minColumnWidth = 'content',

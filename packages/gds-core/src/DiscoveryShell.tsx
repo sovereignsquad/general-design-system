@@ -427,7 +427,7 @@ export function DiscoveryShell({
   };
   const ownNavigation = !adaptive && !atTop && !bottomBar;
   const adaptiveStyle = adaptive && sidebarWidthProp !== undefined
-    ? ({ '--gds-adaptive-sidebar-width': typeof sidebarWidthProp === 'number' ? rem(sidebarWidthProp) : sidebarWidthProp } as CSSProperties)
+    ? ({ '--adaptive-sidebar-width': typeof sidebarWidthProp === 'number' ? rem(sidebarWidthProp) : sidebarWidthProp } as CSSProperties)
     : undefined;
   const NavigationRegion = atEnd ? MantineAppShell.Aside : MantineAppShell.Navbar;
 
