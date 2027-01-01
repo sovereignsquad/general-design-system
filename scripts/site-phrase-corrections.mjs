@@ -2466,6 +2466,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Yes": "כן",
     "permission denied": "הגישה נדחתה",
     "Retry upload": "ניסיון חוזר להעלאה",
+    "Add to basket": "הוספה לסל",
     "Add member": "הוספת חבר",
     "Add to Map": "הוספה למפה",
     "Add to order": "הוספה להזמנה",

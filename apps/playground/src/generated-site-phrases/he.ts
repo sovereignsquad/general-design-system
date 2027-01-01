@@ -161,7 +161,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Add row": "הוספת שורה",
   "Add the required data before this view can show a reliable result.": "הוסף את הנתונים הדרושים לפני שתצוגה זו תוכל להציג תוצאה אמינה.",
   "Add the stylesheets:": "הוסיפו את גיליונות הסגנון:",
-  "Add to basket": "הוסף לסל",
+  "Add to basket": "הוספה לסל",
   "Add to Map": "הוספה למפה",
   "Add to order": "הוספה להזמנה",
   "Add to the gift box": "הוספה לקופסת המתנה",
