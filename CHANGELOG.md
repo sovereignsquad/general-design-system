@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Anchored content stays in place after the iPhone keyboard (#1350)
+
+- The content of `DiscoveryShell contentLayout="anchored"` is fixed to the screen like its header and bottom bar. Before, it was in the flow of the page, and an iPhone that left the page scrolled after the keyboard closed kept it too high, with an empty band above the bottom bar on every page of the app.
+
 ### Layouts that use the whole screen (#1270, #1271, #1272, #1277)
 
 - New layout classes: a screen is `stack` (phone upright), `split` (phone sideways, tablet upright) or `full` (tablet sideways, desktop), from its width, height and orientation. `useGdsLayoutClass` returns the class and `gdsLayoutClassQuery` exports the media queries.

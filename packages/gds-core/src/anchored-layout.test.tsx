@@ -92,7 +92,7 @@ describe('DiscoveryShell contentLayout="anchored"', () => {
 
   it('gives the content the height between the header and the footer', () => {
     renderWithGds(<DiscoveryShell contentLayout="anchored" sidebar={<a href="/">Home</a>}><p>Content</p></DiscoveryShell>);
-    expect(main().style.height).toBe('100dvh');
+    expect(main()).toHaveStyle({ position: 'fixed', top: '0px', right: '0px', bottom: '0px', left: '0px' });
     expect(main().style.overflow).toBe('clip');
     expect(main()).toHaveAttribute('data-gds-content-layout', 'anchored');
     expect(main().querySelector('[data-gds-anchored-content]')).toHaveTextContent('Content');
@@ -164,7 +164,7 @@ describe('DiscoveryShell contentLayout="anchored"', () => {
 
   it('leaves a page-layout shell as it was', () => {
     renderWithGds(<DiscoveryShell sidebar={<a href="/">Home</a>}><p>Content</p></DiscoveryShell>);
-    expect(main().style.height).toBe('');
+    expect(main().style.position).toBe('');
     expect(main().querySelector('[data-gds-anchored-content]')).toBeNull();
   });
 });
