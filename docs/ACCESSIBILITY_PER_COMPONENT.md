@@ -122,6 +122,13 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - Docked, the panel is a non-modal region named by its title: focus is not moved or trapped, and Escape does not close it. Its close button returns focus to `invokerId`.
 - Below `dockFrom` it is a `GdsSidePanel` dialog with focus trap and Escape.
 
+### GdsPaneLayout (`@sovereignsquad/gds-core`)
+
+- Each pane is a named, focusable region, so it scrolls from the keyboard. Reading and focus order is list, content, information, also right to left.
+- A pane that is not on screen is `visibility: hidden`: out of the tab order and the accessibility tree.
+- When the pane that holds the focus leaves the screen, by `view` or because the device turned, focus moves to the pane that shows. Focus outside the panes, or in a pane that stays, does not move.
+- `GdsPaneButton` is hidden while its pane is on screen. Its arrow points the other way right to left.
+
 ### GdsAnchoredLayout (`@sovereignsquad/gds-core`)
 
 - The scrolling part is focusable and scrolls with the keyboard; with `label` it is a named region. The bottom block follows it in reading and focus order.

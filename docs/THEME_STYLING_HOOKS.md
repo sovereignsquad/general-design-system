@@ -227,6 +227,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-layout-menu-max-height` | Offered for the `mah` of a scrolling list or menu: the smaller of 15rem and 40% of the visible viewport |
 | `--gds-layout-header-min-height` | Lowest the default header of `DiscoveryShell` and `PublicShell` may be (3.25rem) |
 | `--gds-layout-pane-min-height` | Offered as the least height of a scrolling pane: 15rem, at most the visible viewport |
+| `--gds-layout-pane-width` | Used for the list and information panes of `GdsPaneLayout`: 26% of the layout, from 16rem (at most 40%) to 30rem. A theme sets it with the layout axis's `paneWidth` |
 | `--gds-layout-container-width-xs` | Used for `Container` `size="xs"` (540px), and for content that must line up with that container |
 | `--gds-layout-container-width-sm` | Used for `Container` `size="sm"` (720px), and for content that must line up with that container |
 | `--gds-layout-container-width-md` | Used for `Container` `size="md"` (960px, the default), and for content that must line up with that container |

@@ -1111,6 +1111,9 @@ use its `navigation` prop. The option travels as `theme.other.gdsLayoutStructure
 field by hand. It belongs to the theme object, so it stays when the reader picks another preset in a
 theme picker.
 
+`DiscoveryShell navigation="adaptive"` is a prop value only: it places the navigation by the layout class
+of the screen and does not read `navigation`, `sidebarStyle` or `phoneNavigation`.
+
 `auto` means each shell's own default. A shell prop (`navigation`, `sidebarStyle`, `headerStyle`,
 `phoneNavigation`, `headerAlign`, `contentWidth`) overrides the theme. At phone width every
 placement except a bottom bar opens the navigation from the header toggle. `SidebarNav` reads
