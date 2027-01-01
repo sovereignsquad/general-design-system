@@ -86,7 +86,9 @@ describe('useGdsLayoutClass', () => {
     const queries = [...block.matchAll(/@media ([^{]+) \{/g)].map(([, query]) => query);
     const { split, full } = gdsLayoutClassQuery;
     const not = [split, full].flatMap((query) => query.split(', ')).map((branch) => `not all and ${branch}`);
+    // GdsEntryLayout takes wider padding from the height at which `full` starts.
+    const tall = full.match(/\(min-height: [^)]+\)/)![0];
     expect(queries.length).toBeGreaterThan(4);
-    expect(new Set(queries)).toEqual(new Set([split, full, ...not, '(forced-colors: none)']));
+    expect(new Set(queries)).toEqual(new Set([split, full, ...not, '(forced-colors: none)', '(forced-colors: active)', tall]));
   });
 });

@@ -208,6 +208,7 @@ import {
   GdsDecisionCard,
   GdsAccessibilityModeSwitch,
   GdsContextSwitcher,
+  GdsEntryLayout,
   GdsPaneButton,
   GdsPaneLayout,
   type GdsPaneName,
@@ -4254,23 +4255,31 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <PublicNav activeId="patterns" items={[{ id: 'overview', label: 'Overview', href: '/general-design-system/' }, { id: 'install', label: 'Install', href: '/general-design-system/install' }]} />;
     case 'auth-shells':
       return (
-        <BoundedPreviewSurface minHeight="28rem">
-          <GdsPageFrame component="div">
-            <AuthShell
-              title="Sign in to GDS"
-              titleOrder={3}
-              description="Canonical auth placement with provider errors, guest entry, and support fallback."
-              intent="sign-in"
-              error="The last provider attempt timed out. Choose a provider, retry, or continue as guest if your product allows it."
-              socialAuth={<SocialAuthButtons layout="grid" providers={[{ id: 'google', policyNote: 'Approved by identity policy.' }, { id: 'github', tenantDisabledReason: 'Disabled by tenant policy.' }]} />}
-              guestAction={<Button variant="default" size="compact-sm" type="button">Continue as guest</Button>}
-              supportAction={<Button variant="default" size="compact-sm" type="button">Contact support</Button>}
-              helper="Keep provider logic in the app; keep layout in GDS."
-            >
-              <BodyText>Social auth remains part of the shared auth shell contract.</BodyText>
-            </AuthShell>
-          </GdsPageFrame>
-        </BoundedPreviewSurface>
+        <GdsStack gap="md">
+          <BoundedPreviewSurface minHeight="28rem">
+            <GdsPageFrame component="div">
+              <AuthShell
+                title="Sign in to GDS"
+                titleOrder={3}
+                description="Canonical auth placement with provider errors, guest entry, and support fallback."
+                intent="sign-in"
+                error="The last provider attempt timed out. Choose a provider, retry, or continue as guest if your product allows it."
+                socialAuth={<SocialAuthButtons layout="grid" providers={[{ id: 'google', policyNote: 'Approved by identity policy.' }, { id: 'github', tenantDisabledReason: 'Disabled by tenant policy.' }]} />}
+                guestAction={<Button variant="default" size="compact-sm" type="button">Continue as guest</Button>}
+                supportAction={<Button variant="default" size="compact-sm" type="button">Contact support</Button>}
+                helper="Keep provider logic in the app; keep layout in GDS."
+              >
+                <BodyText>Social auth remains part of the shared auth shell contract.</BodyText>
+              </AuthShell>
+            </GdsPageFrame>
+          </BoundedPreviewSurface>
+          <GdsViewportFrame width="expanded" height="24rem" label="Frame as wide as this page column">
+            <GdsEntryLayout height="parent" explanation={<><CardTitle order={3}>Three short questions</CardTitle><BodyText>The explanation is beside the form where both fit, and above it otherwise.</BodyText></>}>
+              <TextInput label="Your answer" size="md" />
+            </GdsEntryLayout>
+          </GdsViewportFrame>
+          <GdsInlineLink href="/general-design-system/live-proofs/full-screen-sign-in">Open the full-screen sign-in</GdsInlineLink>
+        </GdsStack>
       );
     case 'social-auth-buttons':
       return <SocialAuthButtons layout="grid" providers={[{ id: 'google' }, { id: 'apple' }, { id: 'github', error: 'Provider returned an error.' }, { id: 'microsoft', tenantDisabledReason: 'Tenant policy disabled Microsoft.' }]} />;

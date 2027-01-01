@@ -222,6 +222,8 @@ export function createCdpClient(webSocketDebuggerUrl) {
     socket.addEventListener('open', () => {
       resolve({
         send(method, params = {}) {
+          // A closed socket drops what is sent to it without an error.
+          if (socket.readyState !== WebSocket.OPEN) return Promise.reject(new Error(`DevTools socket is closed; ${method} was not sent.`));
           id += 1;
           socket.send(JSON.stringify({ id, method, params }));
           return new Promise((commandResolve, commandReject) => {
@@ -309,7 +311,7 @@ export async function waitForReady(client, { timeout = 12000, interval = 200 } =
       if (content && content.querySelector(':scope > [data-gds-state-block="loading"]')) return false;
       const scope = content ?? document;
       const outsideFooter = (el) => !el.closest('[data-gds-docs-shell-page-footer]');
-      const surface = [...scope.querySelectorAll('.mantine-Card-root,.mantine-Paper-root,[data-gds-owned-contrast],[data-gds-local-contrast],[data-gds-anchored-layout],[data-gds-panes]')].some((el) => outsideFooter(el) && visible(el));
+      const surface = [...scope.querySelectorAll('.mantine-Card-root,.mantine-Paper-root,[data-gds-owned-contrast],[data-gds-local-contrast],[data-gds-anchored-layout],[data-gds-panes],[data-gds-entry]')].some((el) => outsideFooter(el) && visible(el));
       const footer = content?.querySelector('[data-gds-docs-shell-page-footer]');
       const text = ((content ?? document.body)?.innerText || '').length - (footer?.innerText.length ?? 0);
       return surface && text >= 120;

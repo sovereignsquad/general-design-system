@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
-import { disposeBrowser, pickDevToolsPort, stopWithProcess, waitForCondition, waitForSettledLayout } from './browser-runtime.mjs';
+import { createCdpClient, disposeBrowser, pickDevToolsPort, stopWithProcess, waitForCondition, waitForSettledLayout } from './browser-runtime.mjs';
 
 describe('pickDevToolsPort (#967)', () => {
   it('never returns a port Node fetch() refuses', () => {
@@ -22,6 +22,29 @@ describe('pickDevToolsPort (#967)', () => {
   it('Node fetch() rejects port 10080, the reason it is excluded', async () => {
     const response = await fetch('http://127.0.0.1:10080/').catch((error) => error);
     expect(String(response.cause?.message ?? response.message)).toContain('bad port');
+  });
+});
+
+describe('createCdpClient', () => {
+  it('rejects a command sent after the socket closed', async () => {
+    class ClosingSocket extends EventTarget {
+      static OPEN = 1;
+      readyState = 1;
+      constructor() {
+        super();
+        queueMicrotask(() => this.dispatchEvent(new Event('open')));
+      }
+      send() {}
+    }
+    const created = [];
+    vi.stubGlobal('WebSocket', class extends ClosingSocket { constructor() { super(); created.push(this); } });
+    try {
+      const client = await createCdpClient('ws://127.0.0.1:1/devtools');
+      created[0].readyState = 3;
+      await expect(client.send('Page.enable')).rejects.toThrow('Page.enable was not sent');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

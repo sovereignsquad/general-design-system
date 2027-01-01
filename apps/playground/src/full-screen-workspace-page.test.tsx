@@ -28,5 +28,14 @@ describe('full-screen workspace page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Move the navigation to the side' }));
     expect(view()).toBe('info');
     expect(screen.getByRole('heading', { level: 2, name: 'Move the navigation to the side' })).toBeTruthy();
+
+    await userEvent.click(screen.getByRole('link', { name: 'Help' }));
+    expect(document.querySelector('[data-gds-panes-row]')?.hasAttribute('data-sections')).toBe(true);
+    await userEvent.click(screen.getByRole('link', { name: 'Keyboard' }));
+    expect(window.location.search).toBe('?help=keyboard');
+    expect(screen.getByRole('heading', { level: 2, name: 'Keyboard' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: /^Messages/ }));
+    expect(window.location.search).toBe('');
+    expect(view()).toBe('list');
   }, routeFlowTimeout);
 });

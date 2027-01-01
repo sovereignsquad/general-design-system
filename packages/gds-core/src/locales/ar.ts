@@ -232,7 +232,7 @@ export const ar = {
   'gds.gdsDataTable.exportLabel': "يصدّر",
   'gds.gdsDataTable.retryLabel': "أعد المحاولة",
   'gds.gdsForm.title': "يرجى مراجعة القضايا التالية.",
-  'gds.gdsFormControls.backLabel': "خلف",
+  'gds.gdsFormControls.backLabel': "رجوع",
   'gds.gdsFormControls.saveNextLabel': "حفظ والتالي",
   'gds.gdsFormControls.finishLabel': "ينهي",
   'gds.gdsFormControls.ariaLabel': "تقدم",

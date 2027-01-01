@@ -1,6 +1,8 @@
 // An adaptive shell and its panes use the whole screen in both orientations: navigation at the bottom
 // edge, in a rail or in a side bar, and one, two or three panes that leave no margin, scroll on their
 // own and keep their place when the device turns. A board in them shows whole columns only.
+// A page of sections of cards fills its width with card columns, and a sign-in page or a questionnaire
+// sets its explanation beside the form.
 //
 // Builds scripts/fixtures/adaptive-layout from the built packages and checks it in Chrome on phones,
 // a tablet and a desktop. Safe areas are set as token values, which is not a phone with a camera.
@@ -112,6 +114,45 @@ const SCROLLS = `Object.fromEntries([...document.querySelectorAll('[data-gds-pan
   const part = pane.querySelector('[data-gds-anchored-scroll]') ?? pane;
   return [pane.dataset.gdsPane, part.scrollTop];
 }))`;
+// A page of sections: the card columns, the room they fill, and the tab of the current section.
+const SECTIONS = `(() => {
+  const content = document.querySelector('[data-gds-pane="content"]');
+  const cards = [...content.querySelectorAll('[data-card]')].map((card) => card.getBoundingClientRect());
+  const style = getComputedStyle(content);
+  const strip = document.querySelector('[data-gds-tab-nav] > ul').getBoundingClientRect();
+  const tab = document.querySelector('[data-gds-tab-nav] [aria-current]').getBoundingClientRect();
+  return {
+    columns: new Set(cards.map((card) => Math.round(card.left))).size,
+    used: Math.max(...cards.map((card) => card.right)) - Math.min(...cards.map((card) => card.left)),
+    room: content.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+    width: content.clientWidth,
+    top: content.scrollTop,
+    tabShown: tab.left >= strip.left - 1 && tab.right <= strip.right + 1 && tab.width >= 44 && tab.height >= 44,
+  };
+})()`;
+const ENTRY = `(() => {
+  const rect = (node) => node && node.getBoundingClientRect().toJSON();
+  // The shell keeps room for focus rings around its content, outside the visible edge.
+  const inside = (node) => {
+    const { left, top, right, bottom } = node.getBoundingClientRect();
+    const room = parseFloat(getComputedStyle(node).paddingLeft);
+    return { left: left + room, top: top + room, right: right - room, bottom: bottom - room };
+  };
+  const part = (name) => document.querySelector('[data-gds-entry-part="' + name + '"]');
+  const main = document.querySelector('[data-gds-anchored-content]');
+  return {
+    width: innerWidth,
+    height: innerHeight,
+    overX: document.documentElement.scrollWidth - innerWidth,
+    overY: document.documentElement.scrollHeight - innerHeight,
+    area: main ? inside(main) : { left: 0, top: 0, right: innerWidth, bottom: innerHeight },
+    explanation: rect(part('explanation')),
+    form: rect(part('form')),
+    heading: rect(part('explanation').querySelector('h1, h2')),
+    fields: [...part('form').querySelectorAll('input, button')].map(rect),
+    texts: [...document.querySelectorAll('[data-gds-entry-body] > *')].map(rect),
+  };
+})()`;
 // Answers every media query of a script with no, so only the stylesheet can place the parts.
 const FROZEN = `if (location.search.includes('frozen')) window.matchMedia = (media) => ({ matches: false, media, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });`;
 // A headless browser has no mouse, which panning with the wheel asks for.
@@ -130,11 +171,11 @@ try {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: touch });
     await wait(pause);
   };
-  const open = async (query, size) => {
+  const open = async (query, size, ready = '[data-gds-adaptive-nav]') => {
     await resize(size, 0);
     await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/?${query}` });
     await wait(100);
-    if (!await waitForCondition(client, "document.querySelector('[data-gds-adaptive-nav]')", { timeout: 15000 })) throw new Error(`${query}: the page did not become ready`);
+    if (!await waitForCondition(client, `document.querySelector('${ready}')`, { timeout: 15000 })) throw new Error(`${query}: the page did not become ready`);
     await wait(500);
   };
   const run = (expression) => evaluate(client, expression);
@@ -214,9 +255,97 @@ try {
     check(`${size.name}, footer`, Boolean(footer.footer) === (size.layout === 'stack') && Boolean(footer.nav) === (size.layout !== 'stack'), 'the footer does not take the place of the navigation in the bottom bar only');
   }
 
+  const desktop = SIZES.at(-1);
+  // A page of sections: the choice on top on `stack`, beside the cards otherwise, and cards in every
+  // column that fits.
+  const CARD_COLUMNS = { 390: 1, 844: 2, 667: 1, 820: 2, 1180: 3, 1440: 4 };
+  const sectioned = (label, state, size) => {
+    if (size.layout !== 'stack') return filled(label, state, { ...size, panes: ['list', 'content'] });
+    const [list, content] = state.panes;
+    check(label, state.panes.length === 2 && content?.name === 'content', `shows ${state.panes.map((pane) => pane.name)}, not the sections above the content`);
+    if (!content) return undefined;
+    check(label, near(list.box.top, state.header.bottom) && near(list.box.bottom, content.box.top) && near(content.box.bottom, state.nav.top), `the sections end at ${list.box.bottom}px, the content runs from ${content.box.top}px to ${content.box.bottom}px`);
+    check(label, [list, content].every((pane) => near(pane.box.width, state.width)), 'a part does not use the width');
+    return check(label, state.overY <= 0 && state.overX <= 0, 'the page is larger than the screen');
+  };
+  for (const size of SIZES) {
+    for (const extra of ['', '&frozen', '&locale=he&scheme=dark']) {
+      const label = `${size.name}, sections${extra}`;
+      await open(`screen=settings&section=help${extra}`, size);
+      sectioned(label, await probe(), { ...size, rtl: extra.includes('he') });
+      const cards = await run(SECTIONS);
+      check(label, cards.columns === CARD_COLUMNS[size.width], `shows ${cards.columns} columns of cards, not ${CARD_COLUMNS[size.width]}`);
+      check(label, near(cards.used, cards.room), `the cards use ${cards.used}px of ${cards.room}px`);
+      check(label, cards.tabShown, 'the current section is scrolled out of the list');
+    }
+    const label = `${size.name}, switching sections`;
+    const { width } = await run(SECTIONS);
+    for (const id of ['privacy', 'language', 'devices', 'notifications', 'help']) {
+      await run("document.querySelector('[data-gds-pane=\"content\"]').scrollTop = 200");
+      await run(`document.querySelector('[href="#${id}"] span').click()`);
+      await wait(80);
+      const cards = await run(SECTIONS);
+      check(label, near(cards.width, width), `the content is ${cards.width}px wide for ${id}, it was ${width}px`);
+      check(label, near(cards.used, cards.room), `the cards of ${id} use ${cards.used}px of ${cards.room}px`);
+      check(label, cards.top === 0, `${id} opens ${cards.top}px down`);
+      check(label, cards.tabShown, `${id} is scrolled out of the list`);
+    }
+    await open('screen=settings&section=help&enlarged', size);
+    const large = await probe();
+    check(`${size.name}, sections, enlarged text`, large.overX <= 0 && large.panes.every((pane) => pane.over <= 0), 'something is wider than its place');
+    check(`${size.name}, sections, enlarged text`, large.panes.map((pane) => pane.name).join() === 'list,content', `shows ${large.panes.map((pane) => pane.name)}`);
+    await open('screen=settings&info&view=info', size);
+    const about = await probe();
+    const expected = { stack: 'info', split: 'list,info', full: 'list,content,info' }[size.layout];
+    check(`${size.name}, sections, information`, about.panes.map((pane) => pane.name).join() === expected, `shows ${about.panes.map((pane) => pane.name)}, not ${expected}`);
+  }
+  await open('screen=settings&section=help', SIZES[1]);
+  await resize(SIZES[0]);
+  check('sections, turned upright', (await run(SECTIONS)).tabShown, 'the current section is scrolled out of the list');
+
+  // An explanation and its form: one above the other on `stack`, side by side otherwise, to every edge.
+  const entered = (label, state, { layout, rtl = false }) => {
+    const { area, explanation, form } = state;
+    check(label, state.overX <= 0, `the page is ${state.overX}px wider than the screen`);
+    if (layout === 'stack') {
+      check(label, near(explanation.top, area.top) && near(form.top, explanation.bottom) && form.bottom >= area.bottom - 1, `the explanation runs to ${explanation.bottom}px, the form from ${form.top}px to ${form.bottom}px`);
+      check(label, [explanation, form].every((part) => near(part.left, area.left) && near(part.right, area.right)), 'a part does not use the width');
+    } else {
+      const [first, second] = rtl ? [form, explanation] : [explanation, form];
+      check(label, near(first.left, area.left) && near(second.left, first.right) && near(second.right, area.right), `the parts run from ${first.left}px to ${first.right}px and from ${second.left}px to ${second.right}px`);
+      check(label, [first, second].every((part) => near(part.top, area.top) && part.bottom >= area.bottom - 1), 'a part does not use the height');
+    }
+  };
+  for (const size of SIZES) {
+    for (const [name, query] of Object.entries({ 'sign-in': 'screen=signin', questionnaire: 'screen=questions', 'questionnaire in a shell': 'screen=questions&shell' })) {
+      for (const extra of ['', '&frozen', '&locale=he&scheme=dark']) {
+        const label = `${size.name}, ${name}${extra}`;
+        await open(`${query}${extra}`, size, '[data-gds-entry]');
+        const state = await run(ENTRY);
+        entered(label, state, { ...size, rtl: extra.includes('he') });
+        if (query.includes('shell')) continue;
+        check(label, state.overY <= 0 && state.fields.every((field) => field.bottom <= state.height), `the form does not fit: the page scrolls by ${state.overY}px`);
+      }
+      await open(`${query}&enlarged`, size, '[data-gds-entry]');
+      const large = await run(ENTRY);
+      check(`${size.name}, ${name}, enlarged text`, large.overX <= 0 && large.fields.every((field) => field.left >= 0 && (field.right <= size.width || name !== 'sign-in')), 'something is wider than the screen');
+      check(`${size.name}, ${name}, enlarged text`, large.explanation.top <= large.form.top && large.explanation.left <= large.form.left, 'the form comes before its explanation');
+    }
+    await open('screen=signin', size, '[data-gds-entry]');
+    await run("for (const [side, value] of Object.entries({ left: '47px', right: '47px', top: '30px', bottom: '21px' })) document.documentElement.style.setProperty(`--gds-safe-area-inset-${side}`, value)");
+    await wait(150);
+    const inset = await run(ENTRY);
+    entered(`${size.name}, sign-in, safe areas`, inset, size);
+    check(`${size.name}, sign-in, safe areas`, inset.texts.every((text) => text.left >= 47 && text.right <= size.width - 47 && text.top >= 30 && text.bottom <= size.height - 21), 'text or a field is under a safe area');
+  }
+  await open('screen=questions&fields=30', desktop, '[data-gds-entry]');
+  await run('scrollTo(0, 1e6)');
+  await wait(100);
+  const long = await run(ENTRY);
+  check('a long form', long.overY > 0 && long.heading.top >= 0 && long.heading.bottom <= long.height, `the explanation is at ${long.heading.top}px when the page is at its end`);
+
   // Each pane scrolls on its own.
   const scrollTo = (name, top) => run(`(() => { const pane = document.querySelector('[data-gds-pane="${name}"]'); (pane.querySelector('[data-gds-anchored-scroll]') ?? pane).scrollTop = ${top}; })()`);
-  const desktop = SIZES.at(-1);
   await open('screen=chat&view=content', desktop);
   await scrollTo('list', 300);
   check('scrolling', JSON.stringify(await run(SCROLLS)) === JSON.stringify({ list: 300, content: 0, info: 0 }), `scrolling the list gives ${JSON.stringify(await run(SCROLLS))}`);
@@ -266,6 +395,22 @@ try {
     await wait(200);
     const returned = await run('document.activeElement.dataset.gdsPane');
     check(`${size.name}, back to the list`, returned === 'list', `the focus is on ${returned}`);
+  }
+
+  for (const size of [SIZES[0], SIZES[1], SIZES[5]]) {
+    for (const [query, ready, expected] of [
+      ['screen=settings&section=devices', undefined, 'Skip to main c|Messages, 99+ new|Tasks, 3 new|Projects|Settings|Sections|Profile|Notifications|Privacy|Devices|Language|Billing|Help|Settings|Change'],
+      ['screen=signin', '[data-gds-entry]', 'Skip to main c|English|Email|Password|Continue'],
+      ['screen=questions', '[data-gds-entry]', 'About you|Your goals|Your week|Answer 1|Answer 2|Save & Next'],
+    ]) {
+      await open(query, size, ready);
+      const stops = [];
+      for (let step = 0; step < expected.split('|').length; step += 1) {
+        await key('Tab');
+        stops.push(await run("document.activeElement.getAttribute('aria-label') ?? document.activeElement.labels?.[0]?.textContent ?? document.activeElement.textContent.slice(0, 14)"));
+      }
+      check(`${size.name}, ${query}, focus order`, stops.map((stop) => stop || 'Password').join('|') === expected, stops.join(' > '));
+    }
   }
 
   // Right to left, safe areas and the dark scheme keep the arrangement.

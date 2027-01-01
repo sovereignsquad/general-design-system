@@ -398,6 +398,8 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-container-width-xl',
     '--gds-layout-side-rail-width-compact',
     '--gds-layout-pane-width',
+    '--gds-layout-section-list-width',
+    '--gds-layout-card-min-width',
     '--gds-layout-wrap-basis',
     '--gds-layout-field-min-width',
     '--gds-layout-board-column-width-compact',
@@ -488,6 +490,8 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-container-width-xl': '1320px',
       '--gds-layout-side-rail-width-compact': GDS_DEFAULT_LAYOUT_AXIS.sideRailWidthCompact,
       '--gds-layout-pane-width': GDS_DEFAULT_LAYOUT_AXIS.paneWidth,
+      '--gds-layout-section-list-width': GDS_DEFAULT_LAYOUT_AXIS.sectionListWidth,
+      '--gds-layout-card-min-width': GDS_DEFAULT_LAYOUT_AXIS.cardMinWidth,
       '--gds-layout-wrap-basis': GDS_DEFAULT_LAYOUT_AXIS.wrapBasis,
       '--gds-layout-field-min-width': GDS_DEFAULT_LAYOUT_AXIS.fieldMinWidth,
       '--gds-layout-board-column-width-compact': GDS_DEFAULT_LAYOUT_AXIS.boardColumnWidthCompact,
@@ -521,6 +525,15 @@ describe('layout axis (issue 698)', () => {
     expect(themed['--gds-layout-field-min-width']).toBe('8rem');
     expect(themed['--gds-layout-board-column-width-compact']).toBe('13rem');
     expect(themed['--gds-layout-board-column-width-min']).toBe('11rem');
+  });
+
+  it('names the section list width and the least card width, and takes a theme value', () => {
+    const tokens = resolveGdsLayoutTokens();
+    expect(tokens['--gds-layout-section-list-width']).toBe('clamp(min(12rem, 40%), 20%, 18rem)');
+    expect(tokens['--gds-layout-card-min-width']).toBe('13.5rem');
+    const themed = resolveGdsLayoutTokens({ sectionListWidth: '14rem', cardMinWidth: '18rem' });
+    expect(themed['--gds-layout-section-list-width']).toBe('14rem');
+    expect(themed['--gds-layout-card-min-width']).toBe('18rem');
   });
 
   it('resolves the layout structure over its defaults and rejects a value outside each closed set (#1072)', () => {

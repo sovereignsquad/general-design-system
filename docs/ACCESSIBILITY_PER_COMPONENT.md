@@ -129,6 +129,13 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - A pane that is not on screen is `visibility: hidden`: out of the tab order and the accessibility tree.
 - When the pane that holds the focus leaves the screen, by `view` or because the device turned, focus moves to the pane that shows. Focus outside the panes, or in a pane that stays, does not move.
 - `GdsPaneButton` is hidden while its pane is on screen. Its arrow points the other way right to left.
+- With `variant="sections"` the section list is on screen in every arrangement, before the cards in reading and focus order. Choosing a section leaves the focus on it. The sections are links, and the current one has `aria-current="page"`.
+
+### GdsEntryLayout and AuthShell explanation (`@sovereignsquad/gds-core`)
+
+- Reading and focus order is the explanation, then the form, side by side and one above the other, also right to left.
+- In `AuthShell` the `h1` opens the explanation. In `GdsEntryLayout` you render the heading there; give a wizard step the level below it (`titleOrder`).
+- `GdsEntryLayout component="main"` is the main landmark of a page without a shell, and renders no skip link. `AuthShell` renders both.
 
 ### GdsAnchoredLayout (`@sovereignsquad/gds-core`)
 

@@ -372,6 +372,8 @@ html[data-mantine-color-scheme='dark'] {
   --gds-layout-container-width-xl: 1320px;
   --gds-layout-side-rail-width-compact: min(12.5rem, 30vw);
   --gds-layout-pane-width: clamp(min(16rem, 40%), 26%, 30rem);
+  --gds-layout-section-list-width: clamp(min(12rem, 40%), 20%, 18rem);
+  --gds-layout-card-min-width: 13.5rem;
   --gds-layout-wrap-basis: min(12rem, 100%);
   --gds-layout-field-min-width: min(9rem, 100%);
   --gds-layout-board-column-width-compact: 14rem;
@@ -4815,7 +4817,7 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
 }
 @media (min-width: 75em), (min-width: 62em) and (orientation: landscape) and (min-height: 31.26em) {
   [data-gds-navigation='adaptive'] {
-    --app-shell-navbar-width: calc(min(var(--gds-adaptive-sidebar-width, var(--gds-layout-side-rail-width, 240px)) * var(--gds-text-scale, 1), 50vw) + max(0px, var(--adaptive-nav-inset) - var(--gds-space-xs)));
+    --app-shell-navbar-width: calc(min(var(--adaptive-sidebar-width, var(--gds-layout-side-rail-width, 240px)) * var(--gds-text-scale, 1), 50vw) + max(0px, var(--adaptive-nav-inset) - var(--gds-space-xs)));
   }
   [data-gds-adaptive-nav] [data-gds-nav-heading] {
     padding-inline: var(--gds-space-sm);
@@ -4867,6 +4869,27 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
 [dir='rtl'] [data-gds-pane-back] {
   transform: scaleX(-1);
 }
+/*
+ * variant="sections": the section choice stays above the content until it fits beside it. The gutter
+ * of the scrollbar is kept, so every section has the same width.
+ */
+[data-gds-panes-row][data-sections]:where(:not([data-view='info'])) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+[data-gds-panes-row][data-sections]:where(:not([data-view='info'])) > :is([data-gds-pane='list'], [data-gds-pane='content']) {
+  position: relative;
+  visibility: inherit;
+}
+[data-gds-panes-row][data-sections] > [data-gds-pane='list'] {
+  max-block-size: calc(var(--gds-viewport-height, 100vh) * 0.4);
+  padding-block: var(--gds-space-2xs) 0;
+}
+[data-gds-panes-row][data-sections] > [data-gds-pane='content'] {
+  scrollbar-gutter: stable;
+}
+[data-gds-panes-row][data-sections]:where(:not([data-view='info'])) [data-gds-pane-to='list'] {
+  display: none;
+}
 @media (min-width: 36em), (min-width: 30em) and (orientation: landscape) {
   @container gds-panes (min-width: 28rem) {
     [data-gds-panes-row][data-list] {
@@ -4883,6 +4906,47 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
     [data-gds-panes-row][data-list] [data-gds-pane-to='list'] {
       display: none;
     }
+    [data-gds-panes-row][data-sections] {
+      grid-template: minmax(0, 1fr) / var(--gds-layout-section-list-width) minmax(0, 1fr);
+    }
+    [data-gds-panes-row][data-sections] > [data-gds-pane='list'] {
+      max-block-size: none;
+      padding-block: var(--gds-space-panel-padding);
+    }
+    [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] > ul {
+      container-type: normal;
+      flex-flow: column nowrap;
+      gap: var(--gds-space-3xs);
+      overflow: visible;
+      border-bottom: 0;
+    }
+    [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] li {
+      display: block;
+      flex: none;
+      max-width: 100%;
+    }
+    [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] [data-gds-tab-nav-link] {
+      display: flex;
+      max-width: none;
+      padding-inline: var(--gds-space-sm);
+      justify-content: flex-start;
+      text-align: start;
+      white-space: normal;
+      border-bottom: 0;
+      border-inline-start: 0.125rem solid transparent;
+    }
+    [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] [data-gds-tab-nav-link][data-active] {
+      background: var(--mantine-color-default-hover);
+      border-inline-start-color: var(--mantine-primary-color-filled);
+    }
+    @media (forced-colors: active) {
+      [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] [data-gds-tab-nav-link] {
+        border-inline-start-color: Canvas;
+      }
+      [data-sections] > [data-gds-pane='list'] [data-gds-tab-nav] [data-gds-tab-nav-link][data-active] {
+        border-inline-start-color: Highlight;
+      }
+    }
   }
 }
 @media (min-width: 75em), (min-width: 62em) and (orientation: landscape) and (min-height: 31.26em) {
@@ -4893,6 +4957,9 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
     [data-gds-panes-row][data-list][data-info] {
       grid-template-columns: var(--gds-layout-pane-width) minmax(0, 1fr) var(--gds-layout-pane-width);
     }
+    [data-gds-panes-row][data-sections][data-info] {
+      grid-template-columns: var(--gds-layout-section-list-width) minmax(0, 1fr) var(--gds-layout-pane-width);
+    }
     [data-gds-panes-row] > [data-gds-pane] {
       position: relative;
       visibility: inherit;
@@ -4902,6 +4969,107 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
     }
     [data-gds-panes-row] [data-gds-pane-to] {
       display: none;
+    }
+  }
+}
+
+/*
+ * GdsEntryLayout: an explanation above its form on `stack`, and beside it otherwise where two columns
+ * of text fit. The two parts cover the whole area.
+ */
+[data-gds-entry] {
+  --entry-inset-top: 0px;
+  --entry-inset-bottom: 0px;
+  --entry-inset-start: 0px;
+  --entry-inset-end: 0px;
+  --entry-pad: var(--gds-space-md);
+  container: gds-entry / inline-size;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+[data-gds-entry='screen'] {
+  min-block-size: var(--gds-viewport-height, 100vh);
+}
+[data-gds-entry='parent'] {
+  min-block-size: 100%;
+}
+[data-gds-entry][data-gds-safe-area] {
+  --entry-inset-top: var(--gds-safe-area-inset-top, 0px);
+  --entry-inset-bottom: var(--gds-safe-area-inset-bottom, 0px);
+}
+[data-gds-entry][data-gds-safe-area='all'] {
+  --entry-inset-start: var(--gds-safe-area-inset-left, 0px);
+  --entry-inset-end: var(--gds-safe-area-inset-right, 0px);
+}
+[dir='rtl'] [data-gds-entry][data-gds-safe-area='all'] {
+  --entry-inset-start: var(--gds-safe-area-inset-right, 0px);
+  --entry-inset-end: var(--gds-safe-area-inset-left, 0px);
+}
+@media (min-height: 31.26em) {
+  [data-gds-entry] {
+    --entry-pad: var(--gds-space-xl);
+  }
+}
+[data-gds-entry-parts] {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template: auto 1fr / minmax(0, 1fr);
+}
+[data-gds-entry-part] {
+  min-inline-size: 0;
+}
+[data-gds-entry-part='form'] {
+  background: var(--gds-panel-paint, var(--mantine-color-body));
+  border-block-start: var(--gds-stroke-width-divider) solid var(--gds-border-card);
+}
+[data-gds-entry-body] {
+  --entry-max: var(--entry-form-width, var(--gds-layout-form-max-width));
+  display: grid;
+  grid-template-columns: minmax(0, var(--entry-max));
+  justify-content: center;
+  box-sizing: border-box;
+  padding-block: var(--entry-pad);
+  padding-inline: max(var(--gds-space-page-gutter), var(--entry-inset-start)) max(var(--gds-space-page-gutter), var(--entry-inset-end));
+}
+[data-gds-entry-part='explanation'] > [data-gds-entry-body] {
+  padding-block-start: max(var(--entry-pad), var(--entry-inset-top));
+}
+[data-gds-entry-part='form'] > [data-gds-entry-body] {
+  padding-block-end: max(var(--entry-pad), var(--entry-inset-bottom));
+}
+@media (min-width: 36em), (min-width: 30em) and (orientation: landscape) {
+  @container gds-entry (min-width: 34rem) {
+    [data-gds-entry-parts] {
+      grid-template: 1fr / repeat(2, minmax(0, 1fr));
+    }
+    [data-gds-entry-part] {
+      display: grid;
+    }
+    [data-gds-entry-part='form'] {
+      border-block-start: 0;
+      border-inline-start: var(--gds-stroke-width-divider) solid var(--gds-border-card);
+    }
+    [data-gds-entry-part] > [data-gds-entry-body] {
+      padding-block: max(var(--entry-pad), var(--entry-inset-top)) max(var(--entry-pad), var(--entry-inset-bottom));
+    }
+    [data-gds-entry-align='center'] [data-gds-entry-body] {
+      align-content: center;
+    }
+    [data-gds-entry-part='explanation'] > [data-gds-entry-body] {
+      --entry-max: var(--gds-layout-lede-max-width);
+      padding-inline-end: var(--gds-space-page-gutter);
+    }
+    [data-gds-entry-part='form'] > [data-gds-entry-body] {
+      padding-inline-start: var(--gds-space-page-gutter);
+    }
+    /* Beside a form that is taller than the screen, the explanation stays in view. */
+    [data-gds-entry='screen'] [data-gds-entry-part='explanation'] > [data-gds-entry-body] {
+      position: sticky;
+      inset-block-start: 0;
+      align-self: start;
+      min-block-size: var(--gds-viewport-height, 100vh);
     }
   }
 }

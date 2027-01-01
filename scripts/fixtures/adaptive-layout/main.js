@@ -2,10 +2,10 @@
 import '@sovereignsquad/gds-theme/styles.css';
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { NavLink, Text } from '@mantine/core';
+import { Button, Card, NavLink, PasswordInput, Text, TextInput } from '@mantine/core';
 import {
-  CardTitle, DiscoveryShell, GdsAnchoredLayout, GdsChatComposer, GdsIcons, GdsMessageThread, GdsPaneButton, GdsPaneLayout,
-  KanbanBoard, SidebarNav, SidebarNavItem, SidebarNavSection, useGdsPanes,
+  AuthShell, CardTitle, DiscoveryShell, GdsAnchoredLayout, GdsChatComposer, GdsEntryLayout, GdsGrid, GdsIcons, GdsMessageThread, GdsPaneButton, GdsPaneLayout,
+  GdsStack, GdsTabNav, GdsWizardStepper, KanbanBoard, SidebarNav, SidebarNavItem, SidebarNavSection, useGdsPanes,
 } from '@sovereignsquad/gds-core';
 import { GdsProvider } from '@sovereignsquad/gds-theme';
 
@@ -83,18 +83,67 @@ function Board() {
   }));
 }
 
+const SECTIONS = { profile: 9, notifications: 2, privacy: 24, devices: 4, language: 1, billing: 6, help: 12 };
+
+function Settings() {
+  const [section, setSection] = useState(query.get('section') ?? 'profile');
+  const [view, setView] = useState(query.get('view') ?? 'content');
+  return h(GdsPaneLayout, {
+    variant: 'sections',
+    view,
+    onViewChange: setView,
+    contentKey: section,
+    label: 'Settings',
+    list: { label: 'Sections', content: h(GdsTabNav, { ariaLabel: 'Settings', activeHref: `#${section}`, items: Object.keys(SECTIONS).map((id) => ({ href: `#${id}`, label: h('span', { onClick: () => setSection(id) }, `${id[0].toUpperCase()}${id.slice(1)}`) })) }) },
+    info: query.has('info') ? { label: 'About', content: h(GdsPaneButton, { to: 'content' }, 'Settings') } : undefined,
+  }, h(GdsStack, { gap: 'md' },
+    query.has('info') && h('div', null, h(GdsPaneButton, { to: 'list' }, 'Sections'), h(GdsPaneButton, { to: 'info' }, 'About')),
+    h(CardTitle, { order: 2 }, section),
+    h(GdsGrid, { columns: 'auto-fit', minColumnWidth: 'card' }, many(SECTIONS[section]).map((index) => h(Card, { key: index, withBorder: true, 'data-card': '' },
+      h(CardTitle, { order: 3 }, `Setting ${index}`), h(Text, { size: 'sm' }, 'One short sentence about what this setting changes.'), h(Button, { variant: 'default' }, 'Change'))))));
+}
+
+const points = ['Your conversations on every device.', 'Files stay with the project they belong to.', 'Nothing is shared before you say so.'].map((point) => h(Text, { key: point }, point));
+
+function SignIn() {
+  return h(AuthShell, {
+    title: 'Sign in',
+    description: 'Use the address your invitation went to.',
+    brand: h(Text, { fw: 700 }, 'Workspace'),
+    headerActions: h(Button, { variant: 'default', size: 'sm' }, 'English'),
+    explanation: query.has('plain') ? undefined : points,
+    safeArea: 'all',
+  }, h('form', { onSubmit: (event) => event.preventDefault() }, h(GdsStack, { gap: 'md' },
+    h(TextInput, { label: 'Email', autoComplete: 'username' }), h(PasswordInput, { label: 'Password', autoComplete: 'current-password' }), h(Button, { type: 'submit' }, 'Continue'))));
+}
+
+function Questions() {
+  const [step, setStep] = useState(0);
+  const steps = ['About you', 'Your goals', 'Your week'].map((title, index) => ({ id: String(index), title }));
+  const shell = query.has('shell');
+  return h(GdsEntryLayout, {
+    component: shell ? 'div' : 'main',
+    height: shell ? 'parent' : 'screen',
+    safeArea: shell ? undefined : 'all',
+    explanation: [h(CardTitle, { key: 'title', order: shell ? 2 : 1 }, 'Three short questions'), ...points],
+  }, h(GdsWizardStepper, { steps, activeStep: step, onStepChange: setStep, onSaveNext: () => setStep(Math.min(step + 1, 2)), titleOrder: 2, focusTitle: step > 0 },
+    h(GdsStack, { gap: 'md' }, many(Number(query.get('fields') ?? 2)).map((index) => h(TextInput, { key: index, label: `Answer ${index}` })))));
+}
+
 const panes = screen !== 'page';
+const bare = screen === 'signin' || (screen === 'questions' && !query.has('shell'));
+const body = { chat: Chat, board: Board, settings: Settings, signin: SignIn, questions: Questions }[screen];
 createRoot(document.getElementById('root')).render(
   h(GdsProvider, {
     locale: query.get('locale') ?? 'en',
     defaultColorScheme: query.get('scheme') ?? 'light',
     accessibilityMode: { defaultEnabled: query.has('enlarged') },
-  }, h(DiscoveryShell, {
+  }, bare ? h(body) : h(DiscoveryShell, {
     navigation: 'adaptive',
     contentLayout: panes ? 'anchored' : undefined,
     shellPadding: panes ? 0 : undefined,
     header: h(CardTitle, { order: 1 }, 'Workspace'),
     sidebar: navigation,
     footer: query.has('footer') ? h('button', { type: 'button' }, 'Tab') : undefined,
-  }, screen === 'chat' ? h(Chat) : screen === 'board' ? h(Board) : many(60).map((index) => h(Text, { key: index }, `Paragraph ${index}`)))),
+  }, body ? h(body) : many(60).map((index) => h(Text, { key: index }, `Paragraph ${index}`)))),
 );

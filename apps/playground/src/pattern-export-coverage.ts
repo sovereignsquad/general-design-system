@@ -412,6 +412,7 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'useGdsResourceManager', status: 'support-api', registryId: 'responsive-data-view', rationale: 'Headless resource workflow controller owns list/detail/action state and metadata-only events.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'createGdsResourceAdapter', status: 'support-api', registryId: 'responsive-data-view', rationale: 'Local resource adapter fixture supports CRUD, activate, archive, delete, and copy-preview workflows.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'ArticleShell', status: 'live-proof', registryId: 'article-shells', rationale: 'Canonical docs/editorial readability shell.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'GdsEntryLayout', status: 'live-proof', registryId: 'auth-shells', rationale: 'An explanation beside its form, above it on an upright phone.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'AuthShell', status: 'live-proof', registryId: 'auth-shells', rationale: 'Canonical auth entry composition.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'AsyncSurface', status: 'live-proof', registryId: 'state-blocks', rationale: 'Canonical async loading/empty/error/retry surface orchestration.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'BrowseSurface', status: 'live-proof', registryId: 'browse-surface', rationale: 'Canonical browse/search/list surface.' },

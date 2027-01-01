@@ -361,14 +361,15 @@ empty margin, and portrait and landscape are two designs.
 
 - **Three layout classes** decide what a screen shows: `stack` (phone upright), `split` (phone
   sideways, tablet upright) and `full` (tablet sideways, desktop). Use `DiscoveryShell
-  navigation="adaptive"`, `GdsPaneLayout` and `useGdsLayoutClass`; write no queries of your own.
+  navigation="adaptive"`, `GdsPaneLayout` (`variant="sections"` for settings and help),
+  `GdsEntryLayout` or `AuthShell explanation`, and `useGdsLayoutClass`; write no queries of your own.
 - **Navigation** is a bottom bar, then an icon rail, then a side bar. Settings is its last item.
 - **A list stays beside its content** wherever both fit, and no Back button shows while it does.
 - **Each column scrolls on its own** and keeps its place when the device turns.
 - **Text keeps a readable line** by sharing the width with another column.
 - **Corners** of controls and panes take the small radii of the theme, no pill shapes.
 
-`verify:adaptive-layout-runtime` checks the navigation and the panes themselves. No gate checks that a
+`verify:adaptive-layout-runtime` checks the navigation, the panes and the entry layout themselves. No gate checks that a
 page uses them, that a page leaves no width unused, or the corners. Layouts for each kind of page:
 [docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display).
 

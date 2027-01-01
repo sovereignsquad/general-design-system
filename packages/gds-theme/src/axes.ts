@@ -187,6 +187,10 @@ export interface GdsLayoutAxis {
   sideRailWidthCompact?: string;
   /** Width of the list and information panes of a `GdsPaneLayout`; a percentage is of the layout. */
   paneWidth?: string;
+  /** Width of the section list of a `GdsPaneLayout variant="sections"`; a percentage is of the layout. */
+  sectionListWidth?: string;
+  /** Least width of a card in `GdsGrid minColumnWidth="card"`; one more column shows wherever it fits. */
+  cardMinWidth?: string;
   /** Width below which text beside other content takes its own row. */
   wrapBasis?: string;
   /** Least width of a field in a row of fields. */
@@ -756,6 +760,8 @@ export const GDS_DEFAULT_LAYOUT_AXIS: Required<GdsLayoutAxis> = {
   containerWidths: { xs: '540px', sm: '720px', md: '960px', lg: '1140px', xl: '1320px' },
   sideRailWidthCompact: 'min(12.5rem, 30vw)',
   paneWidth: 'clamp(min(16rem, 40%), 26%, 30rem)',
+  sectionListWidth: 'clamp(min(12rem, 40%), 20%, 18rem)',
+  cardMinWidth: '13.5rem',
   wrapBasis: 'min(12rem, 100%)',
   fieldMinWidth: 'min(9rem, 100%)',
   boardColumnWidthCompact: '14rem',
@@ -1298,6 +1304,8 @@ export function resolveGdsLayoutTokens(axis: GdsLayoutAxis = {}, themeId = 'them
     ...Object.fromEntries(GDS_CONTAINER_SIZES.map((size) => [`--gds-layout-container-width-${size}`, containerWidths[size]!])),
     '--gds-layout-side-rail-width-compact': merged.sideRailWidthCompact,
     '--gds-layout-pane-width': merged.paneWidth,
+    '--gds-layout-section-list-width': merged.sectionListWidth,
+    '--gds-layout-card-min-width': merged.cardMinWidth,
     '--gds-layout-wrap-basis': merged.wrapBasis,
     '--gds-layout-field-min-width': merged.fieldMinWidth,
     '--gds-layout-board-column-width-compact': merged.boardColumnWidthCompact,

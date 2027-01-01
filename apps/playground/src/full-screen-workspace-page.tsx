@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   BodyText,
   CardTitle,
@@ -9,15 +9,18 @@ import {
   GdsChatComposer,
   GdsDocumentTitle,
   GdsDocumentTitleProvider,
+  GdsGrid,
   GdsIcons,
   GdsInline,
   GdsMessageThread,
   GdsPaneButton,
   GdsPaneLayout,
   GdsStack,
+  GdsTabNav,
   GdsThreadList,
   KanbanBoard,
   MetadataText,
+  SectionPanel,
   SidebarNav,
   SidebarNavItem,
   SidebarNavSection,
@@ -158,10 +161,86 @@ function Tasks() {
   );
 }
 
+const HELP_SECTIONS = [
+  {
+    id: 'layout',
+    label: 'Layout',
+    cards: [
+      { title: 'Upright phone', text: 'One column. The navigation is at the bottom edge.' },
+      { title: 'Phone held sideways', text: 'Two columns. The navigation is a narrow strip of icons.' },
+      { title: 'Upright tablet', text: 'Two columns, as on a phone held sideways, with more height.' },
+      { title: 'Tablet held sideways', text: 'Three columns. The navigation shows text labels.' },
+      { title: 'Desktop computer', text: 'Three columns, and as many cards in a row as fit.' },
+      { title: 'Large text', text: 'Enlarged text gets fewer columns, so lines stay readable.' },
+    ],
+  },
+  {
+    id: 'keyboard',
+    label: 'Keyboard',
+    cards: [
+      { title: 'Order', text: 'Focus goes from the navigation to the list, then to the content.' },
+      { title: 'Scrolling', text: 'Focus a column, then scroll it with the arrow keys.' },
+    ],
+  },
+  {
+    id: 'sections',
+    label: 'Sections',
+    cards: [
+      { title: 'One width', text: 'Every section has the same width, whether it scrolls or not.' },
+      { title: 'Own address', text: 'Each section has its own address, so you can share it or go back to it.' },
+      { title: 'Opens at the top', text: 'A section always opens at its first card.' },
+    ],
+  },
+];
+
+function SectionLink({ href, ...props }: { href: string }) {
+  return <Link {...props} to={{ search: href }} />;
+}
+
+function Help({ section }: { section: string | null }) {
+  const current = HELP_SECTIONS.find((item) => item.id === section) ?? HELP_SECTIONS[0];
+  return (
+    <GdsPaneLayout
+      variant="sections"
+      contentKey={current.id}
+      label="Help"
+      list={{
+        label: 'Sections',
+        content: (
+          <GdsTabNav
+            ariaLabel="Help"
+            activeHref={`?help=${current.id}`}
+            linkComponent={SectionLink}
+            items={HELP_SECTIONS.map((item) => ({ href: `?help=${item.id}`, label: item.label }))}
+          />
+        ),
+      }}
+    >
+      <GdsStack gap="sm">
+        <CardTitle order={2}>{current.label}</CardTitle>
+        <GdsGrid columns="auto-fit" minColumnWidth="card">
+          {current.cards.map((card) => (
+            <SectionPanel key={card.title} title={card.title} divided={false}>
+              <BodyText>{card.text}</BodyText>
+            </SectionPanel>
+          ))}
+        </GdsGrid>
+      </GdsStack>
+    </GdsPaneLayout>
+  );
+}
+
 /** Navigation and panes that arrange themselves for the screen. */
 export function FullScreenWorkspacePage() {
   const { locale } = useGdsTranslation();
-  const [screen, setScreen] = useState<'messages' | 'tasks'>('messages');
+  const [params, setParams] = useSearchParams();
+  const help = params.get('help');
+  const [opened, setScreen] = useState<'messages' | 'tasks'>('messages');
+  const screen = help === null ? opened : 'help';
+  const open = (next: 'messages' | 'tasks') => {
+    setScreen(next);
+    setParams({});
+  };
   return (
     <GdsDocumentTitleProvider suffix="General Design System">
       <GdsDocumentTitle title="Full-Screen Workspace" />
@@ -180,14 +259,21 @@ export function FullScreenWorkspacePage() {
                 count={DEMO_THREADS.filter((item) => item.unread).length}
                 countLabel="unread"
                 active={screen === 'messages'}
-                onClick={() => setScreen('messages')}
+                onClick={() => open('messages')}
               />
               <SidebarNavItem
                 component="button"
                 icon={<GdsIcons.Kanban size="1.25rem" aria-hidden="true" />}
                 label="Tasks"
                 active={screen === 'tasks'}
-                onClick={() => setScreen('tasks')}
+                onClick={() => open('tasks')}
+              />
+              <SidebarNavItem
+                component={Link}
+                to={{ search: `?help=${HELP_SECTIONS[0].id}` }}
+                icon={<GdsIcons.Help size="1.25rem" aria-hidden="true" />}
+                label="Help"
+                active={screen === 'help'}
               />
             </SidebarNavSection>
             <SidebarNavSection pushToBottom>
@@ -201,7 +287,7 @@ export function FullScreenWorkspacePage() {
           </SidebarNav>
         )}
       >
-        {screen === 'messages' ? <Messages /> : <Tasks />}
+        {screen === 'help' ? <Help section={help} /> : screen === 'messages' ? <Messages /> : <Tasks />}
       </DiscoveryShell>
     </GdsDocumentTitleProvider>
   );

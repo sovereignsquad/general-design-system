@@ -71,6 +71,7 @@ export { BOTTOM_TAB_MAX_ITEMS, BOTTOM_TAB_HEIGHT } from './BottomTabBar.shared';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './AuthShell';
+export * from './GdsEntryLayout';
 export * from './GdsDivider';
 export * from './GdsList';
 export * from './GdsPageFrame';

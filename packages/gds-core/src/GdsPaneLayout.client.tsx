@@ -37,10 +37,21 @@ export interface GdsPaneLayoutProps {
    * own on `stack`, and beside the list on `split`, where `list` and `content` both show the content.
    */
   view?: GdsPaneName;
-  /** First `view` when it is not controlled. Defaults to `list`, or to `content` without a list. */
+  /**
+   * First `view` when it is not controlled. Defaults to `list`, or to `content` without a list and
+   * for `variant="sections"`.
+   */
   defaultView?: GdsPaneName;
   /** Called when a `GdsPaneButton` or `setView` goes to another pane. */
   onViewChange?: (view: GdsPaneName) => void;
+  /**
+   * `sections` is for a page of sections of cards, such as settings or help: the list is a
+   * `GdsTabNav` of the sections, on top of the content on `stack` and a narrow column beside it
+   * otherwise. Defaults to `panes`.
+   */
+  variant?: 'panes' | 'sections';
+  /** What the content shows, such as the id of the section. A new value scrolls it back to its top. */
+  contentKey?: string | number;
 }
 
 /** What {@link useGdsPanes} returns. */
@@ -76,6 +87,8 @@ const shown = (pane: HTMLElement | null | undefined) => Boolean(pane && getCompu
  * enlarged text leaves no room. The panes fill the width and height, and each scrolls on its own. All
  * of them stay mounted and keep their scroll position when the device turns.
  *
+ * With `variant="sections"` the list stays on screen on `stack` too, above the content.
+ *
  * It fills a parent of definite height or a flex column, such as `DiscoveryShell
  * contentLayout="anchored"` with `shellPadding={0}`. Requires `@sovereignsquad/gds-theme/styles.css`.
  *
@@ -90,12 +103,23 @@ const shown = (pane: HTMLElement | null | undefined) => Boolean(pane && getCompu
  *   <GdsPaneButton to="list">Conversations</GdsPaneButton>
  *   <Conversation />
  * </GdsPaneLayout>
+ *
+ * @example
+ * <GdsPaneLayout
+ *   variant="sections"
+ *   contentKey={section}
+ *   list={{ label: 'Sections', content: <GdsTabNav ariaLabel="Settings" activeHref={section} items={sections} /> }}
+ *   label="Settings"
+ * >
+ *   <GdsGrid columns="auto-fit" minColumnWidth="card">{cards}</GdsGrid>
+ * </GdsPaneLayout>
  */
-export function GdsPaneLayout({ children, label, list, info, view: viewProp, defaultView, onViewChange }: GdsPaneLayoutProps) {
+export function GdsPaneLayout({ children, label, list, info, view: viewProp, defaultView, onViewChange, variant = 'panes', contentKey }: GdsPaneLayoutProps) {
+  const sections = variant === 'sections' && Boolean(list);
   const [requested, setView] = useUncontrolled<GdsPaneName>({
     value: viewProp,
     defaultValue: defaultView,
-    finalValue: list ? 'list' : 'content',
+    finalValue: list && !sections ? 'list' : 'content',
     onChange: onViewChange,
   });
   // A pane that is not there cannot be shown.
@@ -103,7 +127,7 @@ export function GdsPaneLayout({ children, label, list, info, view: viewProp, def
   const layoutClass = useGdsLayoutClass();
   const row = useRef<HTMLDivElement>(null);
   const focusedPane = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState({ list: view === 'list', info: view === 'info' });
+  const [visible, setVisible] = useState({ list: view === 'list' || (sections && view === 'content'), info: view === 'info' });
   const pane = useCallback((name: GdsPaneName) => row.current?.querySelector<HTMLElement>(`:scope > [data-gds-pane="${name}"]`), []);
 
   // The stylesheet decides which panes show; this reads the answer, and moves the focus out of a
@@ -118,7 +142,14 @@ export function GdsPaneLayout({ children, label, list, info, view: viewProp, def
     pane(view)?.focus({ preventScroll: true });
   }, [pane, view]);
 
-  useIsomorphicLayoutEffect(measure, [measure, layoutClass, Boolean(list), Boolean(info)]);
+  useIsomorphicLayoutEffect(measure, [measure, layoutClass, sections, Boolean(list), Boolean(info)]);
+  const shownKey = useRef(contentKey);
+  useIsomorphicLayoutEffect(() => {
+    if (shownKey.current === contentKey) return;
+    shownKey.current = contentKey;
+    const content = pane('content');
+    if (content) content.scrollTop = 0;
+  }, [contentKey, pane]);
   useEffect(() => {
     if (!row.current || typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(measure);
@@ -140,6 +171,7 @@ export function GdsPaneLayout({ children, label, list, info, view: viewProp, def
           data-gds-panes-row=""
           data-view={view}
           data-list={list ? '' : undefined}
+          data-sections={sections ? '' : undefined}
           data-info={info ? '' : undefined}
           onFocus={(event: FocusEvent<HTMLElement>) => {
             focusedPane.current = PANES.map(pane).find((node) => node?.contains(event.target)) ?? null;

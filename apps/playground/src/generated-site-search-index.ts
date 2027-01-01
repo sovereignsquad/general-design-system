@@ -257,6 +257,13 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "page:demo-full-screen-sign-in",
+    "title": "Full-Screen Sign-In",
+    "href": "/live-proofs/full-screen-sign-in",
+    "group": "Pages",
+    "keywords": []
+  },
+  {
     "id": "section:install:install-packages",
     "title": "Install the packages",
     "href": "/install#install-packages",
@@ -3178,6 +3185,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/operations#entry-page-templates",
     "group": "Components",
     "description": "Page Templates · Page Templates",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsEntryLayout",
+    "title": "GdsEntryLayout",
+    "href": "/patterns/access#entry-auth-shells",
+    "group": "Components",
+    "description": "Auth Shells · Auth, Share, & Access",
     "keywords": []
   },
   {

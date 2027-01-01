@@ -6,6 +6,7 @@ import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { Alert, Badge, Box, Card, Container, Group, Stack, Text } from '@mantine/core';
 import { GdsDivider } from './GdsDivider';
 import { GdsTitle } from './GdsExampleScope.client';
+import { GdsEntryLayout } from './GdsEntryLayout';
 import { gdsClearInset, gdsContainerSidePadding, type GdsSafeArea } from './safe-area';
 
 /** Props for {@link AuthShell}. */
@@ -32,11 +33,12 @@ export interface AuthShellProps {
    * session, render `AccessRecoveryPanel` (`forbidden`, `expired-session`) instead.
    */
   intent?: 'sign-in' | 'sign-up' | 'account-linking' | 'guest-entry';
-  /** Whether the badge naming the `intent` shows above the title. Defaults to `true`. */
+  /** Whether the badge naming the `intent` shows above the title. Defaults to `true`, and to `false` with an `explanation`. */
   intentBadge?: boolean;
   /**
    * `center` places the brand, card and footer in the vertical middle of the viewport; content
-   * taller than it scrolls normally. Defaults to `start`.
+   * taller than it scrolls normally. Defaults to `start`. With an `explanation` it places both
+   * columns while they are side by side, and defaults to `center`.
    */
   contentVerticalAlign?: 'start' | 'center';
   /**
@@ -44,6 +46,13 @@ export interface AuthShellProps {
    * width (`--gds-layout-form-max-width`).
    */
   maxContentWidth?: number | 'xs' | 'sm' | 'md' | 'lg';
+  /**
+   * What the reader gets, or why the page asks. It makes the page two columns where they fit: the
+   * brand, title, description and this on one side, the form and the footer on the other, without a
+   * card. An upright phone shows them one above the other in the same order. Keep it short there. A
+   * heading in it is one level below the title. Requires `@sovereignsquad/gds-theme/styles.css`.
+   */
+  explanation?: ReactNode;
   /** Brand mark shown in the header. */
   brand?: ReactNode;
   /** Header-level actions (e.g. a locale switcher). */
@@ -89,7 +98,8 @@ export interface AuthShellProps {
  * Centered authentication scaffold for sign-in/sign-up/linking/guest flows: an
  * optional brand + header actions, a card holding an intent badge, title, error
  * banner, optional social-auth block with divider, the form (`children`), and
- * guest/support actions plus helper and footer copy.
+ * guest/support actions plus helper and footer copy. With `explanation` it is two columns that fill
+ * the screen, one on an upright phone; for a multi-step flow use `GdsEntryLayout` the same way.
  *
  * The shell renders no `<form>`. Put one in `children` so Enter in a field submits: wire it to
  * `useGdsForm`, give each field an `id` equal to its form field name (the `FormErrorSummary`
@@ -153,8 +163,9 @@ export function AuthShell({
   titleOrder = 1,
   description,
   intent = 'sign-in',
-  intentBadge = true,
-  contentVerticalAlign = 'start',
+  explanation,
+  intentBadge = !explanation,
+  contentVerticalAlign = explanation ? 'center' : 'start',
   maxContentWidth,
   brand,
   headerActions,
@@ -188,6 +199,77 @@ export function AuthShell({
     md: gdsClearInset(`var(--gds-space-${blockPadding.md})`, side),
   });
 
+  const masthead = brand || headerActions ? (
+    <Group justify={brand && headerActions ? 'space-between' : explanation ? 'flex-start' : 'center'} align="center">
+      {brand ? <Box>{brand}</Box> : explanation ? null : <Box />}
+      {headerActions ? <Group gap="inline-gap-tight">{headerActions}</Group> : null}
+    </Group>
+  ) : null;
+  const heading = (
+    <Stack gap="stack-gap-xtight" ta={explanation ? undefined : 'center'}>
+      {intentBadge ? (
+        <Group justify={explanation ? 'flex-start' : 'center'}>
+          <Badge variant="light" color={intent === 'account-linking' ? 'blue' : intent === 'guest-entry' ? 'gray' : 'teal'}>
+            {intentLabel}
+          </Badge>
+        </Group>
+      ) : null}
+      <GdsTitle order={titleOrder} size="h2">{title}</GdsTitle>
+      {description ? (
+        <Text component="div" c="dimmed" size="sm">
+          {description}
+        </Text>
+      ) : null}
+    </Stack>
+  );
+  const form = (
+    <>
+      {error ? (
+        <Alert color="red" variant="light" role="alert">
+          {error}
+        </Alert>
+      ) : null}
+      {socialAuth ? <Box>{socialAuth}</Box> : null}
+      {socialAuth ? <GdsDivider label={dividerLabel} /> : null}
+      {children}
+      {(guestAction || supportAction) ? (
+        <Group justify="center" gap="inline-gap-tight">
+          {guestAction}
+          {supportAction}
+        </Group>
+      ) : null}
+      {helper ? (
+        <Text component="div" size="sm" c="dimmed" ta="center">
+          {helper}
+        </Text>
+      ) : null}
+    </>
+  );
+  const footnote = footer ? (
+    <Text component="div" size="sm" c="dimmed" ta="center">
+      {footer}
+    </Text>
+  ) : null;
+
+  if (explanation) {
+    return landmark.scope(
+      <>
+        {landmark.skipLink}
+        <Box {...landmark.mainProps}>
+          <GdsEntryLayout
+            explanation={<>{masthead}{heading}{explanation}</>}
+            contentVerticalAlign={contentVerticalAlign}
+            maxContentWidth={maxContentWidth}
+            safeArea={safeArea}
+          >
+            {form}
+            {footnote}
+          </GdsEntryLayout>
+        </Box>
+      </>,
+    );
+  }
+
   return landmark.scope(
     <Box {...(safeArea ? { pt: clearBlock('top'), pb: clearBlock('bottom') } : { py: blockPadding })}
       {...(centered ? {
@@ -202,55 +284,14 @@ export function AuthShell({
         style={{ ...(safeArea === 'all' ? gdsContainerSidePadding() : undefined), ...(centered ? { width: '100%' } : undefined) }}
       >
         <Stack gap="stack-gap-xloose">
-          {brand || headerActions ? (
-            <Group justify={brand && headerActions ? 'space-between' : 'center'} align="center">
-              {brand ? <Box>{brand}</Box> : <Box />}
-              {headerActions ? <Group gap="inline-gap-tight">{headerActions}</Group> : null}
-            </Group>
-          ) : null}
+          {masthead}
           <Card withBorder padding="card-padding-xloose">
             <Stack gap="stack-gap-loose">
-              <Stack gap="stack-gap-xtight" ta="center">
-                {intentBadge ? (
-                  <Group justify="center">
-                    <Badge variant="light" color={intent === 'account-linking' ? 'blue' : intent === 'guest-entry' ? 'gray' : 'teal'}>
-                      {intentLabel}
-                    </Badge>
-                  </Group>
-                ) : null}
-                <GdsTitle order={titleOrder} size="h2">{title}</GdsTitle>
-                {description ? (
-                  <Text component="div" c="dimmed" size="sm">
-                    {description}
-                  </Text>
-                ) : null}
-              </Stack>
-              {error ? (
-                <Alert color="red" variant="light" role="alert">
-                  {error}
-                </Alert>
-              ) : null}
-              {socialAuth ? <Box>{socialAuth}</Box> : null}
-              {socialAuth ? <GdsDivider label={dividerLabel} /> : null}
-              {children}
-              {(guestAction || supportAction) ? (
-                <Group justify="center" gap="inline-gap-tight">
-                  {guestAction}
-                  {supportAction}
-                </Group>
-              ) : null}
-              {helper ? (
-                <Text component="div" size="sm" c="dimmed" ta="center">
-                  {helper}
-                </Text>
-              ) : null}
+              {heading}
+              {form}
             </Stack>
           </Card>
-          {footer ? (
-            <Text component="div" size="sm" c="dimmed" ta="center">
-              {footer}
-            </Text>
-          ) : null}
+          {footnote}
         </Stack>
       </Container>
     </Box>

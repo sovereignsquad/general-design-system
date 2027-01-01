@@ -20,7 +20,7 @@ const SECONDS = {
   'npm run verify:rendering-runtime': 125,
   'npm run verify:forced-colors-runtime': 97,
   'npm run verify:word-wrap-runtime': 64,
-  'npm run verify:adaptive-layout-runtime': 65,
+  'npm run verify:adaptive-layout-runtime': 150,
   'npm run verify:enlarged-text-runtime': 75,
   'npm run verify:invalid-field-border-runtime': 40,
   'npm run verify:consumer-theme-runtime': 70,

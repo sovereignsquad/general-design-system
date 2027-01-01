@@ -97,6 +97,7 @@ export * from './NavPresentation.client';
 export * from './PublicSiteFooter';
 export * from './PublicBrandFooter';
 export * from './AuthShell';
+export * from './GdsEntryLayout';
 export * from './GdsDivider';
 export * from './GdsList';
 export * from './GdsPageFrame';

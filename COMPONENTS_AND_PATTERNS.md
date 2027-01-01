@@ -427,7 +427,7 @@ Supported `MediaField` states:
 
 ### Pane Layout Rules
 
-`GdsPaneLayout` is a list, its content and information about it, for a screen that fills the display: one pane on `stack`, two on `split`, three on `full`. `list` and `info` are optional, each a `{ label, content }`; the content is the children, named by `label`. `view` (`list`, `content` or `info`, controlled or from `defaultView`) is the pane the reader is in, and decides what shows while not all fit. It needs a parent of definite height, such as `DiscoveryShell contentLayout="anchored"` with `shellPadding={0}`. A pane may hold a `GdsAnchoredLayout`, which then scrolls in its place. Go between panes with `GdsPaneButton`, never with a button of your own that stays visible beside the list. Use `GdsSidePanelLayout` for a panel that the reader opens over or beside one page. [Layouts by kind of page](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display).
+`GdsPaneLayout` is a list, its content and information about it, for a screen that fills the display: one pane on `stack`, two on `split`, three on `full`. `list` and `info` are optional, each a `{ label, content }`; the content is the children, named by `label`. `view` (`list`, `content` or `info`, controlled or from `defaultView`) is the pane the reader is in, and decides what shows while not all fit. It needs a parent of definite height, such as `DiscoveryShell contentLayout="anchored"` with `shellPadding={0}`. A pane may hold a `GdsAnchoredLayout`, which then scrolls in its place. Go between panes with `GdsPaneButton`, never with a button of your own that stays visible beside the list. For a page of sections of cards, such as settings or help, set `variant="sections"`, a `GdsTabNav` as the list, `contentKey` to the id of the section, and a `GdsGrid columns="auto-fit" minColumnWidth="card"` as the content. Use `GdsSidePanelLayout` for a panel that the reader opens over or beside one page. [Layouts by kind of page](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display).
 
 ### Side Panel Layout Rules
 
@@ -650,11 +650,15 @@ Access and recovery states:
 | Access denied | Not an `AuthShell` flow: use `AccessRecoveryPanel` with `state="forbidden"`. |
 | Expired session | Not an `AuthShell` flow: use `AccessRecoveryPanel` with `state="expired-session"`. |
 
+#### AuthShell with an explanation
+
+`explanation` makes the page two columns that fill the screen: brand, title, description and explanation on one side, form and footer on the other. An upright phone shows them one above the other. There is no card, the badge is off by default, and `contentVerticalAlign` defaults to `center`. A multi-step flow, such as onboarding or a questionnaire, uses `GdsEntryLayout` with a `GdsWizardStepper`. [Examples](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#explanation-and-form).
+
 #### AuthShell slot content model
 
 - `description`, `helper`, and `footer` are each rendered inside a Mantine `Text`, which is a `<p>`. They accept phrasing content only: text, inline formatting, an `Anchor` with `href`, a `Button`. They must not receive `Title`, `Stack`, `Group`, a default `Text` (itself a `<p>`), or any other `<p>` or `<div>`.
 - `title` is a string rendered as the card heading (`<h2>`).
-- `children`, `error`, `socialAuth`, `guestAction`, `supportAction`, `brand`, and `headerActions` render inside block containers and accept any content.
+- `children`, `explanation`, `error`, `socialAuth`, `guestAction`, `supportAction`, `brand`, and `headerActions` render inside block containers and accept any content.
 - `AuthShell` renders no `<form>`. The form belongs in `children`.
 
 #### AuthShell form composition
