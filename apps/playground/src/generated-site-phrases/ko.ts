@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "진행 중",
   "In the compare set": "비교 세트에 포함됨",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "두 번째 행의 첫 번째 아바타에는 사진 대신 그림이 있습니다. 두 번째에는 로드할 수 없는 사진이 있습니다. 다른 것들은 테마에 따라 설정된 xs, sm, md, lg 및 xl 크기를 보여줍니다.",
-  "In your basket": "장바구니에 담김",
   "Inbox": "받은편지함",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "받은 편지함 대화는 현재로 표시된 열린 스레드, 무게, 점 및 텍스트, 로케일 타임스탬프, 로드 중, 비어 있음, 오류 및 추가 로드 상태로 표시되는 읽지 않은 스레드가 포함된 목록입니다.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "작업 공간 탐색, 스레드 목록 및 대화 창이 포함된 받은 편지함 목록을 작성한 다음 좁은 뷰포트에 대해 자세히 설명합니다.",

@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import {
   BodyText,
-  Button,
   EditorialHero,
   FeatureBand,
   GdsDocumentTitle,
@@ -16,6 +14,7 @@ import {
   PublicShell,
   PublicSiteFooter,
   SectionTitle,
+  SemanticButton,
 } from '@sovereignsquad/gds-core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { getSiteRouteLabel } from './site-copy';
@@ -35,7 +34,6 @@ const BRAND = 'Harbour Pantry';
 export function ShopPage() {
   const { locale } = useGdsTranslation();
   const phrase = useSitePhrase(locale);
-  const [basket, setBasket] = useState<string[]>([]);
   return (
     <GdsDocumentTitleProvider suffix="General Design System">
       <GdsDocumentTitle title="Shop Page" />
@@ -79,11 +77,7 @@ export function ShopPage() {
               media={<GdsProductArt framed decorative name={phrase(name)} shape={shape} tone={tone} detail={detail} eyebrow={phrase(BRAND)} />}
               mediaFit="edge"
               metadata={[{ label: 'Price', value: price }]}
-              primaryAction={(
-                <Button disabled={basket.includes(name)} onClick={() => setBasket((current) => [...current, name])}>
-                  {basket.includes(name) ? 'In your basket' : 'Add to basket'}
-                </Button>
-              )}
+              primaryAction={<SemanticButton action="add" label="Add to basket" onAction={async () => {}} />}
             />
           ))}
         </GdsGrid>

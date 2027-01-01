@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "In corso",
   "In the compare set": "Nell'insieme di confronto",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "Nella seconda riga, il primo avatar ha un disegno al posto della foto. Il secondo ha una foto che non può essere caricata. Gli altri mostrano le taglie xs, sm, md, lg e xl, impostate dal tema.",
-  "In your basket": "Nel tuo carrello",
   "Inbox": "Posta in arrivo",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "Conversazioni della posta in arrivo come elenco con il thread aperto contrassegnato come corrente, non letto mostrato in base a peso, punto e testo, timestamp locali e stati di caricamento, vuoto, errore e caricamento-altro.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "Posta in arrivo con navigazione nell'area di lavoro, elenco dei thread e riquadro delle conversazioni; elenco quindi dettagli su finestre strette.",

@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "進行中",
   "In the compare set": "比較セットに含まれている",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "2 行目では、最初のアバターには写真の代わりに絵が表示されます。 2 番目には読み込めない写真があります。その他は、テーマによって設定されたサイズ xs、sm、md、lg、xl を示します。",
-  "In your basket": "カートに追加済み",
   "Inbox": "受信箱",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "現在のマークが付けられた開いているスレッド、重み、ドットとテキスト、ロケールのタイムスタンプ、ローディング、空、エラー、およびロードモアの状態で表示される未読を含むリストとしての受信箱の会話。",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "ワークスペースナビゲーション、スレッドリスト、会話ペインを備えた受信トレイ。リストを表示してから、狭いビューポートで詳細を表示します。",

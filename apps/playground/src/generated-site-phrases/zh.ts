@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "进行中",
   "In the compare set": "在比较集合中",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "在第二行中，第一个头像用图画代替了照片。第二个有一张无法加载的照片。其他显示尺寸为 xs、sm、md、lg 和 xl，由主题设置。",
-  "In your basket": "已在购物车中",
   "Inbox": "收件箱",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "收件箱对话作为列表，其中打开的线程标记为当前、未读，按重量、点和文本、区域设置时间戳以及加载、空、错误和加载更多状态显示。",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "带有工作区导航、话题列表和对话窗格的收件箱；列出狭窄视口上的详细信息。",

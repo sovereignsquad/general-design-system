@@ -19,7 +19,7 @@ describe('shop page', () => {
     expect(screen.getByRole('region', { name: 'A gift box from the harbour' })).toBeTruthy();
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Add to basket' })[0]);
-    expect((screen.getByRole('button', { name: 'In your basket' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(await screen.findByRole('button', { name: 'Added' })).toBeTruthy();
 
     const footer = document.querySelector<HTMLElement>('[data-gds-site-footer="inverse"]')!;
     expect(within(footer).getByRole('link').getAttribute('href')).toBe('/general-design-system/live-proofs');

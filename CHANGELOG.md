@@ -28,6 +28,7 @@ All notable policy changes to the General Design System are recorded here.
 - The `eyebrow` and `detail` of `GdsProductArt` shrink to fit between the edges of each shape, with the letter spacing of the theme. They were cut off on a bottle and touched the edge of a jar. The product name on a jar is a little smaller for the same reason.
 - New `PageBand`: a section on a light tint of the brand colour that reaches both sides of the window, with its content in line with the page.
 - New `PublicSiteFooter tone="inverse"`: the theme's dark band at full width in `PublicShell`, down to the bottom of a short page.
+- New `useGdsPhraseTranslation`: the phrase translation of GDS while rendering, for text a component measures.
 - `EditorialHero badge={{ outline: false }}` draws the poster badge without its ring.
 - A theme heading takes a `minSize` and grows from it on a phone to `size` on a desktop. Its `lineHeight` then also applies to `PageTitle`, `SectionTitle` and `CardTitle`. New token `--gds-type-overline-tracking-width`.
 - `verify:consumer-theme-runtime` checks these parts in every preset and in brand themes.

@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "Folyamatban van",
   "In the compare set": "Az összehasonlítási készletben",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "A második sorban az első avatáron egy rajz található a fénykép helyett. A másodikon van egy fénykép, ami nem tölthető be. A többi a téma által beállított xs, sm, md, lg és xl méreteket mutatja.",
-  "In your basket": "A kosárban",
   "Inbox": "Beérkező",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "A beérkezett beszélgetések listában, a nyitott szál aktuális megjelölésével, az olvasatlanok súly, pont és szöveg szerint, területi időbélyegek és betöltés, üres, hiba és betöltés állapotok szerint.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "Beérkezett üzenetek munkaterület-navigációval, szállistával és beszélgetési ablaktáblával; listát, majd részletezze a szűk nézetablakban.",

@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "בתהליך",
   "In the compare set": "בקבוצת ההשוואה",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "בשורה השנייה, לאוואטר הראשון יש ציור במקום תמונה. לשני יש תמונה שלא יכולה לטעון. האחרים מציגים את הגדלים xs, sm, md, lg ו-xl, המוגדרים לפי ערכת הנושא.",
-  "In your basket": "בסל שלך",
   "Inbox": "דואר נכנס",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "שיחות בתיבת הדואר הנכנס כרשימה עם השרשור הפתוח מסומן נוכחי, לא נקרא מוצג לפי משקל, נקודה וטקסט, חותמות זמן מקומיות ומצבי טעינה, ריק, שגיאה וטעינה-עוד.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "תיבת דואר נכנס עם ניווט בסביבת עבודה, רשימת שרשורים וחלונית שיחה; רשום ואז פירוט על נקודות מבט צרות.",

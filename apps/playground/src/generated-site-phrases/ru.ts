@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "В ходе выполнения",
   "In the compare set": "В наборе для сравнения",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "Во втором ряду у первой аватарки вместо фотографии рисунок. У второго есть фото, которое не может загрузиться. Остальные показывают размеры xs, sm, md, lg и xl, заданные темой.",
-  "In your basket": "В вашей корзине",
   "Inbox": "Входящие",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "Разговоры в папке «Входящие» в виде списка, в котором открытая цепочка отмечена как текущая, непрочитанная, показанная по весу, точкам и тексту, временным меткам локали, а также состояниям загрузки, пустого, ошибки и дополнительной загрузки.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "Папка «Входящие» с навигацией по рабочей области, списком цепочек и панелью бесед; список, а затем детализацию в узких окнах просмотра.",

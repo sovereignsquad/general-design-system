@@ -284,6 +284,7 @@ export * from './GdsMeter';
 export * from './GdsRatingDisplay';
 export * from './dom-phrase-translation';
 export * from './useGdsDomPhraseTranslation.client';
+export * from './useGdsPhraseTranslation.client';
 export * from './GdsMotionSystemReference';
 export * from './GdsShapeElevationSystemReference';
 export * from './GdsDensitySpacingSystemReference';

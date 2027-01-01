@@ -1245,7 +1245,6 @@ export const generatedSitePhrases: Record<string, string> = {
   "In progress": "في تَقَدم",
   "In the compare set": "ضمن مجموعة المقارنة",
   "In the second row, the first avatar has a drawing in place of a photo. The second has a photo that cannot load. The others show the sizes xs, sm, md, lg and xl, which are set by the theme.": "في الصف الثاني، تحتوي الصورة الرمزية الأولى على رسم بدلاً من الصورة. والثاني لديه صورة لا يمكن تحميلها. وتعرض البقية الأحجام xs وsm وmd وlg وxl، والتي يتم تحديدها حسب السمة.",
-  "In your basket": "في سلتك",
   "Inbox": "صندوق الوارد",
   "Inbox conversations as a list with the open thread marked current, unread shown by weight, dot and text, locale timestamps, and loading, empty, error and load-more states.": "محادثات البريد الوارد كقائمة تحتوي على سلسلة محادثات مفتوحة تحمل علامة \"حالية\" و\"غير مقروءة\" وموضحة حسب الوزن والنقطة والنص والطوابع الزمنية المحلية وحالات التحميل والفارغة والخطأ وتحميل المزيد.",
   "Inbox with workspace navigation, a thread list and a conversation pane; list then detail on narrow viewports.": "البريد الوارد مع التنقل في مساحة العمل وقائمة المواضيع وجزء المحادثة؛ قم بإدراج القائمة ثم التفاصيل حول إطارات العرض الضيقة.",
