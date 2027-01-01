@@ -1432,8 +1432,8 @@ export const RUNTIME_GATE_MUTANTS = [
       id: 'adaptive-layout-detects-stop-inside-a-view',
       claim: 'Detects scrolling that stops at a folded column, where the view from there cuts a column off',
       file: 'packages/gds-core/src/KanbanBoard.client.tsx',
-      find: '        scrollMarginInlineStart: stop,\n',
-      replace: '',
+      find: 'scrollMarginInlineStart: stop,',
+      replace: 'scrollMarginInlineStart: stop && 0,',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core'],
     }, {
