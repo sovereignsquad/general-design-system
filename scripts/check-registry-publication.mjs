@@ -35,15 +35,27 @@ function readPublishedVersion(packageName) {
   ).trim();
 }
 
+// A registry lists a version before it serves the package file, so a listed version can still fail to install.
+function downloadPackage(packageName) {
+  execFileSync('npm', ['pack', `${packageName}@${version}`, '--dry-run', '--prefer-online', '--registry', registry], {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: process.env,
+  });
+}
+
 const failures = [];
 
 for (const packageName of packages) {
   let publishedVersion = null;
+  let downloadable = false;
 
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     try {
       publishedVersion = readPublishedVersion(packageName);
       if (publishedVersion === version) {
+        downloadPackage(packageName);
+        downloadable = true;
         console.log(`${packageName}@${publishedVersion} is available in ${registry}`);
         break;
       }
@@ -62,9 +74,11 @@ for (const packageName of packages) {
     }
   }
 
-  if (publishedVersion !== version) {
+  if (!downloadable) {
     failures.push(
-      `${packageName} did not resolve to ${version} after ${retries} attempt(s); last seen value: ${publishedVersion ?? 'unavailable'}`,
+      publishedVersion === version
+        ? `${packageName}@${version} is listed, but its file could not be downloaded after ${retries} attempt(s)`
+        : `${packageName} did not resolve to ${version} after ${retries} attempt(s); last seen value: ${publishedVersion ?? 'unavailable'}`,
     );
   }
 }

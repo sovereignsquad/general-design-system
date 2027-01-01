@@ -2,6 +2,12 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Release checks (#1338)
+
+- `verify:published:availability` waits until every package file downloads. A registry lists a version some minutes before it serves the file, so an install could fail after the check had passed.
+
 ## 7.19.0 - 2027-01-01 — Google fonts from the app, poster pages and the last consumer options
 
 ### Google fonts, served from the app (#1331)
