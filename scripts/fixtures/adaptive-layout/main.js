@@ -2,7 +2,7 @@
 import '@sovereignsquad/gds-theme/styles.css';
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Card, NavLink, PasswordInput, Text, TextInput } from '@mantine/core';
+import { Box, Button, Card, NavLink, PasswordInput, Text, TextInput } from '@mantine/core';
 import {
   AuthShell, CardTitle, DiscoveryShell, GdsAnchoredLayout, GdsChatComposer, GdsEntryLayout, GdsGrid, GdsIcons, GdsMessageThread, GdsPaneButton, GdsPaneLayout,
   GdsStack, GdsTabNav, GdsWizardStepper, KanbanBoard, SidebarNav, SidebarNavItem, SidebarNavSection, useGdsPanes,
@@ -95,7 +95,7 @@ function Settings() {
     contentKey: section,
     label: 'Settings',
     list: { label: 'Sections', content: h(GdsTabNav, { ariaLabel: 'Settings', activeHref: `#${section}`, items: Object.keys(SECTIONS).map((id) => ({ href: `#${id}`, label: h('span', { onClick: () => setSection(id) }, `${id[0].toUpperCase()}${id.slice(1)}`) })) }) },
-    info: query.has('info') ? { label: 'About', content: h(GdsPaneButton, { to: 'content' }, 'Settings') } : undefined,
+    info: query.has('info') ? { label: 'About', content: [h(GdsPaneButton, { key: 'back', to: 'content' }, 'Settings'), h(Text, { key: 'about' }, 'What these settings change.')] } : undefined,
   }, h(GdsStack, { gap: 'md' },
     query.has('info') && h('div', null, h(GdsPaneButton, { to: 'list' }, 'Sections'), h(GdsPaneButton, { to: 'info' }, 'About')),
     h(CardTitle, { order: 2 }, section),
@@ -130,9 +130,22 @@ function Questions() {
     h(GdsStack, { gap: 'md' }, many(Number(query.get('fields') ?? 2)).map((index) => h(TextInput, { key: index, label: `Answer ${index}` })))));
 }
 
-const panes = screen !== 'page';
+// Pages for verify-screen-fit-runtime: some leave a part of the screen unused, and some hold text at a readable width.
+const lines = many(60).map((index) => h(Text, { key: index }, `Paragraph ${index}: a line of text that is long enough to be read on a wide screen without an effort.`));
+const reading = 'var(--gds-layout-reading-max-width)';
+const FIT = {
+  narrow: () => h(Box, { maw: '37rem', mx: 'auto' }, lines),
+  'off-centre': () => h(Box, { maw: reading, ms: 'auto', 'data-gds-fit': 'reading' }, lines),
+  reading: () => h(Box, { maw: reading, mx: 'auto', 'data-gds-fit': 'reading' }, lines),
+  undeclared: () => h(Box, { maw: reading, mx: 'auto' }, lines),
+  'empty-column': () => h(Box, { display: 'flex' }, h(Box, { w: 'var(--gds-layout-side-rail-width-compact)', flex: 'none' }), h(Box, { flex: 1 }, lines)),
+  height: () => h(Box, { h: '16rem', style: { overflow: 'auto' } }, lines),
+  short: () => h(Box, { maw: '20rem' }, 'Nothing to do today.'),
+};
+
+const panes = screen !== 'page' && !FIT[screen];
 const bare = screen === 'signin' || (screen === 'questions' && !query.has('shell'));
-const body = { chat: Chat, board: Board, settings: Settings, signin: SignIn, questions: Questions }[screen];
+const body = { chat: Chat, board: Board, settings: Settings, signin: SignIn, questions: Questions, ...FIT }[screen];
 createRoot(document.getElementById('root')).render(
   h(GdsProvider, {
     locale: query.get('locale') ?? 'en',
