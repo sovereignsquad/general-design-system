@@ -2,6 +2,7 @@
 
 import { Box, Button, Code, Group, Stack, Text, TextInput } from '@mantine/core';
 import { GDS_CONTAINER_SIZES, GDS_CONTROL_SIZES, GDS_SPACE_STEPS, resolveGdsAxisTokens } from '@sovereignsquad/gds-theme';
+import { useGdsLayoutClass } from './useGdsLayoutClass.client';
 import { useGdsOrientation } from './useGdsOrientation.client';
 import { useGdsPointer } from './useGdsPointer.client';
 import { useGdsViewportHeight } from './useGdsViewportHeight.client';
@@ -21,6 +22,7 @@ export function GdsLayoutSizesReference() {
   const pointer = useGdsPointer();
   const orientation = useGdsOrientation();
   const height = useGdsViewportHeight();
+  const layoutClass = useGdsLayoutClass();
   return (
     <>
       <Stack gap="text-gap-tight" data-gds-layout-sizes-reference="">
@@ -99,7 +101,8 @@ export function GdsLayoutSizesReference() {
         <Text size="sm">
           <Code>useGdsPointer()</Code> <Text span fw={600} data-gds-device-class="pointer">{pointer}</Text>,{' '}
           <Code>useGdsOrientation()</Code> <Text span fw={600} data-gds-device-class="orientation">{orientation}</Text>,{' '}
-          <Code>useGdsViewportHeight()</Code> <Text span fw={600} data-gds-device-class="height">{height}</Text>.
+          <Code>useGdsViewportHeight()</Code> <Text span fw={600} data-gds-device-class="height">{height}</Text>,{' '}
+          <Code>useGdsLayoutClass()</Code> <Text span fw={600} data-gds-device-class="layout">{layoutClass}</Text>.
         </Text>
       </Stack>
     </>

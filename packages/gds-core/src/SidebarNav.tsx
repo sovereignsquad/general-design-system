@@ -7,6 +7,8 @@ import { useUncontrolled } from '@mantine/hooks';
 import type { NavLinkProps } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { getSemanticActionLabel, resolveSemanticActionConfig } from './vocabulary';
+import { formatGdsCount } from './GdsCountAnchor';
+import { GdsCountBadge } from './GdsCountBadge';
 import { useGdsNavPresentation } from './NavPresentation.client';
 import type { GdsVocabularyPack, SemanticActionId } from './vocabulary';
 
@@ -41,6 +43,16 @@ export interface SidebarNavItemProps extends Omit<NavLinkProps, 'label' | 'leftS
   description?: ReactNode;
   /** Content rendered in the item's right section. */
   badge?: ReactNode;
+  /**
+   * A count, such as unread messages. The pill takes its own place beside the label, or below the
+   * icon in a rail, and the number joins the accessible name of an item with a text label. Zero shows
+   * nothing. Replaces `badge`.
+   */
+  count?: number;
+  /** Highest number shown before `{countCap}+`; defaults to 99. */
+  countCap?: number;
+  /** What is counted, in the accessible name after the number; defaults to "new". */
+  countLabel?: string;
   /** Explicit leading icon; overrides the icon derived from `action`. */
   icon?: ReactNode;
   'aria-label'?: string;
@@ -63,7 +75,7 @@ export interface SidebarNavItemProps extends Omit<NavLinkProps, 'label' | 'leftS
  */
 export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-gap' }: SidebarNavProps) {
   const { t } = useGdsTranslation();
-  const { orientation } = useGdsNavPresentation();
+  const { orientation, adaptive } = useGdsNavPresentation();
   const ariaLabel = ariaLabelProp ?? t('gds.sidebarNav.ariaLabel', "Primary navigation");
 
   if (orientation === 'horizontal') {
@@ -71,6 +83,13 @@ export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-ga
       <Group component="nav" aria-label={ariaLabel} gap="inline-gap" wrap="nowrap" h="100%">
         {children}
       </Group>
+    );
+  }
+  if (adaptive) {
+    return (
+      <Box component="nav" aria-label={ariaLabel} data-gds-nav-list="">
+        {children}
+      </Box>
     );
   }
   return (
@@ -82,7 +101,15 @@ export function SidebarNav({ children, ariaLabel: ariaLabelProp, gap = 'stack-ga
 
 /** Groups sidebar items under an optional heading; `pushToBottom` anchors the group to the bottom of the sidebar. */
 export function SidebarNavSection({ label, children, pushToBottom = false }: SidebarNavSectionProps) {
-  const { orientation, rail } = useGdsNavPresentation();
+  const { orientation, rail, adaptive } = useGdsNavPresentation();
+  if (adaptive) {
+    return (
+      <Box data-gds-nav-section={pushToBottom ? 'end' : ''}>
+        {label ? <Text size="xs" fw={700} c="dimmed" data-gds-nav-heading="">{label}</Text> : null}
+        {children}
+      </Box>
+    );
+  }
   // In a bar or a rail the heading has no room; it stays as text for assistive technology.
   if (orientation === 'horizontal') {
     return (
@@ -119,7 +146,10 @@ const _SidebarNavItem = forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
     action,
     label,
     description,
-    badge,
+    badge: badgeProp,
+    count,
+    countCap,
+    countLabel: countLabelProp,
     icon,
     'aria-label': ariaLabel,
     'aria-current': ariaCurrent,
@@ -145,6 +175,14 @@ const _SidebarNavItem = forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
     const leftSection = icon ?? (Icon ? <Icon size="1rem" stroke={1.5} /> : undefined);
     // An icon-only rail item keeps its label as text for assistive technology; one without an icon keeps it visible.
     const iconOnly = rail && Boolean(leftSection);
+    const counted = formatGdsCount(count, countCap);
+    const countLabel = countLabelProp ?? t('gds.bottomTabBar.countLabel', 'new');
+    const pill = counted.count > 0
+      ? <GdsCountBadge value={counted.count} cap={countCap} label={countLabel} live={false} size="sm" />
+      : null;
+    const badge = count === undefined ? badgeProp : pill;
+    const textLabel = typeof resolvedLabel === 'string' ? resolvedLabel : undefined;
+    const name = textLabel && pill ? `${textLabel}, ${counted.display} ${countLabel}` : textLabel;
 
     return (
       <NavLink
@@ -152,12 +190,12 @@ const _SidebarNavItem = forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
         label={iconOnly ? <VisuallyHidden>{resolvedLabel}</VisuallyHidden> : resolvedLabel}
         description={iconOnly ? undefined : description}
         leftSection={leftSection}
-        rightSection={iconOnly ? undefined : badge ? <Box>{badge}</Box> : props.rightSection}
+        rightSection={iconOnly ? pill ?? undefined : badge ? <Box>{badge}</Box> : props.rightSection}
         w={orientation === 'horizontal' ? 'auto' : undefined}
         styles={iconOnly
-          ? { root: { justifyContent: 'center' }, section: { marginInlineEnd: 0 }, body: { flex: '0 0 auto' } }
+          ? { root: { justifyContent: 'center', ...(pill ? { flexDirection: 'column' } : undefined) }, section: { marginInline: 0 }, body: { flex: '0 0 auto' } }
           : orientation === 'horizontal' ? { label: { whiteSpace: 'nowrap' } } : undefined}
-        aria-label={ariaLabel ?? (typeof resolvedLabel === 'string' ? resolvedLabel : undefined)}
+        aria-label={ariaLabel ?? name}
         aria-current={props.active ? 'page' : ariaCurrent}
         childrenOffset={childrenOffset}
         {...disclosureProps}

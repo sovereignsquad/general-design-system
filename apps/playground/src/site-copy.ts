@@ -301,6 +301,20 @@ const siteRouteLabels = {
     ko: '전체 화면 채팅',
     ja: '全画面チャット',
   },
+  'demo-full-screen-workspace': {
+    en: 'Full-Screen Workspace',
+    de: 'Vollbild-Arbeitsbereich',
+    fr: 'Espace de travail en plein écran',
+    it: 'Area di lavoro a schermo intero',
+    es: 'Espacio de trabajo a pantalla completa',
+    ru: 'Рабочая область на весь экран',
+    he: 'סביבת עבודה במסך מלא',
+    ar: 'مساحة عمل بملء الشاشة',
+    hu: 'Teljes képernyős munkaterület',
+    zh: '全屏工作区',
+    ko: '전체 화면 작업 공간',
+    ja: '全画面ワークスペース',
+  },
 } as const;
 
 export function getSiteRouteLabel(routeId: string, fallbackLabel: string, locale: string) {

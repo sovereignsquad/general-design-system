@@ -14,6 +14,7 @@ import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
 import { GdsNavPresentationProvider } from './NavPresentation.client';
 import { useGdsHeaderContentHeight } from './useGdsHeaderContentHeight.client';
+import { useGdsLayoutClass } from './useGdsLayoutClass.client';
 import { useGdsScrollPadding } from './useGdsScrollPadding.client';
 import { keepGdsPageAtTop, useGdsKeyboardSnapshot } from './useGdsKeyboard.client';
 
@@ -125,8 +126,18 @@ export interface DiscoveryShellProps {
   collapseBreakpoint?: MantineBreakpoint;
   /** Closes the mobile drawer when a nav item is activated; defaults to true. */
   closeMobileNavigationOnItemSelect?: boolean;
-  /** Where the sidebar sits at desktop width. Defaults to the active theme's layout structure. */
-  navigation?: GdsNavigationPlacement;
+  /**
+   * Where the sidebar sits at desktop width. Defaults to the active theme's layout structure.
+   *
+   * `adaptive` places it by layout class (`gdsLayoutClassQuery`): a bottom bar on a phone held
+   * upright, an icon rail at the side on a phone held sideways or a tablet held upright, and a side
+   * bar with labels above that. One navigation moves between the three in CSS, so it is right from
+   * the first paint and keeps its state and focus when the device turns. It replaces `sidebarStyle`,
+   * `phoneNavigation`, `collapseBreakpoint`, `desktopCollapsible` and the toggles. `safeArea` then
+   * defaults to `all`, `sidebarWidth` to `--gds-layout-side-rail-width`, and `footer`, when set, takes
+   * the place of the navigation in the bottom bar and is not shown in the wider classes.
+   */
+  navigation?: GdsNavigationPlacement | 'adaptive';
   /** How the sidebar renders at desktop width. Defaults to the active theme's layout structure. */
   sidebarStyle?: GdsSidebarStyle;
   /** Header height style when `headerHeight` is not set. Defaults to the active theme's layout structure. */
@@ -184,6 +195,7 @@ const FOCUS_RING_ROOM = 'max(0px, var(--gds-focus-ring-width, 2px) + var(--gds-f
 const NAVIGATION_VIEWPORT = {};
 
 const HORIZONTAL_NAV: GdsNavPresentation = { orientation: 'horizontal', rail: false };
+const ADAPTIVE_NAV: GdsNavPresentation = { orientation: 'vertical', rail: false, adaptive: true };
 
 const navigationActivationSelector = 'a[href], button, [role="menuitem"], [data-gds-nav-close]';
 
@@ -220,17 +232,20 @@ export function DiscoveryShell({
   phoneNavigation: phoneNavigationProp,
   skipLink,
   skipLinks,
-  safeArea = 'vertical',
+  safeArea: safeAreaProp,
   keyboardBehavior: keyboardBehaviorProp,
   contentLayout = 'page',
 }: DiscoveryShellProps) {
   const anchored = contentLayout === 'anchored';
   const keyboardBehavior = keyboardBehaviorProp ?? (anchored ? 'fit' : 'none');
+  const structure = useGdsLayoutStructure();
+  const placement = navigation ?? structure.navigation;
+  const adaptive = placement === 'adaptive';
+  const layoutClass = useGdsLayoutClass();
+  const safeArea = safeAreaProp ?? (adaptive ? 'all' : 'vertical');
   const landmark = useGdsShellLandmark({ skipLink, skipLinks, safeArea });
   const { dir } = useDirection();
   const allSides = safeArea === 'all';
-  const structure = useGdsLayoutStructure();
-  const placement = navigation ?? structure.navigation;
   const sidebarStyle = sidebarStyleProp ?? structure.sidebarStyle;
   const headerStyle = headerStyleProp ?? structure.headerStyle;
   const phoneNavigation = phoneNavigationProp ?? structure.phoneNavigation;
@@ -258,7 +273,9 @@ export function DiscoveryShell({
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");
 
-  const isMobile = useMediaQuery(`(max-width: ${gdsBreakpointByAlias[collapseBreakpoint as keyof typeof gdsBreakpointByAlias]})`);
+  const belowCollapse = useMediaQuery(`(max-width: ${gdsBreakpointByAlias[collapseBreakpoint as keyof typeof gdsBreakpointByAlias]})`);
+  // The stylesheet moves an adaptive navigation; it is never the drawer.
+  const isMobile = adaptive ? false : belowCollapse;
   const shellState = useDiscoveryShellState({ defaultSidebarOpen, sidebarStorageKey, onSidebarOpenedChange });
   const opened = sidebarOpened ?? shellState.opened;
   const close = onSidebarOpenedChange ? () => onSidebarOpenedChange(false) : shellState.close;
@@ -266,9 +283,9 @@ export function DiscoveryShell({
   const atTop = placement === 'top' && !isMobile;
   const verticalNav = useMemo(() => ({ orientation: 'vertical' as const, rail: sidebarStyle === 'rail' && !isMobile }), [sidebarStyle, isMobile]);
   // At phone width a `bottom-bar` theme puts the navigation in the bottom bar, not the drawer.
-  const bottomBar = phoneNavigation === 'bottom-bar' && isMobile === true;
+  const bottomBar = adaptive ? layoutClass === 'stack' : phoneNavigation === 'bottom-bar' && isMobile === true;
   // `hidden` closes the desktop column until the header toggle opens it, like `desktopCollapsible`.
-  const collapsibleAtDesktop = desktopCollapsible || sidebarStyle === 'hidden';
+  const collapsibleAtDesktop = !adaptive && (desktopCollapsible || sidebarStyle === 'hidden');
   const overlaysContent = (isMobile && !bottomBar) || drawerAtEveryWidth;
   // A tall header leaves too little of the screen to the page and to the open navigation: it
   // scrolls away with the page, and shows its toggle only while the navigation is open. A toggle
@@ -282,12 +299,13 @@ export function DiscoveryShell({
   const headerHeight = headerContent.height && !headerToggleOnly
     ? `max(${typeof baseHeaderHeight === 'number' ? rem(baseHeaderHeight) : baseHeaderHeight}, ${headerContent.height}px)`
     : baseHeaderHeight;
-  const footerAtThisWidth = bottomBar || (Boolean(footer) && phoneNavigation !== 'bottom-bar');
+  const footerAtThisWidth = bottomBar || (!adaptive && Boolean(footer) && phoneNavigation !== 'bottom-bar');
   const navbarId = `gds-discovery-shell-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const keyboard = useGdsKeyboardSnapshot(keyboardBehavior !== 'none');
   const fit = keyboardBehavior === 'fit' && keyboard.open;
   const headerRef = useRef<HTMLElement>(null);
+  // The part at the bottom edge: the footer, or an adaptive navigation.
   const footerRef = useRef<HTMLElement>(null);
   const topNavigationRef = useRef<HTMLDivElement>(null);
   const holdsField = (part: HTMLElement | null) => Boolean(keyboard.field && part?.contains(keyboard.field));
@@ -401,19 +419,26 @@ export function DiscoveryShell({
       desktop: collapsibleAtDesktop || drawerAtEveryWidth ? !opened : false,
     },
   };
+  const ownNavigation = !adaptive && !atTop && !bottomBar;
+  const adaptiveStyle = adaptive && sidebarWidthProp !== undefined
+    ? ({ '--gds-adaptive-sidebar-width': typeof sidebarWidthProp === 'number' ? rem(sidebarWidthProp) : sidebarWidthProp } as CSSProperties)
+    : undefined;
   const NavigationRegion = atEnd ? MantineAppShell.Aside : MantineAppShell.Navbar;
 
   return landmark.scope(
     <MantineAppShell
       header={{ height: insetHeaderHeight, collapsed: headerHidden }}
-      footer={footerAtThisWidth ? { height: footerHeight, collapsed: footerHidden } : undefined}
-      navbar={atEnd || atTop || bottomBar ? undefined : navigationConfig}
-      aside={atEnd && !atTop && !bottomBar ? navigationConfig : undefined}
+      footer={footerAtThisWidth && !adaptive ? { height: footerHeight, collapsed: footerHidden } : undefined}
+      navbar={ownNavigation && !atEnd ? navigationConfig : undefined}
+      aside={ownNavigation && atEnd ? navigationConfig : undefined}
       padding={shellPadding}
       data-gds-navigation={placement}
-      data-gds-sidebar-style={isMobile ? undefined : sidebarStyle}
+      data-gds-sidebar-style={isMobile || adaptive ? undefined : sidebarStyle}
       data-gds-header-style={headerStyle}
-      data-gds-phone-navigation={phoneNavigation}
+      data-gds-phone-navigation={adaptive ? undefined : phoneNavigation}
+      data-gds-bar-hidden={adaptive && footerHidden ? '' : undefined}
+      data-gds-bar={adaptive ? (footer ? 'footer' : 'navigation') : undefined}
+      style={adaptiveStyle}
     >
       {landmark.skipLink}
       <MantineAppShell.Header
@@ -427,7 +452,7 @@ export function DiscoveryShell({
         }}
       >
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" align={headerReleased ? 'flex-start' : 'center'} {...sideGutters}>
-          {hideMobileNavigationToggle || bottomBar ? null : (
+          {hideMobileNavigationToggle || bottomBar || adaptive ? null : (
             <Burger
               ref={mobileToggleRef}
               opened={opened}
@@ -460,7 +485,25 @@ export function DiscoveryShell({
         </Group>
       </MantineAppShell.Header>
 
-      {atTop || bottomBar ? null : (
+      {adaptive ? (
+        <MantineAppShell.Navbar
+          id={navbarId}
+          ref={footer ? undefined : footerRef}
+          data-gds-adaptive-nav=""
+          style={navigationReleased && layoutClass !== 'stack' ? { position: 'absolute', height: '100dvh' } : undefined}
+        >
+          <Box data-gds-adaptive-items="">
+            <GdsNavPresentationProvider value={ADAPTIVE_NAV}>{sidebar}</GdsNavPresentationProvider>
+          </Box>
+        </MantineAppShell.Navbar>
+      ) : null}
+      {adaptive && footer ? (
+        <MantineAppShell.Footer ref={footerRef} data-gds-adaptive-footer="">
+          {footer}
+        </MantineAppShell.Footer>
+      ) : null}
+
+      {!ownNavigation ? null : (
       <NavigationRegion
         id={navbarId}
         p="panel-padding"
@@ -491,7 +534,7 @@ export function DiscoveryShell({
       </NavigationRegion>
       )}
 
-      {footerAtThisWidth ? (
+      {footerAtThisWidth && !adaptive ? (
         <MantineAppShell.Footer
           data-gds-bottom-bar={bottomBar ? '' : undefined}
           ref={footerRef}

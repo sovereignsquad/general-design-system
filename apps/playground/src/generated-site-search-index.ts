@@ -250,6 +250,13 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "page:demo-full-screen-workspace",
+    "title": "Full-Screen Workspace",
+    "href": "/live-proofs/full-screen-workspace",
+    "group": "Pages",
+    "keywords": []
+  },
+  {
     "id": "section:install:install-packages",
     "title": "Install the packages",
     "href": "/install#install-packages",
@@ -434,6 +441,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#entry-discovery-shell",
     "group": "Patterns",
     "description": "Canonical sidebar-first shell with header, sidebar, main region, mobile collapse, and sticky navigation behavior.",
+    "keywords": [
+      "Shell & Navigation"
+    ]
+  },
+  {
+    "id": "pattern:pane-layout",
+    "title": "Pane Layout",
+    "href": "/components#entry-pane-layout",
+    "group": "Patterns",
+    "description": "A list, its content and details side by side as far as the screen allows: one, two or three panes that fill it, scroll on their own and keep their scroll position when the device rotates.",
     "keywords": [
       "Shell & Navigation"
     ]
@@ -3583,6 +3600,22 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/components#component-GdsPageTitle",
     "group": "Components",
     "description": "Its row on the Components page.",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPaneButton",
+    "title": "GdsPaneButton",
+    "href": "/components#entry-pane-layout",
+    "group": "Components",
+    "description": "Pane Layout · Shell & Navigation",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsPaneLayout",
+    "title": "GdsPaneLayout",
+    "href": "/components#entry-pane-layout",
+    "group": "Components",
+    "description": "Pane Layout · Shell & Navigation",
     "keywords": []
   },
   {

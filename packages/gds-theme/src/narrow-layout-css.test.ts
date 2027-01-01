@@ -57,8 +57,9 @@ describe('long words in form fields', () => {
 describe('bottom toasts and a phone bottom bar', () => {
   it('lifts the toasts by the bar height while a bar is on screen', () => {
     const lifted = /\[data-gds-toast-viewport\^='bottom'\] \{\s*margin-bottom: calc\(var\(--gds-layout-bottom-bar-height, 64px\)/g;
-    expect(stylesCss.match(lifted)).toHaveLength(2);
+    expect(stylesCss.match(lifted)).toHaveLength(3);
     expect(stylesCss).toMatch(/html:has\(\[data-gds-bottom-bar\]\) \[data-gds-toast-viewport/);
+    expect(stylesCss).toMatch(/html:has\(\[data-gds-adaptive-nav\]\) \[data-gds-toast-viewport/);
     expect(stylesCss).toMatch(/@media \(max-width: 47\.99em\) \{\s*html:has\(\[data-gds-tab-bar\]:not\(\[data-gds-viewport-frame\] \*\)\)/);
   });
 });

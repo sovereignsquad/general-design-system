@@ -1,8 +1,8 @@
 {
-  "runtimeSemanticRoles": 504,
-  "publishedSemanticRoles": 504,
-  "overlap": 504,
+  "runtimeSemanticRoles": 505,
+  "publishedSemanticRoles": 505,
+  "overlap": 505,
   "coverage": 100,
   "globalTokens": 40,
-  "totalTokens": 15414
+  "totalTokens": 15444
 }

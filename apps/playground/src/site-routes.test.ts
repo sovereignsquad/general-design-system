@@ -50,6 +50,7 @@ describe('public site routes', () => {
       'Playback & Capture:/live-proofs/playback',
       'Analytics & Data:/live-proofs/analytics',
       'Full-Screen Chat:/live-proofs/full-screen-chat',
+      'Full-Screen Workspace:/live-proofs/full-screen-workspace',
     ]);
   });
 

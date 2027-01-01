@@ -1,7 +1,7 @@
 {
-  "declared": 738,
-  "referenced": 495,
-  "extensionPoints": 124,
+  "declared": 740,
+  "referenced": 498,
+  "extensionPoints": 123,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -752,13 +752,6 @@
       "token": "--gds-layout-content-max-width",
       "classification": "extension-point",
       "reason": "Layout axis (issue 698). Main-content max-width token; wiring it into DiscoveryShell now would silently constrain every existing consumer's content area, an unrequested behavior change outside issue 698's scope. Issue 707 (browse canvas, open) is the real consumer.",
-      "reviewBy": "2027-03-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-layout-nav-item-height",
-      "classification": "extension-point",
-      "reason": "Layout axis (issue 698). Sidebar nav-row height token, declared so a brand lane can set it (and record the 44px-floor exception it needs) ahead of its real consumer. Issue 698 explicitly scopes SidebarNav adoption out of itself; issue 702 (SidebarNav light-surface variant, open) wires it up.",
       "reviewBy": "2027-03-01",
       "declaredIn": "getGdsVibeThemeCssVariables"
     },

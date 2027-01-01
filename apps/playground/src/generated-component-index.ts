@@ -1706,6 +1706,26 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "reason": "The h1 (h2 inside GdsExampleScope) that DocsPageShell, PageHeader, ArticleShell, EditorialHero, BrowseSurface and PartnerDiscovery render as their title, as do PageTitle and the admin PageHeader and WorkspaceHeader; covered by GdsExampleScope.test.tsx."
   },
   {
+    "name": "GdsPaneButton",
+    "status": "registered",
+    "home": {
+      "id": "pane-layout",
+      "family": "components",
+      "section": "Shell & Navigation"
+    },
+    "alsoAppearsIn": []
+  },
+  {
+    "name": "GdsPaneLayout",
+    "status": "registered",
+    "home": {
+      "id": "pane-layout",
+      "family": "components",
+      "section": "Shell & Navigation"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsPictogram",
     "status": "exempt",
     "reason": "Pictogram surface — icon rendering primitive mirroring GdsIcon, not a catalog pattern; the shipped family is demonstrated live via GdsPictogramSystemReference, which is registered."

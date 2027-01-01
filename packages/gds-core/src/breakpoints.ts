@@ -37,3 +37,22 @@ export const gdsHeightBreakpointByAlias: Record<GdsHeightBreakpointAlias, string
   short: '31.25em',
   tall: '50em',
 };
+
+/**
+ * How much a screen can show side by side. `stack`: one part at a time, a phone held upright.
+ * `split`: two parts, a phone held sideways or a tablet held upright. `full`: everything the page
+ * has, a tablet held sideways or a desktop.
+ */
+export type GdsLayoutClass = 'stack' | 'split' | 'full';
+
+/**
+ * Media queries of the layout classes. `split` also matches where `full` does, and `stack` is where
+ * neither matches. Every width is a breakpoint of `gdsBreakpointByAlias` except `30em`: a phone held
+ * upright is always narrower, also when its keyboard makes the viewport wider than high, and a phone
+ * held sideways is always wider. A `short` screen becomes `full` only from `lg` up. Media queries
+ * cannot read custom properties, so `styles.css` repeats these values.
+ */
+export const gdsLayoutClassQuery: Record<Exclude<GdsLayoutClass, 'stack'>, string> = {
+  split: '(min-width: 36em), (min-width: 30em) and (orientation: landscape)',
+  full: '(min-width: 75em), (min-width: 62em) and (orientation: landscape) and (min-height: 31.26em)',
+};

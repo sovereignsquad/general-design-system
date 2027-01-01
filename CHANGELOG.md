@@ -2,6 +2,17 @@
 
 All notable policy changes to the General Design System are recorded here.
 
+## Unreleased
+
+### Layouts that use the whole screen (#1270, #1271, #1272, #1277)
+
+- New layout classes: a screen is `stack` (phone upright), `split` (phone sideways, tablet upright) or `full` (tablet sideways, desktop), from its width, height and orientation. `useGdsLayoutClass` returns the class and `gdsLayoutClassQuery` exports the media queries.
+- New opt-in `DiscoveryShell navigation="adaptive"`: one navigation at the bottom edge on `stack`, an icon rail on `split` and a side bar with labels on `full`. The stylesheet places it, so the first paint is right and the focus stays when the device turns. `SidebarNavSection pushToBottom` stays at the bottom of the rail and the side bar. Both keep clear of the side safe areas. The collapsible rail with tooltips of #921 is not part of this.
+- `SidebarNavItem` takes `count`, `countCap` and `countLabel`. The pill has its own place beside the label, and below the icon in every icon rail, and the number joins the accessible name.
+- New `GdsPaneLayout`: a list, content and information as one, two or three panes that fill the width and the height. Each scrolls on its own, and all stay mounted, so scroll positions, drafts and focus survive a turn. `GdsPaneButton` goes to a pane that is not on screen and is hidden while it is; `useGdsPanes` reports which panes are. The side panes take `--gds-layout-pane-width`.
+- New rule: screens use the whole display, in `AGENTS.md` and [the responsive guidance](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display). New gate `verify:adaptive-layout-runtime` checks the shell and the panes in both orientations.
+- New [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace) on the reference site.
+
 ## 7.20.1 - 2027-01-01 — Drawn product packs get their width
 
 ### Drawn product packs without a width (#1345)

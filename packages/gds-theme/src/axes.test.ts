@@ -397,6 +397,7 @@ describe('layout axis (issue 698)', () => {
     '--gds-layout-container-width-lg',
     '--gds-layout-container-width-xl',
     '--gds-layout-side-rail-width-compact',
+    '--gds-layout-pane-width',
     '--gds-layout-wrap-basis',
     '--gds-layout-field-min-width',
     '--gds-layout-board-column-width-compact',
@@ -485,6 +486,7 @@ describe('layout axis (issue 698)', () => {
       '--gds-layout-container-width-lg': '1140px',
       '--gds-layout-container-width-xl': '1320px',
       '--gds-layout-side-rail-width-compact': GDS_DEFAULT_LAYOUT_AXIS.sideRailWidthCompact,
+      '--gds-layout-pane-width': GDS_DEFAULT_LAYOUT_AXIS.paneWidth,
       '--gds-layout-wrap-basis': GDS_DEFAULT_LAYOUT_AXIS.wrapBasis,
       '--gds-layout-field-min-width': GDS_DEFAULT_LAYOUT_AXIS.fieldMinWidth,
       '--gds-layout-board-column-width-compact': GDS_DEFAULT_LAYOUT_AXIS.boardColumnWidthCompact,
@@ -508,8 +510,10 @@ describe('layout axis (issue 698)', () => {
     expect(tokens['--gds-layout-side-rail-width-compact']).toBe('min(12.5rem, 30vw)');
     expect(tokens['--gds-layout-field-min-width']).toBe('min(9rem, 100%)');
     expect(tokens['--gds-layout-board-column-width-compact']).toBe('14rem');
-    const themed = resolveGdsLayoutTokens({ paneMinHeight: '18rem', wrapBasis: '10rem', fieldMinWidth: '8rem', boardColumnWidthCompact: '13rem' });
+    expect(tokens['--gds-layout-pane-width']).toBe('clamp(min(16rem, 40%), 26%, 30rem)');
+    const themed = resolveGdsLayoutTokens({ paneWidth: '20rem', paneMinHeight: '18rem', wrapBasis: '10rem', fieldMinWidth: '8rem', boardColumnWidthCompact: '13rem' });
     expect(themed['--gds-layout-pane-min-height']).toBe('18rem');
+    expect(themed['--gds-layout-pane-width']).toBe('20rem');
     expect(themed['--gds-layout-wrap-basis']).toBe('10rem');
     expect(themed['--gds-layout-field-min-width']).toBe('8rem');
     expect(themed['--gds-layout-board-column-width-compact']).toBe('13rem');

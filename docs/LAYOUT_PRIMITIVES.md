@@ -209,6 +209,7 @@ bounds layout rather than illustrating a phone.
 | local responsive grid wrapper | `GdsGrid` |
 | two-column hero/detail split | `GdsSplit` |
 | sidebar/content frame | `GdsSidebar` |
+| list, content and details that fill the screen and scroll on their own | `GdsPaneLayout` ([layouts](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#screens-use-the-whole-display)) |
 | negative-margin full-bleed section | `GdsBleed` |
 | page max-width wrapper | `GdsContainer` |
 

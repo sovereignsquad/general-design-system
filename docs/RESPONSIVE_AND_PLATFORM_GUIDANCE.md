@@ -37,6 +37,23 @@ GDS adopts a small, named **size-class vocabulary** so guidance and code talk ab
 
 The class follows the page's height, so it can change while the phone keyboard is open. To react to the keyboard itself, use `useGdsKeyboard()` ([policy](PWA_VIEWPORT_POLICY.md#on-screen-keyboard)).
 
+### Layout classes
+
+Width and height classes describe one side of the screen. A layout class answers how much fits side by side.
+
+| Layout class | Matches | Typical device |
+|---|---|---|
+| `stack` | neither of the others | a phone held upright |
+| `split` | 36em (`xs`) wide, or 30em wide in landscape | a phone held sideways, a tablet held upright |
+| `full` | 75em (`lg`) wide, or 62em (`md`) wide in landscape and not `short` | a tablet held sideways, a desktop |
+
+- 30em lies between phones: every phone held upright is narrower, also when its keyboard makes the page wider than high, and every phone held sideways is wider.
+- A `short` screen stays `split` up to `lg`, so a large phone held sideways gets no side bar.
+- The widths are in em. A larger font in the browser settings moves a screen to a smaller class.
+- A theme that moves a breakpoint does not move them, because a stylesheet cannot read the theme.
+
+`useGdsLayoutClass()` returns the class for behaviour; the server render and hydration return `stack`. To place parts of a page use the components below, which the stylesheet arranges from the first paint. `gdsLayoutClassQuery` holds the two media queries for a stylesheet of your own.
+
 ### Pointer and orientation
 
 | Hook | Returns | On the server and the first client render |
@@ -61,6 +78,44 @@ Three least sizes and a side rail width have a token. Use it when a row or pane 
 They grow with the text size, up to the container, the visible viewport or, for the rail, 30% of its width.
 
 Do not add device widths (390, 500, 800, 1024px). Use the width classes above: `xs` or `md`, `lg`.
+
+## Screens use the whole display
+
+A screen of an app fills the width and the height it gets. Spare width gets another column, never an empty margin. Portrait and landscape are designed separately.
+
+| | `stack` | `split` | `full` |
+|---|---|---|---|
+| Navigation | bottom bar | icon rail | side bar |
+| Chat | conversation | list, conversation | list, conversation, details |
+| Tasks | list | board of three columns | board, opened task |
+| Projects | list | list, project | list, project, information |
+| Settings, help | sections on top, one column | section list, two columns of cards | section list, three or more columns |
+| Sign-in, questionnaire | one column | explanation, form | explanation, form |
+
+```tsx
+<DiscoveryShell navigation="adaptive" contentLayout="anchored" shellPadding={0} sidebar={navigation}>
+  <GdsPaneLayout
+    view={view}
+    onViewChange={setView}
+    list={{ label: 'Conversations', content: <Conversations onOpen={() => setView('content')} /> }}
+    label="Conversation"
+    info={{ label: 'Details', content: <Details /> }}
+  >
+    <GdsPaneButton to="list">Conversations</GdsPaneButton>
+    <Conversation />
+  </GdsPaneLayout>
+</DiscoveryShell>
+```
+
+- `view` is the pane the reader is in. On `stack` it is the only one. On `split` the list stays, and the other column shows the information for `view="info"` and the content otherwise. On `full` all panes show.
+- Use `GdsPaneButton` for the way back to the list and the way to the details. It is hidden while the pane it goes to is on screen, so no Back button shows beside the list. To leave out something else beside the list, read `listVisible` from `useGdsPanes()`.
+- Each pane scrolls on its own and stays mounted, so its scroll position, a draft and the focus survive when the device turns.
+- A narrow container or enlarged text shows fewer panes than the class allows: two panes need 28rem, three need 44rem.
+- Keep a readable line by giving the width to another pane. Only pages of reading text, such as an article, hold their text in a `GdsContainer`.
+- Put Settings in a `SidebarNavSection pushToBottom`. It is the last item of the bottom bar, and at the bottom of the rail and the side bar.
+- Give every item of an adaptive navigation an `icon`: the rail shows it alone, and an item without one keeps its label there.
+
+`verify:adaptive-layout-runtime` checks the shell and the panes on phones, a tablet and a desktop: placement, no unused width or height around the panes, scrolling, turning the device, focus, right to left, safe areas and text at 200%. It checks these parts, not your page: no gate reports a page that does not use them, width a page leaves unused inside a pane, or a board, settings or sign-in page that does not follow the table. To see it on your own device, open the [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace).
 
 ## Anything held at the bottom
 
@@ -101,23 +156,22 @@ An anchored page has nothing to scroll to, though iOS can leave it scrolled, whi
 - `verify:word-wrap-runtime` fails a build in which any route breaks a word that would have fitted its line, at 390px or 320px. `verify:viewport-reachability-runtime` fails on sideways page scroll. `verify:rendering-runtime` sweeps every route at 390px and 1280px in both schemes. It measures a page once no font is loading and every element keeps its size, and fails a page that does not settle within five seconds. It also fails on mixed heading styles within one scope, a heading that looks like body text, a scroll container that overflows by 8px or less, and a scroll region keyboard users cannot reach.
 
 ### `medium` (phones landscape, small tablets)
-- Introduce a second column only where it earns its place (list + peek, filters + results). Otherwise stay single-column.
+- Show the list beside its content, and the explanation beside a form ([layouts](#screens-use-the-whole-display)).
 - Multi-column surfaces (Kanban, data views) switch on here via the governed orientation hooks — horizontal scrolling is acceptable for *secondary* rails (a Kanban board), never for primary reading content.
 
 ### `expanded` (tablets, split-screen desktop)
 - The **list-detail** and **supporting-pane** templates become primary (see [Canonical layout templates](#canonical-layout-templates)).
-- Persistent navigation rail rather than a drawer; keep the rail collapsible.
+- Persistent navigation at the side rather than a drawer: `DiscoveryShell navigation="adaptive"` shows a rail or a side bar.
 
 ### `large` / `xlarge` (laptops, desktops, TV/kiosk)
-- Cap content measure (line length) even as the viewport grows — use `GdsContainer` max-widths; don't stretch body text to full width.
-- Use the extra space for supporting panes, not larger fonts. On TV/kiosk, increase hit-target and focus-ring sizes and assume a 10-foot / touch context; keep keyboard/remote focus order deterministic.
+- Use the extra space for supporting panes, not for margins or larger fonts. Line length stays readable because the panes share the width; only reading pages, such as articles, cap it with a `GdsContainer`. On TV/kiosk, increase hit-target and focus-ring sizes and assume a 10-foot / touch context; keep keyboard/remote focus order deterministic.
 - Avoid hover-only affordances (kiosk/touch and TV remotes have no hover).
 
 ## Canonical layout templates
 
 Compose these from shipped primitives instead of bespoke page scaffolds:
 
-- **List-detail** — a `GdsSplit` (or `GdsSidebar`) with a scrollable list pane and a detail pane; collapses to a single stacked column at `compact`/`medium` (list → drill into detail as a route or full-screen surface). Use `DetailProfileShell` for the detail side.
+- **List-detail** — `GdsPaneLayout` with the list, the content and optional information, by layout class ([layouts](#screens-use-the-whole-display)). Use `DetailProfileShell` for the detail side. `GdsSplit` and `GdsSidebar` suit two columns in a page that scrolls as one.
 - **Supporting pane** — a primary content column plus a secondary pane (filters, metadata, activity) via `GdsSidebar`/`SectionPanel`; the supporting pane moves below primary content at `compact`.
 - **Operational shell** — `AppShell` (from `@sovereignsquad/gds-admin`) provides the header/nav/main structure with a collapsible rail across size classes.
 
