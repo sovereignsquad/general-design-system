@@ -106,7 +106,7 @@ export const siteFooterCopy = {
       legal: `开源。公共 npm 包。受监管的采用路径。现场版${stableGdsVersion}.`,
       links: [
         { id: 'patterns', title: '浏览图案', description: '请参阅按系列分组的组件和模式合同。', href: '/general-design-system/patterns' },
-        { id: 'themes', title: '探索主题', description: '在光明和黑暗中测试每个官方主题车道。', href: '/general-design-system/themes' },
+        { id: 'themes', title: '探索主题', description: '在浅色和深色模式下测试每个官方主题通道。', href: '/general-design-system/themes' },
         { id: 'governance', title: '阅读治理', description: '遵循规范的采用和合规规则。', href: '/general-design-system/governance' },
         { id: 'feature-request', title: '请求功能', description: '提交 GDS 的可重用功能请求。', href: '/general-design-system/request-feature' },
       ],
@@ -117,7 +117,7 @@ export const siteFooterCopy = {
       legal: `오픈 소스. 공개 npm 패키지. 채택 경로가 관리됩니다. 라이브 버전${stableGdsVersion}.`,
       links: [
         { id: 'patterns', title: '패턴 찾아보기', description: '제품군별로 그룹화된 구성 요소 및 패턴 계약을 확인하세요.', href: '/general-design-system/patterns' },
-        { id: 'themes', title: '테마 탐색', description: '모든 공식 테마 레인을 밝고 어두운 곳에서 테스트해 보세요.', href: '/general-design-system/themes' },
+        { id: 'themes', title: '테마 탐색', description: '모든 공식 테마 레인을 라이트 및 다크 모드에서 테스트해 보세요.', href: '/general-design-system/themes' },
         { id: 'governance', title: '거버넌스 읽기', description: '정식 채택 및 규정 준수 규칙을 따르세요.', href: '/general-design-system/governance' },
         { id: 'feature-request', title: '기능 요청', description: 'GDS에 대한 재사용 가능 기능 요청을 제출하십시오.', href: '/general-design-system/request-feature' },
       ],
@@ -128,7 +128,7 @@ export const siteFooterCopy = {
       legal: `オープンソース。パブリック npm パッケージ。管理された導入パス。ライブバージョン${stableGdsVersion}.`,
       links: [
         { id: 'patterns', title: 'パターンを参照する', description: 'ファミリごとにグループ化されたコンポーネントとパターンの契約を参照してください。', href: '/general-design-system/patterns' },
-        { id: 'themes', title: 'テーマを探る', description: 'すべての公式テーマレーンを明暗でテストしてください。', href: '/general-design-system/themes' },
+        { id: 'themes', title: 'テーマを探る', description: 'すべての公式テーマレーンをライトとダークでテストしてください。', href: '/general-design-system/themes' },
         { id: 'governance', title: 'ガバナンスを読む', description: '正規の採用およびコンプライアンスのルールに従ってください。', href: '/general-design-system/governance' },
         { id: 'feature-request', title: '機能をリクエストする', description: 'GDS の再利用可能な機能リクエストを送信します。', href: '/general-design-system/request-feature' },
       ],

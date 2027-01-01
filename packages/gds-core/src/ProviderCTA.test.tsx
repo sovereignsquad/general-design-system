@@ -95,6 +95,6 @@ describe('ProviderCTA (issue 711)', () => {
   it('resolves the default copy through a non-English locale', () => {
     renderWithGds(<ProviderCTA onAction={() => {}} />, { locale: 'ar', messages: ar });
     expect(screen.getByText('هل أنت مزود الخدمة؟')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'المطالبة بالقائمة' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'المطالبة بالإعلان' })).toBeInTheDocument();
   });
 });

@@ -23,6 +23,12 @@ All notable policy changes to the General Design System are recorded here.
 - `verify:adaptive-layout-runtime` also checks sections of cards and entry pages in both orientations.
 - The [full-screen workspace](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-workspace) has a help page with sections of cards, and there is a new [full-screen sign-in](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-sign-in).
 
+### Labels with the right meaning in every language (#1354)
+
+- Labels in all eleven translated languages say what the English label says. Many had the meaning of another sense of the word, such as "near" for "Close" in Japanese, "opinion" for "View" in Chinese, "dismiss from a job" for "Dismiss" in Russian and "bread crumbs" for "Breadcrumb" in German.
+- Buttons have one form per language: no dictionary verbs in Korean, no third-person verbs in Arabic, and no vowel marks in Hebrew. The same action has the same word everywhere.
+- The Theme Lab copy and the reference site use the same corrected words.
+
 ### Translation fixes (#1274)
 
 - "Back" is correct in French, Arabic and Hebrew form controls and actions, and "Help" in Korean.
