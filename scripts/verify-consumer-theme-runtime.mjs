@@ -10,6 +10,10 @@
 // - the selected `FilterChipGroup` chip, or its neighbour, has a label below 4.5:1;
 // - a filled button with a measured label colour is below 4.5:1 under the pointer;
 // - a short `ProductCard` status is cut off, or the card overflows;
+// - a long word runs out of its column in the facts band;
+// - the poster badge or the product art ground does not take the colour a theme sets for it, or the
+//   badge text is below 4.5:1 on it;
+// - the title row and the content of a drawer have different colours;
 // - with reduced motion and a phone's safe area, the skip link shows without the focus, or is out
 //   of view or under the safe area with it.
 //
@@ -75,7 +79,7 @@ const HELPERS = `
   const labelRatio = (element) => contrast(flatten(...paints(element), getComputedStyle(element).color), flatten(...paints(element)));
 `;
 
-const MEASURE = (page) => `(() => {
+const MEASURE = (page, own) => `(() => {
   ${HELPERS}
   const problems = [];
   const page = ${JSON.stringify(page)};
@@ -112,8 +116,33 @@ const MEASURE = (page) => `(() => {
   if (label.scrollWidth > label.clientWidth) problems.push('product status is cut to ' + label.clientWidth + 'px of ' + label.scrollWidth + 'px');
   const card = probe('product').firstElementChild;
   if (card.scrollWidth > card.clientWidth) problems.push('product card overflows by ' + (card.scrollWidth - card.clientWidth) + 'px');
+  for (const fact of probe('poster').querySelectorAll('[data-gds-facts] :is(dl > div, dt)')) {
+    if (fact.scrollWidth > fact.clientWidth) problems.push('fact "' + fact.textContent + '" overflows by ' + (fact.scrollWidth - fact.clientWidth) + 'px');
+  }
+  const own = ${JSON.stringify(own)};
+  if (own) {
+    const badge = probe('poster').querySelector('[data-gds-poster-badge]');
+    const ground = getComputedStyle(probe('poster').querySelector('[data-gds-product-art]')).backgroundColor;
+    if (!near(flatten(getComputedStyle(badge).backgroundColor), flatten(own.badge))) problems.push('the poster badge is ' + getComputedStyle(badge).backgroundColor + ', the theme sets ' + own.badge);
+    if (labelRatio(badge) < 4.5) problems.push('the poster badge has text at ' + labelRatio(badge).toFixed(2) + ':1');
+    if (!near(flatten(ground), flatten(own.ground))) problems.push('the product art ground is ' + ground + ', the theme sets ' + own.ground);
+  }
   if (probe('footer').querySelector('p div')) problems.push('footer puts block content in a paragraph');
   return problems;
+})()`;
+
+const DRAWER = `(async () => {
+  window.gdsOpenDrawer();
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const paint = (part) => {
+    const element = document.querySelector('.mantine-Drawer-' + part);
+    if (!element) return null;
+    const { backgroundColor, backgroundImage } = getComputedStyle(element);
+    return backgroundColor + ' ' + backgroundImage;
+  };
+  const [header, content] = [paint('header'), paint('content')];
+  if (!header || !content) return ['the drawer did not open'];
+  return header === content && content.endsWith(' none') ? [] : ['the drawer title row is ' + header + ', its content is ' + content];
 })()`;
 
 const BUTTONS = `document.querySelectorAll('[data-probe="buttons"] button:not([data-label-as-set])')`;
@@ -155,6 +184,7 @@ try {
   await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
   if (!(await waitForCondition(client, `typeof window.gdsShow === 'function'`, { timeout: 20000 }))) throw new Error('The fixture never finished loading.');
   const themes = await evaluate(client, 'window.gdsThemes');
+  const ownColours = await evaluate(client, 'window.gdsOwnColours');
   for (const [width, height] of [[390, 844], [1280, 900]]) {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     for (const theme of themes) {
@@ -163,7 +193,8 @@ try {
         checked += 1;
         const page = await evaluate(client, `window.gdsShow(${JSON.stringify(theme)}, '${scheme}')`);
         await evaluate(client, 'new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))');
-        const problems = await evaluate(client, MEASURE(page));
+        const own = theme === 'own badge and art ground' ? { badge: ownColours.badge[scheme], ground: ownColours.ground[scheme] } : null;
+        const problems = await evaluate(client, MEASURE(page, own));
         // Colours under the pointer do not depend on the width.
         if (width > 600) {
           const count = await evaluate(client, `${BUTTONS}.length`);
@@ -186,6 +217,7 @@ try {
         }
         await client.send('Emulation.setSafeAreaInsetsOverride', { insets: {} });
         await client.send('Emulation.setEmulatedMedia', { features: [] });
+        problems.push(...await evaluate(client, DRAWER));
         failures.push(...problems.map((problem) => `${name}: ${problem}`));
       }
     }
@@ -201,5 +233,5 @@ if (failures.length > 0) {
   console.error(`Consumer theme verification failed:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product status and skip link in ${checked} theme, scheme and width combinations.`);
+console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product status, facts, poster badge, drawer and skip link in ${checked} theme, scheme and width combinations.`);
 process.exit(0);

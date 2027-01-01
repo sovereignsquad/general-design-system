@@ -47,7 +47,7 @@ Two factories build a branded theme. Both results descend from `gdsTheme`.
 | Contrast validation | None, except that `canvas` text roles are derived to 4.5:1 and the call throws when that is impossible | Throws `GdsBrandThemeError` on the pairs in [`createBrandTheme` contrast scope](#createbrandtheme-contrast-scope). Every other pair is the consumer's to measure. |
 | Fonts | Mantine `fontFamily`/`headings` overrides, or `applyGdsFontLane(theme, lane)` | `fonts` families are written into `fontFamily` and `headings.fontFamily` without a lane check, and nothing loads them. See [Font lanes](#font-lanes-must-cover-every-supported-language). |
 
-The role form takes `primary`, `page` and `text`, and optionally `accent`, `success`, `warning`, `danger`, `info`, `neutral`, `surface` and `textSecondary`. Each is one colour, a 10-step ramp painted at `primaryShade`, or a `{ light, dark }` pair; see [Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
+The role form takes `primary`, `page` and `text`, and optionally `accent`, `success`, `warning`, `danger`, `info`, `neutral`, `surface`, `textSecondary`, `posterBadge` and `productArtGround`. Each is one colour, a 10-step ramp painted at `primaryShade`, or a `{ light, dark }` pair; see [Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
 
 The deprecated five-colour form, `createBrandTheme({ brandColors, fonts })`, maps onto it: `navy` to `primary` and `text`, `terracotta` to `accent`, `sage` to `success`, `cream` to `page` and `slate` to `textSecondary`. In the dark scheme `primary` is `cream`.
 
@@ -113,6 +113,7 @@ The colour and theming page of the reference site shows each token's paint. Mant
 
 - The role and five-colour forms check `text` and `textSecondary` on the page and surface in both schemes, and throw on a miss. They report the filled button's label on `primary` (4.5:1) and `accent` on the page (3:1) on `contrast`, and throw on those only under `strict: true`. The five-colour form does not return the report.
 - `'harbor'` and `'ochre'` check primary and secondary text on the page, primary text on the surface, on-inverse text, the on-support label, and white on the action colour (`harbor`) or primary (`ochre`).
+- Every form checks the text on a poster badge colour (4.5:1), and the role form reports the pack outline on a product art ground (3:1), when the theme sets one of them.
 - No form checks the focus ring or `info`, `success`, `warning` and `danger` against the page. [`docs/CONTRAST_CHECKER.md`, Checking a brand theme](docs/CONTRAST_CHECKER.md#checking-a-brand-theme) scores further pairs.
 
 ### `createBrandTheme` CSS variables
@@ -1131,6 +1132,23 @@ size, rem or px), `lineHeight` (0.8 to 2), `tracking` and `weight`, merged over
 Korean headlines use normal tracking and a line height of at least 1.15. The brand
 colour of the band and its text are the roles `--gds-bg-brand` and `--gds-text-on-brand`; see
 [`docs/SEMANTIC_ROLE_TOKENS.md`](docs/SEMANTIC_ROLE_TOKENS.md).
+
+### Poster badge and product art ground (#1342)
+
+Two optional brand roles colour the storefront parts that follow the accent by default:
+
+```tsx
+createBrandTheme({
+  roles: { primary, accent, page, text, posterBadge: '#0b5d3b', productArtGround: { light: '#d8ecff', dark: '#12263a' } },
+});
+```
+
+`posterBadge` is the round badge of `EditorialHero layout="poster"`; its text is derived at 4.5:1.
+`productArtGround` is the ground behind a framed `GdsProductArt`; the outline of the pack is derived at 3:1.
+One value serves both schemes. A named brand sets `--gds-poster-badge-bg` and `--gds-product-art-bg` in
+`cssVariables`, with `-dark` for the dark scheme, and gets the same derived colours. A text or outline
+colour of your own is measured with the other [contrast pairs](#createbrandtheme-contrast-scope). A
+theme without these roles emits no token for them and looks as before.
 
 ### Geometry archetypes (#1074)
 

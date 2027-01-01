@@ -400,6 +400,28 @@ export function emitBrandFillCssVariables(base: Record<string, string>, fill?: {
   return vars;
 }
 
+/**
+ * The colours that go with a theme's own poster badge or product art ground and that `vars` lacks,
+ * per scheme. A theme without these settings gets none, and the style sheet uses the accent.
+ *
+ * - `--gds-poster-badge-fg`: text on the badge, 4.5:1. Set alone, its fill is the accent.
+ * - `--gds-product-art-line`: the outline of a pack, moved until it stands 3:1 off the ground.
+ */
+export function completeStorefrontCssVariables(vars: Record<string, string>): Record<string, string> {
+  const added: Record<string, string> = {};
+  for (const suffix of ['', '-dark']) {
+    const role = (name: string, fallback: string) => vars[`${name}${suffix}`] ?? vars[name] ?? fallback;
+    const set = (name: string, value: string) => { if (vars[`${name}${suffix}`] === undefined) added[`${name}${suffix}`] = value; };
+    const page = role('--gds-bg-page', suffix ? '#000000' : '#ffffff');
+    const badge = vars[`--gds-poster-badge-bg${suffix}`];
+    if (badge) set('--gds-poster-badge-fg', readableForeground(badge, 4.5, page));
+    else if (!vars['--gds-poster-badge-bg'] && role('--gds-poster-badge-fg', '')) set('--gds-poster-badge-bg', role('--gds-brand-accent', page));
+    const ground = vars[`--gds-product-art-bg${suffix}`];
+    if (ground) set('--gds-product-art-line', ensureContrast(role('--gds-bg-inverse', '#000000'), ground, 3, luminanceOf(ground) < 0.18, ground));
+  }
+  return added;
+}
+
 /** Every axis the Harbor preset declares; the preset and its emitted variable set read this one value. */
 export const GDS_HARBOR_AXES: GdsThemeAxes = { shape: GDS_CLASS_USA_SHAPE_AXIS, density: GDS_BRAND_LANE_DENSITY_AXIS, ...HARBOR_IDENTITY };
 
@@ -777,6 +799,10 @@ export interface GdsBrandRoles {
   neutral?: GdsBrandRoleValue;
   surface?: GdsBrandRoleValue;
   textSecondary?: GdsBrandRoleValue;
+  /** Fill of the round badge on `EditorialHero layout="poster"`; its text is white or black at 4.5:1. Defaults to `accent`. */
+  posterBadge?: GdsBrandRoleValue;
+  /** Ground behind a framed `GdsProductArt`. Defaults to a light tint of `accent` on the page. */
+  productArtGround?: GdsBrandRoleValue;
 }
 
 /** Every role resolved to one colour for one scheme. `success`, `warning` and `info` stay unset when omitted. */
@@ -792,6 +818,8 @@ export interface GdsBrandSchemeColors {
   success?: string;
   warning?: string;
   info?: string;
+  posterBadge?: string;
+  productArtGround?: string;
 }
 
 function luminanceOf(color: string): number {
@@ -841,6 +869,8 @@ export function resolveGdsBrandSchemeColors(roles: GdsBrandRoles, shade: { light
       success: roleColor(roles.success, mode, step),
       warning: roleColor(roles.warning, mode, step),
       info: roleColor(roles.info, mode, step),
+      posterBadge: roleColor(roles.posterBadge, mode, step),
+      productArtGround: roleColor(roles.productArtGround, mode, step),
     };
   };
   return { light: scheme('light'), dark: scheme('dark') };
@@ -907,6 +937,8 @@ export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark
     set('--gds-state-info', s.info ?? ensureContrast(s.primary, s.surface, 3, isDark, s.surface));
     if (s.success) { set('--gds-state-success', s.success); set('--gds-badge-validation', s.success); }
     if (s.warning) set('--gds-state-warning', s.warning);
+    if (s.posterBadge) set('--gds-poster-badge-bg', opaqueOver(s.posterBadge, s.page));
+    if (s.productArtGround) set('--gds-product-art-bg', opaqueOver(s.productArtGround, s.page));
   }
   return {
     ...vars,

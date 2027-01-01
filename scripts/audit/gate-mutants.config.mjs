@@ -835,6 +835,19 @@ export const GATE_MUTANTS = [
     ],
   },
   {
+    npmScript: 'verify:stylesheet-prefixing',
+    mutants: [
+      {
+        id: 'stylesheet-prefixing-detects-end-in-flex',
+        claim: 'Detects `align-items: end` in a flex container of the theme stylesheet (#1342)',
+        file: 'packages/gds-theme/styles.css',
+        find: '[data-gds-product-art] {\n  display: flex;\n  align-items: flex-end;',
+        replace: '[data-gds-product-art] {\n  display: flex;\n  align-items: end;',
+        once: true,
+      },
+    ],
+  },
+  {
     npmScript: 'verify:fonts-css',
     script: null,
     mutants: [
@@ -1467,6 +1480,27 @@ export const RUNTIME_GATE_MUTANTS = [
       file: 'packages/gds-theme/styles.css',
       find: 'html[data-gds-theme-preset] [data-gds-primary-tint]:where(',
       replace: 'html[data-gds-theme-preset] [data-gds-primary-tint-off]:where(',
+      once: true,
+    }, {
+      id: 'consumer-theme-detects-two-tone-drawer',
+      claim: 'Detects a drawer whose title row has another colour than its content (#1342)',
+      file: 'packages/gds-theme/styles.css',
+      find: '  background-color: var(--gds-overlay-fill);\n',
+      replace: '',
+      once: true,
+    }, {
+      id: 'consumer-theme-detects-cut-fact-label',
+      claim: 'Detects a long word that runs out of its column in the facts band (#1342)',
+      file: 'packages/gds-theme/styles.css',
+      find: '[data-gds-facts] dt > div {\n  min-width: 0;',
+      replace: '[data-gds-facts] dt > div {\n  min-width: auto;',
+      once: true,
+    }, {
+      id: 'consumer-theme-detects-ignored-badge-colour',
+      claim: 'Detects a poster badge that ignores the theme colour set for it (#1342)',
+      file: 'packages/gds-theme/styles.css',
+      find: 'background: var(--gds-poster-badge-bg, var(--gds-brand-accent));',
+      replace: 'background: var(--gds-brand-accent);',
       once: true,
     }],
   },

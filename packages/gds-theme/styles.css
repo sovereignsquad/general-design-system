@@ -1057,14 +1057,21 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:n
   border-radius: var(--gds-radius-panel);
 }
 
-/* Dialog and drawer content are Papers, so the preset surface above paints them with a
-   gradient of a translucent surface over no background colour: page text shows through.
-   An overlay's colour is the declared card when the preset has one, otherwise the opaque
-   overlay surface; the preset gradient still paints on top. The colour-scheme attribute (always
-   set on <html>) lifts it above every preset's own !important paper rule, including the
-   per-preset dark rules later in this file. */
+/* A dialog or drawer is one opaque colour: its title row stays in view while the content scrolls
+   under it, so a gradient or a second colour would show as a band. Under a preset that is its card
+   colour. The colour-scheme attribute (always set on <html>) lifts the rule above every preset's own
+   !important paper rule, including the per-preset dark rules later in this file. */
+.gds-overlay-content {
+  --gds-overlay-fill: var(--gds-panel-paint, var(--mantine-color-body));
+}
+
+.gds-overlay-content .gds-overlay-header {
+  background-color: var(--gds-overlay-fill);
+}
+
 html[data-gds-theme-preset][data-mantine-color-scheme] .gds-overlay-content.gds-paper:where(:not([data-gds-fixed-tone])) {
-  background-color: var(--gds-vibe-card, var(--gds-overlay-surface)) !important;
+  --gds-overlay-fill: var(--gds-vibe-card, var(--gds-bg-card));
+  background: var(--gds-overlay-fill) !important;
 }
 
 /* A dialog or drawer close button meets the touch-target floor (Mantine draws it at 28px). */
@@ -4035,10 +4042,10 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   aspect-ratio: 1;
   margin: 0;
   padding: var(--gds-space-xs);
-  border: max(2px, var(--gds-stroke-width-control)) solid var(--gds-brand-accent-fg);
+  border: max(2px, var(--gds-stroke-width-control)) solid var(--gds-poster-badge-fg, var(--gds-brand-accent-fg));
   border-radius: var(--gds-radius-pill);
-  background: var(--gds-brand-accent);
-  color: var(--gds-brand-accent-fg);
+  background: var(--gds-poster-badge-bg, var(--gds-brand-accent));
+  color: var(--gds-poster-badge-fg, var(--gds-brand-accent-fg));
   font-size: var(--gds-font-size-sm);
   font-weight: 700;
   line-height: 1.1;
@@ -4067,6 +4074,11 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   min-width: 0;
   padding: var(--gds-space-panel-padding) var(--gds-space-panel-padding-tight);
   overflow-wrap: break-word;
+}
+
+/* A flex item does not shrink below its longest word on its own. */
+[data-gds-facts] dt > div {
+  min-width: 0;
 }
 
 [data-gds-facts] dt {
@@ -4135,7 +4147,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 /* Drawn product packs. A pack scales with its own width: label sizes are shares of it. */
 [data-gds-product-art] {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: center;
   width: 100%;
 }
@@ -4143,7 +4155,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 [data-gds-product-art='framed'] {
   align-items: center;
   aspect-ratio: 4 / 3;
-  background: color-mix(in srgb, var(--gds-brand-accent) 14%, var(--gds-bg-page));
+  background: var(--gds-product-art-bg, color-mix(in srgb, var(--gds-brand-accent) 14%, var(--gds-bg-page)));
 }
 
 [data-gds-product-art='group'] {
@@ -4157,7 +4169,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   --gds-pack-lid: var(--gds-bg-inverse);
   container-type: inline-size;
   position: relative;
-  flex: 0 1 13rem;
+  flex: 0 1 var(--gds-product-pack-size);
   min-width: 0;
   aspect-ratio: var(--gds-pack-ratio);
   color: var(--gds-pack-ink);
@@ -4166,9 +4178,14 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 
 [data-gds-product-art='framed'] > [data-gds-product-pack] {
   flex: 0 1 34%;
-  min-width: min(7.5rem, 60%);
+  min-width: min(calc(var(--gds-product-pack-size) * 7.5 / 13), 60%);
   transform: rotate(-2deg);
 }
+
+/* A bottle is tall and a bar is wide, so each takes its own share of the width. */
+[data-gds-product-pack='bottle'] { flex-basis: calc(var(--gds-product-pack-size) * 10 / 13); }
+[data-gds-product-art='framed'] > [data-gds-product-pack='bottle'] { flex-basis: 30%; min-width: min(calc(var(--gds-product-pack-size) * 6.25 / 13), 44%); }
+[data-gds-product-art='framed'] > [data-gds-product-pack='bar'] { flex-basis: 54%; min-width: min(calc(var(--gds-product-pack-size) * 10 / 13), 80%); }
 
 [data-gds-product-pack][data-tone='inverse'] {
   --gds-pack-fill: var(--gds-bg-inverse);
@@ -4207,10 +4224,16 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   stroke-linejoin: round;
 }
 
+[data-gds-product-art='framed'] > [data-gds-product-pack] > svg {
+  stroke: var(--gds-product-art-line, var(--gds-pack-line));
+}
+
 [data-gds-product-pack] [data-part='shade'] { fill: color-mix(in srgb, var(--gds-pack-fill) 72%, var(--gds-bg-inverse)); }
 [data-gds-product-pack] [data-part='light'] { fill: color-mix(in srgb, var(--gds-pack-fill) 78%, var(--gds-text-on-inverse)); }
 [data-gds-product-pack] [data-part='lid'] { fill: var(--gds-pack-lid); }
 [data-gds-product-pack='jar'] [data-part='light'],
+[data-gds-product-pack='bottle'] [data-part='light'],
+[data-gds-product-pack='bar'] :is([data-part='light'], [data-part='shade']),
 [data-gds-product-pack='tin'] [data-part='shade'] { stroke: none; }
 [data-gds-product-pack] [data-part='rim'] {
   fill: none;
@@ -4233,6 +4256,8 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 
 [data-gds-product-pack='box'] > [data-gds-product-label] { inset: 18% 18% 5% 6%; }
 [data-gds-product-pack='tin'] > [data-gds-product-label] { inset: 34% 11% 9% 8%; gap: 1.5cqi; }
+[data-gds-product-pack='bottle'] > [data-gds-product-label] { inset: 46% 15% 5%; }
+[data-gds-product-pack='bar'] > [data-gds-product-label] { inset: 13% 15%; gap: 1cqi; font-size: 5.5cqi; }
 
 [data-gds-product-name] {
   display: -webkit-box;
@@ -4254,6 +4279,15 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 [data-gds-product-pack='tin'] [data-gds-product-name] {
   -webkit-line-clamp: 2;
   font-size: min(12cqi, calc(107cqi / var(--gds-poster-word)));
+}
+
+[data-gds-product-pack='bottle'] [data-gds-product-name] {
+  font-size: min(13cqi, calc(93cqi / var(--gds-poster-word)));
+}
+
+[data-gds-product-pack='bar'] [data-gds-product-name] {
+  -webkit-line-clamp: 2;
+  font-size: min(11.5cqi, calc(93cqi / var(--gds-poster-word)));
 }
 
 [data-gds-product-line] {

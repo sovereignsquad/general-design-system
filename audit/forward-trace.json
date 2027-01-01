@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 585,
+  "tokenUniverse": 586,
   "darkSiblingsExcluded": 40,
-  "cellsEvaluated": 2925,
+  "cellsEvaluated": 2930,
   "obligationsSatisfied": {
-    "listed": 582,
-    "demoed": 453,
-    "explained": 308,
+    "listed": 583,
+    "demoed": 454,
+    "explained": 309,
     "variationsShown": 558,
-    "useCase": 207
+    "useCase": 209
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,7 +17,7 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 184,
+  "tokensSatisfyingAll": 185,
   "tokensWithGaps": 401,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
@@ -5869,22 +5869,6 @@
       ]
     },
     {
-      "token": "--gds-brand-accent-fg",
-      "role": "brand-accent-fg",
-      "declaredIn": [
-        "styles.css",
-        "ts-emitter"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-brand-accent-action",
       "role": "brand-accent-action",
       "declaredIn": [
@@ -6158,6 +6142,21 @@
       "useCase": false,
       "gaps": [
         "useCase"
+      ]
+    },
+    {
+      "token": "--gds-overlay-fill",
+      "role": "overlay-fill",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "variationsShown"
       ]
     },
     {
@@ -8563,6 +8562,20 @@
     {
       "token": "--gds-brand-primary-fg",
       "role": "brand-primary-fg",
+      "declaredIn": [
+        "styles.css",
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-brand-accent-fg",
+      "role": "brand-accent-fg",
       "declaredIn": [
         "styles.css",
         "ts-emitter"

@@ -9,7 +9,7 @@ export function FeatureBandFacts({ items, columns, tone, label }: { items: Featu
           <div key={item.id}>
             <dt>
               {item.icon ? <span aria-hidden="true">{item.icon}</span> : null}
-              {item.title}
+              <div>{item.title}</div>
             </dt>
             {item.description ? <dd>{item.description}</dd> : null}
             {item.meta ? <dd>{item.meta}</dd> : null}

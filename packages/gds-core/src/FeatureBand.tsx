@@ -40,6 +40,8 @@ export interface FeatureBandProps {
   variant?: 'default' | 'process' | 'compact' | 'facts';
   /** Ground of the `facts` band: the theme's dark band (default) or its brand colour. */
   tone?: 'inverse' | 'brand';
+  /** Accessible name of the section; defaults to a translated "Supporting features". Name each band when a page has more than one. */
+  ariaLabel?: string;
 }
 
 function FeatureBandSkeleton({
@@ -74,6 +76,7 @@ export function FeatureBand({
   emptyState,
   variant = 'default',
   tone = 'inverse',
+  ariaLabel,
 }: FeatureBandProps) {
   const columns = requestedColumns ?? 3;
   const { t } = useGdsTranslation();
@@ -93,12 +96,14 @@ export function FeatureBand({
     );
   }
 
+  const sectionLabel = ariaLabel ?? t('gds.featureBand.sectionLabel', 'Supporting features');
+
   if (variant === 'facts') {
-    return <FeatureBandFacts items={items} columns={requestedColumns} tone={tone} label={t('gds.featureBand.sectionLabel', 'Supporting features')} />;
+    return <FeatureBandFacts items={items} columns={requestedColumns} tone={tone} label={sectionLabel} />;
   }
 
   return (
-    <Box component="section" aria-label={t('gds.featureBand.sectionLabel', 'Supporting features')}>
+    <Box component="section" aria-label={sectionLabel}>
       <SimpleGrid cols={{ base: 1, sm: Math.min(columns, 2), lg: columns }} spacing="grid-gap-loose">
         {items.map((item, index) => (
           <Paper key={item.id} radius="var(--gds-radius-card)" withBorder={bordered} p={variant === 'compact' ? 'card-padding' : 'card-padding-loose'}>

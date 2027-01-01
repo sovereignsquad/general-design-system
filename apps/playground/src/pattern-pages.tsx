@@ -250,6 +250,8 @@ import {
   StatsSection,
   ThemeToggle,
   KanbanBoard,
+  KanbanItemTitle,
+  LabelText,
   type KanbanColumnData,
   GdsSchemaForm,
   type GdsFormSchema,
@@ -2505,6 +2507,9 @@ function KanbanBoardDemo() {
   ]);
   // Controlled per-column collapse: the empty "Done" column starts collapsed.
   const [collapsedColumnIds, setCollapsedColumnIds] = useState<string[]>(['done']);
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
+  const openColumn = columns.find((column) => column.items.some((item) => item.id === openItemId));
+  const openItem = openColumn?.items.find((item) => item.id === openItemId);
 
   function handleMoveItem(itemId: string, fromColumnId: string, toColumnId: string, toIndex?: number) {
     setColumns((current) => {
@@ -2550,49 +2555,70 @@ function KanbanBoardDemo() {
   }
 
   return (
-    <GdsViewportFrame width="expanded" height="22rem">
-      <KanbanBoard
-        fillHeight
-        stickyColumnHeaders
-        title={
-          <InlineText>
-            <GdsIcons.Grid size="1rem" /> Sprint board
-          </InlineText>
-        }
-        boardLabel="Sprint board"
-        columnWidth="compact"
-        columns={columns}
-        onMoveItem={handleMoveItem}
-        enableDrag
-        reorderable
-        dropOnCollapsed
-        collapsible
-        columnPanZone="header"
-        collapsedColumnIds={collapsedColumnIds}
-        onCollapsedChange={handleCollapsedChange}
-        renderColumnFooter={(column) => {
-          const total = column.totalCount ?? column.items.length;
-          const remaining = total - column.items.length;
-          if (remaining <= 0) {
-            return null;
+    <OverlayManagerProvider>
+      <GdsViewportFrame width="expanded" height="22rem">
+        <KanbanBoard
+          fillHeight
+          stickyColumnHeaders
+          title={
+            <InlineText>
+              <GdsIcons.Grid size="1rem" /> Sprint board
+            </InlineText>
           }
-          return (
+          boardLabel="Sprint board"
+          columnWidth="compact"
+          columns={columns}
+          onMoveItem={handleMoveItem}
+          onOpenItem={(itemId) => setOpenItemId(itemId)}
+          openItemId={openItemId}
+          renderItem={(item) => (
             <>
-              <BodyText component="span">
-                Showing {column.items.length} of {total}
-              </BodyText>{' '}
-              <SemanticButton
-                action="board:loadMore"
-                vocabularyPacks={[KANBAN_LOAD_MORE_VOCAB]}
-                variant="subtle"
-                size="xs"
-                onClick={() => loadMoreItems(column.id)}
-              />
+              <KanbanItemTitle id={`kanban-open-${item.id}`} opensDialog>
+                <LabelText>{item.title}</LabelText>
+              </KanbanItemTitle>
+              {item.description ? <MetadataText>{item.description}</MetadataText> : null}
             </>
-          );
-        }}
-      />
-    </GdsViewportFrame>
+          )}
+          enableDrag
+          reorderable
+          dropOnCollapsed
+          collapsible
+          columnPanZone="header"
+          collapsedColumnIds={collapsedColumnIds}
+          onCollapsedChange={handleCollapsedChange}
+          renderColumnFooter={(column) => {
+            const total = column.totalCount ?? column.items.length;
+            const remaining = total - column.items.length;
+            if (remaining <= 0) {
+              return null;
+            }
+            return (
+              <>
+                <BodyText component="span">
+                  Showing {column.items.length} of {total}
+                </BodyText>{' '}
+                <SemanticButton
+                  action="board:loadMore"
+                  vocabularyPacks={[KANBAN_LOAD_MORE_VOCAB]}
+                  variant="subtle"
+                  size="xs"
+                  onClick={() => loadMoreItems(column.id)}
+                />
+              </>
+            );
+          }}
+        />
+      </GdsViewportFrame>
+      <GdsDialog
+        id="kanban-item"
+        opened={openItem !== undefined}
+        onClose={() => setOpenItemId(null)}
+        invokerId={`kanban-open-${openItemId}`}
+        title={openItem?.title}
+      >
+        <BodyText>{openColumn?.title}</BodyText>
+      </GdsDialog>
+    </OverlayManagerProvider>
   );
 }
 
@@ -3207,7 +3233,7 @@ function PosterHeroDemo() {
           media={<GdsProductArtGroup products={SHOP_PACKS} />}
           badge={{ value: 12, label: 'Products' }}
         />
-        <FeatureBand variant="facts" tone={tone} items={SHOP_FACTS} />
+        <FeatureBand variant="facts" tone={tone} items={SHOP_FACTS} ariaLabel="Shop facts" />
       </GdsBox>
     </GdsStack>
   );
@@ -3237,6 +3263,8 @@ function ProductArtDemo() {
         <GdsProductArt framed name="Orange marmalade" shape="jar" tone="accent" eyebrow="Pantry" detail="220 g" />
         <GdsProductArt framed name="Butter biscuits" shape="tin" tone="inverse" eyebrow="Gift" detail="300 g" />
         <GdsProductArt framed name="Roasted almonds" shape="pouch" tone="surface" eyebrow="Snack" detail="90 g" />
+        <GdsProductArt framed name="Olive oil" shape="bottle" tone="inverse" eyebrow="Pantry" detail="500 ml" />
+        <GdsProductArt framed name="Dark chocolate" shape="bar" tone="brand" eyebrow="Snack" detail="90 g" />
       </GdsGrid>
     </SectionPanel>
   );

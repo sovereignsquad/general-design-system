@@ -176,13 +176,15 @@ export interface KanbanItemTitleProps {
   children: ReactNode;
   /** `id` of the button, for a panel that returns the focus to it. */
   id?: string;
+  /** Announces that the button opens a dialog (`aria-haspopup="dialog"`). Set it when `onOpenItem` shows the card in a dialog or a modal drawer. */
+  opensDialog?: boolean;
 }
 
 /**
  * The title of a card that a `renderItem` draws itself. With the board's `onOpenItem` the title is a real
  * button; without it, only its content is rendered. Use it inside `renderItem`.
  */
-export function KanbanItemTitle({ children, id }: KanbanItemTitleProps) {
+export function KanbanItemTitle({ children, id, opensDialog = false }: KanbanItemTitleProps) {
   const action = useContext(KanbanOpenContext);
   const coarse = useCoarsePointer();
   const textId = useId();
@@ -196,6 +198,7 @@ export function KanbanItemTitle({ children, id }: KanbanItemTitleProps) {
         aria-label={action.ariaLabel}
         aria-labelledby={action.ariaLabel ? undefined : textId}
         aria-expanded={action.expanded}
+        aria-haspopup={opensDialog ? 'dialog' : undefined}
         onClick={action.open}
       />
       <div id={textId}>{children}</div>

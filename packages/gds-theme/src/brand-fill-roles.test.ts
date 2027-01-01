@@ -65,3 +65,44 @@ describe('posterTitle', () => {
     expect(probe({ weight: 1000 })).toThrow(/weight/);
   });
 });
+
+describe('poster badge and product art ground', () => {
+  const roles = { primary: '#ea0010', accent: '#ffbf26', page: '#f8f7f4', text: '#0b0b0a' };
+  const NAMES = ['--gds-poster-badge-bg', '--gds-poster-badge-fg', '--gds-product-art-bg', '--gds-product-art-line'];
+
+  it('emits nothing until a theme sets them, so the accent stays', () => {
+    for (const { cssVariables } of [createBrandTheme({ roles }), createBrandTheme('harbor'), createBrandTheme('ochre')]) {
+      expect(NAMES.filter((name) => name in cssVariables)).toEqual([]);
+    }
+  });
+
+  it.each([
+    [{ posterBadge: '#0b5d3b', productArtGround: '#d8ecff' }],
+    [{ posterBadge: { light: '#0b5d3b', dark: '#9fe3c0' }, productArtGround: { light: '#d8ecff', dark: '#12263a' } }],
+    [{ posterBadge: '#777777', productArtGround: '#777777' }],
+  ])('derives the text and the outline from %j in both schemes', (own) => {
+    const { cssVariables, mantineTheme, contrast } = createBrandTheme({ roles: { ...roles, ...own } });
+    for (const dark of [false, true]) {
+      const seen = scheme(cssVariables, dark);
+      expect(getGdsContrastRatio(seen['--gds-poster-badge-fg'], seen['--gds-poster-badge-bg'])).toBeGreaterThanOrEqual(4.5);
+      expect(getGdsContrastRatio(seen['--gds-product-art-line'], seen['--gds-product-art-bg'])).toBeGreaterThanOrEqual(3);
+      const given = (value: string | { light: string; dark: string }) => (typeof value === 'string' ? value : value[dark ? 'dark' : 'light']);
+      expect(seen).toMatchObject({ '--gds-poster-badge-bg': given(own.posterBadge), '--gds-product-art-bg': given(own.productArtGround) });
+    }
+    expect(mantineTheme.other.gdsCssVariables).toMatchObject(Object.fromEntries(NAMES.map((name) => [name, cssVariables[name]])));
+    expect(contrast.findings.filter(({ pair }) => /posterBadge|productArt/.test(pair))).toEqual([]);
+  });
+
+  it('takes them as variables, in a named brand too, and measures a replaced text colour', () => {
+    expect(createBrandTheme('harbor', { cssVariables: { '--gds-poster-badge-bg': '#0b5d3b' } }).cssVariables['--gds-poster-badge-fg']).toBe('#ffffff');
+    expect(createBrandTheme({ roles, cssVariables: { '--gds-poster-badge-bg': '#0b5d3b' } }).cssVariables['--gds-poster-badge-fg']).toBe('#ffffff');
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-poster-badge-bg': '#0b5d3b', '--gds-poster-badge-fg': '#0b0b0a' } })).toThrow(/contrast/);
+    expect(() => createBrandTheme({ roles, cssVariables: { '--gds-poster-badge-fg': '#ffffff' } })).toThrow(/contrast/);
+    const { contrast } = createBrandTheme({ roles: { ...roles, productArtGround: '#d8ecff' }, cssVariables: { '--gds-product-art-line': '#c0d8f0' } });
+    expect(contrast.findings.map(({ pair }) => pair)).toContain('productArt.outline on productArtGround');
+  });
+
+  it('rejects a value that is no colour', () => {
+    expect(() => createBrandTheme({ roles: { ...roles, posterBadge: 'var(--x)' } })).toThrow(/Invalid brand theme input/);
+  });
+});

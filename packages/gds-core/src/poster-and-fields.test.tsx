@@ -87,7 +87,24 @@ describe('FeatureBand facts', () => {
   });
 });
 
+describe('FeatureBand name', () => {
+  it('takes an accessible name in every variant and keeps its default', () => {
+    const items = [{ id: 'a', title: 'Range', description: '12 products' }];
+    renderWithGds(<><FeatureBand variant="facts" ariaLabel="Shop facts" items={items} /><FeatureBand ariaLabel="Why us" items={items} /><FeatureBand items={items} /></>);
+    for (const name of ['Shop facts', 'Why us', 'Supporting features']) expect(screen.getByRole('region', { name })).toBeInTheDocument();
+  });
+});
+
 describe('GdsProductArt', () => {
+  it('draws a bottle and a bar on request and never picks one from a name', () => {
+    const { container } = renderWithGds(<><GdsProductArt name="Olive oil" shape="bottle" /><GdsProductArt name="Dark chocolate" shape="bar" /></>);
+    const packs = [...container.querySelectorAll('[data-gds-product-pack]')];
+    expect(packs.map((pack) => pack.getAttribute('data-gds-product-pack'))).toEqual(['bottle', 'bar']);
+    expect(packs.every((pack) => pack.querySelector('svg [data-part="body"]'))).toBe(true);
+    const picked = Array.from({ length: 60 }, (_, index) => renderWithGds(<GdsProductArt name={`Product ${index}`} />).container.querySelector('[data-gds-product-pack]')!.getAttribute('data-gds-product-pack'));
+    expect(new Set(picked)).toEqual(new Set(['box', 'jar', 'tin', 'pouch']));
+  });
+
   it('is one named picture, or hidden beside its name', () => {
     const { rerender } = renderWithGds(<GdsProductArt name="Fig jam" shape="jar" detail="220 g" />);
     expect(screen.getByRole('img', { name: 'Fig jam' })).toBeInTheDocument();

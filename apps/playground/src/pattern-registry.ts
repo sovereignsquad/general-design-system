@@ -702,7 +702,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     docSection: 'Core Component Contracts',
     family: 'public',
     section: 'Editorial & Brand Storytelling',
-    summary: 'A drawn box, jar, tin or pouch in the theme’s colours, with the product’s name on the label, for a product without a photo.',
+    summary: 'A drawn box, jar, tin, pouch, bottle or bar in the theme’s colours, with the product’s name on the label, for a product without a photo.',
     importPath: '@sovereignsquad/gds-core',
     sourceComponent: 'GdsProductArt / GdsProductArtGroup',
   },

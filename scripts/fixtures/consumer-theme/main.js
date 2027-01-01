@@ -1,11 +1,11 @@
 // The public surfaces of a consumer app under one theme at a time: window.gdsShow(theme, scheme)
 // mounts it. A theme is a brand built with a factory, a preset, or the default lane.
-import { createElement as h } from 'react';
+import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { ActionIcon, Button } from '@mantine/core';
+import { ActionIcon, Button, Drawer } from '@mantine/core';
 import { GdsProvider, createBrandTheme, createPublicBrandTheme, getGdsThemePresetDocument, getGdsThemePresets } from '@sovereignsquad/gds-theme/client';
-import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, ProductCard, PublicSiteFooter } from '@sovereignsquad/gds-core/client';
+import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsProductArt, ProductCard, PublicSiteFooter } from '@sovereignsquad/gds-core/client';
 import '@sovereignsquad/gds-theme/styles.css';
 
 const noop = () => {};
@@ -15,6 +15,7 @@ const brand = (options) => {
   return { theme: mantineTheme, page: { light: cssVariables['--gds-bg-page'], dark: cssVariables['--gds-bg-page-dark'] } };
 };
 const role = (primary, page, text, rest = {}) => brand({ roles: { primary, page, text, ...rest } });
+window.gdsOwnColours = { badge: { light: '#7a1f5c', dark: '#f3c6e2' }, ground: { light: '#d8ecff', dark: '#12263a' } };
 const brands = {
   'white label': () => role('#0f766e', '#f7f3ea', '#1f2937', { accent: '#c2410c' }),
   'black label': () => role('#e8457f', '#fff7fa', '#2b1420', { accent: '#e8457f' }),
@@ -23,6 +24,7 @@ const brands = {
   'dark page': () => role('#e0b040', '#101418', '#f4f1ea'),
   'five colours': () => brand({ brandColors: { navy: '#12304f', terracotta: '#a8492a', sage: '#4e6b4a', cream: '#f8f2e6', slate: '#4a5563' }, fonts }),
   'replaced page': () => brand({ roles: { primary: '#0f766e', page: '#f7f3ea', text: '#1f2937' }, cssVariables: { '--gds-bg-page': '#ece4d2' } }),
+  'own badge and art ground': () => role('#0f766e', '#f7f3ea', '#1f2937', { posterBadge: window.gdsOwnColours.badge, productArtGround: window.gdsOwnColours.ground }),
   'public brand': () => ({ theme: createPublicBrandTheme({ overrides: { primaryColor: 'teal' } }) }),
   'public brand, automatic label': () => ({ theme: createPublicBrandTheme({ overrides: { primaryColor: 'lime', autoContrast: true } }) }),
   harbor: () => ({ theme: createBrandTheme('harbor').mantineTheme }),
@@ -34,6 +36,13 @@ const themeFor = (name, scheme) => {
   if (name === 'default lane') return {};
   if (!name.startsWith('preset ')) return brands[name]();
   return getGdsThemePresetDocument(name.slice('preset '.length), { colorScheme: scheme });
+};
+
+// The drawer covers the page, so it opens only after the page is measured.
+const ProbeDrawer = () => {
+  const [opened, setOpened] = useState(false);
+  window.gdsOpenDrawer = () => flushSync(() => setOpened(true));
+  return h(Drawer, { opened, onClose: noop, title: 'Title', transitionProps: { duration: 0 } }, 'Content');
 };
 
 const style = document.head.appendChild(document.createElement('style'));
@@ -65,6 +74,11 @@ window.gdsShow = (name, scheme) => {
       h('div', { 'data-probe': 'product', style: { width: 280 } }, h(ProductCard, {
         title: 'Weekly delivery of vegetables', description: 'A box of vegetables from local growers.', icon: '*', status: 'Active', secondaryActions: [{ label: 'Edit' }],
       })),
+      h('div', { 'data-probe': 'poster' },
+        h(EditorialHero, { layout: 'poster', title: 'Title', badge: { value: 12, label: 'Products' } }),
+        h(FeatureBand, { variant: 'facts', ariaLabel: 'Facts', items: ['Donaudampfschifffahrtsgesellschaft', 'Delivery', 'Contact', 'Hours'].map((title) => ({ id: title, title, description: 'Value' })) }),
+        h('div', { style: { width: 240 } }, h(GdsProductArt, { framed: true, name: 'Olive oil', shape: 'bottle' }))),
+      h(ProbeDrawer),
       h('div', { 'data-probe': 'footer' }, h(PublicSiteFooter, { meta: h('div', null, 'Meta') }, h('div', null, 'Block'))),
     ))));
   return page?.[scheme] ?? null;

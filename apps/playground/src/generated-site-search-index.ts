@@ -1040,7 +1040,7 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "title": "Product Art",
     "href": "/patterns/public#entry-product-art",
     "group": "Patterns",
-    "description": "A drawn box, jar, tin or pouch in the theme’s colours, with the product’s name on the label, for a product without a photo.",
+    "description": "A drawn box, jar, tin, pouch, bottle or bar in the theme’s colours, with the product’s name on the label, for a product without a photo.",
     "keywords": [
       "Editorial & Brand Storytelling"
     ]
