@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "578ad4518e82ef4d86056991972e7bbb10f97081",
+  "commit": "4135c748b27bc31cc7a6efcff940be33c3cee755",
   "counts": {
     "token-published": 580,
     "token-declared": 573,
@@ -14310,7 +14310,7 @@
       "name": "--gds-adaptive-sidebar-width",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 428
+        "line": 430
       }
     },
     {
