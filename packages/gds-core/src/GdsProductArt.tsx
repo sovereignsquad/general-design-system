@@ -3,7 +3,7 @@ import { gdsSeededRandom } from './generated-art-engine';
 import { gdsLongestWord } from './poster-text';
 
 /** Pack a product is drawn as. */
-export type GdsProductArtShape = 'box' | 'jar' | 'tin' | 'pouch';
+export type GdsProductArtShape = 'box' | 'jar' | 'tin' | 'pouch' | 'bottle' | 'bar';
 
 /** Theme colour of a drawn pack. `inverse` is the theme's dark band, `surface` its card. */
 export type GdsProductArtTone = 'brand' | 'inverse' | 'accent' | 'surface';
@@ -12,7 +12,7 @@ export type GdsProductArtTone = 'brand' | 'inverse' | 'accent' | 'surface';
 export interface GdsProductArtPack {
   /** Product name, printed on the label. */
   name: string;
-  /** Defaults to one picked from the name, always the same for the same name. */
+  /** Defaults to `box`, `jar`, `tin` or `pouch`, picked from the name and always the same for the same name. */
   shape?: GdsProductArtShape;
   /** Defaults to one picked from the name. */
   tone?: GdsProductArtTone;
@@ -44,11 +44,11 @@ export interface GdsProductArtGroupProps {
   className?: string;
 }
 
-const SHAPES: GdsProductArtShape[] = ['box', 'jar', 'tin', 'pouch'];
+const NAME_SHAPES: GdsProductArtShape[] = ['box', 'jar', 'tin', 'pouch'];
 const TONES: GdsProductArtTone[] = ['brand', 'inverse', 'accent', 'surface'];
 
 /** Drawings share a width of 100 units; each has its own height. */
-const HEIGHT: Record<GdsProductArtShape, number> = { box: 122, jar: 122, tin: 84, pouch: 138 };
+const HEIGHT: Record<GdsProductArtShape, number> = { box: 122, jar: 122, tin: 84, pouch: 138, bottle: 168, bar: 60 };
 
 const DRAWING = {
   box: (
@@ -81,13 +81,29 @@ const DRAWING = {
       <path data-part="rim" d="M12 10.5h76" />
     </>
   ),
+  bottle: (
+    <>
+      <path data-part="body" d="M41 18h18v24q0 9 12 16 17 10 17 26v68q0 12-12 12H24q-12 0-12-12V84q0-16 17-26 12-7 12-16Z" />
+      <path data-part="light" d="M17 86q0-8 5-14v78q0 4 1 7-6-2-6-9Z" />
+      <rect data-part="lid" x="37" y="3" width="26" height="17" rx="3" />
+      <path data-part="rim" d="M37 14.5h26" />
+    </>
+  ),
+  bar: (
+    <>
+      <path data-part="lid" d="M13 5H4l-2 5 2 5-2 5 2 5-2 5 2 5-2 5 2 5-2 5 2 5h9ZM87 5h9l2 5-2 5 2 5-2 5 2 5-2 5 2 5-2 5 2 5-2 5h-9Z" />
+      <path data-part="body" d="M12 5h76v50H12Z" />
+      <path data-part="light" d="M13 6h74v4H13Z" />
+      <path data-part="shade" d="M13 50h74v4H13Z" />
+    </>
+  ),
 } satisfies Record<GdsProductArtShape, unknown>;
 
 const pick = <T,>(options: T[], random: () => number) => options[Math.floor(random() * options.length)];
 
 function Pack({ name, shape, tone, eyebrow, detail }: GdsProductArtPack) {
   const random = gdsSeededRandom(name);
-  const defaults = { shape: pick(SHAPES, random), tone: pick(TONES, random) };
+  const defaults = { shape: pick(NAME_SHAPES, random), tone: pick(TONES, random) };
   const drawn = shape ?? defaults.shape;
   return (
     <span
@@ -108,7 +124,7 @@ function Pack({ name, shape, tone, eyebrow, detail }: GdsProductArtPack) {
 const semantics = (label: string, decorative: boolean) => (decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label });
 
 /**
- * A drawn product pack for a product without a photo: a box, jar, tin or pouch in the theme's
+ * A drawn product pack for a product without a photo: a box, jar, tin, pouch, bottle or bar in the theme's
  * colours with the product's name on the label. It scales with the width it is given.
  *
  * @example

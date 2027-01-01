@@ -132,6 +132,12 @@ describe('KanbanBoard onOpenItem (#1332)', () => {
     expect(onOpenItem).toHaveBeenCalledWith('a', 'todo');
   });
 
+  it('announces a dialog when the title opens one', () => {
+    renderWithGds(<KanbanBoard columns={columns} onOpenItem={vi.fn()} renderItem={(item) => <KanbanItemTitle opensDialog={item.id === 'a'}>Card {item.id}</KanbanItemTitle>} />);
+    expect(screen.getByRole('button', { name: 'Card a' })).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.getByRole('button', { name: 'See the document' })).not.toHaveAttribute('aria-haspopup');
+  });
+
   it('adds nothing without onOpenItem', () => {
     const { container } = renderWithGds(<KanbanBoard columns={columns} renderItem={(item) => <KanbanItemTitle>{item.title}</KanbanItemTitle>} />);
     expect(within(container).queryByRole('button', { name: 'Write the brief' })).toBeNull();

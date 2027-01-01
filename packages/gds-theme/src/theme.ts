@@ -397,7 +397,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     // the body weight Mantine gives them.
     Modal: {
       // GDS-owned hooks for the opaque overlay surface and close-button rules in styles.css.
-      classNames: { content: 'gds-overlay-content', close: 'gds-overlay-close' },
+      classNames: { content: 'gds-overlay-content', header: 'gds-overlay-header', close: 'gds-overlay-close' },
       defaultProps: {
         radius: 'var(--gds-radius-modal)',
       },
@@ -407,7 +407,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     },
     Drawer: {
       // GDS-owned hooks for the opaque overlay surface and close-button rules in styles.css.
-      classNames: { content: 'gds-overlay-content', close: 'gds-overlay-close' },
+      classNames: { content: 'gds-overlay-content', header: 'gds-overlay-header', close: 'gds-overlay-close' },
       defaultProps: {
         radius: 'var(--gds-radius-drawer)',
       },

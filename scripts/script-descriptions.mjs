@@ -62,6 +62,7 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:token-single-source': "fails when a semantic-role token value has more than one definition",
   'verify:mantine-governance': "fails when the number of ungoverned `--mantine-*` properties GDS consumes exceeds its budget",
   'verify:token-reachability': "fails when a `--gds-*` token is declared without a rendering path",
+  'verify:stylesheet-prefixing': "fails when a stylesheet a package exports causes a warning in the PostCSS plugins of a Next.js webpack build",
   'verify:motion-css': "fails when the motion values in `styles.css` differ from `motion.ts`",
   'verify:axis-css': "fails when the default axis tokens in `styles.css` differ from their source",
   'verify:default-lane-axis-tokens': "checks that each axis token read without a fallback resolves in lanes without the preset runtime",

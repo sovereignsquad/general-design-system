@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AspectRatio, Box, Text } from '@mantine/core';
 
 /**
@@ -57,6 +57,21 @@ export function MediaWithFallback({
     setState(src ? 'loading' : 'error');
   }, [src]);
 
+  // An image in server-rendered markup can load or fail before hydration attaches its handlers.
+  const imageRef = useRef<HTMLImageElement>(null);
+  const onErrorRef = useRef(onError);
+  onErrorRef.current = onError;
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image?.complete) return;
+    if (image.naturalWidth > 0) {
+      setState('loaded');
+    } else {
+      setState('error');
+      onErrorRef.current?.();
+    }
+  }, []);
+
   const showFallback = state === 'error';
 
   return (
@@ -75,6 +90,7 @@ export function MediaWithFallback({
       >
         {!showFallback && src ? (
           <img
+            ref={imageRef}
             src={src}
             alt={alt}
             loading="lazy"

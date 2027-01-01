@@ -4,6 +4,17 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Storefront faults and a board card that opens a dialog (#1341, #1342)
+
+- `KanbanItemTitle opensDialog` sets `aria-haspopup="dialog"` on the button of a card title.
+- `MediaWithFallback` shows an image that loaded before hydration, and the fallback of one that failed. The first stayed under the shimmer and the second stayed blank.
+- `styles.css` causes no autoprefixer warning in a Next.js webpack build. New gate `verify:stylesheet-prefixing` runs every exported stylesheet through the PostCSS plugins of that build.
+- `GdsProductArt` draws a `bottle` and a `bar`. A product without a `shape` keeps the pack it had.
+- New optional brand roles `posterBadge` and `productArtGround` colour the badge of a poster hero and the ground behind framed product art. The badge text holds 4.5:1 and the pack outline 3:1. Without them both follow the accent, as before.
+- A long word in a label of `FeatureBand variant="facts"` wraps in its column. It ran over the next one.
+- `FeatureBand` takes its accessible name from `ariaLabel`, in every variant.
+- A dialog or drawer is one colour. The title row had the page colour of a brand theme, and another grey than the content in the dark scheme of most presets. Under a preset the surface is now the preset's card colour, without the gradient.
+
 ### Release checks (#1338)
 
 - `verify:published:availability` waits until every package file downloads. A registry lists a version some minutes before it serves the file, so an install could fail after the check had passed.

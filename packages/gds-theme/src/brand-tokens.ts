@@ -16,6 +16,7 @@ import type { GdsThemePresetId } from './theme-presets';
 // Defined in semantic-token-source.ts, the only place semantic-role values exist.
 // Re-exported below so the public API is unchanged.
 import {
+  completeStorefrontCssVariables,
   deriveClassUsaSemanticTokens,
   deriveGdsColorRamp,
   deriveGoldAthleteSemanticTokens,
@@ -660,7 +661,7 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
   });
 }
 
-const ROLE_NAMES = ['primary', 'page', 'text', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'surface', 'textSecondary'] as const;
+const ROLE_NAMES = ['primary', 'page', 'text', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'surface', 'textSecondary', 'posterBadge', 'productArtGround'] as const;
 const REQUIRED_ROLES = ['primary', 'page', 'text'] as const;
 
 function validateRoles(roles: GdsBrandRoles): GdsTokenValidationFinding[] {
@@ -775,6 +776,8 @@ const ROLE_PAIRS: GdsBrandVariablePair[] = [
   textPair('text.onBrand on bg.brand', ['--gds-text-on-brand'], ['--gds-bg-brand']),
   textPair('inverse.actionLabel on inverse.action', ['--gds-inverse-action-fg'], ['--gds-inverse-action']),
   { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
+  textPair('posterBadge.text on posterBadge', ['--gds-poster-badge-fg'], ['--gds-poster-badge-bg']),
+  { pair: 'productArt.outline on productArtGround', foreground: ['--gds-product-art-line'], background: ['--gds-product-art-bg'], min: 3, text: false },
 ];
 
 const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
@@ -786,6 +789,8 @@ const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
   textPair('text.onBrand on bg.brand', ['--gds-text-on-brand'], ['--gds-bg-brand']),
   textPair('inverse.actionLabel on inverse.action', ['--gds-inverse-action-fg'], ['--gds-inverse-action']),
   { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
+  textPair('posterBadge.text on posterBadge', ['--gds-poster-badge-fg'], ['--gds-poster-badge-bg']),
+  { pair: 'productArt.outline on productArtGround', foreground: ['--gds-product-art-line'], background: ['--gds-product-art-bg'], min: 3, text: false },
 ];
 
 /**
@@ -903,6 +908,7 @@ function createRoleBrandTheme(opts: CreateRoleBrandThemeOptions, themeId = 'bran
   };
 
   const extra = readCssVariableOptions(opts.cssVariables);
+  Object.assign(cssVariables, completeStorefrontCssVariables({ ...cssVariables, ...extra }));
   const variables = { ...cssVariables, ...extra };
   // The page and the panels on it take the brand's own colours, replaced ones included.
   const painted = {
@@ -1116,7 +1122,8 @@ function createClassUsaBrandTheme(options: CreateClassUsaBrandThemeOptions = {})
   const designRuleProfile = resolveEffectiveDesignRuleProfile('harbor', options.designRuleProfile);
   checkOverridesAgainstDesignRuleProfile(options.overrides, designRuleProfile, collectAccentColorValues(tokens));
 
-  const extra = readCssVariableOptions(options.cssVariables);
+  const given = readCssVariableOptions(options.cssVariables);
+  const extra = { ...completeStorefrontCssVariables({ ...cssVariables, ...given }), ...given };
   assertReplacedContrast('Harbor', { ...cssVariables, ...extra }, extra);
 
   return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile };
@@ -1264,7 +1271,8 @@ function createGoldAthleteBrandTheme(options: CreateGoldAthleteBrandThemeOptions
   const designRuleProfile = resolveEffectiveDesignRuleProfile('ochre', options.designRuleProfile);
   checkOverridesAgainstDesignRuleProfile(options.overrides, designRuleProfile, collectAccentColorValues(tokens));
 
-  const extra = readCssVariableOptions(options.cssVariables);
+  const given = readCssVariableOptions(options.cssVariables);
+  const extra = { ...completeStorefrontCssVariables({ ...cssVariables, ...given }), ...given };
   assertReplacedContrast('Ochre', { ...cssVariables, ...extra }, extra);
 
   return { ...withCssVariables(mantineTheme, cssVariables, extra), tokenGraph, designRuleProfile };

@@ -270,6 +270,10 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-poster-title-line-height` | Used for the line height of a poster headline |
 | `--gds-poster-title-tracking` | Used for the letter spacing of a poster headline |
 | `--gds-poster-title-weight` | Used for the font weight of a poster headline |
+| `--gds-poster-badge-bg` | Used for the fill of the round badge on a poster hero. Without this value that badge takes `--gds-brand-accent` |
+| `--gds-poster-badge-fg` | Used for the text and the edge of the poster badge. Unset, it takes `--gds-brand-accent-fg` |
+| `--gds-product-art-bg` | Used for the ground of a framed `GdsProductArt`. Unset, it is a tint of `--gds-brand-accent` |
+| `--gds-product-art-line` | Used for the outline of a pack on that ground. Unset, each pack keeps its own outline |
 
 ## Variables a component sets on itself
 
@@ -293,3 +297,4 @@ in the theme, not these variables: a value on `:root` has no effect where the co
 | `--gds-pack-line` | Used for the outline of a pack |
 | `--gds-pack-lid` | Used for the lid of a pack |
 | `--gds-pack-ratio` | Used for the width to height ratio of a pack shape |
+| `--gds-overlay-fill` | Used for the surface colour that dialogs and drawers share with their title row |
