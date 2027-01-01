@@ -2,7 +2,7 @@
 
 All notable policy changes to the General Design System are recorded here.
 
-## Unreleased
+## 7.19.0 - 2027-01-01 — Google fonts from the app, poster pages and the last consumer options
 
 ### Google fonts, served from the app (#1331)
 

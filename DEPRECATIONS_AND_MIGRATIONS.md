@@ -1,7 +1,7 @@
 # Deprecations & Migrations
 
 Status: Active SSOT
-Version: 7.18.1
+Version: 7.19.0
 Last updated: 2026-12-04
 
 This document defines how `@sovereignsquad/gds-*` contracts are deprecated, replaced, and removed.
@@ -180,7 +180,7 @@ If a deprecation is introduced too early:
 
 - `contract`: `GdsFontLane.cssImportUrl`, `getGdsFontLaneStylesheetUrls()`, `fontStylesheetUrls` of `getGdsThemePresetDocument`
 - `replacement`: none needed. `styles.css` serves the fonts of every lane from the app
-- `deprecatedIn`: 7.18.1
+- `deprecatedIn`: 7.19.0
 - `removalTarget`: 9.0.0
 - `detectionRule`: `font.google-request` in `gds-compliance`, `gds/google-fonts` in the ESLint config
 - `migrationGuide`: delete each `<link rel="stylesheet">` built from them and any `preconnect` to `fonts.googleapis.com` or `fonts.gstatic.com`. `cssImportUrl` still holds the Google URL and `fontStylesheetUrls` is empty, so existing code keeps working. For Chinese, Japanese or Korean import `fonts/zh.css`, `fonts/ja.css` or `fonts/ko.css`
