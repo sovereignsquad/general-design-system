@@ -59,7 +59,7 @@ export interface GdsFontLane {
    * Google Fonts stylesheet of the lane. No GDS code loads it, and a page needs no link to it.
    *
    * @deprecated `styles.css` serves the lane's fonts from the app. Remove the link; loading this
-   * URL sends the visitor's address to Google. Deprecated in 7.18.1. Removed in 9.0.0.
+   * URL sends the visitor's address to Google. Deprecated in 7.19.0. Removed in 9.0.0.
    */
   cssImportUrl?: string;
 }
@@ -282,7 +282,7 @@ export function resolveGdsFontLane(id: GdsFontLaneId | string | null | undefined
  * The Google Fonts stylesheet URLs of all lanes.
  *
  * @deprecated See `GdsFontLane.cssImportUrl`: `styles.css` serves these fonts from the app.
- * Deprecated in 7.18.1. Removed in 9.0.0.
+ * Deprecated in 7.19.0. Removed in 9.0.0.
  */
 export function getGdsFontLaneStylesheetUrls() {
   return [...new Set(lanes.flatMap((lane) => lane.cssImportUrl ? [lane.cssImportUrl] : []))];

@@ -3,8 +3,8 @@
 // the release policy and the @deprecated notes in packages/*/src. Do not edit; regenerate via artifacts:refresh.
 
 export const siteFacts = {
-  "version": "7.18.1",
-  "releaseDate": "2026-12-30",
+  "version": "7.19.0",
+  "releaseDate": "2027-01-01",
   "license": "MIT",
   "homepage": "https://sovereignsquad.github.io/general-design-system/",
   "repositoryUrl": "https://github.com/sovereignsquad/general-design-system",
@@ -255,13 +255,13 @@ export const siteFacts = {
     {
       "name": "GdsFontLane.cssImportUrl",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.18.1",
+      "deprecatedIn": "7.19.0",
       "removedIn": "9.0.0"
     },
     {
       "name": "getGdsFontLaneStylesheetUrls",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.18.1",
+      "deprecatedIn": "7.19.0",
       "removedIn": "9.0.0"
     },
     {
@@ -279,7 +279,7 @@ export const siteFacts = {
     {
       "name": "GdsThemePresetDocument.fontStylesheetUrls",
       "package": "@sovereignsquad/gds-theme",
-      "deprecatedIn": "7.18.1",
+      "deprecatedIn": "7.19.0",
       "removedIn": "9.0.0"
     },
     {
