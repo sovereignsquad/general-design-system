@@ -2852,6 +2852,7 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-line-clam
  */
 [data-gds-kanban-fit] {
   container-type: inline-size;
+  scroll-snap-type: x mandatory;
 }
 /* As wide as the columns, so the scroll range ends with the room for the scrollbar after the last one. */
 [data-gds-kanban-fit] > * {
