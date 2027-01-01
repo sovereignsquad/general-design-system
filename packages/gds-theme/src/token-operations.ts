@@ -237,8 +237,9 @@ function inferNodeCategory(role: string): GdsTokenNode['category'] {
   if (/^(stroke-width|surface-stripe-|surface-header-rule-width$|disclosure-(edge-width|rule-width|joined-edge-width)$)/.test(role)) return 'dimension';
   if (/^stroke-style(-control|-divider)?$/.test(role)) return 'keyword';
   if (/^(heading-(h[1-6]|max)|poster-title|product-pack)-size$/.test(role)) return 'dimension';
-  if (/^(heading-h[1-6]|poster-title)-(line-height|weight)$/.test(role)) return 'number';
+  if (/^(heading-h[1-6](-title)?|poster-title)-(line-height|weight)$/.test(role)) return 'number';
   if (role === 'poster-title-tracking') return 'keyword';
+  if (role === 'type-overline-tracking-width') return 'dimension';
   // Primary action style: `initial` defers to the button's own variant, so these are not colours.
   if (/^primary-action-(bg|hover|fg|border-color|border-width|radius|width)$/.test(role)) return 'effect';
   if (/^(surface-header-(fill|inset)|disclosure-(gap|radius))$/.test(role)) return 'effect';

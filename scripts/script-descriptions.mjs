@@ -109,6 +109,6 @@ export const SCRIPT_DESCRIPTIONS = {
   'verify:theme-preset-ssr-runtime': "checks that a fixed preset is complete on the server-rendered first paint",
   'verify:theme-geometry-runtime': "checks that each preset renders the geometry it declares",
   'verify:invalid-field-border-runtime': "checks that the border of every kind of invalid field takes the error colour in every theme, in light, dark and forced colours",
-  'verify:consumer-theme-runtime': "checks an app with a brand of its own, every preset and the default theme on a phone and a desktop: the painted page colour, hero, feature and chip colours, button labels under the pointer, product status and the skip link",
+  'verify:consumer-theme-runtime': "checks an app with a brand of its own, every preset and the default theme on a phone and a desktop: the painted page colour, hero, feature and chip colours, button labels under the pointer, product status, the skip link, and the parts of a shop page: level product cards, lines on drawn packs, page band, dark footer, growing headings and consent buttons",
   'verify:component-catalog-parity': "fails when a public component is neither in the pattern registry nor exempted",
 };

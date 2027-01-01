@@ -90,6 +90,7 @@ export const provenPatternIds: readonly string[] = [
   "multi-choice-controls",
   "notifications",
   "number-stepper",
+  "page-band",
   "page-headers",
   "page-templates",
   "pane-layout",

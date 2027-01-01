@@ -1127,6 +1127,24 @@ Lengths that go with the structure: `header-height-tall` (72px), `rail-width` (7
 `WorkspaceHeader`) and `form-max-width` (540px, the `AuthShell` form column). `header-height-tall`
 and `rail-width` keep the 44px target floor.
 
+### Headings that grow with the screen (#1348)
+
+Give a heading level a `minSize` and it grows from that size on a phone (360px wide) to `size` on a
+desktop (1200px wide):
+
+```ts
+createBrandTheme({
+  name: 'shop',
+  roles: { primary, page, text },
+  axes: { type: { headings: { h2: { minSize: '1.75rem', size: '3rem', lineHeight: 1.05 } } } },
+});
+```
+
+Both sizes are a text step or a rem or px length, the smaller one first; anything else is an error. They
+keep the reader's text size. The `lineHeight` of such a level also applies to the title role of that size,
+as `--gds-heading-<level>-title-line-height`: `PageTitle` (`h1`), `SectionTitle` (`h2`) and `CardTitle`
+(`h4`). A level without `minSize` has one size, and its title role keeps its own line height.
+
 ### Poster headline (#1325)
 
 `GdsTypographyAxis.posterTitle` sets the headline of `EditorialHero layout="poster"`: `size` (the largest

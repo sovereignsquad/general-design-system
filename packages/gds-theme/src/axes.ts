@@ -312,8 +312,16 @@ export type GdsHeadingLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 /** How a heading level is sized. */
 export interface GdsHeadingSpec {
-  /** A text step of the axis's scale, or a rem/px length. */
+  /** A text step of the axis's scale, or a rem/px length. The largest size when `minSize` is set. */
   size: GdsTextSizeStep | string;
+  /**
+   * Smallest size, as a text step or a rem/px length. The heading grows from it on a phone
+   * (360px wide) to `size` on a desktop (1200px wide). Without it the heading has one size.
+   *
+   * It also makes `lineHeight` apply to the title role of that size: `PageTitle` (`h1`),
+   * `SectionTitle` (`h2`) and `CardTitle` (`h4`), which otherwise keep their own line height.
+   */
+  minSize?: GdsTextSizeStep | string;
   /** Unitless line height, 1.0 to 2.5. */
   lineHeight: number;
   /** Font weight, 100 to 900 in steps of 100. A heading text treatment's `weight` replaces it on every level. */
@@ -894,6 +902,18 @@ export const GDS_DEFAULT_TEXT_TREATMENTS: Record<GdsTextRole, GdsTextTreatment> 
 const HEADING_LENGTH = /^\d*\.?\d+(rem|px)$/;
 const HEADING_MAX_LENGTH = /^\d*\.?\d+(px|rem|vw|vi|cqi)$/;
 
+/** Viewport widths, in px, between which a heading with a `minSize` grows. */
+const FLUID_HEADING_FROM = 360;
+const FLUID_HEADING_TO = 1200;
+
+/** A length that grows with the viewport. The rem part keeps the browser's text size in effect. */
+function fluidHeadingSize(minPx: number, maxPx: number): string {
+  const slope = (maxPx - minPx) / (FLUID_HEADING_TO - FLUID_HEADING_FROM);
+  const number = (value: number) => String(Number(value.toFixed(4)));
+  const rem = (px: number) => `calc(${number(px / 16)}rem * var(--mantine-scale))`;
+  return `clamp(${rem(minPx)}, calc((${number((minPx - slope * FLUID_HEADING_FROM) / 16)}rem + ${number(slope * 100)}vw) * var(--mantine-scale)), ${rem(maxPx)})`;
+}
+
 const TEXT_TRANSFORMS: readonly GdsTextTransform[] = ['none', 'uppercase', 'lowercase', 'capitalize'];
 
 /**
@@ -1410,24 +1430,35 @@ export function resolveGdsTypographyTokens(
   let largestHeadingPx = 0;
   const unresolvedHeadings: string[] = [];
   for (const level of GDS_HEADING_LEVELS) {
-    const spec = { ...GDS_DEFAULT_HEADING_SCALE[level], ...(axis.headings?.[level] ?? {}) };
-    const step = GDS_TEXT_STEPS.includes(spec.size as GdsTextSizeStep);
-    if (!step && !HEADING_LENGTH.test(String(spec.size).trim())) {
-      throw new GdsAxisError(`${themeId}: ${level} size is "${spec.size}"; use a text step (${GDS_TEXT_STEPS.join(', ')}) or a rem/px length.`);
-    }
+    const spec: GdsHeadingSpec = { ...GDS_DEFAULT_HEADING_SCALE[level], ...(axis.headings?.[level] ?? {}) };
+    const resolveSize = (value: string, field: string) => {
+      const step = GDS_TEXT_STEPS.includes(value as GdsTextSizeStep);
+      if (!step && !HEADING_LENGTH.test(String(value).trim())) {
+        throw new GdsAxisError(`${themeId}: ${level} ${field} is "${value}"; use a text step (${GDS_TEXT_STEPS.join(', ')}) or a rem/px length.`);
+      }
+      const css = step ? `var(--gds-font-size-${value})` : `calc(${String(value).trim()} * var(--mantine-scale))`;
+      return { css, px: resolveGdsLengthPx(step ? tokens[`--gds-font-size-${value}`] : css) };
+    };
+    const size = resolveSize(spec.size, 'size');
     if (!Number.isFinite(spec.lineHeight) || spec.lineHeight < 1 || spec.lineHeight > 2.5) {
       throw new GdsAxisError(`${themeId}: ${level} line height is ${spec.lineHeight}; it must be between 1.0 and 2.5.`);
     }
-    tokens[`--gds-heading-${level}-size`] = step
-      ? `var(--gds-font-size-${spec.size})`
-      : `calc(${String(spec.size).trim()} * var(--mantine-scale))`;
-    const px = resolveGdsLengthPx(tokens[step ? `--gds-font-size-${spec.size}` : `--gds-heading-${level}-size`]);
-    if (px === null) unresolvedHeadings.push(`var(--gds-heading-${level}-size)`);
-    else largestHeadingPx = Math.max(largestHeadingPx, px);
+    tokens[`--gds-heading-${level}-size`] = size.css;
+    if (spec.minSize !== undefined) {
+      const min = resolveSize(spec.minSize, 'minSize');
+      if (min.px === null || size.px === null || min.px > size.px) {
+        throw new GdsAxisError(`${themeId}: ${level} grows from "${spec.minSize}" to "${spec.size}"; both must resolve to a fixed length, the smallest first.`);
+      }
+      tokens[`--gds-heading-${level}-size`] = fluidHeadingSize(min.px, size.px);
+    }
+    if (size.px === null) unresolvedHeadings.push(`var(--gds-heading-${level}-size)`);
+    else largestHeadingPx = Math.max(largestHeadingPx, size.px);
     if (!Number.isInteger(spec.weight) || spec.weight < 100 || spec.weight > 900 || spec.weight % 100 !== 0) {
       throw new GdsAxisError(`${themeId}: ${level} weight is ${spec.weight}; it must be 100 to 900 in steps of 100.`);
     }
     tokens[`--gds-heading-${level}-line-height`] = String(spec.lineHeight);
+    // Emitted only for a level that grows; the title role of this size keeps its own line height otherwise.
+    if (spec.minSize !== undefined) tokens[`--gds-heading-${level}-title-line-height`] = String(spec.lineHeight);
     tokens[`--gds-heading-${level}-weight`] = String(spec.weight);
   }
   const headingMaxSize = String(merged.headingMaxSize).trim();
@@ -1473,6 +1504,8 @@ export function resolveGdsTypographyTokens(
     // An undeclared heading weight leaves each heading level its own weight.
     tokens[`--gds-type-${role}-weight`] = role === 'heading' && axis.treatments?.heading?.weight === undefined ? 'initial' : String(weight);
     tokens[`--gds-type-${role}-style`] = treatment.style;
+    // The overline's letter spacing as a length, for sizes calculated from it.
+    if (role === 'overline') tokens['--gds-type-overline-tracking-width'] = treatment.tracking.trim() === 'normal' ? '0em' : treatment.tracking.trim();
   }
   return tokens;
 }

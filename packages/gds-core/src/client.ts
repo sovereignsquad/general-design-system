@@ -50,6 +50,7 @@ export * from './ConsumerSection';
 export * from './ConsumerDashboardGrid';
 export * from './GameBoardTile';
 export * from './EditorialCard';
+export * from './PageBand';
 export * from './ProductCard';
 export * from './PublicProductCard';
 export * from './PublicFoodCard';

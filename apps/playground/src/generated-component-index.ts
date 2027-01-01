@@ -2577,6 +2577,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     "alsoAppearsIn": []
   },
   {
+    "name": "PageBand",
+    "status": "registered",
+    "home": {
+      "id": "page-band",
+      "family": "public",
+      "section": "Editorial & Brand Storytelling"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "PageHeader",
     "status": "registered",
     "home": {

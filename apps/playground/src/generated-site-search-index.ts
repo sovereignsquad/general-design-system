@@ -264,6 +264,13 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "keywords": []
   },
   {
+    "id": "page:demo-shop-page",
+    "title": "Shop Page",
+    "href": "/live-proofs/shop-page",
+    "group": "Pages",
+    "keywords": []
+  },
+  {
     "id": "section:install:install-packages",
     "title": "Install the packages",
     "href": "/install#install-packages",
@@ -1055,6 +1062,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/public#entry-feature-band",
     "group": "Patterns",
     "description": "Trust, service, and value strips must use a shared multi-column public band contract.",
+    "keywords": [
+      "Editorial & Brand Storytelling"
+    ]
+  },
+  {
+    "id": "pattern:page-band",
+    "title": "Page Band",
+    "href": "/patterns/public#entry-page-band",
+    "group": "Patterns",
+    "description": "A section on a light tint of the brand colour that reaches both sides of the window, while its content stays in line with the page.",
     "keywords": [
       "Editorial & Brand Storytelling"
     ]
@@ -4452,6 +4469,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
     "href": "/patterns/feedback#entry-modals",
     "group": "Components",
     "description": "Modals · Overlays & Feedback",
+    "keywords": []
+  },
+  {
+    "id": "component:PageBand",
+    "title": "PageBand",
+    "href": "/patterns/public#entry-page-band",
+    "group": "Components",
+    "description": "Page Band · Editorial & Brand Storytelling",
     "keywords": []
   },
   {

@@ -78,6 +78,15 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Keep the headline to a few words.'],
     donts: ['Do not set the size of the headline on the page. The theme sets it.'],
   },
+  'page-band': {
+    whenToUse: 'One part of a public page should stand out, such as an offer between two rows of products.',
+    whenNotToUse: 'For a group of related content in an app use SectionPanel.',
+    states: [
+      { name: 'Brand tint', description: 'The background is a light tint of the brand colour in light mode and a dark one in dark mode.' },
+    ],
+    dos: ['Use one or two bands on a page.'],
+    donts: ['Do not put it beside another column. Its background reaches both sides of the window.'],
+  },
   'product-art': {
     whenToUse: 'A product without a photo, in a card or on the media side of a hero.',
     whenNotToUse: 'When a photo of the product exists.',

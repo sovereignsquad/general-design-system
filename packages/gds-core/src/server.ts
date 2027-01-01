@@ -40,6 +40,7 @@ export * from './ReferenceLinkGrid';
 export * from './ReferenceSection';
 export * from './ConsumerSection';
 export * from './ConsumerDashboardGrid';
+export * from './PageBand';
 export * from './ProductCard';
 export * from './EditorialCard';
 export * from './PublicProductCard';

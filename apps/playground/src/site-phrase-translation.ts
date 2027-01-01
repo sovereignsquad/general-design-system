@@ -1,4 +1,4 @@
-import { translateGdsDom, translateGdsPhrase } from '@sovereignsquad/gds-core';
+import { translateGdsDom, translateGdsPhrase, useGdsPhraseTranslation } from '@sovereignsquad/gds-core';
 import type { SiteLocaleId } from './site-copy';
 
 type PhraseMap = Record<string, string>;
@@ -54,4 +54,9 @@ export function translateSiteDom(root: ParentNode, locale: string) {
 /** Single-phrase form, same delegation. */
 export function translateSitePhrase(value: string, locale: string) {
   return translateGdsPhrase(value, locale, loadSitePhraseIndex);
+}
+
+/** The phrase hook of GDS over the site's packs, for text a component measures. */
+export function useSitePhrase(locale: string) {
+  return useGdsPhraseTranslation({ locale, loadIndex: loadSitePhraseIndex });
 }

@@ -707,6 +707,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'FeatureBand',
   },
   {
+    id: 'page-band',
+    title: 'Page Band',
+    docSection: 'Core Component Contracts',
+    family: 'public',
+    section: 'Editorial & Brand Storytelling',
+    summary: 'A section on a light tint of the brand colour that reaches both sides of the window, while its content stays in line with the page.',
+    importPath: '@sovereignsquad/gds-core',
+    sourceComponent: 'PageBand',
+  },
+  {
     id: 'product-art',
     title: 'Product Art',
     docSection: 'Core Component Contracts',

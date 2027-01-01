@@ -186,6 +186,10 @@ const FullScreenSignInPage = lazy(async () => {
   const module = await import('./full-screen-sign-in-page');
   return { default: module.FullScreenSignInPage };
 });
+const ShopPage = lazy(async () => {
+  const module = await import('./shop-page');
+  return { default: module.ShopPage };
+});
 const FullScreenChatPage = lazy(async () => {
   const module = await import('./full-screen-chat-page');
   return { default: module.FullScreenChatPage };
@@ -323,6 +327,7 @@ function PlaygroundContent() {
       <Route path="/live-proofs/full-screen-chat" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenChatPage /></Suspense>} />
       <Route path="/live-proofs/full-screen-sign-in" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenSignInPage /></Suspense>} />
       <Route path="/live-proofs/full-screen-workspace" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><FullScreenWorkspacePage /></Suspense>} />
+      <Route path="/live-proofs/shop-page" element={<Suspense fallback={<GdsPageFrame component="main"><GdsContainer><RouteFallback /></GdsContainer></GdsPageFrame>}><ShopPage /></Suspense>} />
       <Route path="*" element={(
       <DocsShell
         brand={<InlineEmphasis>General Design System</InlineEmphasis>}

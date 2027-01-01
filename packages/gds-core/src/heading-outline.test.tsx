@@ -106,6 +106,7 @@ const fixtures: Record<string, ReactElement> = {
   MetricCard: <core.MetricCard label="Orders" value="1,240" />,
   NotificationCenterView: <core.NotificationCenterView notifications={[]} />,
   BannerNotice: <core.BannerNotice title="Title" message="Message" />,
+  PageBand: <core.PageBand title="Title" />,
   PageHeader: <core.PageHeader title="Title" />,
   'PageHeader (gds-admin)': <admin.PageHeader title="Title" />,
   PageTitle: <core.PageTitle>Title</core.PageTitle>,

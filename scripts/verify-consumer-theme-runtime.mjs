@@ -16,7 +16,13 @@
 //   badge text is below 4.5:1 on it;
 // - the title row and the content of a drawer have different colours;
 // - with reduced motion and a phone's safe area, the skip link shows without the focus, or is out
-//   of view or under the safe area with it.
+//   of view or under the safe area with it;
+// - on a storefront page (#1348): a word breaks in a consent button that could be wider, or the two are not equally wide;
+//   the actions of cards in a row are not level, or edge media leaves a gap; the brand line of a drawn
+//   pack breaks or leaves the front of the pack; a badge without an outline has one; the page band or
+//   the inverse footer does not reach both sides of the window, moves its content off the edges of the
+//   shell, or has text below 4.5:1; the footer ends above the bottom of a short page; a section
+//   heading does not take the size and line height of the theme.
 //
 // Needs the packages built first (npm run build).
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -137,6 +143,93 @@ const MEASURE = (page, own) => `(() => {
   return problems;
 })()`;
 
+const STOREFRONT = (growing) => `(() => {
+  ${HELPERS}
+  const problems = [];
+  const close = (a, b) => Math.abs(a - b) <= 1;
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const textOf = (element) => { const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT); const nodes = []; while (walker.nextNode()) if (walker.currentNode.data.trim()) nodes.push(walker.currentNode); return nodes; };
+  const boxes = (node, start, end) => { const range = document.createRange(); range.setStart(node, start); range.setEnd(node, end); return [...range.getClientRects()].filter((box) => box.width > 0); };
+  const brokenWords = (element) => textOf(element).flatMap((node) => [...node.data.matchAll(/\\S+/g)].filter((word) => new Set(boxes(node, word.index, word.index + word[0].length).map((box) => Math.round(box.top))).size > 1).map((word) => word[0]));
+
+  if (document.documentElement.scrollWidth > innerWidth) problems.push('the storefront page scrolls sideways by ' + (document.documentElement.scrollWidth - innerWidth) + 'px');
+  for (const banner of all('[data-probe="consent"]')) {
+    const buttons = all('button', banner);
+    const where = ' in a banner of ' + banner.clientWidth + 'px';
+    // A word longer than a button of the whole width has nowhere to go, as in a wide monospace.
+    const row = banner.querySelector('[data-gds-consent-actions]');
+    const room = row.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft);
+    for (const word of buttons.filter((button) => button.offsetWidth < room - 1).flatMap(brokenWords)) problems.push('"' + word + '" breaks' + where);
+    const [first, second] = buttons.map((button) => button.getBoundingClientRect());
+    if (!close(first.width, second.width)) problems.push('consent buttons of ' + first.width.toFixed(0) + 'px and ' + second.width.toFixed(0) + 'px' + where);
+    for (const box of [first, second]) if (box.right > banner.getBoundingClientRect().right) problems.push('a consent button leaves' + where);
+  }
+  const cards = all('[data-gds-product-card]');
+  for (let index = 0; index < cards.length; index += 2) {
+    const [a, b] = [cards[index], cards[index + 1]].map((card) => card.querySelector('button').getBoundingClientRect().bottom);
+    if (!close(a, b)) problems.push('the actions of two cards in a row are ' + Math.abs(a - b).toFixed(0) + 'px apart');
+  }
+  for (const card of cards) {
+    const [outer, media] = [card.getBoundingClientRect(), card.querySelector('[data-media]').getBoundingClientRect()];
+    if (!close(media.left - outer.left, card.clientLeft) || !close(outer.right - media.right, card.clientLeft) || !close(media.top - outer.top, card.clientTop)) problems.push('edge media leaves a gap in its card');
+  }
+  for (const pack of all('[data-probe="packs"] [data-gds-product-pack]')) {
+    const line = pack.querySelector('[data-gds-product-line]');
+    const front = pack.querySelector('[data-part="body"]').getBoundingClientRect();
+    if (brokenWords(line).length) problems.push('the brand line of the ' + pack.dataset.gdsProductPack + ' breaks');
+    const [box] = boxes(textOf(line)[0], 0, textOf(line)[0].length);
+    const inset = Math.min(box.left - front.left, front.right - box.right) / front.width;
+    if (inset < 0.05) problems.push('the brand line of the ' + pack.dataset.gdsProductPack + ' is ' + (inset * 100).toFixed(1) + '% from the edge');
+  }
+  const badge = getComputedStyle(document.querySelector('[data-gds-poster-badge]'));
+  if (!/^rgba\\(.*, 0\\)$/.test(badge.borderTopColor)) problems.push('a badge without an outline has one in ' + badge.borderTopColor);
+
+  const edge = document.querySelector('main h2').getBoundingClientRect().left;
+  const band = document.querySelector('[data-gds-page-band]');
+  const footer = document.querySelector('[data-gds-site-footer]');
+  for (const [name, root] of [['page band', band], ['inverse footer', footer]]) {
+    for (const node of textOf(root)) {
+      const ratio = labelRatio(node.parentElement);
+      if (ratio < 4.5) problems.push('"' + node.data.trim() + '" in the ' + name + ' is at ' + ratio.toFixed(2) + ':1');
+    }
+    const [start] = boxes(textOf(root)[0], 0, 1);
+    if (Math.abs(start.left - edge) > 2) problems.push('the content of the ' + name + ' is ' + (start.left - edge).toFixed(0) + 'px off the edge of the shell');
+  }
+  const title = getComputedStyle(document.querySelector('main h2'));
+  const ratio = parseFloat(title.lineHeight) / parseFloat(title.fontSize);
+  if (Math.abs(ratio - ${growing ? 1.05 : 1.2}) > 0.01) problems.push('the section heading has a line height of ' + ratio.toFixed(2));
+  if (${growing}) {
+    const expected = innerWidth >= 1200 ? 48 : 28 + (innerWidth - 360) * 20 / 840;
+    if (Math.abs(parseFloat(title.fontSize) - expected) > 0.2) problems.push('the growing heading is ' + title.fontSize + ' on a ' + innerWidth + 'px screen, expected ' + expected.toFixed(1) + 'px');
+  }
+  return problems;
+})()`;
+
+/** Scrolls a full-width ground into view; returns its colour and a point near each side of the window. */
+const GROUND = (selector) => `(async () => {
+  ${HELPERS}
+  const element = document.querySelector('${selector}');
+  element.scrollIntoView({ block: 'center', behavior: 'instant' });
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const { top, height } = element.getBoundingClientRect();
+  const y = Math.round(top + height / 2) + scrollY;
+  return { colour: flatten(getComputedStyle(element).backgroundColor), points: [{ x: 1, y }, { x: document.documentElement.clientWidth - 2, y }] };
+})()`;
+
+const PIXEL = (data) => `(async () => {
+  const image = await createImageBitmap(await (await fetch('data:image/png;base64,${data}')).blob());
+  const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+  context.drawImage(image, 0, 0);
+  return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+})()`;
+
+const SHORT_PAGE = `(() => {
+  const [main, footer] = ['main', '[data-gds-shell-footer]'].map((selector) => document.querySelector(selector));
+  for (const child of main.children) if (child !== footer) child.style.display = 'none';
+  const gap = innerHeight - footer.getBoundingClientRect().bottom;
+  return Math.abs(gap) > 1 ? ['the inverse footer ends ' + gap.toFixed(0) + 'px above the bottom of a short page'] : [];
+})()`;
+
 const DRAWER = `(async () => {
   window.gdsOpenDrawer();
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -224,6 +317,18 @@ try {
         await client.send('Emulation.setSafeAreaInsetsOverride', { insets: {} });
         await client.send('Emulation.setEmulatedMedia', { features: [] });
         problems.push(...await evaluate(client, DRAWER));
+        await evaluate(client, `window.gdsShow(${JSON.stringify(theme)}, '${scheme}', true)`);
+        await evaluate(client, 'document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))');
+        problems.push(...await evaluate(client, STOREFRONT(theme === 'growing headings')));
+        for (const [part, selector] of [['page band', '[data-gds-page-band]'], ['inverse footer', '[data-gds-shell-footer]']]) {
+          const { colour, points } = await evaluate(client, GROUND(selector));
+          for (const { x, y } of points) {
+            const { data } = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x, y, width: 1, height: 1, scale: 1 } });
+            const seen = await evaluate(client, PIXEL(data));
+            if (!seen.every((value, index) => Math.abs(value - colour[index]) <= 2)) problems.push(`the ${part} is rgb(${seen}) at x ${x}, expected rgb(${colour})`);
+          }
+        }
+        problems.push(...await evaluate(client, SHORT_PAGE));
         failures.push(...problems.map((problem) => `${name}: ${problem}`));
       }
     }
@@ -239,5 +344,5 @@ if (failures.length > 0) {
   console.error(`Consumer theme verification failed:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product status, facts, poster badge, drawer and skip link in ${checked} theme, scheme and width combinations.`);
+console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product status, facts, poster badge, drawer, skip link and storefront parts in ${checked} theme, scheme and width combinations.`);
 process.exit(0);

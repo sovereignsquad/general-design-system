@@ -52,6 +52,7 @@ describe('public site routes', () => {
       'Full-Screen Chat:/live-proofs/full-screen-chat',
       'Full-Screen Workspace:/live-proofs/full-screen-workspace',
       'Full-Screen Sign-In:/live-proofs/full-screen-sign-in',
+      'Shop Page:/live-proofs/shop-page',
     ]);
   });
 

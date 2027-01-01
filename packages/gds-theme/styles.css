@@ -447,6 +447,7 @@ html[data-mantine-color-scheme='dark'] {
   --gds-type-overline-tracking: normal;
   --gds-type-overline-weight: 700;
   --gds-type-overline-style: normal;
+  --gds-type-overline-tracking-width: 0em;
   --gds-elevation-0: none;
   --gds-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
   --gds-elevation-2: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -4116,6 +4117,10 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   transform: rotate(8deg);
 }
 
+[data-gds-poster-badge='plain'] {
+  border-color: transparent;
+}
+
 [data-gds-poster][data-side='left'] [data-gds-poster-badge] {
   inset-inline: clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl)) auto;
   transform: rotate(-8deg);
@@ -4318,6 +4323,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 }
 
 [data-gds-product-pack='box'] > [data-gds-product-label] { inset: 18% 18% 5% 6%; }
+[data-gds-product-pack='jar'] > [data-gds-product-label] { inset: 18% 18% 6%; }
 [data-gds-product-pack='tin'] > [data-gds-product-label] { inset: 34% 11% 9% 8%; gap: 1.5cqi; }
 [data-gds-product-pack='bottle'] > [data-gds-product-label] { inset: 46% 15% 5%; }
 [data-gds-product-pack='bar'] > [data-gds-product-label] { inset: 13% 15%; gap: 1cqi; font-size: 5.5cqi; }
@@ -4336,7 +4342,7 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 }
 
 [data-gds-product-pack='jar'] [data-gds-product-name] {
-  font-size: min(14.5cqi, calc(112cqi / var(--gds-poster-word)));
+  font-size: min(14.5cqi, calc(100cqi / var(--gds-poster-word)));
 }
 
 [data-gds-product-pack='tin'] [data-gds-product-name] {
@@ -4353,16 +4359,116 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   font-size: min(11.5cqi, calc(93cqi / var(--gds-poster-word)));
 }
 
+/* `GdsProductArt` sets the width and the size of a line from the shape of the pack and the text. */
 [data-gds-product-line] {
-  max-width: 100%;
+  display: -webkit-box;
+  flex: none;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 [data-gds-product-line]:first-child {
   letter-spacing: var(--gds-type-overline-tracking);
   text-transform: var(--gds-type-overline-transform);
+}
+
+/* Product card: media on the edges of the card, and equally tall cards in a row. */
+[data-gds-card-media='edge'] > :is(img, picture, video),
+[data-gds-card-media='edge'] > picture > img {
+  display: block;
+  width: 100%;
+}
+
+/* The header treatment of the theme spans the card, like the media above it. */
+[data-gds-card-media='edge'] ~ .mantine-Stack-root > [data-gds-card-header]:not(.gds-card-section) {
+  max-width: calc(100% + var(--card-padding, 0px) * 2 * var(--gds-surface-header-bleed, 0));
+}
+
+:is(.mantine-Grid-col, li) > [data-gds-product-card]:only-child {
+  height: 100%;
+}
+
+/* Page band. The ground is painted past both sides of the section, which takes no layout width, so the
+   content stays on the edges of its container. In the hero slot the band has the full width itself. */
+[data-gds-page-band] {
+  --gds-band-bg: var(--gds-bg-page);
+  --gds-band-fg: var(--gds-text-primary);
+  --gds-band-muted: color-mix(in srgb, var(--gds-text-primary) 80%, var(--gds-band-bg));
+  --mantine-color-dimmed: var(--gds-band-muted);
+  --gds-text-secondary: var(--gds-band-muted);
+  --gds-vibe-muted: var(--gds-band-muted);
+  padding-block: var(--gds-space-section-gap-xloose);
+  background: var(--gds-band-bg);
+  box-shadow: 0 0 0 100vmax var(--gds-band-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+[data-gds-page-band='brand-tint'] {
+  --gds-band-bg: color-mix(in srgb, var(--gds-bg-brand) 10%, var(--gds-bg-page));
+}
+
+[data-gds-shell-hero] > [data-gds-page-band] {
+  container: gds-band / inline-size;
+}
+
+[data-gds-shell-hero] > [data-gds-page-band] > [data-gds-page-band-body] {
+  padding-inline: calc(var(--gds-space-page-gutter) + max(0px, (100cqi - var(--gds-band-content-width, var(--gds-layout-container-width-lg))) / 2));
+}
+
+/* Inverse site footer. Everything in it reads the text colours of the dark band. */
+[data-gds-site-footer='inverse'] {
+  --gds-band-fg: var(--gds-text-on-inverse);
+  --gds-band-muted: color-mix(in srgb, var(--gds-text-on-inverse) 82%, var(--gds-bg-inverse));
+  --mantine-color-text: var(--gds-band-fg);
+  --mantine-color-dimmed: var(--gds-band-muted);
+  --gds-text-primary: var(--gds-band-fg);
+  --gds-text-body: var(--gds-band-fg);
+  --gds-text-secondary: var(--gds-band-muted);
+  --gds-vibe-text: var(--gds-band-fg);
+  --gds-vibe-muted: var(--gds-band-muted);
+  padding-block: var(--gds-space-panel-padding-xloose);
+  background: var(--gds-bg-inverse);
+  box-shadow: 0 0 0 100vmax var(--gds-bg-inverse);
+  clip-path: inset(0 -100vmax);
+  color: var(--gds-band-fg);
+}
+
+/* Links written on a band take its text colour. The link variables are set on the link itself, where
+   they win over those of the theme; links in a card on the band keep the colour of the card's links. */
+:is([data-gds-page-band], [data-gds-site-footer='inverse']) :is(a:not([class]), .mantine-Anchor-root):not(:is(.gds-card, .gds-paper) *) {
+  --mantine-color-anchor: var(--gds-band-fg);
+  --gds-vibe-link: var(--gds-band-fg);
+  color: var(--gds-band-fg);
+  text-decoration: underline;
+}
+
+[data-gds-site-footer='inverse'] :is(:focus, :focus-visible) {
+  outline-color: var(--gds-band-fg) !important;
+}
+
+/* The footer slot of a public shell is as wide as the shell, so it carries the ground, and it stands at
+   the bottom of a page shorter than the window. */
+[data-gds-shell-footer]:has([data-gds-site-footer='inverse']) {
+  margin-block-start: auto;
+  background: var(--gds-bg-inverse);
+}
+
+[data-gds-shell-footer] [data-gds-site-footer='inverse'] {
+  padding-block: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.mantine-AppShell-main:has(> [data-gds-shell-footer] [data-gds-site-footer='inverse']) {
+  display: flex;
+  flex-direction: column;
+}
+
+.mantine-AppShell-main:has(> [data-gds-shell-footer] [data-gds-site-footer='inverse']) > .mantine-Container-root {
+  width: 100%;
 }
 
 /* Picture tiles. The whole tile is the label of its native radio or checkbox. */
@@ -4522,11 +4628,31 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   text-decoration: underline;
 }
 
+/* Both buttons start from the longest word of the two labels, so they are equally wide side by side,
+   and one above the other when that word does not fit in half the width. */
 [data-gds-consent-actions] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--gds-space-inline-gap-tight);
   padding: var(--gds-space-panel-padding-tight) var(--gds-space-panel-padding) var(--gds-space-panel-padding);
+}
+
+[data-gds-consent-peer] {
+  flex: 1 1 min-content;
+  min-width: min(100%, 8.5rem);
+  padding-inline: var(--gds-space-xs);
+}
+
+/* The label of the other button: no height, out of sight and silent, but it counts for the width. */
+[data-gds-consent-peer]::after {
+  content: attr(data-gds-consent-peer);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  text-transform: var(--gds-type-button-transform, none);
+  letter-spacing: var(--gds-type-button-tracking, normal);
+  font-style: var(--gds-type-button-style, normal);
 }
 
 @container gds-consent (min-width: 44em) {
