@@ -1,7 +1,7 @@
 # Responsive & Platform Guidance — Size Classes, Multi-Screen, PWA
 
 Status: Active SSOT
-Version: 7.20.1
+Version: 7.21.0
 Last updated: 2026-08-08
 
 This is GDS's answer to three questions the audit surfaced (issue #455): *what does GDS guarantee across screen sizes and device types, does it support multi-screen / PWA, and what are the per-screen best practices?* It also records the **explicit scope decisions** — build vs. documented non-goal — for the areas that need one, so consumers can plan around a stated position rather than an implicit gap.
@@ -134,7 +134,7 @@ Anything that must always be reachable at the bottom of a screen, such as a mess
 - Do not add your own keyboard listeners. The phone keyboard is the one case that is measured, and the shell does it ([policy](PWA_VIEWPORT_POLICY.md#on-screen-keyboard)).
 - Do not lay a button over the messages. `GdsMessageThread` and `GdsAnchoredLayout` give the way back its own row.
 
-An anchored page has nothing to scroll to, though iOS can leave it scrolled, which shows an empty band above the bottom bar. The shell returns it to the top unless a text field has the focus, the page is pinch-zoomed, or the page holds more than the shell.
+The header, the content and the bottom bar of an anchored shell are fixed to the screen, so a page that iOS leaves scrolled after the keyboard closes moves none of them. The page has nothing to scroll to, and the shell returns it to the top unless a text field has the focus, the page is pinch-zoomed, or the page holds more than the shell.
 
 `verify:anchored-layout-runtime` checks this on a phone upright and sideways, a tablet and a desktop. To try it on your own device, open the [full-screen chat](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-chat).
 

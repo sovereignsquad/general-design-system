@@ -13,8 +13,8 @@ import {
   zh,
 } from '@sovereignsquad/gds-core';
 
-export const stableGdsVersion = '7.20.1';
-export const targetGdsVersion = '7.20.1';
+export const stableGdsVersion = '7.21.0';
+export const targetGdsVersion = '7.21.0';
 
 export const siteLocaleRegistry = {
   en: { label: 'English', messages: en },

@@ -1,7 +1,7 @@
 # Foundation
 
 Status: Active SSOT
-Version: 7.20.1
+Version: 7.21.0
 Last updated: 2026-08-08
 
 ## 1. Core Principles

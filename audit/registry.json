@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "578ad4518e82ef4d86056991972e7bbb10f97081",
+  "commit": "c941d92661a2bab9e6f6464dff278adfb4ecf5ae",
   "counts": {
     "token-published": 580,
     "token-declared": 573,
@@ -14310,7 +14310,7 @@
       "name": "--gds-adaptive-sidebar-width",
       "source": {
         "file": "packages/gds-core/src/DiscoveryShell.tsx",
-        "line": 428
+        "line": 430
       }
     },
     {
@@ -14724,7 +14724,7 @@
       "name": "--gds-avatar-frame-overhang",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 120
+        "line": 122
       }
     },
     {
@@ -56810,7 +56810,7 @@
       "name": "GdsGeneratedAvatarProps.name",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "string"
     },
@@ -56820,7 +56820,7 @@
       "name": "GdsGeneratedAvatarProps.seed",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "string"
     },
@@ -56830,7 +56830,7 @@
       "name": "GdsGeneratedAvatarProps.src",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "string"
     },
@@ -56840,7 +56840,7 @@
       "name": "GdsGeneratedAvatarProps.imageZoom",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "number"
     },
@@ -56850,7 +56850,7 @@
       "name": "GdsGeneratedAvatarProps.imagePosition",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "string"
     },
@@ -56860,7 +56860,7 @@
       "name": "GdsGeneratedAvatarProps.shape",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "'avatar' | 'none'"
     },
@@ -56870,7 +56870,7 @@
       "name": "GdsGeneratedAvatarProps.shape=avatar",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       }
     },
     {
@@ -56879,7 +56879,7 @@
       "name": "GdsGeneratedAvatarProps.shape=none",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       }
     },
     {
@@ -56888,7 +56888,7 @@
       "name": "GdsGeneratedAvatarProps.size",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsAvatarSize | number | string"
     },
@@ -56898,7 +56898,7 @@
       "name": "GdsGeneratedAvatarProps.paletteSource",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsGeneratedPaletteSource"
     },
@@ -56908,7 +56908,7 @@
       "name": "GdsGeneratedAvatarProps.category",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsBadgeAccentName"
     },
@@ -56918,7 +56918,7 @@
       "name": "GdsGeneratedAvatarProps.shade",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsBadgeAccentShade"
     },
@@ -56928,7 +56928,7 @@
       "name": "GdsGeneratedAvatarProps.colors",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsGeneratedPaletteColors"
     },
@@ -56938,7 +56938,7 @@
       "name": "GdsGeneratedAvatarProps.fill",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "'gradient' | 'flat'"
     },
@@ -56948,7 +56948,7 @@
       "name": "GdsGeneratedAvatarProps.fill=gradient",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       }
     },
     {
@@ -56957,7 +56957,7 @@
       "name": "GdsGeneratedAvatarProps.fill=flat",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       }
     },
     {
@@ -56966,7 +56966,7 @@
       "name": "GdsGeneratedAvatarProps.ringTone",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "GdsAvatarRingTone"
     },
@@ -56976,7 +56976,7 @@
       "name": "GdsGeneratedAvatarProps.frame",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "ReactNode"
     },
@@ -56986,7 +56986,7 @@
       "name": "GdsGeneratedAvatarProps.className",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "string"
     },
@@ -56996,7 +56996,7 @@
       "name": "GdsGeneratedAvatarProps.style",
       "source": {
         "file": "packages/gds-core/src/GdsGeneratedAvatar.tsx",
-        "line": 68
+        "line": 70
       },
       "type": "CSSProperties"
     },

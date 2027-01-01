@@ -233,8 +233,13 @@ try {
   // iOS leaves the page scrolled though it has nothing to scroll to; a taller page stands in for that.
   const [upright] = SIZES;
   await open(`screen=log&${upright.chrome}`, upright);
-  await run("document.body.insertAdjacentHTML('beforeend', '<div id=\"room\" style=\"height:80px\"></div>'); window.scrollTo(0, 80)");
+  const still = await probe();
+  await run("document.body.insertAdjacentHTML('beforeend', '<div id=\"room\" style=\"height:calc(100vh + 80px)\"></div>'); window.scrollTo(0, 80)");
   check('left scrolled', await evaluate(client, 'window.scrollY') > 0, 'the stand-in did not scroll the page');
+  const moved = await probe();
+  for (const [part, edge] of [['header', 'bottom'], ['scroller', 'top'], ['bottom', 'bottom'], ['footer', 'top']]) {
+    check('left scrolled', near(moved[part]?.[edge], still[part]?.[edge]), `the ${part} moved from ${still[part]?.[edge]}px to ${moved[part]?.[edge]}px with the page`);
+  }
   await run(`Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: ${upright.height} }); document.dispatchEvent(new Event('visibilitychange'))`);
   check('left scrolled', await evaluate(client, 'window.scrollY') === 0, 'the page stayed scrolled, with an empty band above the bottom bar');
 

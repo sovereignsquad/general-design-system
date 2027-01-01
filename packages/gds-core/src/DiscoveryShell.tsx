@@ -392,22 +392,24 @@ export function DiscoveryShell({
   const pagePadding = keyboardInset
     ? { ...sidePadding, transition: 'none', paddingBottom: `calc(${mainBottom} + ${keyboardInset}px)` }
     : sidePadding;
-  // The whole viewport less the shell's own offsets, held by layout. With the keyboard open the
-  // visible part of the viewport has no layout unit, so it is measured.
+  // The screen less the shell's own offsets, fixed like the header and the bottom bar: iOS can leave
+  // the page scrolled after the keyboard, which would move content in the flow of the page. With the
+  // keyboard open the visible part of the viewport has no layout unit, so it is measured.
   const anchoredStyle: CSSProperties = {
     ...sidePadding,
     display: 'flex',
     flexDirection: 'column',
-    height: '100dvh',
-    minHeight: '100dvh',
+    position: 'fixed',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    minHeight: 0,
     overflow: 'clip',
     ...(fit ? {
-      position: 'fixed',
       top: keyboard.visibleTop,
-      left: 0,
-      right: 0,
+      bottom: 'auto',
       height: keyboard.visibleHeight,
-      minHeight: 0,
       // A little room for the focus ring of a field on the keyboard.
       paddingBottom: footerShown ? footerHeight : 'var(--gds-space-stack-gap-xtight)',
     } : undefined),

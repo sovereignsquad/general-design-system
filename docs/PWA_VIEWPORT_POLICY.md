@@ -1,7 +1,7 @@
 # PWA Viewport & Zoom Policy
 
 Status: Active SSOT
-Version: 7.20.1
+Version: 7.21.0
 Last updated: 2026-08-08
 
 GDS owns one canonical answer for mobile viewport configuration, including whether a product may disable pinch-zoom for an installed PWA that should feel like a native app shell. Consumers must use `getGdsPwaViewportMetaContent(...)` from `@sovereignsquad/gds-theme` instead of hand-writing a `<meta name="viewport">` string per project.
@@ -65,7 +65,7 @@ A product adopting `app-shell-fixed` must still satisfy, and document per this c
 | `hide-bottom-bar` | The bottom bar or `footer` is hidden |
 | `fit` | Also: the header follows the top of the visible area, the focused field is scrolled into it, the page can be scrolled until its end clears the keyboard, and on a sideways screen of the `short` height class (at most about 500px high without the keyboard) the header and top navigation are hidden |
 
-With `contentLayout="anchored"` the default is `fit`: the content covers the visible area below the header and ends on the keyboard, so a `GdsAnchoredLayout` bottom block sits on it. Without the keyboard the content is sized by layout alone (`100dvh` less the shell's offsets). See [Anything held at the bottom](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#anything-held-at-the-bottom).
+With `contentLayout="anchored"` the default is `fit`: the content covers the visible area below the header and ends on the keyboard, so a `GdsAnchoredLayout` bottom block sits on it. Without the keyboard the content is fixed to the screen and sized by layout alone (the screen less the shell's offsets). See [Anything held at the bottom](RESPONSIVE_AND_PLATFORM_GUIDANCE.md#anything-held-at-the-bottom).
 
 A part of the shell that holds the focused field is not hidden; with `fit` a footer that holds it sits above the keyboard.
 
