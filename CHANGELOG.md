@@ -21,6 +21,18 @@ All notable policy changes to the General Design System are recorded here.
 
 - "Back" is correct in French, Arabic and Hebrew form controls and actions, and "Help" in Korean.
 
+### Parts for a shop page (#1348)
+
+- The buttons of `GdsConsentBanner` stand one above the other when a word of either label does not fit in half the width. Long words, such as the Hungarian "engedélyezése", broke in the middle.
+- `ProductCard` keeps its `primaryAction` and `footer` at the bottom, so the buttons of a row are level. New `eyebrow` above the title, and `mediaFit="edge"` for media that reaches the edges of the card.
+- The `eyebrow` and `detail` of `GdsProductArt` shrink to fit between the edges of each shape, with the letter spacing of the theme. They were cut off on a bottle and touched the edge of a jar. The product name on a jar is a little smaller for the same reason.
+- New `PageBand`: a section on a light tint of the brand colour that reaches both sides of the window, with its content in line with the page.
+- New `PublicSiteFooter tone="inverse"`: the theme's dark band at full width in `PublicShell`, down to the bottom of a short page.
+- `EditorialHero badge={{ outline: false }}` draws the poster badge without its ring.
+- A theme heading takes a `minSize` and grows from it on a phone to `size` on a desktop. Its `lineHeight` then also applies to `PageTitle`, `SectionTitle` and `CardTitle`. New token `--gds-type-overline-tracking-width`.
+- `verify:consumer-theme-runtime` checks these parts in every preset and in brand themes.
+- New [shop page](https://sovereignsquad.github.io/general-design-system/live-proofs/shop-page) on the reference site.
+
 ## 7.21.0 - 2027-01-01 — Layouts that use the whole screen, and content that stays in place on an iPhone
 
 ### Anchored content stays in place after the iPhone keyboard (#1350)

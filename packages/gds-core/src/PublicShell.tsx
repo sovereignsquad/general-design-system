@@ -341,7 +341,7 @@ export function PublicShell({
           <Stack gap="stack-gap-xloose">{children}</Stack>
         </Container>
         {footer ? (
-          <Box component={typeof footer === 'string' ? 'footer' : 'div'} pt="panel-padding-xloose" pb={clearingPadding('panel-padding-xloose')}>
+          <Box component={typeof footer === 'string' ? 'footer' : 'div'} data-gds-shell-footer="" pt="panel-padding-xloose" pb={clearingPadding('panel-padding-xloose')}>
             <Container size={containerSize} style={sideGutters}>
               {typeof footer === 'string' ? (
                 <Text size="sm" c="dimmed">

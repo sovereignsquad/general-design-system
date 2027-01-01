@@ -223,6 +223,12 @@ export function LiveProofsPage() {
               description: 'A sign-in page and a short questionnaire. The explanation is above the form on an upright phone and beside it on every wider screen.',
               href: '/general-design-system/live-proofs/full-screen-sign-in',
             },
+            {
+              id: 'shop-page',
+              title: 'Shop Page',
+              description: 'The front page of a shop: a poster, product cards, a tinted band and a dark footer, without any styling of its own.',
+              href: '/general-design-system/live-proofs/shop-page',
+            },
           ]}
         />
       </ReferenceSection>

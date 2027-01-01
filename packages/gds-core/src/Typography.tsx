@@ -66,13 +66,13 @@ export interface GdsTitleRoleProps extends GdsTypographyProps, GdsTextBlockProps
 export function PageTitle({ children, id, className, role, order, lineClamp, ta }: GdsTitleRoleProps) {
   if (order === undefined) {
     return (
-      <GdsPageTitle id={id} className={className} role={role} size="h1" lh={1.1} lineClamp={lineClamp} ta={ta}>
+      <GdsPageTitle id={id} className={className} role={role} size="h1" lh="var(--gds-heading-h1-title-line-height, 1.1)" lineClamp={lineClamp} ta={ta}>
         {children}
       </GdsPageTitle>
     );
   }
   return (
-    <GdsTitle id={id} className={className} role={role} order={order} size="h1" lh={1.1} lineClamp={lineClamp} ta={ta}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h1" lh="var(--gds-heading-h1-title-line-height, 1.1)" lineClamp={lineClamp} ta={ta}>
       {children}
     </GdsTitle>
   );
@@ -81,7 +81,7 @@ export function PageTitle({ children, id, className, role, order, lineClamp, ta 
 /** Section-level heading rendered at `h2` visual size; defaults to a semantic `<h2>`. Use beneath {@link PageTitle}. */
 export function SectionTitle({ children, id, className, role, order = 2, lineClamp, ta }: GdsTitleRoleProps) {
   return (
-    <GdsTitle id={id} className={className} role={role} order={order} size="h2" lh={1.2} lineClamp={lineClamp} ta={ta}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h2" lh="var(--gds-heading-h2-title-line-height, 1.2)" lineClamp={lineClamp} ta={ta}>
       {children}
     </GdsTitle>
   );
@@ -90,7 +90,7 @@ export function SectionTitle({ children, id, className, role, order = 2, lineCla
 /** Card or subsection heading rendered at `h4` visual size; defaults to a semantic `<h3>`. */
 export function CardTitle({ children, id, className, role, order = 3, lineClamp, ta }: GdsTitleRoleProps) {
   return (
-    <GdsTitle id={id} className={className} role={role} order={order} size="h4" lh={1.25} lineClamp={lineClamp} ta={ta}>
+    <GdsTitle id={id} className={className} role={role} order={order} size="h4" lh="var(--gds-heading-h4-title-line-height, 1.25)" lineClamp={lineClamp} ta={ta}>
       {children}
     </GdsTitle>
   );

@@ -11,6 +11,8 @@ export interface EditorialHeroBadge {
   value: ReactNode;
   /** What the value counts, on a second line. */
   label?: ReactNode;
+  /** Ring around the badge in the colour of its text. Defaults to `true`. */
+  outline?: boolean;
 }
 
 type PosterProps = Omit<EditorialHeroProps, 'actions'> & { actions: NonNullable<EditorialHeroProps['actions']> };
@@ -86,7 +88,7 @@ export function EditorialHeroPoster({
               <figure data-gds-poster-media={mediaFit} aria-label={mediaAlt} className={classNames?.media}>{media}</figure>
             ) : null}
             {badge && !loading ? (
-              <p data-gds-poster-badge="" data-gds-fixed-tone="">
+              <p data-gds-poster-badge={badge.outline === false ? 'plain' : ''} data-gds-fixed-tone="">
                 <span data-gds-poster-badge-value="">{badge.value}</span>
                 {badge.label ? <> <span>{badge.label}</span></> : null}
               </p>

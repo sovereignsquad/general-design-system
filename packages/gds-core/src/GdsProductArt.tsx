@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { gdsSeededRandom } from './generated-art-engine';
-import { gdsLongestWord } from './poster-text';
+import { gdsLineLength, gdsLongestWord } from './poster-text';
 
 /** Pack a product is drawn as. */
 export type GdsProductArtShape = 'box' | 'jar' | 'tin' | 'pouch' | 'bottle' | 'bar';
@@ -16,9 +16,9 @@ export interface GdsProductArtPack {
   shape?: GdsProductArtShape;
   /** Defaults to one picked from the name. */
   tone?: GdsProductArtTone;
-  /** Short line above the name, such as the category. */
+  /** Short line above the name, such as the brand or the category. It shrinks to fit the pack on one line. */
   eyebrow?: string;
-  /** Short line below the name, such as the weight. */
+  /** Short line below the name, such as the weight. It shrinks to fit the pack on one line. */
   detail?: string;
 }
 
@@ -49,6 +49,13 @@ const TONES: GdsProductArtTone[] = ['brand', 'inverse', 'accent', 'surface'];
 
 /** Drawings share a width of 100 units; each has its own height. */
 const HEIGHT: Record<GdsProductArtShape, number> = { box: 122, jar: 122, tin: 84, pouch: 138, bottle: 168, bar: 60 };
+
+/** Room for a line of text between the edges of each drawing, in the same units. */
+const LINE_WIDTH: Record<GdsProductArtShape, number> = { box: 68, jar: 62, tin: 72, pouch: 72, bottle: 58, bar: 66 };
+
+/** Width of an average letter, in em: a capital as the overline sets it, and plain text. */
+const CAPITAL_WIDTH = 0.76;
+const LETTER_WIDTH = 0.62;
 
 const DRAWING = {
   box: (
@@ -101,6 +108,19 @@ const DRAWING = {
 
 const pick = <T,>(options: T[], random: () => number) => options[Math.floor(random() * options.length)];
 
+/**
+ * A line of the label. It shrinks until the text fits between the edges of the pack, to 60% at most; a
+ * longer text takes a second row, still small enough for its longest word. `em` is the size of the label.
+ */
+function PackLine({ shape, overline = false, children }: { shape: GdsProductArtShape; overline?: boolean; children: string }) {
+  const width = `${LINE_WIDTH[shape]}cqi`;
+  const fit = (letters: number) => (overline
+    ? `(${width} - ${letters} * var(--gds-type-overline-tracking-width)) / ${(letters * CAPITAL_WIDTH).toFixed(2)}`
+    : `${width} / ${(letters * LETTER_WIDTH).toFixed(2)}`);
+  const fontSize = `min(1em, max(0.6em, ${fit(gdsLineLength(children))}), ${fit(gdsLongestWord(children))})`;
+  return <span data-gds-product-line="" dir="auto" style={{ maxWidth: width, fontSize }}>{children}</span>;
+}
+
 function Pack({ name, shape, tone, eyebrow, detail }: GdsProductArtPack) {
   const random = gdsSeededRandom(name);
   const defaults = { shape: pick(NAME_SHAPES, random), tone: pick(TONES, random) };
@@ -113,9 +133,9 @@ function Pack({ name, shape, tone, eyebrow, detail }: GdsProductArtPack) {
     >
       <svg viewBox={`0 0 100 ${HEIGHT[drawn]}`} aria-hidden="true" focusable="false">{DRAWING[drawn]}</svg>
       <span data-gds-product-label="">
-        {eyebrow ? <span data-gds-product-line="" dir="auto">{eyebrow}</span> : null}
+        {eyebrow ? <PackLine shape={drawn} overline>{eyebrow}</PackLine> : null}
         <span data-gds-product-name="" dir="auto">{name}</span>
-        {detail ? <span data-gds-product-line="" dir="auto">{detail}</span> : null}
+        {detail ? <PackLine shape={drawn}>{detail}</PackLine> : null}
       </span>
     </span>
   );

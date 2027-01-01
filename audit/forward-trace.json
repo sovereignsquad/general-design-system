@@ -1,13 +1,13 @@
 {
-  "tokenUniverse": 591,
+  "tokenUniverse": 592,
   "darkSiblingsExcluded": 40,
-  "cellsEvaluated": 2955,
+  "cellsEvaluated": 2960,
   "obligationsSatisfied": {
-    "listed": 588,
-    "demoed": 460,
+    "listed": 589,
+    "demoed": 461,
     "explained": 314,
-    "variationsShown": 563,
-    "useCase": 221
+    "variationsShown": 564,
+    "useCase": 222
   },
   "confidence": {
     "listed": "high - direct lookup against the published DTCG graph and docs corpus",
@@ -17,7 +17,7 @@
     "useCase": "LOW - directive-phrase heuristic; same caveat"
   },
   "publishedRoleOverlap": null,
-  "tokensSatisfyingAll": 197,
+  "tokensSatisfyingAll": 198,
   "tokensWithGaps": 394,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
@@ -4727,6 +4727,22 @@
       ]
     },
     {
+      "token": "--gds-band-bg",
+      "role": "band-bg",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": true,
+      "gaps": [
+        "explained",
+        "variationsShown"
+      ]
+    },
+    {
       "token": "--gds-surface-tint",
       "role": "surface-tint",
       "declaredIn": [
@@ -6060,21 +6076,6 @@
       "useCase": false,
       "gaps": [
         "useCase"
-      ]
-    },
-    {
-      "token": "--gds-band-bg",
-      "role": "band-bg",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": true,
-      "explained": true,
-      "variationsShown": false,
-      "useCase": true,
-      "gaps": [
-        "variationsShown"
       ]
     },
     {
@@ -8174,6 +8175,19 @@
     {
       "token": "--gds-type-overline-style",
       "role": "type-overline-style",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": true,
+      "gaps": []
+    },
+    {
+      "token": "--gds-type-overline-tracking-width",
+      "role": "type-overline-tracking-width",
       "declaredIn": [
         "styles.css"
       ],

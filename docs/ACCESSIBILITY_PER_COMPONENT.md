@@ -260,6 +260,7 @@ The table lists each public component whose own source file writes its heading, 
 | `EditorialHero` | `gds-core/src/EditorialHero.tsx` | `h1` | `-` | Page heading |
 | `EditorialHero layout="poster"` | `gds-core/src/EditorialHeroPoster.tsx` | `h1` | `-` | Page heading |
 | `GdsConsentBanner` | `gds-core/src/GdsConsentBanner.tsx` | `h2` | `-` | Names the banner |
+| `PageBand` | `gds-core/src/PageBand.tsx` | `h2` | `titleOrder` | Names the section; without a title pass `ariaLabel` |
 | `AuthShell` | `gds-core/src/AuthShell.tsx` | `h1` | `titleOrder` | 1 to 6, one visual size |
 | `AppShell` | `gds-admin/src/AppShell.tsx` | `none` | `-` | Logo text is not a heading |
 | `EmptyState` | `gds-core/src/EmptyState.tsx` | `h3` | `titleOrder` | 2 to 6, one visual size |

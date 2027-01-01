@@ -329,6 +329,20 @@ const siteRouteLabels = {
     ko: '전체 화면 로그인',
     ja: '全画面サインイン',
   },
+  'demo-shop-page': {
+    en: 'Shop Page',
+    de: 'Shop-Seite',
+    fr: 'Page de boutique',
+    it: 'Pagina del negozio',
+    es: 'Página de tienda',
+    ru: 'Страница магазина',
+    he: 'דף חנות',
+    ar: 'صفحة متجر',
+    hu: 'Bolti oldal',
+    zh: '商店页面',
+    ko: '상점 페이지',
+    ja: 'ショップページ',
+  },
 } as const;
 
 export function getSiteRouteLabel(routeId: string, fallbackLabel: string, locale: string) {

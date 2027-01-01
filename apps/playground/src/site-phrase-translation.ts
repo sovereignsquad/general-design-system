@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import { translateGdsDom, translateGdsPhrase } from '@sovereignsquad/gds-core';
 import type { SiteLocaleId } from './site-copy';
 
@@ -54,4 +55,18 @@ export function translateSiteDom(root: ParentNode, locale: string) {
 /** Single-phrase form, same delegation. */
 export function translateSitePhrase(value: string, locale: string) {
   return translateGdsPhrase(value, locale, loadSitePhraseIndex);
+}
+
+/**
+ * Translates a phrase while rendering. For text a component measures, such as a poster headline or the
+ * label of a drawn pack: the pass over the page replaces the text after the size is set.
+ */
+export function useSitePhrase(locale: string) {
+  const [index, setIndex] = useState<Map<string, string>>(() => phraseIndexCache.get(locale) ?? new Map());
+  useEffect(() => {
+    let current = true;
+    void loadSitePhraseIndex(locale).then((loaded) => { if (current) setIndex(loaded); });
+    return () => { current = false; };
+  }, [locale]);
+  return useCallback((phrase: string) => index.get(phrase) ?? phrase, [index]);
 }

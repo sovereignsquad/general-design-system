@@ -27,7 +27,8 @@ export interface GdsConsentBannerProps {
 }
 
 /**
- * Asks for consent with two equal buttons. It stores nothing: the app keeps the answer it gets from
+ * Asks for consent with two equal buttons, side by side, or one above the other when a word of either
+ * label does not fit in half the width. It stores nothing: the app keeps the answer it gets from
  * `onAccept` or `onReject`, decides when to ask, and removes the banner. Nothing is preselected, the
  * page stays usable, and the banner takes no focus.
  *
@@ -42,6 +43,8 @@ export interface GdsConsentBannerProps {
 export function GdsConsentBanner({ description, title, onAccept, onReject, acceptLabel, rejectLabel, details, detailsLabel, className }: GdsConsentBannerProps) {
   const { t } = useGdsTranslation();
   const titleId = useId();
+  const reject = rejectLabel ?? t('gds.consent.reject', 'Reject');
+  const accept = acceptLabel ?? t('gds.consent.accept', 'Accept');
   return (
     <section data-gds-consent="" aria-labelledby={titleId} className={className}>
       <div data-gds-consent-text="" tabIndex={0} role="group" aria-labelledby={titleId}>
@@ -55,8 +58,9 @@ export function GdsConsentBanner({ description, title, onAccept, onReject, accep
         ) : null}
       </div>
       <div data-gds-consent-actions="">
-        <Button size="md" onClick={onReject}>{rejectLabel ?? t('gds.consent.reject', 'Reject')}</Button>
-        <Button size="md" onClick={onAccept}>{acceptLabel ?? t('gds.consent.accept', 'Accept')}</Button>
+        {/* Each button also measures the other label, so both are as wide as the longest word of the two. */}
+        <Button size="md" onClick={onReject} data-gds-consent-peer={accept}>{reject}</Button>
+        <Button size="md" onClick={onAccept} data-gds-consent-peer={reject}>{accept}</Button>
       </div>
     </section>
   );

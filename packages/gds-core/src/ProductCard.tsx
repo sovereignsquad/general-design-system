@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Badge, Card, Group, Menu, Stack, Text, ThemeIcon, ActionIcon, MenuDropdown, MenuItem, MenuTarget } from '@mantine/core';
+import { Badge, Card, CardSection, Group, Menu, Stack, Text, ThemeIcon, ActionIcon, MenuDropdown, MenuItem, MenuTarget } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GdsTitle } from './GdsExampleScope.client';
@@ -21,17 +21,27 @@ export interface ProductCardAction {
 
 /** Props for {@link ProductCard}. */
 export interface ProductCardProps {
+  /** Small label above `title`, such as a category. It is not part of the heading. */
+  eyebrow?: ReactNode;
   title: string;
   description?: ReactNode;
   /** Optional media rendered at the top of the card. */
   media?: ReactNode;
+  /**
+   * `edge` lets the media reach the top and side edges of the card, and a picture or video fill that
+   * width. `inset` (default) keeps it inside the padding of the card.
+   */
+  mediaFit?: 'inset' | 'edge';
   /** Optional leading icon shown in a theme-icon badge. */
   icon?: ReactNode;
   /** Status indicator; strings render as a light badge, otherwise rendered as-is. */
   status?: ReactNode;
   /** Label/value pairs listed in the card body. */
   metadata?: ProductCardMetaItem[];
-  /** Primary action rendered in the card footer. */
+  /**
+   * Primary action. It stands at the bottom of the card together with `footer`, so the actions of
+   * cards of equal height are level.
+   */
   primaryAction?: ReactNode;
   /** Actions collapsed into an overflow ("More actions") menu. */
   secondaryActions?: ProductCardAction[];
@@ -47,12 +57,15 @@ export interface ProductCardProps {
 /**
  * Governed product card composing media, an optional icon, title/description, a
  * status badge, a metadata list, a primary action, and secondary actions collapsed
- * into an overflow menu. Padding, gap, and title level come from the card contract.
+ * into an overflow menu. Padding, gap, and title level come from the card contract. In a grid
+ * (`SimpleGrid`, or alone in a `Grid.Col` or list item) the cards of a row are equally tall.
  */
 export function ProductCard({
+  eyebrow,
   title,
   description,
   media,
+  mediaFit = 'inset',
   icon,
   status,
   metadata = [],
@@ -67,9 +80,10 @@ export function ProductCard({
   const contract = resolveGdsCardContract({ size, density, variant });
 
   return (
-    <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
-      <Stack gap={contract.gap}>
-        {media}
+    <Card withBorder padding={contract.padding} data-gds-product-card="" {...contract.dataAttributes}>
+      {media && mediaFit === 'edge' ? <CardSection data-gds-card-media="edge" mb={contract.gap}>{media}</CardSection> : null}
+      <Stack gap={contract.gap} flex={1}>
+        {mediaFit === 'edge' ? null : media}
 
         <Group justify="space-between" align="flex-start" data-gds-card-header="">
           {/* Status and menu keep their size; when they leave the title less than this, they take a row of their own. */}
@@ -80,6 +94,11 @@ export function ProductCard({
               </ThemeIcon>
             ) : null}
             <Stack gap="text-gap-tight" miw={0}>
+              {eyebrow ? (
+                <Text component="div" size="xs" fw={700} c="dimmed">
+                  {eyebrow}
+                </Text>
+              ) : null}
               <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
               {description ? (
                 <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
@@ -135,8 +154,12 @@ export function ProductCard({
           </Stack>
         ) : null}
 
-        {primaryAction ? <Group justify="space-between" data-gds-primary-action-slot="">{primaryAction}</Group> : null}
-        {footer}
+        {primaryAction || footer ? (
+          <Stack gap={contract.gap} mt="auto" data-gds-card-footer="">
+            {primaryAction ? <Group justify="space-between" data-gds-primary-action-slot="">{primaryAction}</Group> : null}
+            {footer}
+          </Stack>
+        ) : null}
       </Stack>
     </Card>
   );

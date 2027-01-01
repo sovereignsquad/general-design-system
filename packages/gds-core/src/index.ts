@@ -126,6 +126,7 @@ export * from './EditorialCard';
 export * from './EditorialHero';
 export * from './FeatureBand';
 export * from './GdsProductArt';
+export * from './PageBand';
 export * from './ProductCard';
 export * from './PublicProductCard';
 export * from './PublicFoodCard';

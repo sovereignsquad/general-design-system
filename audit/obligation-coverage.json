@@ -1,15 +1,15 @@
 {
-  "evaluated": 1716,
-  "gapCount": 330,
-  "excludedCount": 114,
+  "evaluated": 1728,
+  "gapCount": 329,
+  "excludedCount": 117,
   "byKind": {
     "prop": {
-      "evaluated": 1518,
+      "evaluated": 1528,
       "gaps": 297
     },
     "variant": {
-      "evaluated": 188,
-      "gaps": 33
+      "evaluated": 190,
+      "gaps": 32
     },
     "accent": {
       "evaluated": 10,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 330,
+  "budget": 329,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -4356,20 +4356,6 @@
         {
           "obligation": "variationShown",
           "why": "literal 'portrait' is rendered by no playground demo"
-        }
-      ]
-    },
-    {
-      "atom": "GdsSafeStyleProps.focusRing=inset",
-      "kind": "variant",
-      "source": {
-        "file": "packages/gds-core/src/SafeStyles.tsx",
-        "line": 21
-      },
-      "unmet": [
-        {
-          "obligation": "variationShown",
-          "why": "literal 'inset' is rendered by no playground demo"
         }
       ]
     },

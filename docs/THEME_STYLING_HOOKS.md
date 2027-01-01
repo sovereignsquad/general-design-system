@@ -190,6 +190,9 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-heading-h6-size` | Used for the font size that `Title order={6}` and `h6` render; the theme's heading scale sets it |
 | `--gds-heading-h6-line-height` | Used for the line height that `Title order={6}` and `h6` render; the theme's heading scale sets it |
 | `--gds-heading-h6-weight` | Used for the font weight that `Title order={6}` and `h6` render when the theme declares no heading weight; the theme's heading scale sets it |
+| `--gds-heading-h1-title-line-height` | Used for the line height of `PageTitle`. A theme sets it only for a level with a `minSize`; without it the title keeps its own line height |
+| `--gds-heading-h2-title-line-height` | Used for the line height of `SectionTitle`. A theme sets it only for a level with a `minSize`; without it the title keeps its own line height |
+| `--gds-heading-h4-title-line-height` | Used for the line height of `CardTitle`. A theme sets it only for a level with a `minSize`; without it the title keeps its own line height |
 | `--gds-line-height-xs` | Used for the line height that text renders at the `xs` size step; the theme's `lineHeights` sets it |
 | `--gds-line-height-sm` | Used for the line height that text renders at the `sm` size step; the theme's `lineHeights` sets it |
 | `--gds-line-height-md` | Used for the line height that text renders at the `md` size step; the theme's `lineHeights` sets it |
@@ -213,6 +216,7 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-type-button-style` | Used for italic slant applied to the `Button` label |
 | `--gds-type-overline-transform` | Used for letter casing applied to `data-gds-text-role="overline"` captions |
 | `--gds-type-overline-tracking` | Used for letter spacing applied to overline captions |
+| `--gds-type-overline-tracking-width` | Used for the same letter spacing as a length, `0em` for `normal`, in sizes calculated from the width of a line, such as the brand line of a drawn product pack |
 | `--gds-type-overline-weight` | Used for font weight applied to overline captions |
 | `--gds-type-overline-style` | Used for italic slant applied to overline captions |
 | `--gds-layout-side-rail-width` | Used for width of the contents rail in `ArticleShell` and `DocsPageShell` |
@@ -295,7 +299,7 @@ in the theme, not these variables: a value on `:root` has no effect where the co
 | Variable | Purpose |
 |---|---|
 | `--gds-poster-word` | Used for the number of letters in the longest word, which limits the size of a poster headline and of a product name |
-| `--gds-band-bg` | Used for the fill of a poster or facts band: `--gds-bg-inverse` or `--gds-bg-brand` by `tone` |
+| `--gds-band-bg` | Used for the fill of a poster or facts band: `--gds-bg-inverse` or `--gds-bg-brand` by `tone`; on a `PageBand`, a 10% tint of `--gds-bg-brand` on the page |
 | `--gds-band-fg` | Used for the text of that band |
 | `--gds-band-muted` | Used for the secondary text of that band |
 | `--gds-band-line` | Used for the rules between facts |

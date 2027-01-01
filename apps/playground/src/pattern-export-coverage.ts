@@ -555,6 +555,7 @@ export const patternExportCoverage: ExportCoverageEntry[] = [
   { packageName: '@sovereignsquad/gds-core', exportName: 'EditorialHero', status: 'live-proof', registryId: 'editorial-hero', rationale: 'Canonical split editorial hero.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'EmptyState', status: 'live-proof', registryId: 'empty-state', rationale: 'Compatibility state primitive represented in the feedback family.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'EvidencePanel', status: 'live-proof', registryId: 'reporting-contracts', rationale: 'Canonical evidence/source/freshness reporting panel.' },
+  { packageName: '@sovereignsquad/gds-core', exportName: 'PageBand', status: 'live-proof', registryId: 'page-band', rationale: 'A tinted section across a public shell, in the pattern demo and on the shop page.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'FeatureBand', status: 'live-proof', registryId: 'feature-band', rationale: 'Canonical public feature/value band.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'FilterDrawer', status: 'live-proof', registryId: 'filter-drawer', rationale: 'Canonical filter drawer/bottom-sheet contract.' },
   { packageName: '@sovereignsquad/gds-core', exportName: 'FoodMenuSection', status: 'live-proof', registryId: 'food-menu-section', rationale: 'Canonical grouped food/menu section.' },

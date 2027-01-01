@@ -1,10 +1,12 @@
-import { Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@mantine/core';
+import type { CSSProperties } from 'react';
+import { Box, Code, Group, Stack, Table, Text, TableTbody, TableTd, TableTr } from '@mantine/core';
 import {
-  GDS_HEADING_LEVELS, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
+  GDS_DEFAULT_TYPOGRAPHY_AXIS, GDS_HEADING_LEVELS, GDS_TEXT_STEPS, GDS_WEIGHT_NAMES, resolveGdsTypographyTokens, formatGdsLengthPx,
 } from '@sovereignsquad/gds-theme';
 import { GdsMarkdown } from './GdsMarkdown';
 import { GdsProse } from './GdsProse';
 import { GdsTableScrollContainer } from './GdsTableScrollContainer';
+import { SectionTitle } from './Typography';
 
 const PROSE_SPECIMEN = [
   '<h4>Release checklist</h4>',
@@ -21,6 +23,14 @@ const MARKDOWN_SPECIMEN = [
   '- [x] Raw HTML such as <b>this</b> stays text',
   '- [ ] A [link](#prose-specimen) keeps its label',
 ].join('\n');
+
+const GROWING_HEADING = { size: '3rem', minSize: '1.75rem', lineHeight: 1.05 };
+const growingTokens = resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h2: GROWING_HEADING } });
+const TITLE_LINE_HEIGHT = '--gds-heading-h2-title-line-height';
+const GROWING_HEADING_STYLE = {
+  '--mantine-h2-font-size': growingTokens['--gds-heading-h2-size'],
+  [TITLE_LINE_HEIGHT]: growingTokens[TITLE_LINE_HEIGHT],
+} as CSSProperties;
 
 /** Reference for the typography axis: sizes, weights, and font lanes read from resolveGdsTypographyTokens(). */
 export function GdsTypographySystemReference() {
@@ -83,6 +93,18 @@ export function GdsTypographySystemReference() {
             </Group>
           ))}
         </Stack>
+      </Stack>
+
+      <Stack gap="text-gap-tight" data-gds-growing-heading-reference="">
+        <Text fw={700}>A heading that grows with the screen</Text>
+        <Text size="sm">
+          With a smallest size, a heading level grows from it on a phone to its full size on a
+          desktop, and the section title takes the line height of the theme.
+        </Text>
+        <Text size="xs"><Code>{`headings: { h2: { size: '${GROWING_HEADING.size}', minSize: '${GROWING_HEADING.minSize}', lineHeight: ${GROWING_HEADING.lineHeight} } }`}</Code></Text>
+        <Box style={GROWING_HEADING_STYLE}>
+          <SectionTitle order={4}>Small on a phone, large on a desktop</SectionTitle>
+        </Box>
       </Stack>
 
       <Stack gap="text-gap-tight">

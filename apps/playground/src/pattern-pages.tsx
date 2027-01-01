@@ -3,6 +3,7 @@ import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSyste
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useHref, useNavigate } from 'react-router';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, type GdsSearchItem } from '@sovereignsquad/gds-core';
+import { useSitePhrase } from './site-phrase-translation';
 import { getLegacyRedirects, getPrimaryRoutes, getRouteLabel } from './site-routes';
 import { patternGuidance } from './pattern-guidance';
 import { GDS_PUBLIC_COMPONENT_COUNT } from './generated-component-census';
@@ -152,6 +153,7 @@ import {
   ProgressCard,
   GdsMeter,
   GdsStatFigure,
+  PageBand,
   ProductCard,
   PublicBrandFooter,
   PublicFlowShell,
@@ -269,6 +271,7 @@ import {
   ConfirmChecklist,
   ActionIcon,
   Button,
+  Container,
   CardTitle,
   InlineEmphasis,
   TextInput,
@@ -3284,6 +3287,7 @@ const SHOP_PACKS = [
 
 function PosterHeroDemo() {
   const [tone, setTone] = useState<'inverse' | 'brand'>('inverse');
+  const phrase = useSitePhrase(useGdsTranslation().locale);
   return (
     <GdsStack gap="md">
       <PillBar<'inverse' | 'brand'> ariaLabel="Poster ground" value={tone} onChange={setTone} options={[{ value: 'inverse', label: 'Dark ground' }, { value: 'brand', label: 'Brand ground' }]} />
@@ -3292,10 +3296,10 @@ function PosterHeroDemo() {
           layout="poster"
           tone={tone}
           eyebrow="Harbour Pantry"
-          title="Pantry goods worth waiting for"
+          title={phrase('Pantry goods worth waiting for')}
           description="Small batches from makers we know by name, packed on the day they leave."
           actions={[{ label: 'Shop now', href: '/general-design-system/patterns' }, { label: 'Our makers', href: '/general-design-system/patterns/public' }]}
-          media={<GdsProductArtGroup products={SHOP_PACKS} />}
+          media={<GdsProductArtGroup products={SHOP_PACKS.map((pack) => ({ ...pack, name: phrase(pack.name), eyebrow: phrase(pack.eyebrow) }))} />}
           badge={{ value: 12, label: 'Products' }}
         />
         <FeatureBand variant="facts" tone={tone} items={SHOP_FACTS} ariaLabel="Shop facts" />
@@ -3320,16 +3324,30 @@ function HeroMediaFitDemo() {
   );
 }
 
+function PageBandDemo() {
+  return (
+    <GdsStack gap="md">
+      <BoundedPreviewSurface minHeight="22rem" maxHeight="22rem">
+        <PublicShell brand={<InlineEmphasis>Harbour Pantry</InlineEmphasis>}>
+          <PageBand eyebrow="Gift" title="A gift box from the harbour" description="Three products of your choice, packed by hand." />
+        </PublicShell>
+      </BoundedPreviewSurface>
+      <GdsInlineLink href="/general-design-system/live-proofs/shop-page">Open the shop page</GdsInlineLink>
+    </GdsStack>
+  );
+}
+
 function ProductArtDemo() {
+  const phrase = useSitePhrase(useGdsTranslation().locale);
   return (
     <SectionPanel title="Product Art" description="A drawn pack stands in for a product that has no photo yet. The colours come from the theme and the name is printed on the label.">
       <GdsGrid columns="auto-fit" minColumnWidth="aside" gap="md">
-        <GdsProductArt framed name="Oak smoked salt" shape="box" tone="brand" eyebrow="Spice" detail="150 g" />
-        <GdsProductArt framed name="Orange marmalade" shape="jar" tone="accent" eyebrow="Pantry" detail="220 g" />
-        <GdsProductArt framed name="Butter biscuits" shape="tin" tone="inverse" eyebrow="Gift" detail="300 g" />
-        <GdsProductArt framed name="Roasted almonds" shape="pouch" tone="surface" eyebrow="Snack" detail="90 g" />
-        <GdsProductArt framed name="Olive oil" shape="bottle" tone="inverse" eyebrow="Pantry" detail="500 ml" />
-        <GdsProductArt framed name="Dark chocolate" shape="bar" tone="brand" eyebrow="Snack" detail="90 g" />
+        <GdsProductArt framed name={phrase('Oak smoked salt')} shape="box" tone="brand" eyebrow={phrase('Spice')} detail="150 g" />
+        <GdsProductArt framed name={phrase('Orange marmalade')} shape="jar" tone="accent" eyebrow={phrase('Pantry')} detail="220 g" />
+        <GdsProductArt framed name={phrase('Butter biscuits')} shape="tin" tone="inverse" eyebrow={phrase('Gift')} detail="300 g" />
+        <GdsProductArt framed name={phrase('Roasted almonds')} shape="pouch" tone="surface" eyebrow={phrase('Snack')} detail="90 g" />
+        <GdsProductArt framed name={phrase('Olive oil')} shape="bottle" tone="inverse" eyebrow={phrase('Pantry')} detail="500 ml" />
+        <GdsProductArt framed name={phrase('Dark chocolate')} shape="bar" tone="brand" eyebrow={phrase('Snack')} detail="90 g" />
       </GdsGrid>
     </SectionPanel>
   );
@@ -4037,7 +4055,10 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return (
         <ConsumerDashboardGrid columns={3}>
           <ProductCard
+            eyebrow="Pantry"
             title="Spacious product"
+            media={<GdsProductArt framed decorative name="Fig jam" shape="jar" tone="brand" />}
+            mediaFit="edge"
             description="XL spacious card using the shared resolver for title hierarchy, spacing, and metadata rhythm."
             status="Published"
             size="xl"
@@ -4052,6 +4073,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           />
           <ProductCard
             title="Compact product"
+            media={<GdsProductArt framed decorative name="Olive oil" shape="bottle" tone="inverse" />}
+            mediaFit="inset"
             description="Dense contract for tighter lists without local CSS."
             status="Draft"
             size="xs"
@@ -4642,9 +4665,18 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'public-site-footer':
       return (
-        <PublicSiteFooter meta="Versioned public reference surface">
-          Lightweight public footer for simple site meta and legal copy.
-        </PublicSiteFooter>
+        <GdsStack gap="md">
+          <PublicSiteFooter meta="Versioned public reference surface">
+            Lightweight public footer for simple site meta and legal copy.
+          </PublicSiteFooter>
+          <BoundedPreviewSurface minHeight={0}>
+            <Container>
+              <PublicSiteFooter tone="inverse" meta="Harbour Market, stall 4">
+                Every Tuesday and Friday
+              </PublicSiteFooter>
+            </Container>
+          </BoundedPreviewSurface>
+        </GdsStack>
       );
     case 'filter-drawer':
       return <FilterDrawerDemo />;
@@ -5107,6 +5139,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <SortableListDemo />;
     case 'multi-choice-controls':
       return <MultiChoiceControlsDemo />;
+    case 'page-band':
+      return <PageBandDemo />;
     case 'product-art':
       return <ProductArtDemo />;
     case 'picture-choice':

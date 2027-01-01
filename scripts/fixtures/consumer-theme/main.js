@@ -1,11 +1,12 @@
 // The public surfaces of a consumer app under one theme at a time: window.gdsShow(theme, scheme)
-// mounts it. A theme is a brand built with a factory, a preset, or the default lane.
+// mounts it, and window.gdsShow(theme, scheme, true) mounts a storefront page instead. A theme is a
+// brand built with a factory, a preset, or the default lane.
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { ActionIcon, Button, Drawer } from '@mantine/core';
-import { GdsProvider, createBrandTheme, createPublicBrandTheme, getGdsThemePresetDocument, getGdsThemePresets } from '@sovereignsquad/gds-theme/client';
-import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsProductArt, GdsProductArtGroup, ProductCard, PublicSiteFooter } from '@sovereignsquad/gds-core/client';
+import { ActionIcon, Anchor, Button, Drawer, Grid, GridCol, SimpleGrid, Title } from '@mantine/core';
+import { GDS_DEFAULT_TYPOGRAPHY_AXIS, GdsProvider, createBrandTheme, createPublicBrandTheme, getGdsThemePresetDocument, getGdsThemePresets } from '@sovereignsquad/gds-theme/client';
+import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsConsentBanner, GdsProductArt, GdsProductArtGroup, MetadataText, PageBand, ProductCard, PublicShell, PublicSiteFooter, SectionTitle } from '@sovereignsquad/gds-core/client';
 import '@sovereignsquad/gds-theme/styles.css';
 
 const noop = () => {};
@@ -30,6 +31,9 @@ const brands = {
   harbor: () => ({ theme: createBrandTheme('harbor').mantineTheme }),
   ochre: () => ({ theme: createBrandTheme('ochre').mantineTheme }),
 };
+// Wide letter spacing in short captions, and a section heading that grows with the screen.
+const growing = { ...GDS_DEFAULT_TYPOGRAPHY_AXIS, treatments: { overline: { tracking: '0.12em' } }, headings: { h2: { size: '3rem', minSize: '1.75rem', lineHeight: 1.05 } } };
+brands['growing headings'] = () => brand({ roles: { primary: '#0f766e', page: '#f7f3ea', text: '#1f2937' }, axes: { type: growing } });
 window.gdsThemes = ['default lane', ...Object.keys(brands), ...getGdsThemePresets().map(({ id }) => `preset ${id}`)];
 
 const themeFor = (name, scheme) => {
@@ -45,9 +49,32 @@ const ProbeDrawer = () => {
   return h(Drawer, { opened, onClose: noop, title: 'Title', transitionProps: { duration: 0 } }, 'Content');
 };
 
+const BRAND_LINE = 'Marmeladenhof';
+const ProbeCard = ({ description }) => h(ProductCard, {
+  eyebrow: 'Pantry', title: 'Fig jam', description, mediaFit: 'edge',
+  media: h('div', { 'data-media': '', style: { height: 40 } }),
+  primaryAction: h(Button, null, 'Add'),
+});
+const LONG = 'A description that takes more than one line in a narrow card, unlike the one beside it.';
+const Storefront = () => h(PublicShell, {
+  brand: 'Brand',
+  hero: h(EditorialHero, { layout: 'poster', title: 'Title', badge: { value: 12, label: 'Products', outline: false } }),
+  footer: h(PublicSiteFooter, { tone: 'inverse', meta: 'Meta' }, h(Title, { order: 2, size: 'h4' }, 'Heading'), 'Text ', h(Anchor, { href: '#a' }, 'Link')),
+},
+h(SectionTitle, null, 'Section'),
+h('div', { 'data-probe': 'cards' },
+  h(SimpleGrid, { cols: 2 }, h(ProbeCard, { description: 'Short.' }), h(ProbeCard, { description: LONG })),
+  h(Grid, null, h(GridCol, { span: 6 }, h(ProbeCard, { description: 'Short.' })), h(GridCol, { span: 6 }, h(ProbeCard, { description: LONG })))),
+h(PageBand, { eyebrow: 'Eyebrow', title: 'Band', description: 'Description' }, h(MetadataText, null, 'Metadata'), h('div', null, h(Anchor, { href: '#b' }, 'Link'))),
+h('div', { 'data-probe': 'packs', style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 150px)' } },
+  ...['box', 'jar', 'tin', 'pouch', 'bottle', 'bar'].map((shape) => h(GdsProductArt, { key: shape, shape, name: 'Tea', eyebrow: BRAND_LINE, detail: '220 g' }))),
+// The width a banner gets in the gutters of a 320px and a 390px phone.
+...[288, 358].flatMap((width) => [['Elutasítás', 'Analitika engedélyezése'], ['Ablehnen', 'Datenschutzeinstellungen akzeptieren']].map(([rejectLabel, acceptLabel]) => h('div', { key: `${width} ${acceptLabel}`, 'data-probe': 'consent', style: { width } },
+  h(GdsConsentBanner, { description: 'Text', rejectLabel, acceptLabel, onAccept: noop, onReject: noop })))));
+
 const style = document.head.appendChild(document.createElement('style'));
 let root;
-window.gdsShow = (name, scheme) => {
+window.gdsShow = (name, scheme, storefront = false) => {
   if (root) flushSync(() => root.unmount());
   const { theme, page, css = '', htmlAttributes = {} } = themeFor(name, scheme);
   const measured = Boolean(page) || name.startsWith('preset ') || name.endsWith('automatic label');
@@ -56,7 +83,7 @@ window.gdsShow = (name, scheme) => {
   for (const [attribute, value] of Object.entries(htmlAttributes)) document.documentElement.setAttribute(attribute, value);
   root = createRoot(document.getElementById('root'));
   flushSync(() => root.render(h(GdsProvider, { ...(theme ? { theme } : {}), forceColorScheme: scheme },
-    h(DiscoveryShell, { brand: 'Brand', safeArea: 'all' },
+    storefront ? h(Storefront) : h(DiscoveryShell, { brand: 'Brand', safeArea: 'all' },
       h('div', { 'data-probe': 'hero' }, h(EditorialHero, {
         title: 'Title',
         media: h('div', null, 'Media'),

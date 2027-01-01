@@ -252,6 +252,25 @@ describe('typography and elevation axes (issue 557)', () => {
     }
   });
 
+  it('lets a heading grow between two sizes', () => {
+    const axis = (h2: object) => ({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h2 } });
+    const tokens = resolveGdsTypographyTokens(axis({ minSize: '1.75rem', size: '3rem', lineHeight: 1.05 }));
+    const rem = (value: string) => `calc(${value}rem * var(--mantine-scale))`;
+    // 28px at a width of 360px and 48px at 1200px.
+    expect(tokens['--gds-heading-h2-size']).toBe(`clamp(${rem('1.75')}, calc((1.2143rem + 2.381vw) * var(--mantine-scale)), ${rem('3')})`);
+    expect(tokens['--gds-heading-h2-title-line-height']).toBe('1.05');
+    expect(Object.keys(tokens).filter((name) => /^--gds-heading-.*-title-line-height$/.test(name))).toHaveLength(1);
+    expect(resolveGdsTypographyTokens(axis({ minSize: 'lg', size: '40px' }))['--gds-heading-h2-size']).toMatch(/^clamp\(calc\(1\.125rem/);
+    expect(() => resolveGdsTypographyTokens(axis({ minSize: '4rem', size: '3rem' }), 'probe')).toThrow(/h2 grows from "4rem" to "3rem"/);
+    expect(() => resolveGdsTypographyTokens(axis({ minSize: '5vw', size: '3rem' }), 'probe')).toThrow(/h2 minSize/);
+  });
+
+  it('gives the letter spacing of the overline as a length', () => {
+    const width = (axis: GdsTypographyAxis) => resolveGdsTypographyTokens(axis)['--gds-type-overline-tracking-width'];
+    expect(width(GDS_DEFAULT_TYPOGRAPHY_AXIS)).toBe('0em');
+    expect(width({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, treatments: { overline: { tracking: '0.12em' } } })).toBe('0.12em');
+  });
+
   it('sizes a heading from a text step or a length, and rejects anything else', () => {
     const tokens = resolveGdsTypographyTokens({ ...GDS_DEFAULT_TYPOGRAPHY_AXIS, headings: { h1: { size: '4xl', lineHeight: 1.1 }, h2: { size: '30px' } } });
     expect(tokens['--gds-heading-h1-size']).toBe('var(--gds-font-size-4xl)');
