@@ -8,7 +8,9 @@ import {
   GDS_BUTTON_PENDING_MIN_MS,
   SemanticButton,
 } from './SemanticButton';
-import { GdsVocabulary } from './vocabulary';
+import { FEEDBACK_MESSAGES } from './feedback-messages';
+import { en } from './locales/en';
+import { createGdsVocabularyPack, GdsVocabulary } from './vocabulary';
 import type { SemanticActionDefinition } from './vocabulary';
 
 function deferred() {
@@ -137,6 +139,35 @@ describe('SemanticButton onAction micro-interactions (#995)', () => {
     expect(ghosts.map((ghost) => ghost.textContent)).toEqual(['Save', 'Saved', 'Failed', 'Saving…']);
     for (const ghost of ghosts) expect(ghost).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
+  });
+
+  it('keeps the icon beside the label, inside the reserved width', () => {
+    renderButton(<SemanticButton action="save" onAction={() => Promise.resolve()} />);
+    const label = button().querySelector('[data-gds-button-label]')!;
+    expect(label.previousElementSibling).toHaveAttribute('data-gds-button-icon');
+    expect(label.parentElement!.parentElement).toHaveAttribute('data-gds-button-label-stack');
+  });
+
+  it('leaves the room of the icon to the stylesheet, so it follows the control tokens', () => {
+    renderButton(<SemanticButton action="save" onAction={() => Promise.resolve()} />);
+    for (const ghost of button().querySelectorAll('[data-gds-button-label-ghost]')) {
+      expect(ghost.firstElementChild).toHaveAttribute('data-gds-button-icon-room');
+      expect(ghost.firstElementChild).not.toHaveAttribute('style');
+    }
+  });
+
+  it('has the English text of every feedback message without an English pack', () => {
+    for (const [action, { feedback }] of Object.entries(GdsVocabulary)) {
+      expect(FEEDBACK_MESSAGES[feedback.messageId], action).toBe(en[feedback.messageId as keyof typeof en]);
+    }
+    renderButton(<SemanticButton action="add" feedbackState="success" />);
+    expect(screen.getByRole('button', { name: 'Added' })).toBeInTheDocument();
+  });
+
+  it('shows the message of an action from a vocabulary pack', () => {
+    const pack = createGdsVocabularyPack('shop', { pack: { ...GdsVocabulary.add, defaultMessage: 'Pack', feedback: { ...GdsVocabulary.add.feedback, messageId: 'shop.feedback.packed', defaultMessage: 'Packed' } } });
+    renderButton(<SemanticButton action="shop:pack" vocabularyPacks={[pack]} feedbackState="success" />);
+    expect(screen.getByRole('button', { name: 'Packed' })).toBeInTheDocument();
   });
 
   it('leaves a plain button unchanged: no reserved labels and no live region', () => {

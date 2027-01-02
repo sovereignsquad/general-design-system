@@ -4,19 +4,20 @@
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { ActionIcon, Anchor, Button, Drawer, Grid, GridCol, SimpleGrid, Title } from '@mantine/core';
+import { ActionIcon, Anchor, Button, Drawer, Grid, GridCol, PasswordInput, Select, SimpleGrid, TextInput, Textarea, Title } from '@mantine/core';
 import { GDS_DEFAULT_TYPOGRAPHY_AXIS, GdsProvider, createBrandTheme, createPublicBrandTheme, getGdsThemePresetDocument, getGdsThemePresets } from '@sovereignsquad/gds-theme/client';
-import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsConsentBanner, GdsProductArt, GdsProductArtGroup, MetadataText, PageBand, ProductCard, PublicShell, PublicSiteFooter, SectionTitle } from '@sovereignsquad/gds-core/client';
+import { DiscoveryShell, EditorialHero, FeatureBand, FilterChipGroup, GdsConsentBanner, GdsGrid, GdsProductArt, GdsProductArtGroup, MetadataText, PageBand, ProductCard, PublicShell, PublicSiteFooter, SectionTitle, SemanticButton } from '@sovereignsquad/gds-core/client';
 import '@sovereignsquad/gds-theme/styles.css';
 
 const noop = () => {};
+const PHOTO = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"/>';
 const fonts = { display: 'Georgia', body: 'Arial' };
 const brand = (options) => {
   const { mantineTheme, cssVariables } = createBrandTheme(options);
   return { theme: mantineTheme, page: { light: cssVariables['--gds-bg-page'], dark: cssVariables['--gds-bg-page-dark'] } };
 };
 const role = (primary, page, text, rest = {}) => brand({ roles: { primary, page, text, ...rest } });
-window.gdsOwnColours = { badge: { light: '#7a1f5c', dark: '#f3c6e2' }, ground: { light: '#d8ecff', dark: '#12263a' } };
+window.gdsOwnColours = { badge: { light: '#7a1f5c', dark: '#f3c6e2' }, ground: { light: '#d8ecff', dark: '#12263a' }, band: { light: '#e8d9c2', dark: '#2b2419' } };
 const brands = {
   'white label': () => role('#0f766e', '#f7f3ea', '#1f2937', { accent: '#c2410c' }),
   'black label': () => role('#e8457f', '#fff7fa', '#2b1420', { accent: '#e8457f' }),
@@ -25,7 +26,7 @@ const brands = {
   'dark page': () => role('#e0b040', '#101418', '#f4f1ea'),
   'five colours': () => brand({ brandColors: { navy: '#12304f', terracotta: '#a8492a', sage: '#4e6b4a', cream: '#f8f2e6', slate: '#4a5563' }, fonts }),
   'replaced page': () => brand({ roles: { primary: '#0f766e', page: '#f7f3ea', text: '#1f2937' }, cssVariables: { '--gds-bg-page': '#ece4d2' } }),
-  'own badge and art ground': () => role('#0f766e', '#f7f3ea', '#1f2937', { posterBadge: window.gdsOwnColours.badge, productArtGround: window.gdsOwnColours.ground }),
+  'own badge, art ground and page band': () => role('#c8102e', '#f7f3ea', '#1f2937', { posterBadge: window.gdsOwnColours.badge, productArtGround: window.gdsOwnColours.ground, pageBand: window.gdsOwnColours.band }),
   'public brand': () => ({ theme: createPublicBrandTheme({ overrides: { primaryColor: 'teal' } }) }),
   'public brand, automatic label': () => ({ theme: createPublicBrandTheme({ overrides: { primaryColor: 'lime', autoContrast: true } }) }),
   harbor: () => ({ theme: createBrandTheme('harbor').mantineTheme }),
@@ -105,6 +106,9 @@ window.gdsShow = (name, scheme, storefront = false) => {
         h(EditorialHero, { layout: 'poster', title: 'Title', badge: { value: 12, label: 'Products' }, media: h(GdsProductArtGroup, { label: 'Products', products: [{ name: 'Olive oil', shape: 'bottle' }, { name: 'Fig jam', shape: 'jar' }, { name: 'Dark chocolate', shape: 'bar' }] }) }),
         h(FeatureBand, { variant: 'facts', ariaLabel: 'Facts', items: ['Donaudampfschifffahrtsgesellschaft', 'Delivery', 'Contact', 'Hours'].map((title) => ({ id: title, title, description: 'Value' })) }),
         h('div', { style: { width: 240 } }, h(GdsProductArt, { framed: true, name: 'Olive oil', shape: 'bottle' }))),
+      h('div', { 'data-probe': 'poster-grid' }, h(EditorialHero, { layout: 'poster', title: 'Title', media: h(GdsGrid, { columns: 2 }, ...[1, 2].map((key) => h('img', { key, alt: 'Photo', src: PHOTO, style: { width: '100%' } }))) })),
+      h('div', { 'data-probe': 'fields' }, ...[TextInput, PasswordInput, Select, Textarea].map((Field) => h(Field, { key: Field.displayName, 'aria-label': Field.displayName }))),
+      h('div', { 'data-probe': 'action' }, h(SemanticButton, { action: 'add', label: 'Go', onAction: noop })),
       h(ProbeDrawer),
       h('div', { 'data-probe': 'footer' }, h(PublicSiteFooter, { meta: h('div', null, 'Meta') }, h('div', null, 'Block'))),
     ))));

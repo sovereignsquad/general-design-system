@@ -19,10 +19,12 @@ describe('gdsTheme spacing keys (#1071, #1078)', () => {
 });
 
 describe('gdsTheme Input.vars (#1070)', () => {
+  const CORNERS = { '--input-radius': 'var(--gds-radius-input)' };
   const wrapper = (size?: string) => gdsTheme.components.Input.vars(gdsTheme, { size }).wrapper;
 
   it('reads height and label size from the density axis for every named step, sm when unset', () => {
     expect(wrapper(undefined)).toEqual({
+      ...CORNERS,
       '--input-height': 'var(--gds-control-height-sm)',
       '--input-fz': 'max(1rem, var(--gds-control-font-size-sm))',
     });
@@ -38,7 +40,7 @@ describe('gdsTheme Input.vars (#1070)', () => {
   });
 
   it('leaves literal sizes to Mantine', () => {
-    expect(wrapper('40px')).toEqual({});
+    expect(wrapper('40px')).toEqual(CORNERS);
   });
 });
 

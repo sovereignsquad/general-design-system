@@ -1,4 +1,5 @@
-// Checks that no route makes content unreachable at 390px viewport width. An element beyond
+// Checks that no route makes content unreachable at 390px viewport width, in English and in German, which has
+// long compound words. An element beyond
 // the viewport edge is a defect only if nothing can bring it into view:
 //
 //   1. An ancestor with `overflow-x: auto|scroll` that actually scrolls (scrollWidth >
@@ -16,6 +17,7 @@ import {
   launchBrowser as launchChromeBrowser,
   startPreviewServer,
   wait,
+  waitForCondition,
   waitForReady,
   evaluate,
 } from './lib/browser-runtime.mjs';
@@ -24,6 +26,9 @@ import { patternRoutes } from './lib/pattern-routes.mjs';
 const baseUrl = process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system';
 const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
 const VIEWPORT_WIDTH = 390;
+const LOCALES = ['en', 'de'];
+// These pages stay in English in every language.
+const ENGLISH_PAGES = ['/releases', '/style-profiles'];
 
 const AUDIT_EXPRESSION = `(() => {
   const vw = document.documentElement.clientWidth;
@@ -121,26 +126,28 @@ try {
   await client.send('Emulation.setDeviceMetricsOverride', {
     width: VIEWPORT_WIDTH, height: 844, deviceScaleFactor: 2, mobile: true,
   });
-  for (const route of routes) {
-    await client.send('Page.navigate', { url: `${baseUrl.replace(/\/$/, '')}${route}` });
-    if (!(await waitForReady(client))) {
-      problems.push(`${route}: page did not render readable content — cannot audit what did not paint.`);
-      continue;
-    }
-    await wait(250);
-    const audit = await evaluate(client, AUDIT_EXPRESSION);
-    sweptRoutes += 1;
-    if (audit.failureCount > 0) {
-      for (const f of audit.failures) {
-        problems.push(
-          `${route}: <${f.tag}> "${f.text}" spans ${f.left}..${f.right}px in a ${audit.viewportWidth}px viewport `
-          + (f.verdict === 'clipped'
-            ? 'and is clipped by an overflow-hidden ancestor — unreachable.'
-            : 'with no scrollable ancestor — the page itself pans sideways.'),
-        );
+  for (const locale of LOCALES) {
+    for (const route of routes.filter((path) => locale === 'en' || !ENGLISH_PAGES.includes(path))) {
+      await client.send('Page.navigate', { url: `${baseUrl.replace(/\/$/, '')}${route}?locale=${locale}` });
+      if (!(await waitForReady(client)) || !(await waitForCondition(client, `document.documentElement.lang === '${locale}'`))) {
+        problems.push(`${route} (${locale}): page did not render readable content — cannot audit what did not paint.`);
+        continue;
       }
-      if (audit.failureCount > audit.failures.length) {
-        problems.push(`${route}: …and ${audit.failureCount - audit.failures.length} more.`);
+      await wait(250);
+      const audit = await evaluate(client, AUDIT_EXPRESSION);
+      sweptRoutes += 1;
+      if (audit.failureCount > 0) {
+        for (const f of audit.failures) {
+          problems.push(
+            `${route} (${locale}): <${f.tag}> "${f.text}" spans ${f.left}..${f.right}px in a ${audit.viewportWidth}px viewport `
+            + (f.verdict === 'clipped'
+              ? 'and is clipped by an overflow-hidden ancestor — unreachable.'
+              : 'with no scrollable ancestor — the page itself pans sideways.'),
+          );
+        }
+        if (audit.failureCount > audit.failures.length) {
+          problems.push(`${route} (${locale}): …and ${audit.failureCount - audit.failures.length} more.`);
+        }
       }
     }
   }
@@ -157,7 +164,7 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `Viewport reachability passed: ${sweptRoutes} routes at ${VIEWPORT_WIDTH}px — `
+  `Viewport reachability passed: ${sweptRoutes} pages in ${LOCALES.join(' and ')} at ${VIEWPORT_WIDTH}px — `
   + 'every content element in view, in a working rail, or decorative.',
 );
 process.exit(0);

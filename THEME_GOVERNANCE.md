@@ -47,7 +47,7 @@ Two factories build a branded theme. Both results descend from `gdsTheme`.
 | Contrast validation | None, except that `canvas` text roles are derived to 4.5:1 and the call throws when that is impossible | Throws `GdsBrandThemeError` on the pairs in [`createBrandTheme` contrast scope](#createbrandtheme-contrast-scope). Every other pair is the consumer's to measure. |
 | Fonts | Mantine `fontFamily`/`headings` overrides, or `applyGdsFontLane(theme, lane)` | `fonts` families are written into `fontFamily` and `headings.fontFamily` without a lane check, and nothing loads them. See [Font lanes](#font-lanes-must-cover-every-supported-language). |
 
-The role form takes `primary`, `page` and `text`, and optionally `accent`, `success`, `warning`, `danger`, `info`, `neutral`, `surface`, `textSecondary`, `posterBadge` and `productArtGround`. Each is one colour, a 10-step ramp painted at `primaryShade`, or a `{ light, dark }` pair; see [Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
+The role form takes `primary`, `page` and `text`, and optionally `accent`, `success`, `warning`, `danger`, `info`, `neutral`, `surface`, `textSecondary`, `posterBadge`, `productArtGround` and `pageBand`. Each is one colour, a 10-step ramp painted at `primaryShade`, or a `{ light, dark }` pair; see [Brand roles](docs/SEMANTIC_ROLE_TOKENS.md#brand-roles).
 
 The deprecated five-colour form, `createBrandTheme({ brandColors, fonts })`, maps onto it: `navy` to `primary` and `text`, `terracotta` to `accent`, `sage` to `success`, `cream` to `page` and `slate` to `textSecondary`. In the dark scheme `primary` is `cream`.
 
@@ -1170,6 +1170,20 @@ One value serves both schemes. A named brand sets `--gds-poster-badge-bg` and `-
 `cssVariables`, with `-dark` for the dark scheme, and gets the same derived colours. A text or outline
 colour of your own is measured with the other [contrast pairs](#createbrandtheme-contrast-scope). A
 theme without these roles emits no token for them and looks as before.
+
+### Page band ground (#1360)
+
+The optional role `pageBand` is the ground of `PageBand`. Without it the band is a light tint of the brand
+colour, which does not suit every page: a red brand on a sand ground would get a pink band.
+
+```tsx
+createBrandTheme({ roles: { primary: '#c8102e', page: '#ffffff', text: '#1a1a1a', pageBand: '#e8d9c2' } });
+```
+
+The text of the theme stands on the band, so a ground on which it does not reach 4.5:1 throws, and the
+secondary text is derived at 4.5:1. One colour of a light brand is for the light scheme only, as with
+`page`, and the dark scheme keeps the tint; pass `{ light, dark }` for both. A named brand sets
+`--gds-page-band-bg` in `cssVariables`, with `-dark` for the dark scheme. `PageBand` itself takes no colour.
 
 ### Geometry archetypes (#1074)
 

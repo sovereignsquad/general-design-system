@@ -7,8 +7,9 @@ import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { IconCheck, IconLoader2, IconX } from '@tabler/icons-react';
 import { gdsToneProps } from './GdsTone.shared';
 import type { GdsTone } from './GdsTone.shared';
+import { FEEDBACK_MESSAGES } from './feedback-messages';
 import { getSemanticActionLabel, resolveSemanticActionConfig } from './vocabulary';
-import type { GdsButtonMotion, GdsVocabularyPack, SemanticActionId } from './vocabulary';
+import type { GdsButtonMotion, GdsVocabularyPack, SemanticActionDefinition, SemanticActionId } from './vocabulary';
 
 /**
  * How long a transient success/error feedback treatment stays on the button before it reverts
@@ -351,8 +352,8 @@ export function SemanticButton({
   }, [onAction, onClick, motion?.confirm, clearTimers, later, setPhase, press]);
 
   const restLabel: React.ReactNode = labelOverride ?? getSemanticActionLabel(action, t, vocabularyPacks);
-  const feedbackConfig = config.feedback ?? { icon: IconCheck, color: 'teal', messageId: 'gds.feedback.saved' };
-  const successLabel = feedbackText || t(feedbackConfig.messageId, 'Success');
+  const feedbackConfig: NonNullable<SemanticActionDefinition['feedback']> = config.feedback ?? { icon: IconCheck, color: 'teal', messageId: 'gds.feedback.saved' };
+  const successLabel = feedbackText || t(feedbackConfig.messageId, feedbackConfig.defaultMessage ?? FEEDBACK_MESSAGES[feedbackConfig.messageId] ?? 'Success');
   const failedLabel = feedbackText || t('gds.feedback.failed', 'Failed');
   const errorAnnouncement = feedbackText || t('gds.feedback.error', 'Something went wrong');
   const confirmLabel = t('gds.feedback.confirmAgain', 'Click again to confirm');
@@ -409,13 +410,15 @@ export function SemanticButton({
   if (onAction) ghosts.push(workingLabel);
   if (onAction && motion?.confirm) ghosts.push(confirmLabel);
   const busy = phase === 'busy' || phase === 'pending';
+  const icon = <ButtonIcon key={`${phase}-${cycle}-${pressPhase === phase ? presses : 0}`} phase={phase} motion={motion} Icon={config.icon} SuccessIcon={feedbackConfig.icon} fromRest={fromRest} pressed={pressPhase === phase} />;
 
   return (
     <>
       <Button
         {...buttonRest}
         onClick={handleClick}
-        leftSection={<ButtonIcon key={`${phase}-${cycle}-${pressPhase === phase ? presses : 0}`} phase={phase} motion={motion} Icon={config.icon} SuccessIcon={feedbackConfig.icon} fromRest={fromRest} pressed={pressPhase === phase} />}
+        leftSection={reservesWidth ? undefined : icon}
+        mod={reservesWidth ? [{ 'with-left-section': true }, buttonRest.mod] : buttonRest.mod}
         loading={loading}
         color={color}
         data-gds-button-wrap={wrapAttr}
@@ -430,9 +433,15 @@ export function SemanticButton({
         {reservesWidth ? (
           <span data-gds-button-label-stack="">
             {ghosts.map((ghost, index) => (
-              <span key={index} data-gds-button-label-ghost="" aria-hidden="true">{ghost}</span>
+              <span key={index} data-gds-button-label-ghost="" aria-hidden="true">
+                <span data-gds-button-icon-room="" />
+                <span>{ghost}</span>
+              </span>
             ))}
-            <span data-gds-button-label="">{visibleLabel}</span>
+            <span>
+              {icon}
+              <span data-gds-button-label="">{visibleLabel}</span>
+            </span>
           </span>
         ) : visibleLabel}
       </Button>

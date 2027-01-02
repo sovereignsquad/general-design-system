@@ -206,6 +206,7 @@ Read `--mantine-*` variables; never assign them in consumer CSS. Mantine declare
 | `info` | `--gds-state-info` | `primary` at 3:1 on the surface |
 | `posterBadge` | `--gds-poster-badge-bg`, the badge of `EditorialHero layout="poster"`; its text `--gds-poster-badge-fg` is white or black, at 4.5:1 | no token; the badge takes `--gds-brand-accent` and `--gds-brand-accent-fg` |
 | `productArtGround` | `--gds-product-art-bg`, the ground of a framed `GdsProductArt`; the pack outline `--gds-product-art-line` stands 3:1 off it | no token; the ground is a tint of `--gds-brand-accent` on the page |
+| `pageBand` | `--gds-page-band-bg`, used for the ground of `PageBand`; its secondary text `--gds-page-band-muted` is at 4.5:1. `text` is the text on it and must reach 4.5:1 | no token; the ground is a 10% tint of `--gds-bg-brand` on the page |
 
 `--gds-action-fill-fg` is white or black, whichever reaches 4.5:1 on `primary`. The system anchors are the `UNIVERSAL_*` constants, the only fixed colours besides the chart series.
 

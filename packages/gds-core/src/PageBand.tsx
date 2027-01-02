@@ -4,7 +4,7 @@ import { useId, type ReactNode } from 'react';
 import { Group, Stack, Text } from '@mantine/core';
 import { SectionTitle, type GdsTitleRoleProps } from './Typography';
 
-/** Ground of a {@link PageBand}. `brand-tint` is a light tint of the brand colour over the page. */
+/** Ground of a {@link PageBand}. `brand-tint` is the `pageBand` colour of the theme, by default a light tint of the brand colour. */
 export type PageBandTone = 'brand-tint';
 
 /** Props for {@link PageBand}. */

@@ -488,6 +488,7 @@ export const GdsGrid = forwardRef<HTMLElement, GdsGridProps>(function GdsGrid({
       <GdsBox
         ref={ref}
         component={component}
+        data-gds-grid=""
         display="grid"
         gap={gap}
         className={joinClassNames(generatedClassName, className)}
@@ -527,6 +528,7 @@ export const GdsColumnGrid = forwardRef<HTMLElement, GdsColumnGridProps>(functio
       <GdsBox
         ref={ref}
         component={component}
+        data-gds-grid=""
         display="grid"
         gap={gap}
         className={joinClassNames(generatedClassName, className)}

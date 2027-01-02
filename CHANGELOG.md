@@ -14,6 +14,18 @@ All notable policy changes to the General Design System are recorded here.
 - A shell inside a `GdsViewportFrame` no longer changes the padding of the page around it.
 - `runGdsScreenFitGate` counts a side rail that is lower than the content, allows the padding of cards and panels, and takes a page for reading text only when most of it is. `verify:screen-fit-runtime` also checks ordinary pages, among them six of the reference site.
 
+### Faults found while moving a shop onto the storefront parts (#1360)
+
+- New brand role `pageBand` (`--gds-page-band-bg`) for the ground of `PageBand`. Without it the band keeps the tint of the brand colour. Text on it is checked at 4.5:1. See [Page band ground](THEME_GOVERNANCE.md#page-band-ground-1360).
+- `SemanticButton` shows "Added", "Saved" and every other feedback message in English when no English pack is loaded; it showed "Success". An action of your own vocabulary pack can give its English text as `feedback.defaultMessage`.
+- Every field of a form has the corners of the theme: `Textarea`, `Select`, `PasswordInput` and the others follow `--gds-radius-input` like `TextInput`.
+- `ProductCard` with a `status` gives the title the space beside the badge, and the description the full width of the card.
+- A `GdsGrid` as the media of a poster hero takes the width of the media side; it had none.
+- The label of a `SemanticButton` with `onAction` stays beside its icon when it is shorter than the labels of the other states. Both are centred in the button. The size of the icon and the gap follow `controlIconSizes` and `controlGaps`, as in other buttons.
+- The header band of a `ProductCard` reaches both edges of the card in themes with a header band or rule, such as Amber and Neon Night.
+- `BrowseSurface` and `ArticleShell` break a word longer than the screen; in German they made the page scroll sideways. `verify:viewport-reachability-runtime` also checks every page in German.
+- The theme builder of the reference site is in all languages.
+
 ## 7.22.0 - 2027-01-02 — Boards, grouped pages and sign-in pages that use the whole screen, and parts for a shop page
 
 ### Every export of two packages stays documented (#1361)

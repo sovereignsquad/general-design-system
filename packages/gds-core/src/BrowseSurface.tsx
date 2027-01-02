@@ -118,7 +118,7 @@ export function BrowseSurface({
       <Paper withBorder p="card-padding-xloose">
         <Stack gap="stack-gap-loose">
           <Group justify="space-between" align="flex-start" gap="inline-gap">
-            <Stack gap="stack-gap-xtight" maw={760}>
+            <Stack gap="stack-gap-xtight" miw={0} maw={760}>
               {eyebrow ? (
                 <Text size="xs" c="dimmed" data-gds-text-role="overline">
                   {eyebrow}
