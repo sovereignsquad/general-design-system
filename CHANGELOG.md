@@ -31,6 +31,9 @@ All notable policy changes to the General Design System are recorded here.
 
 - `GdsDecisionCard` takes `draft` and `onDraftChange`, so the application can hold the choice and the note. Without them the card holds both, as before.
 
+### The focus ring check explains a failure (#1218)
+
+- `verify:focus-ring-runtime` waits for the stylesheet instead of a fixed time. When a ring is wrong, it prints the offset token, the matching rules and the running animations.
 
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
