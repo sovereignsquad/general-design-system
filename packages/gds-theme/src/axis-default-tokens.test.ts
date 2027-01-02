@@ -171,6 +171,14 @@ describe('lanes without the preset runtime (#765)', () => {
 });
 
 describe('form and badge rules in styles.css', () => {
+  it('sizes the icon and the gap of a button with feedback from the control tokens', () => {
+    const size = 'var(--gds-control-icon-size, var(--gds-control-icon-size-sm))';
+    const rule = (selector: string) => stylesCss.split(`${selector} {\n`)[1]?.split('}')[0];
+    expect(rule(':is(.gds-button-section, [data-gds-button-label-stack]) svg.tabler-icon')).toContain(`width: ${size};`);
+    expect(rule('[data-gds-button-label-stack] [data-gds-button-icon-room]')).toContain(`width: ${size};`);
+    expect(stylesCss).toMatch(/\[data-gds-button-label-stack\] > \* \{[^}]*gap: var\(--gds-control-gap, var\(--gds-control-gap-sm\)\);/);
+  });
+
   it('leaves an input inside a Mantine input box to that box', () => {
     const rule = stylesCss.split('\n').find((line) => line.startsWith("html[data-gds-theme-preset] input:not([type='checkbox']"));
     expect(rule).toContain(':not(.mantine-Input-input, .mantine-Input-input *)');

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "a1121cb950d1c17d61d3e8a06827b92e6a4ca8a4",
+  "commit": "4985ef404b9857ec5acb8b182ec095aca829b05e",
   "counts": {
     "token-published": 580,
     "token-declared": 585,
@@ -11376,7 +11376,7 @@
       "name": "--button-justify",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2237
+        "line": 2242
       }
     },
     {
@@ -11385,7 +11385,7 @@
       "name": "--ghost",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2704
+        "line": 2709
       }
     },
     {
@@ -11394,7 +11394,7 @@
       "name": "--gds-text-scale",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2722
+        "line": 2727
       }
     },
     {
@@ -11403,7 +11403,7 @@
       "name": "--gds-vibe-swatch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3130
+        "line": 3135
       }
     },
     {
@@ -11412,7 +11412,7 @@
       "name": "--mark-offset",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3208
+        "line": 3213
       }
     },
     {
@@ -11421,7 +11421,7 @@
       "name": "--description-color",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3334
+        "line": 3339
       }
     },
     {
@@ -11430,7 +11430,7 @@
       "name": "--container-size-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3751
+        "line": 3756
       }
     },
     {
@@ -11439,7 +11439,7 @@
       "name": "--container-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3752
+        "line": 3757
       }
     },
     {
@@ -11448,7 +11448,7 @@
       "name": "--container-size-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3753
+        "line": 3758
       }
     },
     {
@@ -11457,7 +11457,7 @@
       "name": "--container-size-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3754
+        "line": 3759
       }
     },
     {
@@ -11466,7 +11466,7 @@
       "name": "--container-size-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3755
+        "line": 3760
       }
     },
     {
@@ -11475,7 +11475,7 @@
       "name": "--gds-container-gutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3789
+        "line": 3794
       }
     },
     {
@@ -11484,7 +11484,7 @@
       "name": "--gds-band-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3909
+        "line": 3914
       }
     },
     {
@@ -11493,7 +11493,7 @@
       "name": "--gds-band-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3910
+        "line": 3915
       }
     },
     {
@@ -11502,7 +11502,7 @@
       "name": "--gds-band-muted",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3911
+        "line": 3916
       }
     },
     {
@@ -11511,7 +11511,7 @@
       "name": "--gds-band-line",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3912
+        "line": 3917
       }
     },
     {
@@ -11520,7 +11520,7 @@
       "name": "--gds-band-action",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3913
+        "line": 3918
       }
     },
     {
@@ -11529,7 +11529,7 @@
       "name": "--gds-band-action-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3914
+        "line": 3919
       }
     },
     {
@@ -11538,7 +11538,7 @@
       "name": "--gds-band-gutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3915
+        "line": 3920
       }
     },
     {
@@ -11547,7 +11547,7 @@
       "name": "--gds-facts-columns",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4262
+        "line": 4267
       }
     },
     {
@@ -11556,7 +11556,7 @@
       "name": "--gds-pack-fill",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4306
+        "line": 4311
       }
     },
     {
@@ -11565,7 +11565,7 @@
       "name": "--gds-pack-ink",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4307
+        "line": 4312
       }
     },
     {
@@ -11574,7 +11574,7 @@
       "name": "--gds-pack-line",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4308
+        "line": 4313
       }
     },
     {
@@ -11583,7 +11583,7 @@
       "name": "--gds-pack-lid",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4309
+        "line": 4314
       }
     },
     {
@@ -11592,7 +11592,7 @@
       "name": "--mantine-color-anchor",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4510
+        "line": 4515
       }
     },
     {
@@ -11601,7 +11601,7 @@
       "name": "--adaptive-nav-inset",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4848
+        "line": 4853
       }
     },
     {
@@ -11610,7 +11610,7 @@
       "name": "--app-shell-navbar-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4937
+        "line": 4942
       }
     },
     {
@@ -11619,7 +11619,7 @@
       "name": "--entry-inset-top",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5175
+        "line": 5180
       }
     },
     {
@@ -11628,7 +11628,7 @@
       "name": "--entry-inset-bottom",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5176
+        "line": 5181
       }
     },
     {
@@ -11637,7 +11637,7 @@
       "name": "--entry-inset-start",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5177
+        "line": 5182
       }
     },
     {
@@ -11646,7 +11646,7 @@
       "name": "--entry-inset-end",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5178
+        "line": 5183
       }
     },
     {
@@ -11655,7 +11655,7 @@
       "name": "--entry-pad",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5179
+        "line": 5184
       }
     },
     {
@@ -11664,7 +11664,7 @@
       "name": "--entry-max",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5222
+        "line": 5227
       }
     },
     {
@@ -13018,534 +13018,534 @@
       }
     },
     {
-      "id": "token-referenced:--mantine-spacing-xs#1315",
+      "id": "token-referenced:--gds-control-gap#1315",
       "kind": "token-referenced",
-      "name": "--mantine-spacing-xs",
+      "name": "--gds-control-gap",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 2214
       }
     },
     {
-      "id": "token-referenced:--gds-motion-duration-slow#1316",
+      "id": "token-referenced:--gds-control-gap-sm#1316",
+      "kind": "token-referenced",
+      "name": "--gds-control-gap-sm",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2214
+      }
+    },
+    {
+      "id": "token-referenced:--gds-control-icon-size#1317",
+      "kind": "token-referenced",
+      "name": "--gds-control-icon-size",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2228
+      }
+    },
+    {
+      "id": "token-referenced:--gds-control-icon-size-sm#1318",
+      "kind": "token-referenced",
+      "name": "--gds-control-icon-size-sm",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2228
+      }
+    },
+    {
+      "id": "token-referenced:--gds-motion-duration-slow#1319",
       "kind": "token-referenced",
       "name": "--gds-motion-duration-slow",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2299
+        "line": 2304
       }
     },
     {
-      "id": "token-referenced:--gds-motion-ease-exit#1317",
+      "id": "token-referenced:--gds-motion-ease-exit#1320",
       "kind": "token-referenced",
       "name": "--gds-motion-ease-exit",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2299
+        "line": 2304
       }
     },
     {
-      "id": "token-referenced:--gds-motion-duration-base#1318",
+      "id": "token-referenced:--gds-motion-duration-base#1321",
       "kind": "token-referenced",
       "name": "--gds-motion-duration-base",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2304
+        "line": 2309
       }
     },
     {
-      "id": "token-referenced:--gds-motion-ease-emphasis#1319",
+      "id": "token-referenced:--gds-motion-ease-emphasis#1322",
       "kind": "token-referenced",
       "name": "--gds-motion-ease-emphasis",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2304
+        "line": 2309
       }
     },
     {
-      "id": "token-referenced:--gds-motion-duration-slower#1320",
+      "id": "token-referenced:--gds-motion-duration-slower#1323",
       "kind": "token-referenced",
       "name": "--gds-motion-duration-slower",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2308
+        "line": 2313
       }
     },
     {
-      "id": "token-referenced:--gds-motion-ease-entrance#1321",
+      "id": "token-referenced:--gds-motion-ease-entrance#1324",
       "kind": "token-referenced",
       "name": "--gds-motion-ease-entrance",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2321
+        "line": 2326
       }
     },
     {
-      "id": "token-referenced:--gds-motion-duration-ambient#1322",
+      "id": "token-referenced:--gds-motion-duration-ambient#1325",
       "kind": "token-referenced",
       "name": "--gds-motion-duration-ambient",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2325
+        "line": 2330
       }
     },
     {
-      "id": "token-referenced:--gds-state-danger#1323",
+      "id": "token-referenced:--gds-state-danger#1326",
       "kind": "token-referenced",
       "name": "--gds-state-danger",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2575
+        "line": 2580
       }
     },
     {
-      "id": "token-referenced:--mantine-z-index-overlay#1324",
+      "id": "token-referenced:--mantine-z-index-overlay#1327",
       "kind": "token-referenced",
       "name": "--mantine-z-index-overlay",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 2621
-      }
-    },
-    {
-      "id": "token-referenced:--gds-tour-spotlight-radius#1325",
-      "kind": "token-referenced",
-      "name": "--gds-tour-spotlight-radius",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 2626
       }
     },
     {
-      "id": "token-referenced:--gds-overlay-scrim#1326",
+      "id": "token-referenced:--gds-tour-spotlight-radius#1328",
+      "kind": "token-referenced",
+      "name": "--gds-tour-spotlight-radius",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 2631
+      }
+    },
+    {
+      "id": "token-referenced:--gds-overlay-scrim#1329",
       "kind": "token-referenced",
       "name": "--gds-overlay-scrim",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2627
+        "line": 2632
       }
     },
     {
-      "id": "token-referenced:--gds-radius-modal#1327",
+      "id": "token-referenced:--gds-radius-modal#1330",
       "kind": "token-referenced",
       "name": "--gds-radius-modal",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2649
+        "line": 2654
       }
     },
     {
-      "id": "token-referenced:--mantine-color-text#1328",
+      "id": "token-referenced:--mantine-color-text#1331",
       "kind": "token-referenced",
       "name": "--mantine-color-text",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2651
+        "line": 2656
       }
     },
     {
-      "id": "token-referenced:--mantine-color-gray-3#1329",
+      "id": "token-referenced:--mantine-color-gray-3#1332",
       "kind": "token-referenced",
       "name": "--mantine-color-gray-3",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2652
+        "line": 2657
       }
     },
     {
-      "id": "token-referenced:--mantine-shadow-lg#1330",
+      "id": "token-referenced:--mantine-shadow-lg#1333",
       "kind": "token-referenced",
       "name": "--mantine-shadow-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2653
+        "line": 2658
       }
     },
     {
-      "id": "token-referenced:--gds-text-meta#1331",
+      "id": "token-referenced:--gds-text-meta#1334",
       "kind": "token-referenced",
       "name": "--gds-text-meta",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2660
+        "line": 2665
       }
     },
     {
-      "id": "token-referenced:--mantine-color-gray-4#1332",
+      "id": "token-referenced:--mantine-color-gray-4#1335",
       "kind": "token-referenced",
       "name": "--mantine-color-gray-4",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2708
+        "line": 2713
       }
     },
     {
-      "id": "token-referenced:--mantine-primary-color-contrast#1333",
+      "id": "token-referenced:--mantine-primary-color-contrast#1336",
       "kind": "token-referenced",
       "name": "--mantine-primary-color-contrast",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2712
+        "line": 2717
       }
     },
     {
-      "id": "token-referenced:--gds-line-height-md#1334",
+      "id": "token-referenced:--gds-line-height-md#1337",
       "kind": "token-referenced",
       "name": "--gds-line-height-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2768
+        "line": 2773
       }
     },
     {
-      "id": "token-referenced:--mantine-line-height-md#1335",
+      "id": "token-referenced:--mantine-line-height-md#1338",
       "kind": "token-referenced",
       "name": "--mantine-line-height-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2768
+        "line": 2773
       }
     },
     {
-      "id": "token-referenced:--gds-safe-area-inset-top#1336",
+      "id": "token-referenced:--gds-safe-area-inset-top#1339",
       "kind": "token-referenced",
       "name": "--gds-safe-area-inset-top",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2863
+        "line": 2868
       }
     },
     {
-      "id": "token-referenced:--gds-safe-area-inset-left#1337",
+      "id": "token-referenced:--gds-safe-area-inset-left#1340",
       "kind": "token-referenced",
       "name": "--gds-safe-area-inset-left",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2866
+        "line": 2871
       }
     },
     {
-      "id": "token-referenced:--gds-safe-area-inset-right#1338",
+      "id": "token-referenced:--gds-safe-area-inset-right#1341",
       "kind": "token-referenced",
       "name": "--gds-safe-area-inset-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2869
+        "line": 2874
       }
     },
     {
-      "id": "token-referenced:--gds-radius-sm#1339",
+      "id": "token-referenced:--gds-radius-sm#1342",
       "kind": "token-referenced",
       "name": "--gds-radius-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2943
+        "line": 2948
       }
     },
     {
-      "id": "token-referenced:--gds-badge-stack-size#1340",
+      "id": "token-referenced:--gds-badge-stack-size#1343",
       "kind": "token-referenced",
       "name": "--gds-badge-stack-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2986
+        "line": 2991
       }
     },
     {
-      "id": "token-referenced:--gds-badge-stack-layer-scale#1341",
+      "id": "token-referenced:--gds-badge-stack-layer-scale#1344",
       "kind": "token-referenced",
       "name": "--gds-badge-stack-layer-scale",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2997
+        "line": 3002
       }
     },
     {
-      "id": "token-referenced:--gds-bg-surface#1342",
+      "id": "token-referenced:--gds-bg-surface#1345",
       "kind": "token-referenced",
       "name": "--gds-bg-surface",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3065
+        "line": 3070
       }
     },
     {
-      "id": "token-referenced:--gds-radius-pill#1343",
+      "id": "token-referenced:--gds-radius-pill#1346",
       "kind": "token-referenced",
       "name": "--gds-radius-pill",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3237
+        "line": 3242
       }
     },
     {
-      "id": "token-referenced:--gds-vibe-swatch#1344",
+      "id": "token-referenced:--gds-vibe-swatch#1347",
       "kind": "token-referenced",
       "name": "--gds-vibe-swatch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3239
+        "line": 3244
       }
     },
     {
-      "id": "token-referenced:--gds-elevation-card#1345",
+      "id": "token-referenced:--gds-elevation-card#1348",
       "kind": "token-referenced",
       "name": "--gds-elevation-card",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3249
-      }
-    },
-    {
-      "id": "token-referenced:--gds-elevation-panel#1346",
-      "kind": "token-referenced",
-      "name": "--gds-elevation-panel",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3254
       }
     },
     {
-      "id": "token-referenced:--gds-radius-xs#1347",
+      "id": "token-referenced:--gds-elevation-panel#1349",
+      "kind": "token-referenced",
+      "name": "--gds-elevation-panel",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3259
+      }
+    },
+    {
+      "id": "token-referenced:--gds-radius-xs#1350",
       "kind": "token-referenced",
       "name": "--gds-radius-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3268
+        "line": 3273
       }
     },
     {
-      "id": "token-referenced:--gds-control-gap#1348",
-      "kind": "token-referenced",
-      "name": "--gds-control-gap",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3301
-      }
-    },
-    {
-      "id": "token-referenced:--gds-control-gap-sm#1349",
-      "kind": "token-referenced",
-      "name": "--gds-control-gap-sm",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3301
-      }
-    },
-    {
-      "id": "token-referenced:--gds-control-icon-size#1350",
-      "kind": "token-referenced",
-      "name": "--gds-control-icon-size",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3307
-      }
-    },
-    {
-      "id": "token-referenced:--gds-control-icon-size-sm#1351",
-      "kind": "token-referenced",
-      "name": "--gds-control-icon-size-sm",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3307
-      }
-    },
-    {
-      "id": "token-referenced:--gds-nav-hover-bg#1352",
+      "id": "token-referenced:--gds-nav-hover-bg#1351",
       "kind": "token-referenced",
       "name": "--gds-nav-hover-bg",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3318
-      }
-    },
-    {
-      "id": "token-referenced:--gds-nav-active-bg#1353",
-      "kind": "token-referenced",
-      "name": "--gds-nav-active-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3323
       }
     },
     {
-      "id": "token-referenced:--gds-nav-active-fg#1354",
+      "id": "token-referenced:--gds-nav-active-bg#1352",
+      "kind": "token-referenced",
+      "name": "--gds-nav-active-bg",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3328
+      }
+    },
+    {
+      "id": "token-referenced:--gds-nav-active-fg#1353",
       "kind": "token-referenced",
       "name": "--gds-nav-active-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3324
+        "line": 3329
       }
     },
     {
-      "id": "token-referenced:--gds-nav-active-indicator#1355",
+      "id": "token-referenced:--gds-nav-active-indicator#1354",
       "kind": "token-referenced",
       "name": "--gds-nav-active-indicator",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3325
+        "line": 3330
       }
     },
     {
-      "id": "token-referenced:--gds-font-family-body#1356",
+      "id": "token-referenced:--gds-font-family-body#1355",
       "kind": "token-referenced",
       "name": "--gds-font-family-body",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3392
+        "line": 3397
       }
     },
     {
-      "id": "token-referenced:--gds-line-height-sm#1357",
+      "id": "token-referenced:--gds-line-height-sm#1356",
       "kind": "token-referenced",
       "name": "--gds-line-height-sm",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3399
-      }
-    },
-    {
-      "id": "token-referenced:--gds-font-family-display#1358",
-      "kind": "token-referenced",
-      "name": "--gds-font-family-display",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3404
       }
     },
     {
-      "id": "token-referenced:--gds-weight-bold#1359",
+      "id": "token-referenced:--gds-font-family-display#1357",
+      "kind": "token-referenced",
+      "name": "--gds-font-family-display",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3409
+      }
+    },
+    {
+      "id": "token-referenced:--gds-weight-bold#1358",
       "kind": "token-referenced",
       "name": "--gds-weight-bold",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3405
+        "line": 3410
       }
     },
     {
-      "id": "token-referenced:--gds-font-size-3xl#1360",
+      "id": "token-referenced:--gds-font-size-3xl#1359",
       "kind": "token-referenced",
       "name": "--gds-font-size-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3407
+        "line": 3412
       }
     },
     {
-      "id": "token-referenced:--gds-heading-max-size#1361",
+      "id": "token-referenced:--gds-heading-max-size#1360",
       "kind": "token-referenced",
       "name": "--gds-heading-max-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3407
+        "line": 3412
       }
     },
     {
-      "id": "token-referenced:--gds-line-height-3xl#1362",
+      "id": "token-referenced:--gds-line-height-3xl#1361",
       "kind": "token-referenced",
       "name": "--gds-line-height-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3407
+        "line": 3412
       }
     },
     {
-      "id": "token-referenced:--gds-font-size-2xl#1363",
+      "id": "token-referenced:--gds-font-size-2xl#1362",
       "kind": "token-referenced",
       "name": "--gds-font-size-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3408
+        "line": 3413
       }
     },
     {
-      "id": "token-referenced:--gds-line-height-2xl#1364",
+      "id": "token-referenced:--gds-line-height-2xl#1363",
       "kind": "token-referenced",
       "name": "--gds-line-height-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3408
+        "line": 3413
       }
     },
     {
-      "id": "token-referenced:--gds-text-link#1365",
+      "id": "token-referenced:--gds-text-link#1364",
       "kind": "token-referenced",
       "name": "--gds-text-link",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3428
+        "line": 3433
       }
     },
     {
-      "id": "token-referenced:--gds-font-family-mono#1366",
+      "id": "token-referenced:--gds-font-family-mono#1365",
       "kind": "token-referenced",
       "name": "--gds-font-family-mono",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3436
+        "line": 3441
       }
     },
     {
-      "id": "token-referenced:--gds-radius-md#1367",
+      "id": "token-referenced:--gds-radius-md#1366",
       "kind": "token-referenced",
       "name": "--gds-radius-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3445
+        "line": 3450
       }
     },
     {
-      "id": "token-referenced:--gds-weight-semibold#1368",
+      "id": "token-referenced:--gds-weight-semibold#1367",
       "kind": "token-referenced",
       "name": "--gds-weight-semibold",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3461
+        "line": 3466
       }
     },
     {
-      "id": "token-referenced:--gds-badge-soft-info#1369",
+      "id": "token-referenced:--gds-badge-soft-info#1368",
       "kind": "token-referenced",
       "name": "--gds-badge-soft-info",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3505
-      }
-    },
-    {
-      "id": "token-referenced:--gds-badge-soft-info-fg#1370",
-      "kind": "token-referenced",
-      "name": "--gds-badge-soft-info-fg",
-      "source": {
-        "file": "packages/gds-theme/styles.css",
-        "line": 3506
-      }
-    },
-    {
-      "id": "token-referenced:--gds-badge-solid-info#1371",
-      "kind": "token-referenced",
-      "name": "--gds-badge-solid-info",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3510
       }
     },
     {
-      "id": "token-referenced:--gds-badge-solid-info-fg#1372",
+      "id": "token-referenced:--gds-badge-soft-info-fg#1369",
       "kind": "token-referenced",
-      "name": "--gds-badge-solid-info-fg",
+      "name": "--gds-badge-soft-info-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
         "line": 3511
       }
     },
     {
-      "id": "token-referenced:--gds-surface-tint#1373",
+      "id": "token-referenced:--gds-badge-solid-info#1370",
+      "kind": "token-referenced",
+      "name": "--gds-badge-solid-info",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3515
+      }
+    },
+    {
+      "id": "token-referenced:--gds-badge-solid-info-fg#1371",
+      "kind": "token-referenced",
+      "name": "--gds-badge-solid-info-fg",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3516
+      }
+    },
+    {
+      "id": "token-referenced:--gds-surface-tint#1372",
       "kind": "token-referenced",
       "name": "--gds-surface-tint",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3547
+        "line": 3552
+      }
+    },
+    {
+      "id": "token-referenced:--mantine-spacing-xs#1373",
+      "kind": "token-referenced",
+      "name": "--mantine-spacing-xs",
+      "source": {
+        "file": "packages/gds-theme/styles.css",
+        "line": 3611
       }
     },
     {
@@ -13554,7 +13554,7 @@
       "name": "--mantine-spacing-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3606
+        "line": 3611
       }
     },
     {
@@ -13563,7 +13563,7 @@
       "name": "--mantine-font-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3607
+        "line": 3612
       }
     },
     {
@@ -13572,7 +13572,7 @@
       "name": "--mantine-color-default-hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3645
+        "line": 3650
       }
     },
     {
@@ -13581,7 +13581,7 @@
       "name": "--badge-height",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3718
+        "line": 3723
       }
     },
     {
@@ -13590,7 +13590,7 @@
       "name": "--badge-radius",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3724
+        "line": 3729
       }
     },
     {
@@ -13599,7 +13599,7 @@
       "name": "--gds-layout-container-width-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3751
+        "line": 3756
       }
     },
     {
@@ -13608,7 +13608,7 @@
       "name": "--gds-layout-container-width-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3752
+        "line": 3757
       }
     },
     {
@@ -13617,7 +13617,7 @@
       "name": "--gds-layout-container-width-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3753
+        "line": 3758
       }
     },
     {
@@ -13626,7 +13626,7 @@
       "name": "--gds-layout-container-width-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3754
+        "line": 3759
       }
     },
     {
@@ -13635,7 +13635,7 @@
       "name": "--gds-layout-container-width-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3755
+        "line": 3760
       }
     },
     {
@@ -13644,7 +13644,7 @@
       "name": "--gds-container-gutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3762
+        "line": 3767
       }
     },
     {
@@ -13653,7 +13653,7 @@
       "name": "--gds-space-page-gutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3765
+        "line": 3770
       }
     },
     {
@@ -13662,7 +13662,7 @@
       "name": "--gds-space-page-gutter-loose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3769
+        "line": 3774
       }
     },
     {
@@ -13671,7 +13671,7 @@
       "name": "--gds-space-page-gutter-xloose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3779
+        "line": 3784
       }
     },
     {
@@ -13680,7 +13680,7 @@
       "name": "--app-shell-padding",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3789
+        "line": 3794
       }
     },
     {
@@ -13689,7 +13689,7 @@
       "name": "--gds-icon-size-xs",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3805
+        "line": 3810
       }
     },
     {
@@ -13698,7 +13698,7 @@
       "name": "--gds-icon-size-sm",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3806
+        "line": 3811
       }
     },
     {
@@ -13707,7 +13707,7 @@
       "name": "--gds-icon-size-md",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3807
+        "line": 3812
       }
     },
     {
@@ -13716,7 +13716,7 @@
       "name": "--gds-icon-size-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3808
+        "line": 3813
       }
     },
     {
@@ -13725,7 +13725,7 @@
       "name": "--gds-icon-size-action",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3809
+        "line": 3814
       }
     },
     {
@@ -13734,7 +13734,7 @@
       "name": "--gds-icon-size-2xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3810
+        "line": 3815
       }
     },
     {
@@ -13743,7 +13743,7 @@
       "name": "--gds-icon-size-3xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3811
+        "line": 3816
       }
     },
     {
@@ -13752,7 +13752,7 @@
       "name": "--gds-icon-size-xl",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3812
+        "line": 3817
       }
     },
     {
@@ -13761,7 +13761,7 @@
       "name": "--gds-space-card-padding-2xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3818
+        "line": 3823
       }
     },
     {
@@ -13770,7 +13770,7 @@
       "name": "--gds-space-card-padding-tight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3819
+        "line": 3824
       }
     },
     {
@@ -13779,7 +13779,7 @@
       "name": "--gds-space-inline-gap-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3830
+        "line": 3835
       }
     },
     {
@@ -13788,7 +13788,7 @@
       "name": "--gds-space-card-padding-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3862
+        "line": 3867
       }
     },
     {
@@ -13797,7 +13797,7 @@
       "name": "--gds-space-stack-gap-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3888
+        "line": 3893
       }
     },
     {
@@ -13806,7 +13806,7 @@
       "name": "--gds-stroke-width-divider",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3890
+        "line": 3895
       }
     },
     {
@@ -13815,7 +13815,7 @@
       "name": "--gds-border-subtle",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3890
+        "line": 3895
       }
     },
     {
@@ -13824,7 +13824,7 @@
       "name": "--gds-bg-inverse",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3909
+        "line": 3914
       }
     },
     {
@@ -13833,7 +13833,7 @@
       "name": "--gds-inverse-action",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3913
+        "line": 3918
       }
     },
     {
@@ -13842,7 +13842,7 @@
       "name": "--gds-inverse-action-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3914
+        "line": 3919
       }
     },
     {
@@ -13851,7 +13851,7 @@
       "name": "--gds-band-content-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3915
+        "line": 3920
       }
     },
     {
@@ -13860,7 +13860,7 @@
       "name": "--gds-band-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3918
+        "line": 3923
       }
     },
     {
@@ -13869,7 +13869,7 @@
       "name": "--gds-band-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3919
+        "line": 3924
       }
     },
     {
@@ -13878,7 +13878,7 @@
       "name": "--gds-bg-brand",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3923
+        "line": 3928
       }
     },
     {
@@ -13887,7 +13887,7 @@
       "name": "--gds-text-on-brand",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3924
+        "line": 3929
       }
     },
     {
@@ -13896,7 +13896,7 @@
       "name": "--gds-space-section-gap-xloose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3945
+        "line": 3950
       }
     },
     {
@@ -13905,7 +13905,7 @@
       "name": "--gds-band-gutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3946
+        "line": 3951
       }
     },
     {
@@ -13914,7 +13914,7 @@
       "name": "--gds-space-stack-gap-loose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3953
+        "line": 3958
       }
     },
     {
@@ -13923,7 +13923,7 @@
       "name": "--gds-space-section-gap",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3958
+        "line": 3963
       }
     },
     {
@@ -13932,7 +13932,7 @@
       "name": "--gds-poster-title-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3982
+        "line": 3987
       }
     },
     {
@@ -13941,7 +13941,7 @@
       "name": "--gds-poster-word",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3983
+        "line": 3988
       }
     },
     {
@@ -13950,7 +13950,7 @@
       "name": "--gds-heading-h1-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3984
+        "line": 3989
       }
     },
     {
@@ -13959,7 +13959,7 @@
       "name": "--gds-poster-title-weight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3986
+        "line": 3991
       }
     },
     {
@@ -13968,7 +13968,7 @@
       "name": "--gds-poster-title-tracking",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3987
+        "line": 3992
       }
     },
     {
@@ -13977,7 +13977,7 @@
       "name": "--gds-poster-title-line-height",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3988
+        "line": 3993
       }
     },
     {
@@ -13986,7 +13986,7 @@
       "name": "--gds-band-muted",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4001
+        "line": 4006
       }
     },
     {
@@ -13995,7 +13995,7 @@
       "name": "--gds-line-height-lg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4003
+        "line": 4008
       }
     },
     {
@@ -14004,7 +14004,7 @@
       "name": "--gds-space-inline-gap-tight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4016
+        "line": 4021
       }
     },
     {
@@ -14013,7 +14013,7 @@
       "name": "--gds-space-inline-gap-loose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4027
+        "line": 4032
       }
     },
     {
@@ -14022,7 +14022,7 @@
       "name": "--gds-space-pill-padding-xloose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4045
+        "line": 4050
       }
     },
     {
@@ -14031,7 +14031,7 @@
       "name": "--gds-space-panel-padding-loose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4045
+        "line": 4050
       }
     },
     {
@@ -14040,7 +14040,7 @@
       "name": "--gds-band-action",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4060
+        "line": 4065
       }
     },
     {
@@ -14049,7 +14049,7 @@
       "name": "--gds-band-action-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4062
+        "line": 4067
       }
     },
     {
@@ -14058,7 +14058,7 @@
       "name": "--gds-space-panel-padding-xloose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4128
+        "line": 4133
       }
     },
     {
@@ -14067,7 +14067,7 @@
       "name": "--gds-poster-badge-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4181
+        "line": 4186
       }
     },
     {
@@ -14076,7 +14076,7 @@
       "name": "--gds-brand-accent-fg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4181
+        "line": 4186
       }
     },
     {
@@ -14085,7 +14085,7 @@
       "name": "--gds-poster-badge-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4183
+        "line": 4188
       }
     },
     {
@@ -14094,7 +14094,7 @@
       "name": "--gds-space-panel-padding-tight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4210
+        "line": 4215
       }
     },
     {
@@ -14103,7 +14103,7 @@
       "name": "--gds-space-panel-padding",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4215
+        "line": 4220
       }
     },
     {
@@ -14112,7 +14112,7 @@
       "name": "--gds-space-text-gap-tight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4232
+        "line": 4237
       }
     },
     {
@@ -14121,7 +14121,7 @@
       "name": "--gds-space-section-gap-2xloose",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4256
+        "line": 4261
       }
     },
     {
@@ -14130,7 +14130,7 @@
       "name": "--gds-facts-columns",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4260
+        "line": 4265
       }
     },
     {
@@ -14139,7 +14139,7 @@
       "name": "--gds-band-line",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4265
+        "line": 4270
       }
     },
     {
@@ -14148,7 +14148,7 @@
       "name": "--gds-product-art-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4298
+        "line": 4303
       }
     },
     {
@@ -14157,7 +14157,7 @@
       "name": "--gds-bg-page",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4298
+        "line": 4303
       }
     },
     {
@@ -14166,7 +14166,7 @@
       "name": "--gds-product-pack-size",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4312
+        "line": 4317
       }
     },
     {
@@ -14175,7 +14175,7 @@
       "name": "--gds-pack-ratio",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4314
+        "line": 4319
       }
     },
     {
@@ -14184,7 +14184,7 @@
       "name": "--gds-pack-ink",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4315
+        "line": 4320
       }
     },
     {
@@ -14193,7 +14193,7 @@
       "name": "--gds-pack-fill",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4361
+        "line": 4366
       }
     },
     {
@@ -14202,7 +14202,7 @@
       "name": "--gds-pack-line",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4362
+        "line": 4367
       }
     },
     {
@@ -14211,7 +14211,7 @@
       "name": "--gds-product-art-line",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4368
+        "line": 4373
       }
     },
     {
@@ -14220,7 +14220,7 @@
       "name": "--gds-pack-lid",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4373
+        "line": 4378
       }
     },
     {
@@ -14229,7 +14229,7 @@
       "name": "--gds-page-band-bg",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4469
+        "line": 4474
       }
     },
     {
@@ -14238,7 +14238,7 @@
       "name": "--gds-page-band-muted",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4471
+        "line": 4476
       }
     },
     {
@@ -14247,7 +14247,7 @@
       "name": "--gds-border-strong",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4550
+        "line": 4555
       }
     },
     {
@@ -14256,7 +14256,7 @@
       "name": "--gds-radius-card",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4551
+        "line": 4556
       }
     },
     {
@@ -14265,7 +14265,7 @@
       "name": "--gds-space-text-gap-xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4637
+        "line": 4642
       }
     },
     {
@@ -14274,7 +14274,7 @@
       "name": "--gds-bg-raised",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4678
+        "line": 4683
       }
     },
     {
@@ -14283,7 +14283,7 @@
       "name": "--gds-space-text-gap",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4685
+        "line": 4690
       }
     },
     {
@@ -14292,7 +14292,7 @@
       "name": "--gds-space-inline-gap-2xtight",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4753
+        "line": 4758
       }
     },
     {
@@ -14301,7 +14301,7 @@
       "name": "--app-shell-navbar-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4851
+        "line": 4856
       }
     },
     {
@@ -14310,7 +14310,7 @@
       "name": "--gds-safe-area-inset-bottom",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4858
+        "line": 4863
       }
     },
     {
@@ -14319,7 +14319,7 @@
       "name": "--adaptive-nav-inset",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4859
+        "line": 4864
       }
     },
     {
@@ -14328,7 +14328,7 @@
       "name": "--gds-layout-nav-item-height",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4884
+        "line": 4889
       }
     },
     {
@@ -14337,7 +14337,7 @@
       "name": "--gds-layout-rail-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4937
+        "line": 4942
       }
     },
     {
@@ -14346,7 +14346,7 @@
       "name": "--app-shell-footer-offset",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4955
+        "line": 4960
       }
     },
     {
@@ -14355,7 +14355,7 @@
       "name": "--app-shell-border-color",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4959
+        "line": 4964
       }
     },
     {
@@ -14364,7 +14364,7 @@
       "name": "--adaptive-sidebar-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5014
+        "line": 5019
       }
     },
     {
@@ -14373,7 +14373,7 @@
       "name": "--gds-layout-side-rail-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5014
+        "line": 5019
       }
     },
     {
@@ -14382,7 +14382,7 @@
       "name": "--gds-layout-pane-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5090
+        "line": 5095
       }
     },
     {
@@ -14391,7 +14391,7 @@
       "name": "--gds-layout-section-list-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5104
+        "line": 5109
       }
     },
     {
@@ -14400,7 +14400,7 @@
       "name": "--entry-form-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5222
+        "line": 5227
       }
     },
     {
@@ -14409,7 +14409,7 @@
       "name": "--gds-layout-form-max-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5222
+        "line": 5227
       }
     },
     {
@@ -14418,7 +14418,7 @@
       "name": "--entry-max",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5224
+        "line": 5229
       }
     },
     {
@@ -14427,7 +14427,7 @@
       "name": "--entry-pad",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5227
+        "line": 5232
       }
     },
     {
@@ -14436,7 +14436,7 @@
       "name": "--entry-inset-start",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5228
+        "line": 5233
       }
     },
     {
@@ -14445,7 +14445,7 @@
       "name": "--entry-inset-end",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5228
+        "line": 5233
       }
     },
     {
@@ -14454,7 +14454,7 @@
       "name": "--entry-inset-top",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5231
+        "line": 5236
       }
     },
     {
@@ -14463,7 +14463,7 @@
       "name": "--entry-inset-bottom",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5234
+        "line": 5239
       }
     },
     {
@@ -14472,7 +14472,7 @@
       "name": "--gds-layout-lede-max-width",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5255
+        "line": 5260
       }
     },
     {
@@ -68965,7 +68965,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2299
+        "line": 2304
       }
     },
     {
@@ -68974,7 +68974,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2304
+        "line": 2309
       }
     },
     {
@@ -68983,7 +68983,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2308
+        "line": 2313
       }
     },
     {
@@ -68992,7 +68992,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2312
+        "line": 2317
       }
     },
     {
@@ -69001,7 +69001,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2316
+        "line": 2321
       }
     },
     {
@@ -69010,7 +69010,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2321
+        "line": 2326
       }
     },
     {
@@ -69019,7 +69019,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2325
+        "line": 2330
       }
     },
     {
@@ -69028,7 +69028,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2329
+        "line": 2334
       }
     },
     {
@@ -69037,7 +69037,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2333
+        "line": 2338
       }
     },
     {
@@ -69046,7 +69046,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2337
+        "line": 2342
       }
     },
     {
@@ -69055,7 +69055,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2389
+        "line": 2394
       }
     },
     {
@@ -69064,7 +69064,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2390
+        "line": 2395
       }
     },
     {
@@ -69073,7 +69073,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2391
+        "line": 2396
       }
     },
     {
@@ -69082,7 +69082,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2392
+        "line": 2397
       }
     },
     {
@@ -69091,7 +69091,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2393
+        "line": 2398
       }
     },
     {
@@ -69100,7 +69100,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2394
+        "line": 2399
       }
     },
     {
@@ -69109,7 +69109,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2395
+        "line": 2400
       }
     },
     {
@@ -69118,7 +69118,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2396
+        "line": 2401
       }
     },
     {
@@ -69127,7 +69127,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2397
+        "line": 2402
       }
     },
     {
@@ -69136,7 +69136,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2398
+        "line": 2403
       }
     },
     {
@@ -69145,7 +69145,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2399
+        "line": 2404
       }
     },
     {
@@ -69154,7 +69154,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2400
+        "line": 2405
       }
     },
     {
@@ -69163,7 +69163,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2401
+        "line": 2406
       }
     },
     {
@@ -69172,7 +69172,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2402
+        "line": 2407
       }
     },
     {
@@ -69181,7 +69181,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2403
+        "line": 2408
       }
     },
     {
@@ -69190,7 +69190,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2404
+        "line": 2409
       }
     },
     {
@@ -69199,7 +69199,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2405
+        "line": 2410
       }
     },
     {
@@ -69208,7 +69208,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2406
+        "line": 2411
       }
     },
     {
@@ -69217,7 +69217,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2407
+        "line": 2412
       }
     },
     {
@@ -69226,7 +69226,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2408
+        "line": 2413
       }
     },
     {
@@ -69235,7 +69235,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2409
+        "line": 2414
       }
     },
     {
@@ -69244,7 +69244,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2410
+        "line": 2415
       }
     },
     {
@@ -69253,7 +69253,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2411
+        "line": 2416
       }
     },
     {
@@ -69262,7 +69262,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2412
+        "line": 2417
       }
     },
     {
@@ -69271,7 +69271,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2413
+        "line": 2418
       }
     },
     {
@@ -69280,7 +69280,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2415
+        "line": 2420
       }
     },
     {
@@ -69289,7 +69289,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2416
+        "line": 2421
       }
     },
     {
@@ -69298,7 +69298,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2417
+        "line": 2422
       }
     },
     {
@@ -69307,7 +69307,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2418
+        "line": 2423
       }
     },
     {
@@ -69316,7 +69316,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2419
+        "line": 2424
       }
     },
     {
@@ -69325,7 +69325,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2421
+        "line": 2426
       }
     },
     {
@@ -69334,7 +69334,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2422
+        "line": 2427
       }
     },
     {
@@ -69343,7 +69343,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2423
+        "line": 2428
       }
     },
     {
@@ -69352,7 +69352,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2424
+        "line": 2429
       }
     },
     {
@@ -69361,7 +69361,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2426
+        "line": 2431
       }
     },
     {
@@ -69370,7 +69370,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2428
+        "line": 2433
       }
     },
     {
@@ -69379,7 +69379,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2429
+        "line": 2434
       }
     },
     {
@@ -69388,7 +69388,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2430
+        "line": 2435
       }
     },
     {
@@ -69397,7 +69397,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2431
+        "line": 2436
       }
     },
     {
@@ -69406,7 +69406,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2432
+        "line": 2437
       }
     },
     {
@@ -69415,7 +69415,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2433
+        "line": 2438
       }
     },
     {
@@ -69424,7 +69424,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2435
+        "line": 2440
       }
     },
     {
@@ -69433,7 +69433,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2436
+        "line": 2441
       }
     },
     {
@@ -69442,7 +69442,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2437
+        "line": 2442
       }
     },
     {
@@ -69451,7 +69451,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2438
+        "line": 2443
       }
     },
     {
@@ -69460,7 +69460,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2439
+        "line": 2444
       }
     },
     {
@@ -69469,7 +69469,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2440
+        "line": 2445
       }
     },
     {
@@ -69478,7 +69478,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2441
+        "line": 2446
       }
     },
     {
@@ -69487,7 +69487,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2442
+        "line": 2447
       }
     },
     {
@@ -69496,7 +69496,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2443
+        "line": 2448
       }
     },
     {
@@ -69505,7 +69505,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2444
+        "line": 2449
       }
     },
     {
@@ -69514,7 +69514,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2445
+        "line": 2450
       }
     },
     {
@@ -69523,7 +69523,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2446
+        "line": 2451
       }
     },
     {
@@ -69532,7 +69532,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2448
+        "line": 2453
       }
     },
     {
@@ -69541,7 +69541,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2449
+        "line": 2454
       }
     },
     {
@@ -69550,7 +69550,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2450
+        "line": 2455
       }
     },
     {
@@ -69559,7 +69559,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2451
+        "line": 2456
       }
     },
     {
@@ -69568,7 +69568,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2452
+        "line": 2457
       }
     },
     {
@@ -69577,7 +69577,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2453
+        "line": 2458
       }
     },
     {
@@ -69586,7 +69586,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2454
+        "line": 2459
       }
     },
     {
@@ -69595,7 +69595,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2455
+        "line": 2460
       }
     },
     {
@@ -69604,7 +69604,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2456
+        "line": 2461
       }
     },
     {
@@ -69613,7 +69613,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2457
+        "line": 2462
       }
     },
     {
@@ -69622,7 +69622,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2458
+        "line": 2463
       }
     },
     {
@@ -69631,7 +69631,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2459
+        "line": 2464
       }
     },
     {
@@ -69640,7 +69640,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2460
+        "line": 2465
       }
     },
     {
@@ -69649,7 +69649,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2463
+        "line": 2468
       }
     },
     {
@@ -69658,7 +69658,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2464
+        "line": 2469
       }
     },
     {
@@ -69667,7 +69667,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2465
+        "line": 2470
       }
     },
     {
@@ -69676,7 +69676,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2466
+        "line": 2471
       }
     },
     {
@@ -69685,7 +69685,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2467
+        "line": 2472
       }
     },
     {
@@ -69694,7 +69694,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2468
+        "line": 2473
       }
     },
     {
@@ -69703,7 +69703,7 @@
       "name": "animation-delay",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2469
+        "line": 2474
       }
     },
     {
@@ -69712,7 +69712,7 @@
       "name": "animation",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2491
+        "line": 2496
       }
     },
     {
@@ -69721,7 +69721,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2492
+        "line": 2497
       }
     },
     {
@@ -69730,7 +69730,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2628
+        "line": 2633
       }
     },
     {
@@ -69739,7 +69739,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2654
+        "line": 2659
       }
     },
     {
@@ -69748,7 +69748,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3034
+        "line": 3039
       }
     },
     {
@@ -69757,7 +69757,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3250
+        "line": 3255
       }
     },
     {
@@ -69766,7 +69766,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4861
+        "line": 4866
       }
     },
     {
@@ -69775,7 +69775,7 @@
       "name": "transition",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4864
+        "line": 4869
       }
     },
     {
@@ -69793,7 +69793,7 @@
       "name": "gds-button-fly-off",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2249
+        "line": 2254
       }
     },
     {
@@ -69802,7 +69802,7 @@
       "name": "gds-button-turn-out",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2254
+        "line": 2259
       }
     },
     {
@@ -69811,7 +69811,7 @@
       "name": "gds-button-pop-in",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2259
+        "line": 2264
       }
     },
     {
@@ -69820,7 +69820,7 @@
       "name": "gds-button-pop",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2265
+        "line": 2270
       }
     },
     {
@@ -69829,7 +69829,7 @@
       "name": "gds-button-draw",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2270
+        "line": 2275
       }
     },
     {
@@ -69838,7 +69838,7 @@
       "name": "gds-button-spin",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2275
+        "line": 2280
       }
     },
     {
@@ -69847,7 +69847,7 @@
       "name": "gds-button-bob-down",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2279
+        "line": 2284
       }
     },
     {
@@ -69856,7 +69856,7 @@
       "name": "gds-button-bob-up",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2284
+        "line": 2289
       }
     },
     {
@@ -69865,7 +69865,7 @@
       "name": "gds-button-shake",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2289
+        "line": 2294
       }
     },
     {
@@ -69874,7 +69874,7 @@
       "name": "gds-button-ring",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2350
+        "line": 2355
       }
     },
     {
@@ -69883,7 +69883,7 @@
       "name": "gds-button-clapper",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2351
+        "line": 2356
       }
     },
     {
@@ -69892,7 +69892,7 @@
       "name": "gds-button-rock",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2352
+        "line": 2357
       }
     },
     {
@@ -69901,7 +69901,7 @@
       "name": "gds-button-turn",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2353
+        "line": 2358
       }
     },
     {
@@ -69910,7 +69910,7 @@
       "name": "gds-button-quarter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2354
+        "line": 2359
       }
     },
     {
@@ -69919,7 +69919,7 @@
       "name": "gds-button-rewind",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2355
+        "line": 2360
       }
     },
     {
@@ -69928,7 +69928,7 @@
       "name": "gds-button-blink",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2356
+        "line": 2361
       }
     },
     {
@@ -69937,7 +69937,7 @@
       "name": "gds-button-nudge-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2357
+        "line": 2362
       }
     },
     {
@@ -69946,7 +69946,7 @@
       "name": "gds-button-nudge-left",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2358
+        "line": 2363
       }
     },
     {
@@ -69955,7 +69955,7 @@
       "name": "gds-button-nudge-up-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2359
+        "line": 2364
       }
     },
     {
@@ -69964,7 +69964,7 @@
       "name": "gds-button-nudge-down-right",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2360
+        "line": 2365
       }
     },
     {
@@ -69973,7 +69973,7 @@
       "name": "gds-button-drop",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2361
+        "line": 2366
       }
     },
     {
@@ -69982,7 +69982,7 @@
       "name": "gds-button-bounce",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2362
+        "line": 2367
       }
     },
     {
@@ -69991,7 +69991,7 @@
       "name": "gds-button-celebrate",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2363
+        "line": 2368
       }
     },
     {
@@ -70000,7 +70000,7 @@
       "name": "gds-button-scribble",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2364
+        "line": 2369
       }
     },
     {
@@ -70009,7 +70009,7 @@
       "name": "gds-button-swing",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2365
+        "line": 2370
       }
     },
     {
@@ -70018,7 +70018,7 @@
       "name": "gds-button-flip",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2366
+        "line": 2371
       }
     },
     {
@@ -70027,7 +70027,7 @@
       "name": "gds-button-page",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2367
+        "line": 2372
       }
     },
     {
@@ -70036,7 +70036,7 @@
       "name": "gds-button-shutter",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2368
+        "line": 2373
       }
     },
     {
@@ -70045,7 +70045,7 @@
       "name": "gds-button-flicker",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2369
+        "line": 2374
       }
     },
     {
@@ -70054,7 +70054,7 @@
       "name": "gds-button-squeeze",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2370
+        "line": 2375
       }
     },
     {
@@ -70063,7 +70063,7 @@
       "name": "gds-button-wave",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2371
+        "line": 2376
       }
     },
     {
@@ -70072,7 +70072,7 @@
       "name": "gds-button-launch",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2372
+        "line": 2377
       }
     },
     {
@@ -70081,7 +70081,7 @@
       "name": "gds-button-orbit",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2373
+        "line": 2378
       }
     },
     {
@@ -70090,7 +70090,7 @@
       "name": "gds-button-separate-a",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2374
+        "line": 2379
       }
     },
     {
@@ -70099,7 +70099,7 @@
       "name": "gds-button-separate-b",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2375
+        "line": 2380
       }
     },
     {
@@ -70108,7 +70108,7 @@
       "name": "gds-button-slide-in",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2376
+        "line": 2381
       }
     },
     {
@@ -70117,7 +70117,7 @@
       "name": "gds-button-fade-sequence",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2377
+        "line": 2382
       }
     },
     {
@@ -70126,7 +70126,7 @@
       "name": "gds-button-grow",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2378
+        "line": 2383
       }
     },
     {
@@ -70135,7 +70135,7 @@
       "name": "gds-button-lid",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2379
+        "line": 2384
       }
     },
     {
@@ -70144,7 +70144,7 @@
       "name": "gds-button-flap",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2380
+        "line": 2385
       }
     },
     {
@@ -70153,7 +70153,7 @@
       "name": "gds-button-knob",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2381
+        "line": 2386
       }
     },
     {
@@ -70162,7 +70162,7 @@
       "name": "gds-button-sweep",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2382
+        "line": 2387
       }
     },
     {
@@ -70171,7 +70171,7 @@
       "name": "gds-button-needle",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2383
+        "line": 2388
       }
     },
     {
@@ -70180,7 +70180,7 @@
       "name": "gds-button-draw-long",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2384
+        "line": 2389
       }
     },
     {
@@ -70189,7 +70189,7 @@
       "name": "gds-button-swap-up",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2385
+        "line": 2390
       }
     },
     {
@@ -70198,7 +70198,7 @@
       "name": "gds-button-swap-down",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2386
+        "line": 2391
       }
     },
     {
@@ -70207,7 +70207,7 @@
       "name": "gds-button-breathe",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2387
+        "line": 2392
       }
     },
     {
@@ -70216,7 +70216,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2471
+        "line": 2476
       }
     },
     {
@@ -70225,7 +70225,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3031
+        "line": 3036
       }
     },
     {
@@ -70234,7 +70234,7 @@
       "name": "prefers-reduced-motion",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3245
+        "line": 3250
       }
     },
     {
@@ -70639,7 +70639,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2581
+        "line": 2586
       }
     },
     {
@@ -70648,7 +70648,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2582
+        "line": 2587
       }
     },
     {
@@ -70657,7 +70657,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2586
+        "line": 2591
       }
     },
     {
@@ -70666,7 +70666,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2602
+        "line": 2607
       }
     },
     {
@@ -70675,7 +70675,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2603
+        "line": 2608
       }
     },
     {
@@ -70684,7 +70684,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2697
+        "line": 2702
       }
     },
     {
@@ -70693,7 +70693,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 2704
+        "line": 2709
       }
     },
     {
@@ -70702,7 +70702,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3068
+        "line": 3073
       }
     },
     {
@@ -70711,7 +70711,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3071
+        "line": 3076
       }
     },
     {
@@ -70720,7 +70720,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3252
+        "line": 3257
       }
     },
     {
@@ -70729,7 +70729,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3252
+        "line": 3257
       }
     },
     {
@@ -70738,7 +70738,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3317
+        "line": 3322
       }
     },
     {
@@ -70747,7 +70747,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3321
+        "line": 3326
       }
     },
     {
@@ -70756,7 +70756,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3644
+        "line": 3649
       }
     },
     {
@@ -70765,7 +70765,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 3932
+        "line": 3937
       }
     },
     {
@@ -70774,7 +70774,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4073
+        "line": 4078
       }
     },
     {
@@ -70783,7 +70783,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4079
+        "line": 4084
       }
     },
     {
@@ -70792,7 +70792,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4079
+        "line": 4084
       }
     },
     {
@@ -70801,7 +70801,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4516
+        "line": 4521
       }
     },
     {
@@ -70810,7 +70810,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4567
+        "line": 4572
       }
     },
     {
@@ -70819,7 +70819,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4581
+        "line": 4586
       }
     },
     {
@@ -70828,7 +70828,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4791
+        "line": 4796
       }
     },
     {
@@ -70837,7 +70837,7 @@
       "name": "disabled",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4829
+        "line": 4834
       }
     },
     {
@@ -70846,7 +70846,7 @@
       "name": "hover",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 4829
+        "line": 4834
       }
     },
     {
@@ -70855,7 +70855,7 @@
       "name": "focus-visible",
       "source": {
         "file": "packages/gds-theme/styles.css",
-        "line": 5054
+        "line": 5059
       }
     },
     {

@@ -434,7 +434,7 @@ export function SemanticButton({
           <span data-gds-button-label-stack="">
             {ghosts.map((ghost, index) => (
               <span key={index} data-gds-button-label-ghost="" aria-hidden="true">
-                <span style={{ flex: 'none', width: ICON_SIZE }} />
+                <span data-gds-button-icon-room="" />
                 <span>{ghost}</span>
               </span>
             ))}

@@ -2211,7 +2211,7 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
 [data-gds-button-label-stack] > * {
   display: inline-flex;
   align-items: center;
-  gap: var(--mantine-spacing-xs);
+  gap: var(--gds-control-gap, var(--gds-control-gap-sm));
   min-width: 0;
 }
 
@@ -2221,6 +2221,11 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
 
 [data-gds-button-label-stack] [data-gds-button-icon] {
   flex: none;
+}
+
+[data-gds-button-label-stack] [data-gds-button-icon-room] {
+  flex: none;
+  width: var(--gds-control-icon-size, var(--gds-control-icon-size-sm));
 }
 
 [data-gds-button-icon] svg {
@@ -3303,7 +3308,7 @@ html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-t
 .gds-button-section[data-position='right'] {
   margin-inline-start: var(--gds-control-gap, var(--gds-control-gap-sm));
 }
-.gds-button-section svg.tabler-icon {
+:is(.gds-button-section, [data-gds-button-label-stack]) svg.tabler-icon {
   width: var(--gds-control-icon-size, var(--gds-control-icon-size-sm));
   height: var(--gds-control-icon-size, var(--gds-control-icon-size-sm));
 }

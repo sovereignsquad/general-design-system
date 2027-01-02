@@ -148,6 +148,14 @@ describe('SemanticButton onAction micro-interactions (#995)', () => {
     expect(label.parentElement!.parentElement).toHaveAttribute('data-gds-button-label-stack');
   });
 
+  it('leaves the room of the icon to the stylesheet, so it follows the control tokens', () => {
+    renderButton(<SemanticButton action="save" onAction={() => Promise.resolve()} />);
+    for (const ghost of button().querySelectorAll('[data-gds-button-label-ghost]')) {
+      expect(ghost.firstElementChild).toHaveAttribute('data-gds-button-icon-room');
+      expect(ghost.firstElementChild).not.toHaveAttribute('style');
+    }
+  });
+
   it('has the English text of every feedback message without an English pack', () => {
     for (const [action, { feedback }] of Object.entries(GdsVocabulary)) {
       expect(FEEDBACK_MESSAGES[feedback.messageId], action).toBe(en[feedback.messageId as keyof typeof en]);

@@ -25,7 +25,7 @@ All notable policy changes to the General Design System are recorded here.
 - Every field of a form has the corners of the theme: `Textarea`, `Select`, `PasswordInput` and the others follow `--gds-radius-input` like `TextInput`.
 - `ProductCard` with a `status` gives the title the space beside the badge, and the description the full width of the card.
 - A `GdsGrid` as the media of a poster hero takes the width of the media side; it had none.
-- The label of a `SemanticButton` with `onAction` stays beside its icon when it is shorter than the labels of the other states. Both are centred in the button.
+- The label of a `SemanticButton` with `onAction` stays beside its icon when it is shorter than the labels of the other states. Both are centred in the button. The size of the icon and the gap follow `controlIconSizes` and `controlGaps`, as in other buttons.
 - The header band of a `ProductCard` reaches both edges of the card in themes with a header band or rule, such as Amber and Neon Night.
 - `BrowseSurface` and `ArticleShell` break a word longer than the screen; in German they made the page scroll sideways. `verify:viewport-reachability-runtime` also checks every page in German.
 - The theme builder of the reference site is in all languages.
