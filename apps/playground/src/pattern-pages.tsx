@@ -1518,13 +1518,13 @@ function ListingCardContractDemo() {
     <SectionPanel title="A full card and the smallest one" description="The full card fills every expected slot, over a bright picture. The smallest one has a title and an action, and leaves no gap where the rest would be.">
       <GdsGrid columns={{ base: 1, sm: 2 }}>
         <ListingCard
-          title="Riverside Padel Club"
+          title="Riverside Print Studio"
           href="/general-design-system/patterns/public#entry-listing-card"
-          description="Six courts by the water, with lessons for beginners every evening."
+          description="Six printing presses by the water, with lessons for beginners every evening."
           image={
             <GdsGeneratedThumbnail
-              seed="venue-riverside-padel"
-              categories={[{ key: 'padel', label: 'Padel', icon: 'padel' }]}
+              seed="venue-riverside-print"
+              categories={[{ key: 'print', label: 'Printing', icon: 'Print' }]}
               paletteSource="category"
               accentPalette={['var(--gds-accent-teal-base)']}
               tintWithBackground="var(--gds-bg-surface)"
@@ -1532,18 +1532,18 @@ function ListingCardContractDemo() {
               badges="none"
             />
           }
-          mediaOverlay="Outdoor"
+          mediaOverlay="New"
           mediaAffordance={{ action: 'save', presentation: 'outline-on-media', onClick: () => setSaved((value) => !value) }}
           saved={saved}
           metadata={[
             { id: 'location', label: 'Budapest', icon: <GdsIcons.Location size="1rem" stroke={1.75} /> },
-            { id: 'courts', label: 'Courts', value: '6' },
+            { id: 'places', label: 'Places', value: '6' },
           ]}
           price="€24"
           rating="4.8"
           primaryAction={<SemanticButton action="confirm" label="Book" />}
         />
-        <ListingCard title="Old Town Courts" mediaSeed="venue-old-town" primaryAction={<SemanticButton action="confirm" label="Book" />} />
+        <ListingCard title="Old Town Print Studio" mediaSeed="venue-old-town" primaryAction={<SemanticButton action="confirm" label="Book" />} />
       </GdsGrid>
     </SectionPanel>
   );

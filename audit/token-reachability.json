@@ -1,7 +1,7 @@
 {
-  "declared": 747,
-  "referenced": 509,
-  "extensionPoints": 123,
+  "declared": 750,
+  "referenced": 514,
+  "extensionPoints": 122,
   "pendingWireUp": 0,
   "unreachableCount": 0,
   "budget": 0,
@@ -463,13 +463,6 @@
     },
     {
       "token": "--gds-accent-slate-on",
-      "classification": "extension-point",
-      "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
-      "reviewBy": "2027-08-01",
-      "declaredIn": "getGdsVibeThemeCssVariables"
-    },
-    {
-      "token": "--gds-accent-teal-base",
       "classification": "extension-point",
       "reason": "Accent-axis token (issue 593). Every accent and shade is emitted for every preset so a category surface reads its colour from the theme; verify:accent-contrast proves the filled-mode guarantee.",
       "reviewBy": "2027-08-01",

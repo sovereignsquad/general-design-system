@@ -1107,7 +1107,7 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:n
   display: none;
 }
 
-html[data-gds-theme-preset] [data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled],
+html[data-gds-theme-preset] [data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled]:where(:not([data-gds-fixed-tone])),
 [data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled] {
   background: var(--gds-control-disabledBg, var(--mantine-color-gray-2));
   border-color: var(--gds-control-disabledBg, var(--mantine-color-gray-2));

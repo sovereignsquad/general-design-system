@@ -283,7 +283,7 @@ export const ar = {
   'gds.gdsMap.markerCount': "{label}: عدد العلامات {count}.",
   'gds.gdsMap.failed': "تعذر تحميل {label}.",
   'gds.gdsMap.loading': "جارٍ تحميل {label}.",
-  'gds.gdsMapPanel.title': "الخريطة",
+  'gds.gdsMapPanel.title': "خريطة",
   'gds.gdsMapPanel.surface': "{title}، خريطة",
   'gds.gdsMapPanel.zoomIn': "تكبير",
   'gds.gdsMapPanel.zoomOut': "تصغير",

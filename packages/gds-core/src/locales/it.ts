@@ -286,7 +286,7 @@ export const it = {
   'gds.gdsMapPanel.title': "Mappa",
   'gds.gdsMapPanel.surface': "{title}, mappa",
   'gds.gdsMapPanel.zoomIn': "Ingrandisci",
-  'gds.gdsMapPanel.zoomOut': "Riduci",
+  'gds.gdsMapPanel.zoomOut': "Rimpicciolisci",
   'gds.gdsMapPanel.loadingTitle': "La mappa si sta caricando",
   'gds.gdsMapPanel.errorTitle': "Impossibile caricare la mappa",
   'gds.gdsMapPanel.errorDescription': "Tutti i luoghi restano nell'elenco.",
