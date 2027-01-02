@@ -1055,6 +1055,23 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:n
     linear-gradient(145deg, color-mix(in srgb, var(--gds-vibe-surface) 88%, black), color-mix(in srgb, var(--gds-vibe-surface) 76%, var(--gds-vibe-primary) 14%)));
 }
 
+/*
+ * GdsMapBasemapWash over a GdsMap: the tiles alone lose saturation and let the canvas colour
+ * through. Pins, previews, the place list and the credit keep their colours.
+ */
+[data-gds-map-basemap-wash-host]:has([data-gds-map]) {
+  --gds-map-backdrop: var(--gds-vibe-canvas, var(--gds-bg-canvas));
+}
+
+[data-gds-map-basemap-wash-host] [data-gds-map] .leaflet-tile-pane {
+  filter: saturate(var(--gds-map-wash-saturation));
+  opacity: calc(1 - var(--gds-map-wash-tint));
+}
+
+[data-gds-map-basemap-wash-host]:has([data-gds-map]) > [data-gds-map-basemap-wash] {
+  display: none;
+}
+
 /* GdsMap docks the selected-pin preview when its container is narrower than 480px (phones):
    the card sits under the map in the document flow, full width, instead of covering the map
    and scrolling inside it. */

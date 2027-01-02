@@ -80,5 +80,9 @@ export function resolveGdsMapPinColors(options: {
   }
   const token = (step: GdsBadgeAccentShade) =>
     `var(--gds-accent-${accent}-${step}, ${accentTokens[`--gds-accent-${accent}-${step}`] ?? 'currentColor'})`;
-  return { accent: token(shade), hover: token(DEEPER_SHADE[shade]), onAccent: INVERSE_COLOR };
+  return {
+    accent: token(shade),
+    hover: token(DEEPER_SHADE[shade]),
+    onAccent: `var(--gds-accent-${accent}-${shade}-on, var(--gds-accent-${accent}-on, ${accentTokens[`--gds-accent-${accent}-${shade}-on`] ?? 'var(--mantine-color-white)'}))`,
+  };
 }

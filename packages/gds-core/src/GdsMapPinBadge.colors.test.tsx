@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { GDS_ACCENT_SHADES, getGdsExactContrastRatio, resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
 import { renderWithGds } from '../../../test-utils/render';
+import { gdsBadgeAccentColors } from './GdsBadge.shared';
 import { GdsMapPinBadge } from './GdsMapPinBadge';
 import { GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
 
@@ -47,5 +49,18 @@ describe('GdsMapPinBadge colors', () => {
 
   it('gives the approximate edge a literal fallback for images without a stylesheet', () => {
     expect(GDS_PIN_NEUTRAL_COLOR).toMatch(/^var\(--mantine-color-dark-7, #[0-9a-f]{6}\)$/i);
+  });
+
+  it('pairs each accent shade with the icon colour of the theme, readable in both schemes', () => {
+    expect(resolveGdsMapPinColors({ accent: 'teal', shade: 'deep' }).onAccent).toMatch(/^var\(--gds-accent-teal-deep-on, /);
+    for (const scheme of ['light', 'dark'] as const) {
+      const tokens = resolveGdsAccentTokens(undefined, scheme);
+      for (const accent of Object.keys(gdsBadgeAccentColors)) {
+        for (const shade of GDS_ACCENT_SHADES) {
+          const fill = tokens[`--gds-accent-${accent}-${shade}`];
+          expect(getGdsExactContrastRatio(tokens[`--gds-accent-${accent}-${shade}-on`], fill), `${scheme} ${accent} ${shade}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
   });
 });

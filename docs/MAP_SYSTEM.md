@@ -108,8 +108,9 @@ tiles' palette down, and a `GDS_MAP_WASH_TINT` composite of `--gds-vibe-canvas` 
 to `--gds-bg-canvas`) tints toward the **active theme** — a cream theme washes cream, a dark
 theme washes dark, and no literal colour exists anywhere in the component. Both constants are
 exports; consult them there rather than here. The layer is `pointer-events: none` and
-`aria-hidden`, sits above tiles but below Leaflet's overlay panes, so markers and popups render
-un-washed.
+`aria-hidden`. Over a `GdsMap` the recipe goes on the tile pane alone (saturation as a filter, the
+tint as canvas colour showing through), so pins, previews, the place list and the credit keep their
+colours; over any other map content the layer covers all of it.
 
 **Area fills** (issue 550, shipped): `getGdsMapAreaFill(accentColor, canvasColor)` from
 `@sovereignsquad/gds-theme` computes the governed neighborhood-fill recipe — the accent mixed
@@ -187,6 +188,9 @@ theme. `useGdsAmbientTheme` reads the attributes the runtime writes to `<html>` 
 live), and `GdsMap`/`GdsPinSystemReference` default to it — props still override for
 deliberate per-preset composition. Before this, both defaulted to `'default'/'light'` and the
 reference site itself rendered them off-theme.
+
+**Icon per pin**: `GdsMapMarker.icon` takes a `GdsIcons` or pictogram key, or an icon element, drawn in
+the pin head at the scale and offset of `GdsMapPinBadge`. Without one the pin has a dot.
 
 **Brand colours**: `GdsMapMarker.colors` takes `{ accent, onAccent? }` for a pin in a colour outside
 the curated accents, resolved by `resolveGdsMapPinColors`, as on `GdsMapPinBadge`.
