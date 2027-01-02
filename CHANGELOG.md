@@ -4,6 +4,43 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Columns make room for enlarged text (#1221)
+
+- **What you will see, in accessibility mode only:** the sidebar of `DiscoveryShell`, `DocsShell` and `AppShell` and the rail of `DocsPageShell` stand beside the content only where the text keeps its room. At 200% the sidebar is in the menu below 1536px, and the section list is above the text below 2400px. At 1280px the text had a column of 352px beside them and headings broke letter by letter; it has 1216px now. Without the mode nothing changes.
+- The lists of `GdsUsageGuidance` keep their text inside the card. Every line was as wide as the list and started after its bullet, so a phone page scrolled sideways at 200%. The text starts at the same indent as in other section lists, in and outside the mode.
+- `verify:enlarged-text-runtime` checks a page with a sidebar and a rail at 375, 1280, 1440 and 1920px.
+
+### One result, two results (#1196)
+
+- `GdsSiteSearch` and `GdsSearchField` announce the number of results in the plural form of the language: "1 result", "3 результата", "5 результатов". New messages `gds.search.count.one`, `.two`, `.few` and `.many`; `gds.search.count` stays the form for all other numbers, also where an application translates only that one.
+
+### A day stays the same day west of Greenwich (#1136)
+
+- A date-only string (`2026-09-30`) in `GdsThreadList`, `GdsMessageThread`, `ChatMessage` and the decision of `GdsDecisionCard` shows that day in every time zone. West of UTC it showed the day before. It shows no time, since it has none.
+
+### Provider buttons in the language of the page (#1116)
+
+- The default label of `ProviderIdentityButton`, "Continue with Google", follows the locale in all 12 languages (`gds.providerIdentity.continueWith`). `getProviderIdentityLabel` still returns English.
+
+### Dialogs of the reference site in the chosen language (#1117)
+
+- `useGdsDomPhraseTranslation` takes `overlays`, which also translates dialogs, drawers, menus and notifications; the reference site uses it. They stayed English.
+- `translateGdsDom` leaves text inside `translate="no"` as it is. The name that `ConfirmDialog` and `useGdsConfirm` ask for is marked so, for the translation of a browser too: a translated name could not be typed to confirm.
+
+### A decision card that moves keeps its note (#1373)
+
+- `GdsDecisionCard` takes `draft` and `onDraftChange`, so the application can hold the choice and the note. Without them the card holds both, as before.
+
+### Smaller gaps of whole-screen layouts (#1370)
+
+- `GdsBrandScope fillHeight` hands the height of its parent on, so a layout inside fills the screen.
+- `GdsContextSwitcher breakpoint="none"` shows the button, or the rail, at every width.
+- `GdsPullToRefresh refreshControl="focus"` hides the refresh button until the keyboard reaches it, so a list without a header has no empty row above it with a mouse.
+
+### The focus ring check explains a failure (#1218)
+
+- `verify:focus-ring-runtime` waits for the stylesheet instead of a fixed time. When a ring is wrong, it prints the offset token, the matching rules and the running animations.
+
 ### Two nightly checks that proved nothing (#1310)
 
 - `verify:word-wrap-runtime` gives every label specimen each language's longest messages and its longest word, and covers a button with text and an icon in its label. Since 7.19.0 text-only labels wrap by another rule, so nothing exercised the accessibility mode rule.

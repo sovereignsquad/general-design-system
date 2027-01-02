@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { Button, Group, TextInput } from '@mantine/core';
 import { AppShell } from '@sovereignsquad/gds-admin';
 import {
-  DiscoveryShell, DocsShell, GdsActionIcon, GdsAnchoredLayout, GdsChatComposer, GdsContextSwitcher,
+  DiscoveryShell, DocsPageShell, DocsShell, GdsActionIcon, GdsAnchoredLayout, GdsChatComposer, GdsContextSwitcher,
   GdsIcons, GdsMessageThread, GdsSidePanelLayout, OverlayManagerProvider, PublicShell,
 } from '@sovereignsquad/gds-core';
 import { GdsProvider } from '@sovereignsquad/gds-theme';
@@ -55,6 +55,8 @@ const screens = {
   admin: () => h(AppShell, { logoText: words.name, headerContext: words.body, headerActions: actions(), primaryNavigation: sidebar() }, content()),
   docs: () => h(DocsShell, { brand: words.name, actions: actions(), primaryNavigation: sidebar() }, content()),
   public: () => h(PublicShell, { brand: words.name, actions: actions(), navItems: [{ id: 'home', label: 'Home', href: '#home' }, { id: 'more', label: 'More', href: '#more' }], mobileNavigationMode: 'bottom-tab' }, content()),
+  guide: () => h(DocsShell, { brand: words.name, actions: actions(), primaryNavigation: sidebar() },
+    h(DocsPageShell, { title: words.name, lead: words.body, pageNavigation: true }, ['a', 'b', 'c'].map((id) => h('section', { key: id }, h('h2', { id }, words.name), content())))),
   panel: () => h(DiscoveryShell, { contentLayout: 'anchored', header: switcher(), sidebar: sidebar() },
     h(GdsSidePanelLayout, { id: 'info', title: 'Details', fillHeight: true, opened: query.has('open'), dockFrom: query.get('dock') ?? undefined, onClose: () => {}, panel: content() }, thread())),
 };

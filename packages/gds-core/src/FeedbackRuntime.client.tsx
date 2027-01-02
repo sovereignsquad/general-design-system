@@ -525,7 +525,7 @@ export function GdsConfirmProvider({
         cancelLabel={activeRequest?.cancelLabel}
       >
         <Stack gap="stack-gap-xtight">
-          {activeRequest?.targetName ? <strong>{activeRequest.targetName}</strong> : null}
+          {activeRequest?.targetName ? <strong translate="no">{activeRequest.targetName}</strong> : null}
           {activeRequest?.targetName ? <br /> : null}
           {activeRequest?.message}
           {activeRequest?.consequence ? (

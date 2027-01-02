@@ -148,6 +148,11 @@ export function isGdsDateOnly(value: Date | number | string): value is string {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+/** `value` as a `Date`. A date-only string becomes that day at midnight, local time; `new Date` reads it as UTC midnight, the day before west of UTC. */
+export function toGdsLocalDate(value: Date | number | string) {
+  return new Date(isGdsDateOnly(value) ? `${value}T00:00:00` : value);
+}
+
 /**
  * Formats a date for the resolved locale via a cached `Intl.DateTimeFormat`, falling back to the fallback locale on unsupported options.
  * A date-only `yyyy-mm-dd` string is a calendar day: it shows as that day in every time zone, and `timeZone` is ignored for it.

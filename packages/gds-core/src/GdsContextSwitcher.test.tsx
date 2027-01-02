@@ -118,4 +118,18 @@ describe('GdsContextSwitcher (#1197)', () => {
     expect(trigger.querySelector('[data-gds-context-prefix]')).toHaveTextContent('Harbour school /');
     expect(trigger.querySelector('[data-gds-context-name]')).toHaveTextContent('North');
   });
+
+  it('shows the button and the rail at every width with breakpoint none', () => {
+    const list: GdsContextSwitcherItem[] = [{ id: 'a', label: 'North' }];
+    for (const presentation of ['button', 'rail'] as const) {
+      const classes = (breakpoint?: 'none') => {
+        const { container, unmount } = renderWithGds(<GdsContextSwitcher presentation={presentation} items={list} value="a" onChange={() => {}} breakpoint={breakpoint} />);
+        const found = container.querySelector('[data-gds-context-switcher]')?.className ?? '';
+        unmount();
+        return found;
+      };
+      expect(classes()).toMatch(/mantine-(hidden|visible)-from-sm/);
+      expect(classes('none')).not.toMatch(/mantine-(hidden|visible)-from/);
+    }
+  });
 });

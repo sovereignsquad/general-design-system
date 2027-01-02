@@ -3,7 +3,7 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, Group, Paper, Radio, Stack, Text, Textarea, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { formatGdsDate } from './GdsI18nRuntime.shared';
+import { formatGdsDate, isGdsDateOnly } from './GdsI18nRuntime.shared';
 import { GdsTitle, useGdsHeadingOrder, type GdsHeadingOrder } from './GdsExampleScope.client';
 import { GdsIcons } from './icons';
 import { StatusBadge } from './StatusBadge';
@@ -26,6 +26,14 @@ export interface GdsDecision {
   optionId: string;
   /** The note, when the option requires one. */
   text?: string;
+}
+
+/** The choice and note of a pending {@link GdsDecisionCard} that are not submitted yet. */
+export interface GdsDecisionDraft {
+  /** The chosen option, or `null` for none. */
+  optionId: string | null;
+  /** The note as typed. */
+  text: string;
 }
 
 /** Props for {@link GdsDecisionCard}. */
@@ -60,6 +68,14 @@ export interface GdsDecisionCardProps {
    * An option with `requiresText` opens the note first.
    */
   submitOnSelect?: boolean;
+  /**
+   * The choice and note of a pending card, held by the application. Use it when the card can move to
+   * another place on the page, such as a side panel that becomes a column: a card mounted anew
+   * starts empty. Without it the card holds them.
+   */
+  draft?: GdsDecisionDraft;
+  /** Called with the new choice and note when either changes, with or without `draft`. */
+  onDraftChange?: (draft: GdsDecisionDraft) => void;
 }
 
 /**
@@ -69,14 +85,19 @@ export interface GdsDecisionCardProps {
  */
 export function GdsDecisionCard({
   question, reasoning, options, state = 'pending', readOnly = false, decision, onSubmit, submitting = false,
-  size = 'md', titleOrder = 3, submitOnSelect = false,
+  size = 'md', titleOrder = 3, submitOnSelect = false, draft, onDraftChange,
 }: GdsDecisionCardProps) {
   const { t, locale } = useGdsTranslation();
   const order = useGdsHeadingOrder(titleOrder);
   const compact = size === 'compact';
   const titleId = useId();
-  const [optionId, setOptionId] = useState<string | null>(null);
-  const [text, setText] = useState('');
+  const [ownDraft, setOwnDraft] = useState<GdsDecisionDraft>({ optionId: null, text: '' });
+  const { optionId, text } = draft ?? ownDraft;
+  const change = (patch: Partial<GdsDecisionDraft>) => {
+    const next = { optionId, text, ...patch };
+    setOwnDraft(next);
+    onDraftChange?.(next);
+  };
   const selected = options.find((option) => option.id === optionId);
   const open = state === 'pending' && !readOnly;
   const canSubmit = open && !submitting && Boolean(selected) && (!selected?.requiresText || text.trim() !== '');
@@ -86,7 +107,7 @@ export function GdsDecisionCard({
     onSubmit?.({ optionId: selected.id, ...(selected.requiresText ? { text: text.trim() } : {}) });
   };
   const choose = (option: GdsDecisionOption) => {
-    setOptionId(option.id);
+    change({ optionId: option.id });
     if (!option.requiresText && !submitting) onSubmit?.({ optionId: option.id });
   };
   const onKeyDown = (event: KeyboardEvent) => {
@@ -114,7 +135,7 @@ export function GdsDecisionCard({
   );
   const decidedAt = decision?.decidedAt === undefined
     ? null
-    : formatGdsDate(new Date(decision.decidedAt), { locale, dateStyle: 'medium', timeStyle: 'short' });
+    : formatGdsDate(decision.decidedAt, { locale, dateStyle: 'medium', ...(isGdsDateOnly(decision.decidedAt) ? undefined : { timeStyle: 'short' as const }) });
 
   return (
     <Paper
@@ -162,7 +183,7 @@ export function GdsDecisionCard({
                 ))}
               </Stack>
             ) : (
-              <Radio.Group value={optionId ?? ''} onChange={setOptionId} label={<VisuallyHidden>{question}</VisuallyHidden>}>
+              <Radio.Group value={optionId ?? ''} onChange={(id) => change({ optionId: id })} label={<VisuallyHidden>{question}</VisuallyHidden>}>
                 <Stack gap="stack-gap-tight">
                   {options.map((option) => (
                     <Radio
@@ -186,7 +207,7 @@ export function GdsDecisionCard({
                 autosize
                 minRows={2}
                 value={text}
-                onChange={(event) => setText(event.currentTarget.value)}
+                onChange={(event) => change({ text: event.currentTarget.value })}
               />
             ) : null}
             {submitOnSelect && !selected?.requiresText ? null : (

@@ -178,6 +178,7 @@ that comes from data; a product's own brand is a theme (`createBrandTheme`).
 - An app on a brand theme passes `theme={brandTheme}`, so that its own surfaces are used.
 - Status colours, category accents and the focus ring stay the theme's.
 - Dialogs and menus render outside the scope and keep the theme's colour.
+- `fillHeight` hands the height of the parent on, for a layout inside that fills the screen, such as `GdsAnchoredLayout`.
 - `getGdsBrandScopeColors(color, theme)` returns the same values, with `adjusted` for a note to the
   person who picks the colour. It is safe on the server.
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button, SimpleGrid, Stack, Text, ThemeIcon } from '@mantine/core';
+import { SimpleGrid, Stack, Text, ThemeIcon } from '@mantine/core';
+import { ProviderButtonRoot, ProviderContinueLabel } from './ProviderButtonRoot.client';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 
 /** Registry of built-in identity providers, mapping each id to its display label, short mark, and brand color. */
@@ -60,7 +61,7 @@ export type ProviderIdentityVariant = 'solid' | 'outline' | 'neutral';
 /** Props for {@link ProviderIdentityButton}. */
 export interface ProviderIdentityButtonProps {
   provider: ProviderIdentity;
-  /** Overrides the default "Continue with <provider>" label. */
+  /** Overrides the default label, `gds.providerIdentity.continueWith` ("Continue with <provider>") in the active locale. */
   label?: ReactNode;
   description?: ReactNode;
   /** Policy/consent note shown under the label. */
@@ -139,7 +140,7 @@ function mapVariant(variant: ProviderIdentityVariant = 'neutral'): 'filled' | 'o
   return 'default';
 }
 
-/** Returns a provider's button label — the custom override if given, otherwise "Continue with <providerLabel>". */
+/** Returns a provider's button label — the custom override if given, otherwise "Continue with <providerLabel>" in English. Inside a component, `ProviderIdentityButton` shows its default label in the active locale. */
 export function getProviderIdentityLabel(provider: string, fallbackOverride?: ReactNode) {
   return resolveProviderLabel(provider, fallbackOverride);
 }
@@ -212,7 +213,6 @@ export function ProviderIdentityButton({
   minTouchTargetPx = 44,
 }: ProviderIdentityButtonProps) {
   const meta = getProviderIdentityMeta(provider);
-  const buttonLabel = resolveProviderLabel(provider, label);
   const resolvedDisabled = disabled || Boolean(tenantDisabledReason);
   const buttonProps = href
     ? {
@@ -224,13 +224,15 @@ export function ProviderIdentityButton({
     };
 
   return (
-    <Button
+    <ProviderButtonRoot
+      providerLabel={meta.providerLabel}
+      label={label}
       variant={mapVariant(variant)}
       color={variant === 'solid' ? meta.brandColor : undefined}
       justify="flex-start"
       fullWidth={fullWidth}
       size={size}
-      aria-label={ariaLabel ?? (typeof buttonLabel === 'string' ? buttonLabel : undefined)}
+      aria-label={ariaLabel}
       aria-describedby={describedBy}
       leftSection={<ProviderIdentityMark provider={provider} />}
       disabled={resolvedDisabled}
@@ -239,7 +241,7 @@ export function ProviderIdentityButton({
       {...buttonProps}
     >
       <Stack gap={0} align="flex-start">
-        <Text inherit>{buttonLabel}</Text>
+        <Text inherit>{label ?? <ProviderContinueLabel providerLabel={meta.providerLabel} />}</Text>
         {description ? (
           <Text size="xs" c="dimmed" lh={1.2}>
             {description}
@@ -261,7 +263,7 @@ export function ProviderIdentityButton({
           </Text>
         ) : null}
       </Stack>
-    </Button>
+    </ProviderButtonRoot>
   );
 }
 
