@@ -25,6 +25,19 @@ describe('buildGdsThumbnailSvg (#508)', () => {
     expect(svg).toContain('>Soccer<');
   });
 
+  it('badges="none" draws the picture alone: same motif, no scrim, pill or label text', () => {
+    const base = { seed: 'listing-1', categories: CATEGORIES, themePresetId: 'default' as const, label: 'x' };
+    const ranked = buildGdsThumbnailSvg(base);
+    const plain = buildGdsThumbnailSvg({ ...base, badges: 'none' });
+    expect(plain).not.toContain('<text');
+    expect(plain).not.toContain('<circle');
+    expect(plain).not.toContain('gds-thumb-scrim');
+    expect(plain.match(/<rect/g)).toHaveLength(1);
+    const motif = /<g transform="translate\([^>]+opacity="0.14">/;
+    expect(plain.match(motif)?.[0]).toBe(ranked.match(motif)?.[0]);
+    expect(buildGdsThumbnailSvg({ ...base, badges: 'ranked' })).toBe(ranked);
+  });
+
   it('throws when categories is empty', () => {
     expect(() => buildGdsThumbnailSvg({ seed: 'listing-1', categories: [], themePresetId: 'default', label: 'x' })).toThrow(
       /must contain at least one entry/,

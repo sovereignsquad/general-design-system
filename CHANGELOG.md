@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### A server-drawn thumbnail without badges (#682)
+
+- `buildGdsThumbnailSvg` takes `badges: 'none'`, as `GdsGeneratedThumbnail` does: the picture alone, without the scrim, the category pill and its text. The default draws the badges as before.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

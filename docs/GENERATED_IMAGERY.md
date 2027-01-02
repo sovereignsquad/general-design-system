@@ -308,6 +308,13 @@ const svg = buildGdsThumbnailSvg({
 });
 ```
 
+`badges: 'none'` draws the picture alone, without the scrim, the category pill and its text. Use it when
+the card already prints the title beside the picture, as `ListingCard` does:
+
+```ts
+const svg = buildGdsThumbnailSvg({ seed: listing.id, categories, themePresetId: 'default', badges: 'none', label: listing.title });
+```
+
 ### Next.js recipe: serve the SVG string directly
 
 The simplest, most portable Next.js recipe skips `ImageResponse`/Satori

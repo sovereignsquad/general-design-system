@@ -126,6 +126,11 @@ export interface GdsGeneratedThumbnailSvgOptions {
   colorScheme?: 'light' | 'dark';
   aspectRatio?: GdsGeneratedThumbnailAspectRatio;
   maxBadges?: number;
+  /**
+   * `'ranked'` (default) draws the category badges and the scrim under them. `'none'` draws the
+   * picture alone, for a card that already prints the title beside it.
+   */
+  badges?: 'ranked' | 'none';
   motifOpacity?: number;
   /** Defaults to `'wash'` (unchanged pre-existing behavior). See {@link GdsGeneratedThumbnailBackground}. */
   background?: GdsGeneratedThumbnailBackground;
@@ -150,7 +155,7 @@ export interface GdsGeneratedThumbnailSvgOptions {
  * ```
  */
 export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): string {
-  const { seed, categories, paletteSource, category, shade, colors, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, motifOpacity = 0.14, background = 'wash', label } = options;
+  const { seed, categories, paletteSource, category, shade, colors, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, badges = 'ranked', motifOpacity = 0.14, background = 'wash', label } = options;
   if (categories.length === 0) {
     throw new Error('buildGdsThumbnailSvg: `categories` must contain at least one entry.');
   }
@@ -213,17 +218,23 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
     })
     .join('');
 
+  const scrimDefSvg = badges === 'none' ? '' : `
+      <linearGradient id="gds-thumb-scrim" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="${gradientDark}" />
+        <stop offset="100%" stop-color="${gradientDark}" stop-opacity="0" />
+      </linearGradient>`;
+  const badgeRowSvg = badges === 'none' ? '' : `
+    <rect x="0" y="${height - badgeAreaHeight * 1.6}" width="${width}" height="${badgeAreaHeight * 1.6}" fill="url(#gds-thumb-scrim)" />
+    ${leadBadgeSvg}
+    ${secondaryBadgesSvg}`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
     <title>${escapeXmlText(label)}</title>
     <defs>
       <linearGradient id="gds-thumb-bg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${palette.primary}" />
         <stop offset="100%" stop-color="${gradientDark}" />
-      </linearGradient>
-      <linearGradient id="gds-thumb-scrim" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0%" stop-color="${gradientDark}" />
-        <stop offset="100%" stop-color="${gradientDark}" stop-opacity="0" />
-      </linearGradient>
+      </linearGradient>${scrimDefSvg}
     </defs>
     <rect width="${width}" height="${height}" fill="url(#gds-thumb-bg)" />
     ${
@@ -232,10 +243,7 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
       <g transform="translate(-12 -12)">${iconSvg(lead.icon, inverse, 24)}</g>
     </g>`
         : backgroundArtSvg
-    }
-    <rect x="0" y="${height - badgeAreaHeight * 1.6}" width="${width}" height="${badgeAreaHeight * 1.6}" fill="url(#gds-thumb-scrim)" />
-    ${leadBadgeSvg}
-    ${secondaryBadgesSvg}
+    }${badgeRowSvg}
   </svg>`;
 }
 
