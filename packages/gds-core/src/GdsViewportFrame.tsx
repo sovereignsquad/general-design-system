@@ -1,5 +1,6 @@
 import { Paper, Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { ShellVariableScope } from './ShellVariableScope.client';
 
 /**
  * Bounded viewport frame.
@@ -93,7 +94,7 @@ export function GdsViewportFrame({
           height,
         }}
       >
-        <div style={{ position: 'absolute', inset: 0, overflowY: 'auto' }}>{children}</div>
+        <div style={{ position: 'absolute', inset: 0, overflowY: 'auto' }}><ShellVariableScope boxless>{children}</ShellVariableScope></div>
       </Paper>
       {label ? (
         <Text size="xs" c="dimmed">

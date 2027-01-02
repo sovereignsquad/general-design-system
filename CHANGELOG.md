@@ -4,6 +4,16 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### One gutter on ordinary pages (#1356)
+
+- **What you will see:** pages in `DiscoveryShell`, `DocsShell` and `AppShell` that hold their content in a `Container` are wider. Content starts 16px from the screen or the navigation, where it started 32px from it: a phone of 390px shows 358px of content, up from 326px. More cards can fit beside each other, and text wraps later.
+- A `Container` or `GdsContainer` adds no gutter inside another container, at any width, and in a shell only what the padding of the shell leaves of `--gds-space-page-gutter`. A `DocsPageShell` follows the same rule. Containers outside a padded shell, in a `Card`, a `Paper` or a `GdsBleed`, or on an inline background keep theirs, and your own `px` applies. On a ground that comes from a class, set `--gds-container-gutter: initial`. [One page gutter](docs/RESPONSIVE_AND_PLATFORM_GUIDANCE.md#one-page-gutter) has the rules.
+- The text of `ArticleShell` stands in the middle of its room, with its side rail if it has one. It stood at the start of it on a wide screen.
+- `GdsBleed` reaches past both sides of its parent. It reached past the start side only.
+- The labels of a `GdsSegmentedControl` move closer together before the row scrolls.
+- A shell inside a `GdsViewportFrame` no longer changes the padding of the page around it.
+- `runGdsScreenFitGate` counts a side rail that is lower than the content, allows the padding of cards and panels, and takes a page for reading text only when most of it is. `verify:screen-fit-runtime` also checks ordinary pages, among them six of the reference site.
+
 ## 7.22.0 - 2027-01-02 — Boards, grouped pages and sign-in pages that use the whole screen, and parts for a shop page
 
 ### Every export of two packages stays documented (#1361)

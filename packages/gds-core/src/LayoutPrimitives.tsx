@@ -651,18 +651,20 @@ export const GdsBleed = forwardRef<HTMLElement, GdsBleedProps>(function GdsBleed
       <GdsBox
         ref={ref}
         className={joinClassNames(generatedClassName, className)}
-        style={{ marginInline: !hasBreakpoints(bleed) && baseBleed ? `calc(${baseBleed} * -1)` : undefined, ...style }}
+        data-gds-bleed=""
+        // The box is wider than its parent, so it may not be held at the width of the parent.
+        style={{ ...(props.maxWidth === undefined ? { maxWidth: 'none' } : undefined), marginInline: !hasBreakpoints(bleed) && baseBleed ? `calc(${baseBleed} * -1)` : undefined, ...style }}
         {...props}
       />
     </>
   );
 });
 
-/** Centered max-width content wrapper (`size` default `page`, `padding` default `md`/`lg` from `md`), centered unless `center` is `false`. */
+/** Centered max-width content wrapper (`size` default `page`), centered unless `center` is `false`. Without `padding` it keeps one page gutter, or none inside a shell or container that has one already. */
 export const GdsContainer = forwardRef<HTMLElement, GdsContainerProps>(function GdsContainer({
   size = 'page',
   center = true,
-  padding = { base: 'page-gutter', md: 'page-gutter-loose' },
+  padding,
   className,
   style,
   ...props
@@ -672,6 +674,7 @@ export const GdsContainer = forwardRef<HTMLElement, GdsContainerProps>(function 
       ref={ref}
       maxWidth={size}
       padding={padding}
+      {...(padding === undefined ? { 'data-gds-container': '', py: { base: 'page-gutter', md: 'page-gutter-loose' } } : undefined)}
       className={className}
       style={{ width: '100%', marginInline: center ? 'auto' : undefined, ...style }}
       {...props}

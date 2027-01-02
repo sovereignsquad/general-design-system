@@ -85,11 +85,11 @@ The page needs `@sovereignsquad/gds-theme/styles.css`: every allowance is a them
 
 ### What counts as unused
 
-The screen is the viewport without its scrollbar and its safe areas. One gutter is allowed at each edge: the larger of `--gds-space-page-gutter` and `--gds-space-panel-padding`. Padding beyond one gutter counts as unused, so a `Container` inside a shell that has padding of its own is reported.
+The screen is the viewport without its scrollbar and its safe areas. One gutter is allowed at each edge: the larger of `--gds-space-page-gutter` and `--gds-space-panel-padding`. Padding beyond one gutter counts as unused, so a wrapper that adds a second gutter is reported. Inside a card or a panel its own padding is allowed, up to `--gds-space-panel-padding-xloose`.
 
 | Fault | Reported when |
 | --- | --- |
-| `strip` | A strip wider than a gutter lies between the area and a side of the screen or a neighbour, or between two columns in it. |
+| `strip` | A strip wider than a gutter lies between the area and a side of the screen or a neighbour, or a gap wider than `--gds-space-inline-gap-xloose` between two columns in it. |
 | `narrow` | The content of a part ends more than a gutter before the edge of the part. |
 | `off-centre` | Text or a form at a readable width has more than a gutter more room at one side than at the other. |
 | `lone-column` | A form at a readable width stands alone where another column of `--gds-layout-card-min-width` fits. |
@@ -100,7 +100,7 @@ The screen is the viewport without its scrollbar and its safe areas. One gutter 
 ### What is allowed
 
 - **Little content.** A page that ends early passes: empty height counts only while something scrolls. Content lower than `--gds-layout-pane-min-height` is not judged on its width, and is listed in `short`. Nor is a `StateBlock`.
-- **Reading text.** It may keep a readable width when the page declares it, the width is a layout width token of the theme, and it is centred in its room. Undeclared, it is `narrow`.
+- **Reading text.** It may keep a readable width when the page declares it, the width is a layout width token of the theme, and it is centred in its room, alone or together with a side rail. Undeclared, it is `narrow`.
 - **A centred form.** It may keep a width token in a `GdsEntryLayout`, centred in its column, with the explanation beside it. Alone in the middle of a wide screen it is reported, also in an `AuthShell` without an `explanation`.
 
 ### What it does not see

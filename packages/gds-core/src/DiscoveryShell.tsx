@@ -438,6 +438,7 @@ export function DiscoveryShell({
       navbar={ownNavigation && !atEnd ? navigationConfig : undefined}
       aside={ownNavigation && atEnd ? navigationConfig : undefined}
       padding={shellPadding}
+      data-gds-page-shell=""
       data-gds-navigation={placement}
       data-gds-sidebar-style={isMobile || adaptive ? undefined : sidebarStyle}
       data-gds-header-style={headerStyle}
@@ -564,7 +565,7 @@ export function DiscoveryShell({
         </MantineAppShell.Footer>
       ) : null}
 
-      <MantineAppShell.Main {...landmark.mainProps} style={mainStyle} data-gds-content-layout={contentLayout} onClick={() => {
+      <MantineAppShell.Main {...landmark.mainProps} style={mainStyle} data-gds-shell-main="" data-gds-content-layout={contentLayout} onClick={() => {
         if (overlaysContent) {
           close();
         }

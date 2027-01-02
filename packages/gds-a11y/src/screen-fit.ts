@@ -87,6 +87,8 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
     return probe.getBoundingClientRect().width;
   };
   const gutter = token('space-page-gutter');
+  const surfacePadding = Math.max(gutter, token('space-panel-padding-xloose'));
+  const columnGap = Math.max(gutter, token('space-inline-gap-xloose'));
   const leastHeight = token('layout-pane-min-height');
   const leastColumn = token('layout-card-min-width');
   const textWidths = TEXT_WIDTHS.map((name) => token(`layout-${name}`)).filter((width) => width > 0);
@@ -184,13 +186,13 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
   const held = `[data-gds-fit="reading"]${reading ? `,${reading}` : ''}`;
   const column = '[data-gds-entry-body]';
 
-  /** Judges the width of `taken` in `room`. Returns whether to look further inside. */
-  const fills = (part: Element, element: Element, taken: Box, room: Box) => {
+  /** Judges the width of `taken` in `room`; `width` is that of its main block. Returns whether to look further inside. */
+  const fills = (part: Element, element: Element, taken: Box, room: Box, width: number) => {
     const before = taken.left - room.left;
     const after = room.right - taken.right;
     if (!exceeds(before) && !exceeds(after)) return true;
-    const width = taken.right - taken.left;
-    const isReading = Boolean(element.closest(held) || element.querySelector(held));
+    // Reading text somewhere in a page does not make the page a reading page.
+    const isReading = Boolean(element.closest(held)) || [...element.querySelectorAll(held)].some((text) => (box(text)?.bottom ?? 0) - (box(text)?.top ?? 0) > (taken.bottom - taken.top) / 2);
     const isColumn = Boolean(element.closest(column));
     const spare = `${px(width)} of ${px(room.right - room.left)}, with ${px(before)} unused at the left and ${px(after)} at the right`;
     if (!isReading && !isColumn) {
@@ -216,15 +218,17 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
     const bottom = Math.max(...blocks.map(({ at }) => at.bottom));
     if (bottom - top < leastHeight - 1) return;
     const tall = blocks.filter(({ at }) => at.bottom - at.top > (bottom - top) / 2);
-    const row = tall.length ? tall : blocks;
+    const overlap = (a: Box, b: Box, from: 'left' | 'top', to: 'right' | 'bottom') => Math.min(a[to], b[to]) - Math.max(a[from], b[from]) > 1;
+    // A lower column beside the main one, such as a side rail, takes its part of the width.
+    const row = tall.length ? blocks.filter((block) => tall.includes(block) || tall.every(({ at }) => overlap(at, block.at, 'top', 'bottom') && !overlap(at, block.at, 'left', 'right'))) : blocks;
     const taken = { left: Math.min(...row.map(({ at }) => at.left)), right: Math.max(...row.map(({ at }) => at.right)), top, bottom };
-    if (!fills(part, (row.length === 1 && row[0].child) || element, taken, room) || !tall.length) return;
+    if (!fills(part, ((tall.length === 1 || row.length === 1) && (tall[0] ?? row[0]).child) || element, taken, room, tall.length === 1 ? tall[0].at.right - tall[0].at.left : taken.right - taken.left) || !tall.length) return;
     for (const [start, end] of gaps(taken.left, taken.right, row.map(({ at }) => [at.left, at.right]))) {
-      if (exceeds(end - start)) report('strip', element, `${px(end - start)} are unused between two columns of ${describe(part)}.`);
+      if (exceeds(end - start, columnGap)) report('strip', element, `${px(end - start)} are unused between two columns of ${describe(part)}.`);
     }
     for (const { child, at } of tall) {
       if (!child) continue;
-      if (tall.length > 1) {
+      if (row.length > 1) {
         if (!contents(child).length) {
           if (exceeds(at.right - at.left)) report('empty-column', child, `A column of ${px(at.right - at.left)} in ${describe(part)} shows nothing; ${px(taken.right - taken.left - (at.right - at.left))} are left for the rest.`);
           continue;
@@ -237,6 +241,11 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
       const [start, width, outer] = [child.clientLeft || 0, child.clientWidth, (child as HTMLElement).offsetWidth];
       const edges = width ? { left: start, right: outer - width - start } : { left: 0, right: 0 };
       const style = getComputedStyle(child);
+      // A card or a panel has edges of its own, and its padding lies inside them.
+      if (child.clientLeft || child.matches('.gds-paper,.gds-card')) {
+        edges.left += Math.min(parseFloat(style.paddingLeft) || 0, surfacePadding);
+        edges.right += Math.min(parseFloat(style.paddingRight) || 0, surfacePadding);
+      }
       // A box that hides the scrollbar of the browser draws its own, and keeps up to a gutter free for it at the end side.
       if (/auto|scroll/.test(style.overflowY) && style.getPropertyValue('scrollbar-width') === 'none') edges[style.direction === 'rtl' ? 'left' : 'right'] += Math.min(parseFloat(style.paddingInlineEnd) || 0, gutter);
       judge(part, child, { ...room, left: room.left + edges.left, right: room.right - edges.right });
@@ -252,6 +261,13 @@ export function measureGdsScreenFit({ area, reading }: GdsScreenFitOptions = {})
     const at = whole && clip(whole, screen);
     result.parts.push(describe(part));
     if (!whole || !at) continue;
+    // A navigation over the padding of the part ends its room.
+    for (const bar of bars) {
+      const place = box(bar)!;
+      if (Math.min(place.bottom, at.bottom) - Math.max(place.top, at.top) <= gutter) continue;
+      if (place.left <= whole.left && place.right <= whole.left + gutter) whole.left = Math.max(whole.left, place.right);
+      if (place.right >= whole.right && place.left >= whole.right - gutter) whole.right = Math.min(whole.right, place.left);
+    }
 
     // Across: what stands beside the part, up to both sides of the screen.
     const beside = places.filter(({ place }) => Math.min(place.bottom, at.bottom) - Math.max(place.top, at.top) > gutter);

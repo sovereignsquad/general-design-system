@@ -303,8 +303,7 @@ export function DocsShell({
       mobileNavigationLabel={t('gds.navigation.openMobile', 'Open docs navigation')}
       hideMobileNavigationToggle={mobileNavigationMode === 'inline-collapse' && Boolean(mobileNavigation)}
     >
-      {/* The shell's main area already pads; on phones a second inset only costs width. */}
-      <Container data-gds-docs-shell-content size={resolveGdsContentContainerSize(contentWidth, '100%')} px={{ base: 0, sm: 'page-gutter' }} py="section-gap-loose" w="100%">
+      <Container data-gds-docs-shell-content size={resolveGdsContentContainerSize(contentWidth, '100%')} py="section-gap-loose" w="100%">
         {documentTitleSuffix ? (
           <GdsDocumentTitleProvider suffix={documentTitleSuffix}>{children}</GdsDocumentTitleProvider>
         ) : children}

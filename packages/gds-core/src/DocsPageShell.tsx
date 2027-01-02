@@ -68,7 +68,7 @@ export function DocsPageShell({
 }: DocsPageShellProps) {
   const rail = pageNavigation ? <><GdsPageContents collapsible={false} />{sideRail}</> : sideRail;
   return (
-    <Container fluid py="section-gap-xloose" px={{ base: 'page-gutter', md: 'page-gutter-loose', lg: 'page-gutter-xloose' }} w="100%" maw="100%" data-gds-docs-page="">
+    <Container fluid py="section-gap-xloose" w="100%" maw="100%" data-gds-docs-page="">
       <GdsDocumentTitle title={title} />
       <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
         <Stack component="article" gap="stack-gap-loose" flex={1} miw={0}>

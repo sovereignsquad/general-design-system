@@ -3729,6 +3729,47 @@ html[data-gds-accessibility-mode='on'] :is(.mantine-Checkbox-inner, .mantine-Rad
   --container-size-xl: var(--gds-layout-container-width-xl);
 }
 
+/* One gutter between the screen and the content. `--gds-container-gutter` is what is left of it for a
+   container: nothing inside another container, and in a shell the page gutter less the padding of the
+   shell. Unset, the container keeps its whole gutter. */
+.mantine-Container-root {
+  padding-inline: var(--gds-container-gutter, var(--mantine-spacing-md));
+}
+:is([data-gds-container], [data-gds-docs-page]) {
+  padding-inline: var(--gds-container-gutter, var(--gds-space-page-gutter));
+}
+@media (min-width: 48em) {
+  [data-gds-container] {
+    padding-inline: var(--gds-container-gutter, var(--gds-space-page-gutter-loose));
+  }
+}
+@media (min-width: 62em) {
+  [data-gds-docs-page] {
+    padding-inline: var(--gds-container-gutter, var(--gds-space-page-gutter-loose));
+  }
+}
+@media (min-width: 75em) {
+  [data-gds-docs-page] {
+    padding-inline: var(--gds-container-gutter, var(--gds-space-page-gutter-xloose));
+  }
+}
+/* On a phone a gutter wider than the padding of the shell only costs width. */
+@media (max-width: 47.99em) {
+  [data-gds-docs-shell-content] {
+    padding-inline: 0;
+  }
+}
+:where([data-gds-shell-main]) > * {
+  --gds-container-gutter: max(0px, var(--gds-space-page-gutter) - var(--app-shell-padding, 0px));
+}
+:where(.mantine-Container-root, [data-gds-container], [data-gds-page-band-body]) > * {
+  --gds-container-gutter: 0px;
+}
+/* A surface with edges of its own, a part that reaches past the gutter, and a shell inside a page. */
+:where(.gds-paper, .gds-card, [style*='background'], [data-gds-bleed], [data-gds-page-shell]) {
+  --gds-container-gutter: initial;
+}
+
 /* An icon beside text keeps its size. One sized as a percentage follows its container. */
 :where(svg[data-gds-icon]:not([width$='%'])) {
   flex-shrink: 0;

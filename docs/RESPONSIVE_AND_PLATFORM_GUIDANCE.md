@@ -175,6 +175,17 @@ The header, the content and the bottom bar of an anchored shell are fixed to the
 
 `verify:anchored-layout-runtime` checks this on a phone upright and sideways, a tablet and a desktop. To try it on your own device, open the [full-screen chat](https://sovereignsquad.github.io/general-design-system/live-proofs/full-screen-chat).
 
+## One page gutter
+
+One gutter stands between the screen and the content of a page, however its containers are nested. `styles.css` does this for `Container` and `GdsContainer`:
+
+- In the main area of `DiscoveryShell`, `DocsShell` and `AppShell` a container adds only what the padding of the shell leaves of `--gds-space-page-gutter`. With the default theme and `shellPadding` that is nothing.
+- A container inside another container adds nothing.
+- A container outside a padded shell, as in `PublicShell`, keeps its gutter. So does one in a `Card` or `Paper`, in a `GdsBleed`, or in an element with an inline background, such as `bg`.
+- A `px` of your own applies. Below 48em a responsive one does not on a container directly inside another.
+
+Where a ground of your own comes from a class, set `--gds-container-gutter: initial` on it, or give the container a `px`. `GdsBleed` and `PageBand` reach both edges. `verify:screen-fit-runtime` checks the gutter.
+
 ## Per-screen-size best practices
 
 ### `compact` (phones, portrait / small windows)
@@ -183,7 +194,7 @@ The header, the content and the bottom bar of an anchored shell are fixed to the
 - Keep focused text inputs ≥ 16px so mobile browsers don't force-zoom (guarded by default — see `PWA_VIEWPORT_POLICY.md` and `verify:input-zoom-guard-runtime`).
 - Prefer bottom-anchored primary actions and sticky action bars; keep tap targets comfortably large.
 - Nesting does not compound insets (#982). In `@sovereignsquad/gds-theme/styles.css`, below 48em:
-  - a `Container` directly inside a `Container` adds no inline padding;
+  - a `Container` directly inside a `Container` adds no inline padding, even with a responsive `px`;
   - a `SectionPanel` inside a `SectionPanel` drops its side padding and border, and keeps its heading and divider.
 - `DocsShell`'s content container does not pad on phones, because the shell's main area already does.
 - Text wraps whole words (`overflow-wrap: break-word`). A word breaks only when it is longer than its line. Inline code moves to the next line as a unit.
