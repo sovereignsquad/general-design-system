@@ -9,6 +9,7 @@ import { AppShell as MantineAppShell, Box, Burger, Group, ScrollArea, rem, useDi
 import type { MantineBreakpoint, MantineSpacing } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { gdsBreakpointByAlias } from './breakpoints';
+import { useEnlargedBreakpoint } from './enlarged-breakpoint.client';
 import { GDS_SHELL_FOOTER_STYLE, gdsShellFooterHeight } from './shell-footer';
 import { useGdsShellLandmark, type GdsSkipLink } from './GdsShellLandmark.client';
 import { gdsClearInset, gdsInset, gdsSidePadding, type GdsSafeArea } from './safe-area';
@@ -273,7 +274,9 @@ export function DiscoveryShell({
   const mobileNavigationLabel = mobileNavigationLabelProp ?? t('gds.discoveryShell.mobileNavigationLabel', "Toggle navigation");
   const desktopNavigationLabel = desktopNavigationLabelProp ?? t('gds.discoveryShell.desktopNavigationLabel', "Toggle sidebar");
 
-  const belowCollapse = useMediaQuery(`(max-width: ${gdsBreakpointByAlias[collapseBreakpoint as keyof typeof gdsBreakpointByAlias]})`);
+  // Enlarged, the sidebar needs more room before it can stand beside the content.
+  const enlargedCollapse = useEnlargedBreakpoint(collapseBreakpoint);
+  const belowCollapse = useMediaQuery(`(max-width: ${enlargedCollapse ? `${enlargedCollapse}px` : gdsBreakpointByAlias[collapseBreakpoint as keyof typeof gdsBreakpointByAlias]})`);
   // The stylesheet moves an adaptive navigation; it is never the drawer.
   const isMobile = adaptive ? false : belowCollapse;
   const shellState = useDiscoveryShellState({ defaultSidebarOpen, sidebarStorageKey, onSidebarOpenedChange });
@@ -419,7 +422,7 @@ export function DiscoveryShell({
     width: allSides
       ? `calc(${typeof sidebarWidth === 'number' ? rem(sidebarWidth) : sidebarWidth} + max(0px, ${gdsInset(navigationSide)} - ${gutter}))`
       : sidebarWidth,
-    breakpoint: collapseBreakpoint,
+    breakpoint: enlargedCollapse ?? collapseBreakpoint,
     collapsed: {
       mobile: !opened,
       desktop: collapsibleAtDesktop || drawerAtEveryWidth ? !opened : false,
@@ -459,23 +462,23 @@ export function DiscoveryShell({
         }}
       >
         <Group h="100%" px="panel-padding" gap="inline-gap-tight" wrap="nowrap" align={headerReleased ? 'flex-start' : 'center'} {...sideGutters}>
-          {hideMobileNavigationToggle || bottomBar || adaptive ? null : (
+          {hideMobileNavigationToggle || bottomBar || adaptive || (enlargedCollapse && !isMobile && !drawerAtEveryWidth) ? null : (
             <Burger
               ref={mobileToggleRef}
               opened={opened}
               onClick={toggle}
-              hiddenFrom={drawerAtEveryWidth ? undefined : collapseBreakpoint}
+              hiddenFrom={drawerAtEveryWidth || enlargedCollapse ? undefined : collapseBreakpoint}
               size="sm"
               aria-label={mobileNavigationLabel}
               aria-expanded={opened}
               aria-controls={navbarId}
             />
           )}
-          {(drawerAtEveryWidth ? hideMobileNavigationToggle : collapsibleAtDesktop && !atTop) ? (
+          {(drawerAtEveryWidth ? hideMobileNavigationToggle : collapsibleAtDesktop && !atTop) && !(enlargedCollapse && isMobile) ? (
             <Burger
               opened={opened}
               onClick={toggle}
-              visibleFrom={collapseBreakpoint}
+              visibleFrom={enlargedCollapse ? undefined : collapseBreakpoint}
               size="sm"
               aria-label={desktopNavigationLabel}
               aria-expanded={opened}

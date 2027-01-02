@@ -4,6 +4,13 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Columns make room for enlarged text (#1221)
+
+- **What you will see, in accessibility mode only:** the sidebar of `DiscoveryShell`, `DocsShell` and `AppShell` and the rail of `DocsPageShell` stand beside the content only where the text keeps its room. At 200% the sidebar is in the menu below 1536px, and the section list is above the text below 2400px. At 1280px the text had a column of 352px beside them and headings broke letter by letter; it has 1216px now. Without the mode nothing changes.
+- The lists of `GdsUsageGuidance` keep their text inside the card. Every line was as wide as the list and started after its bullet, so a phone page scrolled sideways at 200%. The text starts at the same indent as in other section lists, in and outside the mode.
+- `verify:enlarged-text-runtime` checks a page with a sidebar and a rail at 375, 1280, 1440 and 1920px.
+
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

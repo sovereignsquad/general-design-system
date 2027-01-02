@@ -6,6 +6,7 @@ import { Box, Burger, Container, Divider, Group, NativeSelect, Paper, Stack, Tex
 import type { NativeSelectProps } from '@mantine/core';
 import { useGdsAccessibilityMode, useGdsLayoutStructure, useGdsTranslation } from '@sovereignsquad/gds-theme';
 import type { GdsContentWidthMode, GdsHeaderAlign } from '@sovereignsquad/gds-theme';
+import { useBelowEnlarged } from './enlarged-breakpoint.client';
 import { DiscoveryShell } from './DiscoveryShell';
 import type { GdsKeyboardOpenBehavior } from './DiscoveryShell';
 import { useGdsNavPresentation } from './NavPresentation.client';
@@ -175,6 +176,7 @@ export function DocsShell({
   const centered = (headerAlignProp ?? structure.headerAlign) === 'center';
   // Enlarged, the brand and the actions take a row each once they no longer fit side by side.
   const { enabled: enlarged } = useGdsAccessibilityMode();
+  const navigationFolded = useBelowEnlarged('sm');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { t } = useGdsTranslation();
   const inlineNavId = `gds-docs-shell-inline-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -229,7 +231,7 @@ export function DocsShell({
                   ref={inlineToggleRef}
                   opened={mobileNavOpen}
                   onClick={() => setMobileNavOpen((value) => !value)}
-                  hiddenFrom="sm"
+                  hiddenFrom={navigationFolded ? undefined : 'sm'}
                   size="sm"
                   aria-label={t('gds.navigation.openMobile', 'Open docs navigation')}
                   aria-expanded={mobileNavOpen}

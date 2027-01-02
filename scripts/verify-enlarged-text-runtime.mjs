@@ -2,6 +2,8 @@
 // height, and the context switcher keeps its name on one line. With `safeAreaSides="camera"` only
 // the camera side of a phone held sideways keeps its inset.
 //
+// A page with a sidebar and a rail keeps a readable line: both fold away until the text has room.
+//
 // Builds scripts/fixtures/enlarged-text from the built packages and checks it in Chrome at phone
 // and desktop sizes, with text at 100, 150 and 200%, left to right in light and right to left in
 // dark. Insets and rotation are emulated: this does not show what a real phone reports.
@@ -115,6 +117,21 @@ const PANEL = `(() => {
   };
 })()`;
 
+// Least width of the running text, in its own size: about 18 characters on a phone, 30 beside a column.
+const LINE = { phone: 9, wide: 15 };
+const COLUMNS = `(() => {
+  const text = document.querySelector('article p');
+  const toggle = document.querySelector('header button[aria-expanded]');
+  const nav = document.querySelector('nav.mantine-AppShell-navbar')?.getBoundingClientRect();
+  return {
+    line: Math.min(...[...document.querySelectorAll('article p')].filter((node) => node.checkVisibility()).map((node) => node.getBoundingClientRect().width)) / parseFloat(getComputedStyle(text).fontSize),
+    sidebar: Boolean(nav && nav.width && nav.left < innerWidth && nav.right > 0),
+    toggle: Boolean(toggle?.checkVisibility()),
+    contents: [...document.querySelectorAll('[data-gds-page-contents]')].filter((node) => node.checkVisibility()).length,
+    pageScrollsSideways: document.documentElement.scrollWidth - innerWidth,
+  };
+})()`;
+
 const SIDES = `(() => {
   const probes = [...document.querySelectorAll('header button, main p')].filter((node) => node.checkVisibility());
   const boxes = probes.map((node) => node.getBoundingClientRect());
@@ -194,13 +211,35 @@ try {
   })()`);
   check('tall header, navigation open', navigation.height >= 568 / 2, `the navigation has ${navigation.height}px`);
   check('tall header, navigation open', navigation.toggle, 'its toggle is not above it');
-  await viewport(844, 390);
+  // Wide enough at twice the text size for the sidebar to stand beside the content.
+  await viewport(1600, 300);
   await open('screen=admin&size=200');
   const beside = await evaluate(client, `(() => {
     const nav = document.querySelector('nav').getBoundingClientRect();
     return { height: nav.height, below: nav.top - document.querySelector('header').getBoundingClientRect().bottom };
   })()`);
-  check('tall header, sidebar', beside.height >= 390 && Math.abs(beside.below) <= 1, `the sidebar has ${beside.height}px, ${beside.below}px below the header`);
+  check('tall header, sidebar', beside.height >= 300 && Math.abs(beside.below) <= 1, `the sidebar has ${beside.height}px, ${beside.below}px below the header`);
+
+  for (const width of [375, 1280, 1440, 1920]) {
+    await viewport(width, 900);
+    for (const size of TEXT_SIZES) {
+      for (const direction of DIRECTIONS) {
+        const label = `page with a sidebar and a rail at ${width}px, text ${size}%, ${direction.name}`;
+        await open(`screen=guide&size=${size}${direction.query}`);
+        const state = await evaluate(client, COLUMNS);
+        const least = width < 768 ? LINE.phone : LINE.wide;
+        check(label, state.line >= least, `a line of text is ${state.line} times its size wide, less than ${least}`);
+        check(label, state.sidebar !== state.toggle, state.toggle ? 'the sidebar and its toggle both show' : 'neither the sidebar nor its toggle shows');
+        check(label, state.contents === 1, `${state.contents} lists of the sections show`);
+        check(label, state.pageScrollsSideways <= 0, `the page scrolls sideways by ${state.pageScrollsSideways}px`);
+        if (state.toggle) {
+          await evaluate(client, "document.querySelector('header button[aria-expanded]').click()");
+          await wait(400);
+          check(label, (await evaluate(client, COLUMNS)).sidebar, 'the toggle does not open the navigation');
+        }
+      }
+    }
+  }
 
   for (const [width, height] of VIEWPORTS) {
     await viewport(width, height);

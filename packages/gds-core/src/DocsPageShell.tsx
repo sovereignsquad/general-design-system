@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { Anchor, Box, Button, Container, Group, Stack, Text } from '@mantine/core';
+import { Anchor, Button, Container, Group, Stack, Text } from '@mantine/core';
 import { GdsPageTitle } from './GdsExampleScope.client';
 import { CtaButtonGroup } from './CtaButtonGroup';
 import { GdsBreadcrumbs, type GdsBreadcrumbItem } from './GdsBreadcrumbs';
+import { DocsPageRail, DocsPageWithoutRail } from './enlarged-breakpoint.client';
 import { GdsDocumentTitle } from './GdsDocumentTitle.client';
 import { GdsBackToTop, GdsPageContents } from './GdsPageNavigation.client';
 
@@ -27,7 +28,7 @@ export interface DocsPageShellProps {
    */
   actions?: Array<{ label: string; href: string }>;
   /**
-   * Optional right-hand rail, shown from the `lg` breakpoint up. For secondary, on-page content: a
+   * Optional right-hand rail, shown from the `lg` breakpoint up, which accessibility mode raises with its text size. For secondary, on-page content: a
    * table of contents for this page, related links, version or edit metadata. It renders after the
    * article in DOM order, in a plain stack with no landmark, and is hidden below `lg`, so its
    * content must be non-essential or repeated inline. Section and site navigation goes in
@@ -94,7 +95,7 @@ export function DocsPageShell({
               />
             ) : null}
           </Stack>
-          {pageNavigation ? <Box hiddenFrom="lg"><GdsPageContents /></Box> : null}
+          {pageNavigation ? <DocsPageWithoutRail><GdsPageContents /></DocsPageWithoutRail> : null}
           <Stack gap="stack-gap">{children}</Stack>
           {footerNext ? (
             <Anchor href={footerNext.href} fw={600}>
@@ -103,9 +104,7 @@ export function DocsPageShell({
           ) : null}
         </Stack>
         {rail ? (
-          <Stack visibleFrom="lg" gap="stack-gap" w="var(--gds-layout-side-rail-width, 240px)">
-            {rail}
-          </Stack>
+          <DocsPageRail>{rail}</DocsPageRail>
         ) : null}
       </Group>
       {pageNavigation ? <GdsBackToTop /> : null}
