@@ -1646,18 +1646,20 @@ const MAP_PANEL_MARKERS = MAP_PIN_MARKERS.map((pin) => ({ id: pin.id, position: 
 
 function MapPanelStatesDemo() {
   const [selectedId, setSelectedId] = useState<string>();
+  const phrase = useSitePhrase(useGdsTranslation().locale);
+  const markers = useMemo(() => MAP_PANEL_MARKERS.map((marker) => ({ ...marker, label: phrase(marker.label) })), [phrase]);
   return (
     <GdsStack gap="xl">
       <GdsMapPanel
-        title="Nearby places"
+        title={phrase('Nearby places')}
         titleOrder={4}
-        status={<GdsBadge tone="neutral" label={`${MAP_PANEL_MARKERS.length} mapped`} />}
+        status={<GdsBadge tone="neutral" label={`${phrase('On the map')}: ${markers.length}`} />}
         height="320px"
-        markers={MAP_PANEL_MARKERS}
+        markers={markers}
         selectedMarkerId={selectedId}
         onMarkerSelect={setSelectedId}
       />
-      <GdsMapPanel title="New area" titleOrder={4} height="240px" markers={[]} />
+      <GdsMapPanel title={phrase('New area')} titleOrder={4} height="240px" markers={[]} />
     </GdsStack>
   );
 }
