@@ -65,6 +65,7 @@ export const provenPatternIds: readonly string[] = [
   "forms",
   "game-board-tile",
   "gds-map",
+  "gds-map-panel",
   "generated-imagery",
   "hero-search-panel",
   "icon-buttons",

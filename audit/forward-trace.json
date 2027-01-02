@@ -1,12 +1,12 @@
 {
-  "tokenUniverse": 595,
+  "tokenUniverse": 599,
   "darkSiblingsExcluded": 40,
-  "cellsEvaluated": 2975,
+  "cellsEvaluated": 2995,
   "obligationsSatisfied": {
-    "listed": 591,
-    "demoed": 464,
-    "explained": 321,
-    "variationsShown": 564,
+    "listed": 592,
+    "demoed": 468,
+    "explained": 325,
+    "variationsShown": 565,
     "useCase": 222
   },
   "confidence": {
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 198,
-  "tokensWithGaps": 397,
+  "tokensWithGaps": 401,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -48,6 +48,24 @@
         "reason": "A diagnostic channel, not a design surface: theme-identity.ts emits it ONLY when a preset fails to resolve, carrying the unresolved name for inspection. Demoing it means demonstrating a failure state; whether the reference site should show failure-state tokens is the open question this classification records. Tracked by issue 965.",
         "reviewBy": "2027-02-01"
       }
+    },
+    {
+      "token": "--gds-map-backdrop",
+      "role": "map-backdrop",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
     },
     {
       "token": "--gds-slider-label-shift",
@@ -88,6 +106,42 @@
     {
       "token": "--gds-badge-stack-layer-scale",
       "role": "badge-stack-layer-scale",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-map-wash-tint",
+      "role": "map-wash-tint",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-map-wash-saturation",
+      "role": "map-wash-saturation",
       "declaredIn": [
         "ts-emitter"
       ],
@@ -429,23 +483,6 @@
     {
       "token": "--gds-reaction-active-scale",
       "role": "reaction-active-scale",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-accent-plum-base",
-      "role": "accent-plum-base",
       "declaredIn": [
         "styles.css"
       ],
@@ -903,23 +940,6 @@
       ]
     },
     {
-      "token": "--gds-accent-teal-base",
-      "role": "accent-teal-base",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
       "token": "--gds-accent-teal-base-on",
       "role": "accent-teal-base-on",
       "declaredIn": [
@@ -1194,23 +1214,6 @@
     {
       "token": "--gds-accent-forest-on",
       "role": "accent-forest-on",
-      "declaredIn": [
-        "styles.css"
-      ],
-      "listed": true,
-      "demoed": false,
-      "explained": false,
-      "variationsShown": true,
-      "useCase": false,
-      "gaps": [
-        "demoed",
-        "explained",
-        "useCase"
-      ]
-    },
-    {
-      "token": "--gds-accent-bronze-base",
-      "role": "accent-bronze-base",
       "declaredIn": [
         "styles.css"
       ],
@@ -4246,6 +4249,54 @@
       ]
     },
     {
+      "token": "--gds-accent-plum-base",
+      "role": "accent-plum-base",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-teal-base",
+      "role": "accent-teal-base",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-accent-bronze-base",
+      "role": "accent-bronze-base",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": false,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "demoed",
+        "useCase"
+      ]
+    },
+    {
       "token": "--gds-focus-ring",
       "role": "focus-ring",
       "declaredIn": [
@@ -6426,6 +6477,21 @@
     {
       "token": "--gds-control-disabledBg",
       "role": "control-disabledBg",
+      "declaredIn": [
+        "ts-emitter"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": true,
+      "useCase": false,
+      "gaps": [
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-listing-highlight",
+      "role": "listing-highlight",
       "declaredIn": [
         "ts-emitter"
       ],

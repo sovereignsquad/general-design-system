@@ -5,9 +5,9 @@
       "generator": "scripts/generate-dtcg-tokens.mjs",
       "source": "createGdsTokenGraph() from @sovereignsquad/gds-theme",
       "themeCount": 30,
-      "tokenCount": 15564,
+      "tokenCount": 15594,
       "atmosphereTokenCount": 510,
-      "semanticTokenCount": 15054,
+      "semanticTokenCount": 15084,
       "globalTokenCount": 40,
       "cssGradientType": "com.sovereignsquad.gds.cssGradient",
       "cssEnvType": "com.sovereignsquad.gds.cssEnv",
@@ -5331,6 +5331,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(5, 120, 140)",
+          "$description": "default semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(5, 120, 140)",
+                "dark": "rgb(68, 200, 223)"
               }
             }
           }
@@ -13075,6 +13090,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#7a1fa2",
+          "$description": "high-contrast semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#7a1fa2",
+                "dark": "rgb(165, 104, 192)"
               }
             }
           }
@@ -20838,6 +20868,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(192, 85, 0)",
+          "$description": "colorblind-safe semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(192, 85, 0)",
+                "dark": "rgb(224, 134, 64)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -28593,6 +28638,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(21, 125, 141)",
+          "$description": "dark-public semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(21, 125, 141)",
+                "dark": "rgb(89, 222, 242)"
               }
             }
           }
@@ -36371,6 +36431,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(13, 121, 109)",
+          "$description": "flat-surface semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(13, 121, 109)",
+                "dark": "rgb(79, 202, 188)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -44130,6 +44205,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#be123c",
+          "$description": "editorial semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#be123c",
+                "dark": "rgb(223, 138, 160)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -51870,6 +51960,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(5, 120, 140)",
+          "$description": "brand semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(5, 120, 140)",
+                "dark": "rgb(68, 200, 223)"
               }
             }
           }
@@ -59618,6 +59723,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(31, 131, 0)",
+          "$description": "partner-discovery semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(31, 131, 0)",
+                "dark": "rgb(99, 214, 64)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -67358,6 +67478,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#c24a0a",
+          "$description": "harbor semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#c24a0a",
+                "dark": "#f5793b"
               }
             }
           }
@@ -75106,6 +75241,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(140, 101, 13)",
+          "$description": "ochre semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(140, 101, 13)",
+                "dark": "#e7bd5c"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -82846,6 +82996,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#035033",
+          "$description": "meadow semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#035033",
+                "dark": "rgb(131, 170, 154)"
               }
             }
           }
@@ -90639,6 +90804,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(181, 94, 67)",
+          "$description": "linen semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(181, 94, 67)",
+                "dark": "rgb(215, 142, 119)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -98379,6 +98559,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(191, 59, 124)",
+          "$description": "sunset semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(191, 59, 124)",
+                "dark": "rgb(241, 118, 179)"
               }
             }
           }
@@ -106127,6 +106322,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#2563eb",
+          "$description": "oceanic semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#2563eb",
+                "dark": "rgb(108, 150, 242)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -113867,6 +114077,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(77, 121, 13)",
+          "$description": "forest semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(77, 121, 13)",
+                "dark": "rgb(163, 217, 80)"
               }
             }
           }
@@ -121615,6 +121840,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(182, 85, 16)",
+          "$description": "ruby semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(182, 85, 16)",
+                "dark": "rgb(251, 150, 80)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -129355,6 +129595,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(139, 106, 5)",
+          "$description": "amber semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(139, 106, 5)",
+                "dark": "rgb(239, 198, 70)"
               }
             }
           }
@@ -137129,6 +137384,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(21, 125, 141)",
+          "$description": "neon-night semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(21, 125, 141)",
+                "dark": "rgb(89, 222, 242)"
               }
             }
           }
@@ -144922,6 +145192,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(11, 121, 170)",
+          "$description": "skyline semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(11, 121, 170)",
+                "dark": "rgb(74, 188, 239)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -152711,6 +152996,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(86, 122, 29)",
+          "$description": "aurora semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(86, 122, 29)",
+                "dark": "rgb(186, 236, 104)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -160481,6 +160781,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(183, 83, 97)",
+          "$description": "coral semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(183, 83, 97)",
+                "dark": "rgb(252, 149, 164)"
               }
             }
           }
@@ -168259,6 +168574,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(13, 121, 109)",
+          "$description": "mint semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(13, 121, 109)",
+                "dark": "rgb(79, 202, 188)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -175999,6 +176329,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(191, 59, 124)",
+          "$description": "orchid semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(191, 59, 124)",
+                "dark": "rgb(241, 118, 179)"
               }
             }
           }
@@ -183777,6 +184122,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(5, 120, 140)",
+          "$description": "royal semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(5, 120, 140)",
+                "dark": "rgb(68, 200, 223)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -191551,6 +191911,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(182, 85, 16)",
+          "$description": "warm semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(182, 85, 16)",
+                "dark": "rgb(251, 150, 80)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -199291,6 +199666,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(135, 115, 56)",
+          "$description": "gilded semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(135, 115, 56)",
+                "dark": "rgb(255, 225, 143)"
               }
             }
           }
@@ -207039,6 +207429,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "rgb(182, 20, 207)",
+          "$description": "cosmic semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "rgb(182, 20, 207)",
+                "dark": "rgb(232, 82, 255)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -214779,6 +215184,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#6b6b6b",
+          "$description": "monochrome semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#6b6b6b",
+                "dark": "rgb(144, 144, 144)"
               }
             }
           }
@@ -222527,6 +222947,21 @@
             }
           }
         },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#6d6d6d",
+          "$description": "wireframe semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#6d6d6d",
+                "dark": "rgb(167, 167, 167)"
+              }
+            }
+          }
+        },
         "message-other-bg": {
           "$type": "color",
           "$value": "#ffffff",
@@ -230267,6 +230702,21 @@
               "scheme": {
                 "light": "1.4",
                 "dark": "1.4"
+              }
+            }
+          }
+        },
+        "listing-highlight": {
+          "$type": "color",
+          "$value": "#1d4ed8",
+          "$description": "cobalt semantic role \"listing-highlight\" — the value GDS components render for this role.",
+          "$extensions": {
+            "com.sovereignsquad.gds": {
+              "role": "listing-highlight",
+              "lane": "semantic",
+              "scheme": {
+                "light": "#1d4ed8",
+                "dark": "rgb(118, 147, 232)"
               }
             }
           }

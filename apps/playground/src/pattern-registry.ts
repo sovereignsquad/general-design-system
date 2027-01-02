@@ -1382,7 +1382,7 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     section: 'Badges & Indicators',
     summary: 'Badges are compact state cues and must not rely on color only. The shape vocabulary renders Tabler-geometry silhouettes for composed badge marks.',
     importPath: '@sovereignsquad/gds-core',
-    sourceComponent: 'StatusBadge / CountBadge / LabelTag / GdsBadgeShapeCircle / GdsBadgeShapeSquircle / GdsBadgeShapeHexagon / GdsBadgeShapeShield / GdsBadgeShapeRosette / GdsBadgeShapePin / GdsBadge / GdsBadgeStack / GdsBadgeStackLayer / GdsCountBadge / GdsRemovableTag / GdsIconBadge / GdsSportBadge / GdsVibeThemeScope / GdsMapPinBadge / GdsIconStyleContext (SportsEmojiModeDemo scopes the badge glyph mode directly; useGdsBadgeIconStyle is exercised internally by GdsBadge/GdsMapPinBadge whenever that demo renders) / GdsSavedIndicator / GdsCompareButton / GdsRatingDisplay',
+    sourceComponent: 'StatusBadge / CountBadge / LabelTag / GdsBadgeShapeCircle / GdsBadgeShapeSquircle / GdsBadgeShapeHexagon / GdsBadgeShapeShield / GdsBadgeShapeRosette / GdsBadgeShapePin / GdsBadge / GdsBadgeStack / GdsBadgeStackLayer / GdsCountBadge / GdsRemovableTag / GdsIconBadge / GdsSportBadge / GdsVibeThemeScope / GdsMapPinBadge / GdsMapPinButton / GdsIconStyleContext (SportsEmojiModeDemo scopes the badge glyph mode directly; useGdsBadgeIconStyle is exercised internally by GdsBadge/GdsMapPinBadge whenever that demo renders) / GdsSavedIndicator / GdsCompareButton / GdsRatingDisplay',
   },
   {
     id: 'modals',

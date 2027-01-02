@@ -78,7 +78,7 @@ export function GdsPinSystemReference({
       <Stack gap="text-gap-tight">
         <Text fw={700}>Brand colours</Text>
         <Text size="sm">
-          A brand colour outside the curated accents goes in <Code>colors</Code>, on the badge and on a
+          A brand colour outside the curated accents goes in the colors property, on the badge and on a
           map marker. These pins use the primary colour of the active theme.
         </Text>
         <Group gap="inline-gap-loose" align="center">
@@ -91,8 +91,8 @@ export function GdsPinSystemReference({
       <Stack gap="text-gap-tight">
         <Text fw={700}>Marks by key</Text>
         <Text size="sm">
-          <Code>icon</Code> takes a <Code>GdsIcons</Code> key or a pictogram key, so a category kept as data
-          names its mark with a string. Badges, generated pictures and map markers take the same keys.
+          The icon property takes the name of any icon or pictogram, so a category kept as data names its
+          mark with a string. Badges, generated pictures and map markers take the same names.
         </Text>
         <Group gap="inline-gap-loose" align="center">
           {(['padel', 'squash', 'tennis-racket', 'Trophy'] as const).map((icon) => (
