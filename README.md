@@ -1,7 +1,7 @@
 # General Design System
 
 Status: Active SSOT
-Version: 7.22.0
+Version: 7.23.0
 Last updated: 2026-11-17
 
 [![npm](https://img.shields.io/npm/v/@sovereignsquad/gds)](https://www.npmjs.com/package/@sovereignsquad/gds)
@@ -191,6 +191,7 @@ This repository serves as the central, hardened hub for all UI, UX, and design p
 - **7.19.0**: Google fonts for every language, served from the app; readable outline, subtle and red buttons in every theme; a poster layout for `EditorialHero` with a facts variant of `FeatureBand` and a full-width `PublicShell hero`; `GdsProductArt`, `GdsColorField`, `GdsPictureChoiceGroup` and `GdsConsentBanner`; a `structure` option on `resolveGdsThemePreset` for the place of the navigation; and `GdsPageFrame`, `GdsList`, `KanbanBoard onOpenItem`, `skipLinks` on page shells, and `grow` and `basis` on the layout parts. See [CHANGELOG.md](CHANGELOG.md).
 - **7.20.0**: `GdsProductArt` draws a bottle and a bar; the brand roles `posterBadge` and `productArtGround` colour a poster badge and the ground of product art; `KanbanItemTitle opensDialog`; `FeatureBand ariaLabel`; one colour for a dialog or drawer with its title row; and no autoprefixer warning in a Next.js webpack build. See [CHANGELOG.md](CHANGELOG.md).
 - **7.20.1**: drawn product packs have their width again; use it instead of 7.20.0 with `GdsProductArt`. See [CHANGELOG.md](CHANGELOG.md).
+- **7.23.0**: on a touch screen controls are at least 44px high; one 16px gutter at the edge of ordinary pages, so they show more content; a brand role for the ground of `PageBand`; and corrections to form fields, product cards, sliders and table checkboxes. See [CHANGELOG.md](CHANGELOG.md).
 - **7.22.0**: as opt-in parts, boards with whole columns only (`KanbanBoard columnSizing="fit"`), pages with sections of cards (`GdsPaneLayout variant="sections"`), sign-in pages that use the whole screen (`AuthShell explanation`, `GdsEntryLayout`), shop page parts (`PageBand`, a dark `PublicSiteFooter`) and a check for unused screen space (`runGdsScreenFitGate`); and corrected interface labels in all eleven translated languages. See [CHANGELOG.md](CHANGELOG.md).
 - **7.21.0**: the content of `DiscoveryShell contentLayout="anchored"` stays in place after the iPhone keyboard closes; and, as opt-in parts, layouts that use the whole screen upright and sideways: `navigation="adaptive"`, `GdsPaneLayout`, `useGdsLayoutClass` and `SidebarNavItem count`. See [CHANGELOG.md](CHANGELOG.md).
 - **7.16.0**: `DataTableColumn` takes `hideLabel`, which keeps a column's name for screen readers only; the title row of `Modal` and `Drawer` is no longer a second page banner.
