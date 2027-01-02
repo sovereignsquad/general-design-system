@@ -5232,6 +5232,13 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
     --entry-pad: var(--gds-space-xl);
   }
 }
+/* Finger-sized controls leave a short screen less room, so the space around them is tighter. */
+@media (pointer: coarse) and (max-height: 31.25em) {
+  [data-gds-entry] {
+    --entry-pad: var(--gds-space-sm);
+    --mantine-spacing-stack-gap: var(--gds-space-stack-gap-tight);
+  }
+}
 [data-gds-entry-parts] {
   display: grid;
   flex: 1 0 auto;
