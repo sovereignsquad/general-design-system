@@ -133,8 +133,10 @@ export function GdsSlider({
         max={max}
         step={step}
         marks={marks}
+        // Mark labels hang below the slider and take no room of their own.
+        mb={marks?.some((mark) => mark.label != null) ? 'stack-gap-xloose' : undefined}
         disabled={disabled}
-        aria-label={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}
+        thumbLabel={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}
         color="var(--gds-brand-primary, var(--gds-vibe-primary, var(--mantine-primary-color-filled)))"
       />
     </FormField>

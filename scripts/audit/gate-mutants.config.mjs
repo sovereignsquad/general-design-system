@@ -2027,6 +2027,81 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: 'maw={760}',
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }, {
+      id: 'viewport-reachability-detects-physical-slider-mark',
+      claim: 'Detects slider marks placed from the left, whose label reaches past the screen under right-to-left (#1365)',
+      file: 'packages/gds-theme/styles.css',
+      find: `.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] {
+  inset-inline-start: 0% !important;
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 100%"] {
+  inset-inline-start: 100% !important;
+}
+.mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(-50% + var(--slider-size) / 2);
+  transform: translate(var(--gds-slider-label-shift), calc(var(--mantine-spacing-xs) / 2));
+}
+[dir='rtl'] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(50% - var(--slider-size) / 2);
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: 0%;
+}
+`,
+      replace: `.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] {
+  left: 0% !important;
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 100%"] {
+  left: 100% !important;
+}
+.mantine-Slider-markLabel {
+  transform: translate(calc(-50% + var(--slider-size) / 2), calc(var(--mantine-spacing-xs) / 2));
+}
+`,
+      once: true,
+      requiresBuild: ['playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:accessibility-runtime',
+    timeoutMs: 900000,
+    mutants: [{
+      id: 'accessibility-detects-missing-focus-ring',
+      claim: 'Detects controls that draw no focus ring while they have keyboard focus (#1366)',
+      file: 'packages/gds-theme/styles.css',
+      find: '  outline: var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color) !important;',
+      replace: '  outline: none !important;',
+      once: true,
+      requiresBuild: ['playground'],
+    }, {
+      id: 'accessibility-detects-unnamed-slider',
+      claim: 'Detects a slider whose thumb has no accessible name',
+      file: 'packages/gds-core/src/GdsFormControls.tsx',
+      find: "        thumbLabel={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}\n",
+      replace: "        aria-label={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}\n",
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
+    }],
+  },
+  {
+    npmScript: 'verify:touch-target-floor-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'touch-target-floor-detects-controls-that-stay-small',
+      claim: 'Detects controls that keep their mouse size on a touch screen (#1283)',
+      file: 'packages/gds-theme/styles.css',
+      find: '    --gds-touch-target-min: var(--gds-control-height-md);',
+      replace: '',
+      once: true,
+      requiresBuild: ['playground'],
+    }, {
+      id: 'touch-target-floor-detects-box-below-its-label',
+      claim: 'Detects a radio that hangs below its label in a row that centres its parts (#1283)',
+      file: 'packages/gds-theme/styles.css',
+      find: '    align-self: flex-start;\n  }\n  /* A field of one line',
+      replace: '  }\n  /* A field of one line',
+      once: true,
+      requiresBuild: ['playground'],
     }],
   },
   {

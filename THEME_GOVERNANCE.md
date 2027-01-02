@@ -923,6 +923,15 @@ named step (`compact-*`, a literal length) keeps Mantine's values; a compact `Bu
 its icons and gap from its base step. `Tabs` has no size prop: its tab padding and label follow
 the spacing and font-size steps.
 
+On a touch screen (`pointer: coarse`) `styles.css` sets `--gds-touch-target-min` to
+`--gds-control-height-md`, and no governed control is drawn lower: every `Button` (compact sizes
+too), every Input-based field, `ActionIcon` and `CloseButton` from `md` up, the button of a `PasswordInput`, filter
+chips, removable tags, sortable table headers, and the first line of a `Checkbox`, `Radio` or `Switch` label. With a mouse the variable
+is unset and the heights above apply. `ActionIcon` and `CloseButton` at `xs` and `sm`, and one marked
+`data-gds-target-exception`, keep their size. Use `max(<height>, var(--gds-touch-target-min, 0px))`
+for a control of your own. `verify:touch-target-floor-runtime` counts what is still smaller on the
+reference site and fails above its budget.
+
 Every registered preset composes over `gdsTheme`, so a preset's own component overrides add to
 these routes rather than replacing them. A preset that wants different control sizes declares
 them on its density axis; `harbor`, `ochre`, `partner-discovery` and `linen` use

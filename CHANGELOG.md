@@ -4,6 +4,20 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)
+
+- **What you will see:** on a touch screen buttons, fields, filter chips, removable tags and icon buttons are at least 44px high, and checkbox, radio and switch rows take 44px. Forms and toolbars on a phone or tablet are taller: a default field or button was 36px, a compact button 26px. With a mouse they keep their size. The height is `--gds-touch-target-min`; [Control sizing](THEME_GOVERNANCE.md#control-sizing-per-size-step-1070) lists what follows it. To keep an icon button small, give it `data-gds-target-exception`.
+- On a phone held sideways `AuthShell` and `GdsEntryLayout` use less space around and between their parts on a touch screen, so a form of two fields and its buttons still fits without scrolling.
+- The "select all rows" checkbox of `AdvancedDataTable` works with a mouse and a finger; an invisible layer covered it and only the keyboard reached it. The row checkboxes of `AdvancedDataTable` and `GdsDataTable` take a press in the 44px around them.
+- Slider mark labels stay inside the slider in Arabic and Hebrew. They were placed from the left and made a phone page scroll sideways. A long label at the first mark starts at the start of the track, both end labels stand on one line, and what follows the slider starts below them.
+- The thumb of `GdsSlider` and `GdsRatingScale` has the name of the field; it had none. So has the clear button of `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput` and `AdminFileUpload`.
+- `verify:accessibility-runtime` measured the focus ring in a page without focus, where no ring is drawn, and accepted any border colour instead. It gives every control keyboard focus now. All of them draw the ring, the search button too.
+- `verify:touch-target-floor-runtime` measures on a touch screen and counts what takes the press: labels, the box of a field and the room around a small control. The budget is 49, down from 252.
+- It also fails when a checkbox, radio or switch is not beside its label, or the text of a field of one line is not in its middle.
+- `verify:viewport-reachability-runtime` also checks every page in Arabic, and emulates a touch screen.
+- All three run on every push to `main` and in `verify:release`. None did before.
+- `verify:button-motion-runtime` no longer misses a short click motion on a busy machine.
+
 ### One gutter on ordinary pages (#1356)
 
 - **What you will see:** pages in `DiscoveryShell`, `DocsShell` and `AppShell` that hold their content in a `Container` are wider. Content starts 16px from the screen or the navigation, where it started 32px from it: a phone of 390px shows 358px of content, up from 326px. More cards can fit beside each other, and text wraps later.

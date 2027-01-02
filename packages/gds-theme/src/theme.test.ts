@@ -18,6 +18,10 @@ describe('gdsTheme spacing keys (#1071, #1078)', () => {
   });
 });
 
+/** A value that grows to the touch-target floor on a touch screen. */
+const onTouch = (value: string) => `max(${value}, var(--gds-touch-target-min, 0px))`;
+const height = (step: string) => (step === 'xs' || step === 'sm' ? onTouch(`var(--gds-control-height-${step})`) : `var(--gds-control-height-${step})`);
+
 describe('gdsTheme Input.vars (#1070)', () => {
   const CORNERS = { '--input-radius': 'var(--gds-radius-input)' };
   const wrapper = (size?: string) => gdsTheme.components.Input.vars(gdsTheme, { size }).wrapper;
@@ -25,11 +29,11 @@ describe('gdsTheme Input.vars (#1070)', () => {
   it('reads height and label size from the density axis for every named step, sm when unset', () => {
     expect(wrapper(undefined)).toEqual({
       ...CORNERS,
-      '--input-height': 'var(--gds-control-height-sm)',
+      '--input-height': height('sm'),
       '--input-fz': 'max(1rem, var(--gds-control-font-size-sm))',
     });
     for (const step of ['xs', 'sm', 'md', 'lg', 'xl']) {
-      expect(wrapper(step)['--input-height']).toBe(`var(--gds-control-height-${step})`);
+      expect(wrapper(step)['--input-height']).toBe(height(step));
     }
   });
 
@@ -59,6 +63,7 @@ describe('gdsTheme control sizing vars (#1070)', () => {
 
   it('keeps compact Button geometry but sizes its icons and gap from the base step', () => {
     expect(vars('Button', 'compact-md').root).toEqual({
+      '--button-height': onTouch('var(--button-height-compact-md)'),
       '--gds-control-icon-size': 'var(--gds-control-icon-size-md)',
       '--gds-control-gap': 'var(--gds-control-gap-md)',
     });
@@ -69,11 +74,21 @@ describe('gdsTheme control sizing vars (#1070)', () => {
   });
 
   it('scales controls without a shared height from Mantine\'s own per-size values', () => {
-    expect(vars('ActionIcon').root).toMatchObject({ '--ai-size': 'calc(var(--ai-size-md) * var(--gds-control-scale-md))' });
+    expect(vars('ActionIcon').root).toMatchObject({ '--ai-size': onTouch('calc(var(--ai-size-md) * var(--gds-control-scale-md))') });
     expect(vars('Checkbox', 'lg').root).toEqual({ '--checkbox-size': 'calc(var(--checkbox-size-lg) * var(--gds-control-scale-lg))' });
     expect(Object.keys(vars('Switch').root)).toEqual(['--switch-height', '--switch-width', '--switch-thumb-size', '--switch-track-label-padding', '--switch-label-font-size']);
     expect(vars('Badge').root['--badge-height']).toBe('calc(var(--badge-height-md) * var(--gds-control-scale-md))');
     expect(vars('Chip', 'xs').root['--chip-fz']).toBe('var(--gds-control-font-size-xs)');
+  });
+
+  it('keeps dense and marked icon buttons at their size on a touch screen (#1283)', () => {
+    for (const [component, name] of [['ActionIcon', 'ai'], ['CloseButton', 'cb']]) {
+      const size = (props: object) => gdsTheme.components[component].vars(gdsTheme, props).root[`--${name}-size`];
+      expect(size({ size: 'lg' })).toBe(onTouch(`calc(var(--${name}-size-lg) * var(--gds-control-scale-lg))`));
+      expect(size({ size: 'sm' })).toBe(`calc(var(--${name}-size-sm) * var(--gds-control-scale-sm))`);
+      expect(size({ 'data-gds-target-exception': 'dense-toolbar' })).toBe(`calc(var(--${name}-size-md) * var(--gds-control-scale-md))`);
+    }
+    expect(vars('PasswordInput').root['--psi-button-size']).toBe(onTouch('var(--psi-button-size-sm)'));
   });
 });
 

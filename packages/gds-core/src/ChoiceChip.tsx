@@ -128,7 +128,7 @@ function SelectionBadge<T extends string>({
         }
       }}
       style={{
-        minHeight: size === 'macro' ? 36 : 28,
+        minHeight: `max(${size === 'macro' ? 36 : 28}px, var(--gds-touch-target-min, 0px))`,
         minWidth: size === 'macro' ? 72 : 44,
         cursor: option.disabled ? 'not-allowed' : 'pointer',
         opacity: option.disabled ? 0.55 : 1,

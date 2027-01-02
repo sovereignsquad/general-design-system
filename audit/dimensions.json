@@ -333,10 +333,10 @@
     ]
   },
   "themeControl": {
-    "mantineVarsGdsDeclares": 16,
+    "mantineVarsGdsDeclares": 17,
     "mantineVarsGdsConsumes": 90,
     "mantineVarsGdsConsumesButNeverDeclares": 81,
-    "mantineComponentsWithGdsDefaults": 40,
+    "mantineComponentsWithGdsDefaults": 42,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -359,6 +359,7 @@
       "Accordion",
       "Code",
       "Input",
+      "PasswordInput",
       "Divider",
       "Chip",
       "Modal",
@@ -366,6 +367,7 @@
       "ModalHeader",
       "DrawerHeader",
       "ScrollArea",
+      "Breadcrumbs",
       "Table",
       "Badge",
       "Burger",

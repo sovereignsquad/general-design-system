@@ -418,7 +418,7 @@ export function PartnerPlaceResultCard({
             {place.title}
           </Anchor>
         ) : (
-          <Anchor component="button" type="button" ta="start" fw={700} c="teal.8" onClick={selectPlace}>
+          <Anchor component="button" type="button" ta="start" fw={700} c="teal.8" mih="var(--gds-touch-target-min, 0px)" onClick={selectPlace}>
             {place.title}
           </Anchor>
         )}
