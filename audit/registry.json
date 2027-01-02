@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "8b60d213774e5374140eaa5a2b899defd07a8cca",
+  "commit": "8888b1f8517d7d0484b61aa16ede4623e65ccca7",
   "counts": {
     "token-published": 580,
     "token-declared": 585,
@@ -14931,7 +14931,7 @@
       "name": "--gds-vibe-primary",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 76
+        "line": 82
       }
     },
     {
@@ -14940,7 +14940,7 @@
       "name": "--gds-brand-primary",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 77
+        "line": 83
       }
     },
     {
@@ -57223,7 +57223,7 @@
       "name": "GdsSliderProps.label",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "ReactNode"
     },
@@ -57233,7 +57233,7 @@
       "name": "GdsSliderProps.description",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "ReactNode"
     },
@@ -57243,7 +57243,7 @@
       "name": "GdsSliderProps.value",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "number"
     },
@@ -57253,7 +57253,7 @@
       "name": "GdsSliderProps.onChange",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "(value: number) => void"
     },
@@ -57263,7 +57263,7 @@
       "name": "GdsSliderProps.min",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "number"
     },
@@ -57273,7 +57273,7 @@
       "name": "GdsSliderProps.max",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "number"
     },
@@ -57283,7 +57283,7 @@
       "name": "GdsSliderProps.step",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "number"
     },
@@ -57293,7 +57293,7 @@
       "name": "GdsSliderProps.disabled",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "boolean"
     },
@@ -57303,7 +57303,7 @@
       "name": "GdsSliderProps.ariaLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "string"
     },
@@ -57313,7 +57313,7 @@
       "name": "GdsSliderProps.marks",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 91
+        "line": 97
       },
       "type": "{ value: number"
     },
@@ -57323,7 +57323,7 @@
       "name": "GdsWizardStepperProps.steps",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "GdsWizardStep[]"
     },
@@ -57333,7 +57333,7 @@
       "name": "GdsWizardStepperProps.activeStep",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "number"
     },
@@ -57343,7 +57343,7 @@
       "name": "GdsWizardStepperProps.onStepChange",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "(stepIndex: number) => void"
     },
@@ -57353,7 +57353,7 @@
       "name": "GdsWizardStepperProps.onBack",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "() => void"
     },
@@ -57363,7 +57363,7 @@
       "name": "GdsWizardStepperProps.onSaveNext",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "() => void | Promise<void>"
     },
@@ -57373,7 +57373,7 @@
       "name": "GdsWizardStepperProps.backLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "string"
     },
@@ -57383,7 +57383,7 @@
       "name": "GdsWizardStepperProps.saveNextLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "string"
     },
@@ -57393,7 +57393,7 @@
       "name": "GdsWizardStepperProps.finishLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "string"
     },
@@ -57403,7 +57403,7 @@
       "name": "GdsWizardStepperProps.loading",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "boolean"
     },
@@ -57413,7 +57413,7 @@
       "name": "GdsWizardStepperProps.ariaLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "string"
     },
@@ -57423,7 +57423,7 @@
       "name": "GdsWizardStepperProps.onSkip",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "(stepIndex: number) => void"
     },
@@ -57433,7 +57433,7 @@
       "name": "GdsWizardStepperProps.skipLabel",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "string"
     },
@@ -57443,7 +57443,7 @@
       "name": "GdsWizardStepperProps.children",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "ReactNode"
     },
@@ -57453,7 +57453,7 @@
       "name": "GdsWizardStepperProps.stepNavigation",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "'list' | 'none'"
     },
@@ -57463,7 +57463,7 @@
       "name": "GdsWizardStepperProps.stepNavigation=list",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       }
     },
     {
@@ -57472,7 +57472,7 @@
       "name": "GdsWizardStepperProps.stepNavigation=none",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       }
     },
     {
@@ -57481,7 +57481,7 @@
       "name": "GdsWizardStepperProps.progress",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "GdsWizardProgress"
     },
@@ -57491,7 +57491,7 @@
       "name": "GdsWizardStepperProps.titleOrder",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "2 | 3 | 4 | 5 | 6"
     },
@@ -57501,7 +57501,7 @@
       "name": "GdsWizardStepperProps.focusTitle",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "boolean"
     },
@@ -57511,7 +57511,7 @@
       "name": "GdsWizardStepperProps.canGoBack",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "boolean"
     },
@@ -57521,7 +57521,7 @@
       "name": "GdsWizardStepperProps.showOptionalNote",
       "source": {
         "file": "packages/gds-core/src/GdsFormControls.tsx",
-        "line": 182
+        "line": 188
       },
       "type": "boolean"
     },

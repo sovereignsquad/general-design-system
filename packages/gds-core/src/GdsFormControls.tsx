@@ -60,18 +60,24 @@ export function GdsSegmentedControl<T extends string = string>({
         withItemsBorders={false}
         styles={{
           root: {
-            minWidth: overflow === 'scroll' ? 'max-content' : undefined,
+            minWidth: overflow === 'scroll' ? 'min-content' : undefined,
             flexWrap: overflow === 'wrap' ? 'wrap' : undefined,
             background: 'var(--gds-vibe-control, var(--mantine-color-gray-1))',
             '--sc-label-color': 'var(--gds-action-fill-fg, var(--mantine-color-white))',
           },
+          // Every segment starts from its own width, so a long label does not lose its sides to a short one.
+          control: { flexBasis: fullWidth ? undefined : 'auto' },
           label: {
             minHeight: 'var(--gds-control-height-md)',
-            display: 'inline-flex',
+            display: 'grid',
+            // The sides of a label give up half their width before the row scrolls.
+            gridTemplateColumns: 'minmax(calc(var(--gds-space-xs) / 2), var(--gds-space-xs)) auto minmax(calc(var(--gds-space-xs) / 2), var(--gds-space-xs))',
+            paddingInline: 0,
             alignItems: 'center',
             justifyContent: 'center',
             whiteSpace: 'nowrap',
           },
+          innerLabel: { gridColumn: 2 },
           indicator: {
             // `--gds-vibe-primary` (the preset's own accent hue) comes first: this
             // fill is purely decorative, and `--gds-brand-primary` is legitimately a
