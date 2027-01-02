@@ -3583,10 +3583,10 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
     min-block-size: var(--gds-touch-target-min);
   }
   /* A pin and a breadcrumb keep their drawn size; the room around them takes the press too. */
-  .mantine-Breadcrumbs-breadcrumb[href] {
+  .gds-breadcrumb[href] {
     position: relative;
   }
-  :is(.gds-map-pin, .mantine-Breadcrumbs-breadcrumb[href])::after {
+  :is(.gds-map-pin, .gds-breadcrumb[href])::after {
     content: '';
     position: absolute;
     inset: min(0px, calc((100% - var(--gds-touch-target-min)) / 2));

@@ -336,7 +336,7 @@
     "mantineVarsGdsDeclares": 17,
     "mantineVarsGdsConsumes": 90,
     "mantineVarsGdsConsumesButNeverDeclares": 81,
-    "mantineComponentsWithGdsDefaults": 41,
+    "mantineComponentsWithGdsDefaults": 42,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -367,6 +367,7 @@
       "ModalHeader",
       "DrawerHeader",
       "ScrollArea",
+      "Breadcrumbs",
       "Table",
       "Badge",
       "Burger",

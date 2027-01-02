@@ -451,6 +451,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
         viewportProps: { tabIndex: 0 },
       },
     },
+    Breadcrumbs: {
+      classNames: { breadcrumb: 'gds-breadcrumb' },
+    },
     Table: {
       defaultProps: {
         highlightOnHover: true,
