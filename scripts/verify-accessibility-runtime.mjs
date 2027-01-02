@@ -146,9 +146,9 @@ async function verifyCase(client, route, testCase) {
       // Disabled controls and the contents of an inert or closed region take no focus.
       if (document.activeElement !== element) continue;
       focusedCount += 1;
-      // A see-through native input leaves the ring to the label around it.
-      const drawn = getComputedStyle(element).opacity === '0' ? element.closest('label') ?? element.parentElement : element;
-      if (!element.matches(':focus-visible') || !ringOn(drawn)) focusFailures.push(nameOf(element) || element.tagName.toLowerCase());
+      // A see-through native input leaves the ring to what stands for it: the label around it, or the part next to it.
+      const drawn = getComputedStyle(element).opacity === '0' ? [element.closest('label'), element.parentElement, element.nextElementSibling] : [element];
+      if (!element.matches(':focus-visible') || !drawn.some((part) => part && ringOn(part))) focusFailures.push(nameOf(element) || element.tagName.toLowerCase());
     }
     if (focusedCount < 5) failures.push('Only ' + focusedCount + ' controls took focus; the focus ring was not measured.');
     if (focusFailures.length) failures.push(focusFailures.length + ' focusable controls without a visible focus ring: ' + focusFailures.slice(0, 6).join(', '));
