@@ -55,6 +55,18 @@ All notable policy changes to the General Design System are recorded here.
 - The overlay and the control on the picture follow the reading direction. Metadata icons are hidden from screen readers.
 - A price of `0` shows.
 
+### Map panel (#686)
+
+- `GdsMapPanel` from `@sovereignsquad/gds-core/map` is a map with its frame: a heading, a `status` slot, a reset, zoom buttons, and a separate message for loading, no place in this view, no map images and no map. It opens on the places it shows, and `resolveGdsMapView` gives the same view to a frame of your own.
+- Markers without a valid position no longer stop the panel's map: they are left out, counted in a visible line and named in a development warning.
+- `GdsMap` has `mapRef` (`setView`, `fitBounds`, `zoomIn`, `zoomOut`), `maxFitZoom`, `overlay`, `listLabel` and `onTilesFailedChange`. `onViewportChange` also gives the visible bounds.
+- **Fixed:** `onViewportChange` reported a fit to bounds and a resize as a move by the user. It says `programmatic`.
+- **Fixed:** selecting a marker or changing the theme threw away the place a person had moved the map to.
+- **Fixed:** a map that started without a size kept a wrong view after it got one.
+- The texts of `GdsMap` are translated. They were English in every language.
+- **Changed look:** "Try loading imagery again" on a map without images is a standard button, where it was a pill.
+- `StateBlock` and `MissingDataPrompt` align their text with the reading direction, where a compact one was always left-aligned.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

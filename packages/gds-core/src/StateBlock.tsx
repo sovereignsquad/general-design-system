@@ -90,7 +90,7 @@ export function StateBlock({
       justify={presentation === 'inline' ? 'center' : undefined}
       gap="stack-gap"
       py={compact ? 'panel-padding' : 'panel-padding-xloose'}
-      ta={centeredText ? 'center' : 'left'}
+      ta={centeredText ? 'center' : 'start'}
       style={layout}
     >
       <ThemeIcon variant="light" color={config.color} size={compact ? 'lg' : 'xl'} radius="var(--gds-radius-badge)">
@@ -132,7 +132,7 @@ export function MissingDataPrompt({
   const details = missingFields.length ? (
     <Stack gap="text-gap-tight">
       {description ? <Text c="dimmed">{description}</Text> : null}
-      <Stack component="ul" gap="text-gap-xtight" m={0} pl="panel-padding" ta="left">
+      <Stack component="ul" gap="text-gap-xtight" m={0} ps="panel-padding" ta="start">
         {missingFields.map((field, index) => (
           // eslint-disable-next-line react/no-array-index-key
           <Text component="li" key={index} c="dimmed">

@@ -236,6 +236,41 @@ browser, the banner and retry render while the list still carries every place an
 still shows. Also standing: `MapPanel`'s state blocks, `assertGdsTileSource` failing loudly,
 and the map.css guard (§3).
 
+### `GdsMapPanel`: the map with its frame (issue 686)
+
+`GdsMapPanel` from `@sovereignsquad/gds-core/map` is a `GdsMap` with a heading, a `status` slot for
+coverage facts, a reset and zoom buttons. It takes every `GdsMap` prop except the view, which it works
+out from its markers with `resolveGdsMapView`:
+
+| Markers | First view, and where the reset goes |
+| --- | --- |
+| None | `fallbackView`, the whole world by default |
+| One, or several at the same point | That point at `singlePinZoom` (`GDS_MAP_SINGLE_PIN_ZOOM`) |
+| Several | The rectangle around them, no closer than `maxFitZoom` (`GDS_MAP_MAX_FIT_ZOOM`) |
+
+A new set of markers with another rectangle is fitted again. Markers that cross the 180° meridian are
+fitted the long way round.
+
+Each state has its own message, and `data-gds-map-panel-state` names it:
+
+| State | Shows |
+| --- | --- |
+| `loading` | A loading message over the whole map area |
+| `ready` | The map. The reset is disabled, and stays focusable, until the view moves. |
+| `empty` | "No places in this view", with the list and the reset as the way on. It counts the markers in view, so it also shows after a pan away. Without any marker it says so. `emptyState` replaces it. |
+| `tiles-unavailable` | The banner of `GdsMap` below the map, never "no places" |
+| `error` | "The map could not be loaded", with the list as the way on |
+
+A change of state is announced. Markers without a valid latitude and longitude are left out of the map,
+counted in a line under the heading and named in a development warning. In every state the place list
+stays below the map, and so does the credit.
+
+Parts of `GdsMap` it is built on, for a frame of your own: `mapRef` (`setView`, `fitBounds`, `zoomIn`,
+`zoomOut`), `maxFitZoom`, `overlay`, `onTilesFailedChange`, and the `bounds` that `onViewportChange`
+gives as its third argument. `onViewportChange` says `programmatic` for a move the code asked for and
+`user` for any other. A view a person moved to stays when a marker is selected or the theme changes.
+A map without a height warns in development.
+
 ## 9. The rail and the preview card
 
 **`GdsMapFilterRail`** (issue 547, shipped): horizontally scrolling filter pills composed on

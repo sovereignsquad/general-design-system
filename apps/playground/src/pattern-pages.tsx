@@ -1,4 +1,4 @@
-import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
+import { GdsMap, GdsMapPanel, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useHref, useNavigate } from 'react-router';
@@ -1640,6 +1640,26 @@ function BadgeMapDemo() {
 // Extracted so the pin-system and gds-map entries each prove themselves independently.
 function PinSystemDemo() {
   return <GdsPinSystemReference />;
+}
+
+const MAP_PANEL_MARKERS = MAP_PIN_MARKERS.map((pin) => ({ id: pin.id, position: pin.position, accent: pin.accent, label: pin.label, icon: pin.icon }));
+
+function MapPanelStatesDemo() {
+  const [selectedId, setSelectedId] = useState<string>();
+  return (
+    <GdsStack gap="xl">
+      <GdsMapPanel
+        title="Nearby places"
+        titleOrder={4}
+        status={<GdsBadge tone="neutral" label={`${MAP_PANEL_MARKERS.length} mapped`} />}
+        height="320px"
+        markers={MAP_PANEL_MARKERS}
+        selectedMarkerId={selectedId}
+        onMarkerSelect={setSelectedId}
+      />
+      <GdsMapPanel title="New area" titleOrder={4} height="240px" markers={[]} />
+    </GdsStack>
+  );
 }
 
 function MapSurfaceDemo() {
@@ -5197,6 +5217,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <GdsAccessibilitySystemReference />;
     case 'button-feedback':
       return <GdsButtonFeedbackReference />;
+    case 'gds-map-panel':
+      return <MapPanelStatesDemo />;
     case 'gds-map':
       return <MapSurfaceDemo />;
     case 'accent-contrast-matrix':

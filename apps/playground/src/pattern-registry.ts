@@ -647,6 +647,16 @@ const rawPatternRegistry: RawPatternRegistryEntry[] = [
     sourceComponent: 'GdsMap, GdsMapBasemapWash, GdsMapFilterRail, GdsMapPinPreviewCard',
   },
   {
+    id: 'gds-map-panel',
+    title: 'Map Panel',
+    docSection: 'Core Component Contracts',
+    family: 'public',
+    section: 'Map System',
+    summary: 'A map with its frame: heading, coverage facts, reset, zoom buttons, and a message of its own for loading, no place in view, no map images and no map.',
+    importPath: '@sovereignsquad/gds-core/map',
+    sourceComponent: 'GdsMapPanel',
+  },
+  {
     id: 'accent-contrast-matrix',
     title: 'Accent Contrast Matrix',
     docSection: 'Core Component Contracts',

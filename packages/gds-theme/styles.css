@@ -1075,6 +1075,52 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:n
   display: none;
 }
 
+/* Messages and zoom buttons of GdsMapPanel, over the map. */
+[data-gds-map-note] {
+  position: absolute;
+  inset-block-end: var(--gds-space-sm);
+  inset-inline-start: var(--gds-space-sm);
+  /* Clears the zoom buttons. */
+  max-inline-size: calc(100% - 3 * var(--gds-space-sm) - var(--gds-control-height-md));
+  max-block-size: calc(100% - 2 * var(--gds-space-sm));
+  overflow-y: auto;
+  padding-inline: var(--gds-space-md);
+  background: var(--gds-bg-card, var(--mantine-color-body));
+  border-radius: var(--gds-radius-panel);
+  box-shadow: var(--gds-elevation-panel);
+}
+
+[data-gds-map-note='cover'] {
+  inset: 0;
+  max-inline-size: none;
+  max-block-size: none;
+  display: grid;
+  place-content: center;
+  box-shadow: none;
+}
+
+/* A short message needs no mark, which leaves more of the map in sight. */
+[data-gds-map-note=''] > [data-gds-state-block] {
+  padding-block: var(--gds-space-sm);
+}
+[data-gds-map-note=''] > [data-gds-state-block] > :first-child {
+  display: none;
+}
+
+html[data-gds-theme-preset] [data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled],
+[data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled] {
+  background: var(--gds-control-disabledBg, var(--mantine-color-disabled));
+  border-color: var(--gds-control-disabledBg, var(--mantine-color-disabled));
+  color: var(--gds-control-disabledText, var(--mantine-color-disabled-color));
+  cursor: not-allowed;
+}
+
+[data-gds-map-zoom] {
+  position: absolute;
+  inset-block-start: var(--gds-space-sm);
+  inset-inline-end: var(--gds-space-sm);
+}
+
 /* GdsMap docks the selected-pin preview when its container is narrower than 480px (phones):
    the card sits under the map in the document flow, full width, instead of covering the map
    and scrolling inside it. */

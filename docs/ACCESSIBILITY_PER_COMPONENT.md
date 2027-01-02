@@ -150,6 +150,13 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - `progress` is one `role="meter"`, named by its visible label, with the value in the reader's language.
 - The overlay text stands on its own dark pill, and the control on the picture has a dark edge, so both read on a white photo. Both follow the reading direction.
 
+### GdsMapPanel (`@sovereignsquad/gds-core/map`)
+
+- The panel is a region named by its heading; the map inside is a region named "<title>, map", and the place list "<title> — list view".
+- Reset is a button that is `aria-disabled`, and stays focusable, while the map shows its first view. Zoom in and Zoom out are buttons, so zooming needs no gesture.
+- "No places in this view", "Map imagery could not be loaded" and the way back are announced politely, once per change.
+- Nothing traps the focus: the order is reset, map and pins, zoom buttons, list. With reduced motion the map jumps instead of flying.
+
 ### GdsTabNav (`@sovereignsquad/gds-core`)
 
 - A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.
