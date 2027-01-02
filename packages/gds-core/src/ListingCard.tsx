@@ -1,10 +1,13 @@
 'use client';
 
-import { useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useId, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { ActionIcon, Badge, Box, Card, Group, Stack, Text } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { GdsGeneratedThumbnail } from './GdsGeneratedThumbnail';
+import { GdsBadge, type GdsBadgeTone } from './GdsBadge';
+import type { GdsGlyphKey } from './glyph';
+import { GdsMeter } from './GdsMeter';
 import { GdsVocabulary, getSemanticActionLabel, type SemanticAction } from './vocabulary';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardInteractiveMode, type GdsCardSize, type GdsCardVariant } from './CardContracts';
 import { GDS_LISTING_PICK_BADGE_PADDING_INLINE_PX, GDS_LISTING_PICK_BADGE_PADDING_BLOCK_PX, GDS_LISTING_PICK_BADGE_LINE_HEIGHT_PX, GDS_LISTING_PICK_BADGE_FONT_SIZE_PX, GDS_LISTING_PICK_BADGE_ICON_PX, GDS_LISTING_PICK_BADGE_INSET_PX, GDS_LISTING_TILE_SIZE_PX, MAX_LISTING_CARD_ACTIONS } from './ListingCard.shared';
@@ -47,11 +50,43 @@ export interface ListingCardPickBadge {
   ariaLabel?: string;
 }
 
+/** Progress through the listed thing, shown as a labelled meter on a `ListingCard`. */
+export interface ListingCardProgress {
+  /** Current value. Held between `0` and `max`. */
+  value: number;
+  /** Full value. Defaults to `100`, which shows `value` as a percentage. */
+  max?: number;
+  /** Visible label and accessible name of the meter. */
+  label: string;
+  /** Value as text, shown and announced. Defaults to a localized percentage, or "value of max". */
+  valueText?: string;
+  /** Extra line under the meter, such as "Day 14 of 30". Left out in compact density. */
+  detail?: ReactNode;
+}
+
+/** State of the listed thing, shown as a badge in a `ListingCard`'s header row. */
+export interface ListingCardStatus {
+  label: string;
+  /** Defaults to `neutral`. */
+  tone?: GdsBadgeTone;
+  /** Decorative icon ahead of the label. */
+  icon?: GdsGlyphKey;
+}
+
 /** Props for {@link ListingCard}. */
 export interface ListingCardProps {
   title: ReactNode;
   href?: string;
+  /** Context before the title, such as the company that makes an offer. One line, and no heading. */
+  eyebrow?: ReactNode;
+  /** One emphasised statement between the title and the description, at most two lines. */
+  highlight?: ReactNode;
+  /** Holds its own line limit; `eyebrow` and `highlight` take nothing from it. */
   description?: ReactNode;
+  /** State badge in the header row, after the featured badge. No badge without it. */
+  status?: ListingCardStatus;
+  /** Labelled meter after the metadata and before the reason. */
+  progress?: ListingCardProgress;
   image?: ReactNode;
   imageAlt?: string;
   /**
@@ -225,6 +260,35 @@ function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }
   );
 }
 
+const highlightStyle: CSSProperties = { color: 'var(--gds-listing-highlight, var(--gds-text-primary, var(--mantine-color-text)))' };
+
+function ListingProgress({ progress, compact, ids }: { progress: ListingCardProgress; compact: boolean; ids: { value: string; detail: string } }) {
+  const { t, locale } = useGdsTranslation();
+  const max = progress.max ?? 100;
+  const value = Math.min(Math.max(progress.value, 0), max);
+  const valueText =
+    progress.valueText ??
+    (progress.max === undefined
+      ? new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(value / 100)
+      : t('gds.listingCard.progressValue', "{value} of {max}")
+          .replace('{value}', () => new Intl.NumberFormat(locale).format(value))
+          .replace('{max}', () => new Intl.NumberFormat(locale).format(max)));
+
+  return (
+    <Stack gap="text-gap-tight" data-gds-listing-progress="">
+      {/* The meter announces the label and the value. */}
+      <Group id={ids.value} justify="space-between" gap="inline-gap-tight" wrap="nowrap" aria-hidden="true">
+        <Text component="span" size="sm" c="dimmed">{progress.label}</Text>
+        <Text component="span" size="sm" fw={500}>{valueText}</Text>
+      </Group>
+      <GdsMeter value={value} max={max} label={progress.label} valueText={valueText} size="sm" />
+      {progress.detail && !compact ? (
+        <Text component="div" id={ids.detail} size="xs" c="dimmed">{progress.detail}</Text>
+      ) : null}
+    </Stack>
+  );
+}
+
 /**
  * Governed "Pick" overlay badge: a pill on a dark scrim, star glyph plus label, rendered inside
  * the media tile's top-left corner. The scrim guarantees legibility over arbitrary media —
@@ -271,7 +335,8 @@ function ListingPickBadge({
 
 /**
  * Governed listing/result card for search, catalog, and recommendation surfaces:
- * media, title, description, metadata rows, price/rating, an optional match
+ * media, title with an optional eyebrow and highlight, description, metadata rows,
+ * progress, a status badge, price/rating, an optional match
  * `score` and "why this fits" `reason` region, and up to
  * {@link MAX_LISTING_CARD_ACTIONS} footer affordances plus save/share actions.
  * Honors the shared card contract (`size`/`density`/`variant`/`interactiveMode`)
@@ -284,7 +349,11 @@ function ListingPickBadge({
 export function ListingCard({
   title,
   href,
+  eyebrow,
+  highlight,
   description,
+  status,
+  progress,
   image,
   imageAlt,
   mediaSeed,
@@ -322,6 +391,7 @@ export function ListingCard({
   const featuredLabel = t('gds.listingCard.featuredLabel', "Featured");
   const pickLabel = t('gds.listingCard.pickLabel', "Pick");
 
+  const slotId = useId();
   const [flipped, setFlipped] = useState(defaultFlipped);
   const resolvedActions = resolveCardActions(actions);
   const contract = resolveGdsCardContract({ compact, size, density, variant });
@@ -376,6 +446,14 @@ export function ListingCard({
   };
 
   const surfaceLabel = typeof title === 'string' ? title : t('gds.listingCard.untitled', "Listing");
+  const frontFace = !(isFlipMode && flipped);
+  const describedBy = [
+    status && `${slotId}-status`,
+    eyebrow && `${slotId}-eyebrow`,
+    highlight && `${slotId}-highlight`,
+    progress && `${slotId}-progress`,
+    progress?.detail && contract.density !== 'compact' && `${slotId}-progress-detail`,
+  ].filter(Boolean).join(' ');
   const interactiveProps = isInteractive
     ? {
         role: interactiveMode === 'surface-link' ? 'link' : 'button',
@@ -385,6 +463,7 @@ export function ListingCard({
         'aria-expanded': isFlipMode ? flipped : undefined,
         'aria-current': selected && interactiveMode === 'surface-link' ? ('true' as const) : undefined,
         'aria-label': isFlipMode ? t('gds.listingCard.toggleDetails', "Toggle details for {title}").replace('{title}', () => surfaceLabel) : surfaceLabel,
+        'aria-describedby': (frontFace && describedBy) || undefined,
       }
     : {};
 
@@ -467,22 +546,34 @@ export function ListingCard({
     mediaContent
   );
 
+  const featuredBadge = featured ? (
+    <Badge
+      variant="light"
+      style={{
+        color: 'var(--gds-brand-accent-tint-fg, var(--gds-brand-accent-action, var(--gds-vibe-accent, var(--mantine-primary-color-filled))))',
+        backgroundColor: 'var(--gds-brand-accent-tint, var(--mantine-color-default-hover))',
+      }}
+    >
+      {featuredLabel}
+    </Badge>
+  ) : null;
+  const statusBadge = status ? (
+    <Box component="span" id={`${slotId}-status`} data-gds-listing-status="">
+      <GdsBadge tone={status.tone ?? 'neutral'} icon={status.icon} label={status.label} />
+    </Box>
+  ) : null;
+
   const contentItems = (
     <>
-      {(featured || sponsoredDisclosure) ? (
+      {(featured || status || sponsoredDisclosure) ? (
         <Group justify="space-between" gap="inline-gap-tight" wrap="wrap">
-          {featured ? (
-            <Badge
-              variant="light"
-              style={{
-                color: 'var(--gds-brand-accent-tint-fg, var(--gds-brand-accent-action, var(--gds-vibe-accent, var(--mantine-primary-color-filled))))',
-                backgroundColor: 'var(--gds-brand-accent-tint, var(--mantine-color-default-hover))',
-              }}
-            >
-              {featuredLabel}
-            </Badge>
+          {featuredBadge && statusBadge ? (
+            <Group gap="inline-gap-xtight" wrap="wrap">
+              {featuredBadge}
+              {statusBadge}
+            </Group>
           ) : (
-            <span />
+            featuredBadge ?? statusBadge ?? <span />
           )}
           {sponsoredDisclosure ? (
             <Text size="xs" c="dimmed">
@@ -493,9 +584,19 @@ export function ListingCard({
       ) : null}
 
       <Stack gap="text-gap-tight">
+        {eyebrow ? (
+          <Text component="div" id={`${slotId}-eyebrow`} data-gds-listing-eyebrow="" size="xs" c="var(--gds-text-meta, var(--mantine-color-dimmed))" lineClamp={1}>
+            {eyebrow}
+          </Text>
+        ) : null}
         <GdsTitle order={contract.titleOrder} lineClamp={2}>
           {titleContent}
         </GdsTitle>
+        {highlight ? (
+          <Text component="div" id={`${slotId}-highlight`} data-gds-listing-highlight="" fw={700} lineClamp={2} style={highlightStyle}>
+            {highlight}
+          </Text>
+        ) : null}
         {description ? (
           <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
             {description}
@@ -521,6 +622,10 @@ export function ListingCard({
             </Group>
           ))}
         </Stack>
+      ) : null}
+
+      {progress ? (
+        <ListingProgress progress={progress} compact={contract.density === 'compact'} ids={{ value: `${slotId}-progress`, detail: `${slotId}-progress-detail` }} />
       ) : null}
 
       {reason ? (

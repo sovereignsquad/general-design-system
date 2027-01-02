@@ -613,6 +613,7 @@ export const zh = {
   'gds.listingCard.revealHint': "按 Enter 键或空格键显示详情。",
   'gds.listingCard.actions': "条目操作",
   'gds.listingCard.untitled': "条目",
+  'gds.listingCard.progressValue': "{value}，共 {max}",
   'gds.mediaPreviewCard.missing': "没有媒体文件",
   'gds.mediaPreviewCard.loading': "正在加载预览",
   'gds.mediaPreviewCard.error': "预览不可用",

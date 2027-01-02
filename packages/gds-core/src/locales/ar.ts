@@ -613,6 +613,7 @@ export const ar = {
   'gds.listingCard.revealHint': "اضغط على Enter أو مفتاح المسافة لعرض التفاصيل.",
   'gds.listingCard.actions': "إجراءات الإعلان",
   'gds.listingCard.untitled': "إعلان",
+  'gds.listingCard.progressValue': "{value} من {max}",
   'gds.mediaPreviewCard.missing': "لا توجد وسائط",
   'gds.mediaPreviewCard.loading': "جارٍ تحميل المعاينة",
   'gds.mediaPreviewCard.error': "المعاينة غير متاحة",

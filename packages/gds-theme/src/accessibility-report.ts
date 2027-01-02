@@ -226,6 +226,7 @@ const SEMANTIC_CONTRAST_PAIRS: { role: string; foreground: string; background: s
   { role: 'semantic primary text on card', foreground: '--gds-text-primary', background: '--gds-bg-card' },
   { role: 'semantic primary text on surface', foreground: '--gds-text-primary', background: '--gds-bg-surface' },
   { role: 'semantic secondary text on card', foreground: '--gds-text-secondary', background: '--gds-bg-card' },
+  { role: 'listing highlight on card', foreground: '--gds-listing-highlight', background: '--gds-bg-card' },
   { role: 'semantic text on inverse', foreground: '--gds-text-on-inverse', background: '--gds-bg-inverse' },
   { role: 'semantic text on brand', foreground: '--gds-text-on-brand', background: '--gds-bg-brand' },
   { role: 'semantic brand fill on page', foreground: '--gds-bg-brand', background: '--gds-bg-page', minimumRatio: MINIMUM_NON_TEXT_RATIO },

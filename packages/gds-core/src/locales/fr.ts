@@ -613,6 +613,7 @@ export const fr = {
   'gds.listingCard.revealHint': "Appuyez sur Entrée ou Espace pour afficher les détails.",
   'gds.listingCard.actions': "Actions de l'annonce",
   'gds.listingCard.untitled': "Annonce",
+  'gds.listingCard.progressValue': "{value} sur {max}",
   'gds.mediaPreviewCard.missing': "Aucun média",
   'gds.mediaPreviewCard.loading': "Chargement de l’aperçu",
   'gds.mediaPreviewCard.error': "Aperçu indisponible",

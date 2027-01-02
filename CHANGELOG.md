@@ -36,6 +36,15 @@ All notable policy changes to the General Design System are recorded here.
 - `PublicFoodCard` drew its picture from the browser window's name, so every dish had the same one. It uses the title.
 - `accentPalette` on the generated pictures and their palette functions picks one of several accents by `seed`, and `GDS_GENERATED_CANVAS_WASH_RATIO` is the share for a pale tile.
 
+### Listing card: eyebrow, highlight, status and progress (#811)
+
+- `ListingCard` `eyebrow` is one line of context before the title, such as the company that makes an offer. It is not a heading.
+- `highlight` is one emphasised statement between the title and the description. Its colour is the new role `--gds-listing-highlight`, the brand accent at 4.5:1 or more on the card in every preset and scheme. The accessibility report fails a preset that misses it.
+- `status` is a badge in the header row, `neutral` unless a tone is given. No badge shows without it.
+- `progress` is one labelled meter with a localized value and an optional `detail` line.
+- The description keeps its own line limit. A card that is a link, a button or a flip card is described by these slots.
+- A card without them has the same markup as before.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

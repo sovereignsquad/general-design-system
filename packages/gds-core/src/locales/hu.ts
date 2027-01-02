@@ -613,6 +613,7 @@ export const hu = {
   'gds.listingCard.revealHint': "Nyomja meg az Enter vagy a Szóköz billentyűt a részletekhez.",
   'gds.listingCard.actions': "Hirdetés műveletei",
   'gds.listingCard.untitled': "Hirdetés",
+  'gds.listingCard.progressValue': "{value} / {max}",
   'gds.mediaPreviewCard.missing': "Nincs médiafájl",
   'gds.mediaPreviewCard.loading': "Az előnézet betöltése",
   'gds.mediaPreviewCard.error': "Az előnézet nem érhető el",

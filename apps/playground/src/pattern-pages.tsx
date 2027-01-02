@@ -1511,6 +1511,32 @@ function BadgeCardCompositionDemo() {
   );
 }
 
+function ListingCardSlotsDemo() {
+  return (
+    <SectionPanel title="An offer and an enrolment" description="The company, the headline, the state and the progress each have their own place on the card.">
+      <GdsGrid columns={{ base: 1, sm: 2 }}>
+        <ListingCard
+          title="Ten evening meals"
+          eyebrow="Riverside Bakery"
+          highlight="Feeds ten neighbours tonight"
+          description="Bread, soup and pastries from today, packed and ready to collect."
+          mediaSeed="offer-evening-meals"
+          metadata={[{ id: 'pickup', label: 'Pickup', value: '18:00' }]}
+          primaryAction={<SemanticButton action="preview" label="View offer" />}
+        />
+        <ListingCard
+          title="Pottery for beginners"
+          description="Short daily lessons, from wedging the clay to the first glaze."
+          mediaSeed="course-pottery"
+          status={{ label: 'Enrolled', tone: 'success' }}
+          progress={{ value: 45, label: 'Progress', detail: 'Day 14 of 30' }}
+          primaryAction={<SemanticButton action="preview" label="Continue" />}
+        />
+      </GdsGrid>
+    </SectionPanel>
+  );
+}
+
 function BadgeButtonAnchorDemo() {
   return (
     <SectionPanel title="Badges beside buttons" description="A count badge sits on the corner of a button or an icon button. The control keeps its own size and states the count in its accessible name. A plain badge can also sit beside a labeled button as a status echo.">
@@ -4180,6 +4206,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'listing-card':
       return (
+        <GdsStack gap="lg">
         <ListingCard
           title="Shared listing card"
           description="Governed metadata rows and consistent affordance placement."
@@ -4194,6 +4221,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           interactiveMode="flip"
           revealContent={<BodyText>Flip-side content slot for extended context and compliance-safe disclosure text.</BodyText>}
         />
+        <ListingCardSlotsDemo />
+        </GdsStack>
       );
     case 'share-button-group':
       return <ShareButtonGroup url="https://sovereignsquad.github.io/general-design-system/patterns" title="GDS pattern catalog" text="Inspect the shipped pattern inventory." compact />;

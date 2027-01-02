@@ -613,6 +613,7 @@ export const it = {
   'gds.listingCard.revealHint': "Premi Invio o Spazio per mostrare i dettagli.",
   'gds.listingCard.actions': "Azioni dell'annuncio",
   'gds.listingCard.untitled': "Annuncio",
+  'gds.listingCard.progressValue': "{value} di {max}",
   'gds.mediaPreviewCard.missing': "Nessun contenuto multimediale",
   'gds.mediaPreviewCard.loading': "Caricamento dell’anteprima",
   'gds.mediaPreviewCard.error': "Anteprima non disponibile",

@@ -613,6 +613,7 @@ export const ru = {
   'gds.listingCard.revealHint': "Нажмите Enter или пробел, чтобы показать подробности.",
   'gds.listingCard.actions': "Действия с объявлением",
   'gds.listingCard.untitled': "Объявление",
+  'gds.listingCard.progressValue': "{value} из {max}",
   'gds.mediaPreviewCard.missing': "Нет медиафайла",
   'gds.mediaPreviewCard.loading': "Загрузка предпросмотра",
   'gds.mediaPreviewCard.error': "Предпросмотр недоступен",

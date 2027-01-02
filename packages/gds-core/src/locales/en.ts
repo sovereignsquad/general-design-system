@@ -613,6 +613,7 @@ export const en = {
   'gds.listingCard.revealHint': "Press Enter or Space to reveal details.",
   'gds.listingCard.actions': "Listing actions",
   'gds.listingCard.untitled': "Listing",
+  'gds.listingCard.progressValue': "{value} of {max}",
   'gds.mediaPreviewCard.missing': "No media",
   'gds.mediaPreviewCard.loading': "Loading preview",
   'gds.mediaPreviewCard.error': "Preview unavailable",

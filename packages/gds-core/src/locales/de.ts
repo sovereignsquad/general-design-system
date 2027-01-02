@@ -613,6 +613,7 @@ export const de = {
   'gds.listingCard.revealHint': "Drücken Sie die Eingabe- oder Leertaste, um Details anzuzeigen.",
   'gds.listingCard.actions': "Aktionen für den Eintrag",
   'gds.listingCard.untitled': "Eintrag",
+  'gds.listingCard.progressValue': "{value} von {max}",
   'gds.mediaPreviewCard.missing': "Keine Medien",
   'gds.mediaPreviewCard.loading': "Vorschau wird geladen",
   'gds.mediaPreviewCard.error': "Vorschau nicht verfügbar",

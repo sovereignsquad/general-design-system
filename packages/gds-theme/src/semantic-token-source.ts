@@ -337,6 +337,9 @@ function opaqueOver(color: string | undefined, backdrop: string): string {
  *   active background.
  * - `--gds-nav-hover-bg`: body text at 6% over the sidebar.
  *
+ * Cards:
+ * - `--gds-listing-highlight`: the brand accent as emphasised text, pushed to 4.5:1 on the card.
+ *
  * Message bubbles between people:
  * - `--gds-message-self-bg` / `-fg`: the brand accent at 16% over the card, with body text
  *   pushed to 4.5:1 on it.
@@ -362,6 +365,8 @@ export function emitSurfaceHierarchyCssVariables(base: Record<string, string>, s
     vars[`--gds-nav-active-fg${suffix}`] = ensureContrast(text, activeBg, 4.5, dark, activeBg);
     vars[`--gds-nav-active-indicator${suffix}`] = ensureContrast(ensureContrast(accent, sidebar, 3, dark, sidebar), activeBg, 3, dark, activeBg);
     vars[`--gds-nav-hover-bg${suffix}`] = mixCssColors(text, sidebar, 0.06, sidebar);
+
+    vars[`--gds-listing-highlight${suffix}`] = ensureContrast(accent, card, 4.5, dark, card);
 
     const selfBg = mixCssColors(accent, card, 0.16, card);
     const otherBg = vars[`--gds-bg-raised${suffix}`];
@@ -983,6 +988,7 @@ export function emitBrandScopeCssVariables({ fill, onFill, text, inverseFill, on
     '--gds-vibe-link': text,
     '--gds-action-fill-fg': onFill,
     '--gds-action-outline': text,
+    '--gds-listing-highlight': text,
     // These resolve on the document root, so they would keep the theme's own colour.
     '--gds-primary-action-bg': 'initial',
     '--gds-primary-action-fg': 'initial',

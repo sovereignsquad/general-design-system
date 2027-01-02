@@ -162,7 +162,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Selects / Combobox** | Use `Select` for small sets, `Combobox` (searchable) for long lists. Canonical decision: do **not** wrap searchable selection yet; use governed Mantine composition for static and async search with shared labeling, empty, loading, and mobile ergonomics. Use `MultiSelect` only when truly needed. | `md` |
 | **Checkboxes/Radios** | Checkbox = independent opt-in. Radio = mutually exclusive. Switch = immediate on/off action. | `md` |
 | **Product Cards** | Fixed slots for media/icon, title, metadata, status/progress, primary action, and overflow actions. A `media-top` or `media-left` card without `media` shows a generated picture. Use the shared `size`, `density`, and `variant` card contract instead of local width/padding/title CSS. One visible primary action on mobile. | `md` |
-| **Public Product Cards** | Media-first public cards must keep price, availability state, one clear mobile action, and localized helper/state messaging visible without consumer-local layout authority. Without `image` a generated picture, seeded by `mediaSeed`, stands there. Use the shared card contract for compact/dense/spacious presentation. `PublicProductCard` is for retail items only; see [Component Selection Rules](#component-selection-rules). | `md` |
+| **Public Product Cards** | Media-first public cards must keep price, availability state, one clear mobile action, and localized helper/state messaging visible without consumer-local layout authority. Without `image` a generated picture, seeded by `mediaSeed`, stands there. Use the shared card contract for compact/dense/spacious presentation. `PublicProductCard` is for retail items only: a state or a completion that is not retail goes to `ListingCard` `status` and `progress`, never to `inventoryNote` or `pickupNote`; see [Component Selection Rules](#component-selection-rules). | `md` |
 | **Accent Panels** | Accent and emphasis surfaces must remain readable in light, dark, and auto color schemes through the shared accent contract, not raw tone-0 backgrounds. `AccentPanel` `tone` is a decorative color family with no severity meaning; severity goes to `InlineAlert` or `BannerNotice` (see [Component Selection Rules](#component-selection-rules)). | `md` |
 | **Metric Cards** | Prominent value, readable label, optional trend/status. Analytics may not outrank next action or urgent exceptions on mobile. A `MetricCard` value is one numeric KPI; see [Component Selection Rules](#component-selection-rules). | `md` |
 | **Data Toolbars** | Search, filters, sort, reset, and create actions in predictable order. Active filters visible and removable. | `md` |
@@ -184,7 +184,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Sidebar Navigation** | Sectioned sidebar IA with labels, active-route signaling, semantic icons/labels, and consistent row spacing. | `md` |
 | **Breadcrumbs** | Use `GdsBreadcrumbs` — a standalone, independently reusable breadcrumb trail (labeled `nav` landmark; the last item always renders as the non-link current page, even if it carries an `href`). `DocsPageShell` uses it internally; use it directly anywhere else a breadcrumb trail is needed instead of importing `@mantine/core`'s `Breadcrumbs` directly. | `md` |
 | **Action Bar** | Semantic action orchestration for primary, secondary, tertiary, and icon-only actions with governed responsive wrapping. | `md` |
-| **Listing Card** | Unified discovery/listing card for events, venues, communities, and similar public objects with media, metadata, disclosure, and save/share affordances. Use `size`, `density`, and `variant` for governed layouts; do not create event/venue/community-specific card wrappers. `featured`/`selected` render an identical ring surface treatment (1px accent border, featured ring, elevated shadow) — never a hover-lift; the governed `pickBadge` prop overlays a star-plus-label pill on a dark scrim inside the media tile; the `media-left` variant now renders a fixed 96×96 `thumbnail`-radius row tile (issue 701). | `md` |
+| **Listing Card** | Unified discovery/listing card for events, venues, communities, and similar public objects with media, metadata, disclosure, and save/share affordances. Use `size`, `density`, and `variant` for governed layouts; do not create event/venue/community-specific card wrappers. `featured`/`selected` render an identical ring surface treatment (1px accent border, featured ring, elevated shadow) — never a hover-lift; the governed `pickBadge` prop overlays a star-plus-label pill on a dark scrim inside the media tile; the `media-left` variant now renders a fixed 96×96 `thumbnail`-radius row tile (issue 701). `eyebrow`, `highlight`, `status` and `progress` carry an offer's company and headline, or a course's state and completion: see [Listing Card Content](#listing-card-content). | `md` |
 | **Share Button Group** | Governed public sharing contract with native share, copy-link, and channel buttons instead of product-local share wrappers. | `md` |
 | **Public Food Card** | Food/menu card for dishes, bundles, bakery drops, and FMCG seasonal sets with governed freshness, pickup, scarcity, and action semantics. Card size and density must come from the shared card contract. | `md` |
 | **Food Menu Section** | Grouped weekly or category-based food/menu composition built on the canonical food-card contract. | `lg` |
@@ -308,7 +308,7 @@ The following families are mandatory local contracts when a project has the corr
 | **DiscoveryShell** | Product has sidebar-first explore, catalog, directory, dashboard, or workspace surfaces | header/sidebar/main contract, mobile collapse, sticky sidebar, chrome spacing |
 | **Page Header** | Product has more than one page | title, purpose text, primary action, secondary action placement |
 | **Product Card** | Product lists courses, providers, children, records, articles, accounts, or other repeated objects | content slots, action slots, mobile order, loading/empty behavior |
-| **Listing Card** | Product lists public discovery objects such as events, venues, communities, clubs, or offers | media ratio, disclosure, metadata rows, save/share/cta affordances, featured/selected ring, pick badge |
+| **Listing Card** | Product lists public discovery objects such as events, venues, communities, clubs, or offers | media ratio, disclosure, metadata rows, eyebrow, highlight, status, progress, save/share/cta affordances, featured/selected ring, pick badge |
 | **Public Food Card** | Product lists dishes, prepared meals, bakery drops, bundles, or seasonal food sets | food-oriented price hierarchy, freshness/pickup/scarcity helper text, menu-specific states |
 | **Food Menu Section** | Product presents grouped weekly menus, category menus, or preorder collections | grouped headings, section notes, category helper notes, governed item grids, empty menu handling |
 | **Public Product Card** | Product has media-first menu, catalog, offer, or discovery cards | image treatment, price/helper hierarchy, availability states, localized helper labels, one mobile primary action, missing-image/loading behavior |
@@ -386,6 +386,22 @@ Use `interactiveMode` on the governed card family instead of wrapping cards in l
 - `flip` is for a reveal surface with `revealContent`; it must expose `aria-expanded` and keyboard activation
 - nested save/share/CTA controls must not double-fire the parent card surface action
 - do not build 3D novelty flips, hover-only reveals, or cards that require pointer interaction to access hidden content
+
+### Listing Card Content
+
+Each slot of `ListingCard` is its own element. An absent one is left out, with no gap in its place.
+
+| Slot | Shows | Place | Limit |
+|---|---|---|---|
+| `eyebrow` | Context, such as the company that makes an offer | Before the title, and no heading | 1 line |
+| `highlight` | One emphasised statement | Between title and description | 2 lines |
+| `description` | The description alone | After the highlight | 2 to 4 lines, by size and density |
+| `status` | `{ label, tone, icon }` as a `GdsBadge`, `neutral` unless a tone is given | Header row, after the featured badge, with the disclosure at the end | Wraps |
+| `progress` | `{ value, max, label, valueText, detail }` as a labelled `GdsMeter` | After the metadata, before the reason | `detail` is left out in compact density |
+
+- The highlight is painted with `--gds-listing-highlight`, the brand accent at 4.5:1 or more on the card. The accessibility report fails a preset that misses it.
+- `progress` holds `value` between `0` and `max`. Without `max` the value is a percentage in the reader's locale; with it, "3 of 10" from `gds.listingCard.progressValue`.
+- In `surface-link`, `surface-button` and `flip` mode the card keeps its title as its name, and `aria-describedby` points at these slots.
 
 ### Block Layout Schema Rules
 
