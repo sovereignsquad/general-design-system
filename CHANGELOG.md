@@ -4,6 +4,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
+
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)
 
 - **What you will see:** on a touch screen buttons, fields, filter chips, removable tags and icon buttons are at least 44px high, and checkbox, radio and switch rows take 44px. Forms and toolbars on a phone or tablet are taller: a default field or button was 36px, a compact button 26px. With a mouse they keep their size. The height is `--gds-touch-target-min`; [Control sizing](THEME_GOVERNANCE.md#control-sizing-per-size-step-1070) lists what follows it. To keep an icon button small, give it `data-gds-target-exception`.
