@@ -10,7 +10,8 @@ export type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
 export * from './GdsCountBadge';
 export * from './GdsButton';
 export * from './GdsMapPinBadge';
-export { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_SELECTED_SCALE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_EMOJI_SCALE } from './GdsMapPinBadge.shared';
+export { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_SELECTED_SCALE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_EMOJI_SCALE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+export type { GdsMapPinColors, GdsResolvedMapPinColors } from './GdsMapPinBadge.shared';
 export * from './GdsRemovableTag';
 export * from './GdsLogoLockup';
 export * from './GdsLogoFallback';

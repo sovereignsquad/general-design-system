@@ -188,6 +188,9 @@ live), and `GdsMap`/`GdsPinSystemReference` default to it — props still overri
 deliberate per-preset composition. Before this, both defaulted to `'default'/'light'` and the
 reference site itself rendered them off-theme.
 
+**Brand colours**: `GdsMapMarker.colors` takes `{ accent, onAccent? }` for a pin in a colour outside
+the curated accents, resolved by `resolveGdsMapPinColors`, as on `GdsMapPinBadge`.
+
 The pin vocabulary is `GdsMapPinBadge` (see `docs/BADGE_SYSTEM.md`, "Map markers" and "Marker
 states"): curated accents, darker-only shades, and the issue-545 state contract governed by
 **the fill belongs to the activity — state is carried by silhouette and scale**. Saved is a

@@ -8,6 +8,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - `buildGdsThumbnailSvg` takes `badges: 'none'`, as `GdsGeneratedThumbnail` does: the picture alone, without the scrim, the category pill and its text. The default draws the badges as before.
 
+### Map pins in a brand colour (#681)
+
+- `GdsMapPinBadge` and `GdsMapMarker` take `colors={{ accent, onAccent }}`. It wins over `accent` and `shade`, and `accent` can then be left out of the badge. The icon on a filled pin is white or black, whichever reads better on a literal colour.
+- `resolveGdsMapPinColors` returns the colours of a pin for a map that draws its own. The dashed edge of an approximate pin has a literal fallback colour, so it is drawn in an image without a stylesheet.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

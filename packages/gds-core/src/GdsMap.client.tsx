@@ -13,7 +13,8 @@ import { GdsInlineLink } from './GdsInlineLink';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { GDS_PIN_SILHOUETTE_PATH } from './badge-shapes';
-import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE } from './GdsMapPinBadge.shared';
+import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
 
 /** A geographic point. */
 export interface GdsLatLng { lat: number; lng: number }
@@ -32,6 +33,8 @@ export interface GdsMapMarker {
   /** Accessible name. Required; never derive from an icon's import name. */
   label: string;
   shade?: GdsBadgeAccentShade;
+  /** Explicit brand colours for this pin; they win over `accent` and `shade`, as on `GdsMapPinBadge`. */
+  colors?: GdsMapPinColors;
   /** The position is approximate; rendered distinctly rather than implying false precision. */
   approximate?: boolean;
   selected?: boolean;
@@ -100,6 +103,9 @@ export const GDS_TILE_FAILURE_THRESHOLD = 4;
 
 /** Bounded auto-retry delays (ms), jittered ±25% at use. Two attempts, then only manual retry. */
 export const GDS_TILE_RETRY_DELAYS_MS = [4000, 12000];
+
+/** Marker colours can come from data and are written into markup, so characters that end an attribute are dropped. */
+const toAttributeValue = (value: string) => value.replace(/["'<>&]/g, '');
 
 // The pin's box in px; fitBounds pads by it so a pin on the bounds edge is drawn whole.
 const PIN_ICON_PX = 30;
@@ -241,17 +247,17 @@ export function GdsMap({
         const layer = (L as typeof import('leaflet')).layerGroup().addTo(map as never);
         const placedById = new Map<string, { openPopup: () => void }>();
         for (const marker of orderedMarkers) {
-          const shade = marker.shade ?? 'base';
-          const accentVar = `var(--gds-accent-${marker.accent}-${shade}, ${accentTokens[`--gds-accent-${marker.accent}-${shade}`] ?? 'currentColor'})`;
+          const resolved = resolveGdsMapPinColors({ accent: marker.accent, shade: marker.shade, colors: marker.colors, accentTokens });
+          const pin = { accent: toAttributeValue(resolved.accent), onAccent: toAttributeValue(resolved.onAccent) };
           const selected = marker.id === selectedMarkerId;
           const stroke = selected ? GDS_PIN_EMPHASIS_STROKE : 1.75;
           const dash = marker.approximate ? ` stroke-dasharray="${GDS_PIN_APPROXIMATE_DASH}"` : '';
-          const strokeColour = marker.approximate ? 'var(--mantine-color-dark-7)' : accentVar;
+          const strokeColour = marker.approximate ? GDS_PIN_NEUTRAL_COLOR : pin.accent;
           const scale = selected ? ` transform:scale(${GDS_PIN_SELECTED_SCALE}); transform-origin:50% 100%;` : '';
           const icon = (L as typeof import('leaflet')).divIcon({
             className: 'gds-map-pin',
             // Glyph is aria-hidden; the marker's accessible name carries the meaning.
-            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${accentVar}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="var(--gds-text-on-inverse, var(--mantine-color-white))"/></svg>`,
+            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${pin.accent}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="${pin.onAccent}"/></svg>`,
             iconSize: [PIN_ICON_PX, PIN_ICON_PX],
             // Tail tip (12, 21.4 of 24) is the geographic point; anchoring at box centre would
             // offset ~9px north.

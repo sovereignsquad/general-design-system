@@ -190,8 +190,13 @@ import { GdsMapPinBadge } from '@sovereignsquad/gds-core';
 <GdsMapPinBadge accent="forest" shade="deeper" icon={<IconBallBasketball />} label="Rec Center — basketball" filled />
 ```
 
-- `accent` — one of the curated 10 (never a free color; this is what makes
-  categories distinguishable on a map at a glance).
+- `accent` — one of the curated 10; this is what makes categories distinguishable on a map at a
+  glance.
+- `colors` — `{ accent, onAccent? }`, for a brand colour outside the ten. It wins over `accent` and
+  `shade`, and accepts any CSS colour or `var()`. `onAccent` is the icon colour on a filled pin: by
+  default white or black, whichever reads better on a literal colour, and the theme's inverse text
+  colour for a `var()`, so give it when the variable holds a light colour. The `{ primary, accent }`
+  pair of `GdsGeneratedThumbnail` can be passed as it is. `GdsMapMarker` takes the same prop.
 - `icon` — a canonical `GdsIcons` key, **or** any externally-sourced icon
   element. Categories like sports/hobbies/interests routinely have no
   `GdsIcons` equivalent, so external sourcing (`package-coverage-gap`

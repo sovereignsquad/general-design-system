@@ -8,11 +8,9 @@ import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 import { GdsBadgeShapePin } from './badge-shapes';
 import { GdsIcon } from './icons';
 import type { GdsIconKey } from './icons';
-import { resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
-
-const gdsResolvedAccentFallback = resolveGdsAccentTokens(undefined, 'light');
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
-import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_EMPHASIS_STROKE } from './GdsMapPinBadge.shared';
+import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_EMPHASIS_STROKE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
 
 /**
  * Category-colored map-pin marker: pin shape + centered icon, exactly two layers (no
@@ -33,8 +31,10 @@ import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GD
 
 /** Props for {@link GdsMapPinBadge}. */
 export interface GdsMapPinBadgeProps {
-  /** Curated accent driving the pin/icon color. Fixed sRGB, independent of theme. */
-  accent: GdsBadgeAccentName;
+  /** Curated accent driving the pin/icon color, from the theme's accent tokens. Required unless `colors` is given. */
+  accent?: GdsBadgeAccentName;
+  /** Explicit brand colours; they win over `accent` and `shade`. See {@link GdsMapPinColors}. */
+  colors?: GdsMapPinColors;
   /** A canonical `GdsIcons` key, or any externally-sourced icon element (outline style, matching stroke recommended). */
   icon: GdsIconKey | ReactNode;
   /** Accessible name (e.g. "Riverside Library — books"). Never derive from an icon library's import name. */
@@ -89,11 +89,6 @@ export type GdsMapPinState = 'idle' | 'hovered' | 'selected' | 'approximate';
 
 const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
 
-/** One step down the accent shade ladder, saturating at `deepest` — used by the hovered state. */
-const DEEPER_SHADE: Record<GdsBadgeAccentShade, GdsBadgeAccentShade> = {
-  base: 'deep', deep: 'deeper', deeper: 'deepest', deepest: 'deepest',
-};
-
 const PIN_HEAD_CENTER_OFFSET = GDS_PIN_HEAD_CENTER_OFFSET;
 
 const ICON_SCALE = GDS_PIN_ICON_SCALE;
@@ -113,11 +108,13 @@ const EMOJI_DISC_FILL = 'var(--mantine-color-dark-7)';
  * <GdsMapPinBadge accent="forest" icon={<IconBook />} label="Riverside Library — books" filled />
  * <GdsMapPinBadge accent="forest" icon="Habit" label="Trailhead" filled fillOpacity={0.85} />
  * <GdsMapPinBadge accent="forest" shade="deeper" icon={<IconCoffee />} label="Harbour Café — coffee" filled />
+ * <GdsMapPinBadge colors={{ accent: brand.primary }} icon="Location" label="Our shop" filled />
  * <GdsMapPinBadge accent="terracotta" icon={<IconCoffee />} emoji="☕" label="Pivot Point Coffee" />
  * ```
  */
 export function GdsMapPinBadge({
   accent,
+  colors,
   icon,
   label,
   filled = false,
@@ -128,12 +125,7 @@ export function GdsMapPinBadge({
   iconStyle,
   state = 'idle',
 }: GdsMapPinBadgeProps) {
-  // Token reference with axis-derived fallback, never hand-typed (would drift from the axis).
-  const accentColor = `var(--gds-accent-${accent}-${shade}, ${gdsResolvedAccentFallback[`--gds-accent-${accent}-${shade}`]})`;
-  // Hovered darkens the stroke only; fill and icon keep accentColor untouched.
-  const hoverStrokeShade = DEEPER_SHADE[shade];
-  const hoverStrokeColor = `var(--gds-accent-${accent}-${hoverStrokeShade}, ${gdsResolvedAccentFallback[`--gds-accent-${accent}-${hoverStrokeShade}`]})`;
-  const inverseColor = 'var(--gds-text-on-inverse, var(--mantine-color-white))';
+  const { accent: accentColor, hover: hoverStrokeColor, onAccent: inverseColor } = resolveGdsMapPinColors({ accent, shade, colors });
   const resolvedIconStyle = useGdsBadgeIconStyle(iconStyle);
   // A marker with no emoji keeps its Tabler icon even in emoji mode.
   const useEmoji = resolvedIconStyle === 'emoji' && Boolean(emoji);
@@ -162,7 +154,7 @@ export function GdsMapPinBadge({
   // State resolves to silhouette properties only — never to the fill or the icon color.
   const pinStroke = state === 'hovered' || state === 'selected' ? GDS_PIN_EMPHASIS_STROKE : 1.75;
   const pinStrokeColor = state === 'hovered' ? hoverStrokeColor
-    : state === 'approximate' ? EMOJI_DISC_FILL
+    : state === 'approximate' ? GDS_PIN_NEUTRAL_COLOR
     : accentColor;
   const pinDash = state === 'approximate' ? GDS_PIN_APPROXIMATE_DASH : undefined;
   // Scale origin is the tail tip so the anchored coordinate doesn't drift.

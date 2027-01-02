@@ -28,6 +28,8 @@ export interface GdsPinSystemReferenceProps {
 
 const DEFAULT_ACCENTS: GdsAccentName[] = ['ocean', 'teal', 'grape', 'forest'];
 
+const BRAND_PIN_COLORS = { accent: 'var(--gds-brand-primary)', onAccent: 'var(--gds-brand-primary-fg)' };
+
 /**
  * The pin system: anatomy, composition modes, and a measured accent × shade matrix.
  *
@@ -71,6 +73,19 @@ export function GdsPinSystemReference({
           reuses the accent. Emoji: a fixed dark-neutral disc with an accent ring — OS-rendered glyphs
           have colours GDS cannot control, so their legibility must not depend on the active accent.
         </Text>
+      </Stack>
+
+      <Stack gap="text-gap-tight">
+        <Text fw={700}>Brand colours</Text>
+        <Text size="sm">
+          A brand colour outside the curated accents goes in <Code>colors</Code>, on the badge and on a
+          map marker. These pins use the primary colour of the active theme.
+        </Text>
+        <Group gap="inline-gap-loose" align="center">
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand outline" size={56} />
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand filled" size={56} filled />
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand hovered" size={56} filled state="hovered" />
+        </Group>
       </Stack>
 
       <Stack gap="text-gap-tight">
