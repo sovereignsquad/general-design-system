@@ -111,7 +111,7 @@ afterEach(() => {
 
 const manifest = (extra = {}, rawCssValues = { enabled: true }) => ({
   schemaVersion: 1,
-  gdsVersion: '7.21.0',
+  gdsVersion: '7.22.0',
   productArchetype: 'public',
   requiredContracts: ['DiscoveryShell'],
   localAdapters: [],

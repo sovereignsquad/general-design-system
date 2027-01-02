@@ -13,12 +13,10 @@ All notable policy changes to the General Design System are recorded here.
 - The thumb of `GdsSlider` and `GdsRatingScale` has the name of the field; it had none. So has the clear button of `GdsDateInput`, `GdsDateTimeInput`, `GdsDateRangeInput` and `AdminFileUpload`.
 - `verify:accessibility-runtime` measured the focus ring in a page without focus, where no ring is drawn, and accepted any border colour instead. It gives every control keyboard focus now. All of them draw the ring, the search button too.
 - `verify:touch-target-floor-runtime` measures on a touch screen and counts what takes the press: labels, the box of a field and the room around a small control. The budget is 49, down from 252.
+- It also fails when a checkbox, radio or switch is not beside its label, or the text of a field of one line is not in its middle.
 - `verify:viewport-reachability-runtime` also checks every page in Arabic, and emulates a touch screen.
 - All three run on every push to `main` and in `verify:release`. None did before.
-
-### Every export of two packages stays documented (#1361)
-
-- `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
+- `verify:button-motion-runtime` no longer misses a short click motion on a busy machine.
 
 ### One gutter on ordinary pages (#1356)
 
@@ -41,6 +39,12 @@ All notable policy changes to the General Design System are recorded here.
 - The header band of a `ProductCard` reaches both edges of the card in themes with a header band or rule, such as Amber and Neon Night.
 - `BrowseSurface` and `ArticleShell` break a word longer than the screen; in German they made the page scroll sideways. `verify:viewport-reachability-runtime` also checks every page in German.
 - The theme builder of the reference site is in all languages.
+
+## 7.22.0 - 2027-01-02 — Boards, grouped pages and sign-in pages that use the whole screen, and parts for a shop page
+
+### Every export of two packages stays documented (#1361)
+
+- `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
 
 ### A check for unused screen space (#1276)
 
