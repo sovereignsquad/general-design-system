@@ -16,6 +16,16 @@ export const patternGuidance: Record<string, Omit<GdsUsageGuidanceProps, 'headin
     dos: ['Place the switch where it can be found without zooming.'],
     donts: ['Do not size text in pixels, because it does not follow the mode.'],
   },
+  'gds-map-panel': {
+    whenToUse: 'A map next to or above a list of places, where people move the map and need a way back.',
+    whenNotToUse: 'For one fixed place with nothing to explore, use GdsMap alone.',
+    states: [
+      { name: 'No place in view', description: 'The map was moved away from every place. The message points to Reset.' },
+      { name: 'No map images', description: 'The pins, the list and a button to try again stay usable.' },
+    ],
+    dos: ['Keep the list of the same places near the map, for people who cannot use a map.'],
+    donts: ['Do not add a second set of zoom buttons.'],
+  },
   'pane-layout': {
     whenToUse: 'A list with its content, such as messages, tasks or projects, in an app that fills the screen.',
     whenNotToUse: 'For a page that people read from top to bottom, use a page frame. For one panel beside a page, use GdsSidePanelLayout.',

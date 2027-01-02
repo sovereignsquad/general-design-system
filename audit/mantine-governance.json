@@ -31,6 +31,7 @@
       "declaredIn": "gdsTheme.black",
       "value": "#111827",
       "files": [
+        "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/PartnerDiscovery.tsx",
         "packages/gds-theme/src/filled-hover.ts"
       ]
@@ -129,7 +130,6 @@
       "classification": "ungoverned",
       "why": "GDS does not change gdsTheme.colors.dark.6 from Mantine's default",
       "files": [
-        "packages/gds-core/src/MediaWithFallback.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-theme/styles.css"
       ]
@@ -146,7 +146,7 @@
         "packages/gds-core/src/EditorialCard.tsx",
         "packages/gds-core/src/EditorialHero.tsx",
         "packages/gds-core/src/GdsBadge.tsx",
-        "packages/gds-core/src/GdsMap.client.tsx",
+        "packages/gds-core/src/GdsMapPinBadge.shared.ts",
         "packages/gds-core/src/GdsMapPinBadge.tsx",
         "packages/gds-core/src/MeaningBadge.tsx",
         "packages/gds-core/src/ProviderCTA.tsx",
@@ -221,6 +221,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
+        "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/icons.ts",
         "packages/gds-theme/styles.css"
       ]
@@ -340,7 +341,7 @@
       "classification": "ungoverned",
       "why": "no GDS theme field maps to this variable",
       "files": [
-        "packages/gds-core/src/MediaPreviewCard.tsx"
+        "packages/gds-core/src/MediaPreviewPlaceholder.client.tsx"
       ]
     },
     {
@@ -589,6 +590,7 @@
       "files": [
         "packages/gds-core/src/ChoiceChip.tsx",
         "packages/gds-core/src/GdsChoiceControls.tsx",
+        "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/PublicNav.tsx",
         "packages/gds-core/src/SafeStyles.tsx",
         "packages/gds-theme/src/GdsProvider.tsx",
@@ -661,8 +663,7 @@
         "packages/gds-core/src/GdsGeneratedMark.tsx",
         "packages/gds-core/src/GdsGeneratedThumbnail.tsx",
         "packages/gds-core/src/GdsIconBadge.tsx",
-        "packages/gds-core/src/GdsMap.client.tsx",
-        "packages/gds-core/src/GdsMapPinBadge.tsx",
+        "packages/gds-core/src/GdsMapPinBadge.shared.ts",
         "packages/gds-core/src/GdsMessageThread.tsx",
         "packages/gds-core/src/ListingCard.tsx",
         "packages/gds-core/src/MeaningBadge.tsx",
@@ -834,6 +835,7 @@
       "reviewBy": "2027-08-01",
       "files": [
         "packages/gds-core/src/GdsMap.client.tsx",
+        "packages/gds-core/src/GdsMapPanel.client.tsx",
         "packages/gds-core/src/MapPanel.tsx",
         "packages/gds-theme/src/axes.ts",
         "packages/gds-theme/src/length.ts",

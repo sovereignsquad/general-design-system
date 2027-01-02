@@ -1,11 +1,11 @@
 {
-  "evaluated": 1728,
-  "gapCount": 329,
+  "evaluated": 1747,
+  "gapCount": 328,
   "excludedCount": 117,
   "byKind": {
     "prop": {
-      "evaluated": 1528,
-      "gaps": 297
+      "evaluated": 1547,
+      "gaps": 296
     },
     "variant": {
       "evaluated": 190,
@@ -17,7 +17,7 @@
     }
   },
   "unmodelled": [],
-  "budget": 329,
+  "budget": 328,
   "gaps": [
     {
       "atom": "ContentOpsSectionProps.tone=critical",
@@ -1872,7 +1872,7 @@
       "kind": "variant",
       "source": {
         "file": "packages/gds-core/src/GdsMap.client.tsx",
-        "line": 44
+        "line": 63
       },
       "unmet": [
         {
@@ -2194,7 +2194,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2208,21 +2208,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
-      },
-      "unmet": [
-        {
-          "obligation": "jsdoc",
-          "why": "no JSDoc block above the declaration"
-        }
-      ]
-    },
-    {
-      "atom": "ListingCardProps.description",
-      "kind": "prop",
-      "source": {
-        "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2236,7 +2222,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2250,7 +2236,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2264,7 +2250,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2278,7 +2264,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2292,7 +2278,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2306,7 +2292,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2320,7 +2306,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2334,7 +2320,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2348,7 +2334,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2362,7 +2348,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2376,7 +2362,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2390,7 +2376,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2404,7 +2390,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2418,7 +2404,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2432,7 +2418,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2446,7 +2432,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2460,7 +2446,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2474,7 +2460,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2488,7 +2474,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2502,7 +2488,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2516,7 +2502,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ListingCard.tsx",
-        "line": 51
+        "line": 87
       },
       "unmet": [
         {
@@ -2670,7 +2656,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2684,7 +2670,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2698,7 +2684,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2712,7 +2698,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2726,7 +2712,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2740,7 +2726,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaCard.tsx",
-        "line": 14
+        "line": 15
       },
       "unmet": [
         {
@@ -2894,7 +2880,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/MediaWithFallback.tsx",
-        "line": 16
+        "line": 17
       },
       "unmet": [
         {
@@ -3328,7 +3314,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 23
+        "line": 24
       },
       "unmet": [
         {
@@ -3342,7 +3328,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 23
+        "line": 24
       },
       "unmet": [
         {
@@ -3356,7 +3342,7 @@
       "kind": "prop",
       "source": {
         "file": "packages/gds-core/src/ProductCard.tsx",
-        "line": 23
+        "line": 24
       },
       "unmet": [
         {
