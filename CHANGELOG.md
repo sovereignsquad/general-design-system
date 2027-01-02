@@ -41,6 +41,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - `verify:focus-ring-runtime` waits for the stylesheet instead of a fixed time. When a ring is wrong, it prints the offset token, the matching rules and the running animations.
 
+### Two nightly checks that proved nothing (#1310)
+
+- `verify:word-wrap-runtime` gives every label specimen each language's longest messages and its longest word, and covers a button with text and an icon in its label. Since 7.19.0 text-only labels wrap by another rule, so nothing exercised the accessibility mode rule.
+- The planted fault for a target under the sticky header builds again; an unused variable stopped it before the check ran.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

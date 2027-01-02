@@ -2186,7 +2186,8 @@ export const RUNTIME_GATE_MUTANTS = [
       claim: 'Detects a #fragment jump that leaves its target under the fixed header (#1044)',
       file: 'packages/gds-core/src/DiscoveryShell.tsx',
       find: "useGdsScrollPadding('top', scrollOffset);",
-      replace: "useGdsScrollPadding('top', '0px');",
+      // Still reads the variable: an unused one fails the type build before the gate runs.
+      replace: "useGdsScrollPadding('top', scrollOffset && '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }, {
