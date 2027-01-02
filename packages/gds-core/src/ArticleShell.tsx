@@ -26,8 +26,8 @@ export interface ArticleShellProps {
 export function ArticleShell({ eyebrow, title, lead, meta, sideRail, children }: ArticleShellProps) {
   return (
     <Container size="var(--gds-layout-content-width, var(--container-size-lg))" py="section-gap-xloose">
-      <Group align="flex-start" gap="inline-gap-xloose" wrap="nowrap">
-        <Stack gap="stack-gap-loose" maw="var(--gds-layout-reading-max-width, 760px)" flex={1}>
+      <Group align="flex-start" justify="center" gap="inline-gap-xloose" wrap="nowrap">
+        <Stack gap="stack-gap-loose" maw="var(--gds-layout-reading-max-width, 760px)" flex={1} data-gds-fit="reading">
           <Stack gap="stack-gap-tight">
             {eyebrow ? (
               <Text size="sm" c="dimmed" data-gds-text-role="overline">

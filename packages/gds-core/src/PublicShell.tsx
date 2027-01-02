@@ -273,6 +273,7 @@ export function PublicShell({
     <AppShell
       style={containerStyle}
       className={classNames?.root}
+      data-gds-page-shell=""
       header={{ height: headerSize }}
       footer={footerSize ? { height: footerSize } : undefined}
       padding={0}

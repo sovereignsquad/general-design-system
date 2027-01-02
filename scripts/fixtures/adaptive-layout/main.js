@@ -2,11 +2,12 @@
 import '@sovereignsquad/gds-theme/styles.css';
 import { createElement as h, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Box, Button, Card, NavLink, PasswordInput, Text, TextInput } from '@mantine/core';
+import { Box, Button, Card, Container, NavLink, PasswordInput, Text, TextInput } from '@mantine/core';
 import {
-  AuthShell, CardTitle, DiscoveryShell, GdsAnchoredLayout, GdsChatComposer, GdsEntryLayout, GdsGrid, GdsIcons, GdsMessageThread, GdsPaneButton, GdsPaneLayout,
-  GdsStack, GdsTabNav, GdsWizardStepper, KanbanBoard, SidebarNav, SidebarNavItem, SidebarNavSection, useGdsPanes,
+  ArticleShell, AuthShell, CardTitle, DiscoveryShell, GdsAnchoredLayout, GdsBleed, GdsChatComposer, GdsEntryLayout, GdsGrid, GdsIcons, GdsMessageThread, GdsPaneButton, GdsPaneLayout,
+  GdsStack, GdsTabNav, GdsWizardStepper, KanbanBoard, PageBand, PublicShell, SidebarNav, SidebarNavItem, SidebarNavSection, useGdsPanes,
 } from '@sovereignsquad/gds-core';
+import { AppShell, PageHeader } from '@sovereignsquad/gds-admin';
 import { GdsProvider } from '@sovereignsquad/gds-theme';
 
 const query = new URLSearchParams(window.location.search);
@@ -143,15 +144,31 @@ const FIT = {
   short: () => h(Box, { maw: '20rem' }, 'Nothing to do today.'),
 };
 
-const panes = screen !== 'page' && !FIT[screen];
+// Ordinary pages in a padded shell: one gutter, however their containers are nested.
+const cards = h(GdsGrid, { columns: 'auto-fit', minColumnWidth: 'card' }, many(18).map((index) => h(Card, { key: index, withBorder: true }, h(CardTitle, { order: 3 }, `Order ${index}`), h(Text, { size: 'sm' }, 'Two parts are ready and one is on its way.'), h(Button, { variant: 'default' }, 'Open'))));
+const article = (rail) => h(ArticleShell, { eyebrow: 'Guide', title: 'How an article reads', lead: 'One column of text at a width that is easy to read.', sideRail: rail && h(Text, null, 'On this page') }, lines);
+const ORDINARY = {
+  article: () => article(query.has('rail')),
+  // `data-inset` stands one gutter inside its nearest `data-edge`, or the area beside the navigation.
+  edges: () => h(Container, { fluid: true, w: '100%' },
+    h(Text, { 'data-inset': '' }, 'In the page'),
+    h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'In a nested container')),
+    h(GdsBleed, { 'data-edge': 'bleed' }, h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'In a part that reaches the edges'))),
+    h(Box, { bg: 'var(--gds-bg-brand)', 'data-edge': '' }, h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'On a coloured ground'))),
+    h(Card, { padding: 0, 'data-edge': '' }, h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'In a card without padding'))),
+    h(PageBand, { title: 'Band' }, h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'In a band across the page')))),
+  admin: () => h(Container, { fluid: true }, h(GdsStack, { gap: 'lg' }, h(PageHeader, { title: 'Orders', description: 'Every order of this week.' }), h(Container, { fluid: true, w: '100%' }, cards))),
+};
+
+const panes = !ORDINARY[screen] && screen !== 'page' && !FIT[screen];
 const bare = screen === 'signin' || (screen === 'questions' && !query.has('shell'));
-const body = { chat: Chat, board: Board, settings: Settings, signin: SignIn, questions: Questions, ...FIT }[screen];
+const body = { chat: Chat, board: Board, settings: Settings, signin: SignIn, questions: Questions, ...FIT, ...ORDINARY }[screen];
 createRoot(document.getElementById('root')).render(
   h(GdsProvider, {
     locale: query.get('locale') ?? 'en',
     defaultColorScheme: query.get('scheme') ?? 'light',
     accessibilityMode: { defaultEnabled: query.has('enlarged') },
-  }, bare ? h(body) : h(DiscoveryShell, {
+  }, bare ? h(body) : query.has('public') ? h(PublicShell, { brand: 'Site', containerSize: '100%', hero: screen === 'edges' && h(PageBand, { title: 'Hero' }, h(Container, { fluid: true, w: '100%' }, h(Text, { 'data-inset': '' }, 'In a band in the hero slot'))) }, h(body)) : screen === 'admin' ? h(AppShell, { logoText: 'Workspace', primaryNavigation: navigation }, h(body)) : h(DiscoveryShell, {
     navigation: 'adaptive',
     contentLayout: panes ? 'anchored' : undefined,
     shellPadding: panes ? 0 : undefined,

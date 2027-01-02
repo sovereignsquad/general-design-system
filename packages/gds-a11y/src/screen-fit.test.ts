@@ -102,6 +102,34 @@ describe('measureGdsScreenFit', () => {
     expect(faults(page('16,0,776,800', declared))).toEqual(['off-centre']);
   });
 
+  it('counts a lower side rail as used, and text beside it as centred with it', () => {
+    const page = (rail: string, more = '') => el('main', '0,0,1440,900', el('div', '0,0,1440,800', el('article', '16,0,1136,800', text('16,0,1136,800'), more) + rail));
+    expect(faults(page(''))).toEqual(['narrow']);
+    expect(faults(page(text('1152,0,1424,200')))).toEqual([]);
+    const reading = (rail: string) => el('main', '0,0,1440,900', el('div', '0,0,1440,800', el('article', '200,0,960,800', text('200,0,960,800'), 'data-gds-fit="reading"') + rail));
+    expect(faults(reading(''))).toEqual(['off-centre']);
+    expect(faults(reading(text('1000,0,1240,200')))).toEqual([]);
+  });
+
+  it('does not take a page for a reading page because of an article somewhere in it', () => {
+    const inner = el('div', '340,0,1100,800', text('340,0,1100,600') + el('div', '340,600,1100,800', 'Text', 'data-gds-fit="reading"'));
+    expect(faults(el('main', '0,0,1440,900', inner))).toEqual(['narrow']);
+  });
+
+  it('allows the padding of a card, up to the widest of a panel', () => {
+    tokens = { ...TOKENS, 'space-panel-padding-xloose': 32 };
+    const card = (inset: number, name = 'gds-paper') => el('main', '0,0,1440,900', el('div', '16,0,1424,800', el('p', `${16 + inset},0,${1424 - inset},800`, 'Text'), `class="${name}" style="padding: ${inset}px"`));
+    expect(faults(card(32))).toEqual([]);
+    expect(faults(card(32, 'wrapper'))).toEqual(['narrow']);
+    expect(faults(card(90))).toEqual(['narrow']);
+  });
+
+  it('ends the room of a part at a navigation that lies over its padding', () => {
+    const page = (left: number) => el('nav', '0,0,280,900', text('8,0,264,40')) + el('main', '0,0,1440,900', text(`${left},0,1424,800`), 'style="padding-left: 280px"');
+    expect(faults(page(296))).toEqual([]);
+    expect(faults(page(312))).toEqual(['narrow']);
+  });
+
   it('allows a centred form beside another column, and reports one that stands alone', () => {
     const form = (left: number) => el('div', '0,0,1440,900', el('div', `${left},0,1440,900`, el('div', `${left},100,1440,800`, el('div', `${(left + 1440) / 2 - 270},100,${(left + 1440) / 2 + 270},800`, text('0,100,9,800')), 'data-gds-entry-body'), 'data-gds-entry-part="form"'));
     expect(faults(el('div', '0,0,720,900', text('16,100,704,800'), 'data-gds-entry-part="explanation"') + form(720))).toEqual([]);
