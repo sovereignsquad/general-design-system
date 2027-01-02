@@ -151,7 +151,7 @@ describe('DetailFactsTable (issue 711)', () => {
 
   it('resolves the default schema through a non-English locale', () => {
     renderWithGds(<DetailFactsTable />, { locale: 'ar', messages: ar });
-    expect(screen.getByText('جمهور')).toBeInTheDocument();
+    expect(screen.getByText('الفئة المستهدفة')).toBeInTheDocument();
     expect(screen.getAllByText('غير مؤكد — يُرجى سؤال مزود الخدمة')).toHaveLength(9);
   });
 
