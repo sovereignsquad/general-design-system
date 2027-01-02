@@ -4,10 +4,6 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
-### Every export of two packages stays documented (#1361)
-
-- `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
-
 ### One gutter on ordinary pages (#1356)
 
 - **What you will see:** pages in `DiscoveryShell`, `DocsShell` and `AppShell` that hold their content in a `Container` are wider. Content starts 16px from the screen or the navigation, where it started 32px from it: a phone of 390px shows 358px of content, up from 326px. More cards can fit beside each other, and text wraps later.
@@ -29,6 +25,12 @@ All notable policy changes to the General Design System are recorded here.
 - The header band of a `ProductCard` reaches both edges of the card in themes with a header band or rule, such as Amber and Neon Night.
 - `BrowseSurface` and `ArticleShell` break a word longer than the screen; in German they made the page scroll sideways. `verify:viewport-reachability-runtime` also checks every page in German.
 - The theme builder of the reference site is in all languages.
+
+## 7.22.0 - 2027-01-02 — Boards, grouped pages and sign-in pages that use the whole screen, and parts for a shop page
+
+### Every export of two packages stays documented (#1361)
+
+- `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
 
 ### A check for unused screen space (#1276)
 
