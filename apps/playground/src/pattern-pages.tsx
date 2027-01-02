@@ -1,4 +1,4 @@
-import { GdsMap, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
+import { GdsMap, GdsMapPanel, getGdsMarkerBounds } from '@sovereignsquad/gds-core/map';
 import { GdsPinSystemReference, GdsMotionSystemReference, GdsShapeElevationSystemReference, GdsDensitySpacingSystemReference, GdsThemeGeometryReference, GdsIconSystemReference, GdsPictogramSystemReference, gdsNeutralPictograms, GdsTypographySystemReference, GdsColorSystemReference, GdsAccessibilitySystemReference, GdsButtonFeedbackReference, GdsInlineLink, GdsPageContents } from '@sovereignsquad/gds-core';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useHref, useNavigate } from 'react-router';
@@ -125,6 +125,7 @@ import {
   ListingCard,
   MapPanel,
   MediaCard,
+  MediaPreviewCard,
   MediaField,
   MetricCard,
   NotificationCenter,
@@ -232,6 +233,7 @@ import {
   GdsConfirmProvider,
   GdsTabNav,
   GdsCompareButton,
+  GDS_GENERATED_CANVAS_WASH_RATIO,
   GdsGeneratedThumbnail,
   GdsGeneratedHero,
   gdsBadgeAccentColors,
@@ -280,7 +282,7 @@ import {
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
 import { VibeThemePicker, GdsBrandScope, getGdsThemeColors, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
-import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
+import type { GdsCategoryDefinition, GdsGlyphKey } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
   AdminSelect,
@@ -1510,6 +1512,69 @@ function BadgeCardCompositionDemo() {
   );
 }
 
+function ListingCardContractDemo() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <SectionPanel title="A full card and the smallest one" description="The full card fills every expected slot, over a bright picture. The smallest one has a title and an action, and leaves no gap where the rest would be.">
+      <GdsGrid columns={{ base: 1, sm: 2 }}>
+        <ListingCard
+          title="Riverside Print Studio"
+          href="/general-design-system/patterns/public#entry-listing-card"
+          description="Six printing presses by the water, with lessons for beginners every evening."
+          image={
+            <GdsGeneratedThumbnail
+              seed="venue-riverside-print"
+              categories={[{ key: 'print', label: 'Printing', icon: 'Print' }]}
+              paletteSource="category"
+              accentPalette={['var(--gds-accent-teal-base)']}
+              tintWithBackground="var(--gds-bg-surface)"
+              mixRatio={GDS_GENERATED_CANVAS_WASH_RATIO}
+              badges="none"
+            />
+          }
+          mediaOverlay="New"
+          mediaAffordance={{ action: 'save', presentation: 'outline-on-media', onClick: () => setSaved((value) => !value) }}
+          saved={saved}
+          metadata={[
+            { id: 'location', label: 'Budapest', icon: <GdsIcons.Location size="1rem" stroke={1.75} /> },
+            { id: 'places', label: 'Places', value: '6' },
+          ]}
+          price="€24"
+          rating="4.8"
+          primaryAction={<SemanticButton action="confirm" label="Book" />}
+        />
+        <ListingCard title="Old Town Print Studio" mediaSeed="venue-old-town" primaryAction={<SemanticButton action="confirm" label="Book" />} />
+      </GdsGrid>
+    </SectionPanel>
+  );
+}
+
+function ListingCardSlotsDemo() {
+  return (
+    <SectionPanel title="An offer and an enrolment" description="The company, the headline, the state and the progress each have their own place on the card.">
+      <GdsGrid columns={{ base: 1, sm: 2 }}>
+        <ListingCard
+          title="Ten evening meals"
+          eyebrow="Riverside Bakery"
+          highlight="Feeds ten neighbours tonight"
+          description="Bread, soup and pastries from today, packed and ready to collect."
+          mediaSeed="offer-evening-meals"
+          metadata={[{ id: 'pickup', label: 'Pickup', value: '18:00' }]}
+          primaryAction={<SemanticButton action="preview" label="View offer" />}
+        />
+        <ListingCard
+          title="Pottery for beginners"
+          description="Short daily lessons, from wedging the clay to the first glaze."
+          mediaSeed="course-pottery"
+          status={{ label: 'Enrolled', tone: 'success' }}
+          progress={{ value: 45, label: 'Progress', detail: 'Day 14 of 30' }}
+          primaryAction={<SemanticButton action="preview" label="Continue" />}
+        />
+      </GdsGrid>
+    </SectionPanel>
+  );
+}
+
 function BadgeButtonAnchorDemo() {
   return (
     <SectionPanel title="Badges beside buttons" description="A count badge sits on the corner of a button or an icon button. The control keeps its own size and states the count in its accessible name. A plain badge can also sit beside a labeled button as a status echo.">
@@ -1540,7 +1605,7 @@ const MAP_PIN_MARKERS: Array<{
   id: string;
   position: { lat: number; lng: number };
   accent: keyof typeof gdsBadgeAccentColors;
-  icon: 'Location' | 'Course' | 'Gallery' | 'Verify';
+  icon: GdsGlyphKey;
   label: string;
 }> = [
   { id: 'cafe', position: { lat: 51.5079, lng: -0.0877 }, accent: 'ocean', icon: 'Location', label: 'Bankside café' },
@@ -1554,12 +1619,12 @@ const MAP_PIN_MARKERS: Array<{
 const MAP_PIN_DETAILS: Record<string, {
   category: string; categoryId: string; neighbourhood: string; summary: string;
   audience: string; priceEstimate?: string; lastChecked?: string;
-  verified?: boolean; categoryIcon: 'Location' | 'Course' | 'Gallery' | 'Verify';
+  verified?: boolean; categoryIcon: GdsGlyphKey;
 }> = {
   // Four different domains, deliberately: the pin system is domain-agnostic.
   cafe: { category: 'Coffee', categoryId: 'coffee', neighbourhood: 'Bankside', summary: 'Independent roastery with long tables and reliable wifi.', audience: 'All ages', priceEstimate: '~\u00a34 / visit', lastChecked: 'Checked last week', categoryIcon: 'Location' },
-  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'Course' },
-  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'Gallery' },
+  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'reading' },
+  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'art' },
   coworking: { category: 'Co-working', categoryId: 'coworking', neighbourhood: 'Borough', summary: 'Hot desks, bookable meeting rooms and a shared kitchen.', audience: '18+', priceEstimate: '~\u00a3180 / month', lastChecked: 'Checked last week', verified: true, categoryIcon: 'Verify' },
 };
 
@@ -1575,6 +1640,28 @@ function BadgeMapDemo() {
 // Extracted so the pin-system and gds-map entries each prove themselves independently.
 function PinSystemDemo() {
   return <GdsPinSystemReference />;
+}
+
+const MAP_PANEL_MARKERS = MAP_PIN_MARKERS.map((pin) => ({ id: pin.id, position: pin.position, accent: pin.accent, label: pin.label, icon: pin.icon }));
+
+function MapPanelStatesDemo() {
+  const [selectedId, setSelectedId] = useState<string>();
+  const phrase = useSitePhrase(useGdsTranslation().locale);
+  const markers = useMemo(() => MAP_PANEL_MARKERS.map((marker) => ({ ...marker, label: phrase(marker.label) })), [phrase]);
+  return (
+    <GdsStack gap="xl">
+      <GdsMapPanel
+        title={phrase('Nearby places')}
+        titleOrder={4}
+        status={<GdsBadge tone="neutral" label={`${phrase('On the map')}: ${markers.length}`} />}
+        height="320px"
+        markers={markers}
+        selectedMarkerId={selectedId}
+        onMarkerSelect={setSelectedId}
+      />
+      <GdsMapPanel title={phrase('New area')} titleOrder={4} height="240px" markers={[]} />
+    </GdsStack>
+  );
 }
 
 function MapSurfaceDemo() {
@@ -1618,6 +1705,7 @@ function MapSurfaceDemo() {
                 position: pin.position,
                 accent: pin.accent,
                 label: pin.label,
+                icon: MAP_PIN_DETAILS[pin.id].categoryIcon,
               }))}
               selectedMarkerId={selectedPinId}
               onMarkerSelect={(markerId) => setSelectedPinId((current) => (current === markerId ? undefined : markerId))}
@@ -2008,6 +2096,8 @@ function GeneratedImageryCardPlaceholderDemo() {
           price="€14"
           state="available"
         />
+        <MediaCard title="Riverside choir" description="No host photo on file yet — the listing still reads as finished." mediaSeed="listing-riverside-choir" />
+        <MediaPreviewCard title="Hand-thrown ceramic mug" alt="Hand-thrown ceramic mug" mediaSeed="product-ceramic-mug" aspectRatio="4:3" />
       </GdsInline>
     </SectionPanel>
   );
@@ -4185,6 +4275,7 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       );
     case 'listing-card':
       return (
+        <GdsStack gap="lg">
         <ListingCard
           title="Shared listing card"
           description="Governed metadata rows and consistent affordance placement."
@@ -4199,6 +4290,9 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
           interactiveMode="flip"
           revealContent={<BodyText>Flip-side content slot for extended context and compliance-safe disclosure text.</BodyText>}
         />
+        <ListingCardContractDemo />
+        <ListingCardSlotsDemo />
+        </GdsStack>
       );
     case 'share-button-group':
       return <ShareButtonGroup url="https://sovereignsquad.github.io/general-design-system/patterns" title="GDS pattern catalog" text="Inspect the shipped pattern inventory." compact />;
@@ -5134,6 +5228,8 @@ function renderEntryDemo(entry: PatternRegistryEntry) {
       return <GdsAccessibilitySystemReference />;
     case 'button-feedback':
       return <GdsButtonFeedbackReference />;
+    case 'gds-map-panel':
+      return <MapPanelStatesDemo />;
     case 'gds-map':
       return <MapSurfaceDemo />;
     case 'accent-contrast-matrix':

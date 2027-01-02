@@ -713,6 +713,9 @@ html[data-mantine-color-scheme='dark'] {
 :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):not([data-block]) {
   inline-size: var(--gds-primary-action-width, auto);
 }
+[data-gds-primary-action-slot='fill'] > .mantine-Button-root {
+  flex: 1 1 auto;
+}
 .gds-card::before, .gds-card::after {
   content: '';
   position: absolute;
@@ -1053,6 +1056,69 @@ html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-paper:where(:
 html[data-mantine-color-scheme='dark'][data-gds-theme-preset] .gds-card:where(:not([data-gds-fixed-tone])) {
   background: var(--gds-vibe-card,
     linear-gradient(145deg, color-mix(in srgb, var(--gds-vibe-surface) 88%, black), color-mix(in srgb, var(--gds-vibe-surface) 76%, var(--gds-vibe-primary) 14%)));
+}
+
+/*
+ * GdsMapBasemapWash over a GdsMap: the tiles alone lose saturation and let the canvas colour
+ * through. Pins, previews, the place list and the credit keep their colours.
+ */
+[data-gds-map-basemap-wash-host]:has([data-gds-map]) {
+  --gds-map-backdrop: var(--gds-vibe-canvas, var(--gds-bg-canvas));
+}
+
+[data-gds-map-basemap-wash-host] [data-gds-map] .leaflet-tile-pane {
+  filter: saturate(var(--gds-map-wash-saturation));
+  opacity: calc(1 - var(--gds-map-wash-tint));
+}
+
+[data-gds-map-basemap-wash-host]:has([data-gds-map]) > [data-gds-map-basemap-wash] {
+  display: none;
+}
+
+/* Messages and zoom buttons of GdsMapPanel, over the map. */
+[data-gds-map-note] {
+  position: absolute;
+  inset-block-end: var(--gds-space-sm);
+  inset-inline-start: var(--gds-space-sm);
+  /* Clears the zoom buttons. */
+  max-inline-size: calc(100% - 3 * var(--gds-space-sm) - var(--gds-control-height-md));
+  max-block-size: calc(100% - 2 * var(--gds-space-sm));
+  overflow-y: auto;
+  padding-inline: var(--gds-space-md);
+  background: var(--gds-bg-card, var(--mantine-color-body));
+  border-radius: var(--gds-radius-panel);
+  box-shadow: var(--gds-elevation-panel);
+}
+
+[data-gds-map-note='cover'] {
+  inset: 0;
+  max-inline-size: none;
+  max-block-size: none;
+  display: grid;
+  place-content: center;
+  box-shadow: none;
+}
+
+/* A short message needs no mark, which leaves more of the map in sight. */
+[data-gds-map-note=''] > [data-gds-state-block] {
+  padding-block: var(--gds-space-sm);
+}
+[data-gds-map-note=''] > [data-gds-state-block] > :first-child {
+  display: none;
+}
+
+html[data-gds-theme-preset] [data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled]:where(:not([data-gds-fixed-tone])),
+[data-gds-map-panel] .mantine-Button-root[data-variant='default'][data-disabled] {
+  background: var(--gds-control-disabledBg, var(--mantine-color-gray-2));
+  border-color: var(--gds-control-disabledBg, var(--mantine-color-gray-2));
+  color: var(--gds-control-disabledText, var(--mantine-color-gray-6));
+  cursor: not-allowed;
+}
+
+[data-gds-map-zoom] {
+  position: absolute;
+  inset-block-start: var(--gds-space-sm);
+  inset-inline-end: var(--gds-space-sm);
 }
 
 /* GdsMap docks the selected-pin preview when its container is narrower than 480px (phones):
@@ -2985,6 +3051,14 @@ html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-t
    1em-default box with absolutely-positioned, centered layers. Corner layers
    offset via transform; the optional cutout is a CSS mask (geometry, survives
    forced-colors and gradient page backgrounds), never a painted ring. */
+[data-gds-map-pin-button] {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gds-control-height-md);
+  min-block-size: var(--gds-control-height-md);
+  border-radius: var(--gds-radius-md);
+}
+
 [data-gds-badge-stack] {
   position: relative;
   display: inline-block;
@@ -3426,7 +3500,8 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   vertical-align: middle;
 }
 :where(.gds-prose a) { color: var(--gds-text-link); }
-.gds-prose :where(a) { text-decoration: underline; }
+.gds-prose :where(a:not(.mantine-Button-root)) { text-decoration: underline; }
+.gds-prose :where(.mantine-Button-root, .mantine-Badge-root) { overflow-wrap: normal; }
 :where(.gds-prose blockquote) {
   margin-inline: 0;
   padding-inline-start: var(--gds-space-md);

@@ -4,6 +4,78 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### A server-drawn thumbnail without badges (#682)
+
+- `buildGdsThumbnailSvg` takes `badges: 'none'`, as `GdsGeneratedThumbnail` does: the picture alone, without the scrim, the category pill and its text. The default draws the badges as before.
+
+### Map pins in a brand colour (#681)
+
+- `GdsMapPinBadge` and `GdsMapMarker` take `colors={{ accent, onAccent }}`. It wins over `accent` and `shade`, and `accent` can then be left out of the badge. The icon on a filled pin is white or black, whichever reads better on the colour.
+- `resolveGdsMapPinColors` returns the colours of a pin for a map that draws its own. The dashed edge of an approximate pin has a literal fallback colour, so it is drawn in an image without a stylesheet.
+
+### Racket pictograms, and marks named by a string (#737)
+
+- The activity family has `padel`, `squash` and `tennis-racket`. `tennis` stays the ball.
+- Badges, map pins and generated pictures take a pictogram key as `icon`, next to the `GdsIcons` keys, so a category table kept as data can name any shipped mark. `isGdsGlyphKey` checks a key and `renderGdsGlyph` draws one.
+- `GdsMapMarker` takes an `icon`, drawn in the pin. Without one the pin has a dot, as before.
+- The sport table has `Padel` and `Squash` with their own colour and racket. Text that mentions padel was shown as Tennis.
+- `isGdsIconKey` and the pictogram key checks no longer accept names every object has, such as `constructor`.
+
+### Pins keep their colour on a washed map, and are readable in dark mode (#681)
+
+- `GdsMapBasemapWash` over a `GdsMap` washes the map pictures only. It also greyed the pins, the place list and the map credit, and drew a grey box behind them.
+- A filled `GdsMapPinBadge` and a `GdsMap` marker take the icon colour the theme pairs with the accent. In dark mode the icon was white on a light pin, at less than 4.5:1.
+
+### A media slot without media draws a generated picture, everywhere (#714)
+
+- **Changed look:** `MediaWithFallback` shows a generated picture when its image is missing or fails, where it showed a dark box with initials. `fallback` still replaces it. An empty `alt` without a `fallbackLabel` makes it decorative.
+- **Changed look:** `MediaPreviewCard` without media shows a generated picture with a "No media" line, where it showed a grey block. Its texts are translated. Loading, error and `hideWhenNoMedia` are unchanged.
+- **Changed look:** a `ProductCard` with `variant="media-top"` or `media-left` and no `media` shows a generated picture. Other variants are unchanged.
+- `MediaCard` no longer needs an `image`.
+- `mediaSeed` on `MediaCard`, `MediaPreviewCard`, `ProductCard`, `PublicProductCard`, `PublicFoodCard` and `EditorialHero`, and `fallbackSeed` on `MediaWithFallback`, keep the picture when a title changes.
+- `PublicFoodCard` drew its picture from the browser window's name, so every dish had the same one. It uses the title.
+- `accentPalette` on the generated pictures and their palette functions picks one of several accents by `seed`, and `GDS_GENERATED_CANVAS_WASH_RATIO` is the share for a pale tile.
+
+### Listing card: eyebrow, highlight, status and progress (#811)
+
+- `ListingCard` `eyebrow` is one line of context before the title, such as the company that makes an offer. It is not a heading.
+- `highlight` is one emphasised statement between the title and the description. Its colour is the new role `--gds-listing-highlight`, the brand accent at 4.5:1 or more on the card in every preset and scheme. The accessibility report fails a preset that misses it.
+- `status` is a badge in the header row, `neutral` unless a tone is given. No badge shows without it.
+- `progress` is one labelled meter with a localized value and an optional `detail` line.
+- The description keeps its own line limit. A card that is a link, a button or a flip card is described by these slots.
+- A card without them has the same markup as before.
+
+### What a listing card carries (#689)
+
+- `COMPONENTS_AND_PATTERNS.md` states which `ListingCard` slots are required, expected and optional, and what the card does without each.
+- **Changed look:** without a price, a rating and a score, the primary action takes the whole width of the footer. A card with nothing in its footer ends after its content, where it kept an empty row.
+- **Changed name:** a save or share control without an `ariaLabel` is named after the listing, "Save Riverside Padel Club", in the reader's language, where every card had the same "Save" in English. Tests that look for "Save" need the new name.
+- A save button states whether it is pressed. `saved` also applies to a save control on the picture.
+- With a save control on the picture and one in the footer, only the one on the picture shows.
+- The overlay and the control on the picture follow the reading direction. Metadata icons are hidden from screen readers.
+- A price of `0` shows.
+
+### Map panel (#686)
+
+- `GdsMapPanel` from `@sovereignsquad/gds-core/map` is a map with its frame: a heading, a `status` slot, a reset, zoom buttons, and a separate message for loading, no place in this view, no map images and no map. It opens on the places it shows, and `resolveGdsMapView` gives the same view to a frame of your own.
+- Markers without a valid position no longer stop the panel's map: they are left out, counted in a visible line and named in a development warning.
+- `GdsMap` has `mapRef` (`setView`, `fitBounds`, `zoomIn`, `zoomOut`), `maxFitZoom`, `overlay`, `listLabel` and `onTilesFailedChange`. `onViewportChange` also gives the visible bounds.
+- **Fixed:** `onViewportChange` reported a fit to bounds and a resize as a move by the user. It says `programmatic`.
+- **Fixed:** selecting a marker or changing the theme threw away the place a person had moved the map to.
+- **Fixed:** a map that started without a size kept a wrong view after it got one.
+- The texts of `GdsMap` are translated. They were English in every language.
+- **Changed look:** "Try loading imagery again" on a map without images is a standard button, where it was a pill.
+- `StateBlock` and `MissingDataPrompt` align their text with the reading direction, where a compact one was always left-aligned.
+
+### A map pin as a button (#1188)
+
+- `GdsMapPinButton` is a `GdsMapPinBadge` that can be pressed, with `onClick` and `pressed`. It has the touch target and focus ring of other controls and no browser button box. The pins on the surfaces live proof use it.
+
+### Buttons and badges inside prose (#819)
+
+- A `Button` that is a link is no longer underlined inside `GdsProse`, and a `Button` or `GdsBadge` there looks as it does outside.
+- `npm run verify:prose-runtime` measures every element `GdsProse` covers in a browser: values from tokens in light and dark, no sideways scroll at 320px, and the table role.
+
 ### Columns make room for enlarged text (#1221)
 
 - **What you will see, in accessibility mode only:** the sidebar of `DiscoveryShell`, `DocsShell` and `AppShell` and the rail of `DocsPageShell` stand beside the content only where the text keeps its room. At 200% the sidebar is in the menu below 1536px, and the section list is above the text below 2400px. At 1280px the text had a column of 352px beside them and headings broke letter by letter; it has 1216px now. Without the mode nothing changes.

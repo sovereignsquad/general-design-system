@@ -146,6 +146,7 @@ import {
   IconFileInfo,
   createReactComponent,
 } from '@tabler/icons-react';
+import { resolveGdsIconSizeProps } from './icon-sizes';
 import { createElement } from 'react';
 
 /**
@@ -483,7 +484,7 @@ export const gdsIconRegistry = Object.fromEntries(
 
 /** Type guard: whether a string is a canonical {@link GdsIcons} key. */
 export function isGdsIconKey(value: string): value is GdsIconKey {
-  return value in GdsIcons;
+  return Object.hasOwn(GdsIcons, value);
 }
 
 /** Returns every canonical icon key in the dictionary. */
@@ -536,18 +537,6 @@ export function getGdsIconToneColor(tone: GdsIconTone = 'default') {
   return gdsIconToneColor[tone];
 }
 
-// Attribute fallbacks; `--gds-icon-size-*` applies through styles.css.
-const iconSizes: Record<GdsIconSize, string> = {
-  xs: '0.875rem',
-  sm: '1rem',
-  md: '1.125rem',
-  lg: '1.35rem',
-  action: '1.25rem',
-  xl: '1.5rem',
-  '2xl': '1.75rem',
-  '3xl': '3.5rem',
-};
-
 /**
  * Renders a governed semantic icon from the {@link GdsIcons} dictionary, applying
  * size and tone tokens and the correct decorative-vs-labelled accessibility
@@ -566,10 +555,8 @@ export function GdsIcon({
   const metadata = getGdsIconMetadata(iconKey);
   const Icon = GdsIcons[iconKey] ?? GdsIcons.Help;
   const isDecorative = decorative ?? !label;
-  const named = typeof size === 'string' && Object.hasOwn(iconSizes, size) ? (size as GdsIconSize) : undefined;
   return createElement(Icon, {
-    size: typeof size === 'number' ? `${size}px` : named ? iconSizes[named] : size,
-    'data-gds-icon-size': named,
+    ...resolveGdsIconSizeProps(size),
     stroke,
     color: getGdsIconToneColor(tone),
     'data-gds-icon': iconKey,

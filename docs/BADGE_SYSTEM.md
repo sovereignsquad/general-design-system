@@ -92,8 +92,8 @@ that cannot carry a white glyph at 4.5:1, so each shade has its own glyph colour
 the ramp's `on` colour where it reaches `GDS_ACCENT_GLYPH_CONTRAST` (4.5:1), otherwise `GDS_ACCENT_DARK_GLYPH` (the
 theme's `black`). Use `--gds-accent-<name>-<shade>-on` for the glyph or text on an accent fill, never
 `--gds-accent-<name>-on`, which ignores the shade and scheme. With the registered presets every dark shade takes the dark glyph, so in dark mode accent discs are
-lighter and their glyphs dark; the light scheme keeps white glyphs. `GdsIconBadge`, `GdsSportBadge`, accent `GdsBadge`
-and `GdsLogoFallback` read the per-shade glyph token. The deep shades of one accent lift to similar values, so in dark
+lighter and their glyphs dark; the light scheme keeps white glyphs. `GdsIconBadge`, `GdsSportBadge`, accent `GdsBadge`,
+`GdsMapPinBadge`, `GdsMap` markers and `GdsLogoFallback` read the per-shade glyph token. The deep shades of one accent lift to similar values, so in dark
 mode sports that share an accent are told apart by their glyphs. `verify:accent-contrast` fails when a dark shade falls
 below 3:1 on any dark page, card or surface of its preset, or its glyph below 4.5:1 (#1095).
 
@@ -190,10 +190,15 @@ import { GdsMapPinBadge } from '@sovereignsquad/gds-core';
 <GdsMapPinBadge accent="forest" shade="deeper" icon={<IconBallBasketball />} label="Rec Center — basketball" filled />
 ```
 
-- `accent` — one of the curated 10 (never a free color; this is what makes
-  categories distinguishable on a map at a glance).
-- `icon` — a canonical `GdsIcons` key, **or** any externally-sourced icon
-  element. Categories like sports/hobbies/interests routinely have no
+- `accent` — one of the curated 10; this is what makes categories distinguishable on a map at a
+  glance.
+- `colors` — `{ accent, onAccent? }`, for a brand colour outside the ten. It wins over `accent` and
+  `shade`, and accepts any CSS colour or `var()`. `onAccent` is the icon colour on a filled pin: by
+  default white or black, whichever reads better on a literal colour, and the theme's inverse text
+  colour for a `var()`, so give it when the variable holds a light colour. The `{ primary, accent }`
+  pair of `GdsGeneratedThumbnail` can be passed as it is. `GdsMapMarker` takes the same prop.
+- `icon` — a `GdsIcons` key, a pictogram key (`'padel'`, `'reading'`; see `docs/ICON_REGISTRY.md`),
+  **or** any externally-sourced icon element. Categories like sports/hobbies/interests routinely have no
   `GdsIcons` equivalent, so external sourcing (`package-coverage-gap`
   exception) is expected here, not a compliance gap to work around.
 - `label` — required, and must be a real accessible name you write, **never**
@@ -224,7 +229,8 @@ circular outline. The actual problem — the icon disappearing into a
 same-color fill — is fixed directly instead: **the icon color always
 contrasts the pin's own fill.** Outline mode has no fill to collide with, so
 pin and icon share one `accent` color; filled mode switches the icon to an
-inverse (white-on-dark) color, never `accent`, regardless of `fillOpacity`.
+colour the theme pairs with that accent shade (`--gds-accent-<name>-<shade>-on`: white in light,
+dark in dark), never `accent`, regardless of `fillOpacity`.
 With no ring to share space with, the icon is sized to `0.46` of the marker
 (up from `0.42`, but not the ring's old `0.62`) so it fills more of the pin
 head — capped there because the pin head is a *circle*, and wide-content
@@ -246,6 +252,14 @@ and the map; a state that repainted it would make "selected" read as a different
 <GdsMapPinBadge accent="forest" icon="Location" label="Hovered" filled state="hovered" />
 <GdsMapPinBadge accent="forest" icon="Location" label="Selected" filled state="selected" />
 <GdsMapPinBadge accent="forest" icon="Location" label="Approximate" state="approximate" />
+```
+
+A pin outside a map that selects or opens something is a `GdsMapPinButton`. It takes the props of
+the badge plus `onClick` and `pressed`; `label` names the button, and a pressed pin shows as
+selected. A pin inside your own `<button>` keeps the browser's grey box.
+
+```tsx
+<GdsMapPinButton accent="ocean" icon="Location" label="Community pool" filled pressed={selected} onClick={select} />
 ```
 
 - `'hovered'` — stroke steps to `2.25` and darkens **one step down the same accent's shade
@@ -317,8 +331,7 @@ forced-external-icon-stroke handling).
 ## Composing icons `GdsIcons` doesn't have
 
 The "canonical icons in badges" rule above governs `GdsBadge`/
-`StatusBadge`/`MeaningBadge`'s closed `icon` prop — a `GdsIconKey`, resolved
-through `GdsIcon`, full stop. It does not extend to `GdsBadgeStack` +
+`StatusBadge`/`MeaningBadge`'s closed `icon` prop — a `GdsIconKey`, and on `GdsBadge` a pictogram key too. It does not extend to `GdsBadgeStack` +
 `GdsBadgeStackLayer` (`GdsBadgeStack.tsx`): `GdsBadgeStackLayer`'s
 `children` is typed as plain `ReactNode`, not constrained to `GdsIconKey`,
 and that's deliberate, not an oversight — `GdsIcon` withholds the

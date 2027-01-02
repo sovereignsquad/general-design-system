@@ -8,6 +8,8 @@ export * from './EmptyState';
 export * from './ConfirmDialog';
 export * from './icons';
 export * from './pictograms';
+export { isGdsGlyphKey, renderGdsGlyph } from './glyph';
+export type { GdsGlyphKey } from './glyph';
 export { GDS_PICTOGRAM_GRID, GDS_PICTOGRAM_BASE_STROKE, GDS_PICTOGRAM_SCALE_PX, GDS_PICTOGRAM_STROKE_BY_SCALE, GDS_PICTOGRAM_TREATMENT_SCALE, GDS_PICTOGRAM_HERO_LAYERS, GDS_PICTOGRAM_DISABLED_OPACITY, gdsPictogramUsageRules, createGdsPictogramFamily, gdsActivityPictograms, getGdsActivityPictogramKeys, isGdsActivityPictogramKey, resolveGdsActivityPictogramLabel, gdsNeutralPictograms, getGdsNeutralPictogramKeys, isGdsNeutralPictogramKey, resolveGdsNeutralPictogramLabel } from './pictograms.shared';
 export type { GdsPictogramDefinition, GdsPictogramFamily, GdsPictogramTreatment, GdsPictogramScale, GdsActivityPictogramKey, GdsNeutralPictogramKey, GdsPictogramHeroLayer, GdsPictogramUsageRule } from './pictograms.shared';
 export * from './badge-shapes';
@@ -18,7 +20,8 @@ export type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
 export * from './GdsCountBadge';
 export * from './GdsButton';
 export * from './GdsMapPinBadge';
-export { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_SELECTED_SCALE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_EMOJI_SCALE } from './GdsMapPinBadge.shared';
+export { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_SELECTED_SCALE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, GDS_PIN_EMOJI_SCALE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+export type { GdsMapPinColors, GdsResolvedMapPinColors } from './GdsMapPinBadge.shared';
 export * from './GdsRemovableTag';
 export * from './GdsLogoLockup';
 export * from './GdsLogoFallback';

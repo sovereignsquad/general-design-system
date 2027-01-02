@@ -2139,6 +2139,19 @@ export const RUNTIME_GATE_MUTANTS = [
     }],
   },
   {
+    npmScript: 'verify:prose-runtime',
+    timeoutMs: 600000,
+    mutants: [{
+      id: 'prose-detects-underlined-button-link',
+      claim: 'Detects prose rules that reach a Button inside GdsProse (#819)',
+      file: 'packages/gds-theme/styles.css',
+      find: '.gds-prose :where(a:not(.mantine-Button-root)) {',
+      replace: '.gds-prose :where(a) {',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-theme', 'playground'],
+    }],
+  },
+  {
     npmScript: 'verify:overlay-opacity-runtime',
     timeoutMs: 900000,
     mutants: [{

@@ -142,6 +142,21 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - The scrolling part is focusable and scrolls with the keyboard; with `label` it is a named region. The bottom block follows it in reading and focus order.
 - Jump to latest is a button between the two, never over text. Pressing it keeps a focused text field focused; otherwise focus moves to the scrolling part.
 
+### ListingCard (`@sovereignsquad/gds-core`)
+
+- The title is the card's only heading. `eyebrow`, `highlight` and `status` are text, and the metadata icons are hidden.
+- A save or share button is named after the listing ("Save Riverside Padel Club"); a save button has `aria-pressed`. It stays its own tab stop on a card that is a link or a button, and pressing it does not activate the card.
+- A card that is a link, a button or a flip card is named by its title and described by eyebrow, highlight, status and progress.
+- `progress` is one `role="meter"`, named by its visible label, with the value in the reader's language.
+- The overlay text stands on its own dark pill, and the control on the picture has a dark edge, so both read on a white photo. Both follow the reading direction.
+
+### GdsMapPanel (`@sovereignsquad/gds-core/map`)
+
+- The panel is a region named by its heading; the map inside is a region named "<title>, map", and the place list "<title> — list view".
+- Reset is a button that is `aria-disabled`, and stays focusable, while the map shows its first view. Zoom in and Zoom out are buttons, so zooming needs no gesture.
+- "No places in this view", "Map imagery could not be loaded" and the way back are announced politely, once per change.
+- Nothing traps the focus: the order is reset, map and pins, zoom buttons, list. With reduced motion the map jumps instead of flying.
+
 ### GdsTabNav (`@sovereignsquad/gds-core`)
 
 - A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.
@@ -316,6 +331,7 @@ The table lists each public component whose own source file writes its heading, 
 | `GdsUsageGuidance` | `gds-core/src/GdsUsageGuidance.tsx` | `h4` | `headingOrder` | 3 to 6 |
 | `GdsWizardStepper` | `gds-core/src/GdsFormControls.tsx` | `h4` | `titleOrder` | 2 to 6; current step title |
 | `KanbanBoard` | `gds-core/src/KanbanBoard.client.tsx` | `h3, h4` | `-` | Board and column titles |
+| `GdsMapPanel` | `gds-core/src/GdsMapPanel.client.tsx` | `h3, h4` | `titleOrder` | 2 to 6; the `h4` is its state block |
 | `MapPanel` | `gds-core/src/MapPanel.tsx` | `h3, h4` | `-` | The `h4` is its state block |
 | `BannerNotice` | `gds-core/src/Notifications.tsx` | `h4` | `-` |  |
 | `NotificationCenterView` | `gds-core/src/Notifications.tsx` | `h4` | `-` |  |

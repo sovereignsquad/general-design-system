@@ -85,6 +85,29 @@ export interface GdsGeneratedPaletteOptions {
   tintWithBackground?: string;
   /** Weight of the original palette color, `0`–`1`. Required when `tintWithBackground` is given. */
   mixRatio?: number;
+  /**
+   * Accents to choose from: CSS colours or `var()` references on {@link gdsGeneratedPaletteCssRefs},
+   * literal hexes on {@link resolveGdsGeneratedPaletteHex}. `seed` picks one, which becomes `accent`
+   * (and `primary` too in `'category'` mode). Ignored when `colors` is given.
+   */
+  accentPalette?: string[];
+  /** Identity that picks from `accentPalette`; required with it. The same seed picks the same entry. */
+  seed?: string;
+}
+
+/** Share of an accent washed into a canvas colour for a pale media tile, for `mixRatio` with `tintWithBackground`. */
+export const GDS_GENERATED_CANVAS_WASH_RATIO = 0.18;
+
+/** Draws from a stream of its own, so picking an accent never moves a motif. */
+function selectAccent(options: GdsGeneratedPaletteOptions): string | undefined {
+  if (!options.accentPalette) return undefined;
+  if (options.accentPalette.length === 0) {
+    throw new Error('gds-core generated-art-engine: `accentPalette` must contain at least one colour.');
+  }
+  if (options.seed === undefined) {
+    throw new Error('gds-core generated-art-engine: `accentPalette` requires a `seed`.');
+  }
+  return options.accentPalette[Math.floor(gdsSeededRandom(options.seed)() * options.accentPalette.length)];
 }
 
 /** A resolved palette plus which strategy actually produced it. */
@@ -173,12 +196,12 @@ export function gdsGeneratedPaletteCssRefs(options: GdsGeneratedPaletteOptions =
   }
   const source = options.paletteSource ?? 'theme';
   if (source === 'category') {
-    const color = applyCssTint(resolveCategoryColorToken(options), options);
+    const color = applyCssTint(selectAccent(options) ?? resolveCategoryColorToken(options), options);
     return { primary: color, accent: color, source: 'category' };
   }
   return {
     primary: applyCssTint(`var(--gds-brand-primary, ${DEFAULT_VIBE.primary})`, options),
-    accent: applyCssTint(`var(--gds-brand-accent, ${DEFAULT_VIBE.accent})`, options),
+    accent: applyCssTint(selectAccent(options) ?? `var(--gds-brand-accent, ${DEFAULT_VIBE.accent})`, options),
     source: 'theme',
   };
 }
@@ -217,7 +240,7 @@ export function resolveGdsGeneratedPaletteHex(options: ResolveGdsGeneratedPalett
   }
   const source = options.paletteSource ?? 'theme';
   if (source === 'category') {
-    const color = applyHexTint(resolveCategoryColorHex(options), options);
+    const color = applyHexTint(selectAccent(options) ?? resolveCategoryColorHex(options), options);
     return { primary: color, accent: color, source: 'category' };
   }
   if (!options.themePresetId) {
@@ -228,7 +251,7 @@ export function resolveGdsGeneratedPaletteHex(options: ResolveGdsGeneratedPalett
   const variables = getGdsVibeThemeCssVariables(options.themePresetId, options.colorScheme ?? 'light');
   return {
     primary: applyHexTint(variables['--gds-brand-primary'] ?? DEFAULT_VIBE.primary, options),
-    accent: applyHexTint(variables['--gds-brand-accent'] ?? DEFAULT_VIBE.accent, options),
+    accent: applyHexTint(selectAccent(options) ?? variables['--gds-brand-accent'] ?? DEFAULT_VIBE.accent, options),
     source: 'theme',
   };
 }

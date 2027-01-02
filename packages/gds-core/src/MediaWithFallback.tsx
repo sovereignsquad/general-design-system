@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AspectRatio, Box, Text } from '@mantine/core';
+import { AspectRatio, Box } from '@mantine/core';
+import { GeneratedMediaFallback } from './GeneratedMediaFallback';
 
 /**
  * MediaWithFallback .
  *
  * Image primitive that guarantees a stable, branded box. On load failure or a
- * missing `src` it renders a branded fallback instead of collapsing to null, so
+ * missing `src` it renders a generated picture instead of collapsing to null, so
  * a broken image never drops a card or breaks result counts. The aspect-ratio
  * box reserves space to avoid layout shift.
  */
@@ -19,10 +20,12 @@ export interface MediaWithFallbackProps {
   alt: string;
   /** Aspect ratio width/height, e.g. 16/9. Defaults to 4/3. */
   ratio?: number;
-  /** Custom fallback node; defaults to a branded box with initials/label. */
+  /** Custom fallback node; defaults to a generated picture in the colours of the theme. */
   fallback?: ReactNode;
-  /** Short text shown in the default fallback (e.g. provider name/initials). */
+  /** Names the default fallback when `alt` is empty, such as the provider's name. */
   fallbackLabel?: string;
+  /** Stable identity seeding the generated picture. Defaults to `src`, then `fallbackLabel`, then `alt`. */
+  fallbackSeed?: string;
   /** Show a loading shimmer while the image loads. Defaults to true. */
   showShimmer?: boolean;
   /** Passthrough error hook for analytics. */
@@ -31,23 +34,14 @@ export interface MediaWithFallbackProps {
 
 type MediaState = 'loading' | 'loaded' | 'error';
 
-function initialsFor(label?: string): string {
-  if (!label) return '';
-  return label
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join('');
-}
-
-/** Renders `src` inside a fixed aspect-ratio box, showing a branded fallback (and an optional loading shimmer) on load error or missing `src`, so a broken image never collapses the layout. */
+/** Renders `src` inside a fixed aspect-ratio box, showing a generated picture (and an optional loading shimmer) on load error or missing `src`, so a broken image never collapses the layout. */
 export function MediaWithFallback({
   src,
   alt,
   ratio = 4 / 3,
   fallback,
   fallbackLabel,
+  fallbackSeed,
   showShimmer = true,
   onError,
 }: MediaWithFallbackProps) {
@@ -82,6 +76,7 @@ export function MediaWithFallback({
   }, []);
 
   const showFallback = state === 'error';
+  const accessibleName = alt || fallbackLabel || '';
 
   return (
     // Fills its container's width: an aspect-ratio box has no intrinsic width, so in a flex row
@@ -128,21 +123,12 @@ export function MediaWithFallback({
         {showFallback
           ? fallback ?? (
               <Box
-                role="img"
-                aria-label={alt || fallbackLabel || 'No image available'}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--gds-bg-inverse, var(--mantine-color-dark-6))',
-                  color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
-                }}
+                role={accessibleName ? 'img' : undefined}
+                aria-label={accessibleName || undefined}
+                aria-hidden={accessibleName ? undefined : true}
+                style={{ width: '100%', height: '100%' }}
               >
-                <Text fw={700} fz="xl">
-                  {initialsFor(fallbackLabel) || '—'}
-                </Text>
+                <GeneratedMediaFallback seed={fallbackSeed ?? src ?? fallbackLabel ?? alt} label={accessibleName} />
               </Box>
             )
           : null}

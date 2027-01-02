@@ -1,4 +1,5 @@
 import {
+  createReactComponent,
   IconBallBasketball,
   IconBallFootball,
   IconBallTennis,
@@ -19,6 +20,8 @@ import {
 } from '@tabler/icons-react';
 import type { TablerIcon } from '@tabler/icons-react';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
+import { gdsActivityPictograms } from './pictograms.shared';
+import type { GdsActivityPictogramKey } from './pictograms.shared';
 
 /**
  * What a sport looks like (issue 1089): one accent, one shade, one glyph per sport, so a map pin, a list row
@@ -28,7 +31,7 @@ import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
  * exists in ClassScout's activity table it carries the SAME accent, shade and glyph, so the two read alike;
  * the others take the least-used accent and shade pair there. Each sport has its own glyph (a test fails if two
  * collide), and a sport with no literal Tabler glyph says so below. To add a sport: add a row, a glyph nobody
- * else owns, and aliases. The icon is a Tabler component, so a map pin can draw it (`GdsMapPinBadge` accepts an
+ * else owns, and aliases. The icon is a Tabler component (a pictogram is wrapped as one), so a map pin can draw it (`GdsMapPinBadge` accepts an
  * externally-sourced icon); `emoji` is only for plain-text contexts (CSV, a title attribute, an email subject).
  */
 
@@ -36,7 +39,7 @@ import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared'
 export interface GdsSportIdentityEntry {
   accent: GdsBadgeAccentName;
   shade: GdsBadgeAccentShade;
-  /** Tabler outline icon component. */
+  /** Outline icon component taking Tabler's `size` and `stroke`. */
   icon: TablerIcon;
   /** For plain text only; never the primary mark. */
   emoji: string;
@@ -49,6 +52,10 @@ const row = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade, icon: Table
   emoji,
 });
 
+/** A pictogram as an icon component, for a sport Tabler has no glyph for. */
+const pictogramIcon = (key: GdsActivityPictogramKey, name: string): TablerIcon =>
+  createReactComponent('outline', key, name, [['path', { d: gdsActivityPictograms.pictograms[key].path, key }]]);
+
 /**
  * Canonical sports. `Sport` is the generic default and `Multi-Sport` the collective; both take ClassScout's
  * forest/base, the one colour pair two rows share here, as they do there.
@@ -59,6 +66,8 @@ export const GDS_SPORT_IDENTITIES = {
   Soccer: row('forest', 'deep', IconBallFootball, '⚽'),
   Basketball: row('forest', 'deeper', IconBallBasketball, '🏀'),
   Tennis: row('forest', 'deepest', IconBallTennis, '🎾'),
+  Padel: row('teal', 'base', pictogramIcon('padel', 'Padel'), '🎾'),
+  Squash: row('indigo', 'deep', pictogramIcon('squash', 'Squash'), '🎾'),
   Volleyball: row('grape', 'deepest', IconBallVolleyball, '🏐'),
   Handball: row('plum', 'base', IconPlayHandball, '🤾'),
   // The caged helmet: mandatory hockey equipment; Tabler has no stick or puck.
@@ -105,7 +114,9 @@ const ALIASES: ReadonlyArray<readonly [GdsSportKey, RegExp]> = [
   ['Soccer', /soccer|football|futsal|labdarug/],
   ['Karate', /karate/],
   ['Martial Arts', /martial|judo|taekwondo|kickbox|jiu ?jitsu|dzsudo/],
-  ['Tennis', /tennis|pickleball|padel|tenisz/],
+  ['Padel', /\bpadel/],
+  ['Squash', /squash|fallabda/],
+  ['Tennis', /tennis|pickleball|tenisz/],
   ['Darts', /\bdarts?\b|nyilhuzas/],
   ['Motorcycle Racing', /moto ?gp|motorcycle|motorbike|motocross|superbike|\bmoto\b/],
   ['Motorsport', /motor ?sport|formula|\bf1\b|rally|\bauto\b|\bmotor\b|karting/],

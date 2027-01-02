@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { Code, Group, Stack, Table, Text } from '@mantine/core';
 import {
-  GDS_ACCENT_SHADES, gdsTheme, getGdsExactContrastRatio, getGdsVibeThemeCssVariables,
+  GDS_ACCENT_SHADES, getGdsExactContrastRatio, getGdsVibeThemeCssVariables,
   resolveGdsAccentTokens, type GdsAccentName, type GdsThemePresetId,
   useGdsAmbientTheme, useGdsTranslation,
 } from '@sovereignsquad/gds-theme';
@@ -28,6 +28,8 @@ export interface GdsPinSystemReferenceProps {
 
 const DEFAULT_ACCENTS: GdsAccentName[] = ['ocean', 'teal', 'grape', 'forest'];
 
+const BRAND_PIN_COLORS = { accent: 'var(--gds-brand-primary)', onAccent: 'var(--gds-brand-primary-fg)' };
+
 /**
  * The pin system: anatomy, composition modes, and a measured accent × shade matrix.
  *
@@ -46,8 +48,8 @@ export function GdsPinSystemReference({
     const surface = getGdsVibeThemeCssVariables(activePreset as GdsThemePresetId, activeScheme)['--gds-bg-card'];
     return accents.flatMap((accent) => GDS_ACCENT_SHADES.map((shade) => {
       const value = tokens[`--gds-accent-${accent}-${shade}`];
-      // Filled mode: white icon on accent, measured with the release-gate resolver.
-      const filled = getGdsExactContrastRatio(gdsTheme.white, value);
+      // Filled mode: the icon colour the theme pairs with the accent, measured with the release-gate resolver.
+      const filled = getGdsExactContrastRatio(tokens[`--gds-accent-${accent}-${shade}-on`], value);
       const outline = getGdsExactContrastRatio(value, surface);
       return { accent, shade, value, filled, outline };
     }));
@@ -71,6 +73,32 @@ export function GdsPinSystemReference({
           reuses the accent. Emoji: a fixed dark-neutral disc with an accent ring — OS-rendered glyphs
           have colours GDS cannot control, so their legibility must not depend on the active accent.
         </Text>
+      </Stack>
+
+      <Stack gap="text-gap-tight">
+        <Text fw={700}>Brand colours</Text>
+        <Text size="sm">
+          A brand colour outside the curated accents goes in the colors property, on the badge and on a
+          map marker. These pins use the primary colour of the active theme.
+        </Text>
+        <Group gap="inline-gap-loose" align="center">
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand outline" size={56} />
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand filled" size={56} filled />
+          <GdsMapPinBadge colors={BRAND_PIN_COLORS} icon="Location" label="Brand hovered" size={56} filled state="hovered" />
+        </Group>
+      </Stack>
+
+      <Stack gap="text-gap-tight">
+        <Text fw={700}>Marks by key</Text>
+        <Text size="sm">
+          The icon property takes the name of any icon or pictogram, so a category kept as data names its
+          mark with a string. Badges, generated pictures and map markers take the same names.
+        </Text>
+        <Group gap="inline-gap-loose" align="center">
+          {(['padel', 'squash', 'tennis-racket', 'Trophy'] as const).map((icon) => (
+            <GdsMapPinBadge key={icon} accent="teal" icon={icon} label={`Pin with ${icon}`} size={56} filled />
+          ))}
+        </Group>
       </Stack>
 
       <Stack gap="text-gap-tight">

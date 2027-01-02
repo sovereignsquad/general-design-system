@@ -1,8 +1,8 @@
-import { cloneElement, createElement, isValidElement } from 'react';
+import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 import { gdsSeededRandom, resolveGdsGeneratedPaletteHex } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
@@ -30,7 +30,7 @@ import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
  * HTML: there's no flexbox/CSS cascade here to lay them out for us.
  *
  * **Icons still work exactly like the React components' `icon` prop** —
- * a canonical `GdsIconKey`, or any externally-sourced icon element — via
+ * a `GdsGlyphKey`, or any externally-sourced icon element — via
  * `react-dom/server`'s `renderToStaticMarkup`, which is Node/edge-SSR-safe
  * (no browser required, the same primitive Next.js's own SSR pipeline is
  * built on). This is why this module lives in `server.ts` only, never
@@ -49,8 +49,6 @@ import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
  * See `docs/GENERATED_IMAGERY.md` for the OG-image recipes this powers.
  */
 
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
 /**
  * Renders `icon` to a **explicitly-sized** nested `<svg width="{size}"
  * height="{size}" viewBox="0 0 24 24">` fragment. `size` is never omitted:
@@ -65,13 +63,8 @@ const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof i
  * `GdsGeneratedThumbnail.tsx`'s identical `<svg x={-12} y={-12} width={24}
  * height={24} viewBox="0 0 24 24">` nesting.
  */
-function iconSvg(icon: GdsIconKey | ReactNode, color: string, size: number): string {
-  const element = isIconKey(icon)
-    ? createElement(GdsIcon, { icon, size: '100%', tone: 'default' })
-    : isValidElement<{ stroke?: number }>(icon)
-      ? cloneElement(icon, { stroke: 1.75 })
-      : icon;
-  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, element));
+function iconSvg(icon: GdsGlyphKey | ReactNode, color: string, size: number): string {
+  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, renderGdsGlyph(icon)));
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${rendered}</svg>`;
 }
 
@@ -121,11 +114,18 @@ export interface GdsGeneratedThumbnailSvgOptions {
   category?: GdsBadgeAccentName;
   shade?: GdsBadgeAccentShade;
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   /** Required for `paletteSource: 'theme'` (the default) unless `colors` is given — see {@link resolveGdsGeneratedPaletteHex}. */
   themePresetId?: GdsThemePresetId;
   colorScheme?: 'light' | 'dark';
   aspectRatio?: GdsGeneratedThumbnailAspectRatio;
   maxBadges?: number;
+  /**
+   * `'ranked'` (default) draws the category badges and the scrim under them. `'none'` draws the
+   * picture alone, for a card that already prints the title beside it.
+   */
+  badges?: 'ranked' | 'none';
   motifOpacity?: number;
   /** Defaults to `'wash'` (unchanged pre-existing behavior). See {@link GdsGeneratedThumbnailBackground}. */
   background?: GdsGeneratedThumbnailBackground;
@@ -150,12 +150,12 @@ export interface GdsGeneratedThumbnailSvgOptions {
  * ```
  */
 export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): string {
-  const { seed, categories, paletteSource, category, shade, colors, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, motifOpacity = 0.14, background = 'wash', label } = options;
+  const { seed, categories, paletteSource, category, shade, colors, accentPalette, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, badges = 'ranked', motifOpacity = 0.14, background = 'wash', label } = options;
   if (categories.length === 0) {
     throw new Error('buildGdsThumbnailSvg: `categories` must contain at least one entry.');
   }
 
-  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, themePresetId, colorScheme });
+  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, accentPalette, seed, themePresetId, colorScheme });
   const { width, height } = THUMBNAIL_ASPECT_RATIO_VIEWBOX[aspectRatio];
   const motif = computeMotifTransform(seed, width, height);
   // `'wash'` (default) is the original oversized-icon motif, byte-identical to before this option
@@ -213,17 +213,23 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
     })
     .join('');
 
+  const scrimDefSvg = badges === 'none' ? '' : `
+      <linearGradient id="gds-thumb-scrim" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="${gradientDark}" />
+        <stop offset="100%" stop-color="${gradientDark}" stop-opacity="0" />
+      </linearGradient>`;
+  const badgeRowSvg = badges === 'none' ? '' : `
+    <rect x="0" y="${height - badgeAreaHeight * 1.6}" width="${width}" height="${badgeAreaHeight * 1.6}" fill="url(#gds-thumb-scrim)" />
+    ${leadBadgeSvg}
+    ${secondaryBadgesSvg}`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
     <title>${escapeXmlText(label)}</title>
     <defs>
       <linearGradient id="gds-thumb-bg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${palette.primary}" />
         <stop offset="100%" stop-color="${gradientDark}" />
-      </linearGradient>
-      <linearGradient id="gds-thumb-scrim" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0%" stop-color="${gradientDark}" />
-        <stop offset="100%" stop-color="${gradientDark}" stop-opacity="0" />
-      </linearGradient>
+      </linearGradient>${scrimDefSvg}
     </defs>
     <rect width="${width}" height="${height}" fill="url(#gds-thumb-bg)" />
     ${
@@ -232,10 +238,7 @@ export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): 
       <g transform="translate(-12 -12)">${iconSvg(lead.icon, inverse, 24)}</g>
     </g>`
         : backgroundArtSvg
-    }
-    <rect x="0" y="${height - badgeAreaHeight * 1.6}" width="${width}" height="${badgeAreaHeight * 1.6}" fill="url(#gds-thumb-scrim)" />
-    ${leadBadgeSvg}
-    ${secondaryBadgesSvg}
+    }${badgeRowSvg}
   </svg>`;
 }
 
@@ -346,6 +349,8 @@ export interface GdsGeneratedHeroSvgOptions {
   category?: GdsBadgeAccentName;
   shade?: GdsBadgeAccentShade;
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   themePresetId?: GdsThemePresetId;
   colorScheme?: 'light' | 'dark';
   background?: GdsGeneratedHeroBackground;
@@ -356,8 +361,8 @@ export interface GdsGeneratedHeroSvgOptions {
 
 /** Headless twin of `GdsGeneratedHero` — see the module docs and {@link buildGdsThumbnailSvg}'s example (the usage shape is identical). */
 export function buildGdsHeroSvg(options: GdsGeneratedHeroSvgOptions): string {
-  const { seed, paletteSource, category, shade, colors, themePresetId, colorScheme, background = 'wash', badges = [], aspectRatio = '21:9', label } = options;
-  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, themePresetId, colorScheme });
+  const { seed, paletteSource, category, shade, colors, accentPalette, themePresetId, colorScheme, background = 'wash', badges = [], aspectRatio = '21:9', label } = options;
+  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, accentPalette, seed, themePresetId, colorScheme });
   const { width, height } = HERO_ASPECT_RATIO_VIEWBOX[aspectRatio];
   const gradientDark = mixHexTowardBlack(palette.primary, 30);
   const accentDark = mixHexTowardBlack(palette.accent, 30);

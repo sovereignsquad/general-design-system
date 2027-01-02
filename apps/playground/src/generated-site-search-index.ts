@@ -1007,6 +1007,16 @@ export const siteSearchIndex: GdsSearchItem[] = [
     ]
   },
   {
+    "id": "pattern:gds-map-panel",
+    "title": "Map Panel",
+    "href": "/patterns/public#entry-gds-map-panel",
+    "group": "Patterns",
+    "description": "A map with its frame: heading, coverage facts, reset, zoom buttons, and a message of its own for loading, no place in view, no map images and no map.",
+    "keywords": [
+      "Map System"
+    ]
+  },
+  {
     "id": "pattern:accent-contrast-matrix",
     "title": "Accent Contrast Matrix",
     "href": "/patterns/public#entry-accent-contrast-matrix",
@@ -3469,6 +3479,14 @@ export const siteSearchIndex: GdsSearchItem[] = [
   {
     "id": "component:GdsMapPinBadge",
     "title": "GdsMapPinBadge",
+    "href": "/systems#entry-badges",
+    "group": "Components",
+    "description": "Badges · Badges & Indicators",
+    "keywords": []
+  },
+  {
+    "id": "component:GdsMapPinButton",
+    "title": "GdsMapPinButton",
     "href": "/systems#entry-badges",
     "group": "Components",
     "description": "Badges · Badges & Indicators",

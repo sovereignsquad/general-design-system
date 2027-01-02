@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { GdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
-import type { GdsIconKey } from './icons';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 
 /**
@@ -32,8 +32,8 @@ export interface GdsCategoryDefinition {
   accent: GdsBadgeAccentName;
   /** Within-accent differentiation for related sub-categories (see `GdsBadgeAccentShade`). Defaults to `'base'`. */
   shade?: GdsBadgeAccentShade;
-  /** A canonical `GdsIcons` key, or any externally-sourced icon element — the structural fallback every surface can render. */
-  icon: GdsIconKey | ReactNode;
+  /** A `GdsIcons` or pictogram key, or any externally-sourced icon element — the structural fallback every surface can render. */
+  icon: GdsGlyphKey | ReactNode;
   /**
    * Optional emoji glyph — a badge-only alternative to `icon`, used only
    * when the effective badge glyph mode (see `useGdsBadgeIconStyle`) is
@@ -46,7 +46,7 @@ export interface GdsCategoryDefinition {
 /** What {@link resolveGdsCategoryBadgeIcon} resolved a category's badge glyph to. */
 export type GdsResolvedCategoryBadgeGlyph =
   | { mode: 'emoji'; emoji: string }
-  | { mode: 'tabler'; icon: GdsIconKey | ReactNode };
+  | { mode: 'tabler'; icon: GdsGlyphKey | ReactNode };
 
 /**
  * The one shared failsafe branch behind "emoji where it has to be, icon

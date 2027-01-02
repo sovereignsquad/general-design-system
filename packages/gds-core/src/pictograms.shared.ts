@@ -61,11 +61,11 @@ export type GdsPictogramTreatment = 'list' | 'detail' | 'hero' | 'pin';
 /** Rendered size step: `sm` 16px, `md` 32px, `lg` 72px (see {@link GDS_PICTOGRAM_SCALE_PX}). */
 export type GdsPictogramScale = 'sm' | 'md' | 'lg';
 
-/** The shipped activity family keys (the 11-entry reference set). */
+/** The shipped activity family keys. */
 export type GdsActivityPictogramKey =
   | 'soccer' | 'baseball' | 'basketball' | 'swimming' | 'tennis'
   | 'flag-football' | 'martial-arts' | 'camps' | 'lacrosse'
-  | 'athletics' | 'hockey';
+  | 'athletics' | 'hockey' | 'padel' | 'squash' | 'tennis-racket';
 
 /** The shipped neutral family keys (general subjects). */
 export type GdsNeutralPictogramKey =
@@ -245,8 +245,8 @@ export function createGdsPictogramFamily<K extends string>(input: GdsPictogramFa
 }
 
 /**
- * The shipped 11-entry activity family: soccer, baseball, basketball, swimming, tennis, flag
- * football, martial arts, camps, lacrosse, athletics, and hockey. Every drawing is the real,
+ * The shipped activity family: soccer, baseball, basketball, swimming, tennis, flag football,
+ * martial arts, camps, lacrosse, athletics, hockey, and the padel, squash and tennis rackets. Every drawing is the real,
  * unmodified path data of a published icon-library glyph on the {@link GDS_PICTOGRAM_GRID}
  * grid — never hand-drawn, never redrawn or traced from a reference. No `fallbackKey`: an
  * unknown key in this family renders the layout-stable empty slot.
@@ -257,7 +257,7 @@ export function createGdsPictogramFamily<K extends string>(input: GdsPictogramFa
  *   mode: soccer, baseball, basketball, tennis, flag-football, camps.
  * - Iconify (iconify.design, 200+ open collections, searched when Tabler had no matching
  *   glyph), `stroke` mode: swimming (icon-park-outline), athletics (streamline-ultimate),
- *   hockey (lucide-lab).
+ *   hockey (lucide-lab), padel, squash and tennis-racket (uix).
  * - Iconify, `fill` mode (the glyph exists only as a filled icon in every set checked, so it
  *   ships in its real, unmodified filled form rather than being redrawn into a stroke it was
  *   never drawn as): lacrosse, martial-arts (mdi, both Apache-2.0).
@@ -344,6 +344,24 @@ export const gdsActivityPictograms: GdsPictogramFamily<GdsActivityPictogramKey> 
       label: 'Hockey',
       path: 'M17 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M2.8 13a5.95 5.95 0 1 0 10.4 6l8.5-14a1.94 1.94 0 1 0-3.4-2L9.7 17a1.88 1.88 0 1 1-3.4-2a1.94 1.94 0 1 0-3.5-2m17.8-6.2l-3.3-2.1m-2.1 3.4l3.3 2.1',
     },
+    // uix:padel-racket (Iconify / UIX Icons Regular, MIT), verbatim: short handle, wide head with holes.
+    padel: {
+      key: 'padel',
+      label: 'Padel',
+      path: 'M18.5 5.5a7 5.75-45 0 0-10 10a7 5.75-45 0 0 10-10m-10 10L4 20m9.5-12h.01m-1.76 3.25h.01m3.49 0h.01',
+    },
+    // uix:squash-racket (Iconify / UIX Icons Regular, MIT), verbatim: small head on a long neck.
+    squash: {
+      key: 'squash',
+      label: 'Squash',
+      path: 'M10.25 13.75a6.36 5-45 0 1 9-9a6.36 5-45 0 1-9 9L3.5 20.5',
+    },
+    // uix:tennis-racket (Iconify / UIX Icons Regular, MIT), verbatim: round head with strings; `tennis` stays the ball.
+    'tennis-racket': {
+      key: 'tennis-racket',
+      label: 'Tennis racket',
+      path: 'M8.5 9.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0m1.75 4.25L4 20M17.75 8.75l-4 4m1.5-6.5l-4 4',
+    },
   },
 });
 
@@ -354,7 +372,7 @@ export function getGdsActivityPictogramKeys(): GdsActivityPictogramKey[] {
 
 /** Type guard: whether a string is a canonical {@link gdsActivityPictograms} key. */
 export function isGdsActivityPictogramKey(value: string): value is GdsActivityPictogramKey {
-  return value in gdsActivityPictograms.pictograms;
+  return Object.hasOwn(gdsActivityPictograms.pictograms, value);
 }
 
 /**
@@ -380,6 +398,9 @@ export function resolveGdsActivityPictogramLabel(
     case 'lacrosse': return t('gds.pictogram.lacrosse', 'Lacrosse');
     case 'athletics': return t('gds.pictogram.athletics', 'Athletics');
     case 'hockey': return t('gds.pictogram.hockey', 'Hockey');
+    case 'padel': return t('gds.pictogram.padel', 'Padel');
+    case 'squash': return t('gds.pictogram.squash', 'Squash');
+    case 'tennis-racket': return t('gds.pictogram.tennisRacket', 'Tennis racket');
     default: return fallback;
   }
 }

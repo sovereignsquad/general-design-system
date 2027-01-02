@@ -161,8 +161,8 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Required Fields** | `FormField` and the gds-admin fields show a required marker when the control has `required`. Pass `required={false}` to `FormField` when the label already says so. | n/a |
 | **Selects / Combobox** | Use `Select` for small sets, `Combobox` (searchable) for long lists. Canonical decision: do **not** wrap searchable selection yet; use governed Mantine composition for static and async search with shared labeling, empty, loading, and mobile ergonomics. Use `MultiSelect` only when truly needed. | `md` |
 | **Checkboxes/Radios** | Checkbox = independent opt-in. Radio = mutually exclusive. Switch = immediate on/off action. | `md` |
-| **Product Cards** | Fixed slots for media/icon, title, metadata, status/progress, primary action, and overflow actions. Use the shared `size`, `density`, and `variant` card contract instead of local width/padding/title CSS. One visible primary action on mobile. | `md` |
-| **Public Product Cards** | Media-first public cards must keep price, availability state, one clear mobile action, and localized helper/state messaging visible without consumer-local layout authority. Use the shared card contract for compact/dense/spacious presentation. `PublicProductCard` is for retail items only; see [Component Selection Rules](#component-selection-rules). | `md` |
+| **Product Cards** | Fixed slots for media/icon, title, metadata, status/progress, primary action, and overflow actions. A `media-top` or `media-left` card without `media` shows a generated picture. Use the shared `size`, `density`, and `variant` card contract instead of local width/padding/title CSS. One visible primary action on mobile. | `md` |
+| **Public Product Cards** | Media-first public cards must keep price, availability state, one clear mobile action, and localized helper/state messaging visible without consumer-local layout authority. Without `image` a generated picture, seeded by `mediaSeed`, stands there. Use the shared card contract for compact/dense/spacious presentation. `PublicProductCard` is for retail items only: a state or a completion that is not retail goes to `ListingCard` `status` and `progress`, never to `inventoryNote` or `pickupNote`; see [Component Selection Rules](#component-selection-rules). | `md` |
 | **Accent Panels** | Accent and emphasis surfaces must remain readable in light, dark, and auto color schemes through the shared accent contract, not raw tone-0 backgrounds. `AccentPanel` `tone` is a decorative color family with no severity meaning; severity goes to `InlineAlert` or `BannerNotice` (see [Component Selection Rules](#component-selection-rules)). | `md` |
 | **Metric Cards** | Prominent value, readable label, optional trend/status. Analytics may not outrank next action or urgent exceptions on mobile. A `MetricCard` value is one numeric KPI; see [Component Selection Rules](#component-selection-rules). | `md` |
 | **Data Toolbars** | Search, filters, sort, reset, and create actions in predictable order. Active filters visible and removable. | `md` |
@@ -184,7 +184,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Sidebar Navigation** | Sectioned sidebar IA with labels, active-route signaling, semantic icons/labels, and consistent row spacing. | `md` |
 | **Breadcrumbs** | Use `GdsBreadcrumbs` — a standalone, independently reusable breadcrumb trail (labeled `nav` landmark; the last item always renders as the non-link current page, even if it carries an `href`). `DocsPageShell` uses it internally; use it directly anywhere else a breadcrumb trail is needed instead of importing `@mantine/core`'s `Breadcrumbs` directly. | `md` |
 | **Action Bar** | Semantic action orchestration for primary, secondary, tertiary, and icon-only actions with governed responsive wrapping. | `md` |
-| **Listing Card** | Unified discovery/listing card for events, venues, communities, and similar public objects with media, metadata, disclosure, and save/share affordances. Use `size`, `density`, and `variant` for governed layouts; do not create event/venue/community-specific card wrappers. `featured`/`selected` render an identical ring surface treatment (1px accent border, featured ring, elevated shadow) — never a hover-lift; the governed `pickBadge` prop overlays a star-plus-label pill on a dark scrim inside the media tile; the `media-left` variant now renders a fixed 96×96 `thumbnail`-radius row tile (issue 701). | `md` |
+| **Listing Card** | Unified discovery/listing card for events, venues, communities, and similar public objects with media, metadata, disclosure, and save/share affordances. Use `size`, `density`, and `variant` for governed layouts; do not create event/venue/community-specific card wrappers. `featured`/`selected` render an identical ring surface treatment (1px accent border, featured ring, elevated shadow) — never a hover-lift; the governed `pickBadge` prop overlays a star-plus-label pill on a dark scrim inside the media tile; the `media-left` variant now renders a fixed 96×96 `thumbnail`-radius row tile (issue 701). `eyebrow`, `highlight`, `status` and `progress` carry an offer's company and headline, or a course's state and completion: see [Listing Card Content](#listing-card-content). | `md` |
 | **Share Button Group** | Governed public sharing contract with native share, copy-link, and channel buttons instead of product-local share wrappers. | `md` |
 | **Public Food Card** | Food/menu card for dishes, bundles, bakery drops, and FMCG seasonal sets with governed freshness, pickup, scarcity, and action semantics. Card size and density must come from the shared card contract. | `md` |
 | **Food Menu Section** | Grouped weekly or category-based food/menu composition built on the canonical food-card contract. | `lg` |
@@ -209,7 +209,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Social Auth Buttons** | Provider-button cluster for Google, Apple, GitHub, and similar identity lanes with governed wording, spacing, loading/error/tenant-disabled states, and provider-brand treatment. Use `ProviderIdentityButton` / `ProviderIdentityButtonGroup`; `SocialAuthButtons` is a compatibility façade. The default label of a provider button follows the locale (`gds.providerIdentity.continueWith`). | `md` |
 | **Article Shells** | Docs/news/legal/editorial surfaces must define width, heading rhythm, metadata, side-rail content, and mobile behavior. `sideRail` holds secondary, on-page content only: it renders after the main column, has no landmark, and is hidden below `lg` (see [Sidebar IA Composition](#sidebar-ia-composition)). | `md` |
 | **Docs Page Shell** | Docs shells may add breadcrumbs, next-step affordances, a section list and back-to-top button (`pageNavigation`), a side rail, and shared code-block treatment without redefining article readability rules. The `sideRail` rules in Article Shells apply; section navigation goes in `DocsShell` `primaryNavigation`. | `md` |
-| **Editorial Hero** | Public/editorial hero sections must use a shared split text/media contract with one clear primary CTA, deterministic mobile collapse, and background-safe media fade behavior. | `xl` |
+| **Editorial Hero** | Public/editorial hero sections must use a shared split text/media contract with one clear primary CTA, deterministic mobile collapse, and background-safe media fade behavior. Without `media` a generated picture, seeded by `mediaSeed`, stands there. | `xl` |
 | **Feature Band** | Hero-adjacent trust/service/value strips must use a shared multi-column contract with honest loading and empty states. | `md` |
 | **Browse Surface** | Catalog/discovery surfaces must use one governed result header + toolbar + filter + scope rhythm instead of page-local list chrome. | `lg` |
 | **Editorial Cards** | Guide, promo, collection, and discovery cards must share one canonical media/title/meta/CTA contract. Existing `standard`, `featured`, and compact behavior is now backed by the shared card size/density resolver. | `md` |
@@ -233,7 +233,7 @@ Side rail (`sideRail` on `DocsPageShell` and `ArticleShell`):
 | **Confirmation And Toast Runtime** | Destructive actions and transient completion/failure feedback must use `GdsConfirmProvider`, `useGdsConfirm`, `GdsToastProvider`, and `useGdsToasts` (its `dismissAll()` closes every toast) instead of `alert()`, `window.confirm()`, `window.prompt()`, or local notification wrappers. `GdsToastProvider` shows toasts in a `GdsToastViewport` by default (`viewport={false}` when the app shows them only in a `NotificationCenter`). `useGdsConfirm().prompt` (`multiline` for several lines, `onChange` for a draft) replaces `window.prompt()` for one line of text, and `requireTypedTarget` makes the user type the target name before an irreversible action. | `md` |
 | **Semantic Icon Registry** | Consumer code must use `GdsIcon`, `GdsIconKey`, semantic actions, or package-owned `GdsIcons` compatibility exports instead of importing `@tabler/icons-react` directly. | `sm` |
 | **Pictograms** | A domain-object visual identity (issue 708) must use `GdsPictogram` from a validated shipped family: `gdsActivityPictograms` for sport (soccer, baseball, basketball, swimming, tennis, flag football, martial arts, camps, lacrosse, athletics, hockey; the default) or `gdsNeutralPictograms` for general subjects (reading, music, art, cooking, photography, gardening, workshops, science, languages, theatre, camps; passed as `family`), instead of a page-local SVG — never `GdsIcons`, a different, UI-chrome-only family. Every drawing is a single path on a 24×24 grid — the real, unmodified data of a published icon-library glyph (default `@tabler/icons-react`, falling back to the wider Iconify catalogue), never hand-drawn or redrawn; most render `stroke`, matching Tabler's line grammar, and a glyph that exists only as a filled icon renders `fill` instead (`GdsPictogramDefinition.fillMode`) rather than being forced into a stroke it was never drawn as. Treatment/scale never swap geometry, only size, stroke, and (for `hero`) a fixed scale/opacity layer recipe. Four contextual treatments each default to their own scale — `list`/`pin` → 16px, `detail` → 32px, `hero` → 72px (`GDS_PICTOGRAM_TREATMENT_SCALE`) — and four interaction states resolve through existing tokens only: `selected` reads the semantic `--gds-accent` role, `disabled` applies the shared reduced-opacity convention, `hover` changes no drawing color (that's the host surface's job). A consumer family enters through `createGdsPictogramFamily`, which validates kebab-case keys, non-empty labels, and rejects path data that is not well-formed SVG path syntax. An unresolvable key renders the family's `fallbackKey` or a layout-stable empty slot, never a throw. `gdsPictogramUsageRules` ships the source guidelines' constraints as data: one pictogram per card, never paired with a stock photo, no labels inside a pictogram pin, hero depth from scale/opacity only. See the Pictograms reference page for a live proof of every treatment/scale/state combination. | `sm` |
-| **Media Preview Cards** | Asset preview cards must use `MediaPreviewCard` for source/thumbnail URLs, alt/caption behavior, contain/cover modes, metadata, actions, and missing/error/loading states. `statusTone` (`success`, `warning`, `danger`, `info`, `neutral`) renders the status through `StatusBadge`; `statusWrapper="none"` renders a caller-built `StatusBadge` or `LabelTag` without a second badge. Keep the status text visible: tone alone carries no meaning. | `md` |
+| **Media Preview Cards** | Asset preview cards must use `MediaPreviewCard` for source/thumbnail URLs, alt/caption behavior, contain/cover modes, metadata, actions, and missing/error/loading states. Without media it shows a generated picture with a visible "No media" line. `statusTone` (`success`, `warning`, `danger`, `info`, `neutral`) renders the status through `StatusBadge`; `statusWrapper="none"` renders a caller-built `StatusBadge` or `LabelTag` without a second badge. Keep the status text visible: tone alone carries no meaning. | `md` |
 | **Public Capture Flow** | Public identity, consent, capture, accept, CTA, restart, and share flows should use `PublicCaptureFlow` and its stage helpers around bounded hardware slots. Hardware/device runtime remains consumer-owned under approved exceptions. For the `consent` stage, pass `PublicConsentStep` as `body`: it renders `consentText` (inside a paragraph, so phrasing content only) above a consumer-supplied `control`, such as a labelled `Checkbox`. It is layout only. GDS ships no cookie-consent banner, no accept-state persistence and no CTA gating; those stay product-owned. | `xl` |
 | **Playback Controls** | Fullscreen, kiosk, slideshow, and timed playback surfaces should use `PlaybackControls`, `PlaybackOverlayControls`, and `usePlaybackKeyboardControls` around consumer-owned media engines. | `lg` |
 | **Creator Theme Boundary** | Creator-authored CSS must enter through `CreatorThemeBoundary`, `validateCreatorCss`, and `CreatorThemeDiagnostics`. `CreatorThemeBoundary` wraps its children in a `data-gds-creator-theme` scope and validates the CSS against that scope prefix and the policy: oversized CSS, `javascript:`/`expression()`/`@import`, selectors outside the scope, blocked selector patterns, and blocked properties are errors; raw colors are warnings. It injects the CSS only when no error is found, renders `CreatorThemeDiagnostics` in its place otherwise, and always renders its children. The default policy is defined in `packages/gds-core/src/CreatorTheme.tsx`. The validator does not evaluate `requiredVisibleSelectors` and runs no contrast check, so the boundary does not keep consent, legal, or recovery controls visible; [`THEME_GOVERNANCE.md`](THEME_GOVERNANCE.md) (creator-authored experience theming) holds the full contract and its limits. | `lg` |
@@ -308,7 +308,7 @@ The following families are mandatory local contracts when a project has the corr
 | **DiscoveryShell** | Product has sidebar-first explore, catalog, directory, dashboard, or workspace surfaces | header/sidebar/main contract, mobile collapse, sticky sidebar, chrome spacing |
 | **Page Header** | Product has more than one page | title, purpose text, primary action, secondary action placement |
 | **Product Card** | Product lists courses, providers, children, records, articles, accounts, or other repeated objects | content slots, action slots, mobile order, loading/empty behavior |
-| **Listing Card** | Product lists public discovery objects such as events, venues, communities, clubs, or offers | media ratio, disclosure, metadata rows, save/share/cta affordances, featured/selected ring, pick badge |
+| **Listing Card** | Product lists public discovery objects such as events, venues, communities, clubs, or offers | media ratio, disclosure, metadata rows, eyebrow, highlight, status, progress, save/share/cta affordances, featured/selected ring, pick badge |
 | **Public Food Card** | Product lists dishes, prepared meals, bakery drops, bundles, or seasonal food sets | food-oriented price hierarchy, freshness/pickup/scarcity helper text, menu-specific states |
 | **Food Menu Section** | Product presents grouped weekly menus, category menus, or preorder collections | grouped headings, section notes, category helper notes, governed item grids, empty menu handling |
 | **Public Product Card** | Product has media-first menu, catalog, offer, or discovery cards | image treatment, price/helper hierarchy, availability states, localized helper labels, one mobile primary action, missing-image/loading behavior |
@@ -387,6 +387,61 @@ Use `interactiveMode` on the governed card family instead of wrapping cards in l
 - nested save/share/CTA controls must not double-fire the parent card surface action
 - do not build 3D novelty flips, hover-only reveals, or cards that require pointer interaction to access hidden content
 
+### Listing Card Content
+
+What a listing carries, so cards of different products read as one family:
+
+| Tier | Slots |
+|---|---|
+| Required | `title`, `primaryAction` (or `actions`). Without them a listing cannot be recognised or acted on. |
+| Expected | A photo, one location row in `metadata`, `description`, `saveAction`. Leave one out by decision, not by default. |
+| Optional | `price`, `rating`, `mediaOverlay` (the category), `featured`, more `metadata` rows, `eyebrow`, `highlight`, `status`, `progress`, `score`, `reason`, `shareAction` |
+
+What happens without a slot:
+
+| Absent | The card |
+|---|---|
+| Photo | Shows a generated picture, the same one for the same `mediaSeed`. The overlay and the save control stay. |
+| `description`, `metadata`, `eyebrow`, `highlight`, `status`, `progress` | Has no element and no gap there |
+| `price` and `rating` | Gives the primary action the width of the footer. A price of `0` or a word such as "Free" is a price. |
+| `saveAction` | Has no save control and keeps no space for it |
+| Everything in the footer | Ends after its content |
+
+```tsx
+<ListingCard
+  title="Riverside Padel Club"
+  href="/venues/riverside"
+  image={<img src={venue.photo} alt="" />}
+  mediaOverlay="Outdoor"
+  metadata={[{ id: 'location', label: 'Budapest', icon: <GdsIcons.Location size="1rem" stroke={1.75} /> }]}
+  description="Six courts by the water."
+  saveAction={{ action: 'save', onClick: toggleSaved }}
+  saved={saved}
+  price="€24"
+  rating="4.8"
+  primaryAction={<SemanticButton action="confirm" label="Book" />}
+/>
+```
+
+- `saveAction` stands in the footer by default, beside the action. `mediaAffordance` with `action: 'save'` puts it on the picture, and `presentation: 'outline-on-media'` shows it without a disc. With both, the one on the picture shows. `saved` sets either.
+- A save or share control is named after the listing, "Save Riverside Padel Club", in the reader's language; `ariaLabel` replaces that. A save button states whether it is pressed.
+- The overlay and the control on the picture follow the reading direction.
+- The saved state and its storage belong to the product, as does the loading state of a grid of cards.
+
+Slots between the header and the footer are elements of their own:
+
+| Slot | Shows | Place | Limit |
+|---|---|---|---|
+| `eyebrow` | Context, such as the company that makes an offer | Before the title, and no heading | 1 line |
+| `highlight` | One emphasised statement | Between title and description | 2 lines |
+| `description` | The description alone | After the highlight | 2 to 4 lines, by size and density |
+| `status` | `{ label, tone, icon }` as a `GdsBadge`, `neutral` unless a tone is given | Header row, after the featured badge, with the disclosure at the end | Wraps |
+| `progress` | `{ value, max, label, valueText, detail }` as a labelled `GdsMeter` | After the metadata, before the reason | `detail` is left out in compact density |
+
+- The highlight is painted with `--gds-listing-highlight`, the brand accent at 4.5:1 or more on the card. The accessibility report fails a preset that misses it.
+- `progress` holds `value` between `0` and `max`. Without `max` the value is a percentage in the reader's locale; with it, "3 of 10" from `gds.listingCard.progressValue`.
+- In `surface-link`, `surface-button` and `flip` mode the card keeps its title as its name, and `aria-describedby` points at these slots.
+
 ### Block Layout Schema Rules
 
 `renderGdsLayout` is the canonical schema renderer for JSON-serializable page assembly. Use it when a product needs repeatable landing pages, docs sections, dashboards, catalog pages, or onboarding surfaces without local layout glue.
@@ -426,7 +481,7 @@ Supported `MediaField` states:
 
 `GdsFileButton` is a button that opens the file dialog, for a place with no room for a drop area. It takes the `GdsButton` props with `accept`, `multiple` and `onFiles(files)`. The consumer shows the chosen files and any error, in a `role="status"` region, and checks each file's type and size, because `accept` is only a filter in the dialog.
 
-`MediaPreviewCard` (and `AdminResourceCard`/`AdminResourceGrid`/`AdminResourceManager`, which compose it) never throw or render a broken image when `src`/`thumbnailSrc` are absent — the default is a `StateBlock` "No media" placeholder inside the same aspect-ratio frame, so record grids stay visually aligned. Records that structurally have no media (e.g. lead/contact rows with no asset) should instead pass `hideWhenNoMedia`, which omits the media frame entirely and renders title/metadata/actions only. `hideWhenNoMedia` has no effect on `loading`/`error` states, which always need a visible surface. This is opt-in per grid/manager, not a default, because mixed record types (some with media, some without) usually want the aligned placeholder instead of jagged card heights.
+`MediaPreviewCard` (and `AdminResourceCard`/`AdminResourceGrid`/`AdminResourceManager`, which compose it) never throw or render a broken image when `src`/`thumbnailSrc` are absent — the default is a generated picture with a visible, localised "No media" line inside the same aspect-ratio frame, so record grids stay visually aligned. Records that structurally have no media (e.g. lead/contact rows with no asset) should instead pass `hideWhenNoMedia`, which omits the media frame entirely and renders title/metadata/actions only. `hideWhenNoMedia` has no effect on `loading`/`error` states, which always need a visible surface. This is opt-in per grid/manager, not a default, because mixed record types (some with media, some without) usually want the aligned placeholder instead of jagged card heights.
 
 ### Pane Layout Rules
 

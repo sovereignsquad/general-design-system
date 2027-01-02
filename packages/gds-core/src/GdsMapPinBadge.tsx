@@ -1,18 +1,16 @@
 'use client';
 
-import { cloneElement, isValidElement } from 'react';
 import type { ReactNode } from 'react';
+import { UnstyledButton } from '@mantine/core';
 import { gdsDevWarnOnce, useGdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 import { GdsBadgeShapePin } from './badge-shapes';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
-import { resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
-
-const gdsResolvedAccentFallback = resolveGdsAccentTokens(undefined, 'light');
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
-import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_EMPHASIS_STROKE } from './GdsMapPinBadge.shared';
+import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_EMPHASIS_STROKE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
 
 /**
  * Category-colored map-pin marker: pin shape + centered icon, exactly two layers (no
@@ -33,10 +31,12 @@ import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GD
 
 /** Props for {@link GdsMapPinBadge}. */
 export interface GdsMapPinBadgeProps {
-  /** Curated accent driving the pin/icon color. Fixed sRGB, independent of theme. */
-  accent: GdsBadgeAccentName;
-  /** A canonical `GdsIcons` key, or any externally-sourced icon element (outline style, matching stroke recommended). */
-  icon: GdsIconKey | ReactNode;
+  /** Curated accent driving the pin/icon color, from the theme's accent tokens. Required unless `colors` is given. */
+  accent?: GdsBadgeAccentName;
+  /** Explicit brand colours; they win over `accent` and `shade`. See {@link GdsMapPinColors}. */
+  colors?: GdsMapPinColors;
+  /** A `GdsIcons` or pictogram key, or any externally-sourced icon element (outline style, matching stroke recommended). */
+  icon: GdsGlyphKey | ReactNode;
   /** Accessible name (e.g. "Riverside Library — books"). Never derive from an icon library's import name. */
   label: string;
   /**
@@ -87,13 +87,6 @@ export interface GdsMapPinBadgeProps {
 /** Interaction/confidence states of {@link GdsMapPinBadge} — see the `state` prop. */
 export type GdsMapPinState = 'idle' | 'hovered' | 'selected' | 'approximate';
 
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
-/** One step down the accent shade ladder, saturating at `deepest` — used by the hovered state. */
-const DEEPER_SHADE: Record<GdsBadgeAccentShade, GdsBadgeAccentShade> = {
-  base: 'deep', deep: 'deeper', deeper: 'deepest', deepest: 'deepest',
-};
-
 const PIN_HEAD_CENTER_OFFSET = GDS_PIN_HEAD_CENTER_OFFSET;
 
 const ICON_SCALE = GDS_PIN_ICON_SCALE;
@@ -113,11 +106,13 @@ const EMOJI_DISC_FILL = 'var(--mantine-color-dark-7)';
  * <GdsMapPinBadge accent="forest" icon={<IconBook />} label="Riverside Library — books" filled />
  * <GdsMapPinBadge accent="forest" icon="Habit" label="Trailhead" filled fillOpacity={0.85} />
  * <GdsMapPinBadge accent="forest" shade="deeper" icon={<IconCoffee />} label="Harbour Café — coffee" filled />
+ * <GdsMapPinBadge colors={{ accent: brand.primary }} icon="Location" label="Our shop" filled />
  * <GdsMapPinBadge accent="terracotta" icon={<IconCoffee />} emoji="☕" label="Pivot Point Coffee" />
  * ```
  */
 export function GdsMapPinBadge({
   accent,
+  colors,
   icon,
   label,
   filled = false,
@@ -128,12 +123,7 @@ export function GdsMapPinBadge({
   iconStyle,
   state = 'idle',
 }: GdsMapPinBadgeProps) {
-  // Token reference with axis-derived fallback, never hand-typed (would drift from the axis).
-  const accentColor = `var(--gds-accent-${accent}-${shade}, ${gdsResolvedAccentFallback[`--gds-accent-${accent}-${shade}`]})`;
-  // Hovered darkens the stroke only; fill and icon keep accentColor untouched.
-  const hoverStrokeShade = DEEPER_SHADE[shade];
-  const hoverStrokeColor = `var(--gds-accent-${accent}-${hoverStrokeShade}, ${gdsResolvedAccentFallback[`--gds-accent-${accent}-${hoverStrokeShade}`]})`;
-  const inverseColor = 'var(--gds-text-on-inverse, var(--mantine-color-white))';
+  const { accent: accentColor, hover: hoverStrokeColor, onAccent: inverseColor } = resolveGdsMapPinColors({ accent, shade, colors });
   const resolvedIconStyle = useGdsBadgeIconStyle(iconStyle);
   // A marker with no emoji keeps its Tabler icon even in emoji mode.
   const useEmoji = resolvedIconStyle === 'emoji' && Boolean(emoji);
@@ -145,15 +135,11 @@ export function GdsMapPinBadge({
     );
   }
 
-  // Filled mode: icon uses inverse color to contrast the pin's fill. Outline mode: both share accentColor.
+  // Filled mode: icon uses the colour the theme pairs with the accent. Outline mode: both share accentColor.
   const iconColor = filled ? inverseColor : accentColor;
 
-  // Externally-sourced icons get their stroke forced to match the pin, overriding whatever the consumer passed.
-  const iconElement = isIconKey(icon)
-    ? <GdsIcon icon={icon} size="100%" tone="default" />
-    : isValidElement<{ stroke?: number }>(icon)
-      ? cloneElement(icon, { stroke: 1.75 })
-      : icon;
+  // An icon element gets the pin's stroke, overriding whatever the consumer passed.
+  const iconElement = renderGdsGlyph(icon);
 
   const pinFill = useEmoji ? EMOJI_DISC_FILL : filled ? accentColor : 'none';
   const pinFillOpacity = useEmoji ? 1 : filled ? fillOpacity : undefined;
@@ -162,7 +148,7 @@ export function GdsMapPinBadge({
   // State resolves to silhouette properties only — never to the fill or the icon color.
   const pinStroke = state === 'hovered' || state === 'selected' ? GDS_PIN_EMPHASIS_STROKE : 1.75;
   const pinStrokeColor = state === 'hovered' ? hoverStrokeColor
-    : state === 'approximate' ? EMOJI_DISC_FILL
+    : state === 'approximate' ? GDS_PIN_NEUTRAL_COLOR
     : accentColor;
   const pinDash = state === 'approximate' ? GDS_PIN_APPROXIMATE_DASH : undefined;
   // Scale origin is the tail tip so the anchored coordinate doesn't drift.
@@ -192,5 +178,29 @@ export function GdsMapPinBadge({
         </GdsBadgeStackLayer>
       )}
     </GdsBadgeStack>
+  );
+}
+
+/** Props for {@link GdsMapPinButton}: those of {@link GdsMapPinBadge}, plus the action. */
+export interface GdsMapPinButtonProps extends GdsMapPinBadgeProps {
+  onClick: () => void;
+  /** For a pin that selects something: announced as pressed, and the pin takes `state="selected"` unless `state` is given. */
+  pressed?: boolean;
+}
+
+/**
+ * A {@link GdsMapPinBadge} that can be pressed: a plain button around the pin, named by `label`,
+ * with the touch target and focus ring of every other control.
+ *
+ * @example
+ * ```tsx
+ * <GdsMapPinButton accent="ocean" icon="Location" label="Community pool" filled pressed={selected} onClick={select} />
+ * ```
+ */
+export function GdsMapPinButton({ onClick, pressed, label, state, ...pin }: GdsMapPinButtonProps) {
+  return (
+    <UnstyledButton type="button" data-gds-map-pin-button="" aria-label={label} aria-pressed={pressed} onClick={onClick}>
+      <GdsMapPinBadge {...pin} label="" state={state ?? (pressed ? 'selected' : 'idle')} />
+    </UnstyledButton>
   );
 }

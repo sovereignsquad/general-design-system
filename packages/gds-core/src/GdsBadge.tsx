@@ -5,8 +5,8 @@ import { Badge } from '@mantine/core';
 import type { BadgeProps } from '@mantine/core';
 import { gdsDevWarnOnce, useGdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import { GdsBadgeShapes } from './badge-shapes';
 import type { GdsBadgeShapeName } from './badge-shapes';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
@@ -87,8 +87,8 @@ const accentToken = (accent: GdsBadgeAccentName, shade: GdsBadgeAccentShade = 'b
 interface GdsBadgeBaseProps extends Omit<BadgeProps, 'color' | 'children' | 'variant' | 'leftSection'> {
   /** Badge text — the meaning carrier. Required: color is never the only signal. */
   label: ReactNode;
-  /** Canonical `GdsIcons` key rendered decoratively ahead of the label. */
-  icon?: GdsIconKey;
+  /** `GdsIcons` or pictogram key rendered decoratively ahead of the label. */
+  icon?: GdsGlyphKey;
   /**
    * Badge silhouette from the governed `GdsBadgeShapes` vocabulary, rendered
    * as a leading currentColor mark (with `icon` composed inside it when both
@@ -233,13 +233,13 @@ export function GdsBadge(props: GdsBadgeProps) {
             // too, not left to the class rule to add on top.
             style={shape === 'pin' ? { transform: 'translateY(-4.1667%) scale(0.42)' } : undefined}
           >
-            <GdsIcon icon={icon} size="100%" />
+            {renderGdsGlyph(icon)}
           </GdsBadgeStackLayer>
         ) : null}
       </GdsBadgeStack>
     );
   } else if (icon) {
-    leading = <GdsIcon icon={icon} size="xs" />;
+    leading = renderGdsGlyph(icon, 'xs');
   }
 
   return (

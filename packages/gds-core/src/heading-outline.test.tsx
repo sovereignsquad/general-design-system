@@ -7,6 +7,7 @@ import { renderWithGds } from '../../../test-utils/render';
 import * as admin from '../../gds-admin/src';
 import * as core from '.';
 import * as explorer from './reference-theme-explorer';
+import { GdsMapPanel } from './map';
 
 const { ReferenceThemeExplorer } = explorer;
 const root = resolve(__dirname, '../../..');
@@ -82,6 +83,7 @@ const fixtures: Record<string, ReactElement> = {
   GdsDesignHandoffCatalog: <core.GdsDesignHandoffCatalog />,
   GdsDrawer: <core.GdsDrawer id="d" {...overlay} />,
   GdsEmptyStateTemplate: <core.GdsEmptyStateTemplate title="Title" />,
+  GdsMapPanel: <GdsMapPanel title="Title" markers={[{ id: 'a', label: 'A', position: { lat: 51.5, lng: -0.1 } }]} />,
   GdsMapPinPreviewCard: <core.GdsMapPinPreviewCard title="Title" />,
   GdsModal: <core.GdsModal id="m" {...overlay} />,
   GdsPageTemplateCatalog: <core.GdsPageTemplateCatalog />,

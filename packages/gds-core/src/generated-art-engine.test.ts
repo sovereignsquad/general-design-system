@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { gdsBadgeAccentShades } from './GdsBadge.shared';
 import {
+  GDS_GENERATED_CANVAS_WASH_RATIO,
   gdsGeneratedPaletteCssRefs,
   gdsSeededRandom,
   resolveGdsGeneratedPaletteHex,
@@ -134,5 +135,41 @@ describe('resolveGdsGeneratedPaletteHex (#504)', () => {
     });
     expect(tinted.primary).toMatch(/^rgb\(/);
     expect(tinted.primary).not.toBe(untinted.primary);
+  });
+});
+
+describe('accentPalette (issue 714)', () => {
+  const PALETTE = ['#aa0000', '#00aa00', '#0000aa', '#aaaa00'];
+  const pick = (seed: string) => gdsGeneratedPaletteCssRefs({ accentPalette: PALETTE, seed }).accent;
+
+  it('picks one entry per seed, the same one in the page and in an image', () => {
+    const picked = Array.from({ length: 40 }, (_, index) => `listing-${index}`).map((seed) => {
+      expect(pick(seed)).toBe(pick(seed));
+      expect(resolveGdsGeneratedPaletteHex({ accentPalette: PALETTE, seed, themePresetId: 'default' }).accent).toBe(pick(seed));
+      return pick(seed);
+    });
+    expect(new Set(picked)).toEqual(new Set(PALETTE));
+    expect(PALETTE).toContain(pick(''));
+  });
+
+  it('keeps the brand primary, and paints both colours in category mode', () => {
+    expect(gdsGeneratedPaletteCssRefs({ accentPalette: PALETTE, seed: 'x' }).primary).toContain('--gds-brand-primary');
+    const category = gdsGeneratedPaletteCssRefs({ paletteSource: 'category', accentPalette: PALETTE, seed: 'x' });
+    expect(category.primary).toBe(pick('x'));
+    expect(category.accent).toBe(pick('x'));
+  });
+
+  it('washes the picked accent into a canvas colour', () => {
+    expect(GDS_GENERATED_CANVAS_WASH_RATIO).toBe(0.18);
+    const options = { accentPalette: ['#ff0000'], seed: 'x', mixRatio: GDS_GENERATED_CANVAS_WASH_RATIO };
+    expect(gdsGeneratedPaletteCssRefs({ ...options, tintWithBackground: 'var(--gds-bg-surface)' }).accent)
+      .toBe('color-mix(in srgb, #ff0000 18%, var(--gds-bg-surface))');
+    expect(resolveGdsGeneratedPaletteHex({ ...options, tintWithBackground: '#ffffff', themePresetId: 'default' }).accent).toBe('rgb(255, 209, 209)');
+  });
+
+  it('fails on an empty palette and on a missing seed; explicit colours win', () => {
+    expect(() => gdsGeneratedPaletteCssRefs({ accentPalette: [], seed: 'x' })).toThrow(/at least one colour/);
+    expect(() => resolveGdsGeneratedPaletteHex({ accentPalette: PALETTE, themePresetId: 'default' })).toThrow(/requires a `seed`/);
+    expect(gdsGeneratedPaletteCssRefs({ colors: { primary: '#111111', accent: '#222222' }, accentPalette: PALETTE, seed: 'x' }).accent).toBe('#222222');
   });
 });

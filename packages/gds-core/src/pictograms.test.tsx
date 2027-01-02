@@ -10,10 +10,10 @@ import { es } from './locales/es';
 const rawHexPattern = /#[0-9a-fA-F]{3,8}\b/;
 
 describe('gdsActivityPictograms (issue 708)', () => {
-  it('ships exactly the 11 governed activity keys', () => {
+  it('ships exactly the governed activity keys', () => {
     expect(getGdsActivityPictogramKeys().sort()).toEqual([
       'athletics', 'baseball', 'basketball', 'camps', 'flag-football', 'hockey',
-      'lacrosse', 'martial-arts', 'soccer', 'swimming', 'tennis',
+      'lacrosse', 'martial-arts', 'padel', 'soccer', 'squash', 'swimming', 'tennis', 'tennis-racket',
     ]);
   });
 
@@ -104,7 +104,7 @@ describe('createGdsPictogramFamily validation (zero/one/many)', () => {
     expect(Object.keys(family.pictograms)).toEqual(['widget']);
   });
 
-  it('accepts the shipped 11-entry family (many case)', () => {
+  it('accepts the shipped activity family (many case)', () => {
     expect(() => createGdsPictogramFamily({ ...gdsActivityPictograms })).not.toThrow();
   });
 
@@ -204,11 +204,11 @@ describe('GdsPictogram rendering', () => {
     expect(container.querySelectorAll('svg path')).toHaveLength(1);
   });
 
-  it('exactly two shipped pictograms use fillMode: "fill" (lacrosse, martial-arts); the other nine default to stroke', () => {
+  it('exactly two shipped pictograms use fillMode: "fill" (lacrosse, martial-arts); the others default to stroke', () => {
     const fillKeys = getGdsActivityPictogramKeys().filter((key) => gdsActivityPictograms.pictograms[key].fillMode === 'fill');
     expect(fillKeys.sort()).toEqual(['lacrosse', 'martial-arts']);
     const strokeKeys = getGdsActivityPictogramKeys().filter((key) => gdsActivityPictograms.pictograms[key].fillMode !== 'fill');
-    expect(strokeKeys).toHaveLength(9);
+    expect(strokeKeys).toHaveLength(getGdsActivityPictogramKeys().length - 2);
   });
 
   it.each(Object.keys(GDS_PICTOGRAM_SCALE_PX) as Array<keyof typeof GDS_PICTOGRAM_SCALE_PX>)(

@@ -1,9 +1,9 @@
 'use client';
 
-import { cloneElement, isValidElement, useId, useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 import {
   gdsGeneratedPaletteCssRefs,
@@ -42,7 +42,7 @@ import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './gen
 export interface GdsGeneratedHeroBadge {
   key: string;
   label: string;
-  icon: GdsIconKey | ReactNode;
+  icon: GdsGlyphKey | ReactNode;
   /** When given, this badge renders as a real button (native focus/click/keyboard) instead of static content, and fires with the category's `key` on activation. */
   onSelect?: (key: string) => void;
 }
@@ -97,6 +97,8 @@ export interface GdsGeneratedHeroProps {
   shade?: GdsBadgeAccentShade;
   /** Explicit palette override — wins over `paletteSource` entirely when given. */
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   /** CSS color/var reference to tint the resolved palette toward. Requires `mixRatio`. */
   tintWithBackground?: string;
   /** Weight of the original palette color, `0`–`1`. Required when `tintWithBackground` is given. */
@@ -111,18 +113,6 @@ export interface GdsGeneratedHeroProps {
   label: string;
   className?: string;
   style?: CSSProperties;
-}
-
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
-function renderIcon(icon: GdsIconKey | ReactNode) {
-  if (isIconKey(icon)) {
-    return <GdsIcon icon={icon} size="100%" tone="default" />;
-  }
-  if (isValidElement<{ stroke?: number }>(icon)) {
-    return cloneElement(icon, { stroke: 1.75 });
-  }
-  return icon;
 }
 
 function darkSurface(colorRef: string): string {
@@ -288,7 +278,7 @@ function renderBackground(
               style={{ color: 'var(--gds-text-on-inverse, var(--mantine-color-white))' }}
             >
               <svg x={-12} y={-12} width={24} height={24} viewBox="0 0 24 24">
-                {renderIcon(icon.icon)}
+                {renderGdsGlyph(icon.icon)}
               </svg>
             </g>
           );
@@ -343,6 +333,7 @@ export function GdsGeneratedHero({
   category,
   shade,
   colors,
+  accentPalette,
   tintWithBackground,
   mixRatio,
   background = 'wash',
@@ -354,8 +345,8 @@ export function GdsGeneratedHero({
 }: GdsGeneratedHeroProps) {
   const gradientId = useId();
   const palette = useMemo(
-    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, tintWithBackground, mixRatio }),
-    [paletteSource, category, shade, colors, tintWithBackground, mixRatio],
+    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio }),
+    [paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio],
   );
   const { width: viewBoxWidth, height: viewBoxHeight } = ASPECT_RATIO_VIEWBOX[aspectRatio];
   const placedBadges = useMemo(() => placeBadges(badges, seed), [badges, seed]);
@@ -425,7 +416,7 @@ export function GdsGeneratedHero({
             }}
           >
             <span aria-hidden="true" style={{ width: '55%', height: '55%', display: 'inline-flex' }}>
-              {renderIcon(badge.icon)}
+              {renderGdsGlyph(badge.icon)}
             </span>
           </BadgeTag>
         );

@@ -1561,6 +1561,16 @@ export const gdsComponentIndex: GdsComponentIndexRow[] = [
     ]
   },
   {
+    "name": "GdsMapPinButton",
+    "status": "registered",
+    "home": {
+      "id": "badges",
+      "family": "systems",
+      "section": "Badges & Indicators"
+    },
+    "alsoAppearsIn": []
+  },
+  {
     "name": "GdsMapPinPreviewCard",
     "status": "registered",
     "home": {

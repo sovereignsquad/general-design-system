@@ -5,6 +5,8 @@ import type { CSSProperties, ReactNode } from 'react';
  * tint of `--gds-vibe-canvas` (falling back to `--gds-bg-canvas`).
  *
  * Wraps the map content: `renderMap={() => <GdsMapBasemapWash><GdsMap …/></GdsMapBasemapWash>}`.
+ * Over a `GdsMap` only the tiles are washed: pins, previews, the place list and the credit keep their
+ * colours. Over any other content the layer covers it all.
  * The wash layer is `pointer-events: none` and `aria-hidden`; with no children it renders
  * nothing, so it never paints over `MapPanel`'s state blocks.
  */
@@ -30,9 +32,15 @@ const washStyle = (tint: number): CSSProperties => ({
   // Uses the live var(), not a pre-resolved colour, so a theme switch re-resolves it.
   background: `color-mix(in srgb, var(--gds-vibe-canvas, var(--gds-bg-canvas)) ${Math.round(tint * 100)}%, transparent)`,
   backdropFilter: `saturate(${GDS_MAP_WASH_SATURATION})`,
-  // Below Leaflet's overlay panes (zIndex 700) so popups/markers stay un-washed.
   zIndex: 450,
 });
+
+// A GdsMap inside washes its own tiles with these (gds-theme/styles.css), and the layer above is not drawn.
+const hostStyle = (tint: number) => ({
+  position: 'relative',
+  '--gds-map-wash-tint': tint,
+  '--gds-map-wash-saturation': GDS_MAP_WASH_SATURATION,
+}) as CSSProperties;
 
 /**
  * Theme-driven wash over consumer-rendered map tiles — see the module docs for the recipe and
@@ -53,7 +61,7 @@ const washStyle = (tint: number): CSSProperties => ({
 export function GdsMapBasemapWash({ children, tint = GDS_MAP_WASH_TINT }: GdsMapBasemapWashProps) {
   if (children === undefined || children === null || children === false) return null;
   return (
-    <div data-gds-map-basemap-wash-host style={{ position: 'relative' }}>
+    <div data-gds-map-basemap-wash-host style={hostStyle(tint)}>
       {children}
       <div data-gds-map-basemap-wash aria-hidden style={washStyle(tint)} />
     </div>

@@ -36,4 +36,11 @@ describe('GdsMapBasemapWash (#549)', () => {
     expect(container.querySelector('[data-gds-map-basemap-wash]')).toBeNull();
     expect(container.querySelector('[data-gds-map-basemap-wash-host]')).toBeNull();
   });
+
+  it('hands the strength to a GdsMap inside, which washes its tiles alone', () => {
+    const { container } = renderWithGds(<GdsMapBasemapWash tint={0.5}><div /></GdsMapBasemapWash>);
+    const host = container.querySelector('[data-gds-map-basemap-wash-host]') as HTMLElement;
+    expect(host.style.getPropertyValue('--gds-map-wash-tint')).toBe('0.5');
+    expect(host.style.getPropertyValue('--gds-map-wash-saturation')).toBe(String(GDS_MAP_WASH_SATURATION));
+  });
 });

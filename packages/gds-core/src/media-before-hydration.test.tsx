@@ -46,7 +46,7 @@ describe('MediaWithFallback before hydration (#1342)', () => {
     const { host, shimmer, onError } = await hydrate({ complete: true, naturalWidth: 0, decode: () => Promise.reject(new Error('broken')) });
     expect(shimmer()).toBeNull();
     expect(host.querySelector('img')).toBeNull();
-    expect(host).toHaveTextContent('FJ');
+    expect(host.querySelector('[data-gds-generated-thumbnail]')).not.toBeNull();
     expect(onError).toHaveBeenCalledTimes(1);
   });
 

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 
 /**
  * Icon-only categorical-accent badge: a flat circular disc, no text. `GdsBadge` deliberately
@@ -27,8 +27,8 @@ export interface GdsIconBadgeProps {
   accent: GdsBadgeAccentName;
   /** Within-accent differentiation step, darker only. Defaults to `'base'`. */
   shade?: GdsBadgeAccentShade;
-  /** The motif: a canonical `GdsIcons` key, or any externally-sourced icon element. */
-  icon: GdsIconKey | ReactNode;
+  /** The motif: a `GdsIcons` or pictogram key, or any externally-sourced icon element. */
+  icon: GdsGlyphKey | ReactNode;
   /** Accessible name. Omitted = decorative, the common case (meaning carried elsewhere, e.g. an adjacent label). */
   label?: string;
   /** Rendered diameter. Defaults to `'1.5em'`. */
@@ -36,8 +36,6 @@ export interface GdsIconBadgeProps {
   className?: string;
   style?: CSSProperties;
 }
-
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
 
 /**
  * Flat circular disc in one of the curated accent colors, with a centered icon. Use for a
@@ -72,7 +70,7 @@ export function GdsIconBadge({ accent, shade = 'base', icon, label, size = '1.5e
         ...style,
       }}
     >
-      {isIconKey(icon) ? <GdsIcon icon={icon} size="65%" tone="default" decorative /> : icon}
+      {typeof icon === 'string' ? renderGdsGlyph(icon, '65%') : icon}
     </span>
   );
 }

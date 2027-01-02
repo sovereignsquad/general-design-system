@@ -31,6 +31,8 @@ export interface PublicFoodCardProps {
   description?: ReactNode;
   /** Media node; a placeholder icon is shown when omitted. */
   image?: ReactNode;
+  /** Stable identity seeding the generated picture. Defaults to a text `title`. */
+  mediaSeed?: string;
   imageAlt?: string;
   price?: ReactNode;
   priceNote?: ReactNode;
@@ -138,6 +140,7 @@ export function PublicFoodCard({
   title,
   description,
   image,
+  mediaSeed,
   price,
   priceNote,
   state,
@@ -170,7 +173,7 @@ export function PublicFoodCard({
   return (
     <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <Stack gap={contract.gap}>
-        {image ?? <FoodImageFallback mediaRatio={mediaRatio} seed={typeof name === 'string' ? name : 'gds-food'} label={typeof name === 'string' ? name : 'Dish'} />}
+        {image ?? <FoodImageFallback mediaRatio={mediaRatio} seed={mediaSeed ?? (typeof title === 'string' ? title : 'gds-food')} label={typeof title === 'string' ? title : 'Dish'} />}
 
         {(markers.length > 0 || quantityHint) ? (
           <Group justify="space-between" align="center" wrap="wrap" gap="inline-gap-xtight">

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Badge, Card, CardSection, Group, Menu, Stack, Text, ThemeIcon, ActionIcon, MenuDropdown, MenuItem, MenuTarget } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GeneratedMediaFallback } from './GeneratedMediaFallback';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** A label/value pair shown in the card's metadata list. */
@@ -25,8 +26,13 @@ export interface ProductCardProps {
   eyebrow?: ReactNode;
   title: string;
   description?: ReactNode;
-  /** Optional media rendered at the top of the card. */
+  /**
+   * Optional media rendered at the top of the card. Without it a `media-top` or `media-left` card
+   * shows a generated picture, and any other card has no media area.
+   */
   media?: ReactNode;
+  /** Stable identity seeding the generated picture. Defaults to `title`. */
+  mediaSeed?: string;
   /**
    * `edge` lets the media reach the top and side edges of the card, and a picture or video fill that
    * width. `inset` (default) keeps it inside the padding of the card.
@@ -64,7 +70,8 @@ export function ProductCard({
   eyebrow,
   title,
   description,
-  media,
+  media: suppliedMedia,
+  mediaSeed,
   mediaFit = 'inset',
   icon,
   status,
@@ -78,6 +85,9 @@ export function ProductCard({
 }: ProductCardProps) {
   const MoreIcon = GdsIcons.Menu;
   const contract = resolveGdsCardContract({ size, density, variant });
+  const media = suppliedMedia ?? (variant === 'media-top' || variant === 'media-left'
+    ? <GeneratedMediaFallback seed={mediaSeed ?? title} label={title} ratio={contract.mediaRatio} />
+    : undefined);
 
   return (
     <Card withBorder padding={contract.padding} data-gds-product-card="" {...contract.dataAttributes}>

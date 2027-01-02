@@ -3,17 +3,20 @@
 // Leaflet is never exposed. It reads resolved colours at DOM construction, so a theme switch
 // requires an explicit destroy/re-init keyed on theme identity — the CSS cascade cannot fix it.
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Box, Group, Stack, Text, UnstyledButton } from '@mantine/core';
-import { useGdsTranslation, useGdsAmbientTheme, computeGdsThemeIdentity, resolveGdsAccentTokens, type GdsAccentName, type GdsThemePresetId } from '@sovereignsquad/gds-theme';
+import { useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Box, Button, Group, Stack, Text, UnstyledButton } from '@mantine/core';
+import { useGdsTranslation, useGdsAmbientTheme, computeGdsThemeIdentity, gdsDevWarnOnce, resolveGdsAccentTokens, useGdsReducedMotion, type GdsAccentName, type GdsThemePresetId } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeAccentShade } from './GdsBadge.shared';
 import { GDS_OSM_TILE_SOURCE, assertGdsTileSource, type GdsMapTileSource } from './map-tile-policy';
 import { StateBlock } from './StateBlock';
 import { GdsInlineLink } from './GdsInlineLink';
 import { createPortal } from 'react-dom';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { GDS_PIN_SILHOUETTE_PATH } from './badge-shapes';
-import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE } from './GdsMapPinBadge.shared';
+import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_NEUTRAL_COLOR, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 
 /** A geographic point. */
 export interface GdsLatLng { lat: number; lng: number }
@@ -32,9 +35,25 @@ export interface GdsMapMarker {
   /** Accessible name. Required; never derive from an icon's import name. */
   label: string;
   shade?: GdsBadgeAccentShade;
+  /** Explicit brand colours for this pin; they win over `accent` and `shade`, as on `GdsMapPinBadge`. */
+  colors?: GdsMapPinColors;
+  /** Mark drawn in the pin: a `GdsIcons` or pictogram key, or an icon element. Without one the pin has a dot. */
+  icon?: GdsGlyphKey | ReactNode;
   /** The position is approximate; rendered distinctly rather than implying false precision. */
   approximate?: boolean;
   selected?: boolean;
+}
+
+/** Moves the map from outside, through `mapRef`. Nothing happens before the map is ready. */
+export interface GdsMapHandle {
+  /** Goes to a centre and zoom. Reported as `programmatic`. */
+  setView: (viewport: GdsMapViewport) => void;
+  /** Shows the whole rectangle, no closer than `maxFitZoom`. Reported as `programmatic`. */
+  fitBounds: (bounds: GdsLatLngBounds) => void;
+  /** One step closer. Reported as `user`, for a zoom button. */
+  zoomIn: () => void;
+  /** One step further out. Reported as `user`. */
+  zoomOut: () => void;
 }
 
 /** Lifecycle state, surfaced so a consumer can render its own loading and error affordances. */
@@ -50,6 +69,12 @@ export interface GdsMapProps {
   defaultViewport?: GdsMapViewport;
   /** Fit to these bounds on mount. Mutually exclusive with `defaultViewport`. */
   fitBounds?: GdsLatLngBounds;
+  /** Closest zoom a fit to bounds may choose. Defaults to `maxZoom`. */
+  maxFitZoom?: number;
+  /** Handle that moves the map. */
+  mapRef?: Ref<GdsMapHandle>;
+  /** Content over the map, such as zoom buttons or a message. Give each part its own position. */
+  overlay?: ReactNode;
   /** Closest-out zoom the user may reach. Defaults to 3 — far enough out to show a continent. */
   minZoom?: number;
   /** Closest-in zoom. Clamped to what the tile source actually serves, so tiles never 404. */
@@ -58,9 +83,12 @@ export interface GdsMapProps {
   maxBounds?: GdsLatLngBounds;
   /**
    * Fired after the view settles. `reason` distinguishes a user gesture from a programmatic
-   * move, so a consumer syncing URL state does not fight its own updates.
+   * move, so a consumer syncing URL state does not fight its own updates. `bounds` is what the map
+   * shows.
    */
-  onViewportChange?: (viewport: GdsMapViewport, reason: 'user' | 'programmatic') => void;
+  onViewportChange?: (viewport: GdsMapViewport, reason: 'user' | 'programmatic', bounds: GdsLatLngBounds) => void;
+  /** Fired when the map images fail to load, and when they load again. */
+  onTilesFailedChange?: (failed: boolean) => void;
   /** Fired when a marker is activated. Receives the marker id, never the engine's object. */
   onMarkerSelect?: (markerId: string) => void;
   /** Currently selected marker id, for a consumer driving selection from outside the map. */
@@ -73,6 +101,8 @@ export interface GdsMapProps {
   colorScheme?: 'light' | 'dark';
   /** Accessible name for the map region. Required, for the same reason marker labels are. */
   label: string;
+  /** Heading and name of the place list. Defaults to the map's `label` with "list view". */
+  listLabel?: string;
   /** Reports lifecycle transitions, so a consumer can render its own loading or error affordance. */
   onStateChange?: (state: GdsMapState) => void;
   /**
@@ -101,6 +131,9 @@ export const GDS_TILE_FAILURE_THRESHOLD = 4;
 /** Bounded auto-retry delays (ms), jittered ±25% at use. Two attempts, then only manual retry. */
 export const GDS_TILE_RETRY_DELAYS_MS = [4000, 12000];
 
+/** Marker colours can come from data and are written into markup, so characters that end an attribute are dropped. */
+const toAttributeValue = (value: string) => value.replace(/["'<>&]/g, '');
+
 // The pin's box in px; fitBounds pads by it so a pin on the bounds edge is drawn whole.
 const PIN_ICON_PX = 30;
 
@@ -114,6 +147,19 @@ export function getGdsMarkerBounds(markers: Array<Pick<GdsMapMarker, 'position'>
 
 const DEFAULT_VIEWPORT: GdsMapViewport = { center: { lat: 51.505, lng: -0.09 }, zoom: 13 };
 
+interface LeafletView {
+  getCenter: () => { lat: number; lng: number };
+  getZoom: () => number;
+  getBounds: () => { getNorth: () => number; getSouth: () => number; getEast: () => number; getWest: () => number };
+  getSize: () => { x: number; y: number };
+  setView: (center: [number, number], zoom: number, options?: { animate?: boolean }) => void;
+  fitBounds: (bounds: [[number, number], [number, number]], options: { padding: [number, number]; maxZoom?: number; animate?: boolean }) => void;
+  zoomIn: (delta?: number, options?: { animate?: boolean }) => void;
+  zoomOut: (delta?: number, options?: { animate?: boolean }) => void;
+  invalidateSize: (options?: { animate?: boolean }) => void;
+  on: (event: string, handler: () => void) => void;
+}
+
 /**
  * Map surface backed by Leaflet and OpenStreetMap raster tiles.
  *
@@ -126,10 +172,42 @@ export function GdsMap({
   // rem-based via --mantine-scale, not a fixed pixel count.
   preset, colorScheme, label, onStateChange, height = 'calc(26.25rem * var(--mantine-scale, 1))',
   tileSource = GDS_OSM_TILE_SOURCE, listPlacement = 'below', offline = false,
-  renderMarkerPreview,
+  renderMarkerPreview, maxFitZoom, mapRef, overlay, onTilesFailedChange, listLabel: listLabelProp,
 }: GdsMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const engineRef = useRef<unknown>(null);
+  const engineRef = useRef<LeafletView | null>(null);
+  const { prefersReducedMotion } = useGdsReducedMotion();
+  const callbacksRef = useRef({ onViewportChange, onTilesFailedChange });
+  callbacksRef.current = { onViewportChange, onTilesFailedChange };
+  // Set before the component moves the map itself; the next settled move takes it.
+  const ownMoveRef = useRef(false);
+  // The view a person moved to survives a rebuild of the engine, until the view asked for changes.
+  const keptViewRef = useRef<{ key: string; viewport: GdsMapViewport } | null>(null);
+  const viewKey = JSON.stringify([defaultViewport, fitBounds]);
+  const viewKeyRef = useRef(viewKey);
+  viewKeyRef.current = viewKey;
+
+  const fitEngine = useCallback((engine: LeafletView, bounds: GdsLatLngBounds, animate: boolean) => {
+    ownMoveRef.current = true;
+    keptViewRef.current = null;
+    engine.fitBounds([[bounds.south, bounds.west], [bounds.north, bounds.east]], { padding: [PIN_ICON_PX, PIN_ICON_PX], maxZoom: maxFitZoom, animate });
+  }, [maxFitZoom]);
+
+  useImperativeHandle(mapRef, () => {
+    const animate = !prefersReducedMotion;
+    return {
+      setView: (next) => {
+        const engine = engineRef.current;
+        if (!engine) return;
+        ownMoveRef.current = true;
+        keptViewRef.current = { key: viewKeyRef.current, viewport: next };
+        engine.setView([next.center.lat, next.center.lng], next.zoom, { animate });
+      },
+      fitBounds: (bounds) => { if (engineRef.current) fitEngine(engineRef.current, bounds, animate); },
+      zoomIn: () => engineRef.current?.zoomIn(undefined, { animate }),
+      zoomOut: () => engineRef.current?.zoomOut(undefined, { animate }),
+    };
+  }, [prefersReducedMotion, fitEngine]);
   const [state, setState] = useState<GdsMapState>('initializing');
   const regionId = useId();
   const { t } = useGdsTranslation();
@@ -147,6 +225,8 @@ export function GdsMap({
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Leaflet owns the popup DOM lifecycle; React portals content into a per-marker host div.
   const popupHostsRef = useRef(new Map<string, HTMLElement>());
+  // Same split for the icon of a pin: Leaflet owns the marker, React draws into the host.
+  const [iconHosts, setIconHosts] = useState<ReadonlyMap<string, HTMLElement>>(new Map());
   const [openPopupMarkerId, setOpenPopupMarkerId] = useState<string | null>(null);
   // Below 480px width the preview docks full-width under the map instead of a pin-anchored
   // balloon, which clips on phone-sized containers.
@@ -159,6 +239,7 @@ export function GdsMap({
     tileLayerRef.current?.redraw();
   }, []);
   useEffect(() => () => { if (retryTimerRef.current) clearTimeout(retryTimerRef.current); }, []);
+  useEffect(() => { callbacksRef.current.onTilesFailedChange?.(tilesFailed); }, [tilesFailed]);
 
   // themeIdentity forces a full re-init; Leaflet reads resolved values at pane construction,
   // not via CSS variables.
@@ -178,7 +259,8 @@ export function GdsMap({
         const L = (await import('leaflet')).default ?? (await import('leaflet'));
         if (disposed || !containerRef.current) return;
 
-        const initial = viewport ?? defaultViewport ?? DEFAULT_VIEWPORT;
+        const kept = !viewport && keptViewRef.current?.key === viewKey ? keptViewRef.current.viewport : undefined;
+        const initial = viewport ?? kept ?? defaultViewport ?? DEFAULT_VIEWPORT;
         map = (L as typeof import('leaflet')).map(containerRef.current, {
           center: [initial.center.lat, initial.center.lng],
           zoom: initial.zoom,
@@ -191,11 +273,14 @@ export function GdsMap({
           scrollWheelZoom: interactive,
           doubleClickZoom: interactive,
           keyboard: interactive,
+          // The observer below follows the container; the engine's own handler would report a move by the user.
+          trackResize: typeof ResizeObserver === 'undefined',
           ...(maxBounds
             ? { maxBounds: [[maxBounds.south, maxBounds.west], [maxBounds.north, maxBounds.east]] as [[number, number], [number, number]] }
             : {}),
         }) as unknown as { remove: () => void };
-        engineRef.current = map;
+        const engine = map as unknown as LeafletView;
+        engineRef.current = engine;
 
         // Tile source validated before use; attribution is an ODbL licence condition.
         const source = assertGdsTileSource(tileSource);
@@ -239,19 +324,21 @@ export function GdsMap({
         // Pin box is 2.5× the sm space step (30px at default density), anchored at the tail tip.
         const accentTokens = resolveGdsAccentTokens(undefined, activeScheme, activePreset);
         const layer = (L as typeof import('leaflet')).layerGroup().addTo(map as never);
+        const placedIconHosts = new Map<string, HTMLElement>();
         const placedById = new Map<string, { openPopup: () => void }>();
         for (const marker of orderedMarkers) {
-          const shade = marker.shade ?? 'base';
-          const accentVar = `var(--gds-accent-${marker.accent}-${shade}, ${accentTokens[`--gds-accent-${marker.accent}-${shade}`] ?? 'currentColor'})`;
+          const resolved = resolveGdsMapPinColors({ accent: marker.accent, shade: marker.shade, colors: marker.colors, accentTokens });
+          const pin = { accent: toAttributeValue(resolved.accent), onAccent: toAttributeValue(resolved.onAccent) };
           const selected = marker.id === selectedMarkerId;
           const stroke = selected ? GDS_PIN_EMPHASIS_STROKE : 1.75;
           const dash = marker.approximate ? ` stroke-dasharray="${GDS_PIN_APPROXIMATE_DASH}"` : '';
-          const strokeColour = marker.approximate ? 'var(--mantine-color-dark-7)' : accentVar;
+          const strokeColour = marker.approximate ? GDS_PIN_NEUTRAL_COLOR : pin.accent;
+          const hasIcon = marker.icon !== undefined && marker.icon !== null;
           const scale = selected ? ` transform:scale(${GDS_PIN_SELECTED_SCALE}); transform-origin:50% 100%;` : '';
           const icon = (L as typeof import('leaflet')).divIcon({
             className: 'gds-map-pin',
             // Glyph is aria-hidden; the marker's accessible name carries the meaning.
-            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${accentVar}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="var(--gds-text-on-inverse, var(--mantine-color-white))"/></svg>`,
+            html: `<span style="position:relative;display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);${scale}"><svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:100%;height:100%;filter:drop-shadow(var(--gds-elevation-1))"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${pin.accent}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/>${hasIcon ? '' : `<circle cx="12" cy="11" r="3" fill="${pin.onAccent}"/>`}</svg>${hasIcon ? `<span data-gds-map-pin-icon="" aria-hidden="true" style="position:absolute;inset:0;line-height:0;color:${pin.onAccent};transform:${GDS_PIN_HEAD_CENTER_OFFSET} scale(${GDS_PIN_ICON_SCALE})"></span>` : ''}</span>`,
             iconSize: [PIN_ICON_PX, PIN_ICON_PX],
             // Tail tip (12, 21.4 of 24) is the geographic point; anchoring at box centre would
             // offset ~9px north.
@@ -261,6 +348,8 @@ export function GdsMap({
           const placed = (L as typeof import('leaflet'))
             .marker([marker.position.lat, marker.position.lng], { icon, title: marker.label, alt: marker.label, keyboard: interactive })
             .addTo(layer);
+          const iconHost = hasIcon ? placed.getElement()?.querySelector<HTMLElement>('[data-gds-map-pin-icon]') : null;
+          if (iconHost) placedIconHosts.set(marker.id, iconHost);
           if (onMarkerSelect) placed.on('click', () => onMarkerSelect(marker.id));
           // When renderMarkerPreview is supplied, selection opens a Leaflet popup with a portalled host.
           if (renderMarkerPreview) {
@@ -276,29 +365,48 @@ export function GdsMap({
             placedById.set(marker.id, placed as unknown as { openPopup: () => void });
           }
         }
+        setIconHosts(placedIconHosts);
 
+        const report = (reason: 'user' | 'programmatic') => {
+          const c = engine.getCenter();
+          const settled = { center: { lat: c.lat, lng: c.lng }, zoom: engine.getZoom() };
+          if (reason === 'user') keptViewRef.current = { key: viewKeyRef.current, viewport: settled };
+          const b = engine.getBounds();
+          callbacksRef.current.onViewportChange?.(settled, reason, { north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() });
+        };
+        engine.on('moveend', () => {
+          const reason = ownMoveRef.current ? 'programmatic' : 'user';
+          ownMoveRef.current = false;
+          report(reason);
+        });
 
-
-        if (onViewportChange) {
-          (map as unknown as { on: (e: string, f: () => void) => void }).on('moveend', () => {
-            const m = map as unknown as { getCenter: () => { lat: number; lng: number }; getZoom: () => number };
-            const c = m.getCenter();
-            onViewportChange({ center: { lat: c.lat, lng: c.lng }, zoom: m.getZoom() }, 'user');
-          });
-        }
-
-        if (fitBounds) {
-          (map as unknown as { fitBounds: (b: [[number, number], [number, number]], o: { padding: [number, number] }) => void })
-            .fitBounds([[fitBounds.south, fitBounds.west], [fitBounds.north, fitBounds.east]], { padding: [PIN_ICON_PX, PIN_ICON_PX] });
-        }
-
+        // A fit in a box without a size has no meaning, so it waits for the first real one.
+        let fitPending = Boolean(fitBounds) && !kept && !viewport;
         // Leaflet measures the container once at init and lays tiles out against that
         // measurement. invalidateSize() re-measures and re-lays.
-        const engine = map as unknown as { invalidateSize: (opts?: { animate?: boolean }) => void };
-        const revalidate = () => { try { engine.invalidateSize({ animate: false }); } catch { /* torn down */ } };
+        const revalidate = () => {
+          if (disposed) return;
+          try {
+            ownMoveRef.current = true;
+            engine.invalidateSize({ animate: false });
+            ownMoveRef.current = false;
+            const size = engine.getSize();
+            if (fitPending && fitBounds && size.x > 0 && size.y > 0) {
+              fitPending = false;
+              fitEngine(engine, fitBounds, false);
+            }
+          } catch { /* torn down */ }
+        };
         revalidate();
+        report('programmatic');
         // Re-run a frame later too: a freshly-mounted flex/grid parent may still be zero-height.
-        requestAnimationFrame(revalidate);
+        requestAnimationFrame(() => {
+          revalidate();
+          const box = containerRef.current;
+          if (!disposed && box?.offsetParent && box.clientHeight === 0) {
+            gdsDevWarnOnce('GdsMap:no-height', `GdsMap "${label}" has no height, so nothing shows. Give its parent a height, or set \`height\`.`);
+          }
+        });
 
         // Popup reopened a frame after size revalidation; opening against pre-measure geometry
         // breaks Leaflet's autoPan on phone viewports.
@@ -363,14 +471,19 @@ export function GdsMap({
 
   useEffect(() => {
     // "N places in view" rather than a coordinate readout.
-    announce(`${orderedMarkers.length} ${orderedMarkers.length === 1 ? 'place' : 'places'} in view.`);
+    announce(
+      orderedMarkers.length === 1
+        ? t('gds.gdsMap.placeInView', '1 place in view.')
+        : t('gds.gdsMap.placesInView', '{count} places in view.').replace('{count}', String(orderedMarkers.length)),
+    );
   }, [orderedMarkers.length, announce]);
 
+  const listLabel = listLabelProp ?? t('gds.gdsMap.listLabel', '{label} — list view').replace('{label}', () => label);
   const list = (
-    <Stack gap="text-gap-tight" component="section" aria-label={`${label} — list view`}>
-      <Text size="sm" fw={600}>{label} — list view</Text>
+    <Stack gap="text-gap-tight" component="section" aria-label={listLabel}>
+      <Text size="sm" fw={600}>{listLabel}</Text>
       {orderedMarkers.length === 0 ? (
-        <Text size="sm" c="dimmed">No places in view.</Text>
+        <Text size="sm" c="dimmed">{t('gds.gdsMap.noPlaces', 'No places in view.')}</Text>
       ) : (
         <Stack gap="text-gap-xtight" component="ul" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {orderedMarkers.map((marker) => (
@@ -378,7 +491,7 @@ export function GdsMap({
               <UnstyledButton
                 onClick={() => {
                   onMarkerSelect?.(marker.id);
-                  announce(`${marker.label} selected.`);
+                  announce(t('gds.gdsMap.selectedAnnouncement', '{label} selected.').replace('{label}', () => marker.label));
                 }}
                 aria-pressed={selectedMarkerId === marker.id}
                 data-gds-map-list-item={marker.id}
@@ -397,8 +510,8 @@ export function GdsMap({
               >
                 <Group gap="text-gap-tight" wrap="nowrap">
                   <Text size="sm">{marker.label}</Text>
-                  {marker.approximate ? <Text size="xs" c="dimmed">(approximate location)</Text> : null}
-                  {selectedMarkerId === marker.id ? <Text size="xs" c="dimmed">— selected</Text> : null}
+                  {marker.approximate ? <Text size="xs" c="dimmed">{t('gds.gdsMap.approximate', '(approximate location)')}</Text> : null}
+                  {selectedMarkerId === marker.id ? <Text size="xs" c="dimmed">{t('gds.gdsMap.selected', '— selected')}</Text> : null}
                 </Group>
               </UnstyledButton>
             </li>
@@ -433,10 +546,11 @@ export function GdsMap({
             isolation: 'isolate',
             borderRadius: 'var(--gds-radius-panel)',
             overflow: 'hidden',
-            background: 'var(--gds-bg-surface)',
+            background: 'var(--gds-map-backdrop, var(--gds-bg-surface))',
             border: '1px solid var(--gds-border-card)',
           }}
         />
+        {overlay}
         {dockPreview && renderMarkerPreview && selectedMarkerId ? (
           // Under the map, in the flow ([data-gds-map-preview-dock] in gds-theme/styles.css).
           <Box data-gds-map-preview-dock="">
@@ -463,30 +577,22 @@ export function GdsMap({
               : t('gds.gdsMap.tilesFailedIndeterminate', 'The tile host could not be reached — the browser cannot tell whether the cause is the network, a content security policy, or the host itself. Every place still appears as a marker and in the list.')
           }
           action={(
-            <UnstyledButton
-              type="button"
-              data-gds-map-tile-retry
-              onClick={retryTiles}
-              style={{
-                minHeight: 'var(--gds-touch-target-min, 0px)',
-                padding: 'var(--gds-space-pill-padding-tight) var(--gds-space-pill-padding-2xloose)',
-                borderRadius: 'var(--gds-radius-chip)',
-                border: '1px solid var(--gds-border-card)',
-                color: 'var(--gds-text-body)',
-              }}
-            >
+            <Button variant="default" data-gds-map-tile-retry="" onClick={retryTiles}>
               {t('gds.gdsMap.tilesRetryLabel', 'Try loading imagery again')}
-            </UnstyledButton>
+            </Button>
           )}
         />
       ) : null}
       {/* State is announced via role=status, not just styled. */}
       <Text id={`${regionId}-state`} size="sm" c="dimmed" role="status" aria-live="polite">
         {state === 'ready'
-          ? `${label}: ${markers.length} ${markers.length === 1 ? 'marker' : 'markers'}.`
+          ? (markers.length === 1
+              ? t('gds.gdsMap.markerCountOne', '{label}: 1 marker.')
+              : t('gds.gdsMap.markerCount', '{label}: {count} markers.').replace('{count}', String(markers.length))
+            ).replace('{label}', () => label)
           : state === 'error'
-            ? `${label} could not be loaded.`
-            : `${label} is loading.`}
+            ? t('gds.gdsMap.failed', '{label} could not be loaded.').replace('{label}', () => label)
+            : t('gds.gdsMap.loading', '{label} is loading.').replace('{label}', () => label)}
       </Text>
       {/* ODbL attribution, required whenever a map renders; not configurable away. */}
       {listPlacement === 'below' ? placedList : null}
@@ -499,6 +605,10 @@ export function GdsMap({
       >
         {announcement}
       </Text>
+      {orderedMarkers.map((marker) => {
+        const host = iconHosts.get(marker.id);
+        return host?.isConnected ? createPortal(renderGdsGlyph(marker.icon), host, marker.id) : null;
+      })}
       {/* Popup content portalled into Leaflet's popup DOM. */}
       {renderMarkerPreview && openPopupMarkerId && popupHostsRef.current.get(openPopupMarkerId)
         ? createPortal(renderMarkerPreview(openPopupMarkerId), popupHostsRef.current.get(openPopupMarkerId) as HTMLElement)
