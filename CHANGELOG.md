@@ -71,6 +71,11 @@ All notable policy changes to the General Design System are recorded here.
 
 - `GdsMapPinButton` is a `GdsMapPinBadge` that can be pressed, with `onClick` and `pressed`. It has the touch target and focus ring of other controls and no browser button box. The pins on the surfaces live proof use it.
 
+### Buttons and badges inside prose (#819)
+
+- A `Button` that is a link is no longer underlined inside `GdsProse`, and a `Button` or `GdsBadge` there looks as it does outside.
+- `npm run verify:prose-runtime` measures every element `GdsProse` covers in a browser: values from tokens in light and dark, no sideways scroll at 320px, and the table role.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

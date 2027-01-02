@@ -3500,7 +3500,8 @@ html[data-gds-theme-preset] .gds-navlink:where([data-active], [aria-current='pag
   vertical-align: middle;
 }
 :where(.gds-prose a) { color: var(--gds-text-link); }
-.gds-prose :where(a) { text-decoration: underline; }
+.gds-prose :where(a:not(.mantine-Button-root)) { text-decoration: underline; }
+.gds-prose :where(.mantine-Button-root, .mantine-Badge-root) { overflow-wrap: normal; }
 :where(.gds-prose blockquote) {
   margin-inline: 0;
   padding-inline-start: var(--gds-space-md);
