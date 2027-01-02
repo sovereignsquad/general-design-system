@@ -20,6 +20,14 @@ describe('check tiers (#1118)', () => {
     expect(tierOf('npm run verify:badge-contrast')).toBe('browser');
   });
 
+  it('runs every browser-driven gate in a tier (#1366)', () => {
+    const { scripts } = JSON.parse(readFileSync(resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
+    const gates = Object.keys(scripts).filter((name) => /^verify:.*-runtime$/.test(name));
+    // It has no planted fault yet, which every gate of the chain needs.
+    const outside = ['verify:stale-theme-values-runtime'];
+    expect(gates.filter((name) => !chain.includes(`npm run ${name}`))).toEqual(outside);
+  });
+
   it('shards every browser step once', () => {
     const browser = stepsOfTier(chain, 'browser');
     const shards = [1, 2, 3, 4].flatMap((index) => shardSteps(browser, index, 4));

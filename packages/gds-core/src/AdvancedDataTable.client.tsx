@@ -160,21 +160,21 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
           <Table.Thead>
             <Table.Tr>
               <Table.Th>
-                <Checkbox
-                  className="gds-touch-target-pad-checkbox"
-                  data-gds-target-exception="isolated-control-padded"
-                  aria-label="Select all rows"
-                  checked={allSelected}
-                  indeterminate={!allSelected && selection.length > 0}
-                  onChange={(event) => {
-                    const next = event.currentTarget.checked ? allIds : [];
-                    if (onSelectedRowIdsChange) {
-                      onSelectedRowIdsChange(next);
-                    } else {
-                      setSelectionState(next);
-                    }
-                  }}
-                />
+                <label className="gds-touch-target-pad-checkbox">
+                  <Checkbox
+                    aria-label="Select all rows"
+                    checked={allSelected}
+                    indeterminate={!allSelected && selection.length > 0}
+                    onChange={(event) => {
+                      const next = event.currentTarget.checked ? allIds : [];
+                      if (onSelectedRowIdsChange) {
+                        onSelectedRowIdsChange(next);
+                      } else {
+                        setSelectionState(next);
+                      }
+                    }}
+                  />
+                </label>
               </Table.Th>
               {columns.map((column) => (
                 <Table.Th key={column.key} style={column.width ? { width: column.width } : undefined}>
@@ -207,20 +207,22 @@ export function AdvancedDataTable<T extends Record<string, unknown>>({
               return (
                 <Table.Tr key={id}>
                   <Table.Td>
-                    <Checkbox
-                      aria-label={`Select row ${id}`}
-                      checked={checked}
-                      onChange={() => {
-                        const next = checked
-                          ? selection.filter((item) => item !== id)
-                          : [...selection, id];
-                        if (onSelectedRowIdsChange) {
-                          onSelectedRowIdsChange(next);
-                        } else {
-                          setSelectionState(next);
-                        }
-                      }}
-                    />
+                    <label className="gds-touch-target-pad-checkbox">
+                      <Checkbox
+                        aria-label={`Select row ${id}`}
+                        checked={checked}
+                        onChange={() => {
+                          const next = checked
+                            ? selection.filter((item) => item !== id)
+                            : [...selection, id];
+                          if (onSelectedRowIdsChange) {
+                            onSelectedRowIdsChange(next);
+                          } else {
+                            setSelectionState(next);
+                          }
+                        }}
+                      />
+                    </label>
                   </Table.Td>
                   {columns.map((column) => (
                     <Table.Td key={column.key}>

@@ -61,14 +61,22 @@ function controlStep(size: unknown, fallback: GdsControlStep): GdsControlStep | 
   return (GDS_MANTINE_SCALE_STEPS as readonly unknown[]).includes(size) ? size as GdsControlStep : null;
 }
 
+/**
+ * `value`, or the touch-target floor where that is larger. styles.css sets `--gds-touch-target-min`
+ * on a touch screen only, so with a mouse the value stands.
+ */
+function touchTarget(value: string): string {
+  return `max(${value}, var(--gds-touch-target-min, 0px))`;
+}
+
 /** The density axis's per-size control tokens, as `var()` references. */
 const GDS_CONTROL_TOKENS = {
   xs: {
-    height: 'var(--gds-control-height-xs)', paddingX: 'var(--gds-control-padding-x-xs)', fontSize: 'var(--gds-control-font-size-xs)',
+    height: touchTarget('var(--gds-control-height-xs)'), paddingX: 'var(--gds-control-padding-x-xs)', fontSize: 'var(--gds-control-font-size-xs)',
     iconSize: 'var(--gds-control-icon-size-xs)', gap: 'var(--gds-control-gap-xs)', scale: 'var(--gds-control-scale-xs)',
   },
   sm: {
-    height: 'var(--gds-control-height-sm)', paddingX: 'var(--gds-control-padding-x-sm)', fontSize: 'var(--gds-control-font-size-sm)',
+    height: touchTarget('var(--gds-control-height-sm)'), paddingX: 'var(--gds-control-padding-x-sm)', fontSize: 'var(--gds-control-font-size-sm)',
     iconSize: 'var(--gds-control-icon-size-sm)', gap: 'var(--gds-control-gap-sm)', scale: 'var(--gds-control-scale-sm)',
   },
   md: {
@@ -95,6 +103,17 @@ function scaledControlVars(prefix: string, keys: string[], step: GdsControlStep 
 }
 
 type SizeProps = { size?: unknown };
+type TargetExceptionProps = { 'data-gds-target-exception'?: string };
+
+/**
+ * The size of an icon button, at least the touch-target floor. The dense steps `xs` and `sm`
+ * (GDS_CONTROL_HEIGHT_EXCEPTIONS) and a control marked `data-gds-target-exception` keep theirs.
+ */
+function iconTargetVars(prefix: string, step: GdsControlStep | null, props: TargetExceptionProps): Record<string, string> | undefined {
+  const size = scaledControlVars(prefix, ['size'], step);
+  if (!size || step === 'xs' || step === 'sm' || props['data-gds-target-exception']) return size;
+  return { [`--${prefix}-size`]: touchTarget(size[`--${prefix}-size`]) };
+}
 type FilledProps = { variant?: unknown; color?: unknown; autoContrast?: boolean };
 
 /**
@@ -221,7 +240,7 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
               '--button-height': GDS_CONTROL_TOKENS[step].height,
               '--button-padding-x': GDS_CONTROL_TOKENS[step].paddingX,
               '--button-fz': GDS_CONTROL_TOKENS[step].fontSize,
-            } : {}),
+            } : sectionStep ? { '--button-height': touchTarget(`var(--button-height-compact-${sectionStep})`) } : {}),
             ...(sectionStep ? {
               '--gds-control-icon-size': GDS_CONTROL_TOKENS[sectionStep].iconSize,
               '--gds-control-gap': GDS_CONTROL_TOKENS[sectionStep].gap,
@@ -234,9 +253,9 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-button)',
       },
-      vars: (theme: MantineTheme, props: SizeProps & FilledProps) => {
+      vars: (theme: MantineTheme, props: SizeProps & FilledProps & TargetExceptionProps) => {
         const inputStep = typeof props.size === 'string' && props.size.startsWith('input-') ? controlStep(props.size.slice(6), 'md') : null;
-        const size = inputStep ? { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } : scaledControlVars('ai', ['size'], controlStep(props.size, 'md'));
+        const size = inputStep ? { '--ai-size': GDS_CONTROL_TOKENS[inputStep].height } : iconTargetVars('ai', controlStep(props.size, 'md'), props);
         return { root: { ...size, ...filledIconVars(theme, props), ...readableIconVars(theme, props) } };
       },
     },
@@ -259,24 +278,24 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
       defaultProps: {
         radius: 'var(--gds-radius-button)',
       },
-      vars: (_theme: unknown, props: SizeProps) => ({
-        root: scaledControlVars('cb', ['size'], controlStep(props.size, 'md')) ?? {},
+      vars: (_theme: unknown, props: SizeProps & TargetExceptionProps) => ({
+        root: iconTargetVars('cb', controlStep(props.size, 'md'), props) ?? {},
       }),
     },
     Checkbox: {
-      classNames: { labelWrapper: 'gds-choice-label' },
+      classNames: { inner: 'gds-choice-box', labelWrapper: 'gds-choice-label' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('checkbox', ['size'], controlStep(props.size, 'sm')) ?? {},
       }),
     },
     Radio: {
-      classNames: { labelWrapper: 'gds-choice-label' },
+      classNames: { inner: 'gds-choice-box', labelWrapper: 'gds-choice-label' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('radio', ['size', 'icon-size'], controlStep(props.size, 'sm')) ?? {},
       }),
     },
     Switch: {
-      classNames: { labelWrapper: 'gds-choice-label', track: 'gds-switch-track' },
+      classNames: { labelWrapper: 'gds-choice-label', track: 'gds-switch-track gds-choice-box' },
       vars: (_theme: unknown, props: SizeProps) => ({
         root: scaledControlVars('switch', ['height', 'width', 'thumb-size', 'track-label-padding', 'label-font-size'], controlStep(props.size, 'sm')) ?? {},
       }),
@@ -366,6 +385,13 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
             } : {}),
           },
         };
+      },
+    },
+    // The button that shows the password.
+    PasswordInput: {
+      vars: (_theme: unknown, props: SizeProps) => {
+        const step = controlStep(props.size, 'sm');
+        return { root: step ? { '--psi-button-size': touchTarget(`var(--psi-button-size-${step})`) } : {} };
       },
     },
     // Divider stroke width and style follow the surface axis unless the call sets size or variant.

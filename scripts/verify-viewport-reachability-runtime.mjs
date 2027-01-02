@@ -1,6 +1,6 @@
-// Checks that no route makes content unreachable at 390px viewport width, in English and in German, which has
-// long compound words. An element beyond
-// the viewport edge is a defect only if nothing can bring it into view:
+// Checks that no route makes content unreachable on a 390px touch screen, in English, in German, which has
+// long compound words, and in Arabic, which reads from right to left. An element beyond the viewport
+// edge is a defect only if nothing can bring it into view:
 //
 //   1. An ancestor with `overflow-x: auto|scroll` that actually scrolls (scrollWidth >
 //      clientWidth) makes it a rail — reachable by design.
@@ -26,7 +26,7 @@ import { patternRoutes } from './lib/pattern-routes.mjs';
 const baseUrl = process.env.GDS_A11Y_BASE_URL ?? 'http://127.0.0.1:4173/general-design-system';
 const ownsPreviewServer = !process.env.GDS_A11Y_BASE_URL;
 const VIEWPORT_WIDTH = 390;
-const LOCALES = ['en', 'de'];
+const LOCALES = ['en', 'de', 'ar'];
 // These pages stay in English in every language.
 const ENGLISH_PAGES = ['/releases', '/style-profiles'];
 
@@ -126,6 +126,8 @@ try {
   await client.send('Emulation.setDeviceMetricsOverride', {
     width: VIEWPORT_WIDTH, height: 844, deviceScaleFactor: 2, mobile: true,
   });
+  // Controls grow to the touch-target floor on a touch screen only.
+  await client.send('Emulation.setTouchEmulationEnabled', { enabled: true });
   for (const locale of LOCALES) {
     for (const route of routes.filter((path) => locale === 'en' || !ENGLISH_PAGES.includes(path))) {
       await client.send('Page.navigate', { url: `${baseUrl.replace(/\/$/, '')}${route}?locale=${locale}` });
@@ -164,7 +166,7 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `Viewport reachability passed: ${sweptRoutes} pages in ${LOCALES.join(' and ')} at ${VIEWPORT_WIDTH}px — `
+  `Viewport reachability passed: ${sweptRoutes} pages in ${LOCALES.join(', ')} at ${VIEWPORT_WIDTH}px — `
   + 'every content element in view, in a working rail, or decorative.',
 );
 process.exit(0);

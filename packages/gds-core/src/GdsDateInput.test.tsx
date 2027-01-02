@@ -32,6 +32,15 @@ describe('GdsDateInput', () => {
     const input = screen.getByLabelText('Start date') as HTMLInputElement;
     expect(input.value).toContain('2026');
   });
+
+  it('names the clear button of every date field', () => {
+    renderWithGds(<>
+      <GdsDateInput label="Start date" value="2026-07-23" />
+      <GdsDateTimeInput label="Appointment" value="2026-07-23" />
+      <GdsDateRangeInput label="Period" value={[new Date(2026, 6, 23), new Date(2026, 6, 24)]} />
+    </>);
+    expect(screen.getAllByRole('button', { name: 'Clear' })).toHaveLength(3);
+  });
 });
 
 describe('GdsDateTimeInput', () => {

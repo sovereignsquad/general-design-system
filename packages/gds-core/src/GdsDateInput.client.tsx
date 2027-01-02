@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { DateInput, DatePickerInput, DateTimePicker } from '@mantine/dates';
-import { gdsDevWarnOnce } from '@sovereignsquad/gds-theme';
+import { gdsDevWarnOnce, useGdsTranslation } from '@sovereignsquad/gds-theme';
 
 /** A calendar date or wall-clock date-time with no offset. */
 const LOCAL_ISO = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?)?$/;
@@ -139,6 +139,7 @@ export interface GdsDateInputProps extends GdsDateInputBaseProps {
  * {@link GdsDateRangeInput} for a start/end range.
  */
 export function GdsDateInput({ value, onChange, minDate, maxDate, ...rest }: GdsDateInputProps) {
+  const { t } = useGdsTranslation();
   warnOnDateBounds('GdsDateInput', minDate, maxDate, [resolveDateValue(value)]);
   return (
     <DateInput
@@ -147,6 +148,7 @@ export function GdsDateInput({ value, onChange, minDate, maxDate, ...rest }: Gds
       minDate={resolveBoundDate(minDate, 'min')}
       maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
+      clearButtonProps={{ 'aria-label': t('gds.action.clear', 'Clear') }}
       {...rest}
     />
   );
@@ -167,6 +169,7 @@ export interface GdsDateTimeInputProps extends GdsDateInputBaseProps {
  * when the moment matters (appointments, deadlines with a time), not just the day.
  */
 export function GdsDateTimeInput({ value, onChange, minDate, maxDate, ...rest }: GdsDateTimeInputProps) {
+  const { t } = useGdsTranslation();
   warnOnDateBounds('GdsDateTimeInput', minDate, maxDate, [resolveDateValue(value)]);
   return (
     <DateTimePicker
@@ -175,6 +178,7 @@ export function GdsDateTimeInput({ value, onChange, minDate, maxDate, ...rest }:
       minDate={resolveBoundDate(minDate, 'min')}
       maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
+      clearButtonProps={{ 'aria-label': t('gds.action.clear', 'Clear') }}
       {...rest}
     />
   );
@@ -198,6 +202,7 @@ export interface GdsDateRangeInputProps extends GdsDateInputBaseProps {
  * booking spans — instead of wiring two separate single-date inputs.
  */
 export function GdsDateRangeInput({ value, onChange, minDate, maxDate, ...rest }: GdsDateRangeInputProps) {
+  const { t } = useGdsTranslation();
   warnOnDateBounds('GdsDateRangeInput', minDate, maxDate, value ?? [null, null]);
   return (
     <DatePickerInput
@@ -209,6 +214,7 @@ export function GdsDateRangeInput({ value, onChange, minDate, maxDate, ...rest }
       minDate={resolveBoundDate(minDate, 'min')}
       maxDate={resolveBoundDate(maxDate, 'max')}
       clearable
+      clearButtonProps={{ 'aria-label': t('gds.action.clear', 'Clear') }}
       {...rest}
     />
   );

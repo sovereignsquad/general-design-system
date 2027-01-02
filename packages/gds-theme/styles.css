@@ -3135,21 +3135,20 @@ html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-t
 }
 
 /*
- * Issue 628 — GDS holds a 44px touch-target floor (GDS_MIN_TARGET_PX), but Mantine's default
- * Checkbox control box is 20px. GDS_CONTROL_HEIGHT_EXCEPTIONS' own text calls for "a larger
- * hit area via padding where the control stands alone" rather than growing the visible
- * control — this is that padding, as an invisible pseudo-element rather than real padding, so
- * it does not push sibling content. Only applied to a genuinely isolated control (a table's
- * own select-all checkbox in its own header cell); NOT applied to controls packed into a tight
- * toolbar row, where the expanded hit area of adjacent controls could overlap each other.
+ * A `<label>` around a checkbox that stands alone, such as the one that selects a table row: the box
+ * keeps its drawn size and the label takes the press in the room around it, up to the md control
+ * height. It has to be a label: a press on a pseudo-element of any other parent never reaches the box.
  */
-.gds-touch-target-pad-checkbox {
+label.gds-touch-target-pad-checkbox {
   position: relative;
+  display: block;
+  width: fit-content;
+  cursor: pointer;
 }
-.gds-touch-target-pad-checkbox::after {
+label.gds-touch-target-pad-checkbox::after {
   content: '';
   position: absolute;
-  inset: -12px;
+  inset: min(0px, calc((100% - var(--gds-control-height-md)) / 2));
 }
 
 /*
@@ -3192,35 +3191,31 @@ html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-t
 }
 
 /*
- * A Mantine Slider mark-wrapper centers its own dot marker on the mark's position by
- * offsetting `left` by half the dot's width -- confirmed live, a consistent 4px inward shift
- * at both the 0% and 100% marks. The dot marker wants that centering; its child mark-LABEL
- * does not, and inherits the same shift with no compensating transform of its own, so the
- * label at the very first mark renders 4px past the track's left edge, and the last mark's
- * label 4px short of the right edge (an initial attempt at this fix targeted the label's own
- * `transform`, which measured no different from Mantine's default -- the overflow was never a
- * label-centering issue). Pinning the WRAPPER's `left` to the literal 0%/100% boundary for
- * just the first and last mark removes the shift entirely -- confirmed live, both labels land
- * exactly flush with the track edges. Interior marks (none in GDS's shipped rating-scale
- * preset today) keep Mantine's default dot-centered position, since only a boundary mark can
- * overflow the track.
+ * Slider mark labels. Mantine centres a label on its mark, so the first and the last would reach past
+ * the track, and it shifts to the left in both directions, which is the wrong way under right-to-left.
+ * The first label starts at the start of the track, the last ends at its end, the others are centred.
  */
 .mantine-Slider-markWrapper[style*="--mark-offset: 0%"] {
-  left: 0% !important;
+  inset-inline-start: 0% !important;
 }
 .mantine-Slider-markWrapper[style*="--mark-offset: 100%"] {
-  left: 100% !important;
+  inset-inline-start: 100% !important;
 }
-/*
- * The wrapper-pin above is only half the fix. A mark-label with no transform of its own
- * renders flush-LEFT from wherever its wrapper sits: correct for the first mark, now pinned at
- * 0%, where growing rightward stays inside the track. But the same default at the last mark
- * (now pinned at 100%) still grows rightward from that pin point and overflows the track's
- * right edge by the label's own width -- confirmed live (an 8px right-edge overflow) the first
- * time this was shipped with the wrapper pin alone and no label counter-shift.
- */
+.mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(-50% + var(--slider-size) / 2);
+  transform: translate(var(--gds-slider-label-shift), calc(var(--mantine-spacing-xs) / 2));
+}
+[dir='rtl'] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(50% - var(--slider-size) / 2);
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: 0%;
+}
 .mantine-Slider-markWrapper[style*="--mark-offset: 100%"] .mantine-Slider-markLabel {
-  transform: translateX(-100%);
+  --gds-slider-label-shift: -100%;
+}
+[dir='rtl'] .mantine-Slider-markWrapper[style*="--mark-offset: 100%"] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: 100%;
 }
 
 [data-gds-theme-swatch] {
@@ -3560,6 +3555,37 @@ html[data-gds-theme-preset][data-mantine-color-scheme] :is(.gds-paper, .gds-card
 /* Secondary text on a tinted AccentPanel takes a shade of the panel's own text colour. */
 [data-gds-panel-secondary] {
   --mantine-color-dimmed: var(--gds-text-secondary);
+}
+
+/*
+ * The touch-target floor. On a touch screen every control reaches the md control height: buttons,
+ * fields and icon buttons through theme.ts, the parts below through their own geometry. With a mouse
+ * `--gds-touch-target-min` is unset and controls keep their size step.
+ */
+@media (pointer: coarse) {
+  :root {
+    --gds-touch-target-min: var(--gds-control-height-md);
+  }
+  /* The label of a checkbox, radio or switch is the target; its first line stays beside the box. */
+  .gds-choice-label > label {
+    padding-block: max(0px, calc((var(--gds-touch-target-min) - var(--label-lh, 1lh)) / 2));
+  }
+  .gds-choice-box:has(~ .gds-choice-label > label) {
+    margin-block-start: max(0px, calc((var(--gds-touch-target-min) - var(--label-lh, 1lh)) / 2));
+  }
+  [data-gds-form-field] > :is(input:not([type='checkbox'], [type='radio'], [type='hidden']), select),
+  .mantine-Table-th > button {
+    min-block-size: var(--gds-touch-target-min);
+  }
+  /* A pin and a breadcrumb keep their drawn size; the room around them takes the press too. */
+  .mantine-Breadcrumbs-breadcrumb[href] {
+    position: relative;
+  }
+  :is(.gds-map-pin, .mantine-Breadcrumbs-breadcrumb[href])::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - var(--gds-touch-target-min)) / 2));
+  }
 }
 
 /* A long word in a checkbox, radio or switch label breaks instead of widening the control. */

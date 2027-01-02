@@ -26,6 +26,9 @@ const SECONDS = {
   'npm run verify:invalid-field-border-runtime': 40,
   'npm run verify:consumer-theme-runtime': 70,
   'npm run verify:self-hosted-fonts-runtime': 95,
+  'npm run verify:accessibility-runtime': 110,
+  'npm run verify:touch-target-floor-runtime': 45,
+  'npm run verify:viewport-reachability-runtime': 150,
 };
 const DEFAULT_SECONDS = 20;
 

@@ -468,7 +468,9 @@ export function GdsDataTable<T extends Record<string, unknown>>({
           <Table.Thead>
             <Table.Tr>
               <Table.Th scope="col">
-                <Checkbox aria-label="Select all visible rows" checked={visibleColumns.length > 0 && table.visibleRows.length > 0 && table.visibleRows.every((row, index) => table.selectedRowIds.includes(rowId(row, index)))} onChange={table.toggleAllVisible} />
+                <label className="gds-touch-target-pad-checkbox">
+                  <Checkbox aria-label="Select all visible rows" checked={visibleColumns.length > 0 && table.visibleRows.length > 0 && table.visibleRows.every((row, index) => table.selectedRowIds.includes(rowId(row, index)))} onChange={table.toggleAllVisible} />
+                </label>
               </Table.Th>
               {visibleColumns.map((column) => (
                 <Table.Th key={column.key} scope="col" aria-sort={table.query.sortBy === column.key ? (table.query.sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} style={column.width ? { width: column.width } : undefined}>
@@ -500,7 +502,9 @@ export function GdsDataTable<T extends Record<string, unknown>>({
                     onFocus={() => setFocusedCell({ rowIndex, columnIndex: 0 })}
                     style={focusedCell?.rowIndex === rowIndex && focusedCell.columnIndex === 0 ? { outline: 'var(--gds-focus-ring-width) var(--gds-focus-ring-style) var(--gds-focus-ring-color)', outlineOffset: 'calc(-1 * var(--gds-focus-ring-width))' } : undefined}
                   >
-                    <Checkbox aria-label={`Select row ${id}`} checked={table.selectedRowIds.includes(id)} onChange={() => table.toggleRow(id)} tabIndex={-1} />
+                    <label className="gds-touch-target-pad-checkbox">
+                      <Checkbox aria-label={`Select row ${id}`} checked={table.selectedRowIds.includes(id)} onChange={() => table.toggleRow(id)} tabIndex={-1} />
+                    </label>
                   </Table.Td>
                   {visibleColumns.map((column, columnIndex) => {
                     const gridColumnIndex = columnIndex + 1;

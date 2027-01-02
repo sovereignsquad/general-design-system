@@ -1,11 +1,11 @@
 {
-  "tokenUniverse": 593,
+  "tokenUniverse": 595,
   "darkSiblingsExcluded": 40,
-  "cellsEvaluated": 2965,
+  "cellsEvaluated": 2975,
   "obligationsSatisfied": {
-    "listed": 590,
-    "demoed": 462,
-    "explained": 320,
+    "listed": 591,
+    "demoed": 464,
+    "explained": 321,
     "variationsShown": 564,
     "useCase": 222
   },
@@ -18,7 +18,7 @@
   },
   "publishedRoleOverlap": null,
   "tokensSatisfyingAll": 198,
-  "tokensWithGaps": 395,
+  "tokensWithGaps": 397,
   "gapsClassified": 6,
   "classificationsExpiredOrStale": [
     "--gds-focus-ring-offset",
@@ -48,6 +48,24 @@
         "reason": "A diagnostic channel, not a design surface: theme-identity.ts emits it ONLY when a preset fails to resolve, carrying the unresolved name for inspection. Demoing it means demonstrating a failure state; whether the reference site should show failure-state tokens is the open question this classification records. Tracked by issue 965.",
         "reviewBy": "2027-02-01"
       }
+    },
+    {
+      "token": "--gds-slider-label-shift",
+      "role": "slider-label-shift",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": false,
+      "demoed": true,
+      "explained": false,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "listed",
+        "explained",
+        "variationsShown",
+        "useCase"
+      ]
     },
     {
       "token": "--gds-badge-stack-size",
@@ -4633,6 +4651,22 @@
     {
       "token": "--gds-text-scale",
       "role": "text-scale",
+      "declaredIn": [
+        "styles.css"
+      ],
+      "listed": true,
+      "demoed": true,
+      "explained": true,
+      "variationsShown": false,
+      "useCase": false,
+      "gaps": [
+        "variationsShown",
+        "useCase"
+      ]
+    },
+    {
+      "token": "--gds-touch-target-min",
+      "role": "touch-target-min",
       "declaredIn": [
         "styles.css"
       ],

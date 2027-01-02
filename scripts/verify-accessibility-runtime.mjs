@@ -56,6 +56,9 @@ async function verifyCase(client, route, testCase) {
   `);
   await wait(400);
   await waitForReady(client);
+  // A key press makes the focus calls below keyboard focus, which :focus-visible asks for.
+  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
 
   return evaluate(client, `(() => {
     const failures = [];
@@ -130,20 +133,25 @@ async function verifyCase(client, route, testCase) {
       .map((element) => element.outerHTML.slice(0, 120));
     if (unnamed.length) failures.push('Interactive elements without accessible names: ' + unnamed.join(' | '));
 
+    // The ring is read while the control has keyboard focus. Without focus no :focus rule applies.
+    const ringOn = (element) => {
+      const style = getComputedStyle(element);
+      return style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 1 && style.outlineColor !== 'rgba(0, 0, 0, 0)';
+    };
     const focusable = [...document.querySelectorAll(interactiveSelector)].filter(visible);
     const focusFailures = [];
-    for (const element of focusable.slice(0, 20)) {
-      element.focus();
-      const style = getComputedStyle(element);
-      const outlineWidth = Number.parseFloat(style.outlineWidth) || 0;
-      const hasOutline = outlineWidth >= 1 && style.outlineStyle !== 'none';
-      const hasShadow = style.boxShadow && style.boxShadow !== 'none';
-      const hasBorder = style.borderColor && style.borderColor !== 'rgba(0, 0, 0, 0)';
-      if (!hasOutline && !hasShadow && !hasBorder) {
-        focusFailures.push(nameOf(element) || element.tagName.toLowerCase());
-      }
+    let focusedCount = 0;
+    for (const element of focusable) {
+      element.focus({ preventScroll: true });
+      // Disabled controls and the contents of an inert or closed region take no focus.
+      if (document.activeElement !== element) continue;
+      focusedCount += 1;
+      // A see-through native input leaves the ring to the label around it.
+      const drawn = getComputedStyle(element).opacity === '0' ? element.closest('label') ?? element.parentElement : element;
+      if (!element.matches(':focus-visible') || !ringOn(drawn)) focusFailures.push(nameOf(element) || element.tagName.toLowerCase());
     }
-    if (focusFailures.length) failures.push('Focusable controls without visible focus styling: ' + focusFailures.slice(0, 6).join(', '));
+    if (focusedCount < 5) failures.push('Only ' + focusedCount + ' controls took focus; the focus ring was not measured.');
+    if (focusFailures.length) failures.push(focusFailures.length + ' focusable controls without a visible focus ring: ' + focusFailures.slice(0, 6).join(', '));
 
     const pageHeadings = document.querySelectorAll('h1').length;
     if (pageHeadings !== 1) failures.push('Expected one h1, found ' + pageHeadings + '.');
@@ -173,6 +181,8 @@ try {
   const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
   await client.send('Page.enable');
   await client.send('Runtime.enable');
+  // A headless window has no focus of its own, and a control in it never matches :focus.
+  await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });
 
   for (const route of routes) {
     for (const testCase of cases) {

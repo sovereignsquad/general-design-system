@@ -385,6 +385,7 @@ export function GdsMap({
                 style={{
                   display: 'block',
                   width: '100%',
+                  minHeight: 'var(--gds-touch-target-min, 0px)',
                   padding: 'var(--gds-space-list-item-padding-2xtight) var(--gds-space-list-item-padding)',
                   borderRadius: 'var(--gds-radius-chip)',
                   // Visible border, not just background tint: under forced-colors mode a
@@ -467,6 +468,7 @@ export function GdsMap({
               data-gds-map-tile-retry
               onClick={retryTiles}
               style={{
+                minHeight: 'var(--gds-touch-target-min, 0px)',
                 padding: 'var(--gds-space-pill-padding-tight) var(--gds-space-pill-padding-2xloose)',
                 borderRadius: 'var(--gds-radius-chip)',
                 border: '1px solid var(--gds-border-card)',

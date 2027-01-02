@@ -66,7 +66,7 @@ export function GdsRemovableTag({
       disabled={disabled}
       onClick={disabled ? undefined : onRemove}
       rightSection={<GdsIcon icon="Close" size="xs" />}
-      style={{ ...toneLane(tone), cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1 }}
+      style={{ minHeight: 'var(--gds-touch-target-min, 0px)', ...toneLane(tone), cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1 }}
       {...props}
     >
       {label}

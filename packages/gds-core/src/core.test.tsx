@@ -1194,6 +1194,8 @@ describe('@sovereignsquad/gds-core', () => {
     expect(screen.getByRole('group', { name: 'Module tabs' }).querySelector<HTMLElement>('.mantine-SegmentedControl-root')?.style.getPropertyValue('--sc-label-color'))
       .toBe('var(--gds-action-fill-fg, var(--mantine-color-white))');
     expect(screen.getByText('Confidence')).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Confidence' })).toHaveAttribute('aria-valuenow', '7');
+    expect(screen.getByRole('slider', { name: 'Readiness' })).toHaveAttribute('aria-valuenow', '3');
     expect(screen.getByText('Readiness')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'One' })).toHaveAttribute('aria-current', 'step');
 
@@ -1698,6 +1700,11 @@ describe('@sovereignsquad/gds-core', () => {
     await user.click(screen.getByRole('checkbox', { name: 'Select row 1' }));
     expect(screen.getByText('2 rows')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Select row 1' })).toBeChecked();
+
+    // The room around a box belongs to a label, so a press on it reaches the box.
+    for (const box of screen.getAllByRole('checkbox')) expect(box.closest('label')).toHaveClass('gds-touch-target-pad-checkbox');
+    await user.click(screen.getByRole('checkbox', { name: 'Select all rows' }).closest('label')!);
+    expect(screen.getByRole('checkbox', { name: 'Select row 2' })).toBeChecked();
   });
 
   it('runs the GDS data table engine with sort, filter, selection, export, and virtual windows', async () => {

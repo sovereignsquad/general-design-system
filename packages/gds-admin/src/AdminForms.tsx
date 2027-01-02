@@ -21,6 +21,7 @@ import type {
   TextInputProps,
 } from '@mantine/core';
 import { ActionBar, type ActionBarProps, FormField, StateBlock } from '@sovereignsquad/gds-core';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { AdminFormStateLabel } from './AdminFormStateLabel';
 import { FormSection } from './FormSection';
 
@@ -272,6 +273,7 @@ export function AdminFileUpload({
   onChange,
   ...props
 }: AdminFileUploadProps) {
+  const { t } = useGdsTranslation();
   const controlId = fieldId({ id, name });
   return (
     <FormField label={label} description={description} error={error}>
@@ -286,6 +288,7 @@ export function AdminFileUpload({
         aria-invalid={Boolean(error)}
         onChange={(next) => onChange?.(next)}
         clearable
+        clearButtonProps={{ 'aria-label': t('gds.action.clear', 'Clear') }}
         {...props}
       />
     </FormField>

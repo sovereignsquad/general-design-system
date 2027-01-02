@@ -336,7 +336,7 @@
     "mantineVarsGdsDeclares": 16,
     "mantineVarsGdsConsumes": 90,
     "mantineVarsGdsConsumesButNeverDeclares": 81,
-    "mantineComponentsWithGdsDefaults": 40,
+    "mantineComponentsWithGdsDefaults": 41,
     "mantineComponentsList": [
       "sizes",
       "Popover",
@@ -359,6 +359,7 @@
       "Accordion",
       "Code",
       "Input",
+      "PasswordInput",
       "Divider",
       "Chip",
       "Modal",
