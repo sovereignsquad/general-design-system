@@ -4,6 +4,10 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+### Every export of two packages stays documented (#1361)
+
+- `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
+
 ### A check for unused screen space (#1276)
 
 - New `runGdsScreenFitGate` in `@sovereignsquad/gds-a11y` opens your pages on a phone, a tablet and a desktop and reports what they leave unused: empty strips, content narrower than its room, empty columns, and empty height while something scrolls. The allowances are theme tokens. `measureGdsScreenFit` is the measurement alone, for another browser driver. [Screen fit](A11Y_CI_PACKAGE.md#screen-fit) has the rules.

@@ -48,6 +48,10 @@ const EXPORT_RE = /^export (?:async function|function|interface|const|type|class
 // regression while leaving a small buffer for the occasional edge case.
 const MIN_COVERAGE = 0.95;
 
+// Packages that are fully documented stay so: in a small package the shared floor lets an
+// undocumented export pass.
+const PACKAGE_MIN_COVERAGE = { 'gds-admin': 1, 'gds-a11y': 1 };
+
 function walk(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
@@ -106,8 +110,9 @@ for (const pkg of packages) {
   }
   const coverage = documented / total;
   console.log(`${pkg}: ${documented}/${total} public exports documented (${(coverage * 100).toFixed(1)}%).`);
-  if (coverage < MIN_COVERAGE) {
-    failures.push(`${pkg} JSDoc coverage ${(coverage * 100).toFixed(1)}% is below the ${(MIN_COVERAGE * 100).toFixed(0)}% floor. Undocumented (${undocumented.length}): ${undocumented.slice(0, 20).join(', ')}${undocumented.length > 20 ? ', …' : ''}`);
+  const floor = PACKAGE_MIN_COVERAGE[pkg] ?? MIN_COVERAGE;
+  if (coverage < floor) {
+    failures.push(`${pkg} JSDoc coverage ${(coverage * 100).toFixed(1)}% is below the ${(floor * 100).toFixed(0)}% floor. Undocumented (${undocumented.length}): ${undocumented.slice(0, 20).join(', ')}${undocumented.length > 20 ? ', …' : ''}`);
   }
 }
 
