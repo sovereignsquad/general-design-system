@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "e549da189acc31a45feb779895f59dd2ada4ab1d",
+  "commit": "e22d7fcf5749a8c6cc1364d461e7dfaf4227bfdf",
   "counts": {
     "token-published": 580,
     "token-declared": 588,
@@ -71152,7 +71152,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:de#7174",
@@ -71162,7 +71162,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:es#7175",
@@ -71172,7 +71172,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:fr#7176",
@@ -71182,7 +71182,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:he#7177",
@@ -71192,7 +71192,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:hu#7178",
@@ -71202,7 +71202,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:it#7179",
@@ -71212,7 +71212,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:ja#7180",
@@ -71222,7 +71222,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:ko#7181",
@@ -71232,7 +71232,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:ru#7182",
@@ -71242,7 +71242,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "locale-pack-site:zh#7183",
@@ -71252,7 +71252,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2997
+      "keyCount": 3000
     },
     {
       "id": "route:/live-proofs/full-screen-chat#7184",
