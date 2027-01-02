@@ -12,10 +12,11 @@
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { describeFocusRing } from './lib/focus-ring-diagnosis.mjs';
 import {
   createCdpClient,
   launchBrowser,
-  wait,
+  waitForCondition,
   evaluate,
 } from './lib/browser-runtime.mjs';
 
@@ -60,7 +61,7 @@ const failures = [];
 try {
   const client = await createCdpClient(session.webSocketDebuggerUrl);
   await client.send('Page.navigate', { url: `file://${fixturePath}` });
-  await wait(600);
+  if (!await waitForCondition(client, "document.readyState === 'complete' && [...document.styleSheets].some((sheet) => sheet.href)", { timeout: 15000 })) throw new Error('the stylesheet of the fixture did not load');
 
   const attr = await evaluate(client, `document.documentElement.hasAttribute('data-gds-theme-preset')`);
   if (attr) failures.push('fixture unexpectedly carries data-gds-theme-preset — this gate must test the PRE-hydration state.');
@@ -84,6 +85,7 @@ try {
     })()`);
     seen.push(state.id);
     const { width, offset, style } = GDS_DEFAULT_FOCUS_RING;
+    const before = failures.length;
     if (state.style !== style || state.width !== width) {
       failures.push(`#${state.id}: computed outline is ${state.width} ${state.style}; the default ring is ${width} ${style}.`);
     }
@@ -93,6 +95,7 @@ try {
     if (state.color !== state.ring || state.ring !== state.text) {
       failures.push(`#${state.id}: outline colour ${state.color}, focus role ${state.ring}, body text ${state.text}; all three must match before hydration.`);
     }
+    if (failures.length > before) failures.push(`#${state.id}: ${await describeFocusRing(client)}`);
   }
 
   for (const id of EXPECTED_IDS) {

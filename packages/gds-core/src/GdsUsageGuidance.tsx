@@ -77,7 +77,7 @@ export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], state
                 <GdsIcons.Success size="1rem" aria-hidden />
                 <GdsTitle order={headingOrder}>{t('gds.usageGuidance.do', 'Do')}</GdsTitle>
               </Group>
-              <List size="sm" spacing="text-gap-tight">
+              <List size="sm" spacing="text-gap-tight" pl="panel-padding" style={{ listStylePosition: 'outside' }}>
                 {dos.map((item, index) => <List.Item key={index}>{item}</List.Item>)}
               </List>
             </Stack>
@@ -88,7 +88,7 @@ export function GdsUsageGuidance({ whenToUse, whenNotToUse, variants = [], state
                 <GdsIcons.Close size="1rem" aria-hidden />
                 <GdsTitle order={headingOrder}>{t('gds.usageGuidance.dont', "Don't")}</GdsTitle>
               </Group>
-              <List size="sm" spacing="text-gap-tight">
+              <List size="sm" spacing="text-gap-tight" pl="panel-padding" style={{ listStylePosition: 'outside' }}>
                 {donts.map((item, index) => <List.Item key={index}>{item}</List.Item>)}
               </List>
             </Stack>

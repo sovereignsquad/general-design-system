@@ -4913,6 +4913,28 @@ html[data-gds-accessibility-mode='on'] .gds-shell-header-content [data-gds-conte
     clip-path: inset(50%);
   }
 }
+[data-gds-pull-control='focus']:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A brand scope that hands the height of its parent on to its content. */
+[data-gds-brand-scope-fill] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+[data-gds-brand-scope-fill] > * {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
 
 /* Count pill on a full-size anchor. It hangs off the top end corner and covers that corner only. */
 [data-gds-count-anchor] {

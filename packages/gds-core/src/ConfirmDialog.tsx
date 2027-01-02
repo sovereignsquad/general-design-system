@@ -119,7 +119,7 @@ export function ConfirmDialog({
       {requireText ? (
         <form onSubmit={submit}>
           <TextInput
-            label={<>{labelStart}<bdi>{requireText}</bdi>{labelEnd}</>}
+            label={<>{labelStart}<bdi translate="no">{requireText}</bdi>{labelEnd}</>}
             description={t('gds.confirm.typedHint', 'The button is enabled when the text matches.')}
             onKeyDown={holdComposingEnter}
             value={typed}

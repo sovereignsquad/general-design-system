@@ -14,25 +14,54 @@ export interface UseGdsDomPhraseTranslationOptions {
   loadIndex: GdsPhraseIndexLoader;
   /** Re-run key for route changes — a new page mounts new nodes the observer must sweep. */
   routeKey?: string;
+  /**
+   * Also translates dialogs, drawers, menus, tooltips and notifications, which are rendered next to
+   * `root` in the page body. Defaults to `false`.
+   */
+  overlays?: boolean;
 }
+
+/** Where Mantine renders an overlay: a direct child of the page body. */
+const OVERLAY = '[data-portal]';
 
 /**
  * One initial translation pass, then a MutationObserver keeps later-mounted and app-updated
  * nodes in the active locale.
  */
-export function useGdsDomPhraseTranslation({ root, locale, loadIndex, routeKey }: UseGdsDomPhraseTranslationOptions) {
+export function useGdsDomPhraseTranslation({ root, locale, loadIndex, routeKey, overlays = false }: UseGdsDomPhraseTranslationOptions) {
   useEffect(() => {
     if (!root) return undefined;
 
-    let cancelled = false;
-    const run = () => { translateGdsDom(root, locale, loadIndex).catch(() => {}); };
-    run();
-    const observer = new MutationObserver(() => { if (!cancelled) run(); });
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
+    const stops: Array<() => void> = [];
+    const keepTranslated = (node: Element) => {
+      const run = () => { translateGdsDom(node, locale, loadIndex).catch(() => {}); };
+      run();
+      const observer = new MutationObserver(run);
+      observer.observe(node, { childList: true, subtree: true, characterData: true });
+      return () => observer.disconnect();
     };
-  }, [root, locale, loadIndex, routeKey]);
+    stops.push(keepTranslated(root));
+
+    if (overlays) {
+      const { body } = root.ownerDocument;
+      const kept = new Map<Element, () => void>();
+      const find = () => {
+        kept.forEach((stop, node) => {
+          if (node.parentElement === body) return;
+          stop();
+          kept.delete(node);
+        });
+        for (const node of body.children) {
+          if (kept.has(node) || !node.matches(OVERLAY) || node.contains(root)) continue;
+          kept.set(node, keepTranslated(node));
+        }
+      };
+      find();
+      const observer = new MutationObserver(find);
+      observer.observe(body, { childList: true });
+      stops.push(() => observer.disconnect(), () => kept.forEach((stop) => stop()));
+    }
+
+    return () => stops.forEach((stop) => stop());
+  }, [root, locale, loadIndex, routeKey, overlays]);
 }

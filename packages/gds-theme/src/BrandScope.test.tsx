@@ -67,4 +67,11 @@ describe('GdsBrandScope', () => {
       document.documentElement.removeAttribute('data-gds-theme-preset');
     }
   });
+
+  it('marks the height it hands on, also for a value that is not a colour', () => {
+    const { container, rerender } = render(<GdsBrandScope color="customer" fillHeight>Survey</GdsBrandScope>);
+    expect(container.querySelector('[data-gds-brand-scope-fill]')).not.toBeNull();
+    rerender(<GdsBrandScope color="customer">Survey</GdsBrandScope>);
+    expect(container.querySelector('[data-gds-brand-scope-fill]')).toBeNull();
+  });
 });

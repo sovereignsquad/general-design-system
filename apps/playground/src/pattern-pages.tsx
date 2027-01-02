@@ -1263,7 +1263,7 @@ function ConfirmServiceDemo() {
   const draft = useRef('');
   return (
     <GdsStack gap="sm">
-      <BodyText>Project name: {name}</BodyText>
+      <BodyText>Project name: <bdi translate="no">{name}</bdi></BodyText>
       {note ? <BodyText>{note}</BodyText> : null}
       <GdsInline gap="sm">
         <SemanticButton
@@ -1455,7 +1455,7 @@ function DestructiveActionDemo() {
         confirmAction="delete"
         isDanger
       >
-        Destructive actions must remain explicit and reversible only with confirmation.
+        The pattern is deleted for everyone. This cannot be undone.
       </ConfirmDialog>
       <SemanticButton action="delete" label="Delete with typed name" variant="default" onClick={() => setTypedOpen(true)} />
       <ConfirmDialog
@@ -3580,6 +3580,7 @@ function TabNavDemo() {
 
 function PullToRefreshDemo() {
   const [reloads, setReloads] = useState(0);
+  const [refreshControl, setRefreshControl] = useState<'shown' | 'focus'>('shown');
 
   // Stands in for a request; the indicator stays until the promise settles.
   const reload = async () => {
@@ -3592,7 +3593,14 @@ function PullToRefreshDemo() {
       title="Pull to Refresh"
       description="On a touch screen, pull the list down from its top, or pull its header. The refresh button does the same with a keyboard or a mouse. A scrolled list, a sideways swipe and the search field never start a refresh."
     >
-      <GdsPullToRefresh header={<TextInput aria-label="Find a co-working space" placeholder="Search spaces…" />} onRefresh={reload} maxBodyHeight="14rem">
+      <GdsStack gap="md">
+      <PillBar<'shown' | 'focus'>
+        ariaLabel="Place of the refresh button"
+        value={refreshControl}
+        onChange={setRefreshControl}
+        options={[{ value: 'shown', label: 'Beside the header' }, { value: 'focus', label: 'Only when reached with the keyboard' }]}
+      />
+      <GdsPullToRefresh refreshControl={refreshControl} header={<TextInput aria-label="Find a co-working space" placeholder="Search spaces…" />} onRefresh={reload} maxBodyHeight="14rem">
         <GdsStack gap="sm">
           <MetadataText>Reloads so far: {reloads}</MetadataText>
           {['Riverside Commons', 'Lakeside Studios', 'Northgate Library Hub', 'Harbour Works', 'Summit House', 'Meadow Rooms', 'Old Mill Desk', 'Station Loft'].map((name) => (
@@ -3600,6 +3608,7 @@ function PullToRefreshDemo() {
           ))}
         </GdsStack>
       </GdsPullToRefresh>
+      </GdsStack>
     </SectionPanel>
   );
 }

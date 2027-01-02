@@ -1617,6 +1617,14 @@ export const RUNTIME_GATE_MUTANTS = [
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core'],
     }, {
+      id: 'enlarged-text-detects-columns-that-squeeze-the-text',
+      claim: 'Detects a sidebar and a rail that keep their place while enlarged text has no room beside them (#1221)',
+      file: 'packages/gds-core/src/enlarged-breakpoint.client.tsx',
+      find: 'return enabled && em ? inPixels(em * textSize / 100) : undefined;',
+      replace: 'return enabled && em && textSize < 100 ? inPixels(em) : undefined;',
+      once: true,
+      requiresBuild: ['@sovereignsquad/gds-core'],
+    }, {
       id: 'enlarged-text-detects-unbounded-panel-layout',
       claim: 'Detects a filled side panel layout that grows with its content',
       file: 'packages/gds-core/src/GdsSidePanelLayout.client.tsx',
@@ -2191,7 +2199,8 @@ export const RUNTIME_GATE_MUTANTS = [
       claim: 'Detects a #fragment jump that leaves its target under the fixed header (#1044)',
       file: 'packages/gds-core/src/DiscoveryShell.tsx',
       find: "useGdsScrollPadding('top', scrollOffset);",
-      replace: "useGdsScrollPadding('top', '0px');",
+      // Still reads the variable: an unused one fails the type build before the gate runs.
+      replace: "useGdsScrollPadding('top', scrollOffset && '0px');",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }, {

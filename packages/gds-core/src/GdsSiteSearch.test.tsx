@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
+import { getGdsMessages } from './locales';
 import { GdsSearchButton, GdsSearchField, GdsSiteSearch, rankGdsSearchItems, type GdsSearchItem } from './GdsSiteSearch.client';
 
 const items: GdsSearchItem[] = [
@@ -97,6 +98,34 @@ describe('GdsSiteSearch', () => {
   });
 });
 
+describe('number of results', () => {
+  const many = (count: number): GdsSearchItem[] => Array.from({ length: count }, (_, index) => ({ id: `t${index}`, title: `Table ${index}`, href: `/t${index}`, group: 'Pages' }));
+  const announced = async (Search: typeof GdsSearchField | typeof GdsSiteSearch, count: number, locale: string, messages: Record<string, string> = getGdsMessages(locale as 'en')) => {
+    const { container, unmount } = Search === GdsSearchField
+      ? renderWithGds(<GdsSearchField items={many(count)} onNavigate={() => {}} limit={50} />, { locale, messages })
+      : renderWithGds(<GdsSiteSearch items={many(count)} opened onClose={() => {}} onNavigate={() => {}} limit={50} />, { locale, messages });
+    await userEvent.type(screen.getByRole('combobox'), 'table');
+    const text = (container.querySelector('[aria-live="polite"]') ?? document.querySelector('[aria-live="polite"]:not(:empty)'))?.textContent;
+    unmount();
+    return text;
+  };
+
+  it.each([
+    ['en', 1, '1 result'], ['en', 3, '3 results'], ['de', 1, '1 Ergebnis'], ['hu', 3, '3 találat'],
+    ['ru', 1, '1 результат'], ['ru', 3, '3 результата'], ['ru', 5, '5 результатов'], ['ru', 21, '21 результат'],
+    ['ar', 2, 'عدد النتائج: 2'], ['ar', 3, '3 نتائج'], ['ar', 11, '11 نتيجة'], ['he', 1, '1 תוצאה'],
+  ])('%s: %i', async (locale, count, expected) => {
+    expect(await announced(GdsSearchField, count, locale)).toBe(expected);
+    expect(await announced(GdsSiteSearch, count, locale)).toBe(expected);
+  });
+
+  it('uses the general message of a dictionary that has no singular', async () => {
+    for (const Search of [GdsSearchField, GdsSiteSearch]) {
+      expect(await announced(Search, 1, 'de', { 'gds.search.count': '{count} Treffer' })).toBe('1 Treffer');
+    }
+  });
+});
+
 describe('GdsSearchField', () => {
   const field = () => screen.getByRole('combobox', { name: 'Search' });
 
@@ -109,7 +138,7 @@ describe('GdsSearchField', () => {
     expect(screen.getAllByRole('option').map((option) => option.getAttribute('data-gds-search-href'))).toEqual([
       '/patterns/data#entry-admin-data-table',
     ]);
-    expect(screen.getByText('1 results')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByText('1 result')).toHaveAttribute('aria-live', 'polite');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 

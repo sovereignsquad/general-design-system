@@ -7,6 +7,7 @@ import { GdsIcons } from './icons';
 import { GDS_ERROR_TEXT_COLOR } from './error-text';
 import { useCoarsePointer } from './useCoarsePointer.client';
 import { GdsAnchoredLayout } from './GdsAnchoredLayout.client';
+import { formatGdsDate, isGdsDateOnly } from './GdsI18nRuntime.shared';
 
 /**
  * `ChatThread` renders an auto-scrolling (pin-aware) message list as an ARIA
@@ -66,7 +67,7 @@ export function ChatMessage({
   onRetry?: (messageId: string) => void;
   retryLabel?: string;
 }) {
-  const { t } = useGdsTranslation();
+  const { t, locale } = useGdsTranslation();
   const userLabel = userLabelProp ?? t('gds.chatSurface.userLabel', "You");
   const assistantLabel = assistantLabelProp ?? t('gds.chatSurface.assistantLabel', "Assistant");
   const retryLabel = retryLabelProp ?? t('gds.chatSurface.retryLabel', "Retry");
@@ -81,7 +82,7 @@ export function ChatMessage({
     <Stack gap="text-gap-tight" align={isUser ? 'flex-end' : 'flex-start'} data-gds-message-id={message.id}>
       <Text fz={11} c="dimmed">
         {roleLabel}
-        {message.createdAt ? <time dateTime={message.createdAt}> · {new Date(message.createdAt).toLocaleTimeString()}</time> : null}
+        {message.createdAt ? <time dateTime={message.createdAt}> · {isGdsDateOnly(message.createdAt) ? formatGdsDate(message.createdAt, { locale, dateStyle: 'medium' }) : new Date(message.createdAt).toLocaleTimeString()}</time> : null}
       </Text>
       <Paper radius="var(--gds-radius-card)"
         p="card-padding-tight"
