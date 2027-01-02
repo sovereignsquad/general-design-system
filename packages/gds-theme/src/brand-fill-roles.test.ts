@@ -106,3 +106,40 @@ describe('poster badge and product art ground', () => {
     expect(() => createBrandTheme({ roles: { ...roles, posterBadge: 'var(--x)' } })).toThrow(/Invalid brand theme input/);
   });
 });
+
+describe('page band ground', () => {
+  const roles = { primary: '#c8102e', page: '#ffffff', text: '#1a1a1a' };
+  const NAMES = ['--gds-page-band-bg', '--gds-page-band-muted'];
+
+  it('emits nothing until a theme sets it, so the band keeps the brand tint', () => {
+    for (const { cssVariables } of [createBrandTheme({ roles }), createBrandTheme('harbor'), createBrandTheme('ochre')]) {
+      expect(NAMES.filter((name) => name in cssVariables)).toEqual([]);
+    }
+  });
+
+  it.each([['#e8d9c2'], [{ light: '#e8d9c2', dark: '#2b2419' }]])('takes %j, with readable text in both schemes', (pageBand) => {
+    const { cssVariables } = createBrandTheme({ roles: { ...roles, pageBand } });
+    for (const dark of [false, true]) {
+      const seen = scheme(cssVariables, dark);
+      for (const name of ['--gds-text-primary', '--gds-page-band-muted']) {
+        expect(getGdsContrastRatio(seen[name], seen['--gds-page-band-bg'])).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(cssVariables['--gds-page-band-bg']).toBe('#e8d9c2');
+    expect(cssVariables['--gds-page-band-bg-dark']).not.toBe('#e8d9c2');
+    if (typeof pageBand === 'object') expect(cssVariables['--gds-page-band-bg-dark']).toBe('#2b2419');
+  });
+
+  it('rejects a ground the text cannot be read on, and a value that is no colour', () => {
+    expect(() => createBrandTheme({ roles: { ...roles, pageBand: '#333333' } })).toThrow(/contrast/);
+    expect(() => createBrandTheme({ roles: { ...roles, pageBand: { light: '#e8d9c2', dark: '#e8d9c2' } } })).toThrow(/contrast/);
+    expect(() => createBrandTheme('harbor', { cssVariables: { '--gds-page-band-bg': '#333333' } })).toThrow(/contrast/);
+    expect(() => createBrandTheme({ roles: { ...roles, pageBand: 'var(--x)' } })).toThrow(/Invalid brand theme input/);
+  });
+
+  it('takes the variable in a named brand, and gives the dark scheme the tint', () => {
+    const { cssVariables } = createBrandTheme('harbor', { cssVariables: { '--gds-page-band-bg': '#e8d9c2' } });
+    expect(cssVariables['--gds-page-band-bg-dark']).not.toBe('#e8d9c2');
+    expect(cssVariables['--gds-page-band-muted']).toBeTruthy();
+  });
+});

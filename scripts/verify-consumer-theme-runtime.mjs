@@ -9,10 +9,13 @@
 // - the `FeatureBand` icon and step do not carry a tint of that fill;
 // - the selected `FilterChipGroup` chip, or its neighbour, has a label below 4.5:1;
 // - a filled button with a measured label colour is below 4.5:1 under the pointer;
-// - a short `ProductCard` status is cut off, or the card overflows;
+// - a short `ProductCard` status is cut off, or the card overflows; the description does not have the whole
+//   width of the card, or the band or rule of its header stops before the edges of the card (#1360);
+// - a grid in the poster hero has no usable width, the fields of a form have different corners, or a short
+//   label stands away from the icon of its button (#1360);
 // - a long word runs out of its column in the facts band;
 // - a drawn product pack has no usable width;
-// - the poster badge or the product art ground does not take the colour a theme sets for it, or the
+// - the poster badge, the product art ground or the page band does not take the colour a theme sets for it, or the
 //   badge text is below 4.5:1 on it;
 // - the title row and the content of a drawer have different colours;
 // - with reduced motion and a phone's safe area, the skip link shows without the focus, or is out
@@ -119,10 +122,32 @@ const MEASURE = (page, own) => `(() => {
     const ratio = labelRatio(chip);
     if (ratio < 4.5) problems.push('filter chip "' + chip.textContent + '" has a label at ' + ratio.toFixed(2) + ':1');
   }
-  const label = probe('product').querySelector('.mantine-Badge-label');
-  if (label.scrollWidth > label.clientWidth) problems.push('product status is cut to ' + label.clientWidth + 'px of ' + label.scrollWidth + 'px');
+  const status = probe('product').querySelector('.mantine-Badge-label');
+  if (status.scrollWidth > status.clientWidth) problems.push('product status is cut to ' + status.clientWidth + 'px of ' + status.scrollWidth + 'px');
   const card = probe('product').firstElementChild;
   if (card.scrollWidth > card.clientWidth) problems.push('product card overflows by ' + (card.scrollWidth - card.clientWidth) + 'px');
+  const close = (a, b) => Math.abs(a - b) <= 1;
+  const inner = { left: card.getBoundingClientRect().left + card.clientLeft, right: card.getBoundingClientRect().left + card.clientLeft + card.clientWidth };
+  const padding = parseFloat(getComputedStyle(card).paddingLeft);
+  const description = [...card.querySelectorAll('p')].find((node) => node.textContent.startsWith('A box of vegetables')).getBoundingClientRect();
+  if (!close(description.width, inner.right - inner.left - 2 * padding)) problems.push('the product description is ' + description.width.toFixed(0) + 'px wide in ' + (inner.right - inner.left - 2 * padding).toFixed(0) + 'px');
+  const header = card.querySelector('[data-gds-card-header]');
+  const band = getComputedStyle(header);
+  if (parseFloat(band.borderBottomWidth) > 0 || !near(flatten(...paints(header)), flatten(...paints(card)))) {
+    const { left, right } = header.getBoundingClientRect();
+    if (!close(left, inner.left) || !close(right, inner.right)) problems.push('the card header spans ' + (left - inner.left).toFixed(0) + '..' + (right - inner.left).toFixed(0) + 'px of ' + card.clientWidth + 'px');
+  }
+  const side = probe('poster-grid').querySelector('[data-gds-poster-media]');
+  const grid = side.firstElementChild.getBoundingClientRect().width;
+  if (grid < side.clientWidth * 0.6) problems.push('a grid in the poster hero is ' + grid.toFixed(0) + 'px wide in ' + side.clientWidth + 'px');
+  const corners = [...probe('fields').querySelectorAll('.mantine-Input-input')].map((field) => getComputedStyle(field).borderRadius);
+  if (corners.length !== 4 || new Set(corners).size > 1) problems.push('the fields have corners of ' + corners.join(', '));
+  const action = probe('action').querySelector('button');
+  const label = [...action.querySelectorAll('span')].filter((node) => node.textContent === 'Go' && !node.closest('[aria-hidden]')).at(-1).getBoundingClientRect();
+  const icon = action.querySelector('svg').getBoundingClientRect();
+  const edges = action.getBoundingClientRect();
+  if (label.left - icon.right < 2 || label.left - icon.right > 16) problems.push('a short button label is ' + (label.left - icon.right).toFixed(0) + 'px from its icon');
+  if (Math.abs((icon.left - edges.left) - (edges.right - label.right)) > 10) problems.push('the icon and the label are off the centre of the button');
   for (const fact of probe('poster').querySelectorAll('[data-gds-facts] :is(dl > div, dt)')) {
     if (fact.scrollWidth > fact.clientWidth) problems.push('fact "' + fact.textContent + '" overflows by ' + (fact.scrollWidth - fact.clientWidth) + 'px');
   }
@@ -143,7 +168,7 @@ const MEASURE = (page, own) => `(() => {
   return problems;
 })()`;
 
-const STOREFRONT = (growing) => `(() => {
+const STOREFRONT = (growing, ownBand) => `(() => {
   ${HELPERS}
   const problems = [];
   const close = (a, b) => Math.abs(a - b) <= 1;
@@ -187,6 +212,8 @@ const STOREFRONT = (growing) => `(() => {
   const edge = document.querySelector('main h2').getBoundingClientRect().left;
   const band = document.querySelector('[data-gds-page-band]');
   const footer = document.querySelector('[data-gds-site-footer]');
+  const ground = ${JSON.stringify(ownBand)} ?? 'color-mix(in srgb, var(--gds-bg-brand) 10%, var(--gds-bg-page))';
+  if (!near(flatten(getComputedStyle(band).backgroundColor), flatten('#fff', resolve(ground)))) problems.push('the page band is ' + getComputedStyle(band).backgroundColor + ', expected ' + ground);
   for (const [name, root] of [['page band', band], ['inverse footer', footer]]) {
     for (const node of textOf(root)) {
       const ratio = labelRatio(node.parentElement);
@@ -292,7 +319,7 @@ try {
         checked += 1;
         const page = await evaluate(client, `window.gdsShow(${JSON.stringify(theme)}, '${scheme}')`);
         await evaluate(client, 'new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))');
-        const own = theme === 'own badge and art ground' ? { badge: ownColours.badge[scheme], ground: ownColours.ground[scheme] } : null;
+        const own = theme === 'own badge, art ground and page band' ? { badge: ownColours.badge[scheme], ground: ownColours.ground[scheme], band: ownColours.band[scheme] } : null;
         const problems = await evaluate(client, MEASURE(page, own));
         // Colours under the pointer do not depend on the width.
         if (width > 600) {
@@ -319,7 +346,7 @@ try {
         problems.push(...await evaluate(client, DRAWER));
         await evaluate(client, `window.gdsShow(${JSON.stringify(theme)}, '${scheme}', true)`);
         await evaluate(client, 'document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))');
-        problems.push(...await evaluate(client, STOREFRONT(theme === 'growing headings')));
+        problems.push(...await evaluate(client, STOREFRONT(theme === 'growing headings', own?.band ?? null)));
         for (const [part, selector] of [['page band', '[data-gds-page-band]'], ['inverse footer', '[data-gds-shell-footer]']]) {
           const { colour, points } = await evaluate(client, GROUND(selector));
           for (const { x, y } of points) {
@@ -344,5 +371,5 @@ if (failures.length > 0) {
   console.error(`Consumer theme verification failed:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product status, facts, poster badge, drawer, skip link and storefront parts in ${checked} theme, scheme and width combinations.`);
+console.log(`Consumer theme verification passed: page, hero, features, chips, hovered buttons, product card, facts, poster badge, poster grid, fields, button icon, drawer, skip link and storefront parts in ${checked} theme, scheme and width combinations.`);
 process.exit(0);

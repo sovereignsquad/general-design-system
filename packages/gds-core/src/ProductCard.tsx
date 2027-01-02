@@ -85,59 +85,61 @@ export function ProductCard({
       <Stack gap={contract.gap} flex={1}>
         {mediaFit === 'edge' ? null : media}
 
-        <Group justify="space-between" align="flex-start" data-gds-card-header="">
-          {/* Status and menu keep their size; when they leave the title less than this, they take a row of their own. */}
-          <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap" flex={1} miw="55%">
-            {icon ? (
-              <ThemeIcon variant="light" size="xl" radius="var(--gds-radius-badge)" aria-hidden>
-                {icon}
-              </ThemeIcon>
-            ) : null}
-            <Stack gap="text-gap-tight" miw={0}>
-              {eyebrow ? (
-                <Text component="div" size="xs" fw={700} c="dimmed">
-                  {eyebrow}
-                </Text>
+        <Stack gap="text-gap-tight" data-gds-card-header="">
+          <Group justify="space-between" align="flex-start">
+            {/* Status and menu keep their size; when they leave the title less than this, they take a row of their own. */}
+            <Group align="flex-start" gap="inline-gap-tight" wrap="nowrap" flex={1} miw="55%">
+              {icon ? (
+                <ThemeIcon variant="light" size="xl" radius="var(--gds-radius-badge)" aria-hidden>
+                  {icon}
+                </ThemeIcon>
               ) : null}
-              <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
-              {description ? (
-                <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
-                  {description}
-                </Text>
-              ) : null}
-            </Stack>
-          </Group>
+              <Stack gap="text-gap-tight" miw={0}>
+                {eyebrow ? (
+                  <Text component="div" size="xs" fw={700} c="dimmed">
+                    {eyebrow}
+                  </Text>
+                ) : null}
+                <GdsTitle order={contract.titleOrder}>{title}</GdsTitle>
+              </Stack>
+            </Group>
 
-          <Group gap="inline-gap-xtight" align="center" wrap="nowrap" flex="none" maw="100%" ms="auto">
-            {typeof status === 'string' ? (
-              <Badge variant="light" miw={0} h="auto" mih="var(--badge-height)" styles={{ label: { whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' } }}>{status}</Badge>
-            ) : (
-              status
-            )}
-            {secondaryActions.length ? (
-              <Menu position="bottom-end" withinPortal>
-                <MenuTarget>
-                  <ActionIcon variant="subtle" size="xl" aria-label="More actions">
-                    <MoreIcon size="1rem" />
-                  </ActionIcon>
-                </MenuTarget>
-                <MenuDropdown>
-                  {secondaryActions.map((action) =>
-                    action.href ? (
-                      <MenuItem key={action.label} component="a" href={action.href} color={action.color}>
-                        {action.label}
-                      </MenuItem>
-                    ) : (
-                      <MenuItem key={action.label} onClick={action.onClick} color={action.color}>
-                        {action.label}
-                      </MenuItem>
-                    ),
-                  )}
-                </MenuDropdown>
-              </Menu>
-            ) : null}
+            <Group gap="inline-gap-xtight" align="center" wrap="nowrap" flex="none" maw="100%" ms="auto">
+              {typeof status === 'string' ? (
+                <Badge variant="light" miw={0} h="auto" mih="var(--badge-height)" styles={{ label: { whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' } }}>{status}</Badge>
+              ) : (
+                status
+              )}
+              {secondaryActions.length ? (
+                <Menu position="bottom-end" withinPortal>
+                  <MenuTarget>
+                    <ActionIcon variant="subtle" size="xl" aria-label="More actions">
+                      <MoreIcon size="1rem" />
+                    </ActionIcon>
+                  </MenuTarget>
+                  <MenuDropdown>
+                    {secondaryActions.map((action) =>
+                      action.href ? (
+                        <MenuItem key={action.label} component="a" href={action.href} color={action.color}>
+                          {action.label}
+                        </MenuItem>
+                      ) : (
+                        <MenuItem key={action.label} onClick={action.onClick} color={action.color}>
+                          {action.label}
+                        </MenuItem>
+                      ),
+                    )}
+                  </MenuDropdown>
+                </Menu>
+              ) : null}
+            </Group>
           </Group>
-        </Group>
+          {description ? (
+            <Text size="sm" c="dimmed" lineClamp={contract.descriptionClamp}>
+              {description}
+            </Text>
+          ) : null}
+        </Stack>
 
         {metadata.length ? (
           <Stack gap="text-gap">

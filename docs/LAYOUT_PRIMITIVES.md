@@ -136,7 +136,7 @@ viewport is fine when its rail scrolls and broken when it does not. Any check fo
 whether the overflowing box is scrollable, or it will report every deliberate rail as a defect.
 
 **The check exists: `npm run verify:viewport-reachability-runtime`.** It sweeps every declared
-route in headless Chrome at a true 390px (device emulation — headless Chrome silently refuses
+route in headless Chrome, in English and in German, at a true 390px (device emulation — headless Chrome silently refuses
 window widths under ~500px) and fails when a content element is beyond the viewport edge with
 nothing able to bring it into view. Its verdicts encode this section's rule plus two more
 reachability forms established by measurement: an element inside a working `overflow-x` rail is

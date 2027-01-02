@@ -290,6 +290,8 @@ ranges and defaults are in [`THEME_GOVERNANCE.md`](../THEME_GOVERNANCE.md).
 | `--gds-poster-badge-fg` | Used for the text and the edge of the poster badge. Unset, it takes `--gds-brand-accent-fg` |
 | `--gds-product-art-bg` | Used for the ground of a framed `GdsProductArt`. Unset, it is a tint of `--gds-brand-accent` |
 | `--gds-product-art-line` | Used for the outline of a pack on that ground. Unset, each pack keeps its own outline |
+| `--gds-page-band-bg` | Used for the ground of a `PageBand`. Unset, it is a 10% tint of `--gds-bg-brand` on the page |
+| `--gds-page-band-muted` | Used for the secondary text on that ground. Unset, it is `--gds-text-primary` at 80% on the ground |
 
 ## Variables a component sets on itself
 
@@ -299,7 +301,7 @@ in the theme, not these variables: a value on `:root` has no effect where the co
 | Variable | Purpose |
 |---|---|
 | `--gds-poster-word` | Used for the number of letters in the longest word, which limits the size of a poster headline and of a product name |
-| `--gds-band-bg` | Used for the fill of a poster or facts band: `--gds-bg-inverse` or `--gds-bg-brand` by `tone`; on a `PageBand`, a 10% tint of `--gds-bg-brand` on the page |
+| `--gds-band-bg` | Used for the fill of a poster or facts band: `--gds-bg-inverse` or `--gds-bg-brand` by `tone`; on a `PageBand`, `--gds-page-band-bg` |
 | `--gds-band-fg` | Used for the text of that band |
 | `--gds-band-muted` | Used for the secondary text of that band |
 | `--gds-band-line` | Used for the rules between facts |

@@ -140,7 +140,8 @@ export interface SemanticActionDefinition {
   icon: BaseSemanticActionDefinition['icon'];
   ariaLabel?: string;
   destructive?: boolean;
-  feedback?: BaseSemanticActionDefinition['feedback'];
+  /** `defaultMessage` is the English text of a `messageId` of your own; the built-in messages have theirs. */
+  feedback?: { icon: BaseSemanticActionDefinition['icon']; color: string; messageId: string; defaultMessage?: string };
   motion?: GdsButtonMotion;
 }
 

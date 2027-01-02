@@ -46,7 +46,9 @@ describe('shape profiles (#953)', () => {
     expect(components.Card.defaultProps?.radius).toBe('var(--gds-radius-card)');
     expect(components.Paper.defaultProps?.radius).toBe('var(--gds-radius-panel)');
     expect(components.Button.defaultProps?.radius).toBe('var(--gds-radius-button)');
-    expect(components.TextInput.defaultProps?.radius).toBe('var(--gds-radius-input)');
+    const field = (gdsTheme.components as unknown as { Input: { vars: (theme: unknown, props: object) => { wrapper: object } } }).Input.vars;
+    for (const props of [{}, { multiline: true }, { size: 'custom' }]) expect(field(gdsTheme, props).wrapper).toMatchObject({ '--input-radius': 'var(--gds-radius-input)' });
+    expect(field(gdsTheme, { radius: 'xl' }).wrapper).not.toHaveProperty('--input-radius');
     expect(components.Badge.defaultProps?.radius).toBe('var(--gds-radius-badge)');
     expect(components.Chip.defaultProps?.radius).toBe('var(--gds-radius-chip)');
     expect(components.Modal.defaultProps?.radius).toBe('var(--gds-radius-modal)');

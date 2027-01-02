@@ -661,7 +661,7 @@ function createLegacyBrandTheme(opts: CreateBrandThemeOptions): BrandThemeResult
   });
 }
 
-const ROLE_NAMES = ['primary', 'page', 'text', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'surface', 'textSecondary', 'posterBadge', 'productArtGround'] as const;
+const ROLE_NAMES = ['primary', 'page', 'text', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'surface', 'textSecondary', 'posterBadge', 'productArtGround', 'pageBand'] as const;
 const REQUIRED_ROLES = ['primary', 'page', 'text'] as const;
 
 function validateRoles(roles: GdsBrandRoles): GdsTokenValidationFinding[] {
@@ -703,6 +703,7 @@ function measureRoleContrast(schemes: { light: GdsBrandSchemeColors; dark: GdsBr
       measure(text, `${role} on bg.page`, colour, s.page, 4.5);
       measure(text, `${role} on bg.surface`, colour, s.surface, 4.5);
     }
+    if (s.pageBand) measure(text, 'text.primary on pageBand', s.text, s.pageBand, 4.5);
     measure(other, 'button label on brand.primary', vars[`--gds-action-fill-fg${suffix}`], s.primary, 4.5);
     measure(other, 'brand.accent on bg.page', s.accent, s.page, 3);
   }
@@ -778,6 +779,8 @@ const ROLE_PAIRS: GdsBrandVariablePair[] = [
   { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
   textPair('posterBadge.text on posterBadge', ['--gds-poster-badge-fg'], ['--gds-poster-badge-bg']),
   { pair: 'productArt.outline on productArtGround', foreground: ['--gds-product-art-line'], background: ['--gds-product-art-bg'], min: 3, text: false },
+  textPair('text.primary on pageBand', PRIMARY_TEXT, ['--gds-page-band-bg']),
+  textPair('text.secondary on pageBand', ['--gds-page-band-muted'], ['--gds-page-band-bg']),
 ];
 
 const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
@@ -791,6 +794,8 @@ const NAMED_LANE_PAIRS: GdsBrandVariablePair[] = [
   { pair: 'inverse.action on bg.inverse', foreground: ['--gds-inverse-action'], background: ['--gds-bg-inverse'], min: 3, text: false },
   textPair('posterBadge.text on posterBadge', ['--gds-poster-badge-fg'], ['--gds-poster-badge-bg']),
   { pair: 'productArt.outline on productArtGround', foreground: ['--gds-product-art-line'], background: ['--gds-product-art-bg'], min: 3, text: false },
+  textPair('text.primary on pageBand', PRIMARY_TEXT, ['--gds-page-band-bg']),
+  textPair('text.secondary on pageBand', ['--gds-page-band-muted'], ['--gds-page-band-bg']),
 ];
 
 /**

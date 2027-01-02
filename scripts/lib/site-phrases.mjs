@@ -13,6 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // default props and theme preset labels enter the corpus.
 const LISTED_FILES = [
   'apps/playground/src/info-pages.tsx',
+  'apps/playground/src/ThemeBuilder.tsx',
   'apps/playground/src/site-footer.tsx',
   'apps/playground/src/machine-translation-notice.tsx',
   'apps/playground/src/components-index-page.tsx',

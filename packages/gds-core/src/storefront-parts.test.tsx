@@ -6,6 +6,7 @@ import { renderWithGds } from '../../../test-utils/render';
 import { EditorialHero } from './EditorialHero';
 import { GdsConsentBanner } from './GdsConsentBanner';
 import { GdsProductArt } from './GdsProductArt';
+import { GdsGrid } from './LayoutPrimitives';
 import { PageBand } from './PageBand';
 import { gdsLineLength } from './poster-text';
 import { ProductCard } from './ProductCard';
@@ -36,7 +37,32 @@ describe('ProductCard in a shop', () => {
   });
 });
 
+describe('ProductCard status', () => {
+  it('stands beside the title, with the description below both', () => {
+    const { container } = renderWithGds(<ProductCard title="Fig jam" description="Three ingredients." status="New" icon="*" />);
+    const header = container.querySelector('[data-gds-card-header]')!;
+    const [row, description] = [...header.children];
+    expect(within(row as HTMLElement).getByRole('heading')).toBeTruthy();
+    expect(within(row as HTMLElement).getByText('New')).toBeTruthy();
+    expect(description.textContent).toBe('Three ingredients.');
+    expect(header.children).toHaveLength(2);
+  });
+});
+
+describe('a grid in the poster hero', () => {
+  it('carries the mark that gives it the width of the media side', () => {
+    const { container } = renderWithGds(<EditorialHero layout="poster" title="Goods" media={<GdsGrid columns={2}><img alt="Jar" src="/jar.png" /></GdsGrid>} />);
+    expect(container.querySelector('[data-gds-poster-media] > [data-gds-grid]')).toBeTruthy();
+  });
+});
+
 describe('PageBand', () => {
+  it('takes no colour: the ground is a value of the theme', () => {
+    // @ts-expect-error a colour is not a tone
+    renderWithGds(<PageBand title="The harvest box" tone="#e8d9c2" />);
+    expect(screen.getByRole('region').getAttribute('style')).toBeNull();
+  });
+
   it('is a section named by its title', () => {
     renderWithGds(<PageBand eyebrow="Gift" title="The harvest box" titleOrder={3} description="Six jars." action={<a href="/box">Order</a>}>More</PageBand>);
     const band = screen.getByRole('region', { name: 'The harvest box' });

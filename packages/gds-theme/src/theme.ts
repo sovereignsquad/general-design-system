@@ -354,19 +354,18 @@ const baseTheme: MantineTheme = mergeMantineTheme(DEFAULT_THEME, createTheme({
     // would lose to Mantine's generated class selector; `vars` does not. Applies to every
     // Input-based control, since they all resolve `--input-height` and `--input-fz` here.
     Input: {
-      vars: (_theme: unknown, props: SizeProps) => {
+      vars: (_theme: unknown, props: SizeProps & { radius?: unknown }) => {
         const step = controlStep(props.size, 'sm');
         return {
-          wrapper: step ? {
-            '--input-height': GDS_CONTROL_TOKENS[step].height,
-            '--input-fz': `max(1rem, ${GDS_CONTROL_TOKENS[step].fontSize})`,
-          } : {},
+          wrapper: {
+            // A `radius` in `defaultProps` of `Input` does not reach the fields built on `InputBase`.
+            ...(props.radius === undefined ? { '--input-radius': 'var(--gds-radius-input)' } : {}),
+            ...(step ? {
+              '--input-height': GDS_CONTROL_TOKENS[step].height,
+              '--input-fz': `max(1rem, ${GDS_CONTROL_TOKENS[step].fontSize})`,
+            } : {}),
+          },
         };
-      },
-    },
-    TextInput: {
-      defaultProps: {
-        radius: 'var(--gds-radius-input)',
       },
     },
     // Divider stroke width and style follow the surface axis unless the call sets size or variant.

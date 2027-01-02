@@ -401,11 +401,13 @@ export function emitBrandFillCssVariables(base: Record<string, string>, fill?: {
 }
 
 /**
- * The colours that go with a theme's own poster badge or product art ground and that `vars` lacks,
- * per scheme. A theme without these settings gets none, and the style sheet uses the accent.
+ * The colours that go with a theme's own poster badge, product art ground or page band and that `vars`
+ * lacks, per scheme. A theme without these settings gets none, and the style sheet derives them.
  *
  * - `--gds-poster-badge-fg`: text on the badge, 4.5:1. Set alone, its fill is the accent.
  * - `--gds-product-art-line`: the outline of a pack, moved until it stands 3:1 off the ground.
+ * - `--gds-page-band-muted`: secondary text on the band, 4.5:1. A band colour set for the light scheme only
+ *   gets the brand tint of the style sheet in the dark one.
  */
 export function completeStorefrontCssVariables(vars: Record<string, string>): Record<string, string> {
   const added: Record<string, string> = {};
@@ -418,6 +420,12 @@ export function completeStorefrontCssVariables(vars: Record<string, string>): Re
     else if (!vars['--gds-poster-badge-bg'] && role('--gds-poster-badge-fg', '')) set('--gds-poster-badge-bg', role('--gds-brand-accent', page));
     const ground = vars[`--gds-product-art-bg${suffix}`];
     if (ground) set('--gds-product-art-line', ensureContrast(role('--gds-bg-inverse', '#000000'), ground, 3, luminanceOf(ground) < 0.18, ground));
+    if (suffix && vars['--gds-page-band-bg']) set('--gds-page-band-bg', mixCssColors(role('--gds-bg-brand', page), page, 0.1, page));
+    const band = vars[`--gds-page-band-bg${suffix}`] ?? added[`--gds-page-band-bg${suffix}`];
+    if (band) {
+      const text = role('--gds-text-primary', suffix ? '#ffffff' : '#000000');
+      set('--gds-page-band-muted', ensureContrast(mixCssColors(text, band, 0.8, band), band, 4.5, luminanceOf(text) > luminanceOf(band), band));
+    }
   }
   return added;
 }
@@ -803,6 +811,11 @@ export interface GdsBrandRoles {
   posterBadge?: GdsBrandRoleValue;
   /** Ground behind a framed `GdsProductArt`. Defaults to a light tint of `accent` on the page. */
   productArtGround?: GdsBrandRoleValue;
+  /**
+   * Ground of a `PageBand`, under the theme's `text`, which must be readable on it at 4.5:1. Defaults to a light
+   * tint of `primary` on the page. One colour of a light brand is for the light scheme; the dark scheme keeps the tint.
+   */
+  pageBand?: GdsBrandRoleValue;
 }
 
 /** Every role resolved to one colour for one scheme. `success`, `warning` and `info` stay unset when omitted. */
@@ -820,6 +833,7 @@ export interface GdsBrandSchemeColors {
   info?: string;
   posterBadge?: string;
   productArtGround?: string;
+  pageBand?: string;
 }
 
 function luminanceOf(color: string): number {
@@ -871,6 +885,7 @@ export function resolveGdsBrandSchemeColors(roles: GdsBrandRoles, shade: { light
       info: roleColor(roles.info, mode, step),
       posterBadge: roleColor(roles.posterBadge, mode, step),
       productArtGround: roleColor(roles.productArtGround, mode, step),
+      pageBand: given(roles.pageBand),
     };
   };
   return { light: scheme('light'), dark: scheme('dark') };
@@ -939,6 +954,7 @@ export function deriveRoleSemanticCssVariables(light: GdsBrandSchemeColors, dark
     if (s.warning) set('--gds-state-warning', s.warning);
     if (s.posterBadge) set('--gds-poster-badge-bg', opaqueOver(s.posterBadge, s.page));
     if (s.productArtGround) set('--gds-product-art-bg', opaqueOver(s.productArtGround, s.page));
+    if (s.pageBand) set('--gds-page-band-bg', opaqueOver(s.pageBand, s.page));
   }
   return {
     ...vars,

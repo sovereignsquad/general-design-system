@@ -2207,13 +2207,39 @@ html[data-gds-theme-preset] .mantine-Button-root:active:where(:not([data-loading
   grid-area: 1 / 1;
 }
 
+/* The icon and the label of a state are one part, centred in the width of the widest state. */
+[data-gds-button-label-stack] > * {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+}
+
+[data-gds-button-label-stack] > * > * {
+  min-width: 0;
+}
+
+[data-gds-button-label-stack] [data-gds-button-icon] {
+  flex: none;
+}
+
 [data-gds-button-icon] svg {
   display: block;
 }
 
 [data-gds-button-label-stack] {
   display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
+  max-width: 100%;
+}
+
+.mantine-Button-root:is([data-gds-button-wrap='start'], [style*='--button-justify:flex-start'], [style*='--button-justify: flex-start']) [data-gds-button-label-stack] {
+  justify-items: start;
+}
+
+.mantine-Button-root:is([style*='--button-justify:flex-end'], [style*='--button-justify: flex-end']) [data-gds-button-label-stack] {
+  justify-items: end;
 }
 
 [data-gds-button-label-ghost] {
@@ -4107,6 +4133,11 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   max-width: 100%;
 }
 
+/* The tracks of a grid share its width, so a grid sized to its content would have none. */
+[data-gds-poster-media] > [data-gds-grid] {
+  width: 100%;
+}
+
 /* Room for the badge: it may touch the top of a picture and never its middle. */
 [data-gds-poster-side]:has(> [data-gds-poster-badge]) > [data-gds-poster-media='natural'] {
   padding-block-start: calc(clamp(var(--gds-space-xs), 6cqi, var(--gds-space-2xl)) + clamp(5.5rem, 18cqi, 8rem) * 0.8);
@@ -4423,8 +4454,8 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   width: 100%;
 }
 
-/* The header treatment of the theme spans the card, like the media above it. */
-[data-gds-card-media='edge'] ~ .mantine-Stack-root > [data-gds-card-header]:not(.gds-card-section) {
+/* The header treatment of the theme spans the card, past the padding that limits the other parts. */
+[data-gds-product-card] > .mantine-Stack-root > [data-gds-card-header] {
   max-width: calc(100% + var(--card-padding, 0px) * 2 * var(--gds-surface-header-bleed, 0));
 }
 
@@ -4435,9 +4466,9 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
 /* Page band. The ground is painted past both sides of the section, which takes no layout width, so the
    content stays on the edges of its container. In the hero slot the band has the full width itself. */
 [data-gds-page-band] {
-  --gds-band-bg: var(--gds-bg-page);
+  --gds-band-bg: var(--gds-page-band-bg, color-mix(in srgb, var(--gds-bg-brand) 10%, var(--gds-bg-page)));
   --gds-band-fg: var(--gds-text-primary);
-  --gds-band-muted: color-mix(in srgb, var(--gds-text-primary) 80%, var(--gds-band-bg));
+  --gds-band-muted: var(--gds-page-band-muted, color-mix(in srgb, var(--gds-text-primary) 80%, var(--gds-band-bg)));
   --mantine-color-dimmed: var(--gds-band-muted);
   --gds-text-secondary: var(--gds-band-muted);
   --gds-vibe-muted: var(--gds-band-muted);
@@ -4445,10 +4476,6 @@ html [data-gds-poster] [data-gds-poster-title].mantine-Title-root:is(:lang(ar), 
   background: var(--gds-band-bg);
   box-shadow: 0 0 0 100vmax var(--gds-band-bg);
   clip-path: inset(0 -100vmax);
-}
-
-[data-gds-page-band='brand-tint'] {
-  --gds-band-bg: color-mix(in srgb, var(--gds-bg-brand) 10%, var(--gds-bg-page));
 }
 
 [data-gds-shell-hero] > [data-gds-page-band] {
