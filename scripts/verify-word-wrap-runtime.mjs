@@ -9,8 +9,8 @@
 // Text that is aria-hidden, invisible or boxless is skipped.
 //
 // Long labels: the button, badge and switch specimens and the home page's checkbox take each shipped
-// language's longest messages, at 320px in accessibility mode at 200%. None may be clipped, run off the
-// screen or squeeze the checkbox box.
+// language's longest messages and its longest word, at 320px in accessibility mode at 200%. None may be
+// clipped, run off the screen or squeeze the checkbox box.
 
 import {
   createCdpClient,
@@ -66,17 +66,19 @@ const AUDIT_EXPRESSION = `(() => {
 
 const LABEL_LOCALES = ['en', 'hu', 'es', 'fr', 'de', 'it', 'ru', 'zh', 'ja', 'ko', 'ar', 'he'];
 
-/** The two longest messages of a pack that take no placeholder and fit a label. */
+/** The two longest messages of a pack that take no placeholder and fit a label, and the one with the longest word. */
 function longLabels(locale) {
   const messages = Object.values(locales[locale] ?? {})
     .filter((message) => typeof message === 'string' && message.length <= 90 && !message.includes('{'))
     .sort((a, b) => b.length - a.length);
-  return messages.slice(0, 2);
+  const longestWord = (message) => Math.max(...message.split(/[\s\-/\u2013\u2014,;]+/).map((word) => word.length));
+  const wordiest = [...messages].sort((a, b) => longestWord(b) - longestWord(a))[0];
+  return [...new Set([...messages.slice(0, 2), wordiest])].filter(Boolean);
 }
 
 /** The specimens to relabel on each route: the root element, the labels in it and how many there must be. */
 const LABEL_TARGETS = [
-  { route: '/patterns/feedback', root: '[data-gds-button-wrap-reference]', labels: '.mantine-Button-label, .mantine-Badge-label, .mantine-Switch-label', min: 7 },
+  { route: '/patterns/feedback', root: '[data-gds-button-wrap-reference]', labels: '.mantine-Button-label, .mantine-Badge-label, .mantine-Switch-label', min: 8 },
   { route: '/', root: 'main', labels: '.mantine-Checkbox-label', min: 1 },
 ];
 
@@ -94,30 +96,33 @@ const labelAudit = ({ root: rootSelector, labels: labelSelector, min }, locale, 
   const targets = specimens.querySelectorAll(${JSON.stringify(labelSelector)});
   const found = [];
   if (targets.length < ${min}) found.push('only ' + targets.length + ' specimen labels');
-  targets.forEach((label, index) => {
-    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) node.textContent = labels[index % labels.length];
-  });
-  for (const label of targets) {
-    const box = label.closest('.mantine-Button-root, .mantine-Badge-root') ?? label;
-    // A loading button slides its label out under the spinner.
-    if (box.hasAttribute('data-loading')) continue;
-    const name = box.className.toString().match(/mantine-\w+-\w+/)?.[0] ?? box.tagName;
-    for (const el of box === label ? [label] : [box, label]) {
-      if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
-        found.push(name + ' clips its label (' + el.scrollWidth + 'x' + el.scrollHeight + ' in ' + el.clientWidth + 'x' + el.clientHeight + ')');
-        break;
+  // Every label takes every message, so what the check covers does not depend on the order of the specimens.
+  for (const text of labels) {
+    for (const label of targets) {
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) node.textContent = text;
+    }
+    for (const label of targets) {
+      const box = label.closest('.mantine-Button-root, .mantine-Badge-root') ?? label;
+      // A loading button slides its label out under the spinner.
+      if (box.hasAttribute('data-loading')) continue;
+      const name = (box.className.toString().match(/mantine-(?:Button|Badge|Switch|Checkbox)-[a-z]+/)?.[0] ?? box.tagName) + ' "' + text + '"';
+      for (const el of box === label ? [label] : [box, label]) {
+        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+          found.push(name + ' clips its label (' + el.scrollWidth + 'x' + el.scrollHeight + ' in ' + el.clientWidth + 'x' + el.clientHeight + ')');
+          break;
+        }
       }
+      for (const section of box.querySelectorAll('[data-position]')) {
+        if (section.scrollWidth > section.clientWidth + 1) found.push(name + ' squeezes its icon under the label');
+      }
+      const rect = box.getBoundingClientRect();
+      if (rect.left < -0.5 || rect.right > root.clientWidth + 0.5) found.push(name + ' runs off the screen');
     }
-    for (const section of box.querySelectorAll('[data-position]')) {
-      if (section.scrollWidth > section.clientWidth + 1) found.push(name + ' squeezes its icon under the label');
+    for (const inner of specimens.querySelectorAll('.mantine-Checkbox-inner:has(~ * .mantine-Checkbox-label)')) {
+      const control = inner.querySelector('input').getBoundingClientRect();
+      if (inner.getBoundingClientRect().width < control.width - 0.5) found.push('a long label squeezes the checkbox box');
     }
-    const rect = box.getBoundingClientRect();
-    if (rect.left < -0.5 || rect.right > root.clientWidth + 0.5) found.push(name + ' runs off the screen');
-  }
-  for (const inner of specimens.querySelectorAll('.mantine-Checkbox-inner:has(~ * .mantine-Checkbox-label)')) {
-    const control = inner.querySelector('input').getBoundingClientRect();
-    if (inner.getBoundingClientRect().width < control.width - 0.5) found.push('a long label squeezes the checkbox box');
   }
   return found;
 })()`;
