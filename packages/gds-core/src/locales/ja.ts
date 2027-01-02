@@ -614,6 +614,7 @@ export const ja = {
   'gds.listingCard.actions': "掲載情報の操作",
   'gds.listingCard.untitled': "掲載情報",
   'gds.listingCard.progressValue': "{max} 中 {value}",
+  'gds.listingCard.actionOnListing': "{action}：{title}",
   'gds.mediaPreviewCard.missing': "メディアがありません",
   'gds.mediaPreviewCard.loading': "プレビューを読み込んでいます",
   'gds.mediaPreviewCard.error': "プレビューを表示できません",

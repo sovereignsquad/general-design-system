@@ -614,6 +614,7 @@ export const he = {
   'gds.listingCard.actions': "פעולות למודעה",
   'gds.listingCard.untitled': "מודעה",
   'gds.listingCard.progressValue': "{value} מתוך {max}",
+  'gds.listingCard.actionOnListing': "{action}: {title}",
   'gds.mediaPreviewCard.missing': "אין מדיה",
   'gds.mediaPreviewCard.loading': "התצוגה המקדימה נטענת",
   'gds.mediaPreviewCard.error': "התצוגה המקדימה אינה זמינה",

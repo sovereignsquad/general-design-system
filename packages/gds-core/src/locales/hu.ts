@@ -614,6 +614,7 @@ export const hu = {
   'gds.listingCard.actions': "Hirdetés műveletei",
   'gds.listingCard.untitled': "Hirdetés",
   'gds.listingCard.progressValue': "{value} / {max}",
+  'gds.listingCard.actionOnListing': "{action}: {title}",
   'gds.mediaPreviewCard.missing': "Nincs médiafájl",
   'gds.mediaPreviewCard.loading': "Az előnézet betöltése",
   'gds.mediaPreviewCard.error': "Az előnézet nem érhető el",

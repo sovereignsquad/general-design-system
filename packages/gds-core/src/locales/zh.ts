@@ -614,6 +614,7 @@ export const zh = {
   'gds.listingCard.actions': "条目操作",
   'gds.listingCard.untitled': "条目",
   'gds.listingCard.progressValue': "{value}，共 {max}",
+  'gds.listingCard.actionOnListing': "{action}：{title}",
   'gds.mediaPreviewCard.missing': "没有媒体文件",
   'gds.mediaPreviewCard.loading': "正在加载预览",
   'gds.mediaPreviewCard.error': "预览不可用",

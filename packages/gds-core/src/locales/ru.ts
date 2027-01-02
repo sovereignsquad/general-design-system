@@ -614,6 +614,7 @@ export const ru = {
   'gds.listingCard.actions': "Действия с объявлением",
   'gds.listingCard.untitled': "Объявление",
   'gds.listingCard.progressValue': "{value} из {max}",
+  'gds.listingCard.actionOnListing': "{action}: {title}",
   'gds.mediaPreviewCard.missing': "Нет медиафайла",
   'gds.mediaPreviewCard.loading': "Загрузка предпросмотра",
   'gds.mediaPreviewCard.error': "Предпросмотр недоступен",

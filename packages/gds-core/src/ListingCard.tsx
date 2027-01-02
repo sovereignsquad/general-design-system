@@ -30,6 +30,7 @@ export interface ListingCardAffordance {
   action: SemanticAction;
   onClick?: () => void;
   href?: string;
+  /** Defaults to the action and the listing's title, such as "Save Studio space". */
   ariaLabel?: string;
   disabled?: boolean;
   active?: boolean;
@@ -73,7 +74,16 @@ export interface ListingCardStatus {
   icon?: GdsGlyphKey;
 }
 
-/** Props for {@link ListingCard}. */
+/**
+ * Props for {@link ListingCard}.
+ *
+ * - Required: `title` and `primaryAction` (or `actions`).
+ * - Expected, left out only by decision: a photo, one location row in `metadata`, `description`, and
+ *   `saveAction`.
+ * - Optional: everything else.
+ *
+ * An absent slot takes no space; an absent photo is a generated picture.
+ */
 export interface ListingCardProps {
   title: ReactNode;
   href?: string;
@@ -130,7 +140,8 @@ export interface ListingCardProps {
   mediaOverlay?: ReactNode;
   /**
    * Affordance overlaid on the media's top-right corner, e.g. a save control that sits on the
-   * photo rather than in the footer. Pass `presentation: 'outline-on-media'` for the no-disc form.
+   * photo rather than in the footer. It stands for a `saveAction` with the
+   * same `action`, and the footer shows none. Pass `presentation: 'outline-on-media'` for the no-disc form.
    */
   mediaAffordance?: ListingCardAffordance;
   /**
@@ -205,10 +216,19 @@ function ListingImageFallback({
   );
 }
 
-function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }) {
+// Two tight shadows make a dark edge around the light glyph, so it reads on a white photo as well.
+const ON_MEDIA_EDGE = 'drop-shadow(0 0 1px var(--gds-bg-inverse, var(--mantine-color-black))) drop-shadow(0 0 1px var(--gds-bg-inverse, var(--mantine-color-black))) drop-shadow(0 1px 2px var(--gds-bg-inverse, var(--mantine-color-black)))';
+
+function ListingAffordance({ affordance, title }: { affordance: ListingCardAffordance; title?: string }) {
+  const { t } = useGdsTranslation();
   const config = GdsVocabulary[affordance.action];
   const Icon = config.icon;
-  const label = affordance.ariaLabel ?? getSemanticActionLabel(affordance.action);
+  const actionLabel = getSemanticActionLabel(affordance.action, t);
+  const label =
+    affordance.ariaLabel ??
+    (title
+      ? t('gds.listingCard.actionOnListing', "{action} {title}").replace('{action}', () => actionLabel).replace('{title}', () => title)
+      : actionLabel);
   const onMedia = affordance.presentation === 'outline-on-media';
   // No disc: the glyph reads directly against the photograph, so it carries its own shadow
   // rather than relying on a container for separation. Tokens, not literals, so any preset
@@ -217,7 +237,7 @@ function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }
     ? {
         background: 'transparent',
         color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
-        filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55))',
+        filter: ON_MEDIA_EDGE,
       }
     : undefined;
   const activeStyle = affordance.active
@@ -250,6 +270,7 @@ function ListingAffordance({ affordance }: { affordance: ListingCardAffordance }
       variant={onMedia ? 'transparent' : 'subtle'}
       size="xl"
       aria-label={label}
+      aria-pressed={affordance.active}
       onClick={affordance.onClick}
       data-gds-active={affordance.active ? 'true' : undefined}
       style={{ ...mediaStyle, ...activeStyle }}
@@ -395,7 +416,10 @@ export function ListingCard({
   const [flipped, setFlipped] = useState(defaultFlipped);
   const resolvedActions = resolveCardActions(actions);
   const contract = resolveGdsCardContract({ compact, size, density, variant });
-  const resolvedSaveAction = saveAction ? { ...saveAction, active: saveAction.active ?? saved } : undefined;
+  const resolvedSaveAction =
+    saveAction && mediaAffordance?.action !== saveAction.action ? { ...saveAction, active: saveAction.active ?? saved } : undefined;
+  const resolvedMediaAffordance =
+    mediaAffordance?.action === 'save' ? { ...mediaAffordance, active: mediaAffordance.active ?? saved } : mediaAffordance;
   const cardPadding = contract.padding;
   const isInteractive = interactiveMode !== 'none';
   const isFlipMode = interactiveMode === 'flip' && Boolean(revealContent);
@@ -445,6 +469,7 @@ export function ListingCard({
     }
   };
 
+  const titleText = typeof title === 'string' ? title : undefined;
   const surfaceLabel = typeof title === 'string' ? title : t('gds.listingCard.untitled', "Listing");
   const frontFace = !(isFlipMode && flipped);
   const describedBy = [
@@ -505,14 +530,14 @@ export function ListingCard({
       )}
     </Box>
   ) : mediaOverlay ? (
-    <Box style={{ position: 'absolute', top: 'var(--mantine-spacing-xs)', left: 'var(--mantine-spacing-xs)', zIndex: 1 }}>
+    <Box style={{ position: 'absolute', top: 'var(--mantine-spacing-xs)', insetInlineStart: 'var(--mantine-spacing-xs)', zIndex: 1 }}>
       {mediaOverlay}
     </Box>
   ) : null;
 
-  const affordanceOverlay = mediaAffordance ? (
-    <Box style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }}>
-      <ListingAffordance affordance={mediaAffordance} />
+  const affordanceOverlay = resolvedMediaAffordance ? (
+    <Box style={{ position: 'absolute', top: 0, insetInlineEnd: 0, zIndex: 1 }}>
+      <ListingAffordance affordance={resolvedMediaAffordance} title={titleText} />
     </Box>
   ) : null;
 
@@ -545,6 +570,12 @@ export function ListingCard({
   ) : (
     mediaContent
   );
+
+  const hasPrice = price !== undefined && price !== null && price !== '' && price !== false;
+  const footerAction = resolvedActions ? null : primaryAction;
+  const hasFooter = Boolean(hasPrice || rating || score || resolvedSaveAction || shareAction || footerAction || isFlipMode);
+  // Nothing stands beside the action, so it takes the width.
+  const fillAction = Boolean(footerAction && !hasPrice && !rating && !score && !isFlipMode);
 
   const featuredBadge = featured ? (
     <Badge
@@ -609,7 +640,7 @@ export function ListingCard({
           {metadata.map((item) => (
             <Group key={item.id} justify="space-between" align="flex-start" gap="inline-gap-tight" wrap="nowrap">
               <Group gap="inline-gap-xtight" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
-                {item.icon}
+                {item.icon ? <Box component="span" display="contents" aria-hidden="true">{item.icon}</Box> : null}
                 <Text size="sm" c={item.tone ? toneColorMap[item.tone] : 'dimmed'} lineClamp={1}>
                   {item.label}
                 </Text>
@@ -637,9 +668,11 @@ export function ListingCard({
         </Stack>
       ) : null}
 
+      {hasFooter ? (
       <Group justify="space-between" align="center" gap="inline-gap-tight" wrap="wrap">
+        {fillAction ? null : (
         <Stack gap="text-gap-xtight" data-gds-listing-price="" style={{ minWidth: 0, flexGrow: 1 }}>
-          {price ? (
+          {hasPrice ? (
             <Text
               fw={700}
               size={contract.size === 'xs' || contract.size === 'sm' ? 'md' : 'lg'}
@@ -662,16 +695,18 @@ export function ListingCard({
             </Group>
           ) : null}
         </Stack>
+        )}
 
         {score ? <Group gap="inline-gap-xtight" wrap="nowrap">{score}</Group> : null}
 
-        <Group gap="inline-gap-xtight" wrap="nowrap" justify="flex-end" style={{ marginInlineStart: 'auto' }}>
-          {resolvedSaveAction ? <ListingAffordance affordance={resolvedSaveAction} /> : null}
-          {shareAction ? <ListingAffordance affordance={shareAction} /> : null}
-          {resolvedActions || !primaryAction ? null : <Box component="span" display="contents" data-gds-primary-action-slot="">{primaryAction}</Box>}
+        <Group gap="inline-gap-xtight" wrap="nowrap" justify="flex-end" style={fillAction ? { flex: 1 } : { marginInlineStart: 'auto' }}>
+          {resolvedSaveAction ? <ListingAffordance affordance={resolvedSaveAction} title={titleText} /> : null}
+          {shareAction ? <ListingAffordance affordance={shareAction} title={titleText} /> : null}
+          {footerAction ? <Box component="span" display="contents" data-gds-primary-action-slot={fillAction ? 'fill' : ''}>{footerAction}</Box> : null}
           {isFlipMode ? <Text size="xs" c="dimmed">{t('gds.listingCard.revealHint', "Press Enter or Space to reveal details.")}</Text> : null}
         </Group>
       </Group>
+      ) : null}
 
       {resolvedActions ? (
         <Group gap="inline-gap-tight" wrap="wrap" role="group" aria-label={t('gds.listingCard.actions', "Listing actions")}>

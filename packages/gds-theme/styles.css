@@ -713,6 +713,9 @@ html[data-mantine-color-scheme='dark'] {
 :is(.mantine-Button-root[data-gds-action-role='primary'], [data-gds-primary-action-slot] .mantine-Button-root):not([data-block]) {
   inline-size: var(--gds-primary-action-width, auto);
 }
+[data-gds-primary-action-slot='fill'] > .mantine-Button-root {
+  flex: 1 1 auto;
+}
 .gds-card::before, .gds-card::after {
   content: '';
   position: absolute;

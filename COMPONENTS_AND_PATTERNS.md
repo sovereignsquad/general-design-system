@@ -389,7 +389,46 @@ Use `interactiveMode` on the governed card family instead of wrapping cards in l
 
 ### Listing Card Content
 
-Each slot of `ListingCard` is its own element. An absent one is left out, with no gap in its place.
+What a listing carries, so cards of different products read as one family:
+
+| Tier | Slots |
+|---|---|
+| Required | `title`, `primaryAction` (or `actions`). Without them a listing cannot be recognised or acted on. |
+| Expected | A photo, one location row in `metadata`, `description`, `saveAction`. Leave one out by decision, not by default. |
+| Optional | `price`, `rating`, `mediaOverlay` (the category), `featured`, more `metadata` rows, `eyebrow`, `highlight`, `status`, `progress`, `score`, `reason`, `shareAction` |
+
+What happens without a slot:
+
+| Absent | The card |
+|---|---|
+| Photo | Shows a generated picture, the same one for the same `mediaSeed`. The overlay and the save control stay. |
+| `description`, `metadata`, `eyebrow`, `highlight`, `status`, `progress` | Has no element and no gap there |
+| `price` and `rating` | Gives the primary action the width of the footer. A price of `0` or a word such as "Free" is a price. |
+| `saveAction` | Has no save control and keeps no space for it |
+| Everything in the footer | Ends after its content |
+
+```tsx
+<ListingCard
+  title="Riverside Padel Club"
+  href="/venues/riverside"
+  image={<img src={venue.photo} alt="" />}
+  mediaOverlay="Outdoor"
+  metadata={[{ id: 'location', label: 'Budapest', icon: <GdsIcons.Location size="1rem" stroke={1.75} /> }]}
+  description="Six courts by the water."
+  saveAction={{ action: 'save', onClick: toggleSaved }}
+  saved={saved}
+  price="€24"
+  rating="4.8"
+  primaryAction={<SemanticButton action="confirm" label="Book" />}
+/>
+```
+
+- `saveAction` stands in the footer by default, beside the action. `mediaAffordance` with `action: 'save'` puts it on the picture, and `presentation: 'outline-on-media'` shows it without a disc. With both, the one on the picture shows. `saved` sets either.
+- A save or share control is named after the listing, "Save Riverside Padel Club", in the reader's language; `ariaLabel` replaces that. A save button states whether it is pressed.
+- The overlay and the control on the picture follow the reading direction.
+- The saved state and its storage belong to the product, as does the loading state of a grid of cards.
+
+Slots between the header and the footer are elements of their own:
 
 | Slot | Shows | Place | Limit |
 |---|---|---|---|

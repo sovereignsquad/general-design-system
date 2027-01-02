@@ -45,6 +45,16 @@ All notable policy changes to the General Design System are recorded here.
 - The description keeps its own line limit. A card that is a link, a button or a flip card is described by these slots.
 - A card without them has the same markup as before.
 
+### What a listing card carries (#689)
+
+- `COMPONENTS_AND_PATTERNS.md` states which `ListingCard` slots are required, expected and optional, and what the card does without each.
+- **Changed look:** without a price, a rating and a score, the primary action takes the whole width of the footer. A card with nothing in its footer ends after its content, where it kept an empty row.
+- **Changed name:** a save or share control without an `ariaLabel` is named after the listing, "Save Riverside Padel Club", in the reader's language, where every card had the same "Save" in English. Tests that look for "Save" need the new name.
+- A save button states whether it is pressed. `saved` also applies to a save control on the picture.
+- With a save control on the picture and one in the footer, only the one on the picture shows.
+- The overlay and the control on the picture follow the reading direction. Metadata icons are hidden from screen readers.
+- A price of `0` shows.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

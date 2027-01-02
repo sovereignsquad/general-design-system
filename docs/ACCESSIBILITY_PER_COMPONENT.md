@@ -142,6 +142,14 @@ The registry scopes keyboard/screen-reader/recovery evidence by pattern family. 
 - The scrolling part is focusable and scrolls with the keyboard; with `label` it is a named region. The bottom block follows it in reading and focus order.
 - Jump to latest is a button between the two, never over text. Pressing it keeps a focused text field focused; otherwise focus moves to the scrolling part.
 
+### ListingCard (`@sovereignsquad/gds-core`)
+
+- The title is the card's only heading. `eyebrow`, `highlight` and `status` are text, and the metadata icons are hidden.
+- A save or share button is named after the listing ("Save Riverside Padel Club"); a save button has `aria-pressed`. It stays its own tab stop on a card that is a link or a button, and pressing it does not activate the card.
+- A card that is a link, a button or a flip card is named by its title and described by eyebrow, highlight, status and progress.
+- `progress` is one `role="meter"`, named by its visible label, with the value in the reader's language.
+- The overlay text stands on its own dark pill, and the control on the picture has a dark edge, so both read on a white photo. Both follow the reading direction.
+
 ### GdsTabNav (`@sovereignsquad/gds-core`)
 
 - A named `<nav>` with a list of links; the current one has `aria-current="page"` and is marked by an indicator and weight, not colour alone.

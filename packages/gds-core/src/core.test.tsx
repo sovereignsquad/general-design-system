@@ -2221,7 +2221,7 @@ describe('@sovereignsquad/gds-core', () => {
     expect(screen.getByText('District V')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'View details' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await user.click(screen.getByRole('button', { name: 'Save Budapest Community Meetup' }));
     await user.click(screen.getByRole('button', { name: 'Share listing' }));
 
     expect(onSave).toHaveBeenCalledTimes(1);
@@ -2279,7 +2279,7 @@ describe('@sovereignsquad/gds-core', () => {
     expect(screen.getByText('Front surface')).toBeInTheDocument();
     expect(onActivate).toHaveBeenCalledTimes(2);
 
-    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await user.click(screen.getByRole('button', { name: 'Save Interactive listing' }));
     expect(onActivate).toHaveBeenCalledTimes(3);
     expect(card).toHaveAttribute('aria-expanded', 'false');
   });
@@ -2302,7 +2302,7 @@ describe('@sovereignsquad/gds-core', () => {
     await user.click(screen.getByRole('button', { name: 'Surface action listing' }));
     expect(onSurfaceActivate).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await user.click(screen.getByRole('button', { name: 'Save Surface action listing' }));
     expect(onSave).toHaveBeenCalledTimes(1);
     expect(onSurfaceActivate).toHaveBeenCalledTimes(1);
   });

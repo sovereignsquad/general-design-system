@@ -614,6 +614,7 @@ export const ko = {
   'gds.listingCard.actions': "게시물 작업",
   'gds.listingCard.untitled': "게시물",
   'gds.listingCard.progressValue': "{max} 중 {value}",
+  'gds.listingCard.actionOnListing': "{action}: {title}",
   'gds.mediaPreviewCard.missing': "미디어 없음",
   'gds.mediaPreviewCard.loading': "미리보기를 불러오는 중",
   'gds.mediaPreviewCard.error': "미리보기를 사용할 수 없음",

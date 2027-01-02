@@ -614,6 +614,7 @@ export const es = {
   'gds.listingCard.actions': "Acciones del anuncio",
   'gds.listingCard.untitled': "Anuncio",
   'gds.listingCard.progressValue': "{value} de {max}",
+  'gds.listingCard.actionOnListing': "{action}: {title}",
   'gds.mediaPreviewCard.missing': "Sin contenido multimedia",
   'gds.mediaPreviewCard.loading': "Cargando la vista previa",
   'gds.mediaPreviewCard.error': "Vista previa no disponible",
