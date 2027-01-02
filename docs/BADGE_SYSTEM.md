@@ -254,6 +254,14 @@ and the map; a state that repainted it would make "selected" read as a different
 <GdsMapPinBadge accent="forest" icon="Location" label="Approximate" state="approximate" />
 ```
 
+A pin outside a map that selects or opens something is a `GdsMapPinButton`. It takes the props of
+the badge plus `onClick` and `pressed`; `label` names the button, and a pressed pin shows as
+selected. A pin inside your own `<button>` keeps the browser's grey box.
+
+```tsx
+<GdsMapPinButton accent="ocean" icon="Location" label="Community pool" filled pressed={selected} onClick={select} />
+```
+
 - `'hovered'` — stroke steps to `2.25` and darkens **one step down the same accent's shade
   ladder** (saturating at `deepest`). The spec's fixed navy hover was rejected as
   brand-hardcoded: a cross-theme primitive darkens the accent it already has, on the existing

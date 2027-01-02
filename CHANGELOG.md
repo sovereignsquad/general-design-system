@@ -67,6 +67,10 @@ All notable policy changes to the General Design System are recorded here.
 - **Changed look:** "Try loading imagery again" on a map without images is a standard button, where it was a pill.
 - `StateBlock` and `MissingDataPrompt` align their text with the reading direction, where a compact one was always left-aligned.
 
+### A map pin as a button (#1188)
+
+- `GdsMapPinButton` is a `GdsMapPinBadge` that can be pressed, with `onClick` and `pressed`. It has the touch target and focus ring of other controls and no browser button box. The pins on the surfaces live proof use it.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

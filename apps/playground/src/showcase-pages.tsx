@@ -18,7 +18,7 @@ import {
   GdsGeneratedThumbnail,
   GdsInline,
   GdsInlineLink,
-  GdsMapPinBadge,
+  GdsMapPinButton,
   GdsStack,
   ListingCard,
   MapPanel,
@@ -85,7 +85,7 @@ const BROWSE_SURFACE_STATE_OPTIONS: Array<{ value: AsyncSurfaceState; label: str
 
 /**
  * Live proof for `useGdsBrowseSelection`: one hook instance shared between a `ListingCard` list
- * (media-left row tiles) and a set of `GdsMapPinBadge` pins, so selecting either half selects
+ * (media-left row tiles) and a set of `GdsMapPinButton` pins, so selecting either half selects
  * both from the same id — no per-consumer sync code. The surface-state switcher exercises the
  * loading/empty/error/success contract `AsyncSurface` already governs (issue 701).
  */
@@ -124,21 +124,15 @@ function CardPinSelectionDemo() {
             </GdsStack>
             <GdsInline gap="md" wrap="wrap">
               {BROWSE_SELECTION_LISTINGS.map((listing) => (
-                <button
+                <GdsMapPinButton
                   key={listing.id}
-                  type="button"
-                  aria-label={listing.title}
-                  aria-pressed={browse.isSelected(listing.id)}
+                  accent={listing.accent}
+                  icon={listing.icon}
+                  label={listing.title}
+                  filled
+                  pressed={browse.isSelected(listing.id)}
                   onClick={() => browse.toggle(listing.id)}
-                >
-                  <GdsMapPinBadge
-                    accent={listing.accent}
-                    icon={listing.icon}
-                    label={listing.title}
-                    filled
-                    state={browse.isSelected(listing.id) ? 'selected' : 'idle'}
-                  />
-                </button>
+                />
               ))}
             </GdsInline>
           </GdsStack>

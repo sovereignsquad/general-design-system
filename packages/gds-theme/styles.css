@@ -3051,6 +3051,14 @@ html[data-gds-theme-preset] [data-gds-primary-tint]:where(:not([data-gds-fixed-t
    1em-default box with absolutely-positioned, centered layers. Corner layers
    offset via transform; the optional cutout is a CSS mask (geometry, survives
    forced-colors and gradient page backgrounds), never a painted ring. */
+[data-gds-map-pin-button] {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gds-control-height-md);
+  min-block-size: var(--gds-control-height-md);
+  border-radius: var(--gds-radius-md);
+}
+
 [data-gds-badge-stack] {
   position: relative;
   display: inline-block;

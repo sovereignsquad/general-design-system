@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { UnstyledButton } from '@mantine/core';
 import { gdsDevWarnOnce, useGdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
@@ -177,5 +178,29 @@ export function GdsMapPinBadge({
         </GdsBadgeStackLayer>
       )}
     </GdsBadgeStack>
+  );
+}
+
+/** Props for {@link GdsMapPinButton}: those of {@link GdsMapPinBadge}, plus the action. */
+export interface GdsMapPinButtonProps extends GdsMapPinBadgeProps {
+  onClick: () => void;
+  /** For a pin that selects something: announced as pressed, and the pin takes `state="selected"` unless `state` is given. */
+  pressed?: boolean;
+}
+
+/**
+ * A {@link GdsMapPinBadge} that can be pressed: a plain button around the pin, named by `label`,
+ * with the touch target and focus ring of every other control.
+ *
+ * @example
+ * ```tsx
+ * <GdsMapPinButton accent="ocean" icon="Location" label="Community pool" filled pressed={selected} onClick={select} />
+ * ```
+ */
+export function GdsMapPinButton({ onClick, pressed, label, state, ...pin }: GdsMapPinButtonProps) {
+  return (
+    <UnstyledButton type="button" data-gds-map-pin-button="" aria-label={label} aria-pressed={pressed} onClick={onClick}>
+      <GdsMapPinBadge {...pin} label="" state={state ?? (pressed ? 'selected' : 'idle')} />
+    </UnstyledButton>
   );
 }
