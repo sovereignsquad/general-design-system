@@ -2029,10 +2029,35 @@ export const RUNTIME_GATE_MUTANTS = [
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }, {
       id: 'viewport-reachability-detects-physical-slider-mark',
-      claim: 'Detects a slider mark placed from the left, which reaches past the screen under right-to-left (#1365)',
+      claim: 'Detects slider marks placed from the left, whose label reaches past the screen under right-to-left (#1365)',
       file: 'packages/gds-theme/styles.css',
-      find: '  inset-inline-start: 100% !important;',
-      replace: '  left: 100% !important;',
+      find: `.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] {
+  inset-inline-start: 0% !important;
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 100%"] {
+  inset-inline-start: 100% !important;
+}
+.mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(-50% + var(--slider-size) / 2);
+  transform: translate(var(--gds-slider-label-shift), calc(var(--mantine-spacing-xs) / 2));
+}
+[dir='rtl'] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: calc(50% - var(--slider-size) / 2);
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] .mantine-Slider-markLabel {
+  --gds-slider-label-shift: 0%;
+}
+`,
+      replace: `.mantine-Slider-markWrapper[style*="--mark-offset: 0%"] {
+  left: 0% !important;
+}
+.mantine-Slider-markWrapper[style*="--mark-offset: 100%"] {
+  left: 100% !important;
+}
+.mantine-Slider-markLabel {
+  transform: translate(calc(-50% + var(--slider-size) / 2), calc(var(--mantine-spacing-xs) / 2));
+}
+`,
       once: true,
       requiresBuild: ['playground'],
     }],
