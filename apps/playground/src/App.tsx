@@ -271,6 +271,7 @@ function PlaygroundContent() {
     locale: effectiveLocale,
     loadIndex: loadSitePhraseIndex,
     routeKey: location.pathname,
+    overlays: true,
   });
 
   const navigate = useNavigate();

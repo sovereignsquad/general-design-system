@@ -1261,7 +1261,7 @@ function ConfirmServiceDemo() {
   const draft = useRef('');
   return (
     <GdsStack gap="sm">
-      <BodyText>Project name: {name}</BodyText>
+      <BodyText>Project name: <bdi translate="no">{name}</bdi></BodyText>
       {note ? <BodyText>{note}</BodyText> : null}
       <GdsInline gap="sm">
         <SemanticButton
@@ -1453,7 +1453,7 @@ function DestructiveActionDemo() {
         confirmAction="delete"
         isDanger
       >
-        Destructive actions must remain explicit and reversible only with confirmation.
+        The pattern is deleted for everyone. This cannot be undone.
       </ConfirmDialog>
       <SemanticButton action="delete" label="Delete with typed name" variant="default" onClick={() => setTypedOpen(true)} />
       <ConfirmDialog

@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "The pattern is deleted for everyone. This cannot be undone.": "该模式将对所有人删除。此操作无法撤销。",
     "Primary brand color": "主品牌色",
     "Accent color": "强调色",
     "Success color": "成功状态色",
@@ -455,6 +456,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Warm orange-magenta vibrant lane.": "温暖的橙色与洋红色鲜明通道。",
   },
   ko: {
+    "The pattern is deleted for everyone. This cannot be undone.": "이 패턴은 모든 사용자에게서 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
     "Primary brand color": "기본 브랜드 색상",
     "Accent color": "강조 색상",
     "Success color": "성공 색상",
@@ -876,6 +878,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Use shipped shell contracts instead of local AppShell wrappers.": "로컬 AppShell 래퍼 대신 제공되는 셸 계약을 사용하세요.",
   },
   ar: {
+    "The pattern is deleted for everyone. This cannot be undone.": "سيُحذف النمط لدى الجميع. لا يمكن التراجع عن هذا الإجراء.",
     "Primary brand color": "لون العلامة التجارية الأساسي",
     "Accent color": "لون التمييز",
     "Success color": "لون النجاح",
@@ -1208,6 +1211,10 @@ export const SITE_PHRASE_CORRECTIONS = {
     "States — silhouette and scale, never the hue": "الحالات - الصورة الظلية والحجم، وليس اللون أبدًا",
   },
   de: {
+    "Details side panel": "Seitenbereich mit Details",
+    "The pattern is deleted for everyone. This cannot be undone.": "Das Muster wird für alle gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "Delete this pattern": "Dieses Muster löschen",
+    "Type the project name to delete it permanently.": "Geben Sie den Projektnamen ein, um das Projekt endgültig zu löschen.",
     "Primary brand color": "Primäre Markenfarbe",
     "Accent color": "Akzentfarbe",
     "Success color": "Erfolgsfarbe",
@@ -1523,6 +1530,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The same five states with the governed icon ahead of the label. The icon is decorative — it is the second cue, never the only one.": "Die gleichen fünf Zustände mit dem geregelten Symbol vor der Beschriftung. Das Symbol ist dekorativ – es ist der zweite Hinweis, niemals der einzige.",
   },
   es: {
+    "The pattern is deleted for everyone. This cannot be undone.": "El patrón se elimina para todos. Esta acción no se puede deshacer.",
     "Primary brand color": "Color principal de la marca",
     "Accent color": "Color de acento",
     "Success color": "Color de éxito",
@@ -1825,6 +1833,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Go back": "Atrás",
   },
   fr: {
+    "The pattern is deleted for everyone. This cannot be undone.": "Le modèle est supprimé pour tout le monde. Cette action est irréversible.",
     "Primary brand color": "Couleur principale de la marque",
     "Accent color": "Couleur d’accent",
     "Success color": "Couleur de succès",
@@ -2110,6 +2119,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "not found": "introuvable",
   },
   he: {
+    "Assessment dialog": "תיבת דו-שיח להערכה",
+    "Details side panel": "לוח צד עם פרטים",
+    "The pattern is deleted for everyone. This cannot be undone.": "התבנית תימחק עבור כולם. אי אפשר לבטל את הפעולה.",
     "Primary brand color": "צבע המותג הראשי",
     "Accent color": "צבע הדגשה",
     "Success color": "צבע הצלחה",
@@ -2636,6 +2648,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "You change only Mantine-level choices: the primary colour (a Mantine colour name), fonts, flat or editorial surfaces. GDS role colours (page, text, accent, states) stay the default ones, and no contrast check runs.": "אתה משנה רק אפשרויות ברמת Mantine: הצבע הראשי (שם צבע Mantine), גופנים, משטחים שטוחים או עריכה. צבעי תפקידי GDS (עמוד, טקסט, צבע הדגשה, מצבים) נשארים ברירת המחדל, ולא פועלת בדיקת ניגודיות.",
   },
   hu: {
+    "The pattern is deleted for everyone. This cannot be undone.": "A minta mindenkinél törlődik. Ez nem vonható vissza.",
+    "Delete this pattern": "Minta törlése",
     "Primary brand color": "Elsődleges márkaszín",
     "Accent color": "Kiemelőszín",
     "Success color": "Sikerszín",
@@ -2975,7 +2989,6 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Primary Navigation": "Fő navigáció",
     "Explore foundations": "Alapok felfedezése",
     "A pin is the shape and the icon. Nothing else. An earlier revision added a ring capsule and it was removed; the component keeps two layers so a consumer cannot end up compositing a third.": "A gombostű az alak és az ikon. Semmi más. Egy korábbi változat hozzáadott egy gyűrűs kapszulát, és azt eltávolították; az összetevő két réteget tart meg, így a fogyasztó nem tudja összeállítani a harmadikat.",
-    "Destructive actions must remain explicit and reversible only with confirmation.": "A visszavonhatatlan műveleteknek egyértelműnek kell maradniuk, és csak megerősítéssel visszafordíthatónak kell lenniük.",
     "Do not put a destructive action among the settings fields; use the crud-editor template's destructive zone.": "Ne tegyen visszavonhatatlan műveletet a beállítási mezők közé; használja a crud-editor sablon destruktív zónáját.",
     "High-impact destructive actions must remain visually distinct and require explicit confirmation.": "A nagy hatású visszavonhatatlan műveleteknek vizuálisan megkülönböztethetőnek kell maradniuk, és kifejezett megerősítést kell igényelniük.",
     "Long-form guide for any coding agent — install, provider, contracts, component families.": "Hosszú formátumú útmutató bármely kódoló ügynökhöz – telepítés, szolgáltató, szerződések, összetevőcsaládok.",
@@ -2987,6 +3000,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Universal machine-readable entry point — install steps, rules, packages, component families.": "Univerzális, géppel olvasható belépési pont – telepítési lépések, szabályok, csomagok, összetevőcsaládok.",
   },
   it: {
+    "The pattern is deleted for everyone. This cannot be undone.": "Il modello viene eliminato per tutti. L'operazione non può essere annullata.",
     "Primary brand color": "Colore principale del marchio",
     "Accent color": "Colore di accento",
     "Success color": "Colore di successo",
@@ -3285,6 +3299,9 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Editor Scaffold": "Struttura dell'editor",
   },
   ja: {
+    "The pattern is deleted for everyone. This cannot be undone.": "このパターンは全員から削除されます。この操作は元に戻せません。",
+    "Delete this pattern": "このパターンを削除",
+    "Type the project name to delete it permanently.": "プロジェクトを完全に削除するには、プロジェクト名を入力してください。",
     "Primary brand color": "メインのブランドカラー",
     "Accent color": "アクセントカラー",
     "Success color": "成功を示す色",
@@ -3625,6 +3642,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "You change only Mantine-level choices: the primary colour (a Mantine colour name), fonts, flat or editorial surfaces. GDS role colours (page, text, accent, states) stay the default ones, and no contrast check runs.": "変更できるのは、マンタイン レベルの選択肢 (メインカラー (マンタイン カラー名)、フォント、フラット サーフェスまたは編集面) のみです。 GDS の役割の色 (ページ、テキスト、アクセント、状態) はデフォルトのままで、コントラスト チェックは実行されません。",
   },
   ru: {
+    "The pattern is deleted for everyone. This cannot be undone.": "Шаблон будет удалён для всех. Это действие нельзя отменить.",
     "Primary brand color": "Основной цвет бренда",
     "Accent color": "Акцентный цвет",
     "Success color": "Цвет успеха",

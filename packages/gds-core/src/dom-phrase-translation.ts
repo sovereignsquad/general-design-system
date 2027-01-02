@@ -44,9 +44,9 @@ export async function translateGdsPhrase(value: string, locale: string, loadInde
 
 /**
  * Elements whose text must stay verbatim: code snippets, form control values (e.g. select
- * option locale names), and script/style contents. Links, buttons, and labels do translate.
+ * option locale names), script/style contents, and anything marked `translate="no"`, such as a name to type. Links, buttons, and labels do translate.
  */
-const VERBATIM_ELEMENTS = 'code, pre, kbd, samp, script, style, input, textarea, select, option';
+const VERBATIM_ELEMENTS = 'code, pre, kbd, samp, script, style, input, textarea, select, option, [translate="no"]';
 
 function shouldSkipNode(node: Node) {
   const parent = node.parentElement;
