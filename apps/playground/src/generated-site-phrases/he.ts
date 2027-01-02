@@ -1934,6 +1934,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Price": "מחיר",
   "Price certainty states (PriceEstimateLabel)": "מצבי ודאות מחיר (PriceEstimateLabel)",
   "Primary": "ראשי",
+  "Primary brand": "מותג ראשי",
   "Primary contracts": "חוזים ראשיים",
   "Primary destinations must stay reachable on mobile without forcing hidden-drawer-only usage.": "יעדים ראשיים חייבים להישאר נגישים בנייד מבלי לאלץ שימוש במגירה נסתרת בלבד.",
   "Primary navigation": "ניווט ראשי",

@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "99b2047d8e6b8137963f1448165b1ef3a8064978",
+  "commit": "e0f411c193f3159914272837142da65293b5b85f",
   "counts": {
     "token-published": 580,
     "token-declared": 584,
@@ -70698,7 +70698,7 @@
         "file": "apps/playground/src/generated-site-phrases/ar.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:de#7124",
@@ -70708,7 +70708,7 @@
         "file": "apps/playground/src/generated-site-phrases/de.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:es#7125",
@@ -70718,7 +70718,7 @@
         "file": "apps/playground/src/generated-site-phrases/es.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:fr#7126",
@@ -70728,7 +70728,7 @@
         "file": "apps/playground/src/generated-site-phrases/fr.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:he#7127",
@@ -70738,7 +70738,7 @@
         "file": "apps/playground/src/generated-site-phrases/he.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:hu#7128",
@@ -70748,7 +70748,7 @@
         "file": "apps/playground/src/generated-site-phrases/hu.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:it#7129",
@@ -70758,7 +70758,7 @@
         "file": "apps/playground/src/generated-site-phrases/it.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:ja#7130",
@@ -70768,7 +70768,7 @@
         "file": "apps/playground/src/generated-site-phrases/ja.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:ko#7131",
@@ -70778,7 +70778,7 @@
         "file": "apps/playground/src/generated-site-phrases/ko.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:ru#7132",
@@ -70788,7 +70788,7 @@
         "file": "apps/playground/src/generated-site-phrases/ru.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "locale-pack-site:zh#7133",
@@ -70798,7 +70798,7 @@
         "file": "apps/playground/src/generated-site-phrases/zh.ts",
         "line": 1
       },
-      "keyCount": 2981
+      "keyCount": 2982
     },
     {
       "id": "route:/live-proofs/full-screen-chat#7134",

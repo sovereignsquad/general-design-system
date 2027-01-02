@@ -1934,6 +1934,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Price": "价格",
   "Price certainty states (PriceEstimateLabel)": "价格确定性状态 (PriceEstimateLabel)",
   "Primary": "主导航",
+  "Primary brand": "主品牌",
   "Primary contracts": "主合同",
   "Primary destinations must stay reachable on mobile without forcing hidden-drawer-only usage.": "主要目的地必须在移动设备上保持可访问性，而不强制仅使用隐藏抽屉。",
   "Primary navigation": "主导航",

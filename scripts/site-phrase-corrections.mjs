@@ -9,6 +9,7 @@
 
 export const SITE_PHRASE_CORRECTIONS = {
   zh: {
+    "Primary brand": "主品牌",
     "Sections": "章节",
     "A section always opens at its first card.": "章节打开时总是显示第一张卡片。",
     "A sign-in page and a short questionnaire. The explanation is above the form on an upright phone and beside it on every wider screen.": "登录页面和简短的调查问卷。在竖放的手机上，说明位于表单上方；在更宽的屏幕上，说明位于表单旁边。",
@@ -439,6 +440,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Warm orange-magenta vibrant lane.": "温暖的橙色与洋红色鲜明通道。",
   },
   ko: {
+    "Primary brand": "기본 브랜드",
     "Keyboard": "키보드",
     "Desktop computer": "데스크톱 컴퓨터",
     "Scrolling": "스크롤",
@@ -844,6 +846,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Use shipped shell contracts instead of local AppShell wrappers.": "로컬 AppShell 래퍼 대신 제공되는 셸 계약을 사용하세요.",
   },
   ar: {
+    "Primary brand": "العلامة الأساسية",
+    "Brand variant": "متغير العلامة التجارية",
     "AuthShell / GdsEntryLayout": "AuthShell / GdsEntryLayout",
     "A sign-in page and a short questionnaire. The explanation is above the form on an upright phone and beside it on every wider screen.": "صفحة تسجيل دخول واستبيان قصير. يظهر الشرح فوق النموذج على هاتف بوضع عمودي، وبجانبه على كل شاشة أعرض.",
     "Enlarged text gets fewer columns, so lines stay readable.": "مع تكبير النص يقل عدد الأعمدة، فتبقى الأسطر سهلة القراءة.",
@@ -1159,6 +1163,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "States — silhouette and scale, never the hue": "الحالات - الصورة الظلية والحجم، وليس اللون أبدًا",
   },
   de: {
+    "Primary brand": "Hauptmarke",
     "A section always opens at its first card.": "Ein Abschnitt öffnet sich immer bei seiner ersten Karte.",
     "A sign-in page and a short questionnaire. The explanation is above the form on an upright phone and beside it on every wider screen.": "Eine Anmeldeseite und ein kurzer Fragebogen. Die Erklärung steht auf einem hochkant gehaltenen Telefon über dem Formular und auf jedem breiteren Bildschirm daneben.",
     "Focus goes from the navigation to the list, then to the content.": "Der Fokus geht von der Navigation zur Liste und dann zum Inhalt.",
@@ -1458,6 +1463,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "The same five states with the governed icon ahead of the label. The icon is decorative — it is the second cue, never the only one.": "Die gleichen fünf Zustände mit dem geregelten Symbol vor der Beschriftung. Das Symbol ist dekorativ – es ist der zweite Hinweis, niemals der einzige.",
   },
   es: {
+    "Primary brand": "Marca principal",
     "One width": "Un solo ancho",
     "Desktop computer": "Ordenador de sobremesa",
     "Enlarged text gets fewer columns, so lines stay readable.": "Con el texto ampliado hay menos columnas, por lo que las líneas siguen siendo legibles.",
@@ -1744,6 +1750,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Go back": "Atrás",
   },
   fr: {
+    "Primary brand": "Marque principale",
     "Focus a column, then scroll it with the arrow keys.": "Placez le focus sur une colonne, puis faites-la défiler avec les touches fléchées.",
     "Enlarged text gets fewer columns, so lines stay readable.": "Avec un texte agrandi, il y a moins de colonnes, et les lignes restent lisibles.",
     "One width": "Une seule largeur",
@@ -2013,6 +2020,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "not found": "introuvable",
   },
   he: {
+    "Primary brand": "מותג ראשי",
     "Email": "דוא״ל",
     "Password": "סיסמה",
     "A section always opens at its first card.": "מקטע נפתח תמיד בכרטיס הראשון שלו.",
@@ -2523,6 +2531,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "You change only Mantine-level choices: the primary colour (a Mantine colour name), fonts, flat or editorial surfaces. GDS role colours (page, text, accent, states) stay the default ones, and no contrast check runs.": "אתה משנה רק אפשרויות ברמת Mantine: הצבע הראשי (שם צבע Mantine), גופנים, משטחים שטוחים או עריכה. צבעי תפקידי GDS (עמוד, טקסט, צבע הדגשה, מצבים) נשארים ברירת המחדל, ולא פועלת בדיקת ניגודיות.",
   },
   hu: {
+    "Primary brand": "Elsődleges márka",
     "One width": "Azonos szélesség",
     "Opens at the top": "A tetején nyílik meg",
     "Enlarged text gets fewer columns, so lines stay readable.": "Nagyított szövegnél kevesebb oszlop jelenik meg, így a sorok olvashatók maradnak.",
@@ -2858,6 +2867,7 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Universal machine-readable entry point — install steps, rules, packages, component families.": "Univerzális, géppel olvasható belépési pont – telepítési lépések, szabályok, csomagok, összetevőcsaládok.",
   },
   it: {
+    "Primary brand": "Marchio principale",
     "One width": "Una sola larghezza",
     "Own address": "Un proprio indirizzo",
     "Desktop computer": "Computer desktop",
@@ -3140,6 +3150,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "Editor Scaffold": "Struttura dell'editor",
   },
   ja: {
+    "Primary brand": "メインブランド",
+    "Secondary": "セカンダリ",
     "One width": "同じ幅",
     "Own address": "固有のアドレス",
     "Opens at the top": "先頭から開く",
@@ -3463,6 +3475,8 @@ export const SITE_PHRASE_CORRECTIONS = {
     "You change only Mantine-level choices: the primary colour (a Mantine colour name), fonts, flat or editorial surfaces. GDS role colours (page, text, accent, states) stay the default ones, and no contrast check runs.": "変更できるのは、マンタイン レベルの選択肢 (メインカラー (マンタイン カラー名)、フォント、フラット サーフェスまたは編集面) のみです。 GDS の役割の色 (ページ、テキスト、アクセント、状態) はデフォルトのままで、コントラスト チェックは実行されません。",
   },
   ru: {
+    "Primary brand": "Основной бренд",
+    "Secondary": "Вторичный",
     "AuthShell / GdsEntryLayout": "AuthShell / GdsEntryLayout",
     "Full-Screen Sign-In": "Вход на весь экран",
     "Open the full-screen sign-in": "Открыть вход на весь экран",

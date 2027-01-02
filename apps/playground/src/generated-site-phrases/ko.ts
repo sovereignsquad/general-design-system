@@ -1934,6 +1934,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Price": "가격",
   "Price certainty states (PriceEstimateLabel)": "가격 확실성 상태(PriceEstimateLabel)",
   "Primary": "기본 탐색",
+  "Primary brand": "기본 브랜드",
   "Primary contracts": "1차 계약",
   "Primary destinations must stay reachable on mobile without forcing hidden-drawer-only usage.": "숨겨진 서랍만 사용하도록 강요하지 않고도 기본 대상에 모바일로 계속 접근할 수 있어야 합니다.",
   "Primary navigation": "기본 탐색",

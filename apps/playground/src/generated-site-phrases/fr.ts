@@ -1934,6 +1934,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Price": "Prix",
   "Price certainty states (PriceEstimateLabel)": "États de certitude des prix (PriceEstimateLabel)",
   "Primary": "Principal",
+  "Primary brand": "Marque principale",
   "Primary contracts": "Contrats primaires",
   "Primary destinations must stay reachable on mobile without forcing hidden-drawer-only usage.": "Les destinations principales doivent rester accessibles sur mobile sans imposer une utilisation uniquement dans les tiroirs cachés.",
   "Primary navigation": "Navigation principale",

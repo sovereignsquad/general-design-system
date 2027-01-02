@@ -635,7 +635,7 @@ export function VocabularyPage() {
             value={demoBrand}
             onChange={(next) => setDemoBrand(next as 'primary' | 'secondary' | 'accent')}
             options={[
-              { value: 'primary', label: 'Primary' },
+              { value: 'primary', label: 'Primary brand' },
               { value: 'secondary', label: 'Secondary' },
               { value: 'accent', label: 'Accent' },
             ]}

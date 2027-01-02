@@ -1934,6 +1934,7 @@ export const generatedSitePhrases: Record<string, string> = {
   "Price": "Ár",
   "Price certainty states (PriceEstimateLabel)": "Árbiztonsági állapotok (PriceEstimateLabel)",
   "Primary": "Fő navigáció",
+  "Primary brand": "Elsődleges márka",
   "Primary contracts": "Elsődleges szerződések",
   "Primary destinations must stay reachable on mobile without forcing hidden-drawer-only usage.": "Az elsődleges célhelyeknek mobilról elérhetőnek kell maradniuk, anélkül, hogy a csak rejtett fiókok használatát kényszerítenék.",
   "Primary navigation": "Fő navigáció",
