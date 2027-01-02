@@ -1,8 +1,8 @@
-import { cloneElement, createElement, isValidElement } from 'react';
+import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 import { gdsSeededRandom, resolveGdsGeneratedPaletteHex } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
@@ -30,7 +30,7 @@ import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
  * HTML: there's no flexbox/CSS cascade here to lay them out for us.
  *
  * **Icons still work exactly like the React components' `icon` prop** —
- * a canonical `GdsIconKey`, or any externally-sourced icon element — via
+ * a `GdsGlyphKey`, or any externally-sourced icon element — via
  * `react-dom/server`'s `renderToStaticMarkup`, which is Node/edge-SSR-safe
  * (no browser required, the same primitive Next.js's own SSR pipeline is
  * built on). This is why this module lives in `server.ts` only, never
@@ -49,8 +49,6 @@ import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
  * See `docs/GENERATED_IMAGERY.md` for the OG-image recipes this powers.
  */
 
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
 /**
  * Renders `icon` to a **explicitly-sized** nested `<svg width="{size}"
  * height="{size}" viewBox="0 0 24 24">` fragment. `size` is never omitted:
@@ -65,13 +63,8 @@ const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof i
  * `GdsGeneratedThumbnail.tsx`'s identical `<svg x={-12} y={-12} width={24}
  * height={24} viewBox="0 0 24 24">` nesting.
  */
-function iconSvg(icon: GdsIconKey | ReactNode, color: string, size: number): string {
-  const element = isIconKey(icon)
-    ? createElement(GdsIcon, { icon, size: '100%', tone: 'default' })
-    : isValidElement<{ stroke?: number }>(icon)
-      ? cloneElement(icon, { stroke: 1.75 })
-      : icon;
-  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, element));
+function iconSvg(icon: GdsGlyphKey | ReactNode, color: string, size: number): string {
+  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, renderGdsGlyph(icon)));
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${rendered}</svg>`;
 }
 

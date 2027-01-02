@@ -1,13 +1,12 @@
 'use client';
 
-import { cloneElement, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { gdsDevWarnOnce, useGdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeIconStyle } from '@sovereignsquad/gds-theme';
 import { GdsBadgeStack, GdsBadgeStackLayer } from './GdsBadgeStack';
 import { GdsBadgeShapePin } from './badge-shapes';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 import { GDS_PIN_EMOJI_SCALE, GDS_PIN_ICON_SCALE, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_EMPHASIS_STROKE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
 import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
@@ -35,8 +34,8 @@ export interface GdsMapPinBadgeProps {
   accent?: GdsBadgeAccentName;
   /** Explicit brand colours; they win over `accent` and `shade`. See {@link GdsMapPinColors}. */
   colors?: GdsMapPinColors;
-  /** A canonical `GdsIcons` key, or any externally-sourced icon element (outline style, matching stroke recommended). */
-  icon: GdsIconKey | ReactNode;
+  /** A `GdsIcons` or pictogram key, or any externally-sourced icon element (outline style, matching stroke recommended). */
+  icon: GdsGlyphKey | ReactNode;
   /** Accessible name (e.g. "Riverside Library — books"). Never derive from an icon library's import name. */
   label: string;
   /**
@@ -87,8 +86,6 @@ export interface GdsMapPinBadgeProps {
 /** Interaction/confidence states of {@link GdsMapPinBadge} — see the `state` prop. */
 export type GdsMapPinState = 'idle' | 'hovered' | 'selected' | 'approximate';
 
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
 const PIN_HEAD_CENTER_OFFSET = GDS_PIN_HEAD_CENTER_OFFSET;
 
 const ICON_SCALE = GDS_PIN_ICON_SCALE;
@@ -137,15 +134,11 @@ export function GdsMapPinBadge({
     );
   }
 
-  // Filled mode: icon uses inverse color to contrast the pin's fill. Outline mode: both share accentColor.
+  // Filled mode: icon uses the colour the theme pairs with the accent. Outline mode: both share accentColor.
   const iconColor = filled ? inverseColor : accentColor;
 
-  // Externally-sourced icons get their stroke forced to match the pin, overriding whatever the consumer passed.
-  const iconElement = isIconKey(icon)
-    ? <GdsIcon icon={icon} size="100%" tone="default" />
-    : isValidElement<{ stroke?: number }>(icon)
-      ? cloneElement(icon, { stroke: 1.75 })
-      : icon;
+  // An icon element gets the pin's stroke, overriding whatever the consumer passed.
+  const iconElement = renderGdsGlyph(icon);
 
   const pinFill = useEmoji ? EMOJI_DISC_FILL : filled ? accentColor : 'none';
   const pinFillOpacity = useEmoji ? 1 : filled ? fillOpacity : undefined;

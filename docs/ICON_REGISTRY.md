@@ -213,11 +213,21 @@ Pictograms are a separate dictionary from `GdsIcons`: one path per drawing on a 
 
 | Family | Subjects | Keys |
 | --- | --- | --- |
-| `gdsActivityPictograms` (default) | Sport | `soccer`, `baseball`, `basketball`, `swimming`, `tennis`, `flag-football`, `martial-arts`, `camps`, `lacrosse`, `athletics`, `hockey` |
+| `gdsActivityPictograms` (default) | Sport | `soccer`, `baseball`, `basketball`, `swimming`, `tennis`, `flag-football`, `martial-arts`, `camps`, `lacrosse`, `athletics`, `hockey`, `padel`, `squash`, `tennis-racket` |
 | `gdsNeutralPictograms` | General | `reading`, `music`, `art`, `cooking`, `photography`, `gardening`, `workshops`, `science`, `languages`, `theatre`, `camps` |
 
 ```tsx
 <GdsPictogram family={gdsNeutralPictograms} pictogram="reading" label="Reading club" />
+```
+
+`tennis` is the ball; `tennis-racket` is the racket. The three rackets come from UIX Icons Regular (MIT) through Iconify, because Tabler has none.
+
+### Naming a mark with a string
+
+`GdsGlyphKey` is a `GdsIcons` key or a key of the two shipped families. `GdsBadge`, `GdsIconBadge`, `GdsMapPinBadge`, `GdsMapMarker`, `GdsGeneratedMark`, `GdsGeneratedThumbnail`, `GdsGeneratedHero`, `buildGdsThumbnailSvg`, `buildGdsHeroSvg` and `GdsCategoryDefinition` take one as `icon`, drawn at the stroke of an icon. `isGdsGlyphKey` validates a category table read from data; `renderGdsGlyph` draws one on its own. An unknown key draws the `Help` icon.
+
+```tsx
+<GdsMapPinBadge accent="teal" icon="padel" label="Riverside padel club" filled />
 ```
 
 A product with other subjects builds its own family with `createGdsPictogramFamily`.

@@ -1,9 +1,9 @@
 'use client';
 
-import { cloneElement, isValidElement, useId, useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 import {
   gdsGeneratedPaletteCssRefs,
@@ -63,7 +63,7 @@ export interface GdsGeneratedThumbnailCategory {
   /** Real, consumer-supplied category name (never an icon library's own display name). */
   label: string;
   /** A canonical `GdsIcons` key, or any externally-sourced icon element. */
-  icon: GdsIconKey | ReactNode;
+  icon: GdsGlyphKey | ReactNode;
   /** When given, this badge renders as a real button (native focus/click/keyboard) instead of static content, and fires with the category's `key` on activation. */
   onSelect?: (key: string) => void;
 }
@@ -161,18 +161,6 @@ export interface GdsGeneratedThumbnailProps {
   label?: string;
   className?: string;
   style?: CSSProperties;
-}
-
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
-
-function renderIcon(icon: GdsIconKey | ReactNode, size: number | string = '100%') {
-  if (isIconKey(icon)) {
-    return <GdsIcon icon={icon} size={size} tone="default" />;
-  }
-  if (isValidElement<{ stroke?: number }>(icon)) {
-    return cloneElement(icon, { stroke: 1.75 });
-  }
-  return icon;
 }
 
 /** Darkens `colorRef` by a fixed, provably-safe ratio for white text on top — see the module docs for why a fixed ratio is enough without knowing the resolved value. */
@@ -298,7 +286,7 @@ function renderBackground(
               style={{ color: 'var(--gds-text-on-inverse, var(--mantine-color-white))' }}
             >
               <svg x={-12} y={-12} width={24} height={24} viewBox="0 0 24 24">
-                {renderIcon(entry.icon)}
+                {renderGdsGlyph(entry.icon)}
               </svg>
             </g>
           );
@@ -413,7 +401,7 @@ export function GdsGeneratedThumbnail({
             style={{ color: inverseColor }}
           >
             <svg x={-12} y={-12} width={24} height={24} viewBox="0 0 24 24">
-              {renderIcon(lead.icon)}
+              {renderGdsGlyph(lead.icon)}
             </svg>
           </g>
         ) : (
@@ -458,7 +446,7 @@ export function GdsGeneratedThumbnail({
               }}
             >
               <span aria-hidden="true" style={{ width: '1.1em', height: '1.1em', display: 'inline-flex' }}>
-                {renderIcon(lead.icon, '100%')}
+                {renderGdsGlyph(lead.icon, '100%')}
               </span>
               {lead.label}
             </LeadTag>
@@ -493,7 +481,7 @@ export function GdsGeneratedThumbnail({
               }}
             >
               <span aria-hidden="true" style={{ width: '1em', height: '1em', display: 'inline-flex' }}>
-                {renderIcon(entry.icon, '100%')}
+                {renderGdsGlyph(entry.icon, '100%')}
               </span>
             </SecondaryTag>
           );

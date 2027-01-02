@@ -13,6 +13,19 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsMapPinBadge` and `GdsMapMarker` take `colors={{ accent, onAccent }}`. It wins over `accent` and `shade`, and `accent` can then be left out of the badge. The icon on a filled pin is white or black, whichever reads better on a literal colour.
 - `resolveGdsMapPinColors` returns the colours of a pin for a map that draws its own. The dashed edge of an approximate pin has a literal fallback colour, so it is drawn in an image without a stylesheet.
 
+### Racket pictograms, and marks named by a string (#737)
+
+- The activity family has `padel`, `squash` and `tennis-racket`. `tennis` stays the ball.
+- Badges, map pins and generated pictures take a pictogram key as `icon`, next to the `GdsIcons` keys, so a category table kept as data can name any shipped mark. `isGdsGlyphKey` checks a key and `renderGdsGlyph` draws one.
+- `GdsMapMarker` takes an `icon`, drawn in the pin. Without one the pin has a dot, as before.
+- The sport table has `Padel` and `Squash` with their own colour and racket. Text that mentions padel was shown as Tennis.
+- `isGdsIconKey` and the pictogram key checks no longer accept names every object has, such as `constructor`.
+
+### Pins keep their colour on a washed map, and are readable in dark mode (#681)
+
+- `GdsMapBasemapWash` over a `GdsMap` washes the map pictures only. It also greyed the pins, the place list and the map credit, and drew a grey box behind them.
+- A filled `GdsMapPinBadge` and a `GdsMap` marker take the icon colour the theme pairs with the accent. In dark mode the icon was white on a light pin, at less than 4.5:1.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

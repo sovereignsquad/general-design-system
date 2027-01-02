@@ -280,7 +280,7 @@ import {
 // Excluded from the main barrel so consumers who don't use it don't bundle it.
 import { GdsRichTextEditor } from '@sovereignsquad/gds-core/rich-text-editor';
 import { VibeThemePicker, GdsBrandScope, getGdsThemeColors, GdsVibeThemeScope, GdsIconStyleContext, getGdsVibeThemes, getGdsVibeThemeCssVariables, GDS_STYLE_PROFILE_IDS, createGdsThemePresetSelection, getGdsThemePresets, getGdsThemeLayoutStructure, useGdsAmbientTheme, useGdsTranslation, type GdsThemePresetId, type GdsBadgeIconStyle, type GdsStyleProfile } from '@sovereignsquad/gds-theme';
-import type { GdsCategoryDefinition } from '@sovereignsquad/gds-core';
+import type { GdsCategoryDefinition, GdsGlyphKey } from '@sovereignsquad/gds-core';
 import {
   AdminResourceManager,
   AdminSelect,
@@ -1540,7 +1540,7 @@ const MAP_PIN_MARKERS: Array<{
   id: string;
   position: { lat: number; lng: number };
   accent: keyof typeof gdsBadgeAccentColors;
-  icon: 'Location' | 'Course' | 'Gallery' | 'Verify';
+  icon: GdsGlyphKey;
   label: string;
 }> = [
   { id: 'cafe', position: { lat: 51.5079, lng: -0.0877 }, accent: 'ocean', icon: 'Location', label: 'Bankside café' },
@@ -1554,12 +1554,12 @@ const MAP_PIN_MARKERS: Array<{
 const MAP_PIN_DETAILS: Record<string, {
   category: string; categoryId: string; neighbourhood: string; summary: string;
   audience: string; priceEstimate?: string; lastChecked?: string;
-  verified?: boolean; categoryIcon: 'Location' | 'Course' | 'Gallery' | 'Verify';
+  verified?: boolean; categoryIcon: GdsGlyphKey;
 }> = {
   // Four different domains, deliberately: the pin system is domain-agnostic.
   cafe: { category: 'Coffee', categoryId: 'coffee', neighbourhood: 'Bankside', summary: 'Independent roastery with long tables and reliable wifi.', audience: 'All ages', priceEstimate: '~\u00a34 / visit', lastChecked: 'Checked last week', categoryIcon: 'Location' },
-  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'Course' },
-  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'Gallery' },
+  library: { category: 'Reading', categoryId: 'reading', neighbourhood: 'Barbican', summary: 'Public library with quiet study floors and weekly author talks.', audience: 'All ages', priceEstimate: 'Free entry', lastChecked: 'Checked this month', categoryIcon: 'reading' },
+  gallery: { category: 'Art', categoryId: 'art', neighbourhood: 'South Bank', summary: 'Riverside gallery with rotating exhibitions and guided tours.', audience: '12+', categoryIcon: 'art' },
   coworking: { category: 'Co-working', categoryId: 'coworking', neighbourhood: 'Borough', summary: 'Hot desks, bookable meeting rooms and a shared kitchen.', audience: '18+', priceEstimate: '~\u00a3180 / month', lastChecked: 'Checked last week', verified: true, categoryIcon: 'Verify' },
 };
 
@@ -1618,6 +1618,7 @@ function MapSurfaceDemo() {
                 position: pin.position,
                 accent: pin.accent,
                 label: pin.label,
+                icon: MAP_PIN_DETAILS[pin.id].categoryIcon,
               }))}
               selectedMarkerId={selectedPinId}
               onMarkerSelect={(markerId) => setSelectedPinId((current) => (current === markerId ? undefined : markerId))}

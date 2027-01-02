@@ -1,11 +1,11 @@
-import { cloneElement, createElement, isValidElement } from 'react';
+import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { computeGdsThemeIdentity, gdsTheme, getGdsExactContrastRatio } from '@sovereignsquad/gds-theme';
 import type { GdsThemePresetId } from '@sovereignsquad/gds-theme';
 import { GdsBadgeShapes } from './badge-shapes';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 import { gdsSeededRandom, resolveGdsGeneratedPaletteHex } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors } from './generated-art-engine';
 
@@ -45,8 +45,6 @@ const MASKABLE_SAFE_ZONE_RATIO = 0.8;
 const MOTIF_SIZE_RATIO = 0.55;
 /** Motif ink. A token value, not a CSS variable: the SVG renders outside a browser. */
 const MOTIF_COLOR = gdsTheme.white;
-
-const isIconKey = (icon: GdsIconKey | ReactNode | undefined): icon is GdsIconKey => typeof icon === 'string';
 
 function escapeXmlText(value: string): string {
   return value
@@ -124,13 +122,8 @@ function sanitizeForId(value: string): string {
  * `iconSvg` for why the explicit size matters (a bare `<g>` wrapper leaves
  * `GdsIcon`'s own `width="100%"` resolving against the outer canvas instead).
  */
-function iconToStaticSvg(icon: GdsIconKey | ReactNode, color: string, size: number): string {
-  const element = isIconKey(icon)
-    ? createElement(GdsIcon, { icon, size: '100%', tone: 'default' })
-    : isValidElement<{ stroke?: number }>(icon)
-      ? cloneElement(icon, { stroke: 1.75 })
-      : icon;
-  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, element));
+function iconToStaticSvg(icon: GdsGlyphKey | ReactNode, color: string, size: number): string {
+  const rendered = renderToStaticMarkup(createElement('g', { style: { color } }, renderGdsGlyph(icon)));
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${rendered}</svg>`;
 }
 
@@ -178,7 +171,7 @@ export interface GdsBrandBadgeSvgOptions {
   /** Explicit palette override for custom brand themes; used exactly as supplied. */
   colors?: GdsGeneratedPaletteColors;
   /** Motif: a canonical `GdsIcons` key or any icon element (`GdsBadgeShapes` components included). Defaults to the `GdsBadgeShapes.circle` silhouette, the shape vocabulary's documented neutral default. */
-  icon?: GdsIconKey | ReactNode;
+  icon?: GdsGlyphKey | ReactNode;
   /** Geometry seed. Defaults to `computeGdsThemeIdentity({ preset: themePresetId, colorScheme })` (or `'override'` when `colors` is supplied instead of a preset); pass an explicit seed to pin geometry across token changes. */
   seed?: string;
   /** Corner rounding as a fraction of the edge, `0`–`0.5`. Defaults to `0.25` (the 12px default radius of `GdsGeneratedMark` over its 48-unit canvas). Mutually exclusive with `maskable`. */

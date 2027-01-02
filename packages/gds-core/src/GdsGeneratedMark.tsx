@@ -5,8 +5,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import { gdsGeneratedPaletteCssRefs, gdsSeededRandom } from './generated-art-engine';
 import type { GdsGeneratedPaletteColors, GdsGeneratedPaletteSource } from './generated-art-engine';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
-import { GdsIcon } from './icons';
-import type { GdsIconKey } from './icons';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 
 /**
  * Compact square/logo mark: house gradient with one icon motif, full strength, centred,
@@ -17,8 +17,8 @@ import type { GdsIconKey } from './icons';
 export interface GdsGeneratedMarkProps {
   /** Stable identity seeding the motif rotation — same seed, same mark, every render. */
   seed: string;
-  /** The motif: a canonical `GdsIcons` key, or any externally-sourced icon element. */
-  icon: GdsIconKey | ReactNode;
+  /** The motif: a `GdsIcons` or pictogram key, or any externally-sourced icon element. */
+  icon: GdsGlyphKey | ReactNode;
   /** Accessible name when the mark stands alone. Omitted = decorative, the common case. */
   label?: string;
   /** Rendered size (width = height). Defaults to `'3em'`. */
@@ -34,8 +34,6 @@ export interface GdsGeneratedMarkProps {
   className?: string;
   style?: CSSProperties;
 }
-
-const isIconKey = (icon: GdsIconKey | ReactNode): icon is GdsIconKey => typeof icon === 'string';
 
 /**
  * Deterministic, theme-aware square mark for logo-shaped slots — see the module docs.
@@ -89,7 +87,7 @@ export function GdsGeneratedMark({
           color: 'var(--gds-text-on-inverse, var(--mantine-color-white))',
         }}
       >
-        {isIconKey(icon) ? <GdsIcon icon={icon} size="55%" tone="default" /> : icon}
+        {typeof icon === 'string' ? renderGdsGlyph(icon, '55%') : icon}
       </span>
     </span>
   );

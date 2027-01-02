@@ -13,8 +13,10 @@ import { GdsInlineLink } from './GdsInlineLink';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { GDS_PIN_SILHOUETTE_PATH } from './badge-shapes';
-import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_NEUTRAL_COLOR, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
+import { GDS_PIN_EMPHASIS_STROKE, GDS_PIN_APPROXIMATE_DASH, GDS_PIN_SELECTED_SCALE, GDS_PIN_NEUTRAL_COLOR, GDS_PIN_HEAD_CENTER_OFFSET, GDS_PIN_ICON_SCALE, resolveGdsMapPinColors } from './GdsMapPinBadge.shared';
 import type { GdsMapPinColors } from './GdsMapPinBadge.shared';
+import { renderGdsGlyph } from './glyph';
+import type { GdsGlyphKey } from './glyph';
 
 /** A geographic point. */
 export interface GdsLatLng { lat: number; lng: number }
@@ -35,6 +37,8 @@ export interface GdsMapMarker {
   shade?: GdsBadgeAccentShade;
   /** Explicit brand colours for this pin; they win over `accent` and `shade`, as on `GdsMapPinBadge`. */
   colors?: GdsMapPinColors;
+  /** Mark drawn in the pin: a `GdsIcons` or pictogram key, or an icon element. Without one the pin has a dot. */
+  icon?: GdsGlyphKey | ReactNode;
   /** The position is approximate; rendered distinctly rather than implying false precision. */
   approximate?: boolean;
   selected?: boolean;
@@ -153,6 +157,8 @@ export function GdsMap({
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Leaflet owns the popup DOM lifecycle; React portals content into a per-marker host div.
   const popupHostsRef = useRef(new Map<string, HTMLElement>());
+  // Same split for the icon of a pin: Leaflet owns the marker, React draws into the host.
+  const [iconHosts, setIconHosts] = useState<ReadonlyMap<string, HTMLElement>>(new Map());
   const [openPopupMarkerId, setOpenPopupMarkerId] = useState<string | null>(null);
   // Below 480px width the preview docks full-width under the map instead of a pin-anchored
   // balloon, which clips on phone-sized containers.
@@ -245,6 +251,7 @@ export function GdsMap({
         // Pin box is 2.5× the sm space step (30px at default density), anchored at the tail tip.
         const accentTokens = resolveGdsAccentTokens(undefined, activeScheme, activePreset);
         const layer = (L as typeof import('leaflet')).layerGroup().addTo(map as never);
+        const placedIconHosts = new Map<string, HTMLElement>();
         const placedById = new Map<string, { openPopup: () => void }>();
         for (const marker of orderedMarkers) {
           const resolved = resolveGdsMapPinColors({ accent: marker.accent, shade: marker.shade, colors: marker.colors, accentTokens });
@@ -253,11 +260,12 @@ export function GdsMap({
           const stroke = selected ? GDS_PIN_EMPHASIS_STROKE : 1.75;
           const dash = marker.approximate ? ` stroke-dasharray="${GDS_PIN_APPROXIMATE_DASH}"` : '';
           const strokeColour = marker.approximate ? GDS_PIN_NEUTRAL_COLOR : pin.accent;
+          const hasIcon = marker.icon !== undefined && marker.icon !== null;
           const scale = selected ? ` transform:scale(${GDS_PIN_SELECTED_SCALE}); transform-origin:50% 100%;` : '';
           const icon = (L as typeof import('leaflet')).divIcon({
             className: 'gds-map-pin',
             // Glyph is aria-hidden; the marker's accessible name carries the meaning.
-            html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);filter:drop-shadow(var(--gds-elevation-1));${scale}"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${pin.accent}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" fill="${pin.onAccent}"/></svg>`,
+            html: `<span style="position:relative;display:block;width:calc(var(--gds-space-sm, 0.75rem) * 2.5);height:calc(var(--gds-space-sm, 0.75rem) * 2.5);${scale}"><svg aria-hidden="true" viewBox="0 0 24 24" style="display:block;width:100%;height:100%;filter:drop-shadow(var(--gds-elevation-1))"><path d="${GDS_PIN_SILHOUETTE_PATH}" fill="${pin.accent}" stroke="${strokeColour}" stroke-width="${stroke}"${dash} stroke-linecap="round" stroke-linejoin="round"/>${hasIcon ? '' : `<circle cx="12" cy="11" r="3" fill="${pin.onAccent}"/>`}</svg>${hasIcon ? `<span data-gds-map-pin-icon="" aria-hidden="true" style="position:absolute;inset:0;line-height:0;color:${pin.onAccent};transform:${GDS_PIN_HEAD_CENTER_OFFSET} scale(${GDS_PIN_ICON_SCALE})"></span>` : ''}</span>`,
             iconSize: [PIN_ICON_PX, PIN_ICON_PX],
             // Tail tip (12, 21.4 of 24) is the geographic point; anchoring at box centre would
             // offset ~9px north.
@@ -267,6 +275,8 @@ export function GdsMap({
           const placed = (L as typeof import('leaflet'))
             .marker([marker.position.lat, marker.position.lng], { icon, title: marker.label, alt: marker.label, keyboard: interactive })
             .addTo(layer);
+          const iconHost = hasIcon ? placed.getElement()?.querySelector<HTMLElement>('[data-gds-map-pin-icon]') : null;
+          if (iconHost) placedIconHosts.set(marker.id, iconHost);
           if (onMarkerSelect) placed.on('click', () => onMarkerSelect(marker.id));
           // When renderMarkerPreview is supplied, selection opens a Leaflet popup with a portalled host.
           if (renderMarkerPreview) {
@@ -282,8 +292,7 @@ export function GdsMap({
             placedById.set(marker.id, placed as unknown as { openPopup: () => void });
           }
         }
-
-
+        setIconHosts(placedIconHosts);
 
         if (onViewportChange) {
           (map as unknown as { on: (e: string, f: () => void) => void }).on('moveend', () => {
@@ -439,7 +448,7 @@ export function GdsMap({
             isolation: 'isolate',
             borderRadius: 'var(--gds-radius-panel)',
             overflow: 'hidden',
-            background: 'var(--gds-bg-surface)',
+            background: 'var(--gds-map-backdrop, var(--gds-bg-surface))',
             border: '1px solid var(--gds-border-card)',
           }}
         />
@@ -505,6 +514,10 @@ export function GdsMap({
       >
         {announcement}
       </Text>
+      {orderedMarkers.map((marker) => {
+        const host = iconHosts.get(marker.id);
+        return host?.isConnected ? createPortal(renderGdsGlyph(marker.icon), host, marker.id) : null;
+      })}
       {/* Popup content portalled into Leaflet's popup DOM. */}
       {renderMarkerPreview && openPopupMarkerId && popupHostsRef.current.get(openPopupMarkerId)
         ? createPortal(renderMarkerPreview(openPopupMarkerId), popupHostsRef.current.get(openPopupMarkerId) as HTMLElement)
