@@ -2094,6 +2094,14 @@ export const RUNTIME_GATE_MUTANTS = [
       replace: '',
       once: true,
       requiresBuild: ['playground'],
+    }, {
+      id: 'touch-target-floor-detects-box-below-its-label',
+      claim: 'Detects a radio that hangs below its label in a row that centres its parts (#1283)',
+      file: 'packages/gds-theme/styles.css',
+      find: '    align-self: flex-start;\n  }\n  /* A field of one line',
+      replace: '  }\n  /* A field of one line',
+      once: true,
+      requiresBuild: ['playground'],
     }],
   },
   {

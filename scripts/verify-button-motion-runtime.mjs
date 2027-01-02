@@ -66,15 +66,14 @@ function pressProbe(action) {
     button.scrollIntoView({ block: 'center' });
     await new Promise((r) => setTimeout(r, 30));
     const label = button.textContent;
-    button.click();
+    // The start event of a short animation arrives even when a busy machine draws no frame during it.
     const seen = new Set();
-    const start = performance.now();
-    while (performance.now() - start < 250) {
-      for (const a of document.getAnimations()) {
-        if (a.effect && a.effect.target && button.contains(a.effect.target) && a.playState === 'running') seen.add(a.animationName);
-      }
-      await new Promise((r) => setTimeout(r, 10));
-    }
+    const note = (event) => seen.add(event.animationName);
+    button.addEventListener('animationstart', note);
+    button.click();
+    await new Promise((r) => setTimeout(r, 250));
+    for (let frame = 0; frame < 3; frame += 1) await new Promise((r) => requestAnimationFrame(r));
+    button.removeEventListener('animationstart', note);
     return { animations: [...seen], press: button.querySelector('[data-gds-button-press]')?.getAttribute('data-gds-button-press') ?? null, labelKept: button.textContent === label };
   })()`;
 }

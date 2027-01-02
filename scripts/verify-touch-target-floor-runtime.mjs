@@ -101,6 +101,28 @@ const MEASURE = (minTarget) => `(() => {
   return rows;
 })()`;
 
+// The first line of a label beside its box, and the text of a field of one line in its middle.
+const MISALIGNED = (min) => `(() => {
+  const middle = (r) => r.top + r.height / 2;
+  const off = [];
+  for (const box of document.querySelectorAll('.gds-choice-box')) {
+    const label = box.parentElement.querySelector('.gds-choice-label > label');
+    if (!label || !label.textContent.trim() || !box.getBoundingClientRect().height) continue;
+    const text = document.createRange();
+    text.selectNodeContents(label);
+    const by = Math.round(middle(box.getBoundingClientRect()) - middle(text.getClientRects()[0]));
+    if (Math.abs(by) > 2) off.push(label.textContent.trim().slice(0, 50) + ': box ' + by + 'px from its label');
+  }
+  for (const field of document.querySelectorAll('textarea')) {
+    const style = getComputedStyle(field);
+    const height = field.offsetHeight;
+    if (!height || height > ${min} || field.closest('[aria-hidden="true"]')) continue;
+    const by = Math.round(parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth) + parseFloat(style.lineHeight) / 2 - height / 2);
+    if (Math.abs(by) > 2) off.push((field.getAttribute('aria-label') || field.placeholder || 'textarea') + ': text ' + by + 'px from the middle of its field');
+  }
+  return off;
+})()`;
+
 const previewServer = await startChromePreviewServer({ ownsPreviewServer, baseUrl, verificationLabel: 'touch-target-floor' });
 const browserSession = await launchChromeBrowser({
   tmpPrefix: 'gds-touch-target-', portBase: 9800, portRange: 200, windowSize: '1280,900', verificationLabel: 'touch-target-floor',
@@ -110,6 +132,7 @@ const client = await createCdpClient(browserSession.webSocketDebuggerUrl);
 const findings = [];
 let totalUnexempt = 0;
 const skipped = [];
+const misaligned = [];
 
 try {
   await client.send('Page.enable');
@@ -124,6 +147,7 @@ try {
       const rows = await evaluate(client, MEASURE(GDS_MIN_TARGET_PX));
       totalUnexempt += rows.length;
       for (const row of rows) findings.push({ route, ...row });
+      for (const line of await evaluate(client, MISALIGNED(GDS_MIN_TARGET_PX))) misaligned.push(`${route} ${line}`);
     } catch (error) {
       skipped.push({ route, reason: String(error).slice(0, 200) });
     }
@@ -151,6 +175,7 @@ console.log(`  routes swept          ${routes.length - skipped.length}/${routes.
 console.log(`  unexempt violations   ${totalUnexempt}  (below ${GDS_MIN_TARGET_PX}px, no recorded exception)`);
 if (findings.length > 500) console.log(`  findings truncated to 500 of ${findings.length}`);
 if (skipped.length) fail(`${skipped.length} route(s) not measured:\n${skipped.map((s) => `  ${s.route}: ${s.reason}`).join('\n')}`);
+if (misaligned.length) fail(`${misaligned.length} control(s) out of line:\n${misaligned.slice(0, 20).map((line) => `  ${line}`).join('\n')}`);
 if (fine) process.exit(0);
 if (totalUnexempt > budget) fail(`${totalUnexempt} targets are below ${GDS_MIN_TARGET_PX}px; the budget is ${budget}. audit/touch-target-floor.json lists them.`);
 console.log(`\nWithin the budget of ${budget}.${totalUnexempt < budget ? ' Lower it in audit/budgets.json to the measured count.' : ''}`);
