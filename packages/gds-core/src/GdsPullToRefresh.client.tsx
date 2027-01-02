@@ -86,6 +86,12 @@ export interface GdsPullToRefreshProps {
   maxBodyHeight?: string | number;
   /** Shows the refreshing state for a refresh started elsewhere, and blocks a new one while `true`. */
   refreshing?: boolean;
+  /**
+   * `shown` (the default) gives the refresh button its place beside the header with a mouse. `focus`
+   * hides it until the keyboard reaches it, as on a touch screen, so a list without a header starts
+   * at the top: use it where the application has its own refresh button.
+   */
+  refreshControl?: 'shown' | 'focus';
   /** Turns off the gesture and the refresh control. */
   disabled?: boolean;
   /** Called with the rejection reason when `onRefresh` fails. */
@@ -104,7 +110,8 @@ export interface GdsPullToRefreshProps {
 
 /**
  * Pull to refresh for touch screens, with a refresh button for keyboard, mouse and screen readers.
- * On touch-only pointers the button is visually hidden until it is focused from a keyboard.
+ * On touch-only pointers, and with `refreshControl="focus"`, the button is visually hidden until it is
+ * focused from a keyboard.
  *
  * A pull starts on the header, or on a list whose scroll containers are all at their top. It never
  * starts while a text field has focus, or on a form, field, dialog, menu, listbox, combobox,
@@ -126,7 +133,7 @@ export interface GdsPullToRefreshProps {
  * ```
  */
 export function GdsPullToRefresh({
-  onRefresh, children, header, maxBodyHeight, refreshing = false, disabled = false, onRefreshError,
+  onRefresh, children, header, maxBodyHeight, refreshing = false, refreshControl = 'shown', disabled = false, onRefreshError,
   bodyLabel, refreshLabel, refreshingLabel, refreshedLabel, failedLabel,
 }: GdsPullToRefreshProps) {
   const { t } = useGdsTranslation();
@@ -291,7 +298,7 @@ export function GdsPullToRefresh({
           <ReloadRegistry.Provider value={register}>{header}</ReloadRegistry.Provider>
         </Box>
         <ActionIcon
-          data-gds-pull-control=""
+          data-gds-pull-control={refreshControl}
           variant="subtle"
           size="var(--gds-control-height-md)"
           aria-label={controlLabel}

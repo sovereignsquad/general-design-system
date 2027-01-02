@@ -38,8 +38,11 @@ export interface GdsContextSwitcherProps {
    * each: the rail in the sidebar, the button in the header.
    */
   presentation: 'rail' | 'button';
-  /** Width at which the rail replaces the button; defaults to `sm`. */
-  breakpoint?: 'xs' | 'sm' | 'md' | 'lg';
+  /**
+   * Width at which the rail replaces the button; defaults to `sm`. `none` shows either one at every
+   * width, for a header or a sidebar that stands alone.
+   */
+  breakpoint?: 'xs' | 'sm' | 'md' | 'lg' | 'none';
   /** Names the list, the button and the sheet. */
   label?: string;
   /**
@@ -125,13 +128,14 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
   const { t } = useGdsTranslation();
   const label = labelProp ?? t('gds.contextSwitcher.label', 'Switch context');
   const [opened, setOpened] = useState(false);
+  const swapAt = breakpoint === 'none' ? undefined : breakpoint;
   const unreadNoteId = useId();
   const sheetId = useId();
   const under = typeof footer === 'function' ? footer(() => setOpened(false)) : footer;
 
   if (presentation === 'rail') {
     return (
-      <Box visibleFrom={breakpoint} data-gds-context-switcher="rail">
+      <Box visibleFrom={swapAt} data-gds-context-switcher="rail">
         <ContextList items={items} value={value} onSelect={onChange} label={label} />
         {under ? <Box mt="stack-gap-xtight" data-gds-context-footer="">{under}</Box> : null}
       </Box>
@@ -148,7 +152,7 @@ export function GdsContextSwitcher({ items, value, onChange, presentation, break
   const unreadText = t('gds.contextSwitcher.unread', 'Unread');
 
   return (
-    <Box hiddenFrom={breakpoint} data-gds-context-switcher="button" miw={0}>
+    <Box hiddenFrom={swapAt} data-gds-context-switcher="button" miw={0}>
       <Button
         variant="subtle"
         maw="100%"

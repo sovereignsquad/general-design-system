@@ -15,6 +15,11 @@ export interface GdsBrandScopeProps {
   color: string;
   /** The theme whose surfaces the colour is fitted to; defaults to the active preset. Pass the result of `createBrandTheme` when the app uses one. */
   theme?: GdsThemeColorSource;
+  /**
+   * Takes the height of its parent, for a layout inside that fills its room, such as `GdsAnchoredLayout`.
+   * In a flex column it takes the height that is left. Defaults to `false`.
+   */
+  fillHeight?: boolean;
   className?: string;
   children?: ReactNode;
 }
@@ -31,14 +36,14 @@ export interface GdsBrandScopeProps {
  *   <GdsMeter value={40} label="Answered" />
  * </GdsBrandScope>
  */
-export function GdsBrandScope({ color, theme, className, children }: GdsBrandScopeProps) {
+export function GdsBrandScope({ color, theme, fillHeight = false, className, children }: GdsBrandScopeProps) {
   const ambient = useGdsAmbientTheme();
   const scope = useGdsThemeScope();
   const colors = getGdsBrandScopeColors(color, theme ?? normalizeGdsThemePresetId((scope?.preset ?? ambient.preset) as GdsThemePresetId));
   const pick = (part: 'fill' | 'onFill' | 'text' | 'inverseFill' | 'onInverseFill') => (scope ? colors![scope.colorScheme][part] : `light-dark(${colors!.light[part]}, ${colors!.dark[part]})`);
   const style = colors ? emitBrandScopeCssVariables({ fill: pick('fill'), onFill: pick('onFill'), text: pick('text'), inverseFill: pick('inverseFill'), onInverseFill: pick('onInverseFill') }) : undefined;
   return (
-    <div data-gds-brand-scope={colors ? '' : undefined} className={className} style={style as CSSProperties | undefined}>
+    <div data-gds-brand-scope={colors ? '' : undefined} data-gds-brand-scope-fill={fillHeight ? '' : undefined} className={className} style={style as CSSProperties | undefined}>
       {children}
     </div>
   );

@@ -31,6 +31,12 @@ All notable policy changes to the General Design System are recorded here.
 
 - `GdsDecisionCard` takes `draft` and `onDraftChange`, so the application can hold the choice and the note. Without them the card holds both, as before.
 
+### Smaller gaps of whole-screen layouts (#1370)
+
+- `GdsBrandScope fillHeight` hands the height of its parent on, so a layout inside fills the screen.
+- `GdsContextSwitcher breakpoint="none"` shows the button, or the rail, at every width.
+- `GdsPullToRefresh refreshControl="focus"` hides the refresh button until the keyboard reaches it, so a list without a header has no empty row above it with a mouse.
+
 ### The focus ring check explains a failure (#1218)
 
 - `verify:focus-ring-runtime` waits for the stylesheet instead of a fixed time. When a ring is wrong, it prints the offset token, the matching rules and the running animations.
