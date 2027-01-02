@@ -201,6 +201,7 @@ export const ar = {
   'gds.asyncSurface.refreshingTitle': "جارٍ التحديث",
   'gds.asyncSurface.refreshingDescription': "يتم الآن جلب أحدث البيانات.",
   'gds.authShell.dividerLabel': "أو المتابعة باستخدام حسابك",
+  'gds.providerIdentity.continueWith': "المتابعة باستخدام {provider}",
   'gds.bottomTabBar.ariaLabel': "التنقل الرئيسي",
   'gds.browseSurface.resultLabel': "نتائج",
   'gds.browseSurface.scopeLabel': "النطاق",

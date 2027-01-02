@@ -201,6 +201,7 @@ export const he = {
   'gds.asyncSurface.refreshingTitle': "מרענן",
   'gds.asyncSurface.refreshingDescription': "הנתונים העדכניים ביותר מאוחזרים.",
   'gds.authShell.dividerLabel': "או המשך עם החשבון שלך",
+  'gds.providerIdentity.continueWith': "המשך עם {provider}",
   'gds.bottomTabBar.ariaLabel': "ראשי",
   'gds.browseSurface.resultLabel': "תוצאות",
   'gds.browseSurface.scopeLabel': "היקף",

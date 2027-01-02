@@ -201,6 +201,7 @@ export const zh = {
   'gds.asyncSurface.refreshingTitle': "正在刷新",
   'gds.asyncSurface.refreshingDescription': "正在获取最新数据。",
   'gds.authShell.dividerLabel': "或使用您的帐户继续",
+  'gds.providerIdentity.continueWith': "使用 {provider} 继续",
   'gds.bottomTabBar.ariaLabel': "主导航",
   'gds.browseSurface.resultLabel': "个结果",
   'gds.browseSurface.scopeLabel': "范围",

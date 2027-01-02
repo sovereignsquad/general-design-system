@@ -201,6 +201,7 @@ export const ko = {
   'gds.asyncSurface.refreshingTitle': "새로고침 중",
   'gds.asyncSurface.refreshingDescription': "최신 데이터를 가져오는 중입니다.",
   'gds.authShell.dividerLabel': "또는 계정으로 계속하기",
+  'gds.providerIdentity.continueWith': "{provider}로 계속하기",
   'gds.bottomTabBar.ariaLabel': "기본 탐색",
   'gds.browseSurface.resultLabel': "개의 결과",
   'gds.browseSurface.scopeLabel': "범위",

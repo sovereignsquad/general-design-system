@@ -201,6 +201,7 @@ export const ja = {
   'gds.asyncSurface.refreshingTitle': "更新中",
   'gds.asyncSurface.refreshingDescription': "最新のデータを取得中です。",
   'gds.authShell.dividerLabel': "またはアカウントで続行",
+  'gds.providerIdentity.continueWith': "{provider}で続行",
   'gds.bottomTabBar.ariaLabel': "メイン",
   'gds.browseSurface.resultLabel': "件の結果",
   'gds.browseSurface.scopeLabel': "範囲",

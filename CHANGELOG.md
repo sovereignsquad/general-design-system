@@ -18,6 +18,10 @@ All notable policy changes to the General Design System are recorded here.
 
 - A date-only string (`2026-09-30`) in `GdsThreadList`, `GdsMessageThread`, `ChatMessage` and the decision of `GdsDecisionCard` shows that day in every time zone. West of UTC it showed the day before. It shows no time, since it has none.
 
+### Provider buttons in the language of the page (#1116)
+
+- The default label of `ProviderIdentityButton`, "Continue with Google", follows the locale in all 12 languages (`gds.providerIdentity.continueWith`). `getProviderIdentityLabel` still returns English.
+
 
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 

@@ -201,6 +201,7 @@ export const ru = {
   'gds.asyncSurface.refreshingTitle': "Обновление",
   'gds.asyncSurface.refreshingDescription': "Последние данные извлекаются.",
   'gds.authShell.dividerLabel': "Или продолжить работу со своей учетной записью",
+  'gds.providerIdentity.continueWith': "Продолжить через {provider}",
   'gds.bottomTabBar.ariaLabel': "Основное",
   'gds.browseSurface.resultLabel': "результатов",
   'gds.browseSurface.scopeLabel': "Область поиска",

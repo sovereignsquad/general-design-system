@@ -201,6 +201,7 @@ export const de = {
   'gds.asyncSurface.refreshingTitle': "Wird aktualisiert",
   'gds.asyncSurface.refreshingDescription': "Die neuesten Daten werden abgerufen.",
   'gds.authShell.dividerLabel': "Oder fahren Sie mit Ihrem Konto fort",
+  'gds.providerIdentity.continueWith': "Weiter mit {provider}",
   'gds.bottomTabBar.ariaLabel': "Hauptnavigation",
   'gds.browseSurface.resultLabel': "Ergebnisse",
   'gds.browseSurface.scopeLabel': "Suchbereich",

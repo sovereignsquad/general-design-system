@@ -201,6 +201,7 @@ export const hu = {
   'gds.asyncSurface.refreshingTitle': "Frissítés",
   'gds.asyncSurface.refreshingDescription': "A legfrissebb adatok beolvasása folyamatban van.",
   'gds.authShell.dividerLabel': "Vagy folytassa a fiókjával",
+  'gds.providerIdentity.continueWith': "Folytatás ezzel: {provider}",
   'gds.bottomTabBar.ariaLabel': "Fő navigáció",
   'gds.browseSurface.resultLabel': "eredmény",
   'gds.browseSurface.scopeLabel': "Hatókör",
