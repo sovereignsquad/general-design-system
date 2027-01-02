@@ -1,6 +1,6 @@
 {
   "generatedAt": null,
-  "commit": "e22d7fcf5749a8c6cc1364d461e7dfaf4227bfdf",
+  "commit": "445b6cea472a65516f353e83a5fc0860433e23b5",
   "counts": {
     "token-published": 580,
     "token-declared": 588,
@@ -61254,7 +61254,7 @@
       "name": "GdsSearchFieldProps.items",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "GdsSearchItem[] | undefined"
     },
@@ -61264,7 +61264,7 @@
       "name": "GdsSearchFieldProps.onNavigate",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "(item: GdsSearchItem) => void"
     },
@@ -61274,7 +61274,7 @@
       "name": "GdsSearchFieldProps.label",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "string"
     },
@@ -61284,7 +61284,7 @@
       "name": "GdsSearchFieldProps.placeholder",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "string"
     },
@@ -61294,7 +61294,7 @@
       "name": "GdsSearchFieldProps.limit",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "number"
     },
@@ -61304,7 +61304,7 @@
       "name": "GdsSearchFieldProps.groupOrder",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 317
+        "line": 319
       },
       "type": "string[]"
     },
@@ -61314,7 +61314,7 @@
       "name": "GdsSearchButtonProps.onOpen",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 436
+        "line": 438
       },
       "type": "() => void"
     },
@@ -61324,7 +61324,7 @@
       "name": "GdsSearchButtonProps.shortcut",
       "source": {
         "file": "packages/gds-core/src/GdsSiteSearch.client.tsx",
-        "line": 436
+        "line": 438
       },
       "type": "boolean"
     },

@@ -38,24 +38,28 @@ export function useGdsDomPhraseTranslation({ root, locale, loadIndex, routeKey, 
       run();
       const observer = new MutationObserver(run);
       observer.observe(node, { childList: true, subtree: true, characterData: true });
-      stops.push(() => observer.disconnect());
+      return () => observer.disconnect();
     };
-    keepTranslated(root);
+    stops.push(keepTranslated(root));
 
     if (overlays) {
       const { body } = root.ownerDocument;
-      const seen = new WeakSet<Element>();
+      const kept = new Map<Element, () => void>();
       const find = () => {
+        kept.forEach((stop, node) => {
+          if (node.parentElement === body) return;
+          stop();
+          kept.delete(node);
+        });
         for (const node of body.children) {
-          if (seen.has(node) || !node.matches(OVERLAY) || node.contains(root)) continue;
-          seen.add(node);
-          keepTranslated(node);
+          if (kept.has(node) || !node.matches(OVERLAY) || node.contains(root)) continue;
+          kept.set(node, keepTranslated(node));
         }
       };
       find();
       const observer = new MutationObserver(find);
       observer.observe(body, { childList: true });
-      stops.push(() => observer.disconnect());
+      stops.push(() => observer.disconnect(), () => kept.forEach((stop) => stop()));
     }
 
     return () => stops.forEach((stop) => stop());

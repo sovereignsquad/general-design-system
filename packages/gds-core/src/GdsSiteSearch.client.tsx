@@ -137,9 +137,11 @@ interface SearchGroup {
 function useResultCount() {
   const { t, locale } = useGdsTranslation();
   return (count: number) => {
-    const other = t('gds.search.count', '{count} results');
+    const english = '{count} results';
+    const other = t('gds.search.count', english);
     const message = formatGdsPlural(count, {
-      one: t('gds.search.count.one', '{count} result'),
+      // A dictionary with only the general message uses it for one result too.
+      one: t('gds.search.count.one', other === english ? '{count} result' : other),
       two: t('gds.search.count.two', other),
       few: t('gds.search.count.few', other),
       many: t('gds.search.count.many', other),

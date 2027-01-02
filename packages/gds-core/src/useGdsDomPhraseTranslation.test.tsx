@@ -30,6 +30,24 @@ describe('useGdsDomPhraseTranslation overlays (#1117)', () => {
     expect(screen.getByText('Page text')).toBeTruthy();
   });
 
+  it('stops following an overlay that left the page, and follows it again when it returns', async () => {
+    render(<App locale="de" opened={false} overlays />);
+    await screen.findByText('Seitentext');
+    const portal = document.createElement('div');
+    portal.setAttribute('data-portal', '');
+    portal.textContent = 'Delete project';
+    document.body.append(portal);
+    await waitFor(() => expect(portal.textContent).toBe('Projekt löschen'));
+    portal.remove();
+    await act(async () => {});
+    portal.textContent = 'Page text';
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+    expect(portal.textContent).toBe('Page text');
+    document.body.append(portal);
+    await waitFor(() => expect(portal.textContent).toBe('Seitentext'));
+    portal.remove();
+  });
+
   it('leaves overlays alone without the option', async () => {
     render(<App locale="de" opened />);
     await screen.findByText('Seitentext');

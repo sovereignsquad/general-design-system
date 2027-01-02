@@ -100,8 +100,7 @@ describe('GdsSiteSearch', () => {
 
 describe('number of results', () => {
   const many = (count: number): GdsSearchItem[] => Array.from({ length: count }, (_, index) => ({ id: `t${index}`, title: `Table ${index}`, href: `/t${index}`, group: 'Pages' }));
-  const announced = async (Search: typeof GdsSearchField | typeof GdsSiteSearch, count: number, locale: string) => {
-    const messages = getGdsMessages(locale as 'en');
+  const announced = async (Search: typeof GdsSearchField | typeof GdsSiteSearch, count: number, locale: string, messages: Record<string, string> = getGdsMessages(locale as 'en')) => {
     const { container, unmount } = Search === GdsSearchField
       ? renderWithGds(<GdsSearchField items={many(count)} onNavigate={() => {}} limit={50} />, { locale, messages })
       : renderWithGds(<GdsSiteSearch items={many(count)} opened onClose={() => {}} onNavigate={() => {}} limit={50} />, { locale, messages });
@@ -118,6 +117,12 @@ describe('number of results', () => {
   ])('%s: %i', async (locale, count, expected) => {
     expect(await announced(GdsSearchField, count, locale)).toBe(expected);
     expect(await announced(GdsSiteSearch, count, locale)).toBe(expected);
+  });
+
+  it('uses the general message of a dictionary that has no singular', async () => {
+    for (const Search of [GdsSearchField, GdsSiteSearch]) {
+      expect(await announced(Search, 1, 'de', { 'gds.search.count': '{count} Treffer' })).toBe('1 Treffer');
+    }
   });
 });
 
