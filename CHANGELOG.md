@@ -4,6 +4,8 @@ All notable policy changes to the General Design System are recorded here.
 
 ## Unreleased
 
+## 7.22.0 - 2027-01-02 — Boards, grouped pages and sign-in pages that use the whole screen, and parts for a shop page
+
 ### Every export of two packages stays documented (#1361)
 
 - `verify:api-jsdoc-coverage` requires a description on every export of `gds-admin` and `gds-a11y`. One without could pass the shared 95% floor.
