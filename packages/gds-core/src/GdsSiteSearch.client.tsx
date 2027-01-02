@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { ActionIcon, Box, Modal, Stack, Text, TextInput } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
+import { formatGdsPlural } from './GdsI18nRuntime.shared';
 import { GdsIcons } from './icons';
 
 /** One searchable destination for {@link GdsSiteSearch}. */
@@ -132,6 +133,22 @@ interface SearchGroup {
   entries: Array<{ item: GdsSearchItem; index: number }>;
 }
 
+/** The number of results as a sentence, in the plural form the active locale uses for it. */
+function useResultCount() {
+  const { t, locale } = useGdsTranslation();
+  return (count: number) => {
+    const other = t('gds.search.count', '{count} results');
+    const message = formatGdsPlural(count, {
+      one: t('gds.search.count.one', '{count} result'),
+      two: t('gds.search.count.two', other),
+      few: t('gds.search.count.few', other),
+      many: t('gds.search.count.many', other),
+      other,
+    }, { locale });
+    return String(message).replace('{count}', String(count));
+  };
+}
+
 const optionId = (listId: string, index: number) => `${listId}-option-${index}`;
 
 /** Results are shown grouped; `results` is the displayed order, which the keyboard follows. */
@@ -231,6 +248,7 @@ function SearchResults({ listId, groups, active, onActiveChange, onChoose, optio
  */
 export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, groupOrder }: GdsSiteSearchProps) {
   const { t } = useGdsTranslation();
+  const resultCount = useResultCount();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const listId = useId();
@@ -287,7 +305,7 @@ export function GdsSiteSearch({ opened, onClose, items, onNavigate, limit = 20, 
           leftSection={<GdsIcons.Search size="1rem" aria-hidden />}
         />
         <Text size="sm" c="dimmed" aria-live="polite">
-          {status ?? t('gds.search.count', '{count} results').replace('{count}', String(results.length))}
+          {status ?? resultCount(results.length)}
         </Text>
         <SearchResults listId={listId} groups={groups} active={active} onActiveChange={setActive} onChoose={choose} />
       </Stack>
@@ -318,6 +336,7 @@ export interface GdsSearchFieldProps {
  */
 export function GdsSearchField({ items, onNavigate, label, placeholder, limit = 8, groupOrder }: GdsSearchFieldProps) {
   const { t } = useGdsTranslation();
+  const resultCount = useResultCount();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -371,7 +390,7 @@ export function GdsSearchField({ items, onNavigate, label, placeholder, limit = 
       ? t('gds.search.loading', 'Loading the search index…')
       : results.length === 0
         ? t('gds.search.empty', 'No results. Try another word.')
-        : t('gds.search.count', '{count} results').replace('{count}', String(results.length));
+        : resultCount(results.length);
 
   return (
     <Stack gap="stack-gap-tight" data-gds-search-field="">

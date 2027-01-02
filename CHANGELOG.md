@@ -10,6 +10,10 @@ All notable policy changes to the General Design System are recorded here.
 - The lists of `GdsUsageGuidance` keep their text inside the card. Every line was as wide as the list and started after its bullet, so a phone page scrolled sideways at 200%. The text starts at the same indent as in other section lists, in and outside the mode.
 - `verify:enlarged-text-runtime` checks a page with a sidebar and a rail at 375, 1280, 1440 and 1920px.
 
+### One result, two results (#1196)
+
+- `GdsSiteSearch` and `GdsSearchField` announce the number of results in the plural form of the language: "1 result", "3 результата", "5 результатов". New messages `gds.search.count.one`, `.two`, `.few` and `.many`; `gds.search.count` stays the form for all other numbers, also where an application translates only that one.
+
 
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
