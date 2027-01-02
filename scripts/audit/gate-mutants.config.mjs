@@ -2053,7 +2053,7 @@ export const RUNTIME_GATE_MUTANTS = [
       claim: 'Detects a slider whose thumb has no accessible name',
       file: 'packages/gds-core/src/GdsFormControls.tsx',
       find: "        thumbLabel={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}\n",
-      replace: '',
+      replace: "        aria-label={ariaLabel ?? (typeof label === 'string' ? label : 'Slider')}\n",
       once: true,
       requiresBuild: ['@sovereignsquad/gds-core', 'playground'],
     }],
