@@ -33,7 +33,9 @@ describe('GdsMapPinBadge colors', () => {
   it('picks the readable icon colour on a literal colour, and takes an explicit one', () => {
     expect(resolveGdsMapPinColors({ colors: { accent: EMERALD } }).onAccent).toBe('#ffffff');
     expect(resolveGdsMapPinColors({ colors: { accent: LIME } }).onAccent).toBe('#000000');
-    expect(resolveGdsMapPinColors({ colors: { accent: 'var(--brand)' } }).onAccent).toContain('--gds-text-on-inverse');
+    for (const accent of ['var(--brand)', 'white', 'hsl(0, 0%, 100%)']) {
+      expect(resolveGdsMapPinColors({ colors: { accent } }).onAccent).toContain(`lab(from ${accent} `);
+    }
     expect(resolveGdsMapPinColors({ colors: { accent: 'var(--brand)', onAccent: 'var(--brand-on)' } }).onAccent).toBe('var(--brand-on)');
   });
 

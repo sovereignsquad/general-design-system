@@ -1,4 +1,4 @@
-import { gdsTheme, pickGdsAutoForeground, resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
+import { getGdsRelativeLuminance, gdsTheme, pickGdsAutoForeground, resolveGdsAccentTokens } from '@sovereignsquad/gds-theme';
 import type { GdsBadgeAccentName, GdsBadgeAccentShade } from './GdsBadge.shared';
 
 /** Stroke weight for hovered/selected states. Idle keeps 1.75. Exported for the map's marker renderer, which can't compose this component. */
@@ -34,8 +34,7 @@ export interface GdsMapPinColors {
   /** Colour of the pin: its fill when filled, its outline and icon otherwise. Any CSS colour or `var()`. */
   accent: string;
   /**
-   * Icon colour on a filled pin. By default the more readable of white and black when `accent` is a
-   * literal colour, and the theme's inverse text colour when it is a `var()`.
+   * Icon colour on a filled pin. By default the more readable of white and black on `accent`.
    */
   onAccent?: string;
 }
@@ -54,7 +53,18 @@ const DEEPER_SHADE: Record<GdsBadgeAccentShade, GdsBadgeAccentShade> = {
   base: 'deep', deep: 'deeper', deeper: 'deepest', deepest: 'deepest',
 };
 
-const INVERSE_COLOR = 'var(--gds-text-on-inverse, var(--mantine-color-white))';
+// White reaches 4.5:1 on every colour up to this CIE lightness, and black on every colour above it.
+const WHITE_TEXT_MAX_LIGHTNESS = 49.9;
+
+/** White or black, whichever reads better. A colour only the browser can resolve is compared in CSS. */
+function readableOn(color: string): string {
+  try {
+    getGdsRelativeLuminance(color);
+  } catch {
+    return `lab(from ${color} calc((${WHITE_TEXT_MAX_LIGHTNESS} - l) * 1000) 0 0)`;
+  }
+  return pickGdsAutoForeground(color);
+}
 
 /**
  * Colours of a pin from its curated accent or from explicit `colors`, which win. Shared by
@@ -72,7 +82,7 @@ export function resolveGdsMapPinColors(options: {
     return {
       accent: colors.accent,
       hover: `color-mix(in srgb, ${colors.accent} 80%, black)`,
-      onAccent: colors.onAccent ?? (colors.accent.includes('var(') ? INVERSE_COLOR : pickGdsAutoForeground(colors.accent)),
+      onAccent: colors.onAccent ?? readableOn(colors.accent),
     };
   }
   if (!accent) {

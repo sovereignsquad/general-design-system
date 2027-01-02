@@ -10,7 +10,7 @@ All notable policy changes to the General Design System are recorded here.
 
 ### Map pins in a brand colour (#681)
 
-- `GdsMapPinBadge` and `GdsMapMarker` take `colors={{ accent, onAccent }}`. It wins over `accent` and `shade`, and `accent` can then be left out of the badge. The icon on a filled pin is white or black, whichever reads better on a literal colour.
+- `GdsMapPinBadge` and `GdsMapMarker` take `colors={{ accent, onAccent }}`. It wins over `accent` and `shade`, and `accent` can then be left out of the badge. The icon on a filled pin is white or black, whichever reads better on the colour.
 - `resolveGdsMapPinColors` returns the colours of a pin for a map that draws its own. The dashed edge of an approximate pin has a literal fallback colour, so it is drawn in an image without a stylesheet.
 
 ### Racket pictograms, and marks named by a string (#737)
