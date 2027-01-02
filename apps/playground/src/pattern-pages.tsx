@@ -125,6 +125,7 @@ import {
   ListingCard,
   MapPanel,
   MediaCard,
+  MediaPreviewCard,
   MediaField,
   MetricCard,
   NotificationCenter,
@@ -2009,6 +2010,8 @@ function GeneratedImageryCardPlaceholderDemo() {
           price="€14"
           state="available"
         />
+        <MediaCard title="Riverside choir" description="No host photo on file yet — the listing still reads as finished." mediaSeed="listing-riverside-choir" />
+        <MediaPreviewCard title="Hand-thrown ceramic mug" alt="Hand-thrown ceramic mug" mediaSeed="product-ceramic-mug" aspectRatio="4:3" />
       </GdsInline>
     </SectionPanel>
   );

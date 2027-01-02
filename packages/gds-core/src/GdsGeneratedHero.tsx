@@ -97,6 +97,8 @@ export interface GdsGeneratedHeroProps {
   shade?: GdsBadgeAccentShade;
   /** Explicit palette override — wins over `paletteSource` entirely when given. */
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   /** CSS color/var reference to tint the resolved palette toward. Requires `mixRatio`. */
   tintWithBackground?: string;
   /** Weight of the original palette color, `0`–`1`. Required when `tintWithBackground` is given. */
@@ -331,6 +333,7 @@ export function GdsGeneratedHero({
   category,
   shade,
   colors,
+  accentPalette,
   tintWithBackground,
   mixRatio,
   background = 'wash',
@@ -342,8 +345,8 @@ export function GdsGeneratedHero({
 }: GdsGeneratedHeroProps) {
   const gradientId = useId();
   const palette = useMemo(
-    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, tintWithBackground, mixRatio }),
-    [paletteSource, category, shade, colors, tintWithBackground, mixRatio],
+    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio }),
+    [paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio],
   );
   const { width: viewBoxWidth, height: viewBoxHeight } = ASPECT_RATIO_VIEWBOX[aspectRatio];
   const placedBadges = useMemo(() => placeBadges(badges, seed), [badges, seed]);

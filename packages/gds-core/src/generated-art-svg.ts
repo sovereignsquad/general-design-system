@@ -114,6 +114,8 @@ export interface GdsGeneratedThumbnailSvgOptions {
   category?: GdsBadgeAccentName;
   shade?: GdsBadgeAccentShade;
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   /** Required for `paletteSource: 'theme'` (the default) unless `colors` is given — see {@link resolveGdsGeneratedPaletteHex}. */
   themePresetId?: GdsThemePresetId;
   colorScheme?: 'light' | 'dark';
@@ -148,12 +150,12 @@ export interface GdsGeneratedThumbnailSvgOptions {
  * ```
  */
 export function buildGdsThumbnailSvg(options: GdsGeneratedThumbnailSvgOptions): string {
-  const { seed, categories, paletteSource, category, shade, colors, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, badges = 'ranked', motifOpacity = 0.14, background = 'wash', label } = options;
+  const { seed, categories, paletteSource, category, shade, colors, accentPalette, themePresetId, colorScheme, aspectRatio = '3:2', maxBadges = 3, badges = 'ranked', motifOpacity = 0.14, background = 'wash', label } = options;
   if (categories.length === 0) {
     throw new Error('buildGdsThumbnailSvg: `categories` must contain at least one entry.');
   }
 
-  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, themePresetId, colorScheme });
+  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, accentPalette, seed, themePresetId, colorScheme });
   const { width, height } = THUMBNAIL_ASPECT_RATIO_VIEWBOX[aspectRatio];
   const motif = computeMotifTransform(seed, width, height);
   // `'wash'` (default) is the original oversized-icon motif, byte-identical to before this option
@@ -347,6 +349,8 @@ export interface GdsGeneratedHeroSvgOptions {
   category?: GdsBadgeAccentName;
   shade?: GdsBadgeAccentShade;
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   themePresetId?: GdsThemePresetId;
   colorScheme?: 'light' | 'dark';
   background?: GdsGeneratedHeroBackground;
@@ -357,8 +361,8 @@ export interface GdsGeneratedHeroSvgOptions {
 
 /** Headless twin of `GdsGeneratedHero` — see the module docs and {@link buildGdsThumbnailSvg}'s example (the usage shape is identical). */
 export function buildGdsHeroSvg(options: GdsGeneratedHeroSvgOptions): string {
-  const { seed, paletteSource, category, shade, colors, themePresetId, colorScheme, background = 'wash', badges = [], aspectRatio = '21:9', label } = options;
-  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, themePresetId, colorScheme });
+  const { seed, paletteSource, category, shade, colors, accentPalette, themePresetId, colorScheme, background = 'wash', badges = [], aspectRatio = '21:9', label } = options;
+  const palette = resolveGdsGeneratedPaletteHex({ paletteSource, category, shade, colors, accentPalette, seed, themePresetId, colorScheme });
   const { width, height } = HERO_ASPECT_RATIO_VIEWBOX[aspectRatio];
   const gradientDark = mixHexTowardBlack(palette.primary, 30);
   const accentDark = mixHexTowardBlack(palette.accent, 30);

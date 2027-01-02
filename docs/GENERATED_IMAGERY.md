@@ -138,6 +138,29 @@ matching the theme/hex split the rest of this module already has. Does not
 apply when `colors` is given — an explicit override is used exactly as
 supplied.
 
+### Choosing among several accents
+
+`accentPalette` is a list of accents from which `seed` picks one, always the same one for that seed, in the
+page and in an image. In `theme` mode the pick replaces the accent and the brand primary stays; with
+`paletteSource="category"` it paints the whole picture. For a pale tile, wash it into the canvas with
+`GDS_GENERATED_CANVAS_WASH_RATIO`:
+
+```tsx
+<GdsGeneratedThumbnail
+  seed={listing.id}
+  categories={categories}
+  paletteSource="category"
+  accentPalette={['var(--gds-accent-teal-base)', 'var(--gds-accent-plum-base)', 'var(--gds-accent-bronze-base)']}
+  tintWithBackground="var(--gds-bg-surface)"
+  mixRatio={GDS_GENERATED_CANVAS_WASH_RATIO}
+/>
+```
+
+Use `--gds-bg-page` or `--gds-vibe-canvas` when the tile sits on the page itself. The accents come from theme
+tokens or from brand data, never from values written into a component. An empty list, or a list without a
+`seed`, throws. Like `gdsGeneratedPaletteCssRefs`, `resolveGdsGeneratedPaletteHex`, `GdsGeneratedHero`,
+`buildGdsThumbnailSvg` and `buildGdsHeroSvg` take the same list (literal hexes where there is no page).
+
 ## `GdsGeneratedThumbnail`
 
 ```tsx
@@ -188,10 +211,27 @@ reads as an emoji badge and a Tabler-icon thumbnail at once, on purpose.
 
 ### Using it as the card-image placeholder
 
-`ListingCard`, `PublicProductCard`, and `PublicFoodCard` all accept
-`image?: ReactNode` and fall back to a plain gray "no image" icon when it's
-omitted. `GdsGeneratedThumbnail` composes into that slot directly — no
-changes to any of those card components, no new prop, no adapter:
+Every media slot draws a seeded `GdsGeneratedThumbnail` (`badges="none"`) when it has no media of its
+own, with no request to the network. A photo is always the consumer's choice, through the prop the
+surface already has.
+
+| Surface | Your media | Without it | Seed |
+| --- | --- | --- | --- |
+| `ListingCard` | `image` | Picture | `mediaSeed`, `href`, `imageAlt`, text `title`, `gds-listing` |
+| `MediaCard` | `image` | Picture | `mediaSeed`, `title` |
+| `ProductCard` `media-top`, `media-left` | `media` | Picture | `mediaSeed`, `title` |
+| `ProductCard` `default`, `compact` | `media` | No media area | |
+| `PublicProductCard` | `image` | Picture | `mediaSeed`, text `title`, `gds-product` |
+| `PublicFoodCard` | `image` | Picture | `mediaSeed`, text `title`, `gds-food` |
+| `EditorialHero` | `media` | Picture | `mediaSeed`, `mediaAlt`, text `title`, `gds-hero` |
+| `MediaWithFallback` | `src`, `fallback` | Picture, also when `src` fails to load | `fallbackSeed`, `src`, `fallbackLabel`, `alt` |
+| `MediaPreviewCard` | `src`, `thumbnailSrc` | Picture with a visible "No media" line | `mediaSeed`, text `title`, `alt` |
+
+The first seed that is given wins. The same seed is the same picture on every render, on the server and
+in the browser, so pass the record's id: a title that changes then keeps its picture. Two records with one
+seed share a picture. Seeds are only hashed; a `label` is rendered as text, so never put private data in it.
+
+To put badges on the picture, compose the thumbnail yourself:
 
 ```tsx
 import { GdsGeneratedThumbnail, ListingCard } from '@sovereignsquad/gds-core';
@@ -211,7 +251,18 @@ import { GdsGeneratedThumbnail, ListingCard } from '@sovereignsquad/gds-core';
 
 The same pattern applies to `PublicProductCard` and `PublicFoodCard`'s
 `image` prop. See the `generated-imagery` pattern on the playground for all
-three composed live, side by side with their real fallback state.
+three composed live.
+
+### Real pictures
+
+This is a content policy. Review enforces it, and the generated defaults support it; no automated check does.
+
+- A photo comes from the real activity, provider or official source, never from generic stock.
+- A generated image is never shown as a photo. Never generate pictures of children.
+- Rights are cleared before a picture reaches a GDS surface, and people who can be recognised have consented.
+- When a source should have a picture but has none, and the screen has to say so, show the category's icon with
+  the localised text "Image not available from source" on `--gds-bg-card` with a `--gds-border-card` hairline,
+  through the surface's own media prop.
 
 ## `GdsGeneratedHero`
 

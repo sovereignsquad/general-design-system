@@ -146,16 +146,15 @@ describe('MediaWithFallback (#323)', () => {
     expect(screen.getByAltText('Provider')).toBeInTheDocument();
   });
 
-  it('shows branded fallback when src is missing', () => {
+  it('shows a generated picture when src is missing', () => {
     renderWithGds(<MediaWithFallback alt="Bright Kids" fallbackLabel="Bright Kids" />);
-    expect(screen.getByRole('img', { name: 'Bright Kids' })).toBeInTheDocument();
-    expect(screen.getByText('BK')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Bright Kids' }).querySelector('[data-gds-generated-thumbnail]')).not.toBeNull();
   });
 
   it('falls back when the image errors', () => {
     renderWithGds(<MediaWithFallback src="broken" alt="X" fallbackLabel="Foo Bar" />);
     fireEvent.error(screen.getByAltText('X'));
-    expect(screen.getByText('FB')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'X' }).querySelector('[data-gds-generated-thumbnail]')).not.toBeNull();
   });
 });
 
@@ -288,7 +287,7 @@ describe('MediaWithFallback reserves its box (issue 605)', () => {
   it('still reserves the box after the image errors', () => {
     const { container } = renderWithGds(<MediaWithFallback src="broken" alt="X" fallbackLabel="Foo Bar" />);
     fireEvent.error(screen.getByAltText('X'));
-    expect(screen.getByText('FB')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'X' }).querySelector('[data-gds-generated-thumbnail]')).not.toBeNull();
     expect(container.querySelector('.mantine-AspectRatio-root')).toBeTruthy();
   });
 });

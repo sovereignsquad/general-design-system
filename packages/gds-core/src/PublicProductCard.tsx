@@ -22,6 +22,8 @@ export interface PublicProductCardProps {
   description?: ReactNode;
   /** Media node; an icon placeholder is shown when omitted. */
   image?: ReactNode;
+  /** Stable identity seeding the generated picture. Defaults to a text `title`. */
+  mediaSeed?: string;
   imageAlt?: string;
   price?: ReactNode;
   /** Supporting copy routed to the region named by `helperKind`. */
@@ -130,6 +132,7 @@ export function PublicProductCard({
   title,
   description,
   image,
+  mediaSeed,
   price,
   helperText,
   helperKind = 'supporting',
@@ -174,7 +177,7 @@ export function PublicProductCard({
   return (
     <Card withBorder padding={contract.padding} {...contract.dataAttributes} {...interactiveProps}>
       <Stack gap={contract.gap}>
-        {image ?? <ImageFallback compact={compact} seed={typeof title === 'string' ? title : 'gds-product'} label={typeof title === 'string' ? title : 'Product'} />}
+        {image ?? <ImageFallback compact={compact} seed={mediaSeed ?? (typeof title === 'string' ? title : 'gds-product')} label={typeof title === 'string' ? title : 'Product'} />}
 
         <Group justify="space-between" align="flex-start" wrap="nowrap" gap="inline-gap-tight">
           <Stack gap="text-gap-tight" style={{ minWidth: 0, flex: 1 }}>

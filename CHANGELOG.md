@@ -26,6 +26,16 @@ All notable policy changes to the General Design System are recorded here.
 - `GdsMapBasemapWash` over a `GdsMap` washes the map pictures only. It also greyed the pins, the place list and the map credit, and drew a grey box behind them.
 - A filled `GdsMapPinBadge` and a `GdsMap` marker take the icon colour the theme pairs with the accent. In dark mode the icon was white on a light pin, at less than 4.5:1.
 
+### A media slot without media draws a generated picture, everywhere (#714)
+
+- **Changed look:** `MediaWithFallback` shows a generated picture when its image is missing or fails, where it showed a dark box with initials. `fallback` still replaces it. An empty `alt` without a `fallbackLabel` makes it decorative.
+- **Changed look:** `MediaPreviewCard` without media shows a generated picture with a "No media" line, where it showed a grey block. Its texts are translated. Loading, error and `hideWhenNoMedia` are unchanged.
+- **Changed look:** a `ProductCard` with `variant="media-top"` or `media-left` and no `media` shows a generated picture. Other variants are unchanged.
+- `MediaCard` no longer needs an `image`.
+- `mediaSeed` on `MediaCard`, `MediaPreviewCard`, `ProductCard`, `PublicProductCard`, `PublicFoodCard` and `EditorialHero`, and `fallbackSeed` on `MediaWithFallback`, keep the picture when a title changes.
+- `PublicFoodCard` drew its picture from the browser window's name, so every dish had the same one. It uses the title.
+- `accentPalette` on the generated pictures and their palette functions picks one of several accents by `seed`, and `GDS_GENERATED_CANVAS_WASH_RATIO` is the share for a pale tile.
+
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 
 ### Controls a finger can hit, and two checks that were not running (#1283, #1365, #1366)

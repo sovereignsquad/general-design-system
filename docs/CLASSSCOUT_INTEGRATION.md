@@ -340,10 +340,10 @@ Variants map to brand tokens; meaning is always conveyed by label text, not colo
 import { MediaWithFallback } from '@sovereignsquad/gds-core';
 
 <MediaWithFallback
-  src={school.imageUrl}        // optional — renders branded fallback if missing or broken
+  src={school.imageUrl}        // optional — a generated picture stands in if missing or broken
   alt={school.name}
   ratio={4 / 3}
-  fallbackLabel={school.name}  // initials extracted automatically: "Westside Academy" → "WA"
+  fallbackSeed={school.id}     // the same school keeps the same picture
   showShimmer
 />
 ```

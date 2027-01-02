@@ -1,8 +1,12 @@
+'use client';
+
 import type { ReactNode } from 'react';
+import { useGdsTranslation } from '@sovereignsquad/gds-theme';
 import { AspectRatio, Badge, Box, Card, Group, Image, Stack, Text } from '@mantine/core';
 import { ActionBar, type ActionBarProps } from './ActionBar';
 import { StateBlock } from './StateBlock';
 import { StatusBadge, type StatusVariant } from './StatusBadge';
+import { GeneratedMediaFallback } from './GeneratedMediaFallback';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** `object-fit` policy for the preview image. */
@@ -27,6 +31,8 @@ export interface MediaPreviewCardProps {
   thumbnailSrc?: string;
   /** Alt text for the media. */
   alt: string;
+  /** Stable identity seeding the picture of a record without media. Defaults to a text `title`, then `alt`. */
+  mediaSeed?: string;
   caption?: ReactNode;
   fit?: MediaFit;
   aspectRatio?: MediaPreviewAspectRatio;
@@ -59,7 +65,8 @@ const aspectRatios: Record<MediaPreviewAspectRatio, number> = {
 
 /**
  * Card that previews a single media item with a fixed aspect ratio, falling back
- * to a governed state block (loading/error/empty) when the media is unavailable.
+ * to a state block while it loads or after it failed, and to a generated picture marked "No media"
+ * when there is none.
  * Optionally shows a caption, labeled metadata, a status badge, and an action bar,
  * and can omit the media area entirely via `hideWhenNoMedia`.
  */
@@ -68,6 +75,7 @@ export function MediaPreviewCard({
   src,
   thumbnailSrc,
   alt,
+  mediaSeed,
   caption,
   fit = 'cover',
   aspectRatio = '1:1',
@@ -79,6 +87,8 @@ export function MediaPreviewCard({
   statusWrapper = 'badge',
   hideWhenNoMedia = false,
 }: MediaPreviewCardProps) {
+  const { t } = useGdsTranslation();
+  const noMedia = t('gds.mediaPreviewCard.missing', 'No media');
   const displaySrc = thumbnailSrc ?? src;
   const mediaState = !displaySrc && state === 'ready' ? 'missing' : state;
   const suppressMediaArea = hideWhenNoMedia && mediaState === 'missing';
@@ -96,12 +106,19 @@ export function MediaPreviewCard({
                 radius="var(--gds-radius-image)"
                 fallbackSrc=""
               />
+            ) : mediaState === 'missing' ? (
+              <Box pos="relative" data-gds-media-missing="">
+                <GeneratedMediaFallback seed={mediaSeed ?? (typeof title === 'string' ? title : alt)} label={alt} />
+                <Box pos="absolute" bg="var(--gds-bg-card)" px="list-item-padding" py="list-item-padding-2xtight" style={{ insetInline: 0, insetBlockEnd: 0 }}>
+                  <Text size="sm" fw={600} ta="center" c="var(--gds-text-body)">{noMedia}</Text>
+                </Box>
+              </Box>
             ) : (
               <Box bg="var(--mantine-color-gray-light)" style={{ display: 'grid', placeItems: 'center' }}>
                 <StateBlock
-                  variant={mediaState === 'error' ? 'error' : mediaState === 'loading' ? 'loading' : 'empty'}
-                  title={mediaState === 'error' ? 'Preview unavailable' : mediaState === 'loading' ? 'Loading preview' : 'No media'}
-                  description={mediaState === 'error' ? 'The media preview could not be rendered.' : undefined}
+                  variant={mediaState}
+                  title={mediaState === 'error' ? t('gds.mediaPreviewCard.error', 'Preview unavailable') : t('gds.mediaPreviewCard.loading', 'Loading preview')}
+                  description={mediaState === 'error' ? t('gds.mediaPreviewCard.errorDescription', 'The media preview could not be rendered.') : undefined}
                   compact
                 />
               </Box>

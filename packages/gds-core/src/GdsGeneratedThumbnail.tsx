@@ -123,6 +123,8 @@ export interface GdsGeneratedThumbnailProps {
   shade?: GdsBadgeAccentShade;
   /** Explicit palette override — wins over `paletteSource` entirely when given. */
   colors?: GdsGeneratedPaletteColors;
+  /** Accents to choose from; `seed` picks the one this picture uses. Ignored when `colors` is given. */
+  accentPalette?: string[];
   /** CSS color/var reference to tint the resolved palette toward. Requires `mixRatio`. */
   tintWithBackground?: string;
   /** Weight of the original palette color, `0`–`1`. Required when `tintWithBackground` is given. */
@@ -339,6 +341,7 @@ export function GdsGeneratedThumbnail({
   category,
   shade,
   colors,
+  accentPalette,
   tintWithBackground,
   mixRatio,
   aspectRatio = '3:2',
@@ -356,8 +359,8 @@ export function GdsGeneratedThumbnail({
 
   const gradientId = useId();
   const palette = useMemo(
-    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, tintWithBackground, mixRatio }),
-    [paletteSource, category, shade, colors, tintWithBackground, mixRatio],
+    () => gdsGeneratedPaletteCssRefs({ paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio }),
+    [paletteSource, category, shade, colors, accentPalette, seed, tintWithBackground, mixRatio],
   );
   const { width: viewBoxWidth, height: viewBoxHeight } = ASPECT_RATIO_VIEWBOX[aspectRatio];
   const motif = useMemo(() => computeMotifTransform(seed, viewBoxWidth, viewBoxHeight), [seed, viewBoxWidth, viewBoxHeight]);

@@ -39,6 +39,8 @@ export interface EditorialHeroProps {
   media?: ReactNode;
   /** Accessible label for the media figure. */
   mediaAlt?: string;
+  /** Stable identity seeding the generated picture. Defaults to `mediaAlt`, then a text `title`. */
+  mediaSeed?: string;
   /** Which side the media sits on at `md`+. Defaults to `right`. */
   mediaPosition?: 'right' | 'left';
   /** Overlay fade applied over the media. Defaults to `soft-start`. */
@@ -162,12 +164,14 @@ function MediaFallback({ seed, label }: { seed: string; label: string }) {
 
 function MediaFrame({
   media,
+  seed,
   mediaAlt,
   mediaFade,
   fill,
   className,
 }: {
   media?: ReactNode;
+  seed: string;
   mediaAlt?: string;
   mediaFade: EditorialHeroProps['mediaFade'];
   fill: boolean;
@@ -203,7 +207,7 @@ function MediaFrame({
       }}
       aria-label={mediaAlt}
     >
-      {media ?? <MediaFallback seed={mediaAlt ?? 'gds-hero'} label={mediaAlt ?? 'Hero'} />}
+      {media ?? <MediaFallback seed={seed} label={mediaAlt ?? 'Hero'} />}
       {media && overlayBackground ? (
         <Box
           aria-hidden
@@ -236,6 +240,7 @@ function EditorialHeroCard({
   meta = [],
   media,
   mediaAlt,
+  mediaSeed,
   mediaPosition = 'right',
   mediaFade = 'soft-start',
   mediaFit = 'natural',
@@ -318,7 +323,7 @@ function EditorialHeroCard({
       {error}
     </AccentPanel>
   ) : (
-    <MediaFrame media={media} mediaAlt={mediaAlt} mediaFade={mediaFade} fill={mediaFit === 'fill'} className={classNames?.media} />
+    <MediaFrame media={media} seed={mediaSeed ?? mediaAlt ?? (typeof title === 'string' ? title : 'gds-hero')} mediaAlt={mediaAlt} mediaFade={mediaFade} fill={mediaFit === 'fill'} className={classNames?.media} />
   );
 
   const textCol = (

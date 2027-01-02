@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ActionIcon, Badge, Card, Group, Stack, Text, CardSection } from '@mantine/core';
 import { GdsIcons } from './icons';
 import { resolveGdsCardContract, type GdsCardDensity, type GdsCardSize, type GdsCardVariant } from './CardContracts';
+import { GeneratedMediaFallback } from './GeneratedMediaFallback';
 import { GdsTitle } from './GdsExampleScope.client';
 
 /** An icon action rendered in the media card's action row; `label` is used as the accessible name. */
@@ -13,8 +14,10 @@ export interface MediaCardAction {
 /** Props for {@link MediaCard}. */
 export interface MediaCardProps {
   title: string;
-  /** Media node rendered in the top card section. */
-  image: ReactNode;
+  /** Media node rendered in the top card section. Without one a generated picture stands there. */
+  image?: ReactNode;
+  /** Stable identity seeding the generated picture. Defaults to `title`. */
+  mediaSeed?: string;
   description?: ReactNode;
   /** Status badge shown beside the title. */
   status?: string;
@@ -34,6 +37,7 @@ export interface MediaCardProps {
 export function MediaCard({
   title,
   image,
+  mediaSeed,
   description,
   status,
   overlay,
@@ -48,7 +52,7 @@ export function MediaCard({
   return (
     <Card withBorder padding={contract.padding} {...contract.dataAttributes}>
       <CardSection pos="relative">
-        {image}
+        {image ?? <GeneratedMediaFallback seed={mediaSeed ?? title} label={title} ratio={contract.mediaRatio} />}
         {overlay ? (
           <div style={{ position: 'absolute', inset: 12, display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-start' }}>
             {overlay}
