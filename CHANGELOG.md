@@ -27,6 +27,10 @@ All notable policy changes to the General Design System are recorded here.
 - `useGdsDomPhraseTranslation` takes `overlays`, which also translates dialogs, drawers, menus and notifications; the reference site uses it. They stayed English.
 - `translateGdsDom` leaves text inside `translate="no"` as it is. The name that `ConfirmDialog` and `useGdsConfirm` ask for is marked so, for the translation of a browser too: a translated name could not be typed to confirm.
 
+### A decision card that moves keeps its note (#1373)
+
+- `GdsDecisionCard` takes `draft` and `onDraftChange`, so the application can hold the choice and the note. Without them the card holds both, as before.
+
 
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 

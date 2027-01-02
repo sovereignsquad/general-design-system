@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithGds } from '../../../test-utils/render';
 import { expectNoAxeViolations } from '../../../test-utils/axe';
-import { GdsDecisionCard } from './GdsDecisionCard.client';
+import { GdsDecisionCard, type GdsDecisionDraft } from './GdsDecisionCard.client';
 
 const options = [
   { id: 'ship', label: 'Ship now', recommended: true },
@@ -79,5 +80,27 @@ describe('GdsDecisionCard compact and one-tap (issue 1222)', () => {
     renderWithGds(<GdsDecisionCard question="Release?" options={options} size="compact" titleOrder={4} />);
     expect(screen.getByRole('heading', { level: 4, name: 'Release?' })).toBeTruthy();
     expect(document.querySelector('[data-gds-decision-card]')!.getAttribute('data-size')).toBe('compact');
+  });
+
+  it('keeps a draft of the application when the card is mounted in another place', async () => {
+    function App({ aside }: { aside: boolean }) {
+      const [draft, setDraft] = useState<GdsDecisionDraft>({ optionId: null, text: '' });
+      const card = <GdsDecisionCard question="Release?" options={options} draft={draft} onDraftChange={setDraft} />;
+      return aside ? <aside>{card}</aside> : <div>{card}</div>;
+    }
+    const { rerender } = renderWithGds(<App aside={false} />);
+    await userEvent.click(screen.getByRole('radio', { name: /Wait/ }));
+    await userEvent.type(screen.getByRole('textbox', { name: /Note/ }), 'Friday');
+    rerender(<App aside />);
+    expect(screen.getByRole('radio', { name: /Wait/ })).toBeChecked();
+    expect(screen.getByRole('textbox', { name: /Note/ })).toHaveValue('Friday');
+  });
+
+  it('reports the draft it holds itself', async () => {
+    const onDraftChange = vi.fn();
+    renderWithGds(<GdsDecisionCard question="Release?" options={options} submitOnSelect onDraftChange={onDraftChange} />);
+    await userEvent.click(screen.getByRole('button', { name: /Wait/ }));
+    await userEvent.type(screen.getByRole('textbox', { name: /Note/ }), 'Fr');
+    expect(onDraftChange.mock.calls.map(([draft]) => draft)).toEqual([{ optionId: 'wait', text: '' }, { optionId: 'wait', text: 'F' }, { optionId: 'wait', text: 'Fr' }]);
   });
 });
