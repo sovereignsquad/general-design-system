@@ -2,7 +2,7 @@
 
 import { Avatar, Box, Button, Group, Stack, Text, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { formatGdsDate } from './GdsI18nRuntime.shared';
+import { formatGdsDate, isGdsDateOnly } from './GdsI18nRuntime.shared';
 import { StateBlock } from './StateBlock';
 
 /** One conversation in a {@link GdsThreadList}. */
@@ -13,7 +13,7 @@ export interface GdsThreadListItem {
   title: string;
   /** One-line preview of the latest message. */
   preview?: string;
-  /** Time of the latest message, formatted for the active locale. */
+  /** Time of the latest message, formatted for the active locale. A date-only `yyyy-mm-dd` string shows that day. */
   timestamp?: Date | number | string;
   /** The thread has messages the user has not read. */
   unread?: boolean;
@@ -52,6 +52,7 @@ export interface GdsThreadListProps {
 }
 
 function formatTimestamp(value: Date | number | string, locale: string) {
+  if (isGdsDateOnly(value)) return formatGdsDate(value, { locale, dateStyle: 'medium' });
   const date = new Date(value);
   const sameDay = date.toDateString() === new Date().toDateString();
   return formatGdsDate(date, sameDay ? { locale, timeStyle: 'short' } : { locale, dateStyle: 'medium' });

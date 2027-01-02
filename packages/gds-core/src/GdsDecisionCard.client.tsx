@@ -3,7 +3,7 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, Group, Paper, Radio, Stack, Text, Textarea, VisuallyHidden } from '@mantine/core';
 import { useGdsTranslation } from '@sovereignsquad/gds-theme';
-import { formatGdsDate } from './GdsI18nRuntime.shared';
+import { formatGdsDate, isGdsDateOnly } from './GdsI18nRuntime.shared';
 import { GdsTitle, useGdsHeadingOrder, type GdsHeadingOrder } from './GdsExampleScope.client';
 import { GdsIcons } from './icons';
 import { StatusBadge } from './StatusBadge';
@@ -114,7 +114,7 @@ export function GdsDecisionCard({
   );
   const decidedAt = decision?.decidedAt === undefined
     ? null
-    : formatGdsDate(new Date(decision.decidedAt), { locale, dateStyle: 'medium', timeStyle: 'short' });
+    : formatGdsDate(decision.decidedAt, { locale, dateStyle: 'medium', ...(isGdsDateOnly(decision.decidedAt) ? undefined : { timeStyle: 'short' as const }) });
 
   return (
     <Paper

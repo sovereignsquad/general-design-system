@@ -14,6 +14,10 @@ All notable policy changes to the General Design System are recorded here.
 
 - `GdsSiteSearch` and `GdsSearchField` announce the number of results in the plural form of the language: "1 result", "3 результата", "5 результатов". New messages `gds.search.count.one`, `.two`, `.few` and `.many`; `gds.search.count` stays the form for all other numbers, also where an application translates only that one.
 
+### A day stays the same day west of Greenwich (#1136)
+
+- A date-only string (`2026-09-30`) in `GdsThreadList`, `GdsMessageThread`, `ChatMessage` and the decision of `GdsDecisionCard` shows that day in every time zone. West of UTC it showed the day before. It shows no time, since it has none.
+
 
 ## 7.23.0 - 2027-01-02 — Controls large enough for a finger, and wider pages
 

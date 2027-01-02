@@ -2,6 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithGds } from '../../../test-utils/render';
 import { formatGdsDate } from './GdsI18nRuntime.shared';
 import { GdsFormattedDate } from './GdsI18nRuntime';
+import { ChatMessage } from './ChatSurface';
+import { GdsDecisionCard } from './GdsDecisionCard.client';
+import { GdsMessageThread } from './GdsMessageThread';
+import { GdsThreadList } from './GdsThreadList';
 
 describe.each(['America/New_York', 'Pacific/Honolulu', 'Asia/Tokyo', 'Pacific/Kiritimati'])('date-only strings in %s', (timeZone) => {
   beforeEach(() => {
@@ -24,6 +28,18 @@ describe.each(['America/New_York', 'Pacific/Honolulu', 'Asia/Tokyo', 'Pacific/Ki
 
   it('keeps the calendar day when the options are rejected', () => {
     expect(formatGdsDate('2026-09-30', { locale: 'en', dateStyle: 'long', month: 'long' })).toBe('9/30/2026');
+  });
+
+  it('shows the day in threads, messages and decisions, without a time', () => {
+    const { container } = renderWithGds(<>
+      <GdsThreadList ariaLabel="Inbox" threads={[{ id: 'a', title: 'Ada', timestamp: '2026-09-30' }]} />
+      <GdsMessageThread ariaLabel="Room" selfId="me" messages={[{ id: '1', senderId: 'ada', senderName: 'Ada', content: 'Hello', createdAt: '2026-08-31' }]} />
+      <ChatMessage message={{ id: '2', role: 'user', content: 'Hi', createdAt: '2026-07-31' }} />
+      <GdsDecisionCard question="Release?" options={[{ id: 'yes', label: 'Yes' }]} state="decided" decision={{ optionId: 'yes', decidedAt: '2026-06-30' }} />
+    </>);
+    for (const day of ['Sep 30, 2026', 'Aug 31, 2026', 'Jul 31, 2026', 'Jun 30, 2026']) expect(container.textContent).toContain(day);
+    expect(container.textContent).not.toMatch(/\d:\d\d/);
+    expect(container.querySelector('[data-gds-message-day]')?.textContent).toBe('Aug 31, 2026');
   });
 
   it('writes the date-only string as the dateTime of GdsFormattedDate', () => {

@@ -3,7 +3,7 @@
 import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Avatar, Box, Button, Divider, Group, Stack, Text, VisuallyHidden, type StackProps } from '@mantine/core';
 import { GDS_ACCENT_NAMES, useGdsReducedMotion, useGdsTranslation, type GdsAccentName } from '@sovereignsquad/gds-theme';
-import { formatGdsDate } from './GdsI18nRuntime.shared';
+import { formatGdsDate, isGdsDateOnly, toGdsLocalDate } from './GdsI18nRuntime.shared';
 import { GdsActionMenu, type GdsActionMenuItem } from './GdsActionMenu.client';
 import { gdsResolvedAccentTokens } from './GdsBadge.shared';
 import { GdsJumpToLatest } from './GdsJumpToLatest.client';
@@ -42,7 +42,7 @@ export interface GdsThreadMessage {
   senderAvatarSrc?: string;
   /** Message content. */
   content: ReactNode;
-  /** When the message was sent. */
+  /** When the message was sent. A date-only `yyyy-mm-dd` string is that day in every time zone. */
   createdAt: Date | number | string;
   /** A notice from the system: centred, without a sender header, and outside grouping. */
   system?: boolean;
@@ -276,14 +276,14 @@ export const GdsMessageThread = forwardRef<GdsMessageThreadHandle, GdsMessageThr
   let previousDay = '';
   let previousSender = '';
   for (const message of messages) {
-    const date = new Date(message.createdAt);
+    const date = toGdsLocalDate(message.createdAt);
     const day = formatDay ? formatDay(date) : dayKey(date);
     if (day !== previousDay) {
       rows.push(
         <Divider
           key={formatDay ? `day-${dayKey(date)}-${day}` : `day-${day}`}
           role="separator"
-          label={formatDay ? day : formatGdsDate(date, { locale, dateStyle: 'medium' })}
+          label={formatDay ? day : formatGdsDate(message.createdAt, { locale, dateStyle: 'medium' })}
           labelPosition="center"
           data-gds-message-day=""
         />,
@@ -294,7 +294,8 @@ export const GdsMessageThread = forwardRef<GdsMessageThreadHandle, GdsMessageThr
     const isSelf = !message.system && message.senderId === selfId;
     const showHeader = !message.system && message.senderId !== previousSender;
     previousSender = message.system ? '' : message.senderId;
-    const time = formatTime ? formatTime(date) : formatGdsDate(date, { locale, timeStyle: 'short' });
+    // A message with a day and no time names the day.
+    const time = isGdsDateOnly(message.createdAt) ? formatGdsDate(message.createdAt, { locale, dateStyle: 'medium' }) : formatTime ? formatTime(date) : formatGdsDate(date, { locale, timeStyle: 'short' });
     const sender = message.system ? t('gds.messageThread.system', 'System message') : isSelf ? youLabel : message.senderName;
     const colours = senderColours(message.senderId, message.senderAccent);
     const notice = Boolean(message.system) && systemVariant === 'compact';
